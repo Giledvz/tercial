@@ -29,6 +29,13 @@
  * para el navegador de la propia tele o una compu conectada a ella, sin teclado.
  * La tinta (escribir con el Apple Pencil encima de la tele, con el botón «Escribir») vive en
  * tinta.js: se carga la primera vez que se proyecta, con la misma versión que este archivo.
+ * El espejo (espejo.js, que se carga junto con la tinta) mantiene igual la lección en dos
+ * ventanas: la del iPad, donde se escribe y se toca, y la de la tele (tele.html), que la abre
+ * dentro de un marco. En la tele la lección va sin controles y llenando la pantalla. En el iPad,
+ * la pantalla toma la forma de la tele y va arriba; los controles quedan abajo. Para eso,
+ * este archivo publica window.TercialProyeccion: avisa cada cambio de pantalla, de paso y de
+ * zoom, y deja que el espejo los repita. En la tele, el zoom de cada pantalla es el del iPad.
+ * La tecla F pide la pantalla completa.
  */
 (function () {
   'use strict';
@@ -41,14 +48,48 @@
   var actual = 0;
   var controles = null;
 
+  // El espejo. modo es null (una sola ventana), 'mando' (el iPad, con la tele conectada) o 'tele'
+  // (dentro de tele.html). aspecto es la forma de la tele, que el iPad copia.
+  var modo = enTele() ? 'tele' : null;
+  var aspecto = 16 / 9;
+  var zooms = {};                // el zoom con que quedó cada pantalla
+  var dictado = {};              // en la tele: el zoom que le dicta el iPad a cada pantalla
+  var oyentes = [];
+  if (modo) raiz.setAttribute('data-espejo', modo);
+
+  function enTele() {
+    try { return !!(window.frameElement && window.frameElement.hasAttribute('data-tele')); } catch (e) { return false; }
+  }
+  function avisa(tipo, datos) {
+    oyentes.forEach(function (f) {
+      try { f(tipo, datos || {}); } catch (e) { /* un oyente roto no detiene la clase */ }
+    });
+  }
+
+  // El escenario: el rectángulo donde se dibuja la pantalla. Sin espejo, y en la tele, es toda la
+  // ventana. En el iPad con la tele conectada, es el más grande con la forma de la tele, pegado
+  // arriba: así cada pieza cae en el mismo lugar en las dos, y abajo quedan los controles.
+  function escenario() {
+    var w = window.innerWidth, h = window.innerHeight;
+    if (modo !== 'mando') return { x: 0, y: 0, w: w, h: h };
+    var ancho = Math.min(w, h * aspecto);
+    return { x: (w - ancho) / 2, y: 0, w: ancho, h: ancho / aspecto };
+  }
+
   // La unidad de la tele (--u). El diseño mide 100 × 56.25 unidades, un 16:9. En una pantalla
   // más cuadrada (un iPad 4:3, una MacBook 16:10) sobra alto: la unidad crece hasta conservar
   // el área del diseño, como mucho 15 %, y el texto se reacomoda en más renglones. En 16:9 o
-  // más ancha, la unidad es la de siempre.
+  // más ancha, la unidad es la de siempre. Se mide sobre el escenario.
   function medir() {
-    var w = window.innerWidth, h = window.innerHeight;
+    var e = escenario(), w = e.w, h = e.h;
     var u = Math.min(h / 56.25, Math.sqrt(w * h / 5625), w / 100 * 1.15);
     raiz.style.setProperty('--u', u.toFixed(2) + 'px');
+    var vars = { '--escenario-x': e.x, '--escenario-y': e.y, '--escenario-w': e.w, '--escenario-h': e.h,
+      '--franja': window.innerHeight - e.h };
+    Object.keys(vars).forEach(function (k) {
+      if (modo === 'mando') raiz.style.setProperty(k, vars[k].toFixed(1) + 'px');
+      else raiz.style.removeProperty(k);
+    });
   }
 
   function crearControles() {
@@ -109,12 +150,13 @@
     controles.querySelector('.proyeccion-controles__cuenta').textContent = (actual + 1) + ' de ' + diapositivas.length;
     controles.querySelector('[data-proyeccion-anterior]').disabled = actual === 0;
     controles.querySelector('[data-proyeccion-siguiente]').disabled = actual === diapositivas.length - 1;
+    avisa('pantalla', { n: actual, dir: direccion || 0 });
   }
 
   // Avanza o regresa: primero los pasos de la pantalla actual, si los tiene; luego, de pantalla.
   function avanza(direccion) {
     var pasos = diapositivas[actual].__pasos;
-    if (pasos && (direccion > 0 ? pasos.siguiente() : pasos.anterior())) return;
+    if (pasos && (direccion > 0 ? pasos.siguiente() : pasos.anterior())) { avisa('paso', { n: actual, dir: direccion }); return; }
     ir(actual + direccion, direccion);
   }
 
@@ -185,12 +227,16 @@
   var esperas = [];
   function ajusta(d) {
     if (!d || !d.classList.contains('es-proyectada')) return;
-    var lista = piezas(d);
+    var lista = piezas(d), k = diapositivas.indexOf(d), z;
     d.classList.remove('es-larga');
-    var z = d.__partes ? d.__partes.menor(function () { return zoomJusto(d, lista); }) : zoomJusto(d, lista);
+    // En la tele manda el iPad: con el mismo zoom, cada renglón se corta igual en las dos y la
+    // tinta cae sobre lo mismo.
+    if (modo === 'tele' && dictado[k] != null) z = dictado[k];
+    else z = d.__partes ? d.__partes.menor(function () { return zoomJusto(d, lista); }) : zoomJusto(d, lista);
     lista.forEach(function (n) { n.style.zoom = z !== 1 ? z.toFixed(3) : ''; });
     // Ni así cabe: se puede desplazar, en vez de cortarse.
     if (d.scrollHeight > d.clientHeight + 2) d.classList.add('es-larga');
+    if (zooms[k] !== z) { zooms[k] = z; avisa('zoom', { n: k, z: z }); }
   }
   // Las escenas y las letras terminan de cargar un poco después: se mide otra vez.
   function vigila(d) {
@@ -235,6 +281,11 @@
       siguiente: function () { if (parte >= total - 1) return false; muestra(parte + 1); d.scrollTop = 0; return true; },
       anterior: function () { if (parte <= 0) return false; muestra(parte - 1); d.scrollTop = 0; return true; }
     };
+    // El espejo pregunta en qué parte va y la pone igual en la otra ventana.
+    d.__espejo = {
+      estado: function () { return parte; },
+      aplica: function (n) { if (n >= 0 && n < total && n !== parte) { muestra(n); d.scrollTop = 0; } }
+    };
     d.addEventListener('tercial:diapositiva', function (evento) {
       muestra(evento.detail && evento.detail.direccion < 0 ? total - 1 : 0);
     });
@@ -259,6 +310,10 @@
     d.__pasos = {
       siguiente: function () { if (vistos >= lista.length) return false; muestra(vistos + 1); return true; },
       anterior: function () { if (vistos <= 0) return false; muestra(vistos - 1); return true; }
+    };
+    d.__espejo = {
+      estado: function () { return vistos; },
+      aplica: function (n) { if (n >= 0 && n <= lista.length) muestra(n); }
     };
     d.addEventListener('tercial:diapositiva', function (evento) {
       muestra(evento.detail && evento.detail.direccion < 0 ? lista.length : 0);
@@ -295,13 +350,17 @@
     return mejor;
   }
 
+  // La tinta y el espejo, en ese orden: el espejo usa la tinta, y los dos escuchan los toques.
   var tintaPedida = false;
   function cargaTinta() {
     if (tintaPedida || !propio || !/leccion\.js/.test(propio)) return;
     tintaPedida = true;
-    var s = document.createElement('script');
-    s.src = propio.replace(/leccion\.js/, 'tinta.js');
-    document.head.appendChild(s);
+    ['tinta.js', 'espejo.js'].forEach(function (nombre) {
+      var s = document.createElement('script');
+      s.async = false;
+      s.src = propio.replace(/leccion\.js/, nombre);
+      document.head.appendChild(s);
+    });
   }
 
   function entrar() {
@@ -310,15 +369,19 @@
     var inicio = laQueSeVe();
     medir();
     raiz.setAttribute('data-proyeccion', '');
-    controles.hidden = false;
+    // En la tele no hay controles: se maneja desde el iPad (o con el teclado). El CSS de la
+    // proyección los muestra aunque lleven hidden, así que se quitan en línea.
+    controles.hidden = modo === 'tele';
+    if (modo === 'tele') controles.style.display = 'none';
     ir(inicio);
     botonCompleta();
-    pantallaCompleta();
+    if (modo !== 'tele') pantallaCompleta();
     cargaTinta();
+    avisa('entra');
   }
 
   function salir() {
-    if (!raiz.hasAttribute('data-proyeccion')) return;
+    if (!raiz.hasAttribute('data-proyeccion') || modo === 'tele') return;
     var vista = diapositivas[actual];
     vista.dispatchEvent(new CustomEvent('tercial:sale'));
     suelta(vista);
@@ -331,6 +394,7 @@
     // Al salir, la liga deja de decir #tele: si se recarga, abre en lectura.
     if (location.hash === '#tele' && history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     if (!vista.hasAttribute('data-solo-proyeccion')) vista.scrollIntoView({ block: 'start' });
+    avisa('sale');
   }
 
   // Algo cambió dentro de la pantalla (un botón, la pregunta del reto): se mide otra vez.
@@ -372,15 +436,56 @@
       case 'ArrowLeft': case 'PageUp': avanza(-1); break;
       case 'Home': ir(0); break;
       case 'End': ir(diapositivas.length - 1); break;
-      case 'Escape': case 'p': case 'P': salir(); break;
+      // La tele no sale de la proyección: se sale desde el iPad.
+      case 'Escape': case 'p': case 'P': if (modo === 'tele') return; salir(); break;
+      case 'f': case 'F': completaDesdeTeclado(); break;
       default: return;
     }
     evento.preventDefault();
   });
 
+  // En la tele, la pantalla completa es la de tele.html, que contiene a la lección.
+  function completaDesdeTeclado() {
+    if (modo !== 'tele') { pantallaCompleta(); return; }
+    try {
+      var arriba = window.parent.document;
+      if (!arriba.fullscreenElement && arriba.documentElement.requestFullscreen) {
+        arriba.documentElement.requestFullscreen().catch(function () {});
+      }
+    } catch (e) { /* sin acceso a la página de la tele: no pasa nada */ }
+  }
+
   Array.prototype.forEach.call(document.querySelectorAll('[data-proyectar]'), function (boton) {
     boton.addEventListener('click', entrar);
   });
+
+  // Lo que usa el espejo (espejo.js).
+  window.TercialProyeccion = {
+    diapositivas: diapositivas,
+    actual: function () { return actual; },
+    proyectando: function () { return raiz.hasAttribute('data-proyeccion'); },
+    rol: function () { return modo === 'tele' ? 'tele' : 'mando'; },
+    ir: function (n, direccion) { if (raiz.hasAttribute('data-proyeccion')) ir(n, direccion); },
+    escucha: function (f) { oyentes.push(f); },
+    zoom: function (n) { return zooms[n]; },
+    // En la tele: el zoom que el iPad usó en la pantalla n.
+    dictaZoom: function (n, z) {
+      if (modo !== 'tele' || !(z > 0) || dictado[n] === z) return;
+      dictado[n] = z;
+      if (n === actual && raiz.hasAttribute('data-proyeccion')) ajusta(diapositivas[n]);
+    },
+    // En el iPad: 'mando' con la forma de la tele mientras está conectada; null si no.
+    espejo: function (nuevo, forma) {
+      if (modo === 'tele') return;
+      var antes = modo + ':' + aspecto;
+      modo = nuevo === 'mando' ? 'mando' : null;
+      if (forma > 0) aspecto = forma;
+      if (modo) raiz.setAttribute('data-espejo', modo); else raiz.removeAttribute('data-espejo');
+      if (antes === modo + ':' + aspecto || !raiz.hasAttribute('data-proyeccion')) return;
+      medir();
+      ajusta(diapositivas[actual]);
+    }
+  };
 
   if (location.hash === '#tele') {
     window.scrollTo(0, 0);

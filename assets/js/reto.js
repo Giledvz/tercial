@@ -14,6 +14,8 @@
  * Preguntas nuevas cada vez, con los generadores de la práctica (ejercicios-motor.js):
  *   data-reto='{"segundos": 20, "cuantas": 4, "nivel": 2, "generadores": ["signos-suma", "signos-mul"]}'
  *   («conNegativos»: true descarta las operaciones que no llevan ningún negativo).
+ * Con el espejo (la tele en otra ventana), el reto expone __espejo: la tele recibe del iPad las
+ * mismas preguntas y el mismo paso.
  */
 (function () {
   'use strict';
@@ -148,6 +150,19 @@
         if (revelada) { muestra(i, false); return true; }
         if (i > 0) { muestra(i - 1, true); return true; }
         return false;
+      }
+    };
+
+    // El espejo (espejo.js): la tele muestra las mismas preguntas que el iPad, en el mismo paso.
+    // Las preguntas nuevas salen al azar, así que viajan completas.
+    raiz.__espejo = {
+      estado: function () { return { preguntas: preguntas, i: i, revelada: revelada }; },
+      aplica: function (e) {
+        if (!e || !e.preguntas || !e.preguntas.length) return;
+        var misma = JSON.stringify(e.preguntas) === JSON.stringify(preguntas);
+        if (misma && e.i === i && !!e.revelada === revelada) return;
+        preguntas = e.preguntas;
+        muestra(Math.min(e.i || 0, preguntas.length - 1), !!e.revelada);
       }
     };
 

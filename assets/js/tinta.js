@@ -17,6 +17,9 @@
  *
  * leccion.js lo carga al entrar a la proyección. Este archivo no toca leccion.js: sigue la
  * pantalla actual por la clase «es-proyectada» y pone sus botones en los controles.
+ * El espejo (espejo.js) copia la tinta a la otra ventana con window.TercialTinta: cada trazo se
+ * avisa mientras se escribe, y los que llegan de la otra ventana se dibujan igual. La tinta sólo
+ * se dibuja dentro de la pantalla: en el iPad conectado a la tele, lo de abajo son los controles.
  */
 (function () {
   'use strict';
@@ -44,10 +47,16 @@
 
   var tinta = {};                    // pantalla (índice) → trazos { c: 'texto' | 'acento', p: [x, y, grosor, …] }
   var escribiendo = false, color = 'texto', borrador = false;
-  var lienzo = null, ctx = null, barra = null;
+  var lienzo = null, ctx = null, barra = null, recortado = false;
   var actual = -1, marco = null;
   var trazo = null, puntero = null, borrando = null, presion = 0.5, ultimo = -1e9;
   var pregunta = null;
+  // El espejo: quién escucha lo que se escribe aquí, y los trazos que llegan a medias de la otra ventana.
+  var oyentes = [], ajenos = {}, enviados = 0;
+  var serie = Math.random().toString(36).slice(2, 7), cuenta = 0;
+  function avisa(m) {
+    oyentes.forEach(function (f) { try { f(m); } catch (e) { /* un oyente roto no detiene la tinta */ } });
+  }
 
   // ---------- Dónde está el contenido ----------
 
@@ -94,10 +103,29 @@
   function dimensiona() {
     var r = window.devicePixelRatio || 1, w = window.innerWidth, h = window.innerHeight;
     var ancho = Math.round(w * r), alto = Math.round(h * r);
-    if (lienzo.width !== ancho) lienzo.width = ancho;
-    if (lienzo.height !== alto) lienzo.height = alto;
+    // Cambiar el tamaño del lienzo lo deja como nuevo, sin el recorte de antes.
+    if (lienzo.width !== ancho || lienzo.height !== alto) { lienzo.width = ancho; lienzo.height = alto; recortado = false; }
+    if (recortado) { ctx.restore(); recortado = false; }
     ctx.setTransform(ancho / w, 0, 0, alto / h, 0, 0);
     ctx.clearRect(0, 0, w, h);
+  }
+
+  // La tinta sólo se ve dentro de la pantalla: en el iPad conectado a la tele, abajo van los controles.
+  function recorta() {
+    var d = diapositivas[actual];
+    if (!d) return;
+    var b = d.getBoundingClientRect();
+    ctx.save();
+    recortado = true;
+    ctx.beginPath();
+    ctx.rect(b.left, b.top, b.width, b.height);
+    ctx.clip();
+  }
+  function dentro(e) {
+    var d = diapositivas[actual];
+    if (!d) return false;
+    var b = d.getBoundingClientRect();
+    return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom;
   }
 
   // Los colores salen de la página (cambian con el tema y con el nivel): se piden al dibujar.
@@ -154,8 +182,21 @@
     dimensiona();
     marco = mide();
     if (!marco) return;
+    recorta();
     (tinta[actual] || []).forEach(dibuja);
+    Object.keys(ajenos).forEach(function (id) { if (ajenos[id].n === actual) dibuja(ajenos[id]); });
     if (trazo) dibuja(trazo);
+  }
+
+  // Los tramos que faltan de un trazo que creció de k a n puntos: los mismos que dibuja agrega()
+  // al escribir, para que la tele lo vea crecer igual que el iPad.
+  function dibujaDesde(t, k) {
+    var p = t.p, n = p.length / 3;
+    estilo(t.c);
+    for (var c = k + 1; c <= n; c++) {
+      if (c === 1) punto(p);
+      else tramo(p, c === 2 ? 0 : c - 2, c === 2 ? Infinity : c);
+    }
   }
 
   // ---------- Escribir ----------
@@ -188,16 +229,27 @@
   function empieza(e) {
     marco = mide();
     if (!marco) return;
-    trazo = { c: color, p: [] };
+    trazo = { c: color, p: [], id: serie + '-' + (++cuenta) };
+    enviados = 0;
     puntero = e.pointerId;
     agrega(e);
+    envia();
+  }
+
+  // Lo nuevo del trazo, para el espejo.
+  function envia() {
+    if (!trazo || trazo.p.length <= enviados) return;
+    avisa({ tipo: 'trazo', n: actual, id: trazo.id, c: trazo.c, p: trazo.p.slice(enviados) });
+    enviados = trazo.p.length;
   }
 
   function termina() {
     if (!trazo) return;
     var p = trazo.p, n = p.length / 3;
     if (n >= 2 && marco) { estilo(trazo.c); tramo(p, n - 1, n); }
-    if (n) (tinta[actual] = tinta[actual] || []).push(trazo);
+    envia();
+    avisa({ tipo: 'fin', n: actual, id: trazo.id });
+    if (n) (tinta[actual] = tinta[actual] || []).push({ c: trazo.c, p: p });
     trazo = null;
     puntero = null;
     ultimo = performance.now();
@@ -230,6 +282,7 @@
     var quedan = lista.filter(function (t) { return !toca(t, x, y); });
     if (quedan.length === lista.length) return;
     tinta[actual] = quedan;
+    avisa({ tipo: 'tinta', n: actual, trazos: quedan });
     pinta();
     guarda();
     refresca();
@@ -247,6 +300,7 @@
     }
     sinPregunta();
     tinta[actual] = [];
+    avisa({ tipo: 'tinta', n: actual, trazos: [] });
     pinta();
     guarda();
     refresca();
@@ -349,7 +403,7 @@
   }
 
   document.addEventListener('pointerdown', function (e) {
-    if (!activa() || !escribe(e) || enControles(e.target)) return;
+    if (!activa() || !escribe(e) || enControles(e.target) || !dentro(e)) return;
     e.preventDefault();
     e.stopPropagation();
     // Si un trazo quedó abierto (se perdió el «soltar»), se cierra antes de empezar otro.
@@ -365,6 +419,7 @@
       e.preventDefault();
       e.stopPropagation();
       eventos(e).forEach(agrega);
+      envia();
     } else if (e.pointerId === borrando) {
       e.preventDefault();
       e.stopPropagation();
@@ -427,7 +482,7 @@
   // leccion.js cambia de pantalla con la clase «es-proyectada» y vuelve a medir quitando
   // «es-larga»: las dos cosas llegan aquí, ya acomodadas.
   var observador = new MutationObserver(sincroniza);
-  observador.observe(raiz, { attributes: true, attributeFilter: ['data-proyeccion', 'data-theme'] });
+  observador.observe(raiz, { attributes: true, attributeFilter: ['data-proyeccion', 'data-theme', 'data-espejo'] });
   diapositivas.forEach(function (d) { observador.observe(d, { attributes: true, attributeFilter: ['class'] }); });
 
   // Una pantalla larga se desplaza: la tinta va con ella.
@@ -435,6 +490,39 @@
     if (e.target === diapositivas[actual]) pinta();
   }, true);
   window.addEventListener('resize', function () { if (lienzo) pinta(); });
+
+  // ---------- Lo que llega de la otra ventana (espejo.js) ----------
+
+  function recibe(m) {
+    if (!m) return;
+    if (m.tipo === 'trazo' && m.id && m.p && m.p.length % 3 === 0) {
+      var t = ajenos[m.id] || (ajenos[m.id] = { n: m.n, c: m.c, p: [] });
+      var antes = t.p.length / 3;
+      Array.prototype.push.apply(t.p, m.p);
+      if (t.n === actual && lienzo && (marco = mide())) dibujaDesde(t, antes);
+    } else if (m.tipo === 'fin' && ajenos[m.id]) {
+      var f = ajenos[m.id], n = f.p.length / 3;
+      delete ajenos[m.id];
+      if (f.n === actual && n >= 2 && lienzo && (marco = mide())) { estilo(f.c); tramo(f.p, n - 1, n); }
+      if (n) (tinta[f.n] = tinta[f.n] || []).push({ c: f.c, p: f.p });
+      guarda();
+      refresca();
+    } else if (m.tipo === 'tinta' && m.n >= 0) {
+      tinta[m.n] = m.trazos || [];
+      if (m.n === actual) pinta();
+      guarda();
+      refresca();
+    }
+  }
+
+  window.TercialTinta = {
+    escucha: function (f) { oyentes.push(f); },
+    estado: function () { return tinta; },
+    // Toda la tinta de la otra ventana, al conectarse.
+    pon: function (t) { tinta = t || {}; ajenos = {}; pinta(); guarda(); refresca(); },
+    recibe: recibe,
+    repinta: function () { if (lienzo) pinta(); }
+  };
 
   carga();
   sincroniza();

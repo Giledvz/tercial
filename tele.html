@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<title>Tele · Tercial</title>
+<meta name="description" content="La pantalla de la tele: muestra, sin franjas, la lección que se proyecta en el iPad.">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<style>
+  /* La tele: se mide en u, como la proyección (1 % del ancho de un 16:9 que cabe en la ventana). */
+  html {
+    --u: min(1vw, 1.78vh);
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-bg-page);
+  }
+
+  .tele-espera {
+    display: grid;
+    place-content: center;
+    gap: calc(var(--u) * 1.6);
+    height: 100%;
+    padding: calc(var(--u) * 6);
+    box-sizing: border-box;
+    cursor: default;
+  }
+
+  .tele-espera > * { margin: 0; max-width: calc(var(--u) * 64); }
+
+  .tele-espera__marca {
+    color: var(--color-accent);
+    font-family: var(--font-family-mono);
+    font-size: calc(var(--u) * 1.3);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+
+  .tele-espera__titulo {
+    color: var(--color-text-primary);
+    font-family: var(--font-family-display);
+    font-size: calc(var(--u) * 6);
+    font-weight: var(--font-weight-regular);
+    line-height: 1.05;
+  }
+
+  .tele-espera__texto {
+    color: var(--color-text-secondary);
+    font-size: calc(var(--u) * 2.2);
+    line-height: 1.45;
+  }
+
+  .tele-espera__ayuda {
+    margin-top: calc(var(--u) * 2.4);
+    color: var(--color-text-meta);
+    font-family: var(--font-family-mono);
+    font-size: calc(var(--u) * 1.3);
+  }
+
+  .tele-espera__tecla {
+    padding: 0 .45em;
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+  }
+
+  .tele-leccion {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--color-bg-page);
+  }
+
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="tele-espera" data-espera>
+  <p class="tele-espera__marca">Tercial · Tele</p>
+  <h1 class="tele-espera__titulo">Lista para proyectar</h1>
+  <p class="tele-espera__texto">En el iPad, abre una lección y toca «Proyectar». Aquí aparece completa, sin franjas.</p>
+  <p class="tele-espera__ayuda" data-ayuda hidden>Pantalla completa: la tecla <kbd class="tele-espera__tecla">F</kbd> o un clic aquí.</p>
+</main>
+
+<iframe class="tele-leccion" data-tele title="La lección en la tele" hidden></iframe>
+
+<script>
+  /*
+   * La tele (ver assets/js/espejo.js). Esta ventana se deja abierta en la tele, en pantalla
+   * completa. Cuando el iPad proyecta una lección, ésta la carga en el marco: ahí la lección va
+   * sin controles y llenando la pantalla, y el iPad la mantiene igual a la suya. Al salir en el
+   * iPad, vuelve la espera. Las teclas que llegan aquí (un teclado conectado al iPad) pasan a la
+   * lección; F pide la pantalla completa.
+   */
+  (function () {
+    'use strict';
+
+    var raiz = document.documentElement;
+    var marco = document.querySelector('[data-tele]');
+    var espera = document.querySelector('[data-espera]');
+    var ayuda = document.querySelector('[data-ayuda]');
+    var ruta = null;
+
+    function completa() {
+      if (document.fullscreenElement || !raiz.requestFullscreen) return;
+      raiz.requestFullscreen().catch(function () {});
+    }
+    function muestra(leccion) {
+      marco.hidden = !leccion;
+      espera.hidden = !!leccion;
+    }
+    function ayudaCompleta() {
+      ayuda.hidden = !raiz.requestFullscreen || !!document.fullscreenElement;
+    }
+
+    if (typeof BroadcastChannel !== 'function') {
+      espera.querySelector('.tele-espera__texto').textContent =
+        'Este navegador no puede conectarse con el iPad. Usa Safari actualizado.';
+      return;
+    }
+
+    var canal = new BroadcastChannel('tercial-espejo');
+    canal.onmessage = function (e) {
+      var m = e.data || {};
+      if (m.tipo === 'leccion' && typeof m.url === 'string' && /^\/[^\/]/.test(m.url)) {
+        if (m.ruta !== ruta) { ruta = m.ruta; marco.src = m.url; }
+        muestra(true);
+      } else if (m.tipo === 'sale' && m.ruta === ruta) {
+        muestra(false);
+      }
+    };
+    // Al abrir la tele, el iPad que ya esté proyectando contesta con su lección.
+    canal.postMessage({ tipo: 'tele-hola' });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'f' || e.key === 'F') { completa(); e.preventDefault(); return; }
+      if (marco.hidden) return;
+      try {
+        var w = marco.contentWindow;
+        var copia = new w.KeyboardEvent('keydown', { key: e.key, bubbles: true, cancelable: true });
+        w.document.dispatchEvent(copia);
+        if (copia.defaultPrevented) e.preventDefault();
+      } catch (error) { /* la lección todavía no termina de cargar */ }
+    });
+    espera.addEventListener('click', completa);
+    document.addEventListener('fullscreenchange', ayudaCompleta);
+    ayudaCompleta();
+  })();
+</script>
+</body>
+</html>
