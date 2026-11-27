@@ -86,6 +86,12 @@
     if (root.getAttribute('data-theme') !== resolve(ClasesTheme.get())) apply();
   });
 
+  /* Si otra ventana del sitio cambia el tema (por ejemplo, la lección que se
+     proyecta y otra pestaña abierta), seguirla: el navegador avisa con 'storage'. */
+  window.addEventListener('storage', (e) => {
+    if (e.key === KEY) apply();
+  });
+
   apply();
   window.ClasesTheme = ClasesTheme;
 })();

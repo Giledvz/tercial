@@ -60,12 +60,27 @@
       '<button class="proyeccion-controles__boton" type="button" data-proyeccion-anterior aria-label="Pantalla anterior">←</button>' +
       '<button class="proyeccion-controles__boton" type="button" data-proyeccion-siguiente aria-label="Pantalla siguiente">→</button>' +
       '<button class="proyeccion-controles__salir" type="button" data-proyeccion-completa hidden>Pantalla completa</button>' +
+      '<button class="proyeccion-controles__salir" type="button" data-proyeccion-tema hidden></button>' +
       '<button class="proyeccion-controles__salir" type="button" data-proyeccion-salir>Salir</button>';
     document.body.appendChild(controles);
     controles.querySelector('[data-proyeccion-anterior]').addEventListener('click', function () { avanza(-1); });
     controles.querySelector('[data-proyeccion-siguiente]').addEventListener('click', function () { avanza(1); });
     controles.querySelector('[data-proyeccion-salir]').addEventListener('click', salir);
     controles.querySelector('[data-proyeccion-completa]').addEventListener('click', pantallaCompleta);
+    // Modo claro u oscuro, según la luz del salón. theme.js lo guarda en este aparato (se queda
+    // también para leer la lección) y avisa a las otras ventanas abiertas del sitio.
+    var tema = controles.querySelector('[data-proyeccion-tema]');
+    if (window.ClasesTheme) {
+      var rotulaTema = function () {
+        tema.textContent = window.ClasesTheme.applied() === 'dark' ? 'Modo claro' : 'Modo oscuro';
+      };
+      rotulaTema();
+      tema.hidden = false;
+      tema.addEventListener('click', function () {
+        window.ClasesTheme.set(window.ClasesTheme.applied() === 'dark' ? 'light' : 'dark');
+      });
+      window.addEventListener('tercial:themechange', rotulaTema);
+    }
   }
 
   // La pantalla completa es un extra: si el navegador no la da o la quita, la proyección sigue.
