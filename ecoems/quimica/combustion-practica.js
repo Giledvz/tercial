@@ -27,7 +27,7 @@
       'A la derecha hay 2 + 2 = 4 oxígenos: hacen falta 2 moléculas de O₂.'],
     ['com-07', 'Completa: C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → __CO<sub>2</sub> + 4H<sub>2</sub>O', ['1', '*3', '5'],
       '¿Cuántos carbonos tiene el propano?',
-      'El propano tiene 3 carbonos: se forman 3 CO₂. Con 4 H₂O, los oxígenos dan 6 + 4 = 10 = 5 O₂.'],
+      'El propano tiene 3 carbonos: se forman 3 CO₂. Con 4 H₂O, a la derecha hay 6 + 4 = 10 oxígenos: 5 O₂.'],
     ['com-08', 'Una flama azul de mechero indica que…', ['falta oxígeno', '*hay oxígeno suficiente', 'el gas es otro'],
       'Con la entrada de aire abierta, ¿qué color da el mechero?',
       'La flama azul es la de una combustión completa: el gas se mezcla con suficiente aire antes de arder.'],

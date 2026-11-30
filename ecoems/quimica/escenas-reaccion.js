@@ -654,7 +654,7 @@ function reacomodo(svg) {
    cambia. */
 const SUSTANCIAS = {
   gastrico: { ph: 1.5, nombre: 'Jugo gástrico', texto: 'Muy ácido: tiene ácido clorhídrico, que ayuda a digerir. El tornasol azul se pone rojo.' },
-  limon: { ph: 2.2, nombre: 'Jugo de limón', texto: 'Ácido: el ácido cítrico le da su sabor agrio. El tornasol azul se pone rojo.' },
+  limon: { ph: 2, nombre: 'Jugo de limón', texto: 'Ácido: el ácido cítrico le da su sabor agrio. El tornasol azul se pone rojo.' },
   vinagre: { ph: 2.9, nombre: 'Vinagre', texto: 'Ácido: tiene ácido acético, un ácido débil. El tornasol azul se pone rojo.' },
   cafe: { ph: 5.0, nombre: 'Café', texto: 'Ligeramente ácido. El tornasol casi no cambia: hace falta un indicador más fino.' },
   leche: { ph: 6.7, nombre: 'Leche', texto: 'Casi neutra, apenas ácida. Ningún papel tornasol cambia.' },

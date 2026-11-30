@@ -18,15 +18,15 @@
   ];
 
   var ROWS = [
-    { id: 'a', z: 42, a: 82, p: 42, n: 40, e: 43, carga: -1, pide: ['z', 'a', 'carga'],
+    { id: 'a', z: 53, a: 127, p: 53, n: 74, e: 54, carga: -1, pide: ['z', 'a', 'carga'],
       pista: { z: 'Z siempre es igual al número de protones.', a: 'A suma las partículas del núcleo: protones + neutrones.', carga: 'carga = p⁺ − e⁻. Compara cuántos protones y cuántos electrones hay.' },
-      porque: 'Z = p⁺ = 42; A = 42 + 40 = 82; carga = 42 − 43 = 1−. Con Z = 42, es el molibdeno (Mo).' },
-    { id: 'b', z: 16, a: 31, p: 16, n: 15, e: 13, carga: 3, pide: ['z', 'p', 'e'],
+      porque: 'Z = p⁺ = 53; A = 53 + 74 = 127; carga = 53 − 54 = 1−. Con Z = 53, es el yodo (I): el ion yoduro.' },
+    { id: 'b', z: 26, a: 56, p: 26, n: 30, e: 23, carga: 3, pide: ['z', 'p', 'e'],
       pista: { z: 'Primero obtén los protones; Z es el mismo número.', p: 'Los protones son las partículas del núcleo que no son neutrones: p⁺ = A − n⁰.', e: 'Una carga 3+ significa que perdió 3 electrones: e⁻ = p⁺ − 3.' },
-      porque: 'p⁺ = A − n⁰ = 31 − 15 = 16, y Z = 16; con carga 3+, e⁻ = 16 − 3 = 13. Con Z = 16, es el azufre (S).' },
-    { id: 'c', z: 47, a: 95, p: 47, n: 48, e: 49, carga: -2, pide: ['z', 'a', 'carga'],
+      porque: 'p⁺ = A − n⁰ = 56 − 30 = 26, y Z = 26; con carga 3+, e⁻ = 26 − 3 = 23. Con Z = 26, es el hierro (Fe): el ion Fe³⁺.' },
+    { id: 'c', z: 34, a: 80, p: 34, n: 46, e: 36, carga: -2, pide: ['z', 'a', 'carga'],
       pista: { z: 'Z siempre es igual al número de protones.', a: 'A = p⁺ + n⁰.', carga: 'carga = p⁺ − e⁻: resta los electrones a los protones.' },
-      porque: 'Z = 47; A = 47 + 48 = 95; carga = 47 − 49 = 2−. Con Z = 47, es la plata (Ag).' },
+      porque: 'Z = 34; A = 34 + 46 = 80; carga = 34 − 36 = 2−. Con Z = 34, es el selenio (Se): el ion seleniuro.' },
     { id: 'd', z: 16, a: 34, p: 16, n: 18, e: 18, carga: -2, pide: ['a', 'p', 'e'],
       pista: { a: 'Toma los protones (iguales a Z) y súmales los neutrones.', p: 'Los protones son iguales a Z.', e: 'Una carga 2− significa que ganó 2 electrones: e⁻ = p⁺ + 2.' },
       porque: 'p⁺ = Z = 16; A = 16 + 18 = 34; con carga 2−, e⁻ = 16 + 2 = 18. Es el ion sulfuro, del azufre (S).' },
@@ -36,18 +36,18 @@
     { id: 'f', z: 38, a: 88, p: 38, n: 50, e: 36, carga: 2, pide: ['z', 'a', 'e'],
       pista: { z: 'Z siempre es igual al número de protones.', a: 'A = p⁺ + n⁰.', e: 'Una carga 2+ significa que perdió 2 electrones: e⁻ = p⁺ − 2.' },
       porque: 'Z = 38; A = 38 + 50 = 88; con carga 2+, e⁻ = 38 − 2 = 36. Con Z = 38, es el estroncio (Sr).' },
-    { id: 'g', z: 14, a: 28, p: 14, n: 14, e: 18, carga: -4, pide: ['p', 'n', 'carga'],
+    { id: 'g', z: 29, a: 63, p: 29, n: 34, e: 28, carga: 1, pide: ['p', 'n', 'carga'],
       pista: { p: 'Los protones son iguales a Z.', n: 'n⁰ = A − Z.', carga: 'carga = p⁺ − e⁻: resta los electrones a los protones.' },
-      porque: 'p⁺ = Z = 14; n⁰ = 28 − 14 = 14; carga = 14 − 18 = 4−. Con Z = 14, es el silicio (Si).' },
+      porque: 'p⁺ = Z = 29; n⁰ = 63 − 29 = 34; carga = 29 − 28 = 1+. Con Z = 29, es el cobre (Cu): el ion Cu⁺.' },
     { id: 'h', z: 15, a: 31, p: 15, n: 16, e: 18, carga: -3, pide: ['z', 'p', 'e'],
       pista: { z: 'Obtén los protones con p⁺ = A − n⁰; Z es el mismo número.', p: 'p⁺ = A − n⁰.', e: 'Una carga 3− significa que ganó 3 electrones: e⁻ = p⁺ + 3.' },
       porque: 'p⁺ = 31 − 16 = 15, y Z = 15; con carga 3−, e⁻ = 15 + 3 = 18. Con Z = 15, es el fósforo (P).' },
     { id: 'i', z: 49, a: 115, p: 49, n: 66, e: 49, carga: 0, pide: ['a', 'p', 'carga'],
       pista: { a: 'A = p⁺ + n⁰, y los protones son iguales a Z.', p: 'Los protones son iguales a Z.', carga: 'carga = p⁺ − e⁻: compara protones y electrones.' },
       porque: 'p⁺ = Z = 49; A = 49 + 66 = 115; carga = 49 − 49 = 0: es un átomo neutro. Con Z = 49, es el indio (In).' },
-    { id: 'j', z: 35, a: 80, p: 35, n: 45, e: 28, carga: 7, pide: ['p', 'n', 'e'],
-      pista: { p: 'Los protones son iguales a Z.', n: 'n⁰ = A − Z.', e: 'Una carga 7+ significa que perdió 7 electrones: e⁻ = p⁺ − 7.' },
-      porque: 'p⁺ = Z = 35; n⁰ = 80 − 35 = 45; con carga 7+, e⁻ = 35 − 7 = 28. Con Z = 35, es el bromo (Br).' }
+    { id: 'j', z: 82, a: 208, p: 82, n: 126, e: 80, carga: 2, pide: ['p', 'n', 'e'],
+      pista: { p: 'Los protones son iguales a Z.', n: 'n⁰ = A − Z.', e: 'Una carga 2+ significa que perdió 2 electrones: e⁻ = p⁺ − 2.' },
+      porque: 'p⁺ = Z = 82; n⁰ = 208 − 82 = 126; con carga 2+, e⁻ = 82 − 2 = 80. Con Z = 82, es el plomo (Pb): el ion Pb²⁺.' }
   ];
 
   function chargeLabel(value) {
