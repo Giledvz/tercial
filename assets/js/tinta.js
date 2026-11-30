@@ -8,8 +8,16 @@
  * Con la tinta prendida aparecen sus herramientas:
  *   - tres colores: el del texto, el acento de la página y rojo para lo muy importante (Gil,
  *     2026-11-23);
- *   - el «Borrador», que quita un trazo completo al tocarlo;
- *   - «Borrar todo», que pide un segundo toque para no borrar por accidente.
+ *   - el «Resaltador», amarillo y transparente, que marca encima del texto sin taparlo;
+ *   - el «Borrador», que quita un trazo completo al tocarlo. Mientras está prendido aparece
+ *     «Borrar todo», que pide un segundo toque para no borrar por accidente;
+ *   - «Apuntes», cuando ya hay algo escrito: arma un PDF con las pantallas donde se escribió,
+ *     con su tinta, para compartirlo (apuntes.js, que se carga al oprimirlo).
+ * Lo demás va sin botones, como en Goodnotes, Notability o Procreate (Gil, 2026-11-30):
+ *   - un toque con dos dedos deshace lo último y uno con tres lo rehace (⌘Z y ⇧⌘Z en la compu);
+ *   - un trazo más o menos recto se endereza si el lápiz se queda quieto un momento antes de
+ *     levantarse. Mientras no se levante, la punta de la recta sigue al lápiz, y cerca de lo
+ *     horizontal o de lo vertical se acomoda sola. Las letras no se enderezan: son cortas.
  * Cada pantalla guarda su tinta: al regresar a ella, ahí sigue. La tinta se mide en unidades de
  * la tele (--u), desde la esquina de arriba a la izquierda del contenido, así que se queda sobre
  * lo que se escribió aunque la ventana cambie de tamaño, la pantalla se ajuste o se desplace.
@@ -41,16 +49,23 @@
   }
 
   var GROSOR = 0.34;                 // en u, con la presión de en medio
+  var RESALTADOR = 2.1;              // ancho del resaltador, en u: el de un renglón de la tele
   var BORRADOR = 1.1;                // radio del borrador, en u
+  var QUIETO = 450;                  // ms con el lápiz quieto para que un trazo recto se enderece
+  var RECTA_MIN = 4;                 // largo mínimo, en u, para enderezarse: las letras no llegan
   var VIGENCIA = 6 * 60 * 60 * 1000; // lo guardado vale seis horas: la siguiente clase empieza limpia
   var CLAVE = 'tercial:tinta:' + location.pathname;
 
-  var tinta = {};                    // pantalla (índice) → trazos { c: 'texto' | 'acento', p: [x, y, grosor, …] }
-  var escribiendo = false, color = 'texto', borrador = false;
-  var lienzo = null, ctx = null, barra = null, recortado = false;
+  // pantalla (índice) → trazos { c: 'texto' | 'acento' | 'roja' | 'resaltador', p: [x, y, grosor, …] }
+  var tinta = {};
+  var escribiendo = false, color = 'texto', borrador = false, resaltando = false;
+  var lienzo = null, ctx = null, fondo = null, ctxR = null, barra = null, recortado = false;
   var actual = -1, marco = null;
   var trazo = null, puntero = null, borrando = null, presion = 0.5, ultimo = -1e9;
-  var pregunta = null;
+  var quieto = null, ancla = null;   // el reloj del lápiz quieto y dónde empezó a contar
+  var pregunta = null, aviso = null;
+  // Lo que se puede deshacer y rehacer, por pantalla: cómo estaba su tinta antes de cada cambio.
+  var atras = {}, adelante = {}, anotado = false;
   // El espejo: quién escucha lo que se escribe aquí, y los trazos que llegan a medias de la otra ventana.
   var oyentes = [], ajenos = {}, enviados = 0;
   var serie = Math.random().toString(36).slice(2, 7), cuenta = 0;
@@ -89,25 +104,37 @@
     return { x: caja.left + parseFloat(cs.paddingLeft), y: arriba, k: u * zoom };
   }
 
-  // ---------- El lienzo ----------
+  // ---------- Los lienzos ----------
+  // Dos: el del resaltador, abajo, que se mezcla con la pantalla (tinta.css), y el de la pluma, encima.
 
   function prepara() {
     if (lienzo) return;
+    fondo = document.createElement('canvas');
+    fondo.className = 'tinta-lienzo tinta-lienzo--resaltador';
+    fondo.setAttribute('aria-hidden', 'true');
     lienzo = document.createElement('canvas');
     lienzo.className = 'tinta-lienzo';
     lienzo.setAttribute('aria-hidden', 'true');
+    // La pluma va primero en el documento (es la que buscan las pruebas y el espejo); el
+    // resaltador queda debajo por su z-index, no por el orden.
     document.body.appendChild(lienzo);
+    document.body.appendChild(fondo);
+    ctxR = fondo.getContext('2d');
     ctx = lienzo.getContext('2d');
   }
 
   function dimensiona() {
     var r = window.devicePixelRatio || 1, w = window.innerWidth, h = window.innerHeight;
     var ancho = Math.round(w * r), alto = Math.round(h * r);
-    // Cambiar el tamaño del lienzo lo deja como nuevo, sin el recorte de antes.
-    if (lienzo.width !== ancho || lienzo.height !== alto) { lienzo.width = ancho; lienzo.height = alto; recortado = false; }
-    if (recortado) { ctx.restore(); recortado = false; }
-    ctx.setTransform(ancho / w, 0, 0, alto / h, 0, 0);
-    ctx.clearRect(0, 0, w, h);
+    if (recortado) { ctx.restore(); ctxR.restore(); recortado = false; }
+    // Cambiar el tamaño de un lienzo lo deja como nuevo.
+    [lienzo, fondo].forEach(function (c) {
+      if (c.width !== ancho || c.height !== alto) { c.width = ancho; c.height = alto; }
+    });
+    [ctx, ctxR].forEach(function (g) {
+      g.setTransform(ancho / w, 0, 0, alto / h, 0, 0);
+      g.clearRect(0, 0, w, h);
+    });
   }
 
   // La tinta sólo se ve dentro de la pantalla: en el iPad conectado a la tele, abajo van los controles.
@@ -115,11 +142,13 @@
     var d = diapositivas[actual];
     if (!d) return;
     var b = d.getBoundingClientRect();
-    ctx.save();
+    [ctx, ctxR].forEach(function (g) {
+      g.save();
+      g.beginPath();
+      g.rect(b.left, b.top, b.width, b.height);
+      g.clip();
+    });
     recortado = true;
-    ctx.beginPath();
-    ctx.rect(b.left, b.top, b.width, b.height);
-    ctx.clip();
   }
   function dentro(e) {
     var d = diapositivas[actual];
@@ -129,11 +158,11 @@
   }
 
   // Los colores salen de la página (cambian con el tema y con el nivel): se piden al dibujar.
+  var TOKEN = { acento: '--color-accent', roja: '--tinta-roja', resaltador: '--tinta-resaltador', texto: '--color-text-primary' };
+  var RESPALDO = { acento: '#c2410c', roja: '#d0172f', resaltador: '#ffd23f', texto: '#1f1a16' };
   function tono(c) {
     var d = diapositivas[actual] || raiz, cs = getComputedStyle(d);
-    var token = c === 'acento' ? '--color-accent' : c === 'roja' ? '--tinta-roja' : '--color-text-primary';
-    var v = cs.getPropertyValue(token).trim();
-    return v || (c === 'acento' ? '#c2410c' : c === 'roja' ? '#d0172f' : '#1f1a16');
+    return cs.getPropertyValue(TOKEN[c] || TOKEN.texto).trim() || RESPALDO[c] || RESPALDO.texto;
   }
   function estilo(c) {
     ctx.strokeStyle = ctx.fillStyle = tono(c);
@@ -169,7 +198,25 @@
     ctx.arc(X(p, 0), Y(p, 0), G(p, 0) / 2, 0, 2 * Math.PI);
     ctx.fill();
   }
+  // El resaltador es de un solo ancho y transparente: se dibuja entero, de un trazo, para que sus
+  // tramos no se encimen y se vean más oscuros en las uniones. Su punta es plana, como la de un plumón.
+  function resaltado(t) {
+    var p = t.p, n = p.length / 3;
+    if (n < 2) return;
+    ctxR.strokeStyle = tono('resaltador');
+    ctxR.lineWidth = G(p, 0);
+    ctxR.lineCap = 'butt';
+    ctxR.lineJoin = 'round';
+    ctxR.beginPath();
+    ctxR.moveTo(X(p, 0), Y(p, 0));
+    for (var i = 1; i < n - 1; i++) {
+      ctxR.quadraticCurveTo(X(p, i), Y(p, i), (X(p, i) + X(p, i + 1)) / 2, (Y(p, i) + Y(p, i + 1)) / 2);
+    }
+    ctxR.lineTo(X(p, n - 1), Y(p, n - 1));
+    ctxR.stroke();
+  }
   function dibuja(t) {
+    if (t.c === 'resaltador') { resaltado(t); return; }
     var p = t.p, n = p.length / 3;
     if (!n) return;
     estilo(t.c);
@@ -212,6 +259,7 @@
   function agrega(e) {
     var p = trazo.p, n = p.length / 3;
     var x = (e.clientX - marco.x) / marco.k, y = (e.clientY - marco.y) / marco.k;
+    if (trazo.recta) { estira(x, y); return; }
     if (n) {
       var dx = (x - p[3 * n - 3]) * marco.k, dy = (y - p[3 * n - 2]) * marco.k;
       if (dx * dx + dy * dy < 0.8) return;   // menos de un pixel: no aporta
@@ -219,7 +267,10 @@
     } else {
       presion = presionDe(e);
     }
-    p.push(redondea(x), redondea(y), redondea(GROSOR * (0.4 + 1.2 * Math.min(1, presion))));
+    var g = trazo.c === 'resaltador' ? RESALTADOR : GROSOR * (0.4 + 1.2 * Math.min(1, presion));
+    p.push(redondea(x), redondea(y), redondea(g));
+    vigila(x, y);
+    if (trazo.c === 'resaltador') { pinta(); return; }
     n = p.length / 3;
     estilo(trazo.c);
     if (n === 1) punto(p);
@@ -229,32 +280,96 @@
   function empieza(e) {
     marco = mide();
     if (!marco) return;
-    trazo = { c: color, p: [], id: serie + '-' + (++cuenta) };
+    trazo = { c: resaltando ? 'resaltador' : color, p: [], id: serie + '-' + (++cuenta) };
     enviados = 0;
+    ancla = null;
     puntero = e.pointerId;
     agrega(e);
     envia();
   }
 
-  // Lo nuevo del trazo, para el espejo.
+  // Lo nuevo del trazo, para el espejo. Una recta se manda entera cada vez (r: 1): son dos puntos.
   function envia() {
-    if (!trazo || trazo.p.length <= enviados) return;
+    if (!trazo) return;
+    if (trazo.recta) {
+      if (enviados) return;
+      avisa({ tipo: 'trazo', n: actual, id: trazo.id, c: trazo.c, p: trazo.p.slice(), r: 1 });
+      enviados = trazo.p.length;
+      return;
+    }
+    if (trazo.p.length <= enviados) return;
     avisa({ tipo: 'trazo', n: actual, id: trazo.id, c: trazo.c, p: trazo.p.slice(enviados) });
     enviados = trazo.p.length;
   }
 
   function termina() {
     if (!trazo) return;
-    var p = trazo.p, n = p.length / 3;
-    if (n >= 2 && marco) { estilo(trazo.c); tramo(p, n - 1, n); }
+    clearTimeout(quieto);
+    quieto = null;
+    var p = trazo.p, n = p.length / 3, plano = trazo.recta || trazo.c === 'resaltador';
+    if (!plano && n >= 2 && marco) { estilo(trazo.c); tramo(p, n - 1, n); }
     envia();
     avisa({ tipo: 'fin', n: actual, id: trazo.id });
-    if (n) (tinta[actual] = tinta[actual] || []).push({ c: trazo.c, p: p });
+    // Un toque del resaltador no deja nada: le hace falta largo.
+    var sirve = trazo.c === 'resaltador' ? n >= 2 : n >= 1;
+    if (sirve) {
+      anota(actual);
+      (tinta[actual] = tinta[actual] || []).push({ c: trazo.c, p: p });
+    }
     trazo = null;
     puntero = null;
     ultimo = performance.now();
+    if (plano || !sirve) pinta();
     guarda();
     refresca();
+  }
+
+  // ---------- La recta: dibujar y dejar el lápiz quieto ----------
+
+  // Cada vez que el lápiz se mueve de verdad (un cuarto de u), el reloj vuelve a empezar.
+  function vigila(x, y) {
+    if (ancla && Math.abs(x - ancla.x) < 0.25 && Math.abs(y - ancla.y) < 0.25) return;
+    ancla = { x: x, y: y };
+    clearTimeout(quieto);
+    quieto = setTimeout(endereza, QUIETO);
+  }
+
+  // El trazo se vuelve recta si es largo y casi recto: ningún punto se aleja de la línea entre sus
+  // extremos más de un octavo de su largo. Una curva o una letra se quedan como están.
+  function endereza() {
+    quieto = null;
+    if (!trazo || trazo.recta || !marco) return;
+    var p = trazo.p, n = p.length / 3;
+    if (n < 2) return;
+    var x0 = p[0], y0 = p[1], x1 = p[3 * n - 3], y1 = p[3 * n - 2];
+    var largo = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0));
+    if (largo < RECTA_MIN) return;
+    var desvio = 0, suma = 0;
+    for (var i = 0; i < n; i++) {
+      var xi = p[3 * i], yi = p[3 * i + 1];
+      desvio = Math.max(desvio, Math.abs((x1 - x0) * (y0 - yi) - (x0 - xi) * (y1 - y0)) / largo);
+      suma += p[3 * i + 2];
+    }
+    if (desvio > Math.max(0.4, largo / 8)) return;
+    var g = redondea(trazo.c === 'resaltador' ? RESALTADOR : suma / n);
+    trazo.recta = { x0: x0, y0: y0, g: g };
+    estira(x1, y1);
+    envia();
+  }
+
+  // La punta de la recta sigue al lápiz. A menos de 4° de lo horizontal o de lo vertical, se acomoda.
+  function estira(x, y) {
+    var r = trazo.recta, dx = x - r.x0, dy = y - r.y0;
+    var angulo = Math.atan2(dy, dx), cuarto = Math.PI / 2;
+    var cerca = Math.round(angulo / cuarto) * cuarto;
+    if (Math.abs(angulo - cerca) < 4 * Math.PI / 180) {
+      var l = Math.sqrt(dx * dx + dy * dy);
+      dx = l * Math.cos(cerca);
+      dy = l * Math.sin(cerca);
+    }
+    trazo.p = [r.x0, r.y0, r.g, redondea(r.x0 + dx), redondea(r.y0 + dy), r.g];
+    enviados = 0;
+    pinta();
   }
 
   // ---------- Borrar ----------
@@ -281,6 +396,8 @@
     var x = (e.clientX - marco.x) / marco.k, y = (e.clientY - marco.y) / marco.k;
     var quedan = lista.filter(function (t) { return !toca(t, x, y); });
     if (quedan.length === lista.length) return;
+    // Todo lo que se borra de una pasada se deshace de una vez.
+    if (!anotado) { anota(actual); anotado = true; }
     tinta[actual] = quedan;
     avisa({ tipo: 'tinta', n: actual, trazos: quedan });
     pinta();
@@ -299,6 +416,7 @@
       return;
     }
     sinPregunta();
+    anota(actual);
     tinta[actual] = [];
     avisa({ tipo: 'tinta', n: actual, trazos: [] });
     pinta();
@@ -314,14 +432,105 @@
     boton.classList.remove('es-pregunta');
   }
 
+  // ---------- Deshacer y rehacer ----------
+
+  // Antes de cambiar la tinta de una pantalla se guarda cómo estaba. Lo nuevo cancela lo rehacible.
+  function anota(n) {
+    (atras[n] = atras[n] || []).push((tinta[n] || []).slice());
+    if (atras[n].length > 200) atras[n].shift();
+    adelante[n] = [];
+  }
+  function regresa(de, a, texto, vacio) {
+    var pila = de[actual];
+    if (actual < 0 || trazo || !pila || !pila.length) { avisoBreve(vacio); return; }
+    (a[actual] = a[actual] || []).push((tinta[actual] || []).slice());
+    tinta[actual] = pila.pop();
+    avisa({ tipo: 'tinta', n: actual, trazos: tinta[actual] });
+    sinPregunta();
+    pinta();
+    guarda();
+    refresca();
+    avisoBreve(texto);
+  }
+  function deshace() { regresa(atras, adelante, 'Deshacer', 'Nada que deshacer'); }
+  function rehace() { regresa(adelante, atras, 'Rehacer', 'Nada que rehacer'); }
+
+  // Un aviso corto arriba, como el de las aplicaciones de notas: dice qué hizo el gesto.
+  function avisoBreve(texto) {
+    if (!aviso) {
+      aviso = document.createElement('p');
+      aviso.className = 'tinta-aviso';
+      aviso.setAttribute('role', 'status');
+      document.body.appendChild(aviso);
+    }
+    aviso.textContent = texto;
+    aviso.classList.add('es-visible');
+    clearTimeout(avisoBreve.espera);
+    avisoBreve.espera = setTimeout(function () { aviso.classList.remove('es-visible'); }, 900);
+  }
+
+  // Un toque con dos dedos deshace y uno con tres rehace. Es un toque: los dedos bajan casi juntos,
+  // no se mueven y suben pronto. No cuenta si el lápiz está escribiendo (es la palma), si un dedo
+  // es ancho (también la palma) ni si empezó en los controles.
+  var dedos = null;
+  function bajanDedos(e) {
+    if (!activa() || enTele()) { dedos = null; return; }
+    var ahora = performance.now();
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i];
+      if (t.touchType === 'stylus') { if (dedos) dedos.malo = true; continue; }
+      if (!dedos) dedos = { t: ahora, vivos: {}, max: 0, malo: !!trazo };
+      if (ahora - dedos.t > 160 || enControles(t.target) || (t.radiusX || 0) > 30) dedos.malo = true;
+      dedos.vivos[t.identifier] = { x: t.clientX, y: t.clientY };
+      dedos.max = Math.max(dedos.max, Object.keys(dedos.vivos).length);
+    }
+    if (dedos && Object.keys(dedos.vivos).length >= 2) e.preventDefault();
+  }
+  function muevenDedos(e) {
+    if (!dedos) return;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var t = e.changedTouches[i], v = dedos.vivos[t.identifier];
+      if (v && Math.abs(t.clientX - v.x) + Math.abs(t.clientY - v.y) > 14) dedos.malo = true;
+    }
+  }
+  function subenDedos(e) {
+    if (!dedos) return;
+    for (var i = 0; i < e.changedTouches.length; i++) delete dedos.vivos[e.changedTouches[i].identifier];
+    if (e.type === 'touchcancel') dedos.malo = true;
+    if (Object.keys(dedos.vivos).length) return;
+    var d = dedos;
+    dedos = null;
+    if (d.malo || performance.now() - d.t > 400) return;
+    if (d.max === 2) deshace();
+    else if (d.max === 3) rehace();
+  }
+  document.addEventListener('touchstart', bajanDedos, { passive: false, capture: true });
+  document.addEventListener('touchmove', muevenDedos, { passive: true, capture: true });
+  document.addEventListener('touchend', subenDedos, { passive: true, capture: true });
+  document.addEventListener('touchcancel', subenDedos, { passive: true, capture: true });
+
+  // En la compu: ⌘Z (o Ctrl+Z) deshace; ⇧⌘Z (o Ctrl+Y) rehace.
+  document.addEventListener('keydown', function (e) {
+    if (!raiz.hasAttribute('data-proyeccion') || actual < 0 || enTele()) return;
+    if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+    var t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    var k = (e.key || '').toLowerCase();
+    if (k === 'z' && !e.shiftKey) deshace();
+    else if ((k === 'z' && e.shiftKey) || (k === 'y' && e.ctrlKey)) rehace();
+    else return;
+    e.preventDefault();
+  });
+
   // ---------- Lo que se queda en la pestaña ----------
 
+  function hayTinta() { return Object.keys(tinta).some(function (k) { return tinta[k].length; }); }
   function guarda() {
+    if (window.TercialApuntes) window.TercialApuntes.caduca();
     clearTimeout(guarda.espera);
     guarda.espera = setTimeout(function () {
       try {
-        var hay = Object.keys(tinta).some(function (k) { return tinta[k].length; });
-        if (hay) sessionStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), p: tinta }));
+        if (hayTinta()) sessionStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), p: tinta }));
         else sessionStorage.removeItem(CLAVE);
       } catch (error) { /* sin almacenamiento, la tinta vive mientras la página esté abierta */ }
     }, 400);
@@ -332,6 +541,20 @@
       if (datos && datos.p && Date.now() - datos.t < VIGENCIA) tinta = datos.p;
       else sessionStorage.removeItem(CLAVE);
     } catch (error) { /* lo mismo */ }
+  }
+
+  // ---------- Los apuntes (apuntes.js) ----------
+
+  // Se carga la primera vez que se oprime «Apuntes», con la misma versión que este archivo.
+  function apuntes(boton) {
+    if (window.TercialApuntes) { window.TercialApuntes.prepara(boton); return; }
+    if (boton.hasAttribute('data-ocupado')) return;
+    boton.setAttribute('data-ocupado', '');
+    var s = document.createElement('script');
+    s.src = propio && /\/js\/tinta\.js/.test(propio) ? propio.replace(/\/js\/tinta\.js/, '/js/apuntes.js') : '/tercial/assets/js/apuntes.js';
+    s.onload = function () { boton.removeAttribute('data-ocupado'); if (window.TercialApuntes) window.TercialApuntes.prepara(boton); };
+    s.onerror = function () { boton.removeAttribute('data-ocupado'); avisoBreve('No se pudieron preparar'); };
+    document.head.appendChild(s);
   }
 
   // ---------- Los botones ----------
@@ -346,8 +569,10 @@
       '<button class="proyeccion-controles__boton tinta-color" type="button" data-tinta-color="texto" aria-label="Tinta del color del texto" aria-pressed="true"><span class="tinta-color__punto"></span></button>' +
       '<button class="proyeccion-controles__boton tinta-color tinta-color--acento" type="button" data-tinta-color="acento" aria-label="Tinta del color de acento" aria-pressed="false"><span class="tinta-color__punto"></span></button>' +
       '<button class="proyeccion-controles__boton tinta-color tinta-color--roja" type="button" data-tinta-color="roja" aria-label="Tinta roja, para lo muy importante" aria-pressed="false"><span class="tinta-color__punto"></span></button>' +
+      '<button class="proyeccion-controles__salir" type="button" data-tinta-resaltador aria-pressed="false">Resaltador</button>' +
       '<button class="proyeccion-controles__salir" type="button" data-tinta-borrador aria-pressed="false">Borrador</button>' +
-      '<button class="proyeccion-controles__salir tinta-limpia" type="button" data-tinta-limpia>Borrar todo</button>';
+      '<button class="proyeccion-controles__salir tinta-limpia" type="button" data-tinta-limpia hidden>Borrar todo</button>' +
+      '<button class="proyeccion-controles__salir" type="button" data-tinta-apuntes hidden>Apuntes</button>';
     var escribir = document.createElement('button');
     escribir.className = 'proyeccion-controles__salir';
     escribir.type = 'button';
@@ -367,14 +592,24 @@
       b.addEventListener('click', function () {
         color = b.getAttribute('data-tinta-color');
         borrador = false;
+        resaltando = false;
+        sinPregunta();
         refresca();
       });
     });
+    grupo.querySelector('[data-tinta-resaltador]').addEventListener('click', function () {
+      resaltando = !resaltando;
+      borrador = false;
+      sinPregunta();
+      refresca();
+    });
     grupo.querySelector('[data-tinta-borrador]').addEventListener('click', function () {
       borrador = !borrador;
+      if (!borrador) sinPregunta();
       refresca();
     });
     grupo.querySelector('[data-tinta-limpia]').addEventListener('click', borraTodo);
+    grupo.querySelector('[data-tinta-apuntes]').addEventListener('click', function () { apuntes(this); });
   }
 
   function refresca() {
@@ -382,18 +617,26 @@
     if (borrador) raiz.setAttribute('data-borrando', ''); else raiz.removeAttribute('data-borrando');
     if (!barra) return;
     var marca = function (sel, si) { var b = barra.querySelector(sel); if (b) b.setAttribute('aria-pressed', si ? 'true' : 'false'); };
+    var pluma = !borrador && !resaltando;
     marca('[data-tinta]', escribiendo);
-    marca('[data-tinta-color="texto"]', !borrador && color === 'texto');
-    marca('[data-tinta-color="acento"]', !borrador && color === 'acento');
-    marca('[data-tinta-color="roja"]', !borrador && color === 'roja');
+    marca('[data-tinta-color="texto"]', pluma && color === 'texto');
+    marca('[data-tinta-color="acento"]', pluma && color === 'acento');
+    marca('[data-tinta-color="roja"]', pluma && color === 'roja');
+    marca('[data-tinta-resaltador]', !borrador && resaltando);
     marca('[data-tinta-borrador]', borrador);
     var limpia = barra.querySelector('[data-tinta-limpia]');
-    if (limpia) limpia.disabled = !(tinta[actual] || []).length;
+    if (limpia) {
+      limpia.hidden = !borrador;
+      limpia.disabled = !(tinta[actual] || []).length;
+    }
+    var hoja = barra.querySelector('[data-tinta-apuntes]');
+    if (hoja && !hoja.hasAttribute('data-ocupado')) hoja.hidden = !hayTinta();
   }
 
   // ---------- El lápiz ----------
 
   function activa() { return escribiendo && raiz.hasAttribute('data-proyeccion') && actual >= 0; }
+  function enTele() { var P = window.TercialProyeccion; return !!(P && P.rol && P.rol() === 'tele'); }
   function enControles(t) { return !!(t && t.closest && t.closest('.proyeccion-controles')); }
   // Escribe el lápiz; el mouse también, para quien proyecta desde la compu. El dedo, nunca.
   function escribe(e) {
@@ -410,7 +653,7 @@
     if (trazo) termina();
     borrando = null;
     sinPregunta();
-    if (borrador) { borrando = e.pointerId; borraEn(e); return; }
+    if (borrador) { borrando = e.pointerId; anotado = false; borraEn(e); return; }
     empieza(e);
   }, true);
 
@@ -468,6 +711,7 @@
     } else if (escribiendo) {
       escribiendo = false;
       borrador = false;
+      resaltando = false;
     }
     if (k !== actual) {
       if (trazo) termina();
@@ -498,13 +742,17 @@
     if (m.tipo === 'trazo' && m.id && m.p && m.p.length % 3 === 0) {
       var t = ajenos[m.id] || (ajenos[m.id] = { n: m.n, c: m.c, p: [] });
       var antes = t.p.length / 3;
-      Array.prototype.push.apply(t.p, m.p);
-      if (t.n === actual && lienzo && (marco = mide())) dibujaDesde(t, antes);
+      // Una recta llega entera cada vez: reemplaza lo que había.
+      if (m.r) t.p = m.p.slice(); else Array.prototype.push.apply(t.p, m.p);
+      if (t.n !== actual || !lienzo) return;
+      if (m.r || t.c === 'resaltador') pinta();
+      else if ((marco = mide())) dibujaDesde(t, antes);
     } else if (m.tipo === 'fin' && ajenos[m.id]) {
       var f = ajenos[m.id], n = f.p.length / 3;
       delete ajenos[m.id];
-      if (f.n === actual && n >= 2 && lienzo && (marco = mide())) { estilo(f.c); tramo(f.p, n - 1, n); }
-      if (n) (tinta[f.n] = tinta[f.n] || []).push({ c: f.c, p: f.p });
+      if (f.n === actual && n >= 2 && f.c !== 'resaltador' && lienzo && (marco = mide())) { estilo(f.c); tramo(f.p, n - 1, n); }
+      if (f.c === 'resaltador' ? n >= 2 : n >= 1) (tinta[f.n] = tinta[f.n] || []).push({ c: f.c, p: f.p });
+      if (f.n === actual) pinta();
       guarda();
       refresca();
     } else if (m.tipo === 'tinta' && m.n >= 0) {
@@ -521,7 +769,16 @@
     // Toda la tinta de la otra ventana, al conectarse.
     pon: function (t) { tinta = t || {}; ajenos = {}; pinta(); guarda(); refresca(); },
     recibe: recibe,
-    repinta: function () { if (lienzo) pinta(); }
+    repinta: function () { if (lienzo) pinta(); },
+    // Para los apuntes: las pantallas con tinta, en orden, y los dos lienzos ya pintados.
+    conTinta: function () {
+      return Object.keys(tinta).map(Number).filter(function (k) { return k >= 0 && (tinta[k] || []).length; })
+        .sort(function (a, b) { return a - b; });
+    },
+    lienzos: function () { return { pluma: lienzo, resaltador: fondo }; },
+    aviso: avisoBreve,
+    deshace: deshace,
+    rehace: rehace
   };
 
   carga();

@@ -15,6 +15,23 @@ html[data-proyeccion] .tinta-lienzo {
   pointer-events: none;
 }
 
+/* El resaltador va en su propio lienzo, debajo del de la pluma, y se mezcla con la pantalla: en el
+   tema claro multiplica (el texto sigue negro y el fondo se pone amarillo), en el oscuro aclara.
+   Es la tinta del maestro, como un marcatextos, no un color de la página. */
+:root { --tinta-resaltador: #ffd23f; }
+[data-theme="dark"] { --tinta-resaltador: #f5c518; }
+
+html[data-proyeccion] .tinta-lienzo--resaltador {
+  z-index: 24;
+  mix-blend-mode: multiply;
+  opacity: .55;
+}
+
+html[data-proyeccion][data-theme="dark"] .tinta-lienzo--resaltador {
+  mix-blend-mode: screen;
+  opacity: .5;
+}
+
 /* Con la tinta prendida, el lápiz sólo escribe: no desplaza, no selecciona ni abre menús. */
 html[data-proyeccion][data-escribiendo] .es-proyectada {
   touch-action: none;
@@ -33,6 +50,14 @@ html[data-proyeccion][data-escribiendo] .tinta-herramientas {
   gap: calc(var(--u) * 1);
   margin-left: calc(var(--u) * 1);
 }
+
+/* Mientras se escribe, la barra es de la tinta: «Pantalla completa» y «Modo oscuro», que son de la
+   vista, se esconden (vuelven al apagar «Escribir») para que las herramientas quepan en un renglón
+   sin partir sus nombres, también en un iPad de 1024. */
+html[data-proyeccion][data-escribiendo] [data-proyeccion-completa],
+html[data-proyeccion][data-escribiendo] [data-proyeccion-tema] { display: none; }
+
+html[data-proyeccion][data-escribiendo] .proyeccion-controles__cuenta { white-space: nowrap; }
 
 /* Lo que está prendido se dice con el contorno y el texto en el acento. */
 .proyeccion-controles [aria-pressed="true"] {
@@ -70,3 +95,29 @@ html[data-proyeccion][data-escribiendo] .tinta-herramientas {
 }
 
 .tinta-limpia:disabled { opacity: .35; cursor: default; }
+
+/* «Borrar todo» sólo aparece con el borrador, y «Apuntes» cuando ya hay algo escrito. */
+.tinta-herramientas [hidden] { display: none !important; }
+
+/* El aviso de los gestos («Deshacer», «Rehacer»): arriba, al centro, y se va solo. */
+.tinta-aviso {
+  position: fixed;
+  top: calc(var(--u, 10px) * 2);
+  left: 50%;
+  z-index: 31;
+  margin: 0;
+  padding: calc(var(--u, 10px) * .5) calc(var(--u, 10px) * 1.2);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-raised);
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-mono);
+  font-size: calc(var(--u, 10px) * 1.2);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+}
+
+.tinta-aviso.es-visible { opacity: 1; }
