@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Movimiento rectilíneo uniforme · Física · Tercial</title>
+<meta name="description" content="El MRU: en línea recta y siempre igual de rápido, en tiempos iguales se recorren distancias iguales. La fórmula v = d/t y sus tres despejes, km/h y m/s, la posición como función lineal del tiempo, la rapidez media y los problemas de encuentro y alcance. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-cinematica-mru">
+<meta name="tercial:resource-title" content="Movimiento rectilíneo uniforme">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="mru">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./mru.css?v=20261130">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261127-tema"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-mru.js?v=20261130"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261009-retos"></script>
+<script type="module" src="./escenas-mru.js?v=20261118"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 9 · Física</p>
+    <h1 class="hero__title">Movimiento rectilíneo <em>uniforme</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En línea recta y siempre igual de rápido: en tiempos iguales se recorren distancias
+      iguales. Con este movimiento empieza la cinemática. Aquí ves la fórmula
+      <span class="expresion">v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></span> con sus tres despejes, la recta de la posición, la trampa
+      de la rapidez media y cómo se resuelve un encuentro.</span><span data-solo-proyeccion>En línea recta y siempre
+      igual de rápido: en tiempos iguales, distancias iguales.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 1 del temario: cinemática</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/funciones.html">En matemáticas: funciones</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaMru" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMru">
+        <span class="lesson-section__kicker">Idea central</span> Distancias iguales en tiempos iguales
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En el MRU se avanza lo mismo cada segundo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Velocidad</span><span>v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Con números</span><span>v = <span class="fr"><span class="fr__n">10&nbsp;m</span><span class="fr__d">2&nbsp;s</span></span> = 5&nbsp;m/s</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Trayectoria recta y velocidad constante.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Recto y siempre <em>igual de rápido</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>MRU quiere decir movimiento rectilíneo uniforme. <strong>Rectilíneo</strong>, porque la trayectoria es una
+          línea recta; <strong>uniforme</strong>, porque la velocidad no cambia: no acelera, no frena y no se da la
+          vuelta. Por eso en tiempos iguales recorre distancias iguales: si en un segundo avanza 5&nbsp;m, en cada segundo
+          avanza 5&nbsp;m.</p>
+        <p>Lo que avanza en cada unidad de tiempo es su velocidad: la distancia entre el tiempo,
+          <span class="expresion">v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></span>. Un carrito que recorre 10&nbsp;m en 2&nbsp;s va a
+          <span class="expresion">v = 10&nbsp;m ÷ 2&nbsp;s = 5&nbsp;m/s</span>: 5 metros en cada segundo. Se mide en m/s o en
+          km/h.</p>
+        <p>Con el MRU empieza la <strong>cinemática</strong>, la parte de la física que describe cómo se mueve algo,
+          sin preguntar por qué. Casi nada se mueve así todo el tiempo, pero muchos tramos sí: un auto en la carretera
+          con el control de crucero, una escalera eléctrica, una banda del aeropuerto.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaMarcas" data-diapositiva="dos" data-figura="amplia" data-marcas>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMarcas">
+        <span class="lesson-section__kicker">Observa</span> Una marca cada segundo
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Dos autos salen juntos por una pista recta y cada segundo dejan una
+      marca en el piso, justo en su defensa de atrás. El de color va a velocidad constante; el gris arranca y acelera.
+      Junto a la pista se dibuja la posición de cada uno contra el tiempo.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-mru" data-escena-fisica="marcas" viewBox="0 0 460 300" role="img" aria-labelledby="marcasTitulo">
+        <title id="marcasTitulo">A la izquierda, una pista recta de dos carriles, de pie, vista desde arriba, con una
+          regla de 0 a 25 metros; a la derecha, la gráfica de posición contra tiempo de 0 a 5 segundos, con la misma
+          escala: cada auto va a la misma altura que su punto de la gráfica. Los dos autos salen de x igual a 0. El de
+          color va a 5 metros por segundo y cada segundo deja una marca a 5 metros de la anterior: su gráfica es una
+          recta. El gris arranca y acelera: entre sus marcas hay 1, 3, 5, 7 y 9 metros, y su gráfica es una curva que
+          se empina. A los 5 segundos los dos van en 25 metros.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El de color avanza 5&nbsp;m cada segundo.</strong><span data-solo-lectura> Sus marcas quedan igual de
+        separadas: en tiempos iguales, distancias iguales. Su gráfica x–t es una recta. El gris acelera: avanza 1, 3, 5,
+        7 y 9&nbsp;m, sus marcas se abren y su gráfica es una curva que se empina, como en
+        <a href="./graficas-movimiento.html">Gráficas II</a>.</span><span data-solo-proyeccion> Su gráfica es una recta.
+        El gris acelera: 1, 3, 5, 7 y 9&nbsp;m, una curva.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Los dos llegan juntos a 25&nbsp;m en 5&nbsp;s: su rapidez media es la misma,
+      <span class="expresion">25&nbsp;m ÷ 5&nbsp;s = 5&nbsp;m/s</span>. Pero sólo el de color va en MRU, y para saberlo basta con
+      ver sus marcas. La pista está de pie, como en <a href="./graficas-leer.html">Gráficas I</a>: cada marca queda a
+      la misma altura que su punto de la gráfica.</p>
+  </section>
+
+  <section aria-labelledby="reglasDespejes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDespejes">
+        <span class="lesson-section__kicker">Reglas</span> Una fórmula, tres despejes
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con dos datos, la fórmula te da el tercero.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Velocidad</span><span>v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></span><span class="tele-formulas__flecha">→</span><span>m/s</span></p>
+        <p><span class="tele-formulas__rotulo">Distancia</span><span>d = v·t</span><span class="tele-formulas__flecha">→</span><span>m</span></p>
+        <p><span class="tele-formulas__rotulo">Tiempo</span><span>t = <span class="fr"><span class="fr__n">d</span><span class="fr__d">v</span></span></span><span class="tele-formulas__flecha">→</span><span>s</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si te dan dos de los tres datos, la fórmula te da el tercero. Es lo que
+      hiciste en <a href="./despejes.html">Despejes</a>: en <span class="expresion">d = v·t</span> la t multiplica a la
+      v, así que pasa dividiendo, y para el tiempo se divide entre la velocidad.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La fórmula del MRU y sus tres despejes" tabindex="0" data-solo-lectura>
+      <table class="reference-table reference-table--apilada">
+        <caption class="visually-hidden">Qué buscas, la fórmula que lo da y un ejemplo con números</caption>
+        <thead>
+          <tr><th scope="col">Buscas</th><th scope="col">Fórmula</th><th scope="col">Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">La velocidad</th><td><span class="mru-formula">v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></span></td><td>150&nbsp;m en 10&nbsp;s: <span class="expresion">v = 15&nbsp;m/s</span></td></tr>
+          <tr><th scope="row">La distancia</th><td><span class="mru-formula">d = v·t</span></td><td>20&nbsp;m/s durante 30&nbsp;s: <span class="expresion">d = 600&nbsp;m</span></td></tr>
+          <tr><th scope="row">El tiempo</th><td><span class="mru-formula">t = <span class="fr"><span class="fr__n">d</span><span class="fr__d">v</span></span></span></td><td>240&nbsp;km a 80&nbsp;km/h: <span class="expresion">t = 3&nbsp;h</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mru-unidades" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Antes de calcular, todo en las mismas
+        unidades: km con horas o m con segundos. De km/h a m/s, como en
+        <a href="./conversiones-unidades.html">Conversiones</a>, va un paréntesis para la distancia y otro para el tiempo:
+        <span class="expresion">72 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 20&nbsp;m/s</span>.
+        Para regresar a km/h, se voltean los dos paréntesis. Si un auto te sale a 259.2&nbsp;m/s, volteaste los paréntesis:
+        el m/s es más grande que el km/h, así que el número baja.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Antes de calcular, todo en las mismas unidades.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">A m/s</span><span>72 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span></span><span>=</span><span>20&nbsp;m/s</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un paréntesis para la distancia y otro para el tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRecta" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRecta">
+        <span class="lesson-section__kicker">Reglas</span> La posición es una recta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La posición es una función lineal del tiempo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Posición</span><span>x = x<sub>0</sub> + v·t</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">La pendiente es la velocidad; el área, lo que avanza.</p>
+      <p class="tele-idea__apoyo">Con v negativa, va hacia atrás.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">En el MRU la posición cambia lo mismo cada segundo: es una <strong>función
+        lineal</strong> del tiempo, como las de <a href="../matematicas/funciones.html">Funciones</a>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La ecuación</span><p><span class="expresion">x = x<sub>0</sub> + v·t</span>:
+          x<sub>0</sub> es dónde está en <span class="expresion">t = 0</span> y v, su velocidad. Es la recta <span class="expresion">y = mx + b</span>:
+          la entrada es t, la salida es x, la pendiente es v y la ordenada al origen es x<sub>0</sub>. En la figura,
+          <span class="expresion">x = 4 + 3t</span>.</p></li>
+        <li><span class="worked-steps__label">En x–t</span><p>Es una recta y su pendiente es la velocidad,
+          <span class="expresion">v = Δx ÷ Δt</span>, como en <a href="./graficas-leer.html">Gráficas I</a>. De
+          <span class="expresion">t = 2&nbsp;s</span> a <span class="expresion">t = 6&nbsp;s</span> la posición pasa de 10&nbsp;m a 22&nbsp;m: <span class="expresion">v = 12&nbsp;m ÷ 4&nbsp;s = 3&nbsp;m/s</span>.</p></li>
+        <li><span class="worked-steps__label">En v–t</span><p>Es una horizontal, a la altura de v. El área bajo ella es
+          el desplazamiento: <span class="expresion">3&nbsp;m/s × 6&nbsp;s = 18&nbsp;m</span>, lo mismo que sube la recta x–t, de 4&nbsp;m
+          a 22&nbsp;m.</p></li>
+        <li><span class="worked-steps__label">El signo</span><p>Dice hacia dónde va, como en
+          <a href="../matematicas/signos.html">Signos</a>: +3&nbsp;m/s es avanzar 3&nbsp;m cada segundo y −3&nbsp;m/s, ir hacia atrás
+          3&nbsp;m cada segundo. Con velocidad negativa, la recta x–t baja.</p></li>
+      </ol>
+    </div>
+    <figure class="leccion-figura mru-figura" data-lado="figura"><svg class="mru-graf mru-graf--recta" viewBox="0 0 300 334" role="img" aria-label="Arriba, la gráfica de posición contra tiempo: una recta que sale de x igual a 4 metros y pasa por 10 metros en 2 segundos y por 22 metros en 6 segundos; un triángulo marca el cambio: 4 segundos y 12 metros, así que la pendiente es 3 metros por segundo. Abajo, la gráfica de velocidad contra tiempo: una horizontal en 3 metros por segundo, de 0 a 6 segundos; el área bajo ella, 3 por 6 igual a 18 metros, es lo que avanzó."><path class="mru-graf__rejilla" d="M86,26V176M122,26V176M158,26V176M194,26V176M230,26V176M266,26V176M50,151H266M50,126H266M50,101H266M50,76H266M50,51H266M50,26H266"/><path class="mru-graf__eje" d="M50,176V18M50,176H274"/><path class="mru-graf__punta" d="M50,12L46.5,20L53.5,20ZM280,176L272,172.5L272,179.5Z"/><text class="mru-graf__num" x="50" y="190" text-anchor="middle">0</text><text class="mru-graf__num" x="86" y="190" text-anchor="middle">1</text><text class="mru-graf__num" x="122" y="190" text-anchor="middle">2</text><text class="mru-graf__num" x="158" y="190" text-anchor="middle">3</text><text class="mru-graf__num" x="194" y="190" text-anchor="middle">4</text><text class="mru-graf__num" x="230" y="190" text-anchor="middle">5</text><text class="mru-graf__num" x="266" y="190" text-anchor="middle">6</text><text class="mru-graf__num" x="44" y="179.5" text-anchor="end">0</text><text class="mru-graf__num" x="44" y="129.5" text-anchor="end">8</text><text class="mru-graf__num" x="44" y="79.5" text-anchor="end">16</text><text class="mru-graf__num" x="44" y="29.5" text-anchor="end">24</text><text class="mru-graf__titulo" x="44" y="16" text-anchor="end">x (m)</text><text class="mru-graf__titulo" x="298" y="170" text-anchor="end">t (s)</text><path class="mru-graf__triangulo" d="M122,113.5H266V38.5Z"/><path class="mru-graf__cateto" d="M122,113.5H266V38.5"/><path class="mru-graf__recta" d="M50,151L266,38.5"/><circle class="mru-graf__punto" cx="122" cy="113.5" r="3.6"/><circle class="mru-graf__punto" cx="266" cy="38.5" r="3.6"/><circle class="mru-graf__punto" cx="50" cy="151" r="3.6"/><path class="mru-graf__area" d="M50,249H266V300H50Z"/><path class="mru-graf__rejilla" d="M86,232V300M122,232V300M158,232V300M194,232V300M230,232V300M266,232V300M50,283H266M50,266H266M50,249H266M50,232H266"/><path class="mru-graf__eje" d="M50,300V224M50,300H274"/><path class="mru-graf__punta" d="M50,218L46.5,226L53.5,226ZM280,300L272,296.5L272,303.5Z"/><text class="mru-graf__num" x="50" y="314" text-anchor="middle">0</text><text class="mru-graf__num" x="86" y="314" text-anchor="middle">1</text><text class="mru-graf__num" x="122" y="314" text-anchor="middle">2</text><text class="mru-graf__num" x="158" y="314" text-anchor="middle">3</text><text class="mru-graf__num" x="194" y="314" text-anchor="middle">4</text><text class="mru-graf__num" x="230" y="314" text-anchor="middle">5</text><text class="mru-graf__num" x="266" y="314" text-anchor="middle">6</text><text class="mru-graf__num" x="44" y="303.5" text-anchor="end">0</text><text class="mru-graf__num" x="44" y="252.5" text-anchor="end">3</text><text class="mru-graf__titulo" x="44" y="222" text-anchor="end">v (m/s)</text><text class="mru-graf__titulo" x="298" y="294" text-anchor="end">t (s)</text><path class="mru-graf__recta" d="M50,249H266"/><text class="mru-graf__lectura" x="115" y="105.5" text-anchor="end">(2 s, 10 m)</text><text class="mru-graf__lectura" x="259" y="31.5" text-anchor="end">(6 s, 22 m)</text><text class="mru-graf__etiqueta" x="194" y="128.5" text-anchor="middle">Δt = 4 s</text><text class="mru-graf__etiqueta" x="260" y="80" text-anchor="end">Δx = 12 m</text><text class="mru-graf__etiqueta" x="58" y="167" text-anchor="start">x<tspan class="mru-graf__sub" dy="3">0</tspan><tspan dy="-3"> = 4 m</tspan></text><text class="mru-graf__etiqueta" x="58" y="34" text-anchor="start">v = Δx ÷ Δt = 3 m/s</text><text class="mru-graf__etiqueta" x="158" y="278.5" text-anchor="middle">área = 3 × 6 = 18 m</text></svg></figure>
+  </section>
+
+  <section aria-labelledby="reglasEncuentro" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEncuentro">
+        <span class="lesson-section__kicker">Reglas</span> Encuentro y alcance
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">De frente se suman; en un alcance, se restan.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">De frente</span><span>t = <span class="fr"><span class="fr__n">separación</span><span class="fr__d">v<sub>1</sub> + v<sub>2</sub></span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Alcance</span><span>t = <span class="fr"><span class="fr__n">separación</span><span class="fr__d">v<sub>1</sub> − v<sub>2</sub></span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Iguala las dos posiciones.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Dos móviles se encuentran cuando están en el mismo lugar al mismo
+      tiempo. Escribe la posición de cada uno con <span class="expresion">x = x<sub>0</sub> + v·t</span>, iguálalas y
+      despeja t: es una ecuación de primer grado, como en <a href="../matematicas/ecuaciones-primer-grado.html">Ecuaciones</a>.
+      En la gráfica x–t es el punto donde se cruzan dos rectas, como en un sistema de dos ecuaciones
+      (<a href="../matematicas/cuadraticas-sistemas.html">Sistemas</a>).</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">De frente</span><p>Cada uno avanza hacia el otro: cada segundo se acercan
+        <span class="expresion">v<sub>1</sub> + v<sub>2</sub></span>. Las rapideces se suman, y si al principio los
+        separa una distancia d, tardan <span class="expresion">t = <span class="fr"><span class="fr__n">d</span><span class="fr__d">v<sub>1</sub> + v<sub>2</sub></span></span></span> en
+        encontrarse.</p></li>
+      <li><span class="worked-steps__label">Alcance</span><p>Van en el mismo sentido y el de atrás va más rápido: cada
+        segundo le gana <span class="expresion">v<sub>1</sub> − v<sub>2</sub></span>. Las rapideces se restan:
+        <span class="expresion">t = <span class="fr"><span class="fr__n">d</span><span class="fr__d">v<sub>1</sub> − v<sub>2</sub></span></span></span>.</p></li>
+      <li><span class="worked-steps__label">¿Dónde?</span><p>Con el tiempo, la posición de cualquiera de los dos. Con los
+        dos debe salir lo mismo: así compruebas la cuenta.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="cuidadoMedia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoMedia">
+        <span class="lesson-section__kicker">Cuidado</span> La rapidez media no es el promedio
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Ida: 60&nbsp;km/h. Vuelta: 30&nbsp;km/h.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Inventa</p>
+          <p>d = 60&nbsp;km</p>
+          <p>t = 1&nbsp;h + 2&nbsp;h = 3&nbsp;h</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Calcula</p>
+          <p>v = <span class="fr"><span class="fr__n">120</span><span class="fr__d">3</span></span> = 40&nbsp;km/h<span class="tele-veredicto">sí</span></p>
+          <p class="tele-pizarron__mal"><span class="fr"><span class="fr__n">60 + 30</span><span class="fr__d">2</span></span> = 45<span class="tele-veredicto tele-veredicto--no">no</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La rapidez media es la distancia total entre el tiempo total. No es el
+      promedio de las rapideces: el tramo más lento dura más, y por eso pesa más.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El problema</span><p>Vas a un pueblo a 60&nbsp;km/h y regresas por el mismo
+        camino a 30&nbsp;km/h. ¿Cuál fue tu rapidez media? Promediar da
+        <span class="expresion">(60 + 30) ÷ 2 = 45&nbsp;km/h</span>, y está mal.</p></li>
+      <li><span class="worked-steps__label">Inventa</span><p>Si no te dan la distancia, inventa una que salga fácil:
+        <span class="expresion">d = 60&nbsp;km</span>. La ida dura <span class="expresion">60 ÷ 60 = 1&nbsp;h</span> y la vuelta,
+        <span class="expresion">60 ÷ 30 = 2&nbsp;h</span>.</p></li>
+      <li><span class="worked-steps__label">Calcula</span><p>Recorriste 120&nbsp;km en 3&nbsp;h:
+        <span class="expresion">v = 120&nbsp;km ÷ 3&nbsp;h = 40&nbsp;km/h</span>. Sale lo mismo con cualquier distancia que
+        inventes.</p></li>
+    </ol>
+    <div class="mru-desplazamiento" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Distancia no es desplazamiento.</strong> La distancia es todo
+        lo que recorres: 60&nbsp;km de ida y 60 de vuelta son 120&nbsp;km. El desplazamiento es cuánto cambió tu posición, con
+        signo: <span class="expresion">+60&nbsp;km − 60&nbsp;km = 0</span>, porque terminaste donde empezaste. La rapidez media
+        usa la distancia; con el desplazamiento saldría 0&nbsp;km/h, aunque sí te moviste.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En una ida y vuelta, el desplazamiento es 0.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Distancia</span><span>60&nbsp;km + 60&nbsp;km</span><span class="tele-formulas__flecha">→</span><span>120&nbsp;km</span></p>
+          <p><span class="tele-formulas__rotulo">Desplazamiento</span><span>+60&nbsp;km − 60&nbsp;km</span><span class="tele-formulas__flecha">→</span><span>0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La rapidez media usa la distancia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosMru" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosMru">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre y su
+        unidad, como <span class="expresion">d = 220&nbsp;km</span> y <span class="expresion">v = 80&nbsp;km/h</span>. Así ves cuál falta.</span><span data-solo-proyeccion>Cada dato con su
+        nombre: d, v, t.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Todo en las mismas unidades: km con
+        horas o m con segundos. Si no, convierte antes de sustituir.</span><span data-solo-proyeccion>km con horas; m con
+        segundos.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>Despeja la letra que buscas,
+        sustituye y haz la cuenta. El resultado lleva su unidad.</span><span data-solo-proyeccion>Despeja, sustituye y
+        calcula, con unidad.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un autobús sale de la Ciudad de México a las 7:15 a.m. hacia
+          Querétaro, a 220&nbsp;km, y viaja a 80&nbsp;km/h constantes. ¿A qué hora llega?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>t = 2.75&nbsp;h = 2&nbsp;h 45&nbsp;min</p>
+          <p>Llega a las 10:00 a.m.</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">d = 220&nbsp;km</span> y
+            <span class="expresion">v = 80&nbsp;km/h</span>. Buscas el tiempo, t.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p><span class="expresion">t = <span class="fr"><span class="fr__n">d</span><span class="fr__d">v</span></span> = 220&nbsp;km ÷ 80&nbsp;km/h = 2.75&nbsp;h</span>,
+            porque km ÷ (km/h) = h. Sin calculadora: <span class="expresion">220 ÷ 80 = 22 ÷ 8 = 2.75</span>.</p></li>
+          <li><span class="worked-steps__label">A minutos</span><p><span class="expresion">0.75&nbsp;h × 60 = 45&nbsp;min</span>:
+            tarda 2&nbsp;h 45&nbsp;min. Cuidado: 2.75&nbsp;h no son 2&nbsp;h 75&nbsp;min.</p></li>
+          <li><span class="worked-steps__label">Llega</span><p>7:15 más 2&nbsp;h 45&nbsp;min son las 10:00. <strong>Llega a las
+            10:00 a.m.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Dos autos salen a las 9:00 a.m., uno hacia el otro, de dos
+          ciudades que están a 210&nbsp;km por la misma carretera: uno a 80&nbsp;km/h y el otro a 60&nbsp;km/h. ¿A qué hora se cruzan
+          y a cuántos km de la primera ciudad?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>t = 1.5&nbsp;h: a las 10:30 a.m.</p>
+          <p>A 120&nbsp;km de la primera ciudad</p>
+        </div>
+        <figure class="ejemplo__grafica" data-lado="figura"><svg class="mru-graf mru-graf--cruce" viewBox="0 0 300 196" role="img" aria-label="Gráfica de posición contra tiempo, en kilómetros y horas, medida desde la primera ciudad. Un auto sale de 0 y sube: x igual a 80 t. El otro sale de 210 kilómetros y baja: x igual a 210 menos 60 t. Las dos rectas se cruzan en t igual a 1.5 horas y x igual a 120 kilómetros."><path class="mru-graf__rejilla" d="M85.3,24V164M120.7,24V164M156,24V164M191.3,24V164M226.7,24V164M262,24V164M50,144H262M50,124H262M50,104H262M50,84H262M50,64H262M50,44H262M50,24H262"/><path class="mru-graf__eje" d="M50,164V16M50,164H270"/><path class="mru-graf__punta" d="M50,10L46.5,18L53.5,18ZM276,164L268,160.5L268,167.5Z"/><text class="mru-graf__num" x="50" y="178" text-anchor="middle">0</text><text class="mru-graf__num" x="85.3" y="178" text-anchor="middle">0.5</text><text class="mru-graf__num" x="120.7" y="178" text-anchor="middle">1</text><text class="mru-graf__num" x="156" y="178" text-anchor="middle">1.5</text><text class="mru-graf__num" x="191.3" y="178" text-anchor="middle">2</text><text class="mru-graf__num" x="226.7" y="178" text-anchor="middle">2.5</text><text class="mru-graf__num" x="262" y="178" text-anchor="middle">3</text><text class="mru-graf__num" x="44" y="167.5" text-anchor="end">0</text><text class="mru-graf__num" x="44" y="147.5" text-anchor="end">30</text><text class="mru-graf__num" x="44" y="127.5" text-anchor="end">60</text><text class="mru-graf__num" x="44" y="107.5" text-anchor="end">90</text><text class="mru-graf__num" x="44" y="87.5" text-anchor="end">120</text><text class="mru-graf__num" x="44" y="67.5" text-anchor="end">150</text><text class="mru-graf__num" x="44" y="47.5" text-anchor="end">180</text><text class="mru-graf__num" x="44" y="27.5" text-anchor="end">210</text><text class="mru-graf__titulo" x="44" y="14" text-anchor="end">x (km)</text><text class="mru-graf__titulo" x="298" y="192" text-anchor="end">t (h)</text><g data-revela><path class="mru-graf__guia" d="M156,164V84H50"/><text class="mru-graf__num mru-graf__num--cruce" x="156" y="178" text-anchor="middle">1.5</text><text class="mru-graf__num mru-graf__num--cruce" x="44" y="87.5" text-anchor="end">120</text><path class="mru-graf__recta mru-graf__recta--b" d="M50,24L262,144"/><path class="mru-graf__recta" d="M50,164L235.5,24"/><circle class="mru-graf__cruce" cx="156" cy="84" r="4.2"/><text class="mru-graf__etiqueta" x="193.8" y="42.9" text-anchor="end">x = 80t</text><text class="mru-graf__etiqueta mru-graf__etiqueta--b" x="258.5" y="159" text-anchor="end">x = 210 − 60t</text></g></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Posiciones</span><p>Mide desde la primera ciudad, en km, con t en horas
+            desde las 9:00. El primero sale de 0 y avanza: <span class="expresion">x = 80t</span>. El segundo sale de
+            210&nbsp;km y viene en sentido contrario, así que su velocidad es negativa:
+            <span class="expresion">x = 210 − 60t</span>.</p></li>
+          <li><span class="worked-steps__label">Iguala</span><p>Se cruzan cuando están en el mismo lugar:
+            <span class="expresion">80t = 210 − 60t</span>, así que <span class="expresion">140t = 210</span> y
+            <span class="expresion">t = 1.5&nbsp;h</span>. Es lo mismo que sumar las rapideces: se acercan
+            <span class="expresion">80 + 60 = 140&nbsp;km</span> cada hora.</p></li>
+          <li><span class="worked-steps__label">Cuándo y dónde</span><p>1.5&nbsp;h es 1&nbsp;h 30&nbsp;min: se cruzan a las
+            <strong>10:30 a.m.</strong>, en <span class="expresion">x = 80 × 1.5 = 120&nbsp;km</span>. Con el otro sale lo
+            mismo: <span class="expresion">210 − 60 × 1.5 = 120&nbsp;km</span>. <strong>A 120&nbsp;km de la primera
+            ciudad.</strong></p></li>
+          <li><span class="worked-steps__label">En la gráfica</span><p>Las dos rectas se cruzan en
+            <span class="expresion">t = 1.5&nbsp;h</span> y <span class="expresion">x = 120&nbsp;km</span>: el mismo punto que dio
+            la cuenta.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mru-vdt", "mru-media", "mru-encuentro", "mru-grafica"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-mru.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h6m2 0h1m1 0h3m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m3 0h2m7 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m5 0h2m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h3m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m7 0h1m1 0h3m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m7 0h1m6 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m4 0h1m2 0h1m1 0h2M4 13.5h3m5 0h1m1 0h1m1 0h1m3 0h1m1 0h6m2 0h2m1 0h2m1 0h1M4 14.5h2m1 0h1m2 0h1m1 0h2m4 0h1m1 0h3m1 0h1m1 0h8m2 0h1M7 15.5h1m3 0h1m1 0h2m1 0h3m3 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M7 16.5h4m1 0h2m1 0h2m2 0h1m1 0h3m2 0h1m1 0h2m2 0h2m1 0h2M4 17.5h2m1 0h3m1 0h2m3 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2M4 18.5h3m3 0h1m2 0h3m3 0h8m3 0h1m1 0h3M4 19.5h1m3 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h2m3 0h3m1 0h2M4 20.5h2m1 0h5m1 0h5m1 0h1m2 0h4m1 0h1m1 0h2m1 0h3M7 21.5h3m1 0h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h5m1 0h2m1 0h2M4 22.5h1m5 0h2m1 0h1m2 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h2m1 0h2M4 23.5h5m6 0h2m1 0h1m1 0h2m4 0h3m1 0h1m1 0h1m2 0h2M4 24.5h1m2 0h2m1 0h1m1 0h3m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m2 0h1m2 0h1m2 0h1M6 26.5h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h3m1 0h2m3 0h3M5 27.5h1m5 0h4m2 0h3m2 0h2m2 0h1m3 0h4m1 0h2M4 28.5h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h3m2 0h1m1 0h1m1 0h6m2 0h1M12 29.5h1m2 0h2m2 0h3m1 0h1m3 0h2m3 0h2M4 30.5h7m1 0h1m1 0h1m1 0h2m5 0h6m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h2m2 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h5m2 0h3m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h2m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMru">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMru">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:mru" data-modos='[
+      {"id":"vdt","nombre":"v, d y t","generadores":["mru-vdt"]},
+      {"id":"media","nombre":"Rapidez media","generadores":["mru-media"]},
+      {"id":"encuentro","nombre":"Encuentro y alcance","generadores":["mru-encuentro"]},
+      {"id":"grafica","nombre":"La gráfica x–t","generadores":["mru-grafica"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mru-vdt","mru-media","mru-encuentro","mru-grafica"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-mru.pdf?v=20261130" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/funciones.html">← En matemáticas: funciones</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

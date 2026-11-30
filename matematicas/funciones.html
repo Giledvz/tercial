@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Funciones · Matemáticas · Tercial</title>
+<meta name="description" content="Una función le da a cada entrada una sola salida: la regla, la tabla y la gráfica, evaluar con paréntesis, el dominio y el rango, la prueba de la recta vertical y la función lineal y = mx + b con su pendiente. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-funciones">
+<meta name="tercial:resource-title" content="Funciones">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="funciones">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./funciones.css?v=20261118">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261127-tema"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-funciones.js?v=20261118"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261009-retos"></script>
+<script type="module" src="./escenas-funciones.js?v=20261118"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 9 · Matemáticas</p>
+    <h1 class="hero__title"><em>Funciones</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una función es una regla que a cada número que entra le da un solo número que sale.
+      Aquí la ves como regla, como tabla y como gráfica; aprendes a evaluarla, a encontrar su dominio y su rango, y
+      a leer la pendiente de una recta.</span><span data-solo-proyeccion>A cada número que entra, una función le da
+      un solo número que sale.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 9</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/mru.html">En física: movimiento rectilíneo uniforme</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFn">
+        <span class="lesson-section__kicker">Idea central</span> Una entrada, una salida
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una función le da a cada x <strong>una sola</strong> salida.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Regla</span><span>f(x) = 2x + 1</span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Tabla</span><span>x = 3</span><span class="tele-formulas__flecha">→</span><span>f(3) = 7</span></p>
+        <p><span class="tele-formulas__rotulo">Gráfica</span><span>el punto (3, 7)</span><span></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">f(x) se lee «f de x».</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">A cada x, <em>una sola</em> salida</h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Una <strong>función</strong> es una regla que a cada número que entra le asigna <strong>un solo</strong>
+          número que sale. Si la regla es «multiplica por 2 y suma 1», entra 3 y sale 7; entra
+          <span class="expresion">−2</span> y sale <span class="expresion">−3</span>. Se escribe
+          <span class="expresion">f(x) = 2x + 1</span> y se lee «f de x»: f es el nombre de la regla, x es lo que
+          entra y f(x) es lo que sale. A la salida también se le llama y: <span class="expresion">y = f(x)</span>.</p>
+        <p>La misma función se ve de tres maneras: la <strong>regla</strong>, que es la fórmula; la
+          <strong>tabla</strong>, con las parejas de entrada y salida; y la <strong>gráfica</strong>, donde cada
+          pareja es un punto <span class="expresion">(x, y)</span> del plano.</p>
+        <p>Lo que la hace función es la palabra <em>una</em>: a cada x le toca una sola salida, nunca dos. Dos x
+          distintas sí pueden dar la misma salida: en <span class="expresion">f(x) = x²</span>, el 3 y el
+          <span class="expresion">−3</span> dan 9.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaMaquina" data-diapositiva="dos" data-figura="amplia" data-maquina>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMaquina">
+        <span class="lesson-section__kicker">Observa</span> Entra x, sale f(x)
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La regla <span class="expresion">f(x) = 2x + 1</span> es una máquina:
+      entra un número, se multiplica por 2, se le suma 1 y sale el resultado. Cada pareja
+      <span class="expresion">(x, f(x))</span> se anota en la tabla y se vuelve un punto del plano. Después, una recta
+      vertical pone a prueba la gráfica.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-mate" data-escena-fn="maquina" viewBox="0 0 440 300" role="img" aria-labelledby="maquinaTitulo">
+        <title id="maquinaTitulo">A la izquierda, una máquina con la regla f(x) = 2x + 1. Entran, uno por uno, los
+          números −2, −1, 0, 1 y 2; en la máquina aparece la cuenta, como 2(−2) + 1 = −3, y sale el resultado. Abajo, la
+          tabla anota cada pareja. A la derecha, en un plano con la misma escala en los dos ejes, cada pareja se vuelve
+          un punto y la recta los une. Una recta vertical recorre el plano y se detiene en x = 1: toca la gráfica una
+          sola vez, en y = 3. Luego toca dos veces a la circunferencia x² + y² = 5, en y = 2 y en y = −2: la
+          circunferencia no es función.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Una entrada, una salida.</strong><span data-solo-lectura> La recta vertical toca la gráfica de
+        <span class="expresion">f(x) = 2x + 1</span> una sola vez en cada x: es función. A la circunferencia
+        <span class="expresion">x² + y² = 5</span> la toca dos veces en <span class="expresion">x = 1</span>, en
+        <span class="expresion">y = 2</span> y en <span class="expresion">y = −2</span>: no es función.</span><span data-solo-proyeccion> La vertical toca la recta una vez: es función. A la circunferencia, dos veces: no
+        lo es.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEvaluar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEvaluar">
+        <span class="lesson-section__kicker">Reglas</span> Evaluar es sustituir
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Evaluar es cambiar x por el número, entre paréntesis.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Regla</span><span>f(x) = x² − 3x</span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Sustituye</span><span>f(−2) = (−2)² − 3(−2)</span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Calcula</span><span>f(−2) = 4 + 6 = 10</span><span></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Primero la potencia y el producto.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Evaluar f en un número es cambiar cada x por ese número y hacer la
+      cuenta. Escríbelo siempre <strong>entre paréntesis</strong>: así no se pierden ni el signo ni el cuadrado.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Sustituye</span><p>En <span class="expresion">f(x) = x² − 3x</span>, cada x
+        por <span class="expresion">(−2)</span>: <span class="expresion">f(−2) = (−2)² − 3(−2)</span>.</p></li>
+      <li><span class="worked-steps__label">Potencia</span><p>Primero la potencia y el producto:
+        <span class="expresion">(−2)² = (−2)(−2) = 4</span> y <span class="expresion">−3(−2) = 6</span>, porque menos
+        por menos da más.</p></li>
+      <li><span class="worked-steps__label">Suma</span><p>Al final, la suma: <span class="expresion">4 + 6 = 10</span>.
+        <strong class="expresion">f(−2) = 10</strong>.</p></li>
+    </ol>
+    <div class="fn-trampa" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La trampa:</strong> <span class="expresion">−2²</span> no es
+        lo mismo que <span class="expresion">(−2)²</span>. Sin paréntesis, el cuadrado sólo le toca al 2:
+        <span class="expresion">−2² = −4</span>. Con paréntesis se eleva el <span class="expresion">−2</span> completo:
+        <span class="expresion">(−2)² = 4</span>. Es lo que viste en <a href="./signos.html">Signos</a> y en
+        <a href="./potencias-radicales.html">Potencias</a>: al sustituir un negativo, va entre paréntesis.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">−2² no es lo mismo que (−2)².</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Sin paréntesis</span><span>−2² = −(2 · 2) = −4</span><span></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Con paréntesis</span><span>(−2)² = (−2)(−2) = 4</span><span></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Al sustituir un negativo, va entre paréntesis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDominio" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDominio">
+        <span class="lesson-section__kicker">Reglas</span> Dominio y rango
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El dominio son las x que puedes usar; el rango, lo que sale.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El <strong>dominio</strong> son las x que puedes meter a la máquina.
+      Si sólo te dan la regla, son todas las x con las que la cuenta se puede hacer: no se divide entre cero ni se saca
+      raíz cuadrada de un negativo. El <strong>rango</strong> son los valores que salen.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Dominio y rango de tres funciones" tabindex="0">
+      <table class="reference-table reference-table--apilada">
+        <caption class="visually-hidden">Tres funciones con su dominio, su rango y por qué</caption>
+        <thead>
+          <tr><th scope="col">Función</th><th scope="col">Dominio</th><th scope="col">Rango</th><th scope="col">Por qué</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="fn-expr">f(x) = <span class="fr"><span class="fr__n">1</span><span class="fr__d">x − 2</span></span></th>
+            <td class="fn-expr">x ≠ 2</td><td class="fn-expr">y ≠ 0</td>
+            <td>Con <span class="expresion">x = 2</span> se dividiría entre 0. Y 1 entre algo nunca da 0.</td></tr>
+          <tr><th scope="row" class="fn-expr">f(x) = <span class="fn-raiz">√<span class="fn-raiz__dentro">x − 3</span></span></th>
+            <td class="fn-expr">x ≥ 3</td><td class="fn-expr">y ≥ 0</td>
+            <td>Con x menor que 3 queda un negativo adentro. Una raíz da 0 o más.</td></tr>
+          <tr><th scope="row" class="fn-expr">f(x) = x²</th>
+            <td class="fn-expr">Todos los reales</td><td class="fn-expr">y ≥ 0</td>
+            <td>Toda x se puede elevar al cuadrado. Un cuadrado nunca es negativo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Ojo con la orilla:</strong> en
+      <span class="expresion">√(x − 3)</span>, <span class="expresion">x = 3</span> sí se vale, porque
+      <span class="expresion">√0 = 0</span>. Por eso el dominio es <span class="expresion">x ≥ 3</span> y no
+      <span class="expresion">x &gt; 3</span>. Y el rango sale de lo que la regla puede dar: ningún número al cuadrado
+      da negativo, así que <span class="expresion">x²</span> nunca baja de 0.</p>
+  </section>
+
+  <section aria-labelledby="reglasRecta" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRecta">
+        <span class="lesson-section__kicker">Reglas</span> La función lineal: y = mx + b
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En y = mx + b, m es la pendiente y b, la ordenada al origen.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Pendiente</span><span>m = <span class="fr"><span class="fr__n">Δy</span><span class="fr__d">Δx</span></span></span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo"></span><span>m = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Ordenada</span><span>b = f(0)</span><span></span><span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Una función <strong>lineal</strong> se escribe
+      <span class="expresion">f(x) = mx + b</span>, y su gráfica es una recta. <strong>m</strong> es la pendiente:
+      cuánto cambia y por cada unidad que avanza x. <strong>b</strong> es la ordenada al origen: la recta cruza el eje y
+      en <span class="expresion">(0, b)</span>, porque <span class="expresion">f(0) = b</span>.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="fn-fig" viewBox="0 0 200 250" role="img" aria-labelledby="rectaTitulo">
+        <title id="rectaTitulo">La recta y = 2x + 1 en una cuadrícula con la misma escala en los dos ejes. Del punto (0, 1)
+          al punto (2, 5) hay un triángulo: avanza Δx = 2 a la derecha y sube Δy = 4. La recta cruza el eje y en b = 1.</title>
+        <path class="fn-rejilla" d="M40 20V230M70 20V230M100 20V230M130 20V230M160 20V230M40 230H160M40 200H160M40 170H160M40 140H160M40 110H160M40 80H160M40 50H160M40 20H160"/>
+        <path class="fn-eje" d="M40 200H161M70 230V19"/>
+        <path class="fn-punta-eje" d="M167 200l-7 -3.5v7zM70 13l-3.5 7h7z"/>
+        <text class="fn-numero" x="40" y="244" text-anchor="middle">−1</text>
+        <text class="fn-numero" x="100" y="244" text-anchor="middle">1</text>
+        <text class="fn-numero" x="130" y="244" text-anchor="middle">2</text>
+        <text class="fn-numero" x="160" y="244" text-anchor="middle">3</text>
+        <text class="fn-numero" x="34" y="203.4" text-anchor="end">0</text>
+        <text class="fn-numero" x="34" y="143.4" text-anchor="end">2</text>
+        <text class="fn-numero" x="34" y="83.4" text-anchor="end">4</text>
+        <text class="fn-numero" x="34" y="23.4" text-anchor="end">6</text>
+        <text class="fn-nombre-eje" x="171" y="214">x</text>
+        <text class="fn-nombre-eje" x="76" y="16">y</text>
+        <path class="fn-grafica" d="M40 230L145 20"/>
+        <path class="fn-cateto" d="M70 170H130V50"/>
+        <circle class="fn-punto" cx="70" cy="170" r="4.5"/>
+        <circle class="fn-punto" cx="130" cy="50" r="4.5"/>
+        <text class="fn-fig__dato fn-fig__dato--acento fn-cifra" x="100" y="187" text-anchor="middle">Δx = 2</text>
+        <text class="fn-fig__dato fn-fig__dato--acento fn-cifra" x="136" y="114">Δy = 4</text>
+        <text class="fn-fig__dato fn-cifra" x="63" y="166" text-anchor="end">b = 1</text>
+        <text class="fn-fig__dato fn-cifra" x="122" y="44" text-anchor="end">(2, 5)</text>
+      </svg>
+    </figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Pendiente</span><p>Con dos puntos,
+        <span class="expresion">m = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span>:
+        lo que sube entre lo que avanza. En <span class="expresion">y = 2x + 1</span>, de
+        <span class="expresion">(0, 1)</span> a <span class="expresion">(2, 5)</span> sube 4 y avanza 2:
+        <span class="expresion">m = <span class="fr"><span class="fr__n">4</span><span class="fr__d">2</span></span> = 2</span>.</p></li>
+      <li><span class="worked-steps__label">Ordenada</span><p>b es la y cuando <span class="expresion">x = 0</span>: en
+        <span class="expresion">y = 2x + 1</span>, <span class="expresion">b = 1</span>, y la recta cruza el eje y en
+        <span class="expresion">(0, 1)</span>.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Resta en el mismo orden arriba y abajo: si arriba empiezas
+        con la y del segundo punto, abajo empieza con su x.</p></li>
+    </ol>
+    <div class="fn-signos-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El signo de m dice hacia dónde va la recta.</p>
+      </div>
+      <div class="fn-signos">
+        <figure class="fn-signo">
+          <svg viewBox="0 0 76 56" role="img" aria-label="Una recta que sube de izquierda a derecha"><path class="fn-mini__eje" d="M8 44H70M16 52V6"/><path class="fn-mini__curva" d="M10 50L68 12"/></svg>
+          <p class="fn-signo__pie"><span class="expresion">m &gt; 0</span>: sube</p>
+        </figure>
+        <figure class="fn-signo">
+          <svg viewBox="0 0 76 56" role="img" aria-label="Una recta horizontal"><path class="fn-mini__eje" d="M8 44H70M16 52V6"/><path class="fn-mini__curva" d="M10 26H68"/></svg>
+          <p class="fn-signo__pie"><span class="expresion">m = 0</span>: horizontal</p>
+        </figure>
+        <figure class="fn-signo">
+          <svg viewBox="0 0 76 56" role="img" aria-label="Una recta que baja de izquierda a derecha"><path class="fn-mini__eje" d="M8 44H70M16 52V6"/><path class="fn-mini__curva" d="M10 12L68 50"/></svg>
+          <p class="fn-signo__pie"><span class="expresion">m &lt; 0</span>: baja</p>
+        </figure>
+      </div>
+      <div class="tele-formulas" data-solo-proyeccion>
+        <p><span class="tele-formulas__rotulo">MRU</span><span>x = x<sub>0</sub> + v·t</span><span class="tele-formulas__flecha">→</span><span>m = v,&ensp;b = x<sub>0</sub></span></p>
+      </div>
+      <p class="editorial-note" data-solo-lectura>En física, en el
+        <a href="../fisica/mru.html">movimiento rectilíneo uniforme</a>, la posición es
+        <span class="expresion">x = x<sub>0</sub> + v·t</span>: una función lineal del tiempo. Su pendiente es la
+        velocidad v, y su ordenada al origen, <span class="expresion">x<sub>0</sub></span>, la posición en
+        <span class="expresion">t = 0</span>. Ojo: allá la entrada es t y la salida es x.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaFuncion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaFuncion">
+        <span class="lesson-section__kicker">Compara</span> ¿Es función o no?
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Es función si ninguna vertical la toca dos veces.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con la gráfica, imagina una recta vertical que la recorre: si en alguna
+      x la toca dos veces, a esa x le tocan dos salidas y no es función. Con parejas o con una tabla, busca una x
+      repetida con dos salidas distintas.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Cuatro relaciones: cuáles son función y por qué" tabindex="0">
+      <table class="reference-table reference-table--apilada reference-table--funcion">
+        <caption class="visually-hidden">Dos gráficas y dos listas de parejas: si son función y por qué</caption>
+        <thead>
+          <tr><th scope="col">Se ve así</th><th scope="col">¿Es función?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="fn-figura"><svg class="fn-mini" viewBox="0 0 58 62" role="img" aria-label="La parábola y = x² con una recta vertical en x = 1 que la toca una vez"><path class="fn-mini__eje" d="M8 52H52M30 58V6"/><path class="fn-mini__curva" d="M9 7.9L10.1 12.2L11.1 16.3L12.2 20.1L13.2 23.8L14.2 27.2L15.3 30.4L16.4 33.4L17.4 36.1L18.5 38.7L19.5 41L20.6 43.1L21.6 44.9L22.6 46.6L23.7 48L24.8 49.2L25.8 50.2L26.9 51L27.9 51.6L28.9 51.9L30 52L31.1 51.9L32.1 51.6L33.2 51L34.2 50.2L35.2 49.2L36.3 48L37.4 46.6L38.4 44.9L39.5 43.1L40.5 41L41.6 38.7L42.6 36.1L43.6 33.4L44.7 30.4L45.8 27.2L46.8 23.8L47.9 20.1L48.9 16.3L50 12.2L51 7.9"/><path class="fn-mini__vertical" d="M40 6V58"/><circle class="fn-mini__toque" cx="40" cy="42" r="3"/></svg></td>
+            <td><strong>Sí.</strong> La parábola <span class="expresion">y = x²</span>: cada vertical la toca una vez.</td></tr>
+          <tr><td class="fn-figura"><svg class="fn-mini" viewBox="0 0 68 68" role="img" aria-label="La circunferencia x² + y² = 5 con una recta vertical en x = 1 que la toca dos veces"><path class="fn-mini__eje" d="M6 34H62M34 62V6"/><path class="fn-mini__curva" d="M56.4 34L56.3 32.1L56 30.1L55.6 28.2L55 26.4L54.3 24.5L53.4 22.8L52.3 21.2L51.1 19.6L49.8 18.2L48.4 16.9L46.8 15.7L45.2 14.6L43.5 13.7L41.6 13L39.8 12.4L37.9 12L35.9 11.7L34 11.6L32.1 11.7L30.1 12L28.2 12.4L26.4 13L24.5 13.7L22.8 14.6L21.2 15.7L19.6 16.9L18.2 18.2L16.9 19.6L15.7 21.2L14.6 22.8L13.7 24.5L13 26.4L12.4 28.2L12 30.1L11.7 32.1L11.6 34L11.7 35.9L12 37.9L12.4 39.8L13 41.6L13.7 43.5L14.6 45.2L15.7 46.8L16.9 48.4L18.2 49.8L19.6 51.1L21.2 52.3L22.8 53.4L24.5 54.3L26.4 55L28.2 55.6L30.1 56L32.1 56.3L34 56.4L35.9 56.3L37.9 56L39.8 55.6L41.6 55L43.5 54.3L45.2 53.4L46.8 52.3L48.4 51.1L49.8 49.8L51.1 48.4L52.3 46.8L53.4 45.2L54.3 43.5L55 41.6L55.6 39.8L56 37.9L56.3 35.9L56.4 34Z"/><path class="fn-mini__vertical" d="M44 6V62"/><circle class="fn-mini__toque" cx="44" cy="14" r="3"/><circle class="fn-mini__toque" cx="44" cy="54" r="3"/></svg></td>
+            <td><strong>No.</strong> La circunferencia <span class="expresion">x² + y² = 5</span>: en
+              <span class="expresion">x = 1</span>, y vale 2 o <span class="expresion">−2</span>.</td></tr>
+          <tr><td class="fn-expr">(1, 2), (2, 3), (1, 5)</td>
+            <td><strong>No.</strong> Al 1 le tocan dos salidas: 2 y 5.</td></tr>
+          <tr><td class="fn-expr">(−2, 4), (2, 4), (3, 9)</td>
+            <td><strong>Sí.</strong> El 4 sale dos veces, pero cada x tiene una sola salida.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>El error más común:</strong> creer que no es función porque
+      dos x dan la misma salida. Eso sí se vale: en <span class="expresion">y = x²</span>, el
+      <span class="expresion">−2</span> y el 2 dan 4. Lo que no se vale es que una x dé dos salidas.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Repetir una salida sí se vale.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">No se vale</span><span class="tele-contraste__mal">una x, dos salidas</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Sí se vale</span><span class="tele-contraste__bien">dos x, una salida</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En y = x²: f(−2) = 4 y f(2) = 4.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemploFn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemploFn">
+        <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> Paso a paso
+      </h2>
+    </header>
+    <div class="ejemplos">
+      <div class="ejemplo">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">¿Cuál es el dominio y el rango de
+          <span class="expresion">f(x) = √(x − 1) + 2</span>?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Dominio: x ≥ 1</p>
+          <p>Rango: y ≥ 2</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Lo que no</span><p>Adentro de la raíz no puede quedar un negativo:
+            <span class="expresion">x − 1 ≥ 0</span>, así que <span class="expresion">x ≥ 1</span>.</p></li>
+          <li><span class="worked-steps__label">Lo que sale</span><p>La raíz vale 0 o más; con el 2, f(x) vale 2 o
+            más. El 2 sale con <span class="expresion">x = 1</span>, y cualquier número mayor también: con
+            <span class="expresion">x = 10</span>, <span class="expresion">√9 + 2 = 5</span>.</p></li>
+          <li><span class="worked-steps__label">Respuesta</span><p><strong>Dominio: x ≥ 1. Rango: y ≥ 2.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un viaje en taxi de 3&nbsp;km cuesta $45 y uno de 7&nbsp;km,
+          $85. Cobra un banderazo más una tarifa por kilómetro. ¿Cuánto cuesta uno de 10&nbsp;km?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>C(x) = 10x + 15</p>
+          <p>C(10) = $115</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Pendiente</span><p><span class="expresion">m = <span class="fr"><span class="fr__n">85 − 45</span><span class="fr__d">7 − 3</span></span>
+            = <span class="fr"><span class="fr__n">40</span><span class="fr__d">4</span></span> = 10</span>: cada kilómetro
+            cuesta $10.</p></li>
+          <li><span class="worked-steps__label">Ordenada</span><p>Con el primer viaje,
+            <span class="expresion">45 = 10(3) + b</span>, así que <span class="expresion">b = 45 − 30 = 15</span>: el
+            banderazo es de $15.</p></li>
+          <li><span class="worked-steps__label">Predice</span><p><span class="expresion">C(x) = 10x + 15</span> y
+            <span class="expresion">C(10) = 100 + 15 = 115</span>. Con el otro viaje se comprueba:
+            <span class="expresion">10(7) + 15 = 85</span> ✓. <strong>Cuesta $115.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fn-es-funcion", "fn-evalua", "fn-dominio", "fn-pendiente"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-funciones.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h6m1 0h1m7 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m6 0h2m2 0h1m2 0h1m1 0h6m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m5 0h3m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m5 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m4 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m6 0h2m1 0h3m1 0h1m1 0h1M4 12.5h1m1 0h5m3 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h5M5 13.5h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2M9 14.5h4m4 0h5m1 0h1m2 0h1m2 0h7m2 0h3M12 15.5h5m1 0h2m3 0h4m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1M5 16.5h1m1 0h1m2 0h4m1 0h7m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M6 17.5h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1M6 18.5h1m2 0h3m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1M5 19.5h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h1m6 0h1m2 0h1m1 0h1m2 0h2M4 20.5h1m2 0h1m1 0h2m4 0h4m3 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h3M4 21.5h1m1 0h3m2 0h1m4 0h1m2 0h2m4 0h1m3 0h1m2 0h2m5 0h1M6 22.5h1m3 0h2m1 0h1m2 0h2m6 0h5m2 0h2m2 0h1m1 0h1m1 0h2M5 23.5h1m7 0h4m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m5 0h1M4 24.5h1m4 0h2m1 0h1m1 0h1m1 0h1m4 0h1m4 0h5m1 0h3m1 0h3M4 25.5h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h4m1 0h1m4 0h1M5 26.5h3m1 0h3m6 0h2m1 0h1m2 0h2m2 0h4m1 0h5m1 0h2M4 27.5h1m2 0h2m3 0h4m2 0h5m2 0h4m2 0h6m3 0h1M4 28.5h3m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m3 0h2m2 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M4 30.5h1m1 0h10m1 0h4m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m3 0h2m1 0h5m1 0h1m1 0h1m2 0h6m6 0h2m4 0h1M4 32.5h1m3 0h3m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h9m1 0h1m1 0h1M12 33.5h3m5 0h1m2 0h2m1 0h2m3 0h2m3 0h2M4 34.5h7m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h4m1 0h2m2 0h1m8 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h4m1 0h4m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h3m3 0h1m1 0h1m3 0h1m8 0h4M4 39.5h1m5 0h1m3 0h2m4 0h1m1 0h1m2 0h1m5 0h3m2 0h1m3 0h1M4 40.5h7m1 0h7m1 0h2m4 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFn">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFn">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:funciones" data-modos='[
+      {"id":"evaluar","nombre":"Evaluar","generadores":["fn-evalua"]},
+      {"id":"funcion","nombre":"¿Es función?","generadores":["fn-es-funcion"]},
+      {"id":"dominio","nombre":"Dominio","generadores":["fn-dominio"]},
+      {"id":"recta","nombre":"Pendiente y recta","generadores":["fn-pendiente","fn-recta"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fn-evalua","fn-es-funcion","fn-dominio","fn-pendiente","fn-recta"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-funciones.pdf?v=20261118" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/mru.html">En física: movimiento rectilíneo uniforme →</a>
+  </nav>
+</footer>
+
+</body>
+</html>

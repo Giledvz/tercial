@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-theme-pref="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Tarea 9 - Movimiento rectilíneo uniforme · Física · Tercial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/components.css">
+  <link rel="stylesheet" href="../assets/css/exam-print.css">
+  <link rel="stylesheet" href="../assets/css/tarea-print.css">
+  <style>
+    /* Sólo en esta tarea: fracciones apiladas como en la lección (tarea-print.css todavía no las
+       trae), las gráficas x–t (ejes en tinta, la recta en coñac) y los problemas en dos columnas,
+       cada uno con su recuadro para las cuentas y el renglón del resultado al fondo. */
+    .fr { display: inline-flex; flex-direction: column; align-items: center; margin: 0 .12em; line-height: 1; vertical-align: middle; }
+    .fr__n { padding: 0 .15em .1em; border-bottom: .06em solid currentColor; }
+    .fr__d { padding: .1em .15em 0; }
+    .task-formula strong .fr { font-size: 11pt; }
+    .tg { display: block; width: 100%; height: auto; overflow: visible; margin-top: 4pt; }
+    .tg-eje { fill: none; stroke: var(--ink-500); stroke-width: 1.1; }
+    .tg-punta { fill: var(--ink-500); stroke: none; }
+    .tg-rejilla { fill: none; stroke: var(--crema-500); stroke-width: .6; }
+    .tg-guia { fill: none; stroke: var(--ink-300); stroke-width: .7; stroke-dasharray: 2 2.5; }
+    .tg-curva { fill: none; stroke: var(--accent-conac); stroke-width: 2; stroke-linecap: round; }
+    .tg-punto { fill: var(--accent-conac); stroke: none; }
+    .tg text { fill: var(--ink-500); font-family: var(--font-family-mono); font-size: 9px; stroke: none; }
+    .tg .tg-letra { fill: var(--ink-700); font-style: italic; }
+    .tg .tg-lectura { fill: var(--ink-900); font-size: 10px; font-weight: var(--font-weight-medium); paint-order: stroke; stroke: #fff; stroke-width: 2.5px; }
+    /* Dos problemas por renglón: el recuadro de las cuentas crece hasta igualar al vecino. */
+    .task-dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.32in; }
+    .task-dos > .exam-pdf__exercise { margin-bottom: 0.2in; }
+    .task-dos .exam-pdf__body { display: flex; flex-direction: column; font-size: 9.5pt; line-height: 1.38; }
+    .task-dos .exam-pdf__body p { margin-bottom: 0; }
+    .task-dos .task-work { flex: 1 0 0.62in; margin-top: 5pt; }
+    .task-dos .task-work--corta { flex-basis: 0.3in; }
+    .task-dos .tg { max-width: 2in; }
+    .task-page-break .task-dos > .exam-pdf__exercise { margin-bottom: 0.15in; }
+    .task-page-break .task-dos .task-work { flex-basis: 0.44in; }
+    .task-page-break .task-dos .task-work--corta { flex-basis: 0.26in; }
+    /* Los resultados de una gráfica, de dos en dos. */
+    .task-respuestas { display: grid; grid-template-columns: repeat(2, auto); justify-content: space-between; column-gap: 8pt; }
+    .task-respuestas .task-answer { justify-content: flex-start; gap: 4pt; white-space: nowrap; }
+    .task-respuestas .task-answer + .task-answer { margin-top: 5pt; }
+    .task-respuestas .task-answer--ancha { grid-column: 1 / -1; }
+    .task-respuestas .task-answer > span.task-hueco { width: 0.5in; }
+    .task-respuestas .task-answer > span.task-hueco--larga { width: 1.75in; }
+    .task-respuestas .task-answer > span.task-hueco--ecuacion { width: 0.85in; }
+    .task-etiqueta { font-style: normal; }
+    .task-dos .task-answer { margin-top: 5pt; }
+    .task-answer + .task-answer { margin-top: 2pt; }
+    .task-answer > span.task-hueco--larga { width: 1.6in; }
+    .task-answer b { white-space: nowrap; }
+    .task-sinpartir { white-space: nowrap; }
+  </style>
+</head>
+<body>
+<main class="exam-pdf exam-pdf--fundamentos">
+  <header class="exam-pdf__hero">
+    <p class="exam-pdf__eyebrow">Tarea 9 · Física</p>
+    <h1 class="exam-pdf__title">Movimiento rectilíneo <em>uniforme</em></h1>
+    <p class="exam-pdf__meta">MRU: la fórmula y sus despejes, km/h y m/s, la gráfica x–t, la rapidez media, encuentro y alcance</p>
+  </header>
+
+  <div class="task-student">
+    <p>Nombre <span></span></p>
+    <p>Fecha <span></span></p>
+  </div>
+
+  <div class="exam-pdf__instructions">
+    <span class="exam-pdf__instructions-label">Instrucciones</span>
+    <p>Resuelve sin calculadora. Escribe cada dato con su nombre (d = …, t = …) y, antes de calcular, pasa todo a las
+      mismas unidades: km con horas o m con segundos. Cada resultado lleva su unidad.</p>
+  </div>
+
+  <div class="task-formula">
+    <p><strong>v = <span class="fr"><span class="fr__n">d</span><span class="fr__d">t</span></span></strong> &emsp;·&emsp; <strong>x = x<sub>0</sub> + v·t</strong> &emsp;·&emsp; <strong>1&nbsp;km = 1,000&nbsp;m</strong> &emsp;·&emsp; <strong>1&nbsp;h = 3,600&nbsp;s</strong></p>
+  </div>
+
+  <ol class="exam-pdf__exercises task-exercises task-dos">
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">2 pts</span> El elevador de un edificio sube 42&nbsp;m en 14&nbsp;s a velocidad constante.
+        ¿Qué velocidad lleva?</p>
+      <div class="task-work"></div>
+      <p class="task-answer">v = <span class="task-hueco"></span> <b>m/s</b></p>
+    </div></li>
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">2 pts</span> Una corredora mantiene 5&nbsp;m/s durante toda una carrera de 12&nbsp;km.
+        ¿Cuántos minutos tarda?</p>
+      <div class="task-work"></div>
+      <p class="task-answer">t = <span class="task-hueco"></span> <b>min</b></p>
+    </div></li>
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">2 pts</span> Un avión vuela a 840&nbsp;km/h constantes. ¿Qué distancia recorre en
+        20&nbsp;min?</p>
+      <div class="task-work"></div>
+      <p class="task-answer">d = <span class="task-hueco"></span> <b>km</b></p>
+    </div></li>
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">3 pts</span> Un tren va a 162&nbsp;km/h. ¿A cuántos m/s va? ¿Cuántos metros avanza
+        en 20&nbsp;s?</p>
+      <div class="task-work"></div>
+      <p class="task-answer">v = <span class="task-hueco"></span> <b>m/s</b></p>
+      <p class="task-answer">d = <span class="task-hueco"></span> <b>m</b></p>
+    </div></li>
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">2 pts</span> Un ciclista va a 8&nbsp;m/s y un scooter eléctrico, a 27&nbsp;km/h. ¿Quién
+        va más rápido? Compáralos en las mismas unidades.</p>
+      <div class="task-work"></div>
+      <p class="task-answer">Va más rápido <span class="task-hueco task-hueco--larga"></span></p>
+    </div></li>
+    <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+      <p><span class="exam-pdf__points">3 pts</span> Un camión sale de Toluca a las 7:50 a.m. hacia la Ciudad de
+        México, a 60&nbsp;km, con una velocidad media de 48&nbsp;km/h. ¿Cuánto tarda? ¿A qué hora llega?</p>
+      <div class="task-work"></div>
+      <p class="task-answer">Tarda <span class="task-hueco"></span></p>
+      <p class="task-answer">Llega a las <span class="task-hueco"></span></p>
+    </div></li>
+  </ol>
+
+  <div class="task-page-break">
+    <header class="task-page-heading">
+      <strong>Movimiento rectilíneo uniforme</strong>
+      <span>Tarea 9 · página 2</span>
+    </header>
+    <ol class="exam-pdf__exercises task-exercises task-dos" style="counter-reset: exercise 6">
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">4 pts</span> Posición de una corredora en una pista recta. Halla su velocidad,
+          dónde estaba en t = 0 y su ecuación. ¿Dónde estará en t = 10&nbsp;s?</p>
+        <svg class="tg" viewBox="0 0 236 160" role="img" aria-label="Gráfica de posición contra tiempo de 0 a 8 segundos: una recta que sube y pasa por 8 metros en 1 segundo y por 28 metros en 5 segundos."><path class="tg-rejilla" d="M52.5,16V128M75,16V128M97.5,16V128M120,16V128M142.5,16V128M165,16V128M187.5,16V128M210,16V128M30,105.6H210M30,83.2H210M30,60.8H210M30,38.4H210M30,16H210"/><path class="tg-eje" d="M30,128V10M30,128H217"/><path class="tg-punta" d="M30,5L27,11L33,11ZM222,128L216,125L216,131Z"/><text x="30" y="141" text-anchor="middle">0</text><text x="52.5" y="141" text-anchor="middle">1</text><text x="75" y="141" text-anchor="middle">2</text><text x="97.5" y="141" text-anchor="middle">3</text><text x="120" y="141" text-anchor="middle">4</text><text x="142.5" y="141" text-anchor="middle">5</text><text x="165" y="141" text-anchor="middle">6</text><text x="187.5" y="141" text-anchor="middle">7</text><text x="210" y="141" text-anchor="middle">8</text><text x="25" y="131" text-anchor="end">0</text><text x="25" y="108.6" text-anchor="end">10</text><text x="25" y="86.2" text-anchor="end">20</text><text x="25" y="63.8" text-anchor="end">30</text><text x="25" y="41.4" text-anchor="end">40</text><text x="25" y="19" text-anchor="end">50</text><text class="tg-letra" x="25" y="10" text-anchor="end">x (m)</text><text class="tg-letra" x="234" y="155" text-anchor="end">t (s)</text><path class="tg-curva" d="M30,121.3L210,31.7"/><path class="tg-guia" d="M52.5,128V110.1H30M142.5,128V65.3H30"/><circle class="tg-punto" cx="52.5" cy="110.1" r="3"/><text class="tg-lectura" x="58.5" y="122.1" text-anchor="start">(1 s, 8 m)</text><circle class="tg-punto" cx="142.5" cy="65.3" r="3"/><text class="tg-lectura" x="136.5" y="58.3" text-anchor="end">(5 s, 28 m)</text></svg>
+        <div class="task-work task-work--corta"></div>
+        <div class="task-respuestas">
+          <p class="task-answer">v = <span class="task-hueco"></span> <b>m/s</b></p>
+          <p class="task-answer"><em class="task-etiqueta">x<sub>0</sub> =</em> <span class="task-hueco"></span> <b>m</b></p>
+          <p class="task-answer">x = <span class="task-hueco task-hueco--ecuacion"></span></p>
+          <p class="task-answer">En 10&nbsp;s: <span class="task-hueco"></span> <b>m</b></p>
+        </div>
+      </div></li>
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">3 pts</span> Un auto regresa a su casa, en x = 0. ¿Qué velocidad lleva y qué
+          dice su signo? Si sigue igual, ¿cuándo llega?</p>
+        <svg class="tg" viewBox="0 0 236 160" role="img" aria-label="Gráfica de posición contra tiempo de 0 a 6 segundos: una recta que baja y pasa por 40 metros en 1 segundo y por 20 metros en 5 segundos."><path class="tg-rejilla" d="M60,16V128M90,16V128M120,16V128M150,16V128M180,16V128M210,16V128M30,105.6H210M30,83.2H210M30,60.8H210M30,38.4H210M30,16H210"/><path class="tg-eje" d="M30,128V10M30,128H217"/><path class="tg-punta" d="M30,5L27,11L33,11ZM222,128L216,125L216,131Z"/><text x="30" y="141" text-anchor="middle">0</text><text x="60" y="141" text-anchor="middle">1</text><text x="90" y="141" text-anchor="middle">2</text><text x="120" y="141" text-anchor="middle">3</text><text x="150" y="141" text-anchor="middle">4</text><text x="180" y="141" text-anchor="middle">5</text><text x="210" y="141" text-anchor="middle">6</text><text x="25" y="131" text-anchor="end">0</text><text x="25" y="108.6" text-anchor="end">10</text><text x="25" y="86.2" text-anchor="end">20</text><text x="25" y="63.8" text-anchor="end">30</text><text x="25" y="41.4" text-anchor="end">40</text><text x="25" y="19" text-anchor="end">50</text><text class="tg-letra" x="25" y="10" text-anchor="end">x (m)</text><text class="tg-letra" x="234" y="155" text-anchor="end">t (s)</text><path class="tg-curva" d="M30,27.2L210,94.4"/><path class="tg-guia" d="M60,128V38.4H30M180,128V83.2H30"/><circle class="tg-punto" cx="60" cy="38.4" r="3"/><text class="tg-lectura" x="66" y="31.4" text-anchor="start">(1 s, 40 m)</text><circle class="tg-punto" cx="180" cy="83.2" r="3"/><text class="tg-lectura" x="174" y="95.2" text-anchor="end">(5 s, 20 m)</text></svg>
+        <div class="task-work task-work--corta"></div>
+        <div class="task-respuestas">
+          <p class="task-answer">v = <span class="task-hueco"></span> <b>m/s</b></p>
+          <p class="task-answer">Llega: t = <span class="task-hueco"></span> <b>s</b></p>
+          <p class="task-answer task-answer--ancha">El signo dice <span class="task-hueco task-hueco--larga"></span></p>
+        </div>
+      </div></li>
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">3 pts</span> Una ciclista pedalea 1&nbsp;h a 24&nbsp;km/h y luego 2&nbsp;h a 18&nbsp;km/h. Su amigo
+          dice que su rapidez media fue <span class="task-sinpartir">(24 + 18) ÷ 2 = 21&nbsp;km/h</span>. ¿Tiene razón?
+          Calcula la rapidez media.</p>
+        <div class="task-work"></div>
+        <p class="task-answer">¿Tiene razón? <span class="task-hueco"></span></p>
+        <p class="task-answer">Rapidez media = <span class="task-hueco"></span> <b>km/h</b></p>
+      </div></li>
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">3 pts</span> Vas a casa de tu abuela a 40&nbsp;km/h y vuelves por la misma ruta a
+          60&nbsp;km/h. ¿Cuál fue tu rapidez media en todo el viaje? ¿Y tu desplazamiento?</p>
+        <div class="task-work"></div>
+        <p class="task-answer">Rapidez media = <span class="task-hueco"></span> <b>km/h</b></p>
+        <p class="task-answer">Desplazamiento = <span class="task-hueco"></span></p>
+      </div></li>
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">4 pts</span> Dos amigas en bicicleta, en los extremos de una calle recta de
+          1,800&nbsp;m, salen al mismo tiempo una hacia la otra, a 5&nbsp;m/s y a 7&nbsp;m/s. ¿Cuándo se encuentran? ¿A cuántos metros
+          de donde salió la de 5&nbsp;m/s?</p>
+        <div class="task-work"></div>
+        <p class="task-answer">t = <span class="task-hueco"></span> <b>s</b></p>
+        <p class="task-answer">A <span class="task-hueco"></span> <b>m</b></p>
+      </div></li>
+      <li class="exam-pdf__exercise"><div class="exam-pdf__body">
+        <p><span class="exam-pdf__points">4 pts</span> Un autobús deja la central a las 10:00 a.m. a 60&nbsp;km/h. Media hora
+          después, una moto sale de ahí mismo por la misma carretera, a 90&nbsp;km/h. ¿A qué hora lo alcanza? ¿A cuántos
+          km de la central?</p>
+        <div class="task-work"></div>
+        <p class="task-answer">A las <span class="task-hueco"></span></p>
+        <p class="task-answer">A <span class="task-hueco"></span> <b>km</b></p>
+      </div></li>
+    </ol>
+
+    <div class="exam-pdf__total">
+      <span class="exam-pdf__total-label">Total de puntos</span>
+      <span class="exam-pdf__total-value">35</span>
+    </div>
+  </div>
+</main>
+</body>
+</html>
