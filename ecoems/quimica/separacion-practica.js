@@ -40,7 +40,7 @@
     'separacion-08': 'sublimacion',
     'separacion-09': 'filtracion',
     'separacion-10': 'cromatografia',
-    'separacion-11': 'cristalizacion',
+    'separacion-11': 'evaporacion',
     'separacion-12': 'destilacion',
     'separacion-13': 'imantacion',
     'separacion-14': 'sublimacion',
@@ -51,7 +51,7 @@
      fallar, una pista sobre la propiedad que conviene aprovechar. */
   var feedback = {
     'separacion-01': ['¿Cuál de los dos sólidos responde a un imán?', 'El imán atrae al hierro y deja el azufre.'],
-    'separacion-02': ['La sal está disuelta. ¿Cómo recuperas sus cristales?', 'Al evaporarse el agua, la sal forma cristales.'],
+    'separacion-02': ['Se disuelve más en caliente que en frío. ¿Qué pasa al enfriarse la disolución?', 'Al enfriarse, el agua ya no puede tener disuelto todo el sulfato de cobre: sale en cristales puros y las impurezas se quedan disueltas.'],
     'separacion-03': ['Los dos son líquidos que se mezclan. ¿Cuál hierve primero?', 'El alcohol hierve antes que el agua; su vapor se enfría y se recoge por separado.'],
     'separacion-04': ['Forman dos capas. ¿Cómo separas la de arriba de la de abajo?', 'El aceite queda arriba y se separa del agua sin mezclarse.'],
     'separacion-05': ['Cada tinta avanza a distinta velocidad sobre un papel.', 'Cada pigmento avanza distinto por el papel y queda separado de los demás.'],
@@ -60,7 +60,7 @@
     'separacion-08': ['Uno de los dos pasa directamente a gas al calentarse.', 'El hielo seco se vuelve gas y la tierra se queda.'],
     'separacion-09': ['El arroz no se disuelve en el agua. ¿Qué lo retiene y deja pasar el agua?', 'El colador o el filtro retiene el arroz y deja pasar el agua.'],
     'separacion-10': ['Los colorantes están disueltos y avanzan distinto sobre un papel.', 'Cada colorante avanza a distinta velocidad y se separa de los otros.'],
-    'separacion-11': ['La sal está disuelta en el agua de mar.', 'Al evaporarse el agua, quedan los cristales de sal.'],
+    'separacion-11': ['La sal está disuelta, y el agua no hace falta guardarla.', 'En las salinas, el sol evapora el agua y la sal se queda.'],
     'separacion-12': ['Primero el aire se vuelve líquido; cada gas hierve a una temperatura distinta.', 'El nitrógeno y el oxígeno líquidos hierven a temperaturas distintas y se recogen por separado.'],
     'separacion-13': ['La aguja es de metal; la paja no.', 'El imán atrae la aguja de acero y la saca del pajar.'],
     'separacion-14': ['Uno de los dos sólidos pasa directamente a vapor.', 'El yodo pasa a vapor y el azufre se queda.'],
