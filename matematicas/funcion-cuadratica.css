@@ -1,0 +1,350 @@
+/* La función cuadrática: la escena de la tabla y la parábola, las figuras fijas (los tres casos del
+   discriminante, lo que hacen a y c, la gráfica del ejemplo y el corral) y su letra en la tele. El
+   molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a
+   todo <svg>: aquí cada forma declara los suyos.
+   El color del nivel marca sólo lo que está pasando: la x que se evalúa, el eje de simetría, la
+   pareja, el vértice y la parábola que cambia. Todo lo demás va en los neutros. */
+
+/* ---------- El plano: cuadrícula, ejes y números en los bordes ---------- */
+.cq-rejilla {
+  fill: none;
+  stroke: var(--color-border-subtle);
+  stroke-width: .8;
+}
+
+.cq-eje {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+}
+
+.cq-punta-eje { fill: var(--color-border-strong); stroke: none; }
+
+.cq-numero {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+}
+
+.cq-nombre-eje {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Regla, tabla, gráfica: los rótulos de la escena, como los de la lección. */
+.cq-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+/* ---------- La regla, la tabla y las notas ---------- */
+.cq-regla {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 17px;
+}
+
+.cq-tabla__linea {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.cq-tabla__cabeza {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.cq-tabla__dato {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+}
+
+/* La x que se evalúa, la pareja que se marca y la columna del vértice. */
+.cq-tabla__dato.es-activa { fill: var(--color-accent); }
+
+.cq-nota,
+.cq-lista {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 13.5px;
+}
+
+.cq-nota--acento { fill: var(--color-accent); }
+
+/* La lista de cambios: el que está pasando, en el color del nivel; los anteriores, en gris. */
+.cq-lista { fill: var(--color-text-secondary); }
+.cq-lista.es-actual { fill: var(--color-accent); }
+
+/* ---------- La parábola, sus puntos, el eje de simetría y el vértice ---------- */
+.cq-curva {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La copia de y = x², para comparar mientras cambian a y c. */
+.cq-fantasma {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+  stroke-dasharray: 4 4;
+}
+
+.cq-punto {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.5;
+}
+
+/* La altura del punto, del eje x a f(x), mientras sube o baja. */
+.cq-altura {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.cq-eje-sim {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 4;
+}
+
+.cq-pareja {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 2 3;
+}
+
+.cq-anillo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.cq-vertice {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.5;
+}
+
+/* Lo escrito sobre la cuadrícula lleva un borde del color del fondo: las líneas pasan por detrás. */
+.cq-valor,
+.cq-fig__dato,
+.cq-mini__nombre {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.cq-valor {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 12.5px;
+}
+
+/* ---------- Las figuras fijas ---------- */
+/* La gráfica del ejemplo resuelto. */
+.cq-fig {
+  display: block;
+  width: 100%;
+  max-width: 17rem;
+  height: auto;
+  overflow: visible;
+}
+
+.cq-fig__dato {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 11px;
+}
+
+.cq-fig__dato--acento { fill: var(--color-accent); }
+
+.ejemplo .leccion-figura { margin-top: var(--space-5); }
+
+/* Las tres parábolas del discriminante y las tres de «Compara», una junto a la otra. */
+.cq-casos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 9rem));
+  gap: var(--space-5);
+  margin: var(--space-6) 0 0;
+}
+
+.cq-caso { margin: 0; }
+
+.cq-caso svg {
+  display: block;
+  width: 100%;
+  max-width: 7.5rem;
+  height: auto;
+  overflow: visible;
+}
+
+.cq-caso__pie {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-14);
+}
+
+.cq-casos-pantalla > .editorial-note { margin-top: var(--space-5); }
+
+/* Al leer, las notas toman aire después de los pasos, de una tabla y de las figuras: entre ellas va
+   una pantalla que sólo existe en la tele, así que la regla de dos notas seguidas no las alcanza. */
+.worked-steps ~ .editorial-note,
+.reference-table-wrap + .editorial-note,
+.cq-casos + .editorial-note { margin-top: var(--space-5); }
+
+.cq-mini__eje {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.1;
+}
+
+.cq-mini__curva {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cq-mini__curva--acento { stroke: var(--color-accent); }
+
+.cq-mini__toque {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.cq-mini__nombre {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 9.5px;
+  stroke-width: 2.5px;
+}
+
+.cq-mini__nombre--acento { fill: var(--color-accent); }
+
+/* El corral junto a la barda, visto desde arriba. */
+.cq-corral {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  overflow: visible;
+}
+
+.cq-barda {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 4;
+  stroke-linecap: butt;
+}
+
+.cq-barda__trama {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.cq-malla {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.cq-corral__nombre {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.cq-corral__medida {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+}
+
+/* ---------- Tablas: las funciones se leen como matemáticas ---------- */
+.reference-table tbody th.cq-expr,
+.cq-expr {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* En el celular, cuando la tabla se apila, la función va en su propio renglón. */
+@media (max-width: 36rem) {
+  .reference-table--apilada tbody th.cq-expr { margin-bottom: var(--space-1); }
+}
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, las cifras de la escena y de las figuras, las funciones de las tablas y los planteos
+   van con la letra del texto (cifras sin adornos), como las piezas de la tele en leccion.css. Las
+   escenas no miden su texto: todo va anclado a una orilla o al centro, con aire para las dos letras. */
+html[data-proyeccion] .es-proyectada .cq-cifra,
+html[data-proyeccion] .es-proyectada .cq-expr,
+html[data-proyeccion] .es-proyectada .cq-fig__dato,
+html[data-proyeccion] .es-proyectada .cq-mini__nombre,
+html[data-proyeccion] .es-proyectada .cq-caso__pie .expresion,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .reference-table tbody th.cq-expr,
+html[data-proyeccion] .es-proyectada .cq-expr { font-size: calc(var(--u) * 2.2); }
+
+/* Dos bloques de fórmulas seguidos (la regla y sus casos) alinean sus fórmulas: el rótulo mide lo
+   mismo en los dos, aunque cada bloque mida sus columnas por su cuenta. */
+html[data-proyeccion] .es-proyectada .cq-formulas .tele-formulas__rotulo { min-width: calc(var(--u) * 9); }
+
+/* Las tres parábolas, una junto a la otra, del ancho de la pantalla; cada pie, en un renglón. */
+html[data-proyeccion] .es-proyectada .cq-casos {
+  grid-template-columns: repeat(3, calc(var(--u) * 26));
+  column-gap: calc(var(--u) * 3);
+  margin: 0;
+}
+
+html[data-proyeccion] .es-proyectada .cq-caso svg {
+  width: calc(var(--u) * 19);
+  max-width: none;
+}
+
+/* Al crecer, el trazo no engorda: se mide en la pantalla, como la letra. */
+html[data-proyeccion] .es-proyectada .cq-caso .cq-mini__curva {
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--u) * .32);
+}
+
+html[data-proyeccion] .es-proyectada .cq-caso .cq-mini__eje {
+  vector-effect: non-scaling-stroke;
+  stroke-width: calc(var(--u) * .14);
+}
+
+html[data-proyeccion] .es-proyectada .cq-caso__pie {
+  margin-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 2);
+}
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }

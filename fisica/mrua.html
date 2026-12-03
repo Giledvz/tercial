@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Movimiento rectilíneo uniformemente acelerado · Física · Tercial</title>
+<meta name="description" content="El MRUA: en línea recta y con una velocidad que cambia lo mismo cada segundo. La aceleración, las tres fórmulas y cómo escoger la que sirve, la gráfica v–t, la caída libre y el tiro vertical. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-cinematica-mrua">
+<meta name="tercial:resource-title" content="Movimiento rectilíneo uniformemente acelerado">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="mrua">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./mrua.css?v=20261203">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-mrua.js?v=20261203"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-mrua.js?v=20261203"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 10 · Física</p>
+    <h1 class="hero__title">Movimiento rectilíneo uniformemente <em>acelerado</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En línea recta, con una velocidad que cambia lo mismo cada segundo: así
+      arranca un auto, así frena y así cae una piedra. Aquí ves la aceleración, las tres fórmulas del MRUA y cómo
+      escoger la que sirve, la gráfica v–t que las comprueba, la caída libre y el tiro vertical.</span><span data-solo-proyeccion>MRUA,
+      caída libre y tiro vertical: la velocidad cambia lo mismo cada segundo.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 1 del temario: cinemática</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/funcion-cuadratica.html">En matemáticas: la función cuadrática</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaMrua" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMrua">
+        <span class="lesson-section__kicker">Idea central</span> La velocidad cambia lo mismo cada segundo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La aceleración mide ese cambio.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Aceleración</span><span>a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Ejemplo</span><span>a = <span class="fr"><span class="fr__n">30&nbsp;m/s − 10&nbsp;m/s</span><span class="fr__d">5&nbsp;s</span></span> = 4&nbsp;m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si a = 0, es el MRU.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Gana lo mismo <em>cada segundo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>MRUA quiere decir movimiento rectilíneo uniformemente acelerado. <strong>Rectilíneo</strong>, porque va en
+          línea recta, como en el MRU; <strong>uniformemente acelerado</strong>, porque su velocidad cambia, y cambia
+          parejo: lo mismo en cada segundo. Un auto que pasa de 10&nbsp;m/s a 30&nbsp;m/s en 5&nbsp;s gana 20&nbsp;m/s en 5&nbsp;s: 4&nbsp;m/s en
+          cada segundo.</p>
+        <p>Ese cambio es la <strong>aceleración</strong>: lo que cambia la velocidad entre el tiempo que tarda,
+          <span class="expresion">a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span>, donde v<sub>0</sub> es la velocidad
+          inicial y v<sub>f</sub>, la final. Para el auto, <span class="expresion">a = (30&nbsp;m/s − 10&nbsp;m/s) ÷ 5&nbsp;s = 4&nbsp;m/s²</span>.
+          Se mide en m/s², metros por segundo cada segundo: el auto gana 4&nbsp;m/s en cada segundo.</p>
+        <p>Si <span class="expresion">a = 0</span>, la velocidad no cambia: es el <a href="./mru.html">MRU</a> de la
+          semana pasada. Y frenar también es acelerar, pero en contra. Si un auto va hacia adelante y pasa de 20&nbsp;m/s a
+          8&nbsp;m/s en 4&nbsp;s, <span class="expresion">a = (8&nbsp;m/s − 20&nbsp;m/s) ÷ 4&nbsp;s = −3&nbsp;m/s²</span>: la aceleración es
+          negativa, y pierde 3&nbsp;m/s en cada segundo.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaMrua" data-diapositiva="dos" data-figura="amplia" data-carrito>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMrua">
+        <span class="lesson-section__kicker">Observa</span> Un carrito y una pelota
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un carrito arranca del reposo en una pista recta y acelera 2&nbsp;m/s²: gana
+      2&nbsp;m/s cada segundo. Cada segundo deja una marca en el piso, justo en su defensa de atrás. Debajo se dibujan sus
+      dos gráficas con el mismo eje de tiempo, como en <a href="./graficas-movimiento.html">Gráficas II</a>: la
+      posición (x–t) y la velocidad (v–t).</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-mrua" data-escena-fisica="carrito" viewBox="0 0 440 330" role="img" aria-labelledby="carritoTitulo">
+        <title id="carritoTitulo">Arriba, una pista recta vista de lado, con una regla de 0 a 20 metros: un auto sale
+          del reposo en x igual a 0 y acelera 2 metros por segundo al cuadrado. Cada segundo deja una marca en el piso,
+          en su defensa de atrás: en 0, 1, 4, 9 y 16 metros, así que entre una marca y la siguiente hay 1, 3, 5 y 7
+          metros. Abajo, sus dos gráficas contra el tiempo, de 0 a 4 segundos: la posición, una parábola que se empina
+          hasta 16 metros, y la velocidad, una recta que sube 2 metros por segundo cada segundo, de 0 a 8 metros por
+          segundo.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Entre marca y marca: 1, 3, 5 y 7&nbsp;m.</strong><span data-solo-lectura> Cada segundo avanza 2&nbsp;m más que
+        el anterior, porque va 2&nbsp;m/s más rápido. La v–t es una recta que sube 2&nbsp;m/s cada segundo: su pendiente es la
+        aceleración. La x–t es una curva que se empina: una parábola.</span><span data-solo-proyeccion> La v–t es una
+        recta; la x–t, una parábola.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Las marcas quedan en 0, 1, 4, 9 y 16&nbsp;m: los cuadrados de 0, 1, 2, 3 y 4.
+      Como sale del reposo, <span class="expresion">x = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at² = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × 2 × t² = t²</span>: la posición es
+      una función cuadrática del tiempo, y por eso su gráfica es una parábola, como las de
+      <a href="../matematicas/funcion-cuadratica.html">la función cuadrática</a>.</p>
+    <div class="mrua-pelota-bloque" data-diapositiva="dos" data-figura="amplia" data-pelota>
+      <p class="section-intro" data-solo-lectura>Ahora una pelota. La lanzas hacia arriba a 10&nbsp;m/s y la vuelves a
+        atrapar. A su lado se dibuja su altura contra el tiempo (h–t), con la misma escala: la pelota y su punto de la
+        gráfica van siempre a la misma altura.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-mrua" data-escena-fisica="pelota" viewBox="0 0 440 322" role="img" aria-labelledby="pelotaTitulo">
+          <title id="pelotaTitulo">Una persona lanza una pelota hacia arriba a 10 metros por segundo y la vuelve a
+            atrapar. A la izquierda, una regla de 0 a 5 metros sobre su mano; a la derecha, la gráfica de altura contra
+            tiempo, de 0 a 2 segundos, con la misma escala: la pelota y su punto van a la misma altura. La pelota pierde
+            10 metros por segundo cada segundo: en 1 segundo se detiene 5 metros arriba, y en otro segundo vuelve a la
+            mano a 10 metros por segundo, hacia abajo. La gráfica es una parábola que abre hacia abajo; su punto más
+            alto, el vértice, está en 1 segundo y 5 metros.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Pierde 10&nbsp;m/s cada segundo.</strong><span data-solo-lectura> Sale a 10&nbsp;m/s y en 1&nbsp;s se detiene arriba,
+          5&nbsp;m más alto. Luego cae y vuelve a tu mano otro segundo después, a 10&nbsp;m/s: la misma rapidez con que salió,
+          ahora hacia abajo. Su altura contra el tiempo es una parábola que abre hacia abajo, y el punto más alto es su
+          vértice.</span><span data-solo-proyeccion> Arriba se detiene; vuelve a tu mano a 10&nbsp;m/s. Lo más alto es el
+          vértice.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFormulas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFormulas">
+        <span class="lesson-section__kicker">Reglas</span> Tres fórmulas: escoge por el dato que falta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cada fórmula deja fuera un dato.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Sin distancia</span><span>v<sub>f</sub> = v<sub>0</sub> + at</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Sin velocidad final</span><span>d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Sin tiempo</span><span>v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>En el MRUA se juntan cinco cantidades: la velocidad inicial
+      v<sub>0</sub>, la final v<sub>f</sub>, la aceleración a, el tiempo t y la distancia d. Cada problema te da tres y
+      te pide una. La que sobra, la que ni te dan ni te piden, te dice qué fórmula usar: la que no la tiene.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Qué fórmula usar según lo que te dan y lo que te piden" tabindex="0" data-solo-lectura>
+      <table class="reference-table reference-table--apilada">
+        <caption class="visually-hidden">Qué te dan, qué te piden y qué fórmula usar</caption>
+        <thead>
+          <tr><th scope="col">Te dan</th><th scope="col">Te piden</th><th scope="col">Fórmula</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">v<sub>0</sub>, a y t</th><td>v<sub>f</sub></td><td><span class="mrua-formula">v<sub>f</sub> = v<sub>0</sub> + at</span></td></tr>
+          <tr><th scope="row">v<sub>0</sub>, v<sub>f</sub> y t</th><td>a</td><td><span class="mrua-formula">v<sub>f</sub> = v<sub>0</sub> + at</span></td></tr>
+          <tr><th scope="row">v<sub>0</sub>, a y t</th><td>d</td><td><span class="mrua-formula">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span></td></tr>
+          <tr><th scope="row">v<sub>0</sub>, v<sub>f</sub> y a</th><td>d</td><td><span class="mrua-formula">v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span></td></tr>
+          <tr><th scope="row">v<sub>0</sub>, v<sub>f</sub> y d</th><td>a</td><td><span class="mrua-formula">v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Fíjate en el dato que no aparece en cada renglón: en los dos primeros
+      falta d; en el tercero, v<sub>f</sub>; en los dos últimos, t. «Parte del reposo» quiere decir
+      <span class="expresion">v<sub>0</sub> = 0</span>, y «se detiene», <span class="expresion">v<sub>f</sub> = 0</span>.
+      Y si te dan v<sub>0</sub>, v<sub>f</sub> y t y te piden d, ni siquiera necesitas a: te la da el área de la gráfica
+      v–t, en la regla que sigue.</p>
+    <div class="mrua-unidades" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Las fórmulas piden todo en metros y
+        segundos: v en m/s, a en m/s², t en s y d en m. Si te dan km/h, conviértelos antes de sustituir, con un
+        paréntesis para la distancia y otro para el tiempo, como en <a href="./conversiones-unidades.html">Conversiones</a>
+        y en <a href="./mru.html">MRU</a>: <span class="expresion">54 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1 <span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1 <span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 15&nbsp;m/s</span>. Sin calculadora,
+        <span class="expresion">54,000 ÷ 3,600 = 540 ÷ 36 = 15</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Todo en metros y segundos.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">A m/s</span><span>54 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1 <span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1 <span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo"></span><span>= 15&nbsp;m/s</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un paréntesis para la distancia y otro para el tiempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasVt" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasVt">
+        <span class="lesson-section__kicker">Reglas</span> La v–t es una recta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La pendiente es la aceleración; el área, la distancia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Pendiente</span><span>a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Área</span><span>d = <span class="fr"><span class="fr__n">v<sub>0</sub> + v<sub>f</sub></span><span class="fr__d">2</span></span> · t</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">El área es un trapecio.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Como la velocidad cambia lo mismo cada segundo, la gráfica de velocidad contra tiempo es
+        una recta. En ella se leen las dos cosas de <a href="./graficas-leer.html">Gráficas I</a>: la pendiente y el
+        área.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Pendiente</span><p>Es la aceleración. En la figura, el auto de la idea
+          central pasa de 10&nbsp;m/s a 30&nbsp;m/s en 5&nbsp;s: la recta sube 20&nbsp;m/s en 5&nbsp;s, <span class="expresion">a = 20 ÷ 5 = 4&nbsp;m/s²</span>.
+          Si frena, la recta baja y la pendiente sale negativa.</p></li>
+        <li><span class="worked-steps__label">Área</span><p>Es la distancia. Bajo la recta queda un trapecio:
+          <span class="expresion">d = <span class="fr"><span class="fr__n">v<sub>0</sub> + v<sub>f</sub></span><span class="fr__d">2</span></span> · t</span>, el promedio de las dos velocidades
+          por el tiempo. Aquí, <span class="expresion">d = <span class="fr"><span class="fr__n">10 + 30</span><span class="fr__d">2</span></span> × 5 = 20 × 5 = 100&nbsp;m</span>.</p></li>
+        <li><span class="worked-steps__label">Comprueba</span><p>El trapecio es un rectángulo más un triángulo. El
+          rectángulo, <span class="expresion">10 × 5 = 50&nbsp;m</span>, es lo que avanzaría sin acelerar,
+          <span class="expresion">v<sub>0</sub>t</span>. El triángulo mide t de base y at de alto, lo que sube la recta:
+          <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × t × at = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span>, aquí <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × 5 × 20 = 50&nbsp;m</span>.
+          Juntos dan la segunda fórmula, <span class="expresion">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at² = 50 + 50 = 100&nbsp;m</span>.
+          La tercera también cuadra: <span class="expresion">30² − 10² = 800</span> y
+          <span class="expresion">2 × 4 × 100 = 800</span>.</p></li>
+        <li><span class="worked-steps__label">La x–t</span><p>Si sumas esas áreas segundo a segundo, sale la posición: como
+          en el carrito, es una función cuadrática del tiempo, y su gráfica, una parábola.</p></li>
+      </ol>
+    </div>
+    <figure class="leccion-figura mrua-figura" data-lado="figura"><svg class="mrua-graf" viewBox="0 0 300 224" role="img" aria-label="Gráfica de velocidad contra tiempo: una recta que sube de 10 metros por segundo en t igual a 0 a 30 metros por segundo en t igual a 5 segundos. Su pendiente es 20 entre 5, 4 metros por segundo al cuadrado: la aceleración. El área bajo la recta es un trapecio, partido en un rectángulo de 10 por 5, 50 metros, y un triángulo de un medio por 5 por 20, otros 50 metros: la distancia es 100 metros."><path class="mrua-graf__area" d="M50,134H260V184H50Z"/><path class="mrua-graf__triangulo" d="M50,134L260,34V134Z"/><path class="mrua-graf__rejilla" d="M92,34V184M134,34V184M176,34V184M218,34V184M260,34V184M50,159H260M50,134H260M50,109H260M50,84H260M50,59H260M50,34H260"/><path class="mrua-graf__eje" d="M50,184V26M50,184H268"/><path class="mrua-graf__punta" d="M50,20L46.5,28L53.5,28ZM274,184L266,180.5L266,187.5Z"/><text class="mrua-graf__num" x="50" y="198" text-anchor="middle">0</text><text class="mrua-graf__num" x="92" y="198" text-anchor="middle">1</text><text class="mrua-graf__num" x="134" y="198" text-anchor="middle">2</text><text class="mrua-graf__num" x="176" y="198" text-anchor="middle">3</text><text class="mrua-graf__num" x="218" y="198" text-anchor="middle">4</text><text class="mrua-graf__num" x="260" y="198" text-anchor="middle">5</text><text class="mrua-graf__num" x="44" y="187.5" text-anchor="end">0</text><text class="mrua-graf__num" x="44" y="137.5" text-anchor="end">10</text><text class="mrua-graf__num" x="44" y="87.5" text-anchor="end">20</text><text class="mrua-graf__num" x="44" y="37.5" text-anchor="end">30</text><text class="mrua-graf__titulo" x="44" y="16" text-anchor="end">v (m/s)</text><text class="mrua-graf__titulo" x="298" y="178" text-anchor="end">t (s)</text><path class="mrua-graf__recta" d="M50,134L260,34"/><circle class="mrua-graf__punto" cx="50" cy="134" r="3.6"/><circle class="mrua-graf__punto" cx="260" cy="34" r="3.6"/><text class="mrua-graf__etiqueta" x="56" y="46" text-anchor="start">pendiente: 20 ÷ 5 = 4 m/s²</text><text class="mrua-graf__etiqueta" x="155" y="163" text-anchor="middle">10 × 5 = 50 m</text><text class="mrua-graf__etiqueta" x="254" y="122" text-anchor="end">½ × 5 × 20 = 50 m</text></svg></figure>
+  </section>
+
+  <section aria-labelledby="reglasCaida" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCaida">
+        <span class="lesson-section__kicker">Reglas</span> Caída libre y tiro vertical
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin aire, todo cae igual.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Datos</span><span>v<sub>0</sub> = 0&emsp;a = g = 10&nbsp;m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Velocidad</span><span>v<sub>f</sub> = gt</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Altura</span><span>h = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>gt²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Sin tiempo</span><span>v<sub>f</sub>² = 2gh</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Si sueltas una piedra, cae cada vez más rápido: es un MRUA. Cerca del suelo, y sin aire
+        que la frene, todo cae con la misma aceleración, la de la gravedad: <span class="expresion">g = 9.8&nbsp;m/s²</span>,
+        que en clase redondeamos a <span class="expresion">g = 10&nbsp;m/s²</span>. Cada segundo gana 10&nbsp;m/s.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Caída libre</span><p>La sueltas, así que <span class="expresion">v<sub>0</sub> = 0</span>,
+          y, como cae, ahí se toma hacia abajo como positivo: <span class="expresion">a = g = 10&nbsp;m/s²</span>. A la distancia que cae se le llama altura, h. Las tres fórmulas quedan
+          más cortas: <span class="expresion">v<sub>f</sub> = gt</span>, <span class="expresion">h = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>gt²</span> y
+          <span class="expresion">v<sub>f</sub>² = 2gh</span>.</p></li>
+        <li><span class="worked-steps__label">Con números</span><p>Si una piedra tarda 2&nbsp;s en llegar al suelo, cayó
+          <span class="expresion">h = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × 10 × 2² = 20&nbsp;m</span> y llegó a
+          <span class="expresion">v<sub>f</sub> = 10 × 2 = 20&nbsp;m/s</span>.</p></li>
+        <li><span class="worked-steps__label">La masa</span><p>No importa. Sin aire, una piedra y una pluma caen igual: en
+          la Luna, donde no hay aire, un astronauta soltó un martillo y una pluma, y llegaron juntos al suelo. Aquí la
+          pluma cae más despacio porque el aire la frena, no porque pese menos.</p></li>
+      </ol>
+    </div>
+    <div class="mrua-tiro" data-diapositiva="una">
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Tiro vertical</span><p>Si la lanzas hacia arriba, la gravedad la va
+          frenando. Aquí hacia arriba es positivo, así que <span class="expresion">a = g = −10&nbsp;m/s²</span>: pierde
+          10&nbsp;m/s cada segundo. Arriba se detiene un instante, <span class="expresion">v<sub>f</sub> = 0</span>, pero la
+          aceleración sigue siendo <span class="expresion">−10&nbsp;m/s²</span>: por eso no se queda arriba y empieza a caer.</p></li>
+        <li><span class="worked-steps__label">Las mismas fórmulas</span><p>No hacen falta fórmulas nuevas: son las tres
+          del MRUA, con <span class="expresion">v<sub>f</sub> = 0</span> arriba y <span class="expresion">a = −10&nbsp;m/s²</span>.
+          La pelota de la escena salió a 10&nbsp;m/s. Con <span class="expresion">v<sub>f</sub> = v<sub>0</sub> + at</span>:
+          <span class="expresion">0 = 10 − 10t</span>, así que subió durante 1&nbsp;s. Con
+          <span class="expresion">v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span>: <span class="expresion">0 − 10² = 2 × (−10) × d</span>,
+          así que llegó a 5&nbsp;m. Baja en el mismo tiempo y vuelve a tu mano con la misma rapidez con que salió: estuvo
+          2&nbsp;s en el aire.</p></li>
+        <li><span class="worked-steps__label">El vértice</span><p>Su altura es
+          <span class="expresion">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span> con <span class="expresion">a = −10&nbsp;m/s²</span>, una
+          <a href="../matematicas/funcion-cuadratica.html">función cuadrática</a> del tiempo; la de la pelota es
+          <span class="expresion">h = 10t − 5t²</span>. El número de t² es negativo, así que la parábola abre hacia abajo,
+          y la altura máxima es su vértice. En matemáticas, el vértice está en
+          <span class="expresion"><span class="fr"><span class="fr__n">−b</span><span class="fr__d">2a</span></span></span>, con <span class="expresion">a = −5</span> y
+          <span class="expresion">b = 10</span> (ahí, a es el número de t², no la aceleración):
+          <span class="expresion"><span class="fr"><span class="fr__n">−10</span><span class="fr__d">2(−5)</span></span> = 1&nbsp;s</span>, el mismo segundo que dio
+          <span class="expresion">v<sub>f</sub> = v<sub>0</sub> + at</span>.</p></li>
+      </ol>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sube perdiendo 10&nbsp;m/s cada segundo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>v<sub>f</sub> = 0</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Aceleración</span><span>a = g = −10&nbsp;m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con las mismas tres fórmulas. Lo más alto es el vértice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoMrua" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoMrua">
+        <span class="lesson-section__kicker">Cuidado</span> Cuatro trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Si frena, a es negativa.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Datos</p>
+          <p>v<sub>0</sub> = 20&nbsp;m/s</p>
+          <p>v<sub>f</sub> = 8&nbsp;m/s</p>
+          <p>t = 4&nbsp;s</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Calcula</p>
+          <p>a = <span class="fr"><span class="fr__n">8 − 20</span><span class="fr__d">4</span></span> = −3&nbsp;m/s²<span class="tele-veredicto">sí</span></p>
+          <p class="tele-pizarron__mal"><span class="fr"><span class="fr__n">20 − 8</span><span class="fr__d">4</span></span> = 3<span class="tele-veredicto tele-veredicto--no">no</span></p>
+        </div>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Frenar</span><p>Si va hacia adelante y frena, la velocidad baja y la
+        aceleración es negativa. Se resta la final menos la inicial: de 20&nbsp;m/s a 8&nbsp;m/s en 4&nbsp;s,
+        <span class="expresion">a = (8&nbsp;m/s − 20&nbsp;m/s) ÷ 4&nbsp;s = −3&nbsp;m/s²</span>. Si te sale positiva, restaste al revés.</p></li>
+      <li><span class="worked-steps__label">Arriba</span><p>En lo más alto, la velocidad de la pelota es 0, pero la
+        aceleración no: sigue siendo <span class="expresion">−10&nbsp;m/s²</span>. Si fuera 0, la pelota se quedaría
+        arriba, flotando.</p></li>
+      <li><span class="worked-steps__label">Unidades</span><p>Convierte antes de sustituir. Si un auto arranca del reposo
+        y llega a 54&nbsp;km/h en 5&nbsp;s, <span class="expresion">54 ÷ 5 = 10.8</span> no es su aceleración: mezcla km/h con
+        segundos. Primero <span class="expresion">54&nbsp;km/h = 15&nbsp;m/s</span>, con los dos paréntesis; luego
+        <span class="expresion">a = 15&nbsp;m/s ÷ 5&nbsp;s = 3&nbsp;m/s²</span>.</p></li>
+      <li><span class="worked-steps__label">El medio</span><p>En <span class="expresion">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span>,
+        el medio y el cuadrado son sólo de la parte de a. Con <span class="expresion">v<sub>0</sub> = 10&nbsp;m/s</span>,
+        <span class="expresion">a = 4&nbsp;m/s²</span> y <span class="expresion">t = 5&nbsp;s</span>:
+        <span class="expresion">d = 10 × 5 + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × 4 × 5² = 50 + 50 = 100&nbsp;m</span>. No es
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(10 × 5 + 4 × 5²) = 75&nbsp;m</span>, ni
+        <span class="expresion">10 × 5 + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × 4 × 5 = 60&nbsp;m</span>.</p></li>
+    </ol>
+    <div class="mrua-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Arriba, la pelota se detiene un instante, pero sigue acelerando.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>v<sub>f</sub> = 0</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Aceleración</span><span>a = g = −10&nbsp;m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Si a fuera 0, se quedaría flotando.</p>
+      </div>
+    </div>
+    <div class="mrua-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>v<sub>0</sub> = 0</p>
+            <p>v<sub>f</sub> = 54&nbsp;km/h = 15&nbsp;m/s</p>
+            <p>t = 5&nbsp;s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>a = <span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span> = 3&nbsp;m/s²<span class="tele-veredicto">sí</span></p>
+            <p class="tele-pizarron__mal"><span class="fr"><span class="fr__n">54</span><span class="fr__d">5</span></span> = 10.8<span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mrua-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El medio y el cuadrado son sólo de a.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span></p>
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(v<sub>0</sub>t + at²)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosMrua" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosMrua">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe los cinco con su nombre:
+        v<sub>0</sub>, v<sub>f</sub>, a, t y d. Marca el que te piden y el que no aparece.</span><span data-solo-proyeccion>v<sub>0</sub>,
+        v<sub>f</sub>, a, t y d: ¿cuál no aparece?</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Todo en m y s. Si te dan km/h,
+        conviértelos con los dos paréntesis antes de sustituir.</span><span data-solo-proyeccion>Todo en m y s.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>Usa la que no tiene el dato que no
+        aparece. Sustituye cada dato con su signo y haz la cuenta hasta el final.</span><span data-solo-proyeccion>La que
+        no tiene ese dato.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un auto a 108&nbsp;km/h frena parejo y se detiene en 6&nbsp;s.
+          ¿Cuál es su aceleración? ¿Qué distancia recorre al frenar?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>a = −5&nbsp;m/s²</p>
+          <p>d = 90&nbsp;m</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">v<sub>0</sub> = 108&nbsp;km/h</span>,
+            <span class="expresion">v<sub>f</sub> = 0</span> (se detiene) y <span class="expresion">t = 6&nbsp;s</span>.
+            Buscas a y d.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p><span class="expresion">108 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1 <span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1 <span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 30&nbsp;m/s</span>.
+            Sin calculadora, <span class="expresion">108,000 ÷ 3,600 = 1,080 ÷ 36 = 30</span>.</p></li>
+          <li><span class="worked-steps__label">Aceleración</span><p>No aparece d: con
+            <span class="expresion">v<sub>f</sub> = v<sub>0</sub> + at</span>,
+            <span class="expresion">a = (0 − 30&nbsp;m/s) ÷ 6&nbsp;s = −5&nbsp;m/s²</span>. Es negativa porque frena: pierde 5&nbsp;m/s cada
+            segundo.</p></li>
+          <li><span class="worked-steps__label">Distancia</span><p><span class="expresion">d = v<sub>0</sub>t + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²
+            = 30 × 6 + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> × (−5) × 6²</span>, así que <span class="expresion">d = 180 − 90 = 90&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>En la v–t es un triángulo:
+            <span class="expresion"><span class="fr"><span class="fr__n">30 + 0</span><span class="fr__d">2</span></span> × 6 = 90&nbsp;m</span>. <strong>Su aceleración es −5&nbsp;m/s² y recorre 90&nbsp;m
+            al frenar.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Lanzas una pelota hacia arriba a 15&nbsp;m/s. ¿Cuánto tarda en
+          subir? ¿Qué altura alcanza? ¿Cuándo vuelve a tu mano?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>t = 1.5&nbsp;s</p>
+          <p>h<sub>máx</sub> = 11.25&nbsp;m</p>
+          <p>Vuelve en 3&nbsp;s</p>
+        </div>
+        <figure class="ejemplo__grafica" data-lado="figura"><svg class="mrua-graf" viewBox="0 0 300 214" role="img" aria-label="Gráfica de altura contra tiempo de la pelota lanzada hacia arriba a 15 metros por segundo: h igual a 15 t menos 5 t al cuadrado. Es una parábola que abre hacia abajo; sale de 0 en t igual a 0, llega a su vértice, 11.25 metros en t igual a 1.5 segundos, y vuelve a 0 en t igual a 3 segundos."><path class="mrua-graf__rejilla" d="M81,26V176M116,26V176M151,26V176M186,26V176M221,26V176M256,26V176M46,146H256M46,116H256M46,86H256M46,56H256M46,26H256"/><path class="mrua-graf__eje" d="M46,176V18M46,176H264"/><path class="mrua-graf__punta" d="M46,12L42.5,20L49.5,20ZM270,176L262,172.5L262,179.5Z"/><text class="mrua-graf__num" x="46" y="190" text-anchor="middle">0</text><text class="mrua-graf__num" x="81" y="190" text-anchor="middle">0.5</text><text class="mrua-graf__num" x="116" y="190" text-anchor="middle">1</text><text class="mrua-graf__num" x="151" y="190" text-anchor="middle">1.5</text><text class="mrua-graf__num" x="186" y="190" text-anchor="middle">2</text><text class="mrua-graf__num" x="221" y="190" text-anchor="middle">2.5</text><text class="mrua-graf__num" x="256" y="190" text-anchor="middle">3</text><text class="mrua-graf__num" x="40" y="179.5" text-anchor="end">0</text><text class="mrua-graf__num" x="40" y="119.5" text-anchor="end">5</text><text class="mrua-graf__num" x="40" y="59.5" text-anchor="end">10</text><text class="mrua-graf__titulo" x="40" y="14" text-anchor="end">h (m)</text><text class="mrua-graf__titulo" x="298" y="170" text-anchor="end">t (s)</text><g data-revela><path class="mrua-graf__guia" d="M151,176V41H46"/><text class="mrua-graf__num mrua-graf__num--marca" x="151" y="190" text-anchor="middle">1.5</text><text class="mrua-graf__num mrua-graf__num--marca" x="40" y="44.5" text-anchor="end">11.25</text><path class="mrua-graf__recta" d="M46,176Q151,-94,256,176"/><circle class="mrua-graf__punto" cx="81" cy="101" r="3"/><circle class="mrua-graf__punto" cx="116" cy="56" r="3"/><circle class="mrua-graf__punto" cx="186" cy="56" r="3"/><circle class="mrua-graf__punto" cx="221" cy="101" r="3"/><circle class="mrua-graf__vertice" cx="151" cy="41" r="4.2"/><text class="mrua-graf__etiqueta" x="151" y="32" text-anchor="middle">vértice</text><text class="mrua-graf__etiqueta" x="296" y="44" text-anchor="end">h = 15t − 5t²</text></g></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">v<sub>0</sub> = 15&nbsp;m/s</span> y, con
+            hacia arriba positivo, <span class="expresion">a = g = −10&nbsp;m/s²</span>. Arriba, <span class="expresion">v<sub>f</sub> = 0</span>.</p></li>
+          <li><span class="worked-steps__label">Sube</span><p>Con <span class="expresion">v<sub>f</sub> = v<sub>0</sub> + at</span>:
+            <span class="expresion">0 = 15 − 10t</span>, así que <span class="expresion">t = 15 ÷ 10 = 1.5&nbsp;s</span>.</p></li>
+          <li><span class="worked-steps__label">Altura</span><p>Sin usar t, con <span class="expresion">v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span>:
+            <span class="expresion">0 − 15² = 2 × (−10) × d</span>, así que <span class="expresion">d = 225 ÷ 20 = 11.25&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Vuelve</span><p>Baja en el mismo tiempo que subió:
+            <span class="expresion">1.5 + 1.5 = 3&nbsp;s</span>. Llega a tu mano a 15&nbsp;m/s, ahora hacia abajo.</p></li>
+          <li><span class="worked-steps__label">En la gráfica</span><p><span class="expresion">h = 15t − 5t²</span> es una
+            parábola que abre hacia abajo. Su vértice, (1.5&nbsp;s, 11.25&nbsp;m), es la altura máxima, y vuelve a
+            <span class="expresion">h = 0</span> en <span class="expresion">t = 3&nbsp;s</span>: lo mismo que dio la cuenta.
+            <strong>Tarda 1.5&nbsp;s en subir, sube 11.25&nbsp;m y vuelve a tu mano a los 3&nbsp;s.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mrua-acelerar", "mrua-distancia", "mrua-caida", "mrua-tiro"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-mrua.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h2m2 0h1m3 0h1m1 0h3m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h2m2 0h1m1 0h1m6 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h4m3 0h4m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h3m2 0h3m1 0h3m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h2m2 0h3m6 0h1M4 12.5h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m4 0h1m2 0h1m1 0h2M5 13.5h1m3 0h1m3 0h5m2 0h1m1 0h6m2 0h2m1 0h2m1 0h1M5 14.5h7m2 0h2m1 0h1m2 0h3m1 0h1m1 0h8m2 0h1M4 15.5h1m4 0h1m1 0h4m7 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M7 16.5h1m1 0h7m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2M4 17.5h3m2 0h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h1m2 0h2m1 0h1m2 0h2M5 18.5h1m2 0h1m1 0h1m1 0h2m2 0h3m1 0h7m3 0h1m1 0h3M5 19.5h3m1 0h1m1 0h1m4 0h3m1 0h1m1 0h1m1 0h2m3 0h3m1 0h2M10 20.5h2m2 0h5m3 0h4m1 0h1m1 0h2m1 0h3M12 21.5h4m1 0h3m4 0h1m1 0h5m1 0h2m1 0h2M6 22.5h2m1 0h2m1 0h1m2 0h1m1 0h3m2 0h1m2 0h1m2 0h2m1 0h2m1 0h2M5 23.5h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h3m3 0h3m1 0h1m1 0h1m2 0h2M4 24.5h3m3 0h1m2 0h2m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h4m8 0h1m3 0h4m2 0h2m2 0h1m2 0h1m2 0h1M6 26.5h1m3 0h1m2 0h5m3 0h1m3 0h3m1 0h2m3 0h3M5 27.5h1m2 0h1m3 0h3m1 0h1m1 0h1m3 0h2m2 0h1m3 0h4m2 0h1M4 28.5h1m1 0h2m2 0h4m3 0h1m1 0h3m2 0h1m1 0h1m1 0h6m2 0h1M12 29.5h1m1 0h2m1 0h4m2 0h1m3 0h2m3 0h2M4 30.5h7m1 0h1m2 0h1m1 0h2m2 0h8m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h4m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m3 0h1m2 0h3m2 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m6 0h2m2 0h2m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMrua">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMrua">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:mrua" data-modos='[
+      {"id":"acelerar","nombre":"Acelerar y frenar","generadores":["mrua-acelerar"]},
+      {"id":"distancia","nombre":"La distancia","generadores":["mrua-distancia"]},
+      {"id":"caida","nombre":"Caída libre","generadores":["mrua-caida"]},
+      {"id":"tiro","nombre":"Tiro vertical","generadores":["mrua-tiro"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mrua-acelerar","mrua-distancia","mrua-caida","mrua-tiro"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-mrua.pdf?v=20261203" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/funcion-cuadratica.html">← En matemáticas: la función cuadrática</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

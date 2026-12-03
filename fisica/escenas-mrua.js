@@ -1,0 +1,521 @@
+/* Escenas de «Movimiento rectilíneo uniformemente acelerado» (Física, semana 10). Mismo contrato
+   que las demás escenas de Tercial: cada escena es { update(dt), still() }; el reloj compartido sólo
+   avanza las escenas visibles y, con movimiento reducido, cada una dibuja su cuadro final. Al llegar
+   a su pantalla en la tele (tercial:diapositiva) o con «Repetir», vuelve a empezar.
+   Este módulo atiende sus dos escenas: data-escena-fisica="carrito" y "pelota".
+
+   ---------------- Un carrito que deja una marca cada segundo ----------------
+   Una pista recta vista de lado, como en Gráficas II, y debajo sus dos gráficas con el mismo eje de
+   tiempo: x–t y v–t. El auto es el de Gráficas II (4.02 m de largo, llantas de 0.31 m que tocan el
+   piso). Arranca del reposo y acelera 2 m/s²: x = ½at² = t² (x es su defensa de atrás) y v = 2t.
+   Cada segundo deja una marca en el piso, justo en su defensa de atrás: en 0, 1, 4, 9 y 16 m, así
+   que entre marca y marca hay 1, 3, 5 y 7 m. Sus llantas giran sin patinar: el ángulo que giran es
+   lo que avanzó entre el radio (ω = v/r). La v–t es una recta de pendiente 2 m/s²; la x–t, una
+   parábola (una Bézier cuadrática exacta: el control está donde se cruzan sus tangentes).
+   Va en cámara lenta (0.6 s de física por segundo), con una pausa al principio y otra antes de
+   cada letrero. La imagen se congela al final, como una pausa: nadie frena.
+
+   ---------------- Una pelota hacia arriba ----------------
+   Una persona (1.70 m) lanza hacia arriba una pelota de 22 cm a 10 m/s y la vuelve a atrapar.
+   h es la altura del centro de la pelota sobre donde salió de la mano: h = 10t − 5t² (g = 10 m/s²),
+   v = 10 − 10t. Sube 1 s, se detiene 5 m arriba y vuelve a la mano a 10 m/s, hacia abajo, a los
+   2 s. La regla de la izquierda y la gráfica h–t de la derecha tienen la misma escala (38 px por
+   metro): la pelota y su punto de la gráfica van siempre a la misma altura, unidos por una guía.
+   La h–t también es una Bézier exacta (control en t/2, 5t). Cámara lenta de 0.4, y cerca de lo
+   más alto todavía más lenta (hasta 0.08): la pelota nunca se queda quieta, así que v = 0 dura
+   sólo un instante, como dice la lección. Al final aparece el vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
+
+const NS = 'http://www.w3.org/2000/svg';
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const suave = v => { const p = clamp(v); return p * p * (3 - 2 * p); };
+const r2 = v => Math.round(v * 100) / 100;
+const NB = ' ';
+const MENOS = '−';
+const uno = v => (v < -0.05 ? MENOS : '') + Math.abs(v).toFixed(1);
+const conSigno = v => (v > 0.05 ? '+' : v < -0.05 ? MENOS : '') + Math.abs(v).toFixed(1);
+
+function make(tag, attrs, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, typeof v === 'number' ? r2(v) : v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function set(node, attrs) {
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, typeof v === 'number' ? r2(v) : v);
+}
+function texto(attrs, parent, contenido) {
+  const t = make('text', attrs, parent);
+  t.textContent = contenido;
+  return t;
+}
+
+/* ================================================================
+   El carrito
+   ================================================================ */
+const A = 2;                                   // m/s², desde el reposo
+const T = 4;                                   // s de movimiento
+const xC = t => A * t * t / 2;                 // la defensa de atrás
+const vC = t => A * t;
+
+// El auto de Gráficas II, mirando a la derecha: u hacia el frente y h hacia arriba, en metros.
+const CARROCERIA = [
+  [-2.0, 0.32], [-2.02, 0.74], [-1.98, 1.0], [-1.72, 1.36], [-1.45, 1.44], [0.15, 1.44],
+  [0.95, 0.98], [1.85, 0.83], [2.0, 0.68], [2.0, 0.36], [1.88, 0.3]
+];
+const EJES = [1.25, -1.3];
+const ARCO = 0.4;
+const VENTANA = [[0.78, 1.0], [0.12, 1.33], [-1.38, 1.33], [-1.62, 1.02]];
+const RADIO = 0.31;
+const TRASERA = -2.02;                         // u de la defensa de atrás: lo más atrás de la carrocería
+const LARGO = 2.0 - TRASERA;
+
+// El dibujo (viewBox de 440 × 330).
+const PL = 46;                                 // x = 0 de la pista y t = 0 de las gráficas
+const S = 17.5;                                // px por metro en la pista
+const PISTA = { desde: -0.7, hasta: 20.7 };
+const PISO = 66, Y_FLECHA = 33, Y_SALTO = 80, EJE = 92, POR_MS = 5;
+const TS = 91;                                 // px por segundo en las gráficas
+const XT = { arriba: 128, abajo: 216, max: 16, paso: 4 };
+const VT = { arriba: 240, abajo: 304, max: 8, paso: 2 };
+const Y_TIEMPOS = 321;
+const xPista = x => PL + x * S;
+const tX = t => PL + t * TS;
+const yX = x => XT.abajo - x / XT.max * (XT.abajo - XT.arriba);
+const yV = v => VT.abajo - v / VT.max * (VT.abajo - VT.arriba);
+const RITMO_C = 0.6, PAUSA_C = 1.0;
+const FIN_MOV_C = PAUSA_C + T / RITMO_C;
+const LETREROS_C = [FIN_MOV_C + 0.8, FIN_MOV_C + 2.2]; // la recta de la v–t; luego, la parábola de la x–t
+const FIN_C = LETREROS_C[1] + 0.8;
+const alRelojC = t => PAUSA_C + t / RITMO_C;   // en qué momento del reloj pasa el segundo t
+const LETRA_SALTO = 5.8;                       // px por carácter de los letreros «1 m» (mono de 9.5 px)
+
+// Se comprueba al cargar: las marcas caen donde deben y nada se sale de su lugar.
+{
+  const casi = (a, b) => Math.abs(a - b) < 1e-9;
+  if (!casi(xC(1), 1)) throw new Error('carrito: la primera marca no está a 1 m');
+  for (let n = 1; n <= T; n++) {
+    if (!casi(xC(n), A * n * n / 2)) throw new Error('carrito: una marca no está en ½at²');
+    if (!casi(xC(n) - xC(n - 1), (2 * n - 1) * xC(1))) throw new Error('carrito: las marcas no se abren 1, 3, 5, 7');
+    if (!casi(vC(n) - vC(n - 1), A)) throw new Error('carrito: no gana 2 m/s cada segundo');
+  }
+  if (xC(T) + LARGO > PISTA.hasta || xC(0) < PISTA.desde) throw new Error('carrito: el auto se sale de la pista');
+  if (xC(T) > XT.max || vC(T) > VT.max) throw new Error('carrito: se sale de las gráficas');
+  // Los letreros de los saltos («1 m», «3 m»…) no se enciman y cada uno cabe en su tramo.
+  for (let n = 2; n <= T; n++) {
+    const a = (xC(n - 2) + xC(n - 1)) / 2 * S, b = (xC(n - 1) + xC(n)) / 2 * S;
+    if (b - a < 3 * LETRA_SALTO + 4) throw new Error('carrito: dos letreros de los saltos se enciman');
+  }
+}
+
+function carrito(svg) {
+  const root = svg.closest('[data-carrito]');
+  const repetir = root ? root.querySelector(':scope > .practice-actions [data-repetir]') : null;
+
+  /* El fondo, de una vez. */
+  const fondo = make('g', {}, svg);
+  // La pista: el piso donde ruedan las llantas y, abajo, el eje x como regla (cada metro; un número cada 4).
+  make('path', { d: `M${xPista(PISTA.desde)},${PISO}H${xPista(PISTA.hasta)}`, class: 'pista__piso' }, fondo);
+  let regla = `M${xPista(0)},${EJE}H${r2(xPista(PISTA.hasta) + 6)}`;
+  for (let n = 0; n <= 20; n++) {
+    const larga = n % 4 === 0;
+    regla += `M${r2(xPista(n))},${EJE - (larga ? 5 : 3)}V${EJE + (larga ? 5 : 3)}`;
+  }
+  make('path', { d: regla, class: 'pista__eje' }, fondo);
+  const punta = xPista(PISTA.hasta) + 13;
+  make('path', { d: `M${r2(punta)},${EJE}L${r2(punta - 7)},${EJE - 4}V${EJE + 4}Z`, class: 'pista__punta' }, fondo);
+  for (let n = 0; n <= 20; n += 4) texto({ x: xPista(n), y: EJE + 15, class: 'pista__numero', 'text-anchor': 'middle' }, fondo, n);
+  texto({ x: r2(punta), y: EJE - 8, class: 'pista__numero pista__numero--eje', 'text-anchor': 'end' }, fondo, 'x (m)');
+
+  // Las dos gráficas: rejilla (cada segundo, cada 4 m y cada 2 m/s), ejes con punta, números y nombres.
+  let rejilla = '';
+  for (let t = 1; t <= T; t++) rejilla += `M${tX(t)},${XT.arriba}V${XT.abajo}M${tX(t)},${VT.arriba}V${VT.abajo}`;
+  for (let x = XT.paso; x <= XT.max; x += XT.paso) rejilla += `M${PL},${r2(yX(x))}H${tX(T)}`;
+  for (let v = VT.paso; v <= VT.max; v += VT.paso) rejilla += `M${PL},${r2(yV(v))}H${tX(T)}`;
+  make('path', { d: rejilla, class: 'mrua-rejilla' }, fondo);
+  make('path', { d: `M${PL},${XT.arriba - 8}V${XT.abajo}H${tX(T) + 10}M${PL},${VT.arriba - 8}V${VT.abajo}H${tX(T) + 10}`, class: 'mrua-eje' }, fondo);
+  let puntas = '';
+  for (const g of [XT, VT]) puntas += `M${PL},${g.arriba - 14}l-3.5 7h7zM${tX(T) + 16},${g.abajo}l-7 -3.5v7z`;
+  make('path', { d: puntas, class: 'mrua-punta' }, fondo);
+  for (let x = 0; x <= XT.max; x += XT.paso) texto({ x: PL - 6, y: r2(yX(x) + 3.5), class: 'mrua-num', 'text-anchor': 'end' }, fondo, x);
+  for (let v = 0; v <= VT.max; v += VT.paso) texto({ x: PL - 6, y: r2(yV(v) + 3.5), class: 'mrua-num', 'text-anchor': 'end' }, fondo, v);
+  for (let t = 0; t <= T; t++) texto({ x: tX(t), y: Y_TIEMPOS, class: 'mrua-num', 'text-anchor': 'middle' }, fondo, t + NB + 's');
+  const titulo = (txt, y) => texto({ x: 13, y: r2(y), class: 'mrua-titulo', 'text-anchor': 'middle', transform: `rotate(-90 13 ${r2(y)})` }, fondo, txt);
+  titulo('x (m)', (XT.arriba + XT.abajo) / 2);
+  titulo('v (m/s)', (VT.arriba + VT.abajo) / 2);
+
+  /* Lo que cambia. */
+  const capaMarcas = make('g', {}, svg);
+  const marcas = [], saltos = [], puntosX = [], puntosV = [];
+  for (let n = 0; n <= T; n++) {
+    marcas.push(make('circle', { cx: xPista(xC(n)), cy: PISO, r: 0, class: 'mrua-marca' }, capaMarcas));
+    if (n > 0) {
+      saltos.push(texto({ x: xPista((xC(n - 1) + xC(n)) / 2), y: Y_SALTO, class: 'mrua-salto', 'text-anchor': 'middle', opacity: 0 },
+        capaMarcas, (xC(n) - xC(n - 1)) + NB + 'm'));
+    }
+  }
+  const cursor = make('path', { class: 'mrua-cursor', d: 'M0,0' }, svg);
+  const curvaX = make('path', { class: 'mrua-curva', d: 'M0,0' }, svg);
+  const curvaV = make('path', { class: 'mrua-curva', d: 'M0,0' }, svg);
+  for (let n = 0; n <= T; n++) {
+    puntosX.push(make('circle', { cx: tX(n), cy: yX(xC(n)), r: 3, class: 'mrua-punto' }, svg));
+    puntosV.push(make('circle', { cx: tX(n), cy: yV(vC(n)), r: 3, class: 'mrua-punto' }, svg));
+  }
+  const ahoraX = make('circle', { r: 4.2, class: 'mrua-punto mrua-punto--ahora' }, svg);
+  const ahoraV = make('circle', { r: 4.2, class: 'mrua-punto mrua-punto--ahora' }, svg);
+  // Los nombres, arriba a la izquierda de cada gráfica: ahí no pasa ninguna curva.
+  const nombreV = texto({ x: PL + 8, y: VT.arriba + 12, class: 'mrua-nombre', opacity: 0 }, svg, 'recta: +2 m/s cada segundo');
+  const nombreX = texto({ x: PL + 8, y: XT.arriba + 12, class: 'mrua-nombre', opacity: 0 }, svg, 'parábola');
+  const lectura = make('text', { x: 14, y: 20, class: 'mrua-lectura' }, svg);
+  const lecturaT = make('tspan', {}, lectura);
+  const lecturaX = make('tspan', { dx: 16 }, lectura);
+  const lecturaV = make('tspan', { dx: 16 }, lectura);
+  const flecha = make('g', { class: 'mrua-flecha' }, svg);
+  const flechaCuerpo = make('path', { class: 'pista__flecha', d: 'M0,0' }, flecha);
+  const flechaPunta = make('path', { class: 'pista__flecha-punta', d: 'M0,0' }, flecha);
+
+  // El auto: la carrocería se dibuja una vez, en px y centrada en su eje; se mueve con un translate.
+  const auto = make('g', { class: 'auto' }, svg);
+  const p = ([u, h]) => `${r2(u * S)},${r2(-h * S)}`;
+  let d = `M${p(CARROCERIA[0])}`;
+  for (const punto of CARROCERIA.slice(1)) d += `L${p(punto)}`;
+  const [delantero, trasero] = EJES;
+  d += `L${p([delantero + ARCO, 0.3])}A${r2(ARCO * S)},${r2(ARCO * S)},0,0,0,${p([delantero - ARCO, 0.3])}`;
+  d += `L${p([trasero + ARCO, 0.3])}A${r2(ARCO * S)},${r2(ARCO * S)},0,0,0,${p([trasero - ARCO, 0.3])}Z`;
+  make('path', { class: 'auto__carroceria', d }, auto);
+  make('path', { class: 'auto__vidrio', d: 'M' + VENTANA.map(p).join('L') + 'Z' }, auto);
+  make('path', { class: 'auto__poste', d: `M${p([-0.42, 1.34])}L${p([-0.32, 1.34])}L${p([-0.32, 1.0])}L${p([-0.42, 1.0])}Z` }, auto);
+  make('path', { class: 'auto__faro', d: `M${p([1.96, 0.71])}L${p([1.72, 0.79])}L${p([1.74, 0.69])}Z` }, auto);
+  make('path', { class: 'auto__calavera', d: `M${p([-2.01, 0.8])}L${p([-1.86, 0.8])}L${p([-1.86, 0.94])}L${p([-1.99, 0.94])}Z` }, auto);
+  const rayos = EJES.map(u => {
+    const ll = make('g', { transform: `translate(${r2(u * S)} ${r2(-RADIO * S)})` }, auto);
+    make('circle', { r: r2(RADIO * S), class: 'auto__llanta' }, ll);
+    make('circle', { r: r2(0.2 * S), class: 'auto__rin' }, ll);
+    let dr = '';
+    for (let k = 0; k < 5; k++) {
+      const a = k * 2 * Math.PI / 5;
+      dr += `M${r2(Math.cos(a) * 0.05 * S)},${r2(Math.sin(a) * 0.05 * S)}L${r2(Math.cos(a) * 0.19 * S)},${r2(Math.sin(a) * 0.19 * S)}`;
+    }
+    return make('path', { class: 'auto__rayos', d: dr }, ll);
+  });
+
+  function ponAuto(x) {
+    // x es la defensa de atrás; el eje del dibujo va 2.02 m adelante.
+    set(auto, { transform: `translate(${r2(xPista(x - TRASERA))} ${PISO})` });
+    // Sin patinar: gira lo que avanzó entre el radio, en el sentido de las manecillas (avanza a la derecha).
+    const grados = r2((x - xC(0)) / RADIO * 180 / Math.PI);
+    rayos.forEach(r => set(r, { transform: `rotate(${grados})` }));
+  }
+
+  let t = 0;
+
+  function draw(reloj) {
+    const tv = clamp((reloj - PAUSA_C) * RITMO_C, 0, T);       // el tiempo de la física
+    const x = xC(tv), v = vC(tv);
+    ponAuto(x);
+    for (let n = 0; n <= T; n++) {
+      // La marca del segundo n aparece justo cuando la defensa pasa por ahí, y «cae» en 0.25 s.
+      const ya = n === 0 || tv >= n - 1e-9;
+      const crece = n === 0 ? 1 : suave((reloj - alRelojC(n)) / 0.25);
+      set(marcas[n], { r: ya ? 2.6 * crece : 0 });
+      puntosX[n].style.display = ya ? '' : 'none';
+      puntosV[n].style.display = ya ? '' : 'none';
+      if (n > 0) set(saltos[n - 1], { opacity: ya ? suave((reloj - alRelojC(n)) / 0.5) : 0 });
+    }
+    // x–t: la parábola x = t², como Bézier cuadrática exacta (control en t/2 sobre el eje); v–t: la recta.
+    set(curvaX, { d: tv > 0 ? `M${PL},${yX(0)}Q${r2(tX(tv / 2))},${yX(0)},${r2(tX(tv))},${r2(yX(x))}` : 'M0,0' });
+    set(curvaV, { d: `M${PL},${yV(0)}L${r2(tX(tv))},${r2(yV(v))}` });
+    set(ahoraX, { cx: tX(tv), cy: yX(x) });
+    set(ahoraV, { cx: tX(tv), cy: yV(v) });
+    set(cursor, { d: tv > 0 && tv < T ? `M${r2(tX(tv))},${XT.arriba - 2}V${VT.abajo + 2}` : 'M0,0' });
+    set(nombreV, { opacity: suave((reloj - LETREROS_C[0]) / 0.6) });
+    set(nombreX, { opacity: suave((reloj - LETREROS_C[1]) / 0.6) });
+    lecturaT.textContent = 't = ' + tv.toFixed(1) + NB + 's';
+    lecturaX.textContent = 'x = ' + uno(x) + NB + 'm';
+    lecturaV.textContent = 'v = ' + uno(v) + NB + 'm/s';
+    // La flecha de la velocidad, sobre el auto: crece 5 px por cada m/s. Si es más corta que su punta
+    // (6 px), no se dibuja: una punta sola apuntaría bien pero su línea saldría hacia atrás.
+    if (v * POR_MS < 8) {
+      flecha.setAttribute('opacity', 0);
+    } else {
+      const x1 = xPista(x - TRASERA), x2 = x1 + v * POR_MS;
+      flecha.setAttribute('opacity', 1);
+      set(flechaCuerpo, { d: `M${r2(x1)},${Y_FLECHA}H${r2(x2 - 5)}` });
+      set(flechaPunta, { d: `M${r2(x2)},${Y_FLECHA}L${r2(x2 - 6)},${Y_FLECHA - 3.5}L${r2(x2 - 6)},${Y_FLECHA + 3.5}Z` });
+    }
+  }
+
+  function empieza(animar) {
+    t = animar && !reducedMotion.matches ? 0 : FIN_C;
+    draw(t);
+  }
+
+  if (repetir) repetir.addEventListener('click', () => empieza(true));
+  const pantalla = svg.closest('[data-diapositiva]');
+  if (pantalla) pantalla.addEventListener('tercial:diapositiva', () => empieza(true));
+  empieza(true);
+  return {
+    update(dt) { if (t < FIN_C) { t += dt; draw(Math.min(t, FIN_C)); } },
+    still() { t = FIN_C; draw(t); }
+  };
+}
+
+/* ================================================================
+   La pelota
+   ================================================================ */
+const V0 = 10, G = 10;
+const T_ARRIBA = V0 / G, T_AIRE = 2 * V0 / G;  // 1 s subiendo y 2 s en el aire
+const hP = t => V0 * t - G * t * t / 2;
+const vP = t => V0 - G * t;
+const H_MAX = V0 * V0 / (2 * G);
+
+// El dibujo (viewBox de 440 × 322).
+const K = 38;                                  // px por metro: en la regla y en la gráfica
+const Y0 = 236;                                // h = 0: el centro de la pelota cuando está en la mano
+const yH = h => Y0 - h * K;
+const XB = 84;                                 // la pelota sube y baja por aquí
+const R_PELOTA = 0.11;                         // m: un balón de voleibol
+const PALMA = 1.95;                            // m: la palma, sobre el piso, con el brazo arriba
+const SUELO = -(PALMA + R_PELOTA);             // h del piso
+const REGLA = 40;                              // x de la regla
+const AXP = 168, TSP = 116;                    // la gráfica: t = 0 en AXP, 116 px por segundo
+const H_GRAF = 5.5;                            // m: hasta dónde llega el eje h de la gráfica
+const tP = t => AXP + t * TSP;
+const RITMO_P = 0.4, PAUSA_P = 1.0, POR_MS_P = 3;
+// Cerca de lo más alto (0.18 s de física a cada lado) el ritmo baja suave hasta 0.08 y vuelve a subir.
+const RITMO_ARRIBA = 0.08, ANCHO_ARRIBA = 0.18;
+function ritmoP(t) {
+  const u = Math.abs(t - T_ARRIBA) / ANCHO_ARRIBA;
+  return u >= 1 ? RITMO_P : RITMO_P - (RITMO_P - RITMO_ARRIBA) * (1 + Math.cos(Math.PI * u)) / 2;
+}
+// El reloj que corresponde a cada instante de la física, integrado una vez (d reloj = d t ÷ ritmo).
+const PASOS_P = 2000, RELOJ_P = [0];
+for (let i = 1; i <= PASOS_P; i++) RELOJ_P.push(RELOJ_P[i - 1] + T_AIRE / PASOS_P / ritmoP((i - 0.5) / PASOS_P * T_AIRE));
+const SUBE_FIN = PAUSA_P + RELOJ_P[PASOS_P / 2];   // T_ARRIBA es justo la mitad del vuelo
+const BAJA_INICIO = SUBE_FIN;
+const BAJA_FIN = PAUSA_P + RELOJ_P[PASOS_P];
+const LETRERO_VERTICE = BAJA_FIN + 0.7;
+const FIN_P = LETRERO_VERTICE + 0.8;
+// Del reloj de la escena al tiempo de la física: sube, pasa despacio por lo más alto y baja.
+function fisicaP(reloj) {
+  const r = reloj - PAUSA_P;
+  if (r <= 0) return 0;
+  if (r >= RELOJ_P[PASOS_P]) return T_AIRE;
+  let lo = 0, hi = PASOS_P;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (RELOJ_P[m] <= r) lo = m; else hi = m; }
+  return (lo + (r - RELOJ_P[lo]) / (RELOJ_P[hi] - RELOJ_P[lo])) / PASOS_P * T_AIRE;
+}
+
+// La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso.
+// Mide 1.70 m; el brazo de enfrente, arriba, sostiene la pelota sobre la palma.
+const PERSONA = {
+  cabeza: { cx: -0.2, cy: 1.585, rx: 0.095, ry: 0.115 },
+  cuello: [[-0.21, 1.47], [-0.21, 1.42]],
+  torso: 'M-0.3,1.42L-0.12,1.42Q-0.08,1.4,-0.09,1.3L-0.11,0.95L-0.31,0.95L-0.33,1.3Q-0.34,1.4,-0.3,1.42Z',
+  piernaFrente: [[-0.17, 0.95], [-0.14, 0.5], [-0.17, 0.08]],
+  piernaAtras: [[-0.26, 0.95], [-0.28, 0.5], [-0.31, 0.08]],
+  pieFrente: [[-0.19, 0.04], [-0.04, 0.03]],
+  pieAtras: [[-0.33, 0.04], [-0.18, 0.03]],
+  brazoArriba: [[-0.19, 1.38], [-0.1, 1.65], [-0.03, 1.885]],
+  brazoAbajo: [[-0.24, 1.37], [-0.27, 1.1], [-0.25, 0.85]],
+  // La mano, como cuenco bajo la pelota: un arco de 5 cm de grueso alrededor del centro de la pelota
+  // (cuando está en la mano), así que su borde de adentro es la superficie de la pelota: la sostiene
+  // sin meterse en ella. Va del pulgar (atrás, 50°) a la punta de los dedos (adelante, 55°).
+  GRUESO_MANO: 0.05,
+  mano: { desde: -50, hasta: 55 }
+};
+const RADIO_MANO = R_PELOTA + PERSONA.GRUESO_MANO / 2;
+const enMano = grados => [RADIO_MANO * Math.sin(grados * Math.PI / 180), PALMA + R_PELOTA - RADIO_MANO * Math.cos(grados * Math.PI / 180)];
+
+// Se comprueba al cargar: la física de la pelota y que nada atraviese nada.
+{
+  const casi = (a, b) => Math.abs(a - b) < 1e-9;
+  if (!casi(hP(T_ARRIBA), H_MAX) || !casi(H_MAX, 5) || !casi(vP(T_ARRIBA), 0)) throw new Error('pelota: arriba no está en 5 m con v = 0');
+  if (!casi(hP(T_AIRE), 0) || !casi(vP(T_AIRE), -V0)) throw new Error('pelota: no vuelve a la mano con la rapidez con que salió');
+  for (let t = 0; t <= T_AIRE + 1e-9; t += 0.001) {
+    if (hP(t) < -1e-9) throw new Error('pelota: se mete en la mano');
+    if (hP(t) > H_MAX + 1e-9) throw new Error('pelota: sube de más');
+  }
+  // La Bézier de la gráfica es la parábola (control en t/2, 5t), en varios cortes.
+  for (const tf of [0.3, 1, 1.7, 2]) {
+    for (let s = 0; s <= 1 + 1e-9; s += 0.1) {
+      const tt = s * tf, hh = 2 * s * (1 - s) * (V0 * tf / 2) + s * s * hP(tf);
+      if (Math.abs(hh - hP(tt)) > 1e-9) throw new Error('pelota: la gráfica no es su parábola');
+    }
+  }
+  // Con la pelota en la mano (h = 0), ningún punto de la mano ni del antebrazo se mete en ella: la
+  // distancia al centro de la pelota es al menos su radio más medio grueso del trazo.
+  const cy = PALMA + R_PELOTA;
+  for (let g = PERSONA.mano.desde; g <= PERSONA.mano.hasta + 1e-9; g += 1) {
+    const [x, y] = enMano(g);
+    if (Math.hypot(x, y - cy) < R_PELOTA + PERSONA.GRUESO_MANO / 2 - 1e-9) throw new Error('pelota: la mano atraviesa la pelota');
+  }
+  if (!casi(enMano(0)[1] + PERSONA.GRUESO_MANO / 2, PALMA)) throw new Error('pelota: la palma no está donde se apoya la pelota');
+  const [codo, muneca] = PERSONA.brazoArriba.slice(1);
+  for (let s = 0; s <= 1 + 1e-9; s += 0.01) {
+    const x = codo[0] + s * (muneca[0] - codo[0]), y = codo[1] + s * (muneca[1] - codo[1]);
+    if (Math.hypot(x, y - cy) < R_PELOTA + 0.085 / 2) throw new Error('pelota: el antebrazo toca la pelota');
+  }
+  // La cabeza queda abajo de la pelota siempre.
+  if (PERSONA.cabeza.cy + PERSONA.cabeza.ry > PALMA) throw new Error('pelota: la cabeza toca la pelota');
+  if (yH(H_GRAF) < 24) throw new Error('pelota: la gráfica se come la lectura');
+}
+
+function pelota(svg) {
+  const root = svg.closest('[data-pelota]');
+  const repetir = root ? root.querySelector('[data-repetir]') : null;
+  const X = x => XB + x * K, Y = y => yH(SUELO + y);
+  const pt = ([x, y]) => `${r2(X(x))},${r2(Y(y))}`;
+  const linea = puntos => 'M' + puntos.map(pt).join('L');
+
+  /* El fondo, de una vez. */
+  const fondo = make('g', {}, svg);
+  // La regla, de 0 a 5 m sobre la mano (rayitas cada medio metro), y la rejilla de cada metro, que es
+  // la misma para la columna de la pelota y para la gráfica.
+  let regla = `M${REGLA},${Y0}V${r2(yH(H_GRAF))}`, rejilla = '';
+  for (let k = 0; k <= 2 * H_MAX; k++) regla += `M${REGLA},${r2(yH(k / 2))}h${k % 2 ? 3 : 5}`;
+  for (let h = 1; h <= H_MAX; h++) rejilla += `M${REGLA},${r2(yH(h))}H${r2(tP(T_AIRE))}`;
+  for (let k = 1; k <= 2 * T_AIRE; k++) rejilla += `M${r2(tP(k / 2))},${Y0}V${r2(yH(H_MAX))}`;
+  make('path', { d: rejilla, class: 'mrua-rejilla' }, fondo);
+  make('path', { d: regla, class: 'mrua-eje' }, fondo);
+  for (let h = 0; h <= H_MAX; h++) texto({ x: REGLA - 6, y: r2(yH(h) + 3.5), class: 'mrua-num', 'text-anchor': 'end' }, fondo, h);
+  const medio = r2(yH(2.5));
+  texto({ x: 11, y: medio, class: 'mrua-titulo', 'text-anchor': 'middle', transform: `rotate(-90 11 ${medio})` }, fondo, 'h (m)');
+  // La gráfica: sus ejes con punta, los tiempos y el nombre del eje.
+  make('path', { d: `M${AXP},${r2(yH(H_GRAF))}V${Y0}H${r2(tP(T_AIRE) + 12)}`, class: 'mrua-eje' }, fondo);
+  make('path', { d: `M${AXP},${r2(yH(H_GRAF) - 6)}l-3.5 7h7zM${r2(tP(T_AIRE) + 18)},${Y0}l-7 -3.5v7z`, class: 'mrua-punta' }, fondo);
+  for (let k = 0; k <= 2 * T_AIRE; k++) texto({ x: tP(k / 2), y: Y0 + 15, class: 'mrua-num', 'text-anchor': 'middle' }, fondo, String(k / 2));
+  texto({ x: 438, y: Y0 + 30, class: 'mrua-titulo', 'text-anchor': 'end' }, fondo, 't (s)');
+  // El piso y la persona (lo de atrás primero).
+  make('path', { d: `M${r2(X(-0.62))},${r2(Y(0))}H${r2(X(0.36))}`, class: 'pista__piso' }, fondo);
+  const persona = make('g', { class: 'mrua-persona' }, fondo);
+  const trazo = (puntos, grueso, clase) => make('path', { d: linea(puntos), class: 'mrua-persona__trazo' + (clase ? ' ' + clase : ''), 'stroke-width': r2(grueso * K) }, persona);
+  trazo(PERSONA.brazoAbajo, 0.08, 'mrua-persona__trazo--atras');
+  trazo(PERSONA.piernaAtras, 0.11, 'mrua-persona__trazo--atras');
+  trazo(PERSONA.pieAtras, 0.07, 'mrua-persona__trazo--atras');
+  make('path', { d: PERSONA.torso.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => `${r2(X(Number(x)))},${r2(Y(Number(y)))}`), class: 'mrua-persona__cuerpo' }, persona);
+  trazo(PERSONA.cuello, 0.07);
+  make('ellipse', { cx: X(PERSONA.cabeza.cx), cy: Y(PERSONA.cabeza.cy), rx: PERSONA.cabeza.rx * K, ry: PERSONA.cabeza.ry * K, class: 'mrua-persona__cuerpo' }, persona);
+  trazo(PERSONA.piernaFrente, 0.11);
+  trazo(PERSONA.pieFrente, 0.07);
+  trazo(PERSONA.brazoArriba, 0.085);
+  const rm = r2(RADIO_MANO * K);
+  make('path', { d: `M${pt(enMano(PERSONA.mano.desde))}A${rm},${rm},0,0,0,${pt(enMano(PERSONA.mano.hasta))}`, class: 'mrua-persona__trazo', 'stroke-width': r2(PERSONA.GRUESO_MANO * K) }, persona);
+
+  /* Lo que cambia. */
+  const guia = make('path', { class: 'mrua-guia', d: 'M0,0' }, svg);
+  const curva = make('path', { class: 'mrua-curva', d: 'M0,0' }, svg);
+  const MEDIOS = [0, 0.5, 1, 1.5, 2];
+  const puntos = MEDIOS.map(tt => make('circle', { cx: tP(tt), cy: yH(hP(tt)), r: 3, class: 'mrua-punto' }, svg));
+  const ahora = make('circle', { r: 4.2, class: 'mrua-punto mrua-punto--ahora' }, svg);
+  const vertice = make('g', { opacity: 0 }, svg);
+  make('circle', { cx: tP(T_ARRIBA), cy: yH(H_MAX), r: 4.6, class: 'mrua-vertice' }, vertice);
+  texto({ x: tP(T_ARRIBA), y: r2(yH(H_MAX) - 10), class: 'mrua-nombre', 'text-anchor': 'middle' }, vertice, 'vértice (1' + NB + 's, 5' + NB + 'm)');
+  // Arriba se queda una copia tenue de la pelota, con su «v = 0».
+  const fantasma = make('circle', { cx: XB, cy: yH(H_MAX), r: R_PELOTA * K, class: 'mrua-pelota mrua-pelota--fantasma', opacity: 0 }, svg);
+  const arriba = texto({ x: XB, y: r2(yH(H_MAX) - 10), class: 'mrua-nombre', 'text-anchor': 'middle', opacity: 0 }, svg, 'v = 0');
+  const bola = make('circle', { cx: XB, cy: Y0, r: R_PELOTA * K, class: 'mrua-pelota' }, svg);
+  const flecha = make('g', { class: 'mrua-flecha' }, svg);
+  const flechaCuerpo = make('path', { class: 'pista__flecha', d: 'M0,0' }, flecha);
+  const flechaPunta = make('path', { class: 'pista__flecha-punta', d: 'M0,0' }, flecha);
+  const lectura = make('text', { x: 438, y: 20, class: 'mrua-lectura', 'text-anchor': 'end' }, svg);
+  const lecturaT = make('tspan', {}, lectura);
+  const lecturaH = make('tspan', { dx: 16 }, lectura);
+  const lecturaV = make('tspan', { dx: 16 }, lectura);
+
+  let t = 0;
+
+  function draw(reloj) {
+    const tv = fisicaP(reloj);
+    const h = hP(tv), v = vP(tv), y = yH(h);
+    set(bola, { cy: y });
+    // La parábola h = 10t − 5t², como Bézier cuadrática exacta (control en t/2, 5t).
+    set(curva, { d: tv > 0 ? `M${AXP},${Y0}Q${r2(tP(tv / 2))},${r2(yH(V0 * tv / 2))},${r2(tP(tv))},${r2(y)}` : 'M0,0' });
+    set(ahora, { cx: tP(tv), cy: y });
+    MEDIOS.forEach((tt, i) => { puntos[i].style.display = tv >= tt - 1e-9 ? '' : 'none'; });
+    // La guía une la pelota con su punto: van a la misma altura.
+    set(guia, { d: `M${XB + 20},${r2(y)}H${r2(tP(tv) - 6)}` });
+    // La flecha de la velocidad, a la derecha de la pelota: 3 px por cada m/s, hacia donde va. Cerca de
+    // lo más alto es más corta que su punta (6 px): ahí no se dibuja.
+    if (Math.abs(v) * POR_MS_P < 8) {
+      flecha.setAttribute('opacity', 0);
+    } else {
+      const x = XB + 13, sentido = Math.sign(v), y2 = y - v * POR_MS_P;
+      flecha.setAttribute('opacity', 1);
+      set(flechaCuerpo, { d: `M${x},${r2(y)}V${r2(y2 + sentido * 5)}` });
+      set(flechaPunta, { d: `M${x},${r2(y2)}L${x - 3.5},${r2(y2 + sentido * 6)}L${x + 3.5},${r2(y2 + sentido * 6)}Z` });
+    }
+    const enArriba = suave((reloj - SUBE_FIN) / 0.5);
+    set(arriba, { opacity: enArriba });
+    set(fantasma, { opacity: reloj > BAJA_INICIO ? suave((reloj - BAJA_INICIO) / 0.4) * 0.3 : 0 });
+    set(vertice, { opacity: suave((reloj - LETRERO_VERTICE) / 0.6) });
+    lecturaT.textContent = 't = ' + tv.toFixed(1) + NB + 's';
+    lecturaH.textContent = 'h = ' + uno(h) + NB + 'm';
+    lecturaV.textContent = 'v = ' + conSigno(v) + NB + 'm/s';
+  }
+
+  function empieza(animar) {
+    t = animar && !reducedMotion.matches ? 0 : FIN_P;
+    draw(t);
+  }
+
+  if (repetir) repetir.addEventListener('click', () => empieza(true));
+  const pantalla = svg.closest('[data-diapositiva]');
+  if (pantalla) pantalla.addEventListener('tercial:diapositiva', () => empieza(true));
+  empieza(true);
+  return {
+    update(dt) { if (t < FIN_P) { t += dt; draw(Math.min(t, FIN_P)); } },
+    still() { t = FIN_P; draw(t); }
+  };
+}
+
+/* ---------------- Reloj compartido ---------------- */
+const factories = { carrito, pelota };
+// Sólo las escenas de este módulo: el atributo lo comparten las escenas de Física.
+const scenes = [...document.querySelectorAll('[data-escena-fisica]')].filter(svg => factories[svg.dataset.escenaFisica]).map(svg => ({
+  svg, visible: false, ...factories[svg.dataset.escenaFisica](svg)
+}));
+let frame = 0, previous = 0;
+
+function stop() { cancelAnimationFrame(frame); frame = 0; previous = 0; }
+function tick(timestamp) {
+  frame = 0;
+  if (document.hidden || reducedMotion.matches) return;
+  const dt = previous ? Math.min((timestamp - previous) / 1000, 1 / 20) : 0;
+  previous = timestamp;
+  if (dt > 0) for (const scene of scenes) if (scene.visible) scene.update(dt);
+  schedule();
+}
+function schedule() {
+  if (frame || document.hidden || reducedMotion.matches) return;
+  if (!scenes.some(scene => scene.visible)) { previous = 0; return; }
+  frame = requestAnimationFrame(tick);
+}
+function applyPreference() {
+  stop();
+  for (const scene of scenes) {
+    scene.svg.toggleAttribute('data-quieta', reducedMotion.matches);
+    if (reducedMotion.matches) scene.still();
+    else scene.update(0);
+  }
+  schedule();
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const scene = scenes.find(candidate => candidate.svg === entry.target);
+      if (scene) scene.visible = entry.isIntersecting;
+    }
+    if (!scenes.some(scene => scene.visible)) stop();
+    schedule();
+  }, { threshold: .1 });
+  scenes.forEach(scene => observer.observe(scene.svg));
+} else {
+  scenes.forEach(scene => { scene.visible = true; });
+}
+if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', applyPreference);
+else reducedMotion.addListener(applyPreference);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else schedule(); });
+window.addEventListener('pagehide', stop);
+window.addEventListener('pageshow', schedule);
+applyPreference();

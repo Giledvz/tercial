@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La función cuadrática · Matemáticas · Tercial</title>
+<meta name="description" content="La función cuadrática f(x) = ax² + bx + c y su parábola: hacia dónde abre, el vértice y el eje de simetría, la ordenada al origen, los cortes con el eje x y el discriminante, el dominio y el rango, y problemas de máximos y mínimos. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-funcion-cuadratica">
+<meta name="tercial:resource-title" content="La función cuadrática">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="funcion-cuadratica">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./funcion-cuadratica.css?v=20261203">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-funcion-cuadratica.js?v=20261203"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-funcion-cuadratica.js?v=20261203"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 10 · Matemáticas</p>
+    <h1 class="hero__title">La función <em>cuadrática</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuando x va al cuadrado, la gráfica ya no es una recta: es una parábola.
+      Aquí aprendes a ver hacia dónde abre, a encontrar su vértice y su eje, dónde corta los ejes y cuál es su rango, y a
+      usar el vértice para resolver problemas de máximos y mínimos.</span><span data-solo-proyeccion>Cuando x va al
+      cuadrado, la gráfica es una parábola.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 10</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/mrua.html">En física: movimiento rectilíneo uniformemente acelerado</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCq" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCq">
+        <span class="lesson-section__kicker">Idea central</span> Con x al cuadrado, una parábola
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La gráfica de una cuadrática es una <strong>parábola</strong>.</p>
+      <div class="tele-formulas cq-formulas">
+        <p><span class="tele-formulas__rotulo">Regla</span><span>f(x) = ax² + bx + c</span><span></span><span></span></p>
+      </div>
+      <div class="tele-formulas cq-formulas">
+        <p><span class="tele-formulas__rotulo">Abre</span><span>a &gt; 0</span><span class="tele-formulas__flecha">→</span><span>hacia arriba</span></p>
+        <p><span class="tele-formulas__rotulo"></span><span>a &lt; 0</span><span class="tele-formulas__flecha">→</span><span>hacia abajo</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El vértice: su mínimo o su máximo.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Con x al cuadrado, <em>una parábola</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Una función <strong>cuadrática</strong> se escribe <span class="expresion">f(x) = ax² + bx + c</span>, con
+          <span class="expresion">a ≠ 0</span>: x aparece al cuadrado y ésa es su potencia más alta. Si a valiera 0, no
+          quedaría x² y la gráfica sería una recta, como las de <a href="./funciones.html">Funciones</a>. La gráfica de una
+          cuadrática es una curva que se llama <strong>parábola</strong>.</p>
+        <p>El signo de a dice hacia dónde abre. Si <span class="expresion">a &gt; 0</span>, abre hacia arriba, como una U,
+          y tiene un punto más bajo: un <strong>mínimo</strong>. Si <span class="expresion">a &lt; 0</span>, abre hacia
+          abajo y tiene un punto más alto: un <strong>máximo</strong>. El punto donde la parábola da la vuelta es su
+          <strong>vértice</strong>.</p>
+        <p>Sigue siendo una función, como en la semana pasada: a cada x le toca una sola salida, y una recta vertical la
+          toca una sola vez. Lo que sí pasa es que dos x distintas dan la misma salida, una de cada lado del vértice. Eso
+          se vale.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaParabola" data-diapositiva="dos" data-figura="amplia" data-parabola>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaParabola">
+        <span class="lesson-section__kicker">Observa</span> De la tabla a la parábola
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Con la regla <span class="expresion">f(x) = x² − 2x − 3</span> se llena
+      una tabla: cada x se sustituye entre paréntesis, como en Funciones, y sale su f(x). Cada pareja se vuelve un punto, y
+      los puntos se unen en una parábola. Después cambian a y c.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-mate" data-escena-cq="parabola" viewBox="0 0 440 272" role="img" aria-labelledby="parabolaTitulo">
+        <title id="parabolaTitulo">A la izquierda, la regla f(x) = x² − 2x − 3 y su tabla de valores: para x = −2, −1, 0,
+          1, 2, 3 y 4 salen 5, 0, −3, −4, −3, 0 y 5; las dos primeras cuentas se escriben completas, con sus paréntesis. A la
+          derecha, un plano con la misma escala en los dos ejes: cada pareja se vuelve un punto, que sube o baja desde el eje
+          x hasta su altura, y los puntos se unen en una parábola que abre hacia arriba. Una línea punteada vertical en x = 1
+          es el eje de simetría; los puntos de cada lado son pareja, como (0, −3) y (2, −3). El vértice, (1, −4), es el
+          punto más bajo. Luego la parábola se traslada hasta y = x² y cambia a: con 2x² se cierra, con ½x² se abre y con
+          −x² se voltea hacia abajo. Después cambia c: x² + 2 sube 2 y x² − 3 baja 3. Al final regresa la parábola de la
+          tabla.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Los puntos de cada lado son pareja.</strong><span data-solo-lectura> <span class="expresion">f(0)</span>
+        y <span class="expresion">f(2)</span> valen −3: están a la misma altura y a la misma distancia del eje
+        <span class="expresion">x = 1</span>. Igual pasa con <span class="expresion">f(−1)</span> y
+        <span class="expresion">f(3)</span>, y con <span class="expresion">f(−2)</span> y <span class="expresion">f(4)</span>.
+        El vértice, <span class="expresion">(1, −4)</span>, está sobre el eje. Luego, a abre, cierra o voltea la parábola,
+        y c la sube o la baja.</span><span data-solo-proyeccion> El vértice está sobre el eje. Luego, a la abre, la cierra
+        o la voltea, y c la sube o la baja.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasVertice" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasVertice">
+        <span class="lesson-section__kicker">Reglas</span> El vértice y el eje
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El vértice está sobre el eje de simetría.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Eje</span><span>x<sub>v</sub> = <span class="fr"><span class="fr__n">−b</span><span class="fr__d">2a</span></span></span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Altura</span><span>y<sub>v</sub> = f(x<sub>v</sub>)</span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Ordenada</span><span>(0, c)</span><span></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Tiro vertical: la altura máxima es el vértice.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El <strong>eje de simetría</strong> es la recta vertical que parte la
+      parábola en dos mitades iguales, y el <strong>vértice</strong> está sobre él. Su x sale de los coeficientes; su y,
+      de evaluar la función ahí.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Lee</span><p>a, b y c, cada uno con su signo. En
+        <span class="expresion">f(x) = x² − 2x − 3</span>: <span class="expresion">a = 1</span>,
+        <span class="expresion">b = −2</span> y <span class="expresion">c = −3</span>.</p></li>
+      <li><span class="worked-steps__label">El eje</span><p><span class="expresion">x<sub>v</sub> = <span class="fr"><span class="fr__n">−b</span><span class="fr__d">2a</span></span></span>.
+        Con b negativo, −b es positivo: <span class="expresion">x<sub>v</sub> = <span class="fr"><span class="fr__n">−(−2)</span><span class="fr__d">2(1)</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">2</span></span> = 1</span>.
+        El eje de simetría es la recta <span class="expresion">x = 1</span>.</p></li>
+      <li><span class="worked-steps__label">La altura</span><p>Evalúa en esa x, con paréntesis:
+        <span class="expresion">y<sub>v</sub> = f(1) = (1)² − 2(1) − 3</span> <span class="expresion">= 1 − 2 − 3 = −4</span>.
+        El vértice es <strong class="expresion">(1, −4)</strong>.</p></li>
+      <li><span class="worked-steps__label">La ordenada</span><p>Con <span class="expresion">x = 0</span> sólo queda c:
+        <span class="expresion">f(0) = −3</span>. La parábola cruza el eje y en <span class="expresion">(0, −3)</span>:
+        es la <strong>ordenada al origen</strong>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con b negativo, −b es positivo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p>a = 1</p>
+            <p>b = −2</p>
+            <p>c = −3</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Vértice</p>
+            <p>x<sub>v</sub> = <span class="fr"><span class="fr__n">−(−2)</span><span class="fr__d">2(1)</span></span> = 1</p>
+            <p>y<sub>v</sub> = (1)² − 2(1) − 3 = −4</p>
+            <p>V(1, −4)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Si ya viene con el vértice:</strong> una cuadrática escrita como
+      <span class="expresion">f(x) = a(x − h)² + k</span> tiene su vértice en <span class="expresion">(h, k)</span>, sin
+      hacer cuentas. En <span class="expresion">f(x) = 2(x − 3)² + 1</span>, el vértice es
+      <span class="expresion">(3, 1)</span>. Ojo con el signo: <span class="expresion">(x + 2)² − 5</span> es
+      <span class="expresion">(x − (−2))² − 5</span>, así que su vértice es <span class="expresion">(−2, −5)</span>. La de la
+      escena se escribe <span class="expresion">(x − 1)² − 4</span>: si la desarrollas, sale
+      <span class="expresion">x² − 2x − 3</span>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En a(x − h)² + k, el vértice es (h, k).</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(x + 2)² − 5 → (2, −5)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(x + 2)² − 5 → (−2, −5)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">x + 2 es x − (−2): h = −2.</p>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> en el tiro vertical, la altura de lo que lanzas
+      hacia arriba es una función cuadrática del tiempo. Su parábola abre hacia abajo, y la altura máxima es el vértice. Lo
+      verás en <a href="../fisica/mrua.html">Movimiento rectilíneo uniformemente acelerado</a>.</p>
+  </section>
+
+  <section aria-labelledby="reglasCortes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCortes">
+        <span class="lesson-section__kicker">Reglas</span> Los cortes con el eje x
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Corta el eje x donde f(x) = 0.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Factoriza</p>
+          <p>x² − 2x − 3 = 0</p>
+          <p>(x + 1)(x − 3) = 0</p>
+          <p>x = −1&emsp;x = 3</p>
+        </div>
+      </div>
+      <p class="tele-idea__apoyo">Si no se factoriza, usa la fórmula general.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La parábola corta el eje x donde su altura es cero: en las x que cumplen
+      <span class="expresion">f(x) = 0</span>. Es una ecuación de segundo grado, como las de la
+      <a href="./cuadraticas-sistemas.html">semana 8</a>, y se resuelve igual: factorizando o con la fórmula general.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Iguala</span><p>La altura vale cero:
+        <span class="expresion">x² − 2x − 3 = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Factoriza</span><p>Dos números que multiplicados den −3 y sumados den −2:
+        −3 y 1. Queda <span class="expresion">(x + 1)(x − 3) = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Cada factor</span><p><span class="expresion">x + 1 = 0</span> da
+        <span class="expresion">x = −1</span>, y <span class="expresion">x − 3 = 0</span> da
+        <span class="expresion">x = 3</span>. Corta el eje x en <strong class="expresion">(−1, 0)</strong> y en
+        <strong class="expresion">(3, 0)</strong>, a 2 del eje de simetría, uno de cada lado.</p></li>
+    </ol>
+    <div class="cq-casos-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El discriminante, b² − 4ac, dice cuántos cortes hay.</p>
+      </div>
+      <div class="cq-casos">
+        <figure class="cq-caso">
+          <svg viewBox="0 0 72 98" role="img" aria-label="La parábola x² − 2x − 3 corta el eje x dos veces, en x = −1 y en x = 3."><path class="cq-mini__eje" d="M4 49H68M26 2V96"/><path class="cq-mini__curva" d="M6.85 4L7.47 7.58L8.09 11.08L8.71 14.5L9.33 17.85L9.95 21.12L10.57 24.32L11.19 27.43L11.81 30.47L12.43 33.44L13.05 36.32L13.67 39.13L14.29 41.86L14.91 44.52L15.53 47.1L16.15 49.6L16.77 52.02L17.39 54.37L18.01 56.64L18.63 58.83L19.25 60.95L19.87 62.99L20.49 64.95L21.11 66.84L21.73 68.64L22.35 70.38L22.97 72.03L23.59 73.61L24.21 75.11L24.83 76.53L25.45 77.88L26.07 79.15L26.7 80.34L27.32 81.46L27.94 82.5L28.56 83.46L29.18 84.34L29.8 85.15L30.42 85.88L31.04 86.54L31.66 87.11L32.28 87.61L32.9 88.04L33.52 88.38L34.14 88.65L34.76 88.85L35.38 88.96L36 89L36.62 88.96L37.24 88.85L37.86 88.65L38.48 88.38L39.1 88.04L39.72 87.61L40.34 87.11L40.96 86.54L41.58 85.88L42.2 85.15L42.82 84.34L43.44 83.46L44.06 82.5L44.68 81.46L45.3 80.34L45.93 79.15L46.55 77.88L47.17 76.53L47.79 75.11L48.41 73.61L49.03 72.03L49.65 70.38L50.27 68.64L50.89 66.84L51.51 64.95L52.13 62.99L52.75 60.95L53.37 58.83L53.99 56.64L54.61 54.37L55.23 52.02L55.85 49.6L56.47 47.1L57.09 44.52L57.71 41.86L58.33 39.13L58.95 36.32L59.57 33.44L60.19 30.47L60.81 27.43L61.43 24.32L62.05 21.12L62.67 17.85L63.29 14.5L63.91 11.08L64.53 7.58L65.15 4"/><circle class="cq-mini__toque" cx="16" cy="49" r="3.2"/><circle class="cq-mini__toque" cx="56" cy="49" r="3.2"/></svg>
+          <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">b² − 4ac &gt; 0</span>: dos cortes. En
+            <span class="expresion">x² − 2x − 3</span>, <span class="expresion">4 + 12 = 16</span>.</span><span data-solo-proyeccion>Positivo:
+            dos cortes</span></p>
+        </figure>
+        <figure class="cq-caso">
+          <svg viewBox="0 0 72 98" role="img" aria-label="La parábola x² − 2x + 1 toca el eje x una sola vez, en su vértice, x = 1."><path class="cq-mini__eje" d="M4 49H68M26 2V96"/><path class="cq-mini__curva" d="M14.79 4L15.41 6.61L16.03 9.14L16.66 11.59L17.28 13.97L17.91 16.26L18.53 18.48L19.15 20.62L19.78 22.69L20.4 24.67L21.03 26.58L21.65 28.41L22.27 30.16L22.9 31.83L23.52 33.43L24.15 34.95L24.77 36.39L25.39 37.75L26.02 39.03L26.64 40.24L27.27 41.37L27.89 42.42L28.51 43.39L29.14 44.29L29.76 45.11L30.38 45.85L31.01 46.51L31.63 47.09L32.26 47.6L32.88 48.03L33.5 48.38L34.13 48.65L34.75 48.84L35.38 48.96L36 49L36.62 48.96L37.25 48.84L37.87 48.65L38.5 48.38L39.12 48.03L39.74 47.6L40.37 47.09L40.99 46.51L41.62 45.85L42.24 45.11L42.86 44.29L43.49 43.39L44.11 42.42L44.73 41.37L45.36 40.24L45.98 39.03L46.61 37.75L47.23 36.39L47.85 34.95L48.48 33.43L49.1 31.83L49.73 30.16L50.35 28.41L50.97 26.58L51.6 24.67L52.22 22.69L52.85 20.62L53.47 18.48L54.09 16.26L54.72 13.97L55.34 11.59L55.97 9.14L56.59 6.61L57.21 4"/><circle class="cq-mini__toque" cx="36" cy="49" r="3.2"/></svg>
+          <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">b² − 4ac = 0</span>: uno, en el vértice.
+            En <span class="expresion">x² − 2x + 1</span>, <span class="expresion">4 − 4 = 0</span>.</span><span data-solo-proyeccion>Cero:
+            un corte</span></p>
+        </figure>
+        <figure class="cq-caso">
+          <svg viewBox="0 0 72 98" role="img" aria-label="La parábola x² − 2x + 3 queda arriba del eje x: no lo corta."><path class="cq-mini__eje" d="M4 49H68M26 2V96"/><path class="cq-mini__curva" d="M20.19 4L20.81 5.92L21.43 7.77L22.05 9.54L22.67 11.23L23.29 12.84L23.91 14.38L24.53 15.84L25.15 17.23L25.77 18.53L26.39 19.76L27.01 20.92L27.63 21.99L28.25 22.99L28.87 23.92L29.49 24.76L30.11 25.53L30.73 26.22L31.35 26.84L31.97 27.38L32.59 27.84L33.21 28.22L33.83 28.53L34.45 28.76L35.07 28.91L35.69 28.99L36.31 28.99L36.93 28.91L37.55 28.76L38.17 28.53L38.79 28.22L39.41 27.84L40.03 27.38L40.65 26.84L41.27 26.22L41.89 25.53L42.51 24.76L43.13 23.92L43.75 22.99L44.37 21.99L44.99 20.92L45.61 19.76L46.23 18.53L46.85 17.23L47.47 15.84L48.09 14.38L48.71 12.84L49.33 11.23L49.95 9.54L50.57 7.77L51.19 5.92L51.81 4"/></svg>
+          <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">b² − 4ac &lt; 0</span>: ninguno. En
+            <span class="expresion">x² − 2x + 3</span>, <span class="expresion">4 − 12 = −8</span>.</span><span data-solo-proyeccion>Negativo:
+            ninguno</span></p>
+        </figure>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Sin resolver,</strong> el discriminante, lo que va dentro de la
+        raíz de la fórmula general, dice cuántos cortes hay. Las tres parábolas son la de la escena, cada vez más arriba:
+        con <span class="expresion">c = 1</span>, los dos cortes se juntan en el vértice, <span class="expresion">(1, 0)</span>;
+        con <span class="expresion">c = 3</span>, ya no llega al eje. Cuida los signos: con c negativo, −4ac se suma.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRango" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRango">
+        <span class="lesson-section__kicker">Reglas</span> Dominio y rango
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El rango empieza o termina en el vértice.</p>
+      <div class="tele-formulas cq-formulas">
+        <p><span class="tele-formulas__rotulo">Dominio</span><span>todos los reales</span><span></span><span></span></p>
+      </div>
+      <div class="tele-formulas cq-formulas">
+        <p><span class="tele-formulas__rotulo">Rango</span><span>a &gt; 0</span><span class="tele-formulas__flecha">→</span><span>y ≥ y<sub>v</sub></span></p>
+        <p><span class="tele-formulas__rotulo"></span><span>a &lt; 0</span><span class="tele-formulas__flecha">→</span><span>y ≤ y<sub>v</sub></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Rango de la escena: y ≥ −4.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El <strong>dominio</strong> son todos los reales: cualquier x se puede elevar
+      al cuadrado, multiplicar y sumar, y aquí no hay división ni raíz. El <strong>rango</strong> sale del vértice. Si la
+      parábola abre hacia arriba, nunca baja de él: <span class="expresion">y ≥ y<sub>v</sub></span>. Si abre hacia abajo,
+      nunca sube de él: <span class="expresion">y ≤ y<sub>v</sub></span>.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Hacia dónde abren, el vértice y el rango de dos cuadráticas" tabindex="0" data-solo-lectura>
+      <table class="reference-table reference-table--apilada">
+        <caption class="visually-hidden">Dos cuadráticas: hacia dónde abren, su vértice y su rango</caption>
+        <thead>
+          <tr><th scope="col">Función</th><th scope="col">Abre</th><th scope="col">Vértice</th><th scope="col">Rango</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="cq-expr">f(x) = x² − 2x − 3</th><td>Hacia arriba</td>
+            <td class="cq-expr">(1, −4)</td><td class="cq-expr">y ≥ −4</td></tr>
+          <tr><th scope="row" class="cq-expr">f(x) = −x² − 2x + 3</th><td>Hacia abajo</td>
+            <td class="cq-expr">(−1, 4)</td><td class="cq-expr">y ≤ 4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Es lo que viste en <a href="./funciones.html">Funciones</a>:
+      <span class="expresion">f(x) = x²</span> tiene su vértice en (0, 0), y su rango es <span class="expresion">y ≥ 0</span>.
+      <strong>Ojo:</strong> el rango usa la y del vértice, no la x. Con el vértice (1, −4), el rango es
+      <span class="expresion">y ≥ −4</span>, no <span class="expresion">y ≥ 1</span>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El rango usa la y del vértice, no la x.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">V(1, −4) → y ≥ 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">V(1, −4) → y ≥ −4</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El dominio sí son todos los reales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaAc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaAc">
+        <span class="lesson-section__kicker">Compara</span> Lo que hacen a y c
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con a se abre, se cierra o se voltea; con c, sube o baja.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Compara cada parábola con <span class="expresion">y = x²</span>. El signo de
+      a decide hacia dónde abre; su valor absoluto, <span class="expresion">|a|</span> (a sin su signo, como en
+      <a href="./signos.html">Signos</a>), qué tan cerrada; y c la mueve arriba o abajo sin cambiar su forma.</p>
+    <div class="cq-casos">
+      <figure class="cq-caso">
+        <svg viewBox="0 0 84 108" role="img" aria-label="La parábola x² abre hacia arriba y −x², hacia abajo; las dos tienen su vértice en (0, 0)."><path class="cq-mini__eje" d="M8 54H72M40 12V96"/><path class="cq-mini__curva" d="M20 14L20.63 16.46L21.25 18.84L21.88 21.15L22.5 23.38L23.13 25.52L23.75 27.59L24.38 29.59L25 31.5L25.63 33.34L26.25 35.09L26.88 36.77L27.5 38.38L28.13 39.9L28.75 41.34L29.38 42.71L30 44L30.63 45.21L31.25 46.34L31.88 47.4L32.5 48.38L33.13 49.27L33.75 50.09L34.38 50.84L35 51.5L35.63 52.09L36.25 52.59L36.88 53.02L37.5 53.38L38.13 53.65L38.75 53.84L39.38 53.96L40 54L40.63 53.96L41.25 53.84L41.88 53.65L42.5 53.38L43.13 53.02L43.75 52.59L44.38 52.09L45 51.5L45.63 50.84L46.25 50.09L46.88 49.27L47.5 48.38L48.13 47.4L48.75 46.34L49.38 45.21L50 44L50.63 42.71L51.25 41.34L51.88 39.9L52.5 38.38L53.13 36.77L53.75 35.09L54.38 33.34L55 31.5L55.63 29.59L56.25 27.59L56.88 25.52L57.5 23.38L58.13 21.15L58.75 18.84L59.38 16.46L60 14"/><path class="cq-mini__curva cq-mini__curva--acento" d="M20 94L20.63 91.54L21.25 89.16L21.88 86.85L22.5 84.63L23.13 82.48L23.75 80.41L24.38 78.41L25 76.5L25.63 74.66L26.25 72.91L26.88 71.23L27.5 69.63L28.13 68.1L28.75 66.66L29.38 65.29L30 64L30.63 62.79L31.25 61.66L31.88 60.6L32.5 59.63L33.13 58.73L33.75 57.91L34.38 57.16L35 56.5L35.63 55.91L36.25 55.41L36.88 54.98L37.5 54.63L38.13 54.35L38.75 54.16L39.38 54.04L40 54L40.63 54.04L41.25 54.16L41.88 54.35L42.5 54.63L43.13 54.98L43.75 55.41L44.38 55.91L45 56.5L45.63 57.16L46.25 57.91L46.88 58.73L47.5 59.63L48.13 60.6L48.75 61.66L49.38 62.79L50 64L50.63 65.29L51.25 66.66L51.88 68.1L52.5 69.63L53.13 71.23L53.75 72.91L54.38 74.66L55 76.5L55.63 78.41L56.25 80.41L56.88 82.48L57.5 84.63L58.13 86.85L58.75 89.16L59.38 91.54L60 94"/><text class="cq-mini__nombre" x="60" y="10" text-anchor="middle">x²</text><text class="cq-mini__nombre cq-mini__nombre--acento" x="60" y="105" text-anchor="middle">−x²</text></svg>
+        <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">x²</span> abre hacia arriba y
+          <span class="expresion">−x²</span>, hacia abajo: lo decide el signo de a.</span><span data-solo-proyeccion>El signo de a la voltea</span></p>
+      </figure>
+      <figure class="cq-caso">
+        <svg viewBox="0 0 84 108" role="img" aria-label="La parábola 3x² es angosta y ½x² es ancha; las dos tienen su vértice en (0, 0)."><path class="cq-mini__eje" d="M8 54H72M40 12V96"/><path class="cq-mini__curva" d="M11.72 14L12.34 15.74L12.96 17.44L13.58 19.1L14.2 20.72L14.82 22.31L15.45 23.85L16.07 25.36L16.69 26.83L17.31 28.26L17.93 29.65L18.55 31L19.18 32.32L19.8 33.59L20.42 34.83L21.04 36.03L21.66 37.19L22.28 38.31L22.91 39.39L23.53 40.43L24.15 41.44L24.77 42.4L25.39 43.33L26.01 44.22L26.63 45.07L27.26 45.88L27.88 46.65L28.5 47.39L29.12 48.08L29.74 48.74L30.36 49.36L30.99 49.94L31.61 50.48L32.23 50.98L32.85 51.44L33.47 51.87L34.09 52.26L34.72 52.6L35.34 52.91L35.96 53.18L36.58 53.42L37.2 53.61L37.82 53.76L38.45 53.88L39.07 53.96L39.69 54L40.31 54L40.93 53.96L41.55 53.88L42.18 53.76L42.8 53.61L43.42 53.42L44.04 53.18L44.66 52.91L45.28 52.6L45.91 52.26L46.53 51.87L47.15 51.44L47.77 50.98L48.39 50.48L49.01 49.94L49.64 49.36L50.26 48.74L50.88 48.08L51.5 47.39L52.12 46.65L52.74 45.88L53.37 45.07L53.99 44.22L54.61 43.33L55.23 42.4L55.85 41.44L56.47 40.43L57.09 39.39L57.72 38.31L58.34 37.19L58.96 36.03L59.58 34.83L60.2 33.59L60.82 32.32L61.45 31L62.07 29.65L62.69 28.26L63.31 26.83L63.93 25.36L64.55 23.85L65.18 22.31L65.8 20.72L66.42 19.1L67.04 17.44L67.66 15.74L68.28 14"/><path class="cq-mini__curva cq-mini__curva--acento" d="M28.45 14L29.08 18.21L29.7 22.18L30.33 25.92L30.95 29.43L31.57 32.7L32.2 35.74L32.82 38.54L33.45 41.11L34.07 43.45L34.69 45.56L35.32 47.43L35.94 49.06L36.57 50.46L37.19 51.63L37.82 52.57L38.44 53.27L39.06 53.74L39.69 53.97L40.31 53.97L40.94 53.74L41.56 53.27L42.18 52.57L42.81 51.63L43.43 50.46L44.06 49.06L44.68 47.43L45.31 45.56L45.93 43.45L46.55 41.11L47.18 38.54L47.8 35.74L48.43 32.7L49.05 29.43L49.67 25.92L50.3 22.18L50.92 18.21L51.55 14"/><text class="cq-mini__nombre" x="11.72" y="10" text-anchor="middle">½x²</text><text class="cq-mini__nombre cq-mini__nombre--acento" x="51.55" y="10" text-anchor="middle">3x²</text></svg>
+        <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">3x²</span> es más cerrada que
+          <span class="expresion">½x²</span>: entre más grande es |a|, más cerrada.</span><span data-solo-proyeccion>|a| grande: más cerrada</span></p>
+      </figure>
+      <figure class="cq-caso">
+        <svg viewBox="0 0 84 108" role="img" aria-label="Las parábolas x² + 2 y x² − 2 tienen la misma forma; la primera está 2 arriba de x² y la segunda, 2 abajo."><path class="cq-mini__eje" d="M8 54H72M40 12V96"/><path class="cq-mini__curva cq-mini__curva--acento" d="M25.86 14L26.47 15.7L27.09 17.33L27.7 18.88L28.32 20.35L28.93 21.75L29.55 23.07L30.16 24.32L30.78 25.49L31.39 26.59L32.01 27.61L32.62 28.56L33.24 29.43L33.85 30.22L34.47 30.94L35.08 31.58L35.7 32.15L36.31 32.64L36.93 33.05L37.54 33.4L38.16 33.66L38.77 33.85L39.39 33.96L40 34L40.61 33.96L41.23 33.85L41.84 33.66L42.46 33.4L43.07 33.05L43.69 32.64L44.3 32.15L44.92 31.58L45.53 30.94L46.15 30.22L46.76 29.43L47.38 28.56L47.99 27.61L48.61 26.59L49.22 25.49L49.84 24.32L50.45 23.07L51.07 21.75L51.68 20.35L52.3 18.88L52.91 17.33L53.53 15.7L54.14 14"/><path class="cq-mini__curva" d="M15.51 14L16.13 17L16.75 19.92L17.37 22.77L17.99 25.54L18.61 28.23L19.23 30.84L19.85 33.38L20.47 35.84L21.09 38.23L21.71 40.53L22.33 42.76L22.95 44.92L23.57 46.99L24.19 48.99L24.81 50.92L25.43 52.76L26.05 54.53L26.67 56.22L27.29 57.84L27.91 59.38L28.53 60.84L29.15 62.22L29.77 63.53L30.39 64.76L31.01 65.91L31.63 66.99L32.25 67.99L32.87 68.91L33.49 69.76L34.11 70.53L34.73 71.22L35.35 71.84L35.97 72.38L36.59 72.84L37.21 73.22L37.83 73.53L38.45 73.76L39.07 73.91L39.69 73.99L40.31 73.99L40.93 73.91L41.55 73.76L42.17 73.53L42.79 73.22L43.41 72.84L44.03 72.38L44.65 71.84L45.27 71.22L45.89 70.53L46.51 69.76L47.13 68.91L47.75 67.99L48.37 66.99L48.99 65.91L49.61 64.76L50.23 63.53L50.85 62.22L51.47 60.84L52.09 59.38L52.71 57.84L53.33 56.22L53.95 54.53L54.57 52.76L55.19 50.92L55.81 48.99L56.43 46.99L57.05 44.92L57.67 42.76L58.29 40.53L58.91 38.23L59.53 35.84L60.15 33.38L60.77 30.84L61.39 28.23L62.01 25.54L62.63 22.77L63.25 19.92L63.87 17L64.49 14"/><text class="cq-mini__nombre cq-mini__nombre--acento" x="25.86" y="10" text-anchor="middle">x² + 2</text><text class="cq-mini__nombre" x="64.49" y="10" text-anchor="middle">x² − 2</text></svg>
+        <p class="cq-caso__pie"><span data-solo-lectura><span class="expresion">x² + 2</span> está 2 arriba de x² y
+          <span class="expresion">x² − 2</span>, 2 abajo: c la sube o la baja.</span><span data-solo-proyeccion>c la sube o la baja</span></p>
+      </figure>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>El error más común:</strong> fijarte en el número equivocado. Hacia
+      dónde abre lo dice sólo el signo de a, el número de x²: <span class="expresion">f(x) = −x² + 9</span> abre hacia abajo
+      aunque el 9 sea positivo, y <span class="expresion">f(x) = 5 − x²</span> también, aunque empiece con 5.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Hacia dónde abre lo dice sólo a.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−x² + 9: hacia arriba</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−x² + 9: hacia abajo</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Aquí a = −1; el 9 sólo la sube.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemploCq" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemploCq">
+        <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> Paso a paso
+      </h2>
+    </header>
+    <div class="ejemplos">
+      <div class="ejemplo">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Analiza <span class="expresion">f(x) = −x² + 4x + 5</span>:
+          hacia dónde abre, su vértice y su eje, dónde corta los ejes y su rango.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Abre hacia abajo</p>
+          <p>Vértice (2, 9), eje x = 2</p>
+          <p>Cortes: x = −1, x = 5</p>
+          <p>Ordenada: (0, 5)</p>
+          <p>Rango: y ≤ 9</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Abre</span><p><span class="expresion">a = −1</span>, negativo: abre hacia
+            abajo, y el vértice es su punto más alto.</p></li>
+          <li><span class="worked-steps__label">Vértice</span><p><span class="expresion">x<sub>v</sub> = <span class="fr"><span class="fr__n">−4</span><span class="fr__d">2(−1)</span></span> = <span class="fr"><span class="fr__n">−4</span><span class="fr__d">−2</span></span> = 2</span>
+            y <span class="expresion">y<sub>v</sub> = −(2)² + 4(2) + 5</span> <span class="expresion">= −4 + 8 + 5 = 9</span>.
+            El vértice es <strong class="expresion">(2, 9)</strong> y el eje, <span class="expresion">x = 2</span>.</p></li>
+          <li><span class="worked-steps__label">Cortes</span><p>Iguala a cero y multiplica todo por −1:
+            <span class="expresion">x² − 4x − 5 = 0</span>, <span class="expresion">(x − 5)(x + 1) = 0</span>. Corta el eje x
+            en <span class="expresion">x = −1</span> y en <span class="expresion">x = 5</span>, a 3 del eje, uno de cada
+            lado.</p></li>
+          <li><span class="worked-steps__label">Ordenada</span><p><span class="expresion">f(0) = 5</span>: cruza el eje y en
+            <span class="expresion">(0, 5)</span>. Su pareja, del otro lado del eje, es <span class="expresion">(4, 5)</span>.</p></li>
+          <li><span class="worked-steps__label">Rango</span><p>Abre hacia abajo, así que nunca pasa de 9:
+            <strong class="expresion">y ≤ 9</strong>.</p></li>
+        </ol>
+        <figure class="leccion-figura" data-solo-lectura>
+          <svg class="cq-fig" viewBox="0 0 206 156" role="img" aria-labelledby="ejemploTitulo">
+          <title id="ejemploTitulo">La parábola f(x) = −x² + 4x + 5 abre hacia abajo. Su vértice es el punto más alto, (2, 9),
+            y una línea punteada en x = 2 es su eje de simetría. Corta el eje x en x = −1 y en x = 5, y el eje y en (0, 5);
+            su pareja, del otro lado del eje, es (4, 5).</title>
+          <path class="cq-rejilla" d="M28 18V138M48 18V138M68 18V138M88 18V138M108 18V138M128 18V138M148 18V138M168 18V138M188 18V138M28 138H188M28 118H188M28 98H188M28 78H188M28 58H188M28 38H188M28 18H188"/><path class="cq-eje" d="M28 118H189M68 138V17"/><path class="cq-punta-eje" d="M195 118l-7 -3.5v7zM68 11l-3.5 7h7z"/><path class="cq-eje-sim" d="M108 18V138"/><path class="cq-curva" d="M41.67 138L42.91 133.93L44.15 129.93L45.39 126.01L46.63 122.17L47.87 118.4L49.11 114.71L50.35 111.1L51.59 107.56L52.83 104.1L54.07 100.72L55.31 97.42L56.55 94.19L57.79 91.04L59.03 87.96L60.27 84.96L61.51 82.04L62.75 79.2L63.98 76.43L65.22 73.74L66.46 71.13L67.7 68.59L68.94 66.13L70.18 63.75L71.42 61.44L72.66 59.22L73.9 57.06L75.14 54.99L76.38 52.99L77.62 51.07L78.86 49.22L80.1 47.46L81.34 45.76L82.58 44.15L83.82 42.61L85.06 41.15L86.3 39.77L87.54 38.46L88.78 37.23L90.02 36.08L91.26 35L92.5 34L93.74 33.08L94.98 32.24L96.22 31.47L97.46 30.78L98.7 30.16L99.94 29.62L101.18 29.16L102.42 28.78L103.66 28.47L104.9 28.24L106.14 28.09L107.38 28.01L108.62 28.01L109.86 28.09L111.1 28.24L112.34 28.47L113.58 28.78L114.82 29.16L116.06 29.62L117.3 30.16L118.54 30.78L119.78 31.47L121.02 32.24L122.26 33.08L123.5 34L124.74 35L125.98 36.08L127.22 37.23L128.46 38.46L129.7 39.77L130.94 41.15L132.18 42.61L133.42 44.15L134.66 45.76L135.9 47.46L137.14 49.22L138.38 51.07L139.62 52.99L140.86 54.99L142.1 57.06L143.34 59.22L144.58 61.44L145.82 63.75L147.06 66.13L148.3 68.59L149.54 71.13L150.78 73.74L152.02 76.43L153.25 79.2L154.49 82.04L155.73 84.96L156.97 87.96L158.21 91.04L159.45 94.19L160.69 97.42L161.93 100.72L163.17 104.1L164.41 107.56L165.65 111.1L166.89 114.71L168.13 118.4L169.37 122.17L170.61 126.01L171.85 129.93L173.09 133.93L174.33 138"/><circle class="cq-vertice" cx="108" cy="28" r="4.5"/><circle class="cq-punto" cx="48" cy="118" r="4"/><circle class="cq-punto" cx="168" cy="118" r="4"/><circle class="cq-punto" cx="68" cy="68" r="4"/><circle class="cq-punto" cx="148" cy="68" r="4"/><text class="cq-numero" x="28" y="151" text-anchor="middle">−2</text><text class="cq-numero" x="48" y="151" text-anchor="middle">−1</text><text class="cq-numero" x="68" y="151" text-anchor="middle">0</text><text class="cq-numero" x="88" y="151" text-anchor="middle">1</text><text class="cq-numero" x="108" y="151" text-anchor="middle">2</text><text class="cq-numero" x="128" y="151" text-anchor="middle">3</text><text class="cq-numero" x="148" y="151" text-anchor="middle">4</text><text class="cq-numero" x="168" y="151" text-anchor="middle">5</text><text class="cq-numero" x="188" y="151" text-anchor="middle">6</text><text class="cq-numero" x="23" y="141.4" text-anchor="end">−2</text><text class="cq-numero" x="23" y="121.4" text-anchor="end">0</text><text class="cq-numero" x="23" y="101.4" text-anchor="end">2</text><text class="cq-numero" x="23" y="81.4" text-anchor="end">4</text><text class="cq-numero" x="23" y="61.4" text-anchor="end">6</text><text class="cq-numero" x="23" y="41.4" text-anchor="end">8</text><text class="cq-numero" x="23" y="21.4" text-anchor="end">10</text><text class="cq-nombre-eje" x="192" y="132">x</text><text class="cq-nombre-eje" x="75" y="15">y</text><text class="cq-fig__dato cq-fig__dato--acento" x="108" y="11" text-anchor="middle">(2, 9)</text><text class="cq-fig__dato cq-fig__dato--acento" x="114" y="133">x = 2</text><text class="cq-fig__dato" x="61" y="72" text-anchor="end">(0, 5)</text><text class="cq-fig__dato" x="155" y="72">(4, 5)</text><text class="cq-fig__dato" x="42" y="113" text-anchor="end">−1</text><text class="cq-fig__dato" x="174" y="113">5</text>
+        </svg>
+        </figure>
+      </div>
+      <div class="ejemplo">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Con 40&nbsp;m de malla vas a cercar un corral rectangular junto a
+          una barda; la barda es uno de los lados y no lleva malla. ¿Qué medidas dan la mayor área?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>A(x) = x(40 − 2x)</p>
+          <p>10&nbsp;m por 20&nbsp;m: 200&nbsp;m²</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Plantea</span><p>Los dos lados que salen de la barda miden x; el de enfrente,
+            lo que sobra de malla: <span class="expresion">40 − 2x</span>. El área es
+            <span class="expresion">A(x) = x(40 − 2x) = −2x² + 40x</span>.</p></li>
+          <li><span class="worked-steps__label">Vértice</span><p><span class="expresion">a = −2</span>: abre hacia abajo y
+            tiene un máximo. <span class="expresion">x<sub>v</sub> = <span class="fr"><span class="fr__n">−40</span><span class="fr__d">2(−2)</span></span> = <span class="fr"><span class="fr__n">−40</span><span class="fr__d">−4</span></span> = 10</span>.</p></li>
+          <li><span class="worked-steps__label">Área</span><p><span class="expresion">A(10) = 10(40 − 20)</span>
+            <span class="expresion">= 10(20) = 200</span>.</p></li>
+          <li><span class="worked-steps__label">Respuesta</span><p><strong>10&nbsp;m en cada lado que sale de la barda y 20&nbsp;m
+            enfrente: 200&nbsp;m².</strong> Compruébalo con los vecinos: con <span class="expresion">x = 9</span>,
+            <span class="expresion">9 · 22 = 198</span>; con <span class="expresion">x = 11</span>,
+            <span class="expresion">11 · 18 = 198</span>. Los dos dan menos, y dan lo mismo: son pareja.</p></li>
+        </ol>
+        <figure class="leccion-figura" data-solo-lectura>
+          <svg class="cq-corral" viewBox="0 0 220 108" role="img" aria-labelledby="corralTitulo">
+          <title id="corralTitulo">Vista desde arriba: una barda larga y, pegado a ella, un corral rectangular. Los dos lados que
+            salen de la barda miden x; el de enfrente, el resto de la malla: 40 − 2x.</title>
+          <path class="cq-barda__trama" d="M22 22l7 -8M31 22l7 -8M40 22l7 -8M49 22l7 -8M58 22l7 -8M67 22l7 -8M76 22l7 -8M85 22l7 -8M94 22l7 -8M103 22l7 -8M112 22l7 -8M121 22l7 -8M130 22l7 -8M139 22l7 -8M148 22l7 -8M157 22l7 -8M166 22l7 -8M175 22l7 -8M184 22l7 -8M193 22l7 -8"/><path class="cq-barda" d="M20 24H200"/><path class="cq-malla" d="M50 24V84H170V24"/><text class="cq-corral__nombre" x="110" y="10" text-anchor="middle">barda</text><text class="cq-corral__nombre" x="110" y="58" text-anchor="middle">corral</text><text class="cq-corral__medida" x="42" y="58" text-anchor="end">x</text><text class="cq-corral__medida" x="178" y="58">x</text><text class="cq-corral__medida" x="110" y="101" text-anchor="middle">40 − 2x</text>
+        </svg>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cq-abre", "cq-vertice", "cq-cortes", "cq-maximo"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-funcion-cuadratica.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h7M4 5.5h1m5 0h1m1 0h2m3 0h3m2 0h8m4 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m4 0h1m1 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1m3 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h2m1 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h5m3 0h3m3 0h2m3 0h1M4 12.5h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3m3 0h2m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2M9 13.5h1m1 0h1m3 0h1m1 0h1m1 0h3m5 0h1m4 0h1m2 0h1m2 0h2M5 14.5h9m1 0h1m1 0h3m2 0h1m2 0h3m1 0h1m2 0h1m2 0h4M5 15.5h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h2m2 0h2m4 0h4m1 0h2m1 0h3M5 16.5h1m1 0h4m2 0h2m1 0h3m1 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M7 17.5h1m1 0h1m2 0h2m3 0h4m1 0h2m2 0h1m1 0h1m1 0h8m1 0h2M6 18.5h2m1 0h2m3 0h1m3 0h1m2 0h4m1 0h1m5 0h2m2 0h1m1 0h1M4 19.5h1m1 0h1m5 0h1m3 0h3m1 0h3m2 0h3m2 0h1m1 0h1m2 0h2M5 20.5h7m1 0h5m1 0h4m1 0h2m2 0h2m7 0h2M4 21.5h2m1 0h3m1 0h8m1 0h1m2 0h2m1 0h3m1 0h2m1 0h3m1 0h4M4 22.5h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M5 23.5h3m5 0h1m4 0h1m2 0h3m3 0h1m8 0h2m1 0h1M7 24.5h4m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m4 0h2m1 0h1m1 0h2m3 0h1M4 25.5h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m4 0h2m2 0h2m1 0h1m1 0h1m4 0h1M6 26.5h1m2 0h2m1 0h1m1 0h5m2 0h1m3 0h3m7 0h1M4 27.5h1m2 0h1m3 0h1m1 0h2m1 0h2m4 0h2m2 0h2m1 0h2m2 0h1m2 0h3M4 28.5h1m1 0h1m3 0h1m1 0h3m2 0h3m2 0h2m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M5 29.5h2m7 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m1 0h7m2 0h2M5 30.5h6m5 0h1m2 0h2m1 0h2m5 0h2m2 0h2m2 0h3M4 31.5h1m4 0h1m3 0h1m2 0h2m2 0h1m1 0h7m5 0h2m3 0h2M9 32.5h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h4m1 0h1m2 0h9M12 33.5h8m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h1m3 0h6m2 0h2m6 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m5 0h1m1 0h1m2 0h2m2 0h2m2 0h2m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m2 0h1m8 0h2m1 0h1m2 0h1m1 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h4m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m2 0h1m2 0h2m2 0h1m2 0h2m1 0h1m1 0h2m3 0h6M4 40.5h7m1 0h1m1 0h1m3 0h4m4 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCq">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCq">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:funcion-cuadratica" data-modos='[
+      {"id":"vertice","nombre":"El vértice","generadores":["cq-vertice"]},
+      {"id":"cortes","nombre":"Los cortes","generadores":["cq-cortes"]},
+      {"id":"abre","nombre":"Hacia dónde abre y el rango","generadores":["cq-abre"]},
+      {"id":"maximos","nombre":"Máximos y mínimos","generadores":["cq-maximo"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cq-vertice","cq-cortes","cq-abre","cq-maximo"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-funcion-cuadratica.pdf?v=20261203" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/mrua.html">En física: movimiento rectilíneo uniformemente acelerado →</a>
+  </nav>
+</footer>
+
+</body>
+</html>
