@@ -26,8 +26,8 @@
  * minutos, voltear los paréntesis de km/h ↔ m/s, leer 2.5 h como 2 h 50 min, promediar las
  * rapideces, restar las rapideces de frente o sumarlas en un alcance, olvidar el signo o la
  * posición inicial. Si un error no da un número limpio, no se ofrece: se buscan otros datos.
- * Los números de la tarea (examenes-pdf/tarea-mru.html) no salen aquí: sus datos quedan fuera
- * de estas listas. M.mru queda expuesto para las pruebas.
+ * Lo que trae la tarea (examenes-pdf/tarea-mru.html) y los ejemplos resueltos de la lección no
+ * salen aquí: ver EN_LA_TAREA. M.mru queda expuesto para las pruebas.
  */
 (function () {
   'use strict';
@@ -78,6 +78,89 @@
   var FRAC_HORA = { 10: [1, 6], 12: [1, 5], 15: [1, 4], 20: [1, 3], 30: [1, 2], 40: [2, 3], 45: [3, 4] };
   function enHoras(min) { var f = FRAC_HORA[min]; return fr(f[0], f[1]); }
 
+  /* ---------- Lo que ya trae la tarea no sale aquí ----------
+     Cada ejercicio se reduce a sus cantidades en m, s y m/s, ordenadas: «L:36|T:4|V:9». Así están
+     los 105 de la tarea (examenes-pdf/tarea-mru.html), con su respuesta, y los 5 ejemplos resueltos
+     de la lección. Un enunciado de aquí repite uno de ellos si sus datos, sus datos con la respuesta
+     o sus datos con el tercero de d, v y t dan la misma lista, aunque pregunte otra letra o use
+     otras unidades. Las gráficas no hacen falta: sus rectas nunca son las de la tarea. */
+  var EN_LA_TAREA = {};
+  [
+    'L:36|T:4|V:9', 'L:225000|T:10800|V:125/6', 'L:56|T:7|V:8', 'L:340000|T:14400|V:425/18', 'L:18|T:12|V:3/2',
+    'L:405000|T:18000|V:45/2', 'L:147|T:14|V:21/2', 'L:66000|T:14400|V:55/12', 'L:1350|T:90|V:15',
+    'L:1760000|T:7200|V:2200/9', 'L:15/2|T:6|V:5/4', 'L:104000|T:5760|V:325/18', 'L:2240|T:160|V:14',
+    'L:9600|T:2880|V:10/3', 'L:1100|T:900|V:11/9', 'L:84|T:12|V:7', 'L:320000|T:18000|V:160/9',
+    'L:190000|T:7200|V:475/18', 'L:117|T:13|V:9', 'L:54|T:45|V:6/5', 'L:102000|T:21600|V:85/18',
+    'L:208|T:16|V:13', 'L:1040|T:65|V:16', 'L:1360|T:4|V:340', 'L:630000|T:25200|V:25', 'L:24|T:32|V:3/4',
+    'L:2850|T:380|V:15/2', 'L:2040000|T:8640|V:2125/9', 'L:57000|T:2700|V:190/9', 'L:450|T:36|V:25/2',
+    'L:2600|T:1800|V:13/9', 'L:46000|T:1440|V:575/18', 'L:221000|T:11700|V:170/9', 'V:3/2|V:3/2',
+    'V:5/2|V:5/2', 'V:15/4|V:15/4', 'V:35/4|V:35/4', 'V:25/2|V:25/2', 'V:55/2|V:55/2', 'V:40|V:40',
+    'V:11|V:11', 'V:18|V:18', 'V:22|V:22', 'V:60|V:60', 'V:250|V:250', 'V:200/9|V:23', 'V:25/18|V:7/5',
+    'V:26|V:475/18', 'L:360|T:24|V:15', 'L:2100|T:150|V:14', 'L:420|T:300|V:7/5', 'L:3200|T:400|V:8',
+    'L:450|T:20|V:45/2', 'L:900|T:240|V:15/4', 'L:1800|T:120|V:15', 'L:3300|T:600|V:11/2', 'L:800|T:50|V:16',
+    'L:70000|T:2400|V:175/6', 'L:21000|T:2700|V:70/9', 'L:26000|T:1200|V:65/3', 'L:600|T:480|V:5/4',
+    'L:7500|T:1500|V:5', 'L:129600|T:5400|V:24', 'L:15000|T:1200|V:25/2', 'L:6300|T:1800|V:7/2',
+    'L:2400|T:180|V:40/3', 'L:90000|L:150000|T:3600|T:7200|V:200/9', 'L:24000|L:30000|T:3600|T:7200|V:5',
+    'L:1200|L:1500|T:300|T:600|V:3', 'L:600|L:600|T:1200|V:1', 'L:12|L:30|T:7|V:6', 'V:20/9|V:8/3|V:10/3',
+    'V:3/2|V:2|V:3', 'L:120000|L:180000|T:1800|T:5400|T:7200|V:125/6',
+    'L:105000|L:225000|T:5400|T:9000|V:275/12', 'V:5/2|V:10/3|V:5', 'L:420|T:150|V:13/10|V:3/2',
+    'L:1200|L:3000|T:300|V:4|V:6', 'L:60|T:40|V:9/2|V:6', 'L:300|L:1250|T:50|V:19|V:25',
+    'L:12|L:48|L:96|T:12|V:3|V:4', 'L:60|L:96|T:24|V:3/2|V:4', 'L:150000|L:315000|T:5400|V:250/9|V:275/9',
+    'L:350000|T:5400|T:12600|V:175/9|V:250/9', 'L:225000|L:360000|T:3600|T:9000|V:25',
+    'L:120000|T:2700|V:175/9|V:25', 'L:250|T:50|V:5', 'L:255000|T:10800|V:425/18', 'L:1800|T:20|V:90',
+    'V:25|V:25', 'V:50|V:50', 'V:20/3|V:25/3|V:100/9', 'L:405|T:45|V:4|V:5', 'L:15|T:30|V:1/2',
+    'L:60|T:24|V:5/2', 'L:1200|T:120|V:10', 'L:18000|T:2400|V:15/2', 'L:4200|T:240|V:35/2',
+    'L:297000|T:16200|V:55/3', 'L:220000|T:9000|V:220/9', 'L:21000|T:5400|V:35/9', 'L:30000|T:2700|V:100/9',
+    'L:2700|T:1200|V:3/2|V:9/2', 'L:255|T:3/2|V:340', 'L:40000|L:130000|L:190000|V:25', 'L:150|T:10|V:15',
+    'L:600|T:30|V:20', 'L:240000|T:10800|V:200/9', 'V:20|V:20', 'L:220000|T:9900|V:200/9'
+  ].forEach(function (k) { EN_LA_TAREA[k] = true; });
+
+  var A_SI = { m: [1, 1], km: [1000, 1], s: [1, 1], min: [60, 1], h: [3600, 1], 'm/s': [1, 1], 'km/h': [5, 18] };
+  var DIM = { m: 'L', km: 'L', s: 'T', min: 'T', h: 'T', 'm/s': 'V', 'km/h': 'V' };
+  function mcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var r = a % b; a = b; b = r; } return a || 1; }
+  function razon(n, d) { var g = mcd(n, d) * (d < 0 ? -1 : 1); return [n / g, d / g]; }
+  // «31.5» → [63, 2]; «1,350» → [1350, 1].
+  function decimal(s) {
+    var p = s.replace(/,/g, '').split('.');
+    return razon(Number(p[0] + (p[1] || '')), p[1] ? Math.pow(10, p[1].length) : 1);
+  }
+  // Las cantidades con unidad de un enunciado, ya en el SI: [{ d: 'L' | 'T' | 'V', v: [n, d] }].
+  function cantidades(html) {
+    var t = String(html || '').replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[\u00a0\u202f]/g, ' ');
+    var re = /(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s?(km\/h|m\/s|km|min|m|s|h)(?![A-Za-z\u00c0-\u024f])/g;
+    var out = [], m;
+    while ((m = re.exec(t))) {
+      var n = decimal(m[1]), f = A_SI[m[2]];
+      out.push({ d: DIM[m[2]], v: razon(n[0] * f[0], n[1] * f[1]) });
+    }
+    return out;
+  }
+  function huella(lista) {
+    return lista.slice().sort(function (a, b) {
+      return a.d < b.d ? -1 : a.d > b.d ? 1 : a.v[0] * b.v[1] - b.v[0] * a.v[1];
+    }).map(function (c) { return c.d + ':' + c.v[0] + (c.v[1] !== 1 ? '/' + c.v[1] : ''); }).join('|');
+  }
+  // Con dos de d, v y t de un mismo móvil, el tercero.
+  function completa(datos) {
+    if (datos.length !== 2 || datos[0].d === datos[1].d) return null;
+    var x = {};
+    datos.forEach(function (c) { x[c.d] = c.v; });
+    if (!x.L) x.L = razon(x.V[0] * x.T[0], x.V[1] * x.T[1]);
+    else if (!x.T && x.V[0]) x.T = razon(x.L[0] * x.V[1], x.L[1] * x.V[0]);
+    else if (!x.V && x.T[0]) x.V = razon(x.L[0] * x.T[1], x.L[1] * x.T[0]);
+    else return null;
+    return [{ d: 'L', v: x.L }, { d: 'T', v: x.T }, { d: 'V', v: x.V }];
+  }
+  function repite(p) {
+    var datos = cantidades(p.en), c = [];
+    if (!datos.length) return false;
+    if (datos.length > 1) c.push(huella(datos));
+    var t = completa(datos);
+    if (t) c.push(huella(t));
+    cantidades(p.ok).forEach(function (r) { c.push(huella(datos.concat([r]))); });
+    return c.some(function (k) { return EN_LA_TAREA[k]; });
+  }
+
   /* ---------- Armado ----------
      p = { en, ok, falsas: [{ h, err }] (las que no salen limpias van como null), pasos, ask }.
      Hacen falta tres falsas distintas entre sí y de la correcta: si no, se buscan otros datos. */
@@ -100,7 +183,7 @@
     var p = null;
     for (var i = 0; i < 80; i++) {
       p = fn();
-      if (p && suficientes(p)) break;
+      if (p && suficientes(p) && !repite(p)) break;
     }
     return arma(p, tema);
   }
@@ -779,5 +862,5 @@
   M.GENERADORES['mru-grafica'] = genGrafica;
 
   // Para las pruebas: los formatos y el dibujo de la gráfica.
-  M.mru = { fmt: fmt, exacto: exacto, reloj: reloj, duracion: duracion, grafica: grafica, G: G };
+  M.mru = { fmt: fmt, exacto: exacto, reloj: reloj, duracion: duracion, grafica: grafica, G: G, repite: repite, huella: huella, cantidades: cantidades };
 })();
