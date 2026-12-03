@@ -5,7 +5,8 @@
  * - Entre corchetes: número de masa del nucleido de vida media más larga,
  *   siguiendo el criterio de la tabla periódica IUPAC del 4 de mayo de 2022.
  * - Nombres en español: acuerdos RAC · RAE · RSEQ · Fundéu y uso preferido
- *   por la RSEQ. Las variantes frecuentes se conservan como alias de búsqueda.
+ *   por la RSEQ, salvo el tungsteno (W), que es como se dice en México.
+ *   Las variantes frecuentes se conservan como alias de búsqueda.
  */
 
 export const FAMILIAS = [
@@ -100,7 +101,7 @@ const DATOS = [
   [71, 'Lu', 'Lutecio', '174.97', 6, null, 'lantanido'],
   [72, 'Hf', 'Hafnio', '178.49', 6, 4, 'metal-transicion'],
   [73, 'Ta', 'Tántalo', '180.95', 6, 5, 'metal-transicion', 'tantalio'],
-  [74, 'W', 'Wolframio', '183.84', 6, 6, 'metal-transicion', 'volframio tungsteno'],
+  [74, 'W', 'Tungsteno', '183.84', 6, 6, 'metal-transicion', 'wolframio volframio'],
   [75, 'Re', 'Renio', '186.21', 6, 7, 'metal-transicion'],
   [76, 'Os', 'Osmio', '190.23', 6, 8, 'metal-transicion'],
   [77, 'Ir', 'Iridio', '192.22', 6, 9, 'metal-transicion'],
@@ -129,7 +130,7 @@ const DATOS = [
   [100, 'Fm', 'Fermio', '[257]', 7, null, 'actinido'],
   [101, 'Md', 'Mendelevio', '[258]', 7, null, 'actinido'],
   [102, 'No', 'Nobelio', '[259]', 7, null, 'actinido'],
-  [103, 'Lr', 'Lawrencio', '[262]', 7, null, 'actinido', 'laurencio'],
+  [103, 'Lr', 'Laurencio', '[262]', 7, null, 'actinido', 'lawrencio'],
   [104, 'Rf', 'Rutherfordio', '[267]', 7, 4, 'metal-transicion'],
   [105, 'Db', 'Dubnio', '[268]', 7, 5, 'metal-transicion'],
   [106, 'Sg', 'Seaborgio', '[269]', 7, 6, 'metal-transicion'],

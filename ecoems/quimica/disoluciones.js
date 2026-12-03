@@ -31,27 +31,28 @@ calculator?.addEventListener('submit', (event) => {
 const practice = document.querySelector('[data-solution-practice]');
 
 if (practice) {
-  const storageKey = 'tercial-ecoems-disoluciones-v1';
+  const storageKey = 'tercial-ecoems-disoluciones-v2';
+  // Los cinco salen exactos a mano: la masa de la disolución es 300, 5 000, 300, 200 y 900 g.
   const problems = [
     {
-      prompt: 'Se disuelven 23 g de KOH en 400 g de agua. ¿Cuál es la concentración % m/m?',
-      expected: 23 / 423 * 100
+      prompt: 'Se disuelven 18 g de KOH en 282 g de agua. ¿Cuál es la concentración % m/m?',
+      expected: 18 / 300 * 100
     },
     {
       prompt: 'Una disolución de 5 000 g contiene 456 g de soluto. ¿Cuál es su concentración % m/m?',
       expected: 456 / 5000 * 100
     },
     {
-      prompt: 'Se mezclan 55 g de soluto con 300 g de disolvente. ¿Cuál es la concentración % m/m?',
-      expected: 55 / 355 * 100
+      prompt: 'Se mezclan 45 g de soluto con 255 g de disolvente. ¿Cuál es la concentración % m/m?',
+      expected: 45 / 300 * 100
     },
     {
-      prompt: 'Una disolución contiene 34 g de soluto y 200 g de disolvente. ¿Cuál es la concentración % m/m?',
-      expected: 34 / 234 * 100
+      prompt: 'Una disolución contiene 34 g de soluto y 166 g de disolvente. ¿Cuál es la concentración % m/m?',
+      expected: 34 / 200 * 100
     },
     {
-      prompt: 'Se agregan 234 g de soluto a 500 g de disolvente. ¿Cuál es la concentración % m/m?',
-      expected: 234 / 734 * 100
+      prompt: 'Se agregan 234 g de soluto a 666 g de disolvente. ¿Cuál es la concentración % m/m?',
+      expected: 234 / 900 * 100
     }
   ];
   const tolerance = 0.05;
