@@ -120,14 +120,36 @@
   function valorFr(f) { f = fr(f.n, f.d); return f.d === 1 ? valor(f.n) : { k: 'q:' + f.n + '/' + f.d, h: fraccion(f) }; }
   function precio(n) { return { k: 'n:' + n, h: dinero(n) }; }
 
-  /* ---------- Lo que ya está en la tarea no se repite ---------- */
+  /* ---------- Lo que ya está en la tarea no se repite ----------
+     Las claves de la tarea del cuaderno (examenes-pdf/tarea-funciones.html), sacadas de sus datos. */
   var EN_LA_TAREA = {};
   [
-    'ev:0,3,-7', 'ev:1,-4,3', 'ev:1,3,0',                 // las reglas de «Evalúa» y la del error
-    'pr:1,5;2,5;3,5', 'pr:4,1;4,3;6,2',                    // las parejas de «¿Es función?»
-    'dom:frac:8:3', 'dom:raiz:-6', 'dom:rraiz:-6', 'dom:cuad:5', // las tres funciones de «Dominio y rango»
-    'pt:1,2;4,11', 'pt:-2,5;2,-3', 'pt:1,3;3,11', 'mb:-3,5', // las pendientes, la recta para leer y la del error
-    'ln:2,150', 'ln:-150,1200'                             // los dos problemas
+    // las reglas de «Evaluar» y las del error (13)
+    'ev:0,4,-7', 'ev:1,-5,2', 'ev:-1,0,8', 'ev:3,2,-1', 'ev:0,3,-2', 'ev:0,-4,1', 'ev:1,0,3', 'ev:-1,0,1',
+    'ev:2,0,-5', 'ev:1,-2,0', 'ev:-1,3,0', 'ev:1,-6,0', 'ev:2,0,7',
+    // las parejas y tablas de «¿Es función?» (19)
+    'pr:2,6;4,7;5,9', 'pr:1,3;1,8;2,5', 'pr:3,2;6,2;9,2', 'pr:5,1;5,4;7,0', 'pr:0,4;1,4;2,9', 'pr:6,3;8,1;8,7',
+    'pr:-1,2;-2,5;1,2', 'pr:-2,4;2,-4;2,4', 'pr:4,-2;4,2;9,3', 'pr:-3,1;1,3;3,-1', 'pr:-5,0;0,-5;0,5',
+    'pr:-6,-2;0,4;6,-2', 'pr:0,5;1,-6;1,6;2,7', 'pr:-1,5;-2,7;0,3;1,1', 'pr:2,9;3,4;3,4;4,1',
+    'pr:6,1;6,2;6,3;6,4', 'pr:-3,4;0,-1;3,4;6,9', 'pr:1,0;2,-5;2,5;3,8', 'pr:-1,5;0,2;1,5',
+    // las funciones de «Dominio y rango» (23)
+    'dom:frac:6:1', 'dom:frac:5:4', 'dom:frac:3:-6', 'dom:frac:9:0', 'dom:raiz:8', 'dom:rraiz:8',
+    'dom:raiz:-5', 'dom:rraiz:-5', 'dom:raiz:0', 'dom:rraiz:0', 'dom:cuad:6', 'dom:cuad:-4', 'dom:poli:x² − 4',
+    'dom:raiz:2', 'dom:rraizc:2:4', 'dom:raiz:-1', 'dom:rraizc:-1:-3', 'dom:frac2:4:2:6', 'dom:frac2:1:3:-2',
+    'dom:raiz2:2:5', 'dom:raiz2:4:-12', 'dom:rinv:8', 'dom:raiz:7',
+    // los pares de puntos de las pendientes y las rectas (32)
+    'pt:1,4;3,10', 'pt:0,2;4,10', 'pt:2,9;5,3', 'pt:1,7;6,7', 'pt:3,2;5,12', 'pt:0,8;2,0', 'pt:-2,1;1,7',
+    'pt:-3,5;1,-3', 'pt:-1,3;-4,-6', 'pt:-2,7;2,-5', 'pt:-1,-2;5,-2', 'pt:-3,3;5,-1', 'pt:0,1;3,3',
+    'pt:-2,-3;2,0', 'pt:1,6;3,1', 'pt:-6,2;3,-4', 'pt:-5,4;5,8', 'pt:20,150;60,50', 'pt:0,-2;3,10',
+    'pt:0,6;2,-4', 'pt:1,5;3,11', 'pt:2,3;5,-6', 'pt:-1,-9;2,3', 'pt:-3,8;1,0', 'pt:-4,-1;2,2', 'pt:-3,5;3,1',
+    'pt:-1,2;3,-6', 'pt:1,6;4,15', 'pt:-2,9;3,-1', 'pt:0,-4;6,0', 'pt:2,1;5,13', 'pt:1,7;4,-2',
+    // las rectas para leer m y b (15)
+    'mb:3,-8', 'mb:-5,2', 'mb:1,7', 'mb:-1,-4', 'mb:-2,6', 'mb:4,-3', 'mb:7,1', 'mb:5,0', 'mb:-1,5',
+    'mb:-3,-7', 'mb:-1,9', 'mb:-4,-1', 'mb:3,-4', 'mb:5,-4', 'mb:-7,4',
+    // las reglas de las rectas y de los problemas (26)
+    'ln:2,-5', 'ln:-3,7', 'ln:5,7', 'ln:-1,3', 'ln:0,-5', 'ln:4,-2', 'ln:-5,6', 'ln:3,2', 'ln:-3,9', 'ln:4,-5',
+    'ln:-2,2', 'ln:-2,0', 'ln:3,3', 'ln:-2,5', 'ln:2,-3', 'ln:-1,2', 'ln:3,-5', 'ln:12,15', 'ln:15,90',
+    'ln:4,50', 'ln:-7,200', 'ln:150,450', 'ln:25,40', 'ln:-2,24', 'ln:22,0', 'ln:120,350'
   ].forEach(function (k) { EN_LA_TAREA[k] = true; });
 
   /* ---------- Ensamble ---------- */
