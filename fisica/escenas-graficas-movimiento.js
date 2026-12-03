@@ -251,7 +251,8 @@ function historia(svg) {
     lecturaT.textContent = 't = ' + tv.toFixed(1) + ' s';
     lecturaX.textContent = 'x = ' + decimal(x) + ' m';
     lecturaV.textContent = 'v = ' + conSigno(v) + ' m/s';
-    if (Math.abs(v) < 0.15) {
+    // Si la flecha mide menos de 8 px, su punta (6 px) la rebasa y parece ir al revés: no se dibuja.
+    if (Math.abs(v) * POR_MS < 8) {
       flecha.setAttribute('opacity', 0);
     } else {
       const x1 = xPista(x), x2 = x1 + v * POR_MS, sentido = Math.sign(v);
