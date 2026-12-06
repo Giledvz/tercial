@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Trabajo mecánico · Física · Tercial</title>
+<meta name="description" content="Cuándo una fuerza trabaja: T = Fd y sus despejes, el trabajo de levantar algo, cuándo el trabajo es cero, la fuerza inclinada con F cos θ, el trabajo negativo y el trabajo neto. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-trabajo-mecanico">
+<meta name="tercial:resource-title" content="Trabajo mecánico">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="trabajo-mecanico">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./trabajo-mecanico.css?v=20261206">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-trabajo-mecanico.js?v=20261206"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-trabajo-mecanico.js?v=20261206"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 12 · Física</p>
+    <h1 class="hero__title">Trabajo <em>mecánico</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuándo una fuerza trabaja. Aquí ves qué es el trabajo y cómo se
+      calcula, cuánto cuesta levantar algo, cuándo el trabajo es cero o negativo, y qué parte de una fuerza inclinada
+      trabaja.</span><span data-solo-proyeccion>Qué es el trabajo, levantar cosas, el trabajo cero y la fuerza
+      inclinada.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 3 del temario: trabajo</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/leyes-senos-cosenos.html">En matemáticas: las leyes de senos y cosenos</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaTrabajo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaTrabajo">
+        <span class="lesson-section__kicker">Idea central</span> Trabajar no es cansarse
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Hay trabajo cuando una fuerza mueve un cuerpo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = Fd</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>1&nbsp;J = 1&nbsp;N·m</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Es un escalar: no tiene dirección.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Una fuerza que <em>mueve</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En la vida diaria, trabajar es cansarse. En física no: hay <strong>trabajo</strong> cuando una fuerza mueve
+          un cuerpo. Si sostienes una maleta pesada sin moverte, te cansas, pero no hay trabajo.</p>
+        <p>La hoja de Física 6 lo define así: el trabajo es una magnitud escalar que se produce sólo cuando una fuerza
+          mueve un cuerpo en la misma dirección en que se aplica. Es la fuerza por la distancia que recorre el cuerpo en
+          la dirección de la fuerza: <span class="expresion">T = Fd</span>, con F en newtons, d en metros y T en
+          joules, J. Un joule es lo que trabaja una fuerza de 1&nbsp;N a lo largo de 1&nbsp;m:
+          <span class="expresion">1&nbsp;J = 1&nbsp;N·m</span>.</p>
+        <p>Es un escalar, como la masa o el tiempo: no tiene dirección, sólo un número con su unidad. Para darte una
+          idea, subir 1&nbsp;m algo de 100&nbsp;g cuesta 1&nbsp;J: su peso es
+          <span class="expresion">P = 0.1 × 10 = 1&nbsp;N</span>, como en <a href="./leyes-newton.html">Leyes de
+          Newton</a>, y <span class="expresion">T = 1 × 1 = 1&nbsp;J</span>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaTrabajo" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaTrabajo">
+        <span class="lesson-section__kicker">Observa</span> Empujar, jalar, cargar y subir
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una persona empuja un mueble con una fuerza constante de 50&nbsp;N,
+      horizontal, y lo lleva 3&nbsp;m por el piso. La flecha sale del mueble, que es el que recibe la fuerza, y mide lo
+      que vale la fuerza. Abajo se marca la distancia que lleva el mueble; arriba, el trabajo que lleva hecho.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-trabajo" data-escena-fisica="empujar" viewBox="0 0 440 236" role="img" aria-labelledby="empujarTitulo">
+        <title id="empujarTitulo">Una persona, de lado, camina detrás de un mueble y lo empuja con las manos. Del frente
+          del mueble sale una flecha horizontal de 50 newtons. Abajo del piso, una cota marca la distancia d que avanza
+          el mueble, de 0 a 3 metros, y arriba un contador dice T igual a 50 por d: al final, 50 por 3, 150 joules.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada metro suma 50&nbsp;J: T&nbsp;=&nbsp;50&nbsp;×&nbsp;3&nbsp;=&nbsp;150&nbsp;J.</strong><span data-solo-lectura> El trabajo crece con
+        la distancia, al mismo paso: si el mueble avanza el doble, el trabajo es el doble.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="trabajo-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora jala una caja con una cuerda inclinada, también con 50&nbsp;N. El
+        ángulo θ de la cuerda con el piso es el de la terna 3-4-5: <span class="expresion">cos θ = <span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></span>
+        y <span class="expresion">sen θ = <span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span>.
+        Las flechas punteadas son las componentes de la fuerza, como en <a href="./leyes-newton.html">Leyes de
+        Newton</a>: 40&nbsp;N hacia adelante y 30&nbsp;N hacia arriba.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-trabajo" data-escena-fisica="jalar" viewBox="0 0 440 236" role="img" aria-labelledby="jalarTitulo">
+          <title id="jalarTitulo">Una persona camina hacia la derecha y jala una caja con una cuerda inclinada, atada a la
+            esquina de adelante de la caja. De esa esquina sale la flecha de la fuerza, 50 newtons, a lo largo de la
+            cuerda, con un ángulo theta con el piso; punteadas, sus componentes: 40 newtons hacia adelante y 30 newtons
+            hacia arriba. La caja avanza 3 metros sin despegarse del piso, y el contador dice T igual a 40 por d: al
+            final, 120 joules.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Sólo trabajan los 40&nbsp;N que van hacia adelante: T&nbsp;=&nbsp;40&nbsp;×&nbsp;3&nbsp;=&nbsp;120&nbsp;J.</strong><span data-solo-lectura>
+          Los 30&nbsp;N hacia arriba no suben la caja, así que no trabajan. Por eso el trabajo es 120&nbsp;J y no
+          <span class="expresion">50 × 3 = 150&nbsp;J</span>.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+    <div class="trabajo-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora camina 3&nbsp;m con una mochila de 5&nbsp;kg en la espalda. Para
+        sostenerla, la empuja hacia arriba con una fuerza igual a su peso, <span class="expresion">P = 5 × 10 = 50&nbsp;N</span>.
+        Pero la mochila no sube ni baja: se mueve hacia adelante.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-trabajo" data-escena-fisica="mochila" viewBox="0 0 440 236" role="img" aria-labelledby="mochilaTitulo">
+          <title id="mochilaTitulo">Una persona camina 3 metros hacia la derecha con una mochila en la espalda. De la
+            mochila sale una flecha de 50 newtons hacia arriba: la fuerza con que la sostiene. La mochila avanza en
+            horizontal, y el contador se queda en T igual a 0 joules todo el camino.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La fuerza va hacia arriba y el movimiento, hacia adelante: T&nbsp;=&nbsp;0.</strong><span data-solo-lectura> Son
+          perpendiculares. Aunque cargue la mochila todo el camino y se canse, su fuerza no hace trabajo sobre
+          ella.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+    <div class="trabajo-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Por último, sube una caja de 5&nbsp;kg a un estante. La sostiene con
+        una fuerza igual a su peso, 50&nbsp;N, y la sube 0.8&nbsp;m, de la cintura a la altura de la tabla. Luego la
+        empuja de lado sobre la tabla y la suelta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-trabajo escena-trabajo--estante" data-escena-fisica="estante" viewBox="0 0 330 226" role="img" aria-labelledby="estanteTitulo">
+          <title id="estanteTitulo">Una persona de pie frente a un estante sostiene una caja a la altura de la cintura.
+            De la caja sale una flecha de 50 newtons hacia arriba. La sube 0.8 metros, hasta la altura de la tabla; una
+            cota marca la altura h que lleva, y el contador dice T igual a 50 por h: al final, 40 joules. Luego la empuja
+            de lado sobre la tabla, el contador ya no cambia, y la suelta.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Al subirla, F&nbsp;=&nbsp;P&nbsp;=&nbsp;50&nbsp;N y d&nbsp;=&nbsp;h: T&nbsp;=&nbsp;50&nbsp;×&nbsp;0.8&nbsp;=&nbsp;40&nbsp;J.</strong><span data-solo-lectura> Al
+          empujarla de lado sobre la tabla, la sigue sosteniendo, pero ya no sube: su fuerza hacia arriba ya no trabaja y
+          el contador no cambia.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFd">
+        <span class="lesson-section__kicker">Reglas</span> T = Fd y sus despejes
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La fuerza por la distancia que recorre.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = Fd</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Fuerza</span><span>F = <span class="fr"><span class="fr__n">T</span><span class="fr__d">d</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Distancia</span><span>d = <span class="fr"><span class="fr__n">T</span><span class="fr__d">F</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Todo en N, m y J.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si la fuerza va en la dirección del movimiento, el trabajo es la fuerza
+      por la distancia: <span class="expresion">T = Fd</span>. Si empujas un carrito del súper con 30&nbsp;N y avanza
+      12&nbsp;m, <span class="expresion">T = 30 × 12 = 360&nbsp;J</span>.</p>
+    <p class="editorial-note" data-solo-lectura><strong>Los despejes.</strong> Salen como en
+      <a href="./despejes.html">Despejes</a>: si te piden la fuerza,
+      <span class="expresion">F = <span class="fr"><span class="fr__n">T</span><span class="fr__d">d</span></span></span>;
+      si te piden la distancia, <span class="expresion">d = <span class="fr"><span class="fr__n">T</span><span class="fr__d">F</span></span></span>.
+      Con el carrito, <span class="expresion">F = 360 ÷ 12 = 30&nbsp;N</span> y
+      <span class="expresion">d = 360 ÷ 30 = 12&nbsp;m</span>.</p>
+    <div class="trabajo-paso trabajo-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Antes de sustituir, todo en N, m y J,
+        con un paréntesis, como en <a href="./conversiones-unidades.html">Conversiones</a>. Los cm pasan a m:
+        <span class="expresion">250&nbsp;<span class="conv-u conv-u--tachada">cm</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 2.5&nbsp;m</span>.
+        Si empujas algo con 40&nbsp;N a lo largo de 250&nbsp;cm, <span class="expresion">T = 40 × 2.5 = 100&nbsp;J</span>.
+        Los km también pasan a m:
+        <span class="expresion">1.2&nbsp;<span class="conv-u conv-u--tachada">km</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span> = 1,200&nbsp;m</span>.
+        Y los g pasan a kg; los verás al levantar.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Centímetros</span><span>250&nbsp;<span class="conv-u conv-u--tachada">cm</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 2.5&nbsp;m</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Kilómetros</span><span>1.2&nbsp;<span class="conv-u conv-u--tachada">km</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span> = 1,200&nbsp;m</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con un paréntesis, como en Conversiones.</p>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="dos">
+      <p class="editorial-note" data-solo-lectura><strong>El trabajo es un área.</strong> Si dibujas la fuerza contra la
+        distancia, como en <a href="./graficas-leer.html">Gráficas I</a>, una fuerza constante es una recta horizontal,
+        y el área bajo ella es un rectángulo: base por altura, d × F. Ése es el trabajo. Con el mueble de la escena,
+        50&nbsp;N a lo largo de 3&nbsp;m: <span class="expresion">50 × 3 = 150&nbsp;J</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El trabajo es el área bajo la gráfica.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Área</span><span>T = 50 × 3 = 150&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Base por altura: la distancia por la fuerza.</p>
+      </div>
+      <figure class="leccion-figura trabajo-figura" data-lado="figura"><svg class="trabajo-graf" viewBox="0 0 300 204" role="img" aria-label="Gráfica de fuerza contra distancia: una recta horizontal en 50 newtons, de 0 a 3 metros. El área bajo ella es un rectángulo de 3 por 50: 150 joules, el trabajo."><path class="trabajo-graf__area" d="M50,56H260V176H50Z"/><path class="trabajo-graf__rejilla" d="M120,36V176M190,36V176M260,36V176M50,116H260M50,56H260"/><path class="trabajo-graf__eje" d="M50,176V28M50,176H268"/><path class="trabajo-graf__eje-punta" d="M50,22L46.5,30L53.5,30ZM274,176L266,172.5L266,179.5Z"/><text x="50" y="190" text-anchor="middle">0</text><text x="120" y="190" text-anchor="middle">1</text><text x="190" y="190" text-anchor="middle">2</text><text x="260" y="190" text-anchor="middle">3</text><text x="44" y="179.5" text-anchor="end">0</text><text x="44" y="119.5" text-anchor="end">25</text><text x="44" y="59.5" text-anchor="end">50</text><text class="trabajo-graf__titulo" x="44" y="16" text-anchor="end">F (N)</text><text class="trabajo-graf__titulo" x="298" y="170" text-anchor="end">d (m)</text><path class="trabajo-graf__recta" d="M50,56H260"/><text class="trabajo-graf__etiqueta" x="155" y="122" text-anchor="middle">T = 50 × 3 = 150 J</text></svg></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLevantar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLevantar">
+        <span class="lesson-section__kicker">Reglas</span> Levantar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Para subirlo, la fuerza es su peso.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Fuerza</span><span>F = P = mg</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Distancia</span><span>d = h</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = Ph = mgh</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si te dan la masa, primero el peso.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Para subir algo a velocidad constante, tu fuerza hacia arriba vale lo mismo que su peso:
+        <span class="expresion">F = P = mg</span>, con <span class="expresion">g = 10&nbsp;m/s²</span>, como en
+        <a href="./leyes-newton.html">Leyes de Newton</a>. Con menos fuerza, se te cae; con más, se acelera hacia arriba.
+        La distancia es la altura que sube, h. Así, <span class="expresion">T = Ph = mgh</span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con el peso</span><p>Si un costal pesa 120&nbsp;N y lo subes 1.5&nbsp;m,
+          <span class="expresion">T = 120 × 1.5 = 180&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">Con la masa</span><p>Primero el peso. Un garrafón de agua de 20&nbsp;kg pesa
+          <span class="expresion">P = 20 × 10 = 200&nbsp;N</span>; subirlo a una mesa de 0.8&nbsp;m cuesta
+          <span class="expresion">T = 200 × 0.8 = 160&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">Al revés</span><p>Si subir algo 2&nbsp;m cuesta 300&nbsp;J, su peso es
+          <span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">h</span></span> = 300 ÷ 2 = 150&nbsp;N</span>,
+          y su masa, <span class="expresion">m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span> = 150 ÷ 10 = 15&nbsp;kg</span>.</p></li>
+      </ol>
+    </div>
+    <div class="trabajo-paso trabajo-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los gramos.</strong> Pasan a kg antes de sacar el peso. Un
+        libro de 800&nbsp;g es
+        <span class="expresion">800&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 0.8&nbsp;kg</span>,
+        pesa <span class="expresion">P = 0.8 × 10 = 8&nbsp;N</span>, y subirlo a un librero de 2&nbsp;m cuesta
+        <span class="expresion">T = 8 × 2 = 16&nbsp;J</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los gramos, primero a kg.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Masa</span><span>800&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 0.8&nbsp;kg</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Peso</span><span>P = 0.8 × 10 = 8&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = 8 × 2 = 16&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del trabajo, el peso; del peso, la masa.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Peso</span><span>P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">h</span></span> = <span class="fr"><span class="fr__n">300</span><span class="fr__d">2</span></span> = 150&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span> = <span class="fr"><span class="fr__n">150</span><span class="fr__d">10</span></span> = 15&nbsp;kg</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Subirlo 2&nbsp;m cuesta 300&nbsp;J.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCero" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCero">
+        <span class="lesson-section__kicker">Reglas</span> Cero, inclinada o negativa
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Si no se mueve, o si la fuerza va de lado, T = 0.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">No se mueve</span><span>d = 0</span><span class="tele-formulas__flecha">→</span><span>T = 0</span></p>
+        <p><span class="tele-formulas__rotulo">Fuerza de lado</span><span>90°</span><span class="tele-formulas__flecha">→</span><span>T = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Aunque canse.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">No se mueve</span><p>Si sostienes una maleta sin moverte o empujas una pared,
+        te cansas, pero el cuerpo no se mueve: <span class="expresion">d = 0</span> y
+        <span class="expresion">T = 0</span>. Cansarse no es trabajar.</p></li>
+      <li><span class="worked-steps__label">De lado</span><p>Si caminas en horizontal con la mochila, tu fuerza va hacia
+        arriba y la mochila se mueve hacia adelante: la fuerza es perpendicular al movimiento, a 90°, y no trabaja, como
+        en la escena. Tampoco trabaja el peso de un carrito que rueda por un piso plano.</p></li>
+    </ol>
+    <div class="trabajo-paso" data-diapositiva="dos">
+      <p class="editorial-note" data-solo-lectura><strong>La fuerza inclinada.</strong> Si jalas con una cuerda
+        inclinada un ángulo θ, la fuerza se parte en dos componentes, como en <a href="./leyes-newton.html">Leyes de
+        Newton</a> y en <a href="./vectores-proporcionalidad.html">Vectores</a>: la horizontal,
+        <span class="expresion">F cos θ</span>, va hacia donde se mueve el cuerpo y trabaja; la vertical,
+        <span class="expresion">F sen θ</span>, es perpendicular al movimiento y no trabaja. Así,
+        <span class="expresion">T = (F cos θ)d</span>, que se escribe <span class="expresion">T = Fd cos θ</span>, con θ
+        el ángulo entre la fuerza y el movimiento. En la escena, <span class="expresion">F cos θ = 50 × <span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span> = 40&nbsp;N</span>
+        y <span class="expresion">T = 40 × 3 = 120&nbsp;J</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sólo trabaja la parte de la fuerza que va hacia donde se mueve.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Trabaja</span><span>F cos θ</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">No trabaja</span><span>F sen θ</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = Fd cos θ</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+      <figure class="leccion-figura trabajo-figura" data-lado="figura"><svg class="trabajo-graf" viewBox="0 0 300 194" role="img" aria-label="Una caja sobre el piso, jalada con una cuerda inclinada; se mueve hacia la derecha. La fuerza F va a lo largo de la cuerda y forma un ángulo theta con el piso. Sus componentes, punteadas: F coseno de theta, horizontal, que trabaja, y F seno de theta, vertical, que no trabaja."><path class="trabajo-graf__piso" d="M10,172H290"/><rect class="trabajo-graf__caja" x="34" y="122" width="70" height="50" rx="1.5"/><path class="trabajo-graf__cuerda" d="M104,122L249.81,19.9"/><path class="trabajo-graf__guia" d="M202.3,122V53.17M104,53.17H202.3"/><path class="trabajo-graf__componente" d="M104,122L196.3,122"/><path class="trabajo-graf__punta" d="M202.3,122L195.3,125.5L195.3,118.5Z"/><path class="trabajo-graf__componente" d="M104,122L104,59.17"/><path class="trabajo-graf__punta" d="M104,53.17L107.5,60.17L100.5,60.17Z"/><path class="trabajo-graf__fuerza" d="M104,122L196.56,57.19"/><path class="trabajo-graf__punta" d="M202.3,53.17L198.04,61.04L193.45,54.48Z"/><path class="trabajo-graf__arco" d="M134,122A30,30,0,0,0,128.57,104.79"/><text class="trabajo-graf__etiqueta" x="142.15" y="113.97" text-anchor="start">θ</text><text class="trabajo-graf__etiqueta" x="207" y="68" text-anchor="start">F</text><text class="trabajo-graf__etiqueta" x="153.15" y="140" text-anchor="middle">F cos θ</text><text x="153.15" y="155" text-anchor="middle">trabaja</text><text class="trabajo-graf__etiqueta" x="96" y="88" text-anchor="end">F sen θ</text><text x="96" y="102" text-anchor="end">no trabaja</text><path class="trabajo-graf__cota" d="M120,184H196"/><path class="trabajo-graf__eje-punta" d="M204,184L196,180.5L196,187.5Z"/><text x="210" y="187.5" text-anchor="start">se mueve</text></svg></figure>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una">
+      <p class="tele-idea__frase" data-solo-proyeccion>Sin calculadora, usa estos cosenos.</p>
+      <p class="editorial-note" data-solo-lectura><strong>Sin calculadora.</strong> En el examen, los ángulos suelen ser
+        30°, 45° o 60°, o vienen de una terna: <span class="expresion">cos θ = <span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></span>
+        con la 3-4-5, o <span class="expresion">cos θ = <span class="fr"><span class="fr__n">12</span><span class="fr__d">13</span></span></span>
+        con la 5-12-13. Si jalas con 50&nbsp;N a 60° y el cuerpo avanza 4&nbsp;m,
+        <span class="expresion">F cos 60° = 50 × <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 25&nbsp;N</span>
+        y <span class="expresion">T = 25 × 4 = 100&nbsp;J</span>. A 90°, <span class="expresion">cos 90° = 0</span>: es el
+        trabajo cero de arriba. Y pasado 90°, el coseno es negativo, como en
+        <a href="../matematicas/leyes-senos-cosenos.html">las leyes de senos y cosenos</a>, donde el ángulo también pasa
+        de 90°.</p>
+      <div class="reference-table-wrap" role="region" aria-label="El coseno sin calculadora" tabindex="0">
+        <table class="reference-table trabajo-angulos">
+          <caption class="visually-hidden">El coseno de 0°, 30°, 45°, 60°, 90°, 120° y 180°</caption>
+          <thead>
+            <tr><th scope="col">Ángulo</th><th scope="col">cos θ</th><th scope="col">Trabajo</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">0°</th><td><span class="trabajo-valor">1</span></td><td><span class="trabajo-valor">Fd</span></td></tr>
+            <tr><th scope="row">30°</th><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span></span></td><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span>Fd</span></td></tr>
+            <tr><th scope="row">45°</th><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></span></td><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span>Fd</span></td></tr>
+            <tr><th scope="row">60°</th><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></td><td><span class="trabajo-valor"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>Fd</span></td></tr>
+            <tr><th scope="row">90°</th><td><span class="trabajo-valor">0</span></td><td><span class="trabajo-valor">0</span></td></tr>
+            <tr><th scope="row">120°</th><td><span class="trabajo-valor">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></td><td><span class="trabajo-valor">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>Fd</span></td></tr>
+            <tr><th scope="row">180°</th><td><span class="trabajo-valor">−1</span></td><td><span class="trabajo-valor">−Fd</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Trabajo negativo.</strong> Si la fuerza va en contra del
+        movimiento, el ángulo entre ellas es 180° y <span class="expresion">cos 180° = −1</span>:
+        <span class="expresion">T = −Fd</span>. Es el trabajo de los frenos: si frenan un auto con 3,000&nbsp;N mientras
+        avanza 20&nbsp;m, <span class="expresion">T = −3,000 × 20 = −60,000&nbsp;J</span>. El signo dice que esa fuerza
+        frena el cuerpo en lugar de empujarlo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una fuerza en contra hace trabajo negativo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">En contra</span><span>cos 180° = −1</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Trabajo</span><span>T = −Fd</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Los frenos</span><span>T = −3,000 × 20 = −60,000&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Trabajo neto.</strong> Si varias fuerzas actúan sobre un
+        cuerpo, el trabajo neto es la suma de los trabajos de todas, cada uno con su signo, y es igual a la fuerza neta
+        por la distancia: <span class="expresion">T<sub>neto</sub> = F<sub>neta</sub>d</span>. Empujas una caja con
+        80&nbsp;N y la fricción del piso la frena con 30&nbsp;N mientras avanza 5&nbsp;m. Tu trabajo es
+        <span class="expresion">80 × 5 = 400&nbsp;J</span>; el de la fricción,
+        <span class="expresion">−30 × 5 = −150&nbsp;J</span>; el neto, <span class="expresion">400 − 150 = 250&nbsp;J</span>.
+        Por el otro camino, <span class="expresion">F<sub>neta</sub> = 80 − 30 = 50&nbsp;N</span> y
+        <span class="expresion">T<sub>neto</sub> = 50 × 5 = 250&nbsp;J</span>: lo mismo. El peso y el empuje del piso son
+        verticales, perpendiculares al movimiento, y no trabajan.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El trabajo neto es la suma de todos los trabajos.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Tú</span><span>T = 80 × 5 = 400&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Fricción</span><span>T = −30 × 5 = −150&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Neto</span><span>400 − 150 = 250&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por el otro camino, con la fuerza neta.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Fuerza neta</span><span>F<sub>neta</sub> = 80 − 30 = 50&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Trabajo neto</span><span>T<sub>neto</sub> = 50 × 5 = 250&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Da lo mismo: 250&nbsp;J.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoTrabajo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoTrabajo">
+        <span class="lesson-section__kicker">Cuidado</span> Seis trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cansarse no es trabajar.</p>
+      <p class="tele-idea__apoyo">Si no se mueve, d = 0 y T = 0.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cansarse</span><p>Cansarse no es trabajar: si el cuerpo no se mueve, no hay
+        trabajo, aunque lo sostengas una hora.</p></li>
+      <li><span class="worked-steps__label">El peso, en N</span><p>Al levantar, la fuerza es el peso en N, no la masa en
+        kg. Subir 5&nbsp;kg a 2&nbsp;m no cuesta <span class="expresion">5 × 2 = 10&nbsp;J</span>: primero
+        <span class="expresion">P = 5 × 10 = 50&nbsp;N</span>, y luego <span class="expresion">T = 50 × 2 = 100&nbsp;J</span>.</p></li>
+      <li><span class="worked-steps__label">Unidades</span><p>Convierte antes de sustituir: los cm a m, los km a m y los g
+        a kg. Con 30&nbsp;N a lo largo de 80&nbsp;cm, <span class="expresion">30 × 80 = 2,400</span> no es el trabajo en
+        joules: primero <span class="expresion">80&nbsp;cm = 0.8&nbsp;m</span>, y luego
+        <span class="expresion">T = 30 × 0.8 = 24&nbsp;J</span>.</p></li>
+      <li><span class="worked-steps__label">Inclinada</span><p>Si la fuerza va inclinada, en el trabajo va
+        <span class="expresion">F cos θ</span>, no F: <span class="expresion">T = Fd cos θ</span>.</p></li>
+      <li><span class="worked-steps__label">La distancia</span><p>Es la que se mueve el cuerpo, no el largo de la cuerda
+        ni la altura de quien empuja. Al levantar, es la altura que sube el cuerpo.</p></li>
+      <li><span class="worked-steps__label">El signo</span><p>Una fuerza en contra del movimiento trabaja en negativo:
+        <span class="expresion">T = −Fd</span>. Los frenos y la fricción hacen trabajo negativo.</p></li>
+    </ol>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Subes 5&nbsp;kg a 2&nbsp;m: la fuerza es el peso, en N.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">T = 5 × 2 = 10&nbsp;J</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">T = 50 × 2 = 100&nbsp;J</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>F = 30&nbsp;N</p>
+            <p>d = 80&nbsp;cm = 0.8&nbsp;m</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>T = 30 × 0.8 = 24&nbsp;J<span class="tele-veredicto">sí</span></p>
+            <p class="tele-pizarron__mal">30 × 80 = 2,400<span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con la fuerza inclinada, usa F cos θ.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">T = Fd cos θ</span></p>
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">T = Fd</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La distancia es la que se mueve el cuerpo.</p>
+        <p class="tele-idea__apoyo">No el largo de la cuerda ni tu estatura.</p>
+      </div>
+    </div>
+    <div class="trabajo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una fuerza en contra trabaja en negativo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">T = −Fd</span></p>
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">T = Fd</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosTrabajo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosTrabajo">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: F, d
+        y, si hay, m, h o θ. Marca el que te piden.</span><span data-solo-proyeccion>F, d, m, h o θ, con su
+        nombre.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Todo en N, m y J. Convierte antes
+        de sustituir los cm, los km y los g.</span><span data-solo-proyeccion>Todo en N, m y J.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>T = Fd o su despeje. Si levantas,
+        F = P = mg; si la fuerza va inclinada, F cos θ.</span><span data-solo-proyeccion>T = Fd, o su
+        despeje.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un repartidor sube una caja de 25&nbsp;kg del piso a la caja
+          de su camión, a 1.2&nbsp;m de altura. ¿Qué trabajo hace?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>P = 250&nbsp;N</p>
+          <p>T = 300&nbsp;J</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 25&nbsp;kg</span> y
+            <span class="expresion">h = 1.2&nbsp;m</span>. Buscas T.</p></li>
+          <li><span class="worked-steps__label">Peso</span><p>Te dan la masa: primero el peso,
+            <span class="expresion">P = mg = 25 × 10 = 250&nbsp;N</span>. Para subirla, su fuerza vale lo mismo:
+            <span class="expresion">F = P = 250&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Trabajo</span><p>La distancia es la altura:
+            <span class="expresion">T = Ph = 250 × 1.2 = 300&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">h = <span class="fr"><span class="fr__n">T</span><span class="fr__d">P</span></span>
+            = 300 ÷ 250 = 1.2&nbsp;m</span>. <strong>El repartidor hace un trabajo de 300&nbsp;J.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Jalas un baúl de 30&nbsp;kg con una cuerda que forma 60° con
+          el piso, con 100&nbsp;N, y lo arrastras 8&nbsp;m por un piso liso. ¿Qué trabajo hace la cuerda? ¿Se levanta el
+          baúl?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>T = 400&nbsp;J</p>
+          <p>No se levanta: ≈ 87&nbsp;N &lt; 300&nbsp;N</p>
+        </div>
+        <figure class="ejemplo__grafica" data-lado="figura"><svg class="trabajo-graf" viewBox="0 0 260 200" role="img" aria-label="Un baúl de 30 kilogramos sobre el piso, jalado con una cuerda que forma 60 grados con el piso, con una fuerza de 100 newtons. Sus componentes: la horizontal mide 50 newtons y la vertical, unos 87 newtons."><path class="trabajo-graf__piso" d="M8,182H252"/><rect class="trabajo-graf__caja" x="30" y="136" width="70" height="46" rx="1.5"/><text class="trabajo-graf__dato trabajo-graf__dato--caja" x="65" y="163.5" text-anchor="middle">30 kg</text><path class="trabajo-graf__cuerda" d="M100,136L175,6.1"/><path class="trabajo-graf__fuerza" d="M100,136L156.5,38.14"/><path class="trabajo-graf__punta" d="M160,32.08L159.46,41.01L152.54,37.01Z"/><path class="trabajo-graf__arco" d="M126,136A26,26,0,0,0,113,113.48"/><text class="trabajo-graf__dato" x="129.44" y="123" text-anchor="start">60°</text><text class="trabajo-graf__etiqueta" x="168" y="42.08" text-anchor="start">100 N</text><g data-revela><path class="trabajo-graf__guia" d="M160,136V32.08M100,32.08H160"/><path class="trabajo-graf__componente" d="M100,136L154,136"/><path class="trabajo-graf__punta" d="M160,136L153,139.5L153,132.5Z"/><path class="trabajo-graf__componente" d="M100,136L100,38.08"/><path class="trabajo-graf__punta" d="M100,32.08L103.5,39.08L96.5,39.08Z"/><text class="trabajo-graf__etiqueta" x="108" y="153">F<tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> = 50 N</tspan></text><text class="trabajo-graf__etiqueta" x="92" y="88.04" text-anchor="end">F<tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> ≈ 87 N</tspan></text></g></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 30&nbsp;kg</span>,
+            <span class="expresion">F = 100&nbsp;N</span>, <span class="expresion">θ = 60°</span> y
+            <span class="expresion">d = 8&nbsp;m</span>. Buscas T.</p></li>
+          <li><span class="worked-steps__label">Lo que trabaja</span><p>Sólo la componente hacia donde se mueve:
+            <span class="expresion">F cos 60° = 100 × <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 50&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Trabajo</span><p><span class="expresion">T = Fd cos θ = 50 × 8 = 400&nbsp;J</span>.
+            No es <span class="expresion">100 × 8 = 800&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">¿Se levanta?</span><p>Su peso es
+            <span class="expresion">P = mg = 30 × 10 = 300&nbsp;N</span>. La cuerda lo jala hacia arriba con
+            <span class="expresion">F sen 60° = 100 × <span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span> = 50√3&nbsp;N</span>,
+            unos 87&nbsp;N, menos que 300&nbsp;N: no se levanta. <strong>La cuerda hace un trabajo de 400&nbsp;J y el baúl
+            no se despega del piso.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["trabajo-fd", "trabajo-levantar", "trabajo-cero", "trabajo-inclinada"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-trabajo-mecanico.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m4 0h1m1 0h2m1 0h3m1 0h1m2 0h3m4 0h7M4 5.5h1m5 0h1m4 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m2 0h5m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h1m3 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m9 0h1m3 0h1m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h5m4 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m4 0h3m4 0h3m1 0h5m3 0h5M4 13.5h2m1 0h1m4 0h4m3 0h3m4 0h2m4 0h2m1 0h1m2 0h2M5 14.5h1m1 0h5m1 0h3m1 0h1m3 0h1m2 0h1m1 0h1m2 0h3m1 0h3m2 0h3M5 15.5h2m1 0h1m6 0h1m1 0h2m1 0h1m4 0h4m1 0h1m2 0h1m1 0h2m3 0h1M4 16.5h5m1 0h2m1 0h1m1 0h3m2 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M5 17.5h2m1 0h1m2 0h1m1 0h4m1 0h1m1 0h2m1 0h5m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h2m2 0h1m1 0h2m1 0h5m2 0h1M4 19.5h1m1 0h2m3 0h2m3 0h1m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3M4 20.5h2m1 0h4m1 0h5m3 0h1m5 0h6m1 0h2m1 0h1m1 0h3M5 21.5h5m2 0h2m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m5 0h1M4 22.5h1m2 0h5m1 0h4m2 0h2m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h5m4 0h2m4 0h1m3 0h3m2 0h1m1 0h2m1 0h2m5 0h1M5 24.5h4m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m2 0h9m1 0h3M4 25.5h2m2 0h1m4 0h3m1 0h2m4 0h3m1 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m2 0h2m1 0h1m1 0h1m2 0h5m2 0h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h2M5 27.5h1m3 0h1m1 0h5m1 0h4m4 0h1m1 0h2m1 0h3m2 0h2m3 0h1M4 28.5h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m2 0h2m3 0h1m1 0h1m4 0h2m4 0h1m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m1 0h2m2 0h2m4 0h2m6 0h3m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2M4 31.5h1m2 0h3m1 0h1m3 0h2m3 0h1m1 0h1m2 0h3m6 0h2m3 0h1M4 32.5h1m1 0h3m1 0h3m1 0h5m1 0h2m4 0h11m1 0h3M12 33.5h1m1 0h1m5 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m2 0h1m2 0h6m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m4 0h7m1 0h1m4 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h5m2 0h2m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m2 0h4m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m13 0h4M4 39.5h1m5 0h1m2 0h1m1 0h2m2 0h1m2 0h4m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h1m4 0h5m1 0h1m2 0h1m2 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaTrabajo">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaTrabajo">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:trabajo-mecanico" data-modos='[
+      {"id":"fd","nombre":"T = F d","generadores":["trabajo-fd"]},
+      {"id":"levantar","nombre":"Levantar","generadores":["trabajo-levantar"]},
+      {"id":"cero","nombre":"Cero, inclinada o negativa","generadores":["trabajo-cero","trabajo-inclinada"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["trabajo-fd","trabajo-levantar","trabajo-cero","trabajo-inclinada"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-trabajo-mecanico.pdf?v=20261206" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/leyes-senos-cosenos.html">← En matemáticas: las leyes de senos y cosenos</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Leyes de senos y cosenos · Matemáticas · Tercial</title>
+<meta name="description" content="Las leyes de senos y de cosenos para resolver triángulos sin ángulo recto: el seno y el coseno de los ángulos de 90° a 180°, cuándo usar cada ley y cómo resolver sin calculadora. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-leyes-senos-cosenos">
+<meta name="tercial:resource-title" content="Leyes de senos y cosenos">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="leyes-senos-cosenos">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./leyes-senos-cosenos.css?v=20261206">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-leyes-senos-cosenos.js?v=20261206"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-leyes-senos-cosenos.js?v=20261206"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 12 · Matemáticas</p>
+    <h1 class="hero__title">Leyes de senos y <em>cosenos</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuando un triángulo no tiene ángulo recto, no hay hipotenusa y las razones de la
+      semana pasada no alcanzan. Aquí aprendes el seno y el coseno de los ángulos de 90° a 180°, la ley de senos, la ley
+      de cosenos y cuál usar según lo que te dan.</span><span data-solo-proyeccion>Triángulos sin ángulo recto: dos leyes
+      los resuelven.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 12</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/trabajo-mecanico.html">En física: el trabajo mecánico</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaLsc" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaLsc">
+        <span class="lesson-section__kicker">Idea central</span> Sin ángulo recto, no hay hipotenusa
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin ángulo recto no hay hipotenusa: dos leyes toman su lugar.</p>
+      <p class="tele-idea__apoyo">Cada lado lleva la letra del ángulo de enfrente: a frente a A.</p>
+    </div>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lsc-fig lsc-fig--nombres" viewBox="0 0 262 176" role="img" aria-label="Un triángulo sin ángulo recto, con los vértices A y B abajo y C arriba. Cada lado lleva la letra minúscula del ángulo que tiene enfrente: el lado a está enfrente del ángulo A, el lado b enfrente de B y el lado c, abajo, enfrente de C."><path class="lsc-fig__lado" d="M24 150L236 150L88 30Z"/><path class="lsc-fig__arco" d="M44 150A20 20 0 0 0 33.41 132.35"/><path class="lsc-fig__arco" d="M220.46 137.4A20 20 0 0 0 216 150"/><path class="lsc-fig__arco" d="M78.59 47.65A20 20 0 0 0 103.54 42.6"/><text x="53.15" y="136.51" class="lsc-fig__angulo" text-anchor="middle">A</text><text x="203.95" y="142.64" class="lsc-fig__angulo" text-anchor="middle">B</text><text x="94.75" y="67.32" class="lsc-fig__angulo" text-anchor="middle">C</text><text x="170.3" y="84.27" class="lsc-fig__dato lsc-fig__dato--letra" text-anchor="middle">a</text><text x="44.91" y="88.59" class="lsc-fig__dato lsc-fig__dato--letra" text-anchor="middle">b</text><text x="130" y="166.5" class="lsc-fig__dato lsc-fig__dato--letra" text-anchor="middle">c</text></svg></figure>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un triángulo <em>cualquiera</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En la semana 11 resolviste triángulos <strong>rectángulos</strong>. Ahí, el lado de enfrente del ángulo recto es
+          la hipotenusa, y las razones como <span class="expresion">sen θ = <span class="fr"><span class="fr__n">CO</span><span class="fr__d">H</span></span></span> resuelven todo. Pero muchos
+          triángulos no tienen un ángulo recto. Se llaman <strong>oblicuángulos</strong>, y en ellos no hay hipotenusa: las
+          razones de <a href="./razones-trigonometricas.html">Razones trigonométricas</a> no se pueden usar directo.</p>
+        <p>Para nombrarlos, los vértices llevan mayúsculas, A, B y C, y cada ángulo se llama como su vértice. Cada lado
+          lleva la minúscula del ángulo que tiene <strong>enfrente</strong>: el lado a está enfrente de A, el b enfrente de
+          B y el c enfrente de C.</p>
+        <p>Dos reglas que ya conoces siguen valiendo: los tres ángulos suman 180°, y el lado mayor está enfrente del
+          ángulo mayor. Con eso y dos leyes nuevas, la de senos y la de cosenos, se resuelve cualquier triángulo.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section aria-labelledby="reglasObtusos" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasObtusos">
+        <span class="lesson-section__kicker">Reglas</span> Ángulos de 90° a 180°
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Después de 90°, el seno sigue positivo y el coseno se vuelve negativo.</p>
+      <div class="tele-formulas lsc-formulas-par">
+        <p><span class="tele-formulas__rotulo">Seno</span><span>sen 120° = sen 60°</span></p>
+        <p><span class="tele-formulas__rotulo">Coseno</span><span>cos 120° = −cos 60°</span></p>
+      </div>
+      <p class="tele-idea__apoyo">120° es el reflejo de 60°.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las leyes de esta semana usan ángulos de hasta 180°, y en un triángulo
+      rectángulo ningún ángulo agudo pasa de 90°. Para darles seno y coseno a los ángulos más abiertos, se usa un
+      semicírculo.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lsc-fig lsc-fig--semicirculo" viewBox="0 0 300 182" role="img" aria-label="Un semicírculo de radio 1 sobre el eje horizontal, de −1 a 1. Marca dos puntos: el de 60 grados y el de 120 grados. Los dos están a la misma altura, y igual a raíz de 3 sobre 2, así que su seno es el mismo. El de 60 grados está a la derecha, en x igual a un medio; el de 120, a la izquierda, en x igual a menos un medio: su coseno tiene signo contrario."><path class="lsc-fig__eje" d="M20 156H284"/><path class="lsc-fig__circulo" d="M268 156A116 116 0 0 0 36 156"/><path class="lsc-fig__guia" d="M210 55.54L210 156"/><path class="lsc-fig__guia" d="M94 55.54L94 156"/><path class="lsc-fig__guia" d="M94 55.54L210 55.54"/><path class="lsc-fig__radio" d="M152 156L210 55.54"/><path class="lsc-fig__radio" d="M152 156L94 55.54"/><path class="lsc-fig__arco" d="M174 156A22 22 0 0 0 163 136.95"/><path class="lsc-fig__arco lsc-fig__arco--tenue" d="M186 156A34 34 0 0 0 135 126.56"/><text x="184.04" y="141.5" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">60°</text><text x="140.3" y="109.33" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">120°</text><circle class="lsc-fig__punto" cx="210" cy="55.54" r="3.4"/><circle class="lsc-fig__punto" cx="94" cy="55.54" r="3.4"/><text x="210" y="175" class="lsc-fig__dato" text-anchor="middle">x = ½</text><text x="94" y="175" class="lsc-fig__dato" text-anchor="middle">x = −½</text><text x="219" y="48.54" class="lsc-fig__dato" text-anchor="start">y = √3/2</text><text x="274" y="175" class="lsc-fig__nombre" text-anchor="middle">1</text><text x="30" y="175" class="lsc-fig__nombre" text-anchor="middle">−1</text><text x="152" y="175" class="lsc-fig__nombre" text-anchor="middle">0</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Semicírculo</span><p>Dibuja un semicírculo de radio 1 con el centro en el
+        origen. Cada ángulo θ, medido desde el lado derecho del eje, marca un punto del semicírculo, y ese punto tiene
+        <span class="expresion">x = cos θ</span> y <span class="expresion">y = sen θ</span>. Hasta 90° es lo mismo de la
+        semana 11: el radio es la hipotenusa y mide 1, así que el cateto acostado mide cos θ y el parado, sen θ.</p></li>
+      <li><span class="worked-steps__label">Después de 90°</span><p>El punto pasa al lado izquierdo: su x es negativa, así
+        que el coseno es negativo. Su altura sigue siendo positiva, así que el seno es positivo. El punto de 120° es el
+        reflejo del de 60°: la misma altura y la x con el signo contrario.</p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span class="expresion">sen(180° − θ) = sen θ</span> y
+        <span class="expresion">cos(180° − θ) = −cos θ</span>. Por ejemplo, <span class="expresion">sen 150° = sen 30° = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>
+        y <span class="expresion">cos 135° = −cos 45° = −<span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></span>. Justo en 90°, el punto está hasta arriba:
+        <span class="expresion">sen 90° = 1</span> y <span class="expresion">cos 90° = 0</span>.</p></li>
+    </ol>
+    <div class="lsc-tabla-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los valores de 90° a 150°, sin calculadora.</p>
+      </div>
+      <div class="reference-table-wrap" role="region" aria-label="Seno y coseno de 90°, 120°, 135° y 150°" tabindex="0">
+        <table class="reference-table lsc-tabla">
+          <caption class="visually-hidden">Seno y coseno de los ángulos de 90°, 120°, 135° y 150°</caption>
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Razón</span></th><th scope="col" class="lsc-expr">90°</th><th scope="col" class="lsc-expr">120°</th><th scope="col" class="lsc-expr">135°</th><th scope="col" class="lsc-expr">150°</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" class="lsc-expr">sen</th><td class="lsc-expr">1</td><td class="lsc-expr"><span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span></td><td class="lsc-expr"><span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></td><td class="lsc-expr"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></td></tr>
+            <tr><th scope="row" class="lsc-expr">cos</th><td class="lsc-expr">0</td><td class="lsc-expr">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></td><td class="lsc-expr">−<span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></td><td class="lsc-expr">−<span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tele-idea__apoyo" data-solo-proyeccion>El seno se repite; el coseno cambia de signo.</p>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> el trabajo de una fuerza es
+      <span class="expresion">T = F d cos θ</span>, con θ el ángulo entre la fuerza y el movimiento. Con 90°,
+      <span class="expresion">cos 90° = 0</span>: una fuerza perpendicular al movimiento no trabaja. Al llegar a 180°, el
+      punto del semicírculo queda en x = −1, así que <span class="expresion">cos 180° = −1</span>: una fuerza en contra
+      del movimiento trabaja en negativo. Lo verás en <a href="../fisica/trabajo-mecanico.html">Trabajo mecánico</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física: T = F d cos θ.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">A favor</span><span>cos 0° = 1</span><span class="tele-formulas__flecha">→</span><span>T = F d</span></p>
+          <p><span class="tele-formulas__rotulo">De lado</span><span>cos 90° = 0</span><span class="tele-formulas__flecha">→</span><span>T = 0</span></p>
+          <p><span class="tele-formulas__rotulo">En contra</span><span>cos 180° = −1</span><span class="tele-formulas__flecha">→</span><span>T = −F d</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaLsc" data-diapositiva="dos" data-figura="amplia" data-coseno>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaLsc">
+        <span class="lesson-section__kicker">Observa</span> El ángulo se abre y c crece
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un triángulo con dos lados fijos, a = 5 y b = 8, y el ángulo C entre ellos.
+      C se abre de 30° a 150° y el lado de enfrente, c, crece. A la derecha, en vivo, lo que dice la ley de cosenos:
+      a² + b², el término −2ab cos C y su suma, c².</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-mate" data-escena-lsc="coseno" viewBox="0 0 480 236" role="img" aria-labelledby="cosenoTitulo">
+        <title id="cosenoTitulo">Un triángulo con el vértice C abajo. El lado b, acostado hacia la derecha, mide 8; el lado
+          a, que gira alrededor de C, mide 5, y su punta B recorre un arco punteado. El lado c une A con B, enfrente de C.
+          A la derecha, en vivo: a² + b² = 89, el término −2ab cos C, una raya de suma, c² y c. C empieza en 30° y se
+          detiene en 60°, donde el término vale −40, c² = 49 y c = 7; en 90°, donde el término vale 0 y c² = 89, igual
+          que a² + b², y el arco del ángulo se vuelve el cuadrito del ángulo recto; en 120°, donde el término vale +40 y
+          c² = 129; y termina en 150°. Antes de 90° el término resta y c² es menor que a² + b²; después, suma y c² es
+          mayor.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Con 90°, c² = a² + b²: es Pitágoras.</strong><span data-solo-lectura> Antes de 90°, cos C es positivo y
+        el término −2ab cos C resta: c queda más corto que con Pitágoras. Con 60°,
+        <span class="expresion">c² = 89 − 40 = 49</span> y c = 7. Después de 90°, cos C es negativo y el término suma:
+        con 120°, <span class="expresion">c² = 89 + 40 = 129</span>, más que los 89 de Pitágoras.</span><span data-solo-proyeccion> Antes de 90°, el término resta; después,
+        suma.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSenos" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSenos">
+        <span class="lesson-section__kicker">Reglas</span> La ley de senos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cada lado entre el seno de su ángulo de enfrente da lo mismo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo"></span><span><span class="fr"><span class="fr__n">a</span><span class="fr__d">sen A</span></span> = <span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span> = <span class="fr"><span class="fr__n">c</span><span class="fr__d">sen C</span></span></span><span></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se usan dos fracciones a la vez.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La <strong>ley de senos</strong> dice que, en cualquier triángulo, cada
+      lado dividido entre el seno de su ángulo de enfrente da el mismo número:</p>
+    <p class="lsc-formula" data-solo-lectura><span class="fr"><span class="fr__n">a</span><span class="fr__d">sen A</span></span> = <span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span> = <span class="fr"><span class="fr__n">c</span><span class="fr__d">sen C</span></span></p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lsc-fig lsc-fig--senos" viewBox="0 0 228 176" role="img" aria-label="Un triángulo con el ángulo B de 30 grados abajo a la izquierda y el ángulo C de 45 grados abajo a la derecha. El lado b, enfrente de B, mide 6. El lado c, enfrente de C, es la incógnita."><path class="lsc-fig__lado" d="M132.23 86.36L22 150L195.87 150Z"/><path class="lsc-fig__arco" d="M48 150A26 26 0 0 0 44.52 137"/><path class="lsc-fig__arco" d="M180.31 134.44A22 22 0 0 0 173.87 150"/><text x="64.5" y="142.61" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">30°</text><text x="160.76" y="139.46" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">45°</text><text x="133.66" y="79.95" class="lsc-fig__vertice" text-anchor="middle">A</text><text x="11.37" y="157.35" class="lsc-fig__vertice" text-anchor="middle">B</text><text x="206.03" y="158.71" class="lsc-fig__vertice" text-anchor="middle">C</text><text x="180.6" y="106.13" class="lsc-fig__dato" text-anchor="middle">b = 6</text><text x="66.9" y="104.99" class="lsc-fig__dato" text-anchor="middle">c = ?</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cuándo</span><p>Cuando conoces <strong>dos ángulos y un lado</strong>. El
+        tercer ángulo sale de inmediato, porque los tres suman 180°.</p></li>
+      <li><span class="worked-steps__label">Dos a la vez</span><p>La ley tiene tres fracciones, pero se usan sólo dos: la
+        del lado que conoces, con su ángulo, y la del lado que buscas, con el suyo. Con dos fracciones iguales, se despeja
+        como en <a href="./ecuaciones-primer-grado.html">Ecuaciones</a>.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>Con <span class="expresion">B = 30°</span>,
+        <span class="expresion">C = 45°</span> y <span class="expresion">b = 6</span>, primero la fracción que está
+        completa: <span class="expresion"><span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span> = 6 ÷ <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 12</span>. Todas valen 12, así que
+        <span class="expresion"><span class="fr"><span class="fr__n">c</span><span class="fr__d">sen 45°</span></span> = 12</span> y <span class="expresion">c = 12 · <span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span> = 6√2</span>.
+        El tercer ángulo es <span class="expresion">A = 180° − 30° − 45° = 105°</span>.</p></li>
+      <li><span class="worked-steps__label">Exactos</span><p>Sin calculadora, el resultado se queda con su raíz: 6√2, no
+        8.49. Las raíces las viste en <a href="./potencias-radicales.html">Potencias y radicales</a>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">B = 30°, C = 45° y b = 6</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La fracción</p>
+            <p><span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span> = 6 ÷ <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+            <p><span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span> = 12</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El lado c</p>
+            <p><span class="fr"><span class="fr__n">c</span><span class="fr__d">sen 45°</span></span> = 12</p>
+            <p>c = 12 · <span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></p>
+            <p>c = 6√2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCosenos" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCosenos">
+        <span class="lesson-section__kicker">Reglas</span> La ley de cosenos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con dos lados y el ángulo entre ellos, sale el tercer lado.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Lado</span><span>c² = a² + b² − 2ab cos C</span><span></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Ángulo</span><span>cos C = <span class="fr"><span class="fr__n">a² + b² − c²</span><span class="fr__d">2ab</span></span></span><span></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con 90°, queda Pitágoras.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La <strong>ley de cosenos</strong> es Pitágoras con una corrección para
+      cuando el ángulo no es recto:</p>
+    <p class="lsc-formula" data-solo-lectura>c² = a² + b² − 2ab cos C</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lsc-fig lsc-fig--cosenos" viewBox="0 0 226 156" role="img" aria-label="Un triángulo con el ángulo C de 60 grados abajo a la izquierda, entre el lado a, que mide 8, y el lado b, abajo, que mide 15. El lado c, enfrente de C, es la incógnita."><path class="lsc-fig__lado" d="M204 132L67.6 46.09L18 132Z"/><path class="lsc-fig__arco" d="M40 132A22 22 0 0 0 29 112.95"/><text x="50.91" y="117" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">60°</text><text x="214.57" y="139.55" class="lsc-fig__vertice" text-anchor="middle">A</text><text x="64.96" y="39.91" class="lsc-fig__vertice" text-anchor="middle">B</text><text x="8.47" y="142" class="lsc-fig__vertice" text-anchor="middle">C</text><text x="20.92" y="80.91" class="lsc-fig__dato" text-anchor="middle">a = 8</text><text x="111" y="151" class="lsc-fig__dato" text-anchor="middle">b = 15</text><text x="146.95" y="75.83" class="lsc-fig__dato" text-anchor="middle">c = ?</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cuándo</span><p>Cuando conoces <strong>dos lados y el ángulo que queda entre
+        ellos</strong>, para el tercer lado; o los <strong>tres lados</strong>, para un ángulo. El ángulo de la fórmula,
+        C, está enfrente del lado que despejas, c, y entre los otros dos.</p></li>
+      <li><span class="worked-steps__label">El tercer lado</span><p>Con <span class="expresion">a = 8</span>,
+        <span class="expresion">b = 15</span> y <span class="expresion">C = 60°</span>:
+        <span class="expresion">c² = 64 + 225 − 2 · 8 · 15 · <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>
+        <span class="expresion">= 289 − 120 = 169</span>, así que <span class="expresion">c = 13</span>.</p></li>
+      <li><span class="worked-steps__label">Un ángulo</span><p>Con los tres lados, despeja el coseno:
+        <span class="expresion">cos C = <span class="fr"><span class="fr__n">a² + b² − c²</span><span class="fr__d">2ab</span></span></span>. Con 7, 8 y 13:
+        <span class="expresion">cos C = <span class="fr"><span class="fr__n">49 + 64 − 169</span><span class="fr__d">2 · 7 · 8</span></span> = <span class="fr"><span class="fr__n">−56</span><span class="fr__d">112</span></span> = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, así que
+        <span class="expresion">C = 120°</span>. Si el coseno no está en la tabla, el ángulo se deja indicado. Con 4, 5
+        y 6: <span class="expresion">cos C = <span class="fr"><span class="fr__n">16 + 25 − 36</span><span class="fr__d">2 · 4 · 5</span></span> = <span class="fr"><span class="fr__n">5</span><span class="fr__d">40</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span></span>, y
+        <span class="expresion">C = cos<sup>−1</sup>(<span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span>)</span>, «el ángulo cuyo coseno es <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span>».</p></li>
+      <li><span class="worked-steps__label">Con 90°</span><p><span class="expresion">cos 90° = 0</span>, el término se
+        va y queda <span class="expresion">c² = a² + b²</span>: Pitágoras es la ley de cosenos con un ángulo recto. Con un
+        ángulo obtuso, cos C es negativo y <span class="expresion">−2ab cos C</span> suma: c sale más largo que con
+        Pitágoras.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">a = 8, b = 15 y C = 60°</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El tercer lado</p>
+            <p>c² = 64 + 225 − 2 · 8 · 15 · <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+            <p>c² = 289 − 120</p>
+            <p>c² = 169</p>
+            <p>c = 13</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con los tres lados, sale el ángulo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">7, 8 y 13</p>
+            <p>cos C = <span class="fr"><span class="fr__n">49 + 64 − 169</span><span class="fr__d">2 · 7 · 8</span></span></p>
+            <p>cos C = <span class="fr"><span class="fr__n">−56</span><span class="fr__d">112</span></span> = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+            <p>C = 120°</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si no está en la tabla, se deja con cos<sup>−1</sup>.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">4, 5 y 6</p>
+            <p>cos C = <span class="fr"><span class="fr__n">16 + 25 − 36</span><span class="fr__d">2 · 4 · 5</span></span></p>
+            <p>cos C = <span class="fr"><span class="fr__n">5</span><span class="fr__d">40</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span></p>
+            <p>C = cos<sup>−1</sup>(<span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span>)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaLsc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaLsc">
+        <span class="lesson-section__kicker">Compara</span> ¿Cuál ley uso?
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Lo que te dan decide la ley.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Antes de calcular, mira qué te dieron.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Qué ley usar según los datos" tabindex="0">
+      <table class="reference-table lsc-cual">
+        <caption class="visually-hidden">Qué ley usar según lo que te dan y qué encuentras con ella</caption>
+        <thead>
+          <tr><th scope="col">Te dan</th><th scope="col">Usa</th><th scope="col">Para</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Dos ángulos y un lado</th><td>La ley de senos</td><td>Otro lado</td></tr>
+          <tr><th scope="row">Dos lados y el ángulo entre ellos</th><td>La ley de cosenos</td><td>El tercer lado</td></tr>
+          <tr><th scope="row">Los tres lados</th><td>La ley de cosenos</td><td>Un ángulo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Una lleva a la otra.</strong> Después de usar una ley, ya
+      conoces más. Con la de cosenos sacas el tercer lado; luego, otro ángulo sale otra vez con la de cosenos, y el
+      último, con 180°. Si el triángulo sí tiene un ángulo recto, Pitágoras y las razones de la semana 11 siguen siendo
+      lo más rápido.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoLsc" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoLsc">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En la ley de cosenos, el ángulo va entre los dos lados que conoces.</p>
+      <p class="tele-idea__apoyo">C está entre a y b. A, no.</p>
+    </div>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lsc-fig lsc-fig--entre" viewBox="0 0 196 150" role="img" aria-label="Un triángulo con los lados a y b marcados. El ángulo C, abajo a la izquierda, es el que queda entre a y b. El ángulo A, a la derecha, no está entre ellos."><path class="lsc-fig__lado" d="M169 124L64.58 44.91L26 124Z"/><path class="lsc-fig__arco" d="M46 124A20 20 0 0 0 34.77 106.02"/><path class="lsc-fig__arco lsc-fig__arco--tenue" d="M154.65 113.13A18 18 0 0 0 151 124"/><text x="54.83" y="109.98" class="lsc-fig__angulo" text-anchor="middle">C</text><text x="140.56" y="118.45" class="lsc-fig__nombre" text-anchor="middle">A</text><text x="34.09" y="83.49" class="lsc-fig__dato lsc-fig__dato--letra" text-anchor="middle">a</text><text x="97.5" y="143" class="lsc-fig__dato lsc-fig__dato--letra" text-anchor="middle">b</text><text x="124.75" y="78.44" class="lsc-fig__nombre" text-anchor="middle">c</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Entre</span><p>En la ley de cosenos, el ángulo es el que queda
+        <strong>entre</strong> los dos lados que conoces, y enfrente del que buscas. Con a, b y C, sí: C está entre a y
+        b. Si el ángulo que te dan no está entre los dos lados, la fórmula no te da el tercer lado.</p></li>
+      <li><span class="worked-steps__label">Enfrente</span><p>En la ley de senos, cada lado va con el seno del ángulo de
+        <strong>enfrente</strong>: a con A y b con B. <span class="expresion"><span class="fr"><span class="fr__n">a</span><span class="fr__d">sen B</span></span></span> no es parte de la
+        ley.</p></li>
+      <li><span class="worked-steps__label">Menos por menos</span><p>Con 120°, <span class="expresion">cos 120° = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>,
+        así que <span class="expresion">−2ab cos 120° = −2ab · (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>) = +ab</span>: el término suma. Con 7 y 8:
+        <span class="expresion">c² = 49 + 64 + 56 = 169</span>, no 49 + 64 − 56 = 57.</p></li>
+      <li><span class="worked-steps__label">No es Pitágoras</span><p>Si el ángulo no es de 90°, falta el término
+        −2ab cos C. Con 8, 15 y 60°, Pitágoras daría <span class="expresion">c² = 64 + 225 = 289</span> y c = 17; la ley
+        de cosenos da 169 y c = 13.</p></li>
+      <li><span class="worked-steps__label">Sin hipotenusa</span><p>Sin ángulo recto no hay hipotenusa:
+        <span class="expresion">sen θ = <span class="fr"><span class="fr__n">CO</span><span class="fr__d">H</span></span></span> no se usa en un triángulo oblicuángulo.</p></li>
+    </ol>
+    <div class="lsc-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada lado va con el seno de su ángulo de enfrente.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">a</span><span class="fr__d">sen B</span></span> = <span class="fr"><span class="fr__n">b</span><span class="fr__d">sen A</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">a</span><span class="fr__d">sen A</span></span> = <span class="fr"><span class="fr__n">b</span><span class="fr__d">sen B</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="lsc-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con 120°, menos por menos da más.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">c² = 49 + 64 − 56</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">c² = 49 + 64 + 56</span></p>
+        </div>
+        <p class="tele-idea__apoyo">a = 7, b = 8 y cos 120° = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>.</p>
+      </div>
+    </div>
+    <div class="lsc-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si el ángulo no es de 90°, no es Pitágoras.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">c² = 64 + 225</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">c² = 64 + 225 − 120</span></p>
+        </div>
+        <p class="tele-idea__apoyo">a = 8, b = 15 y C = 60°.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosLsc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosLsc">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Dibuja</span><p><span data-solo-lectura>Haz el triángulo con sus letras: cada
+        lado enfrente de su ángulo.</span><span data-solo-proyeccion>El triángulo, con sus letras.</span></p></li>
+      <li><span class="worked-steps__label">Mira</span><p><span data-solo-lectura>Qué te dan: dos ángulos y un lado, dos
+        lados y el ángulo entre ellos, o los tres lados.</span><span data-solo-proyeccion>¿Qué te dan?</span></p></li>
+      <li><span class="worked-steps__label">Elige</span><p>La ley que junta lo que tienes con lo que buscas.</p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Para medir un lago, desde un punto P en tierra mides 3&nbsp;km
+          hasta un extremo y 5&nbsp;km hasta el otro. Entre las dos visuales hay 120°. ¿Cuánto mide el lago de punta a
+          punta?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>d = 7&nbsp;km</p>
+        </div>
+        <figure class="leccion-figura ejemplo__figura" data-lado="figura"><svg class="lsc-fig lsc-fig--lago" viewBox="0 0 252 132" role="img" aria-label="Un lago alargado. Desde un punto P en tierra, abajo, salen dos visuales: una de 3 kilómetros a un extremo del lago y otra de 5 kilómetros al otro extremo. Entre las dos visuales hay un ángulo de 120 grados. El largo del lago, d, de un extremo al otro, es la incógnita."><path class="lsc-fig__lago" d="M38.45 69Q115.84 -31.86 218.58 43Q131.25 74.93 38.45 69Z"/><path class="lsc-fig__guia lsc-fig__guia--fuerte" d="M38.45 69L218.58 43"/><path class="lsc-fig__lado" d="M106 108L38.45 69"/><path class="lsc-fig__lado" d="M106 108L218.58 43"/><path class="lsc-fig__arco" d="M119.86 100A16 16 0 0 0 92.14 100"/><text x="106" y="84" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">120°</text><circle class="lsc-fig__punto" cx="106" cy="108" r="3.2"/><circle class="lsc-fig__punto" cx="38.45" cy="69" r="2.6"/><circle class="lsc-fig__punto" cx="218.58" cy="43" r="2.6"/><text x="106" y="125" class="lsc-fig__nombre" text-anchor="middle">P</text><text x="62.92" y="109.12" class="lsc-fig__dato" text-anchor="middle">3 km</text><text x="171.6" y="96.12" class="lsc-fig__dato" text-anchor="middle">5 km</text><text x="126.72" y="48.08" class="lsc-fig__dato" text-anchor="middle">d = ?</text><text x="171.33" y="34.62" class="lsc-fig__nombre lsc-fig__nombre--agua" text-anchor="middle">lago</text></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Dibuja</span><p>P y los dos extremos del lago forman un triángulo. El
+            largo del lago, d, está enfrente del ángulo de 120°.</p></li>
+          <li><span class="worked-steps__label">Elige</span><p>Conoces dos lados, 3 y 5, y el ángulo que queda entre
+            ellos: es la ley de cosenos.</p></li>
+          <li><span class="worked-steps__label">Calcula</span><p><span class="expresion">d² = 3² + 5² − 2 · 3 · 5 · cos 120°</span>
+            <span class="expresion">= 9 + 25 − 30 · (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)</span> <span class="expresion">= 9 + 25 + 15 = 49</span>.</p></li>
+          <li><span class="worked-steps__label">Raíz</span><p><span class="expresion">d = √49 = 7</span>. <strong>El lago
+            mide 7&nbsp;km de punta a punta.</strong> Es más que √34 ≈ 5.83, lo que daría Pitágoras: con un ángulo obtuso,
+            el término suma.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Dos puestos de vigilancia, A y B, están a 12&nbsp;km uno del
+          otro. Desde A, el humo de un incendio se ve a 30° de la recta AB; desde B, a 120°. ¿A qué distancia de A está el
+          incendio?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>d = 12√3&nbsp;km</p>
+        </div>
+        <figure class="leccion-figura ejemplo__figura" data-lado="figura"><svg class="lsc-fig lsc-fig--incendio" viewBox="0 0 270 172" role="img" aria-label="Dos puestos de vigilancia en el suelo, A a la izquierda y B a la derecha, a 12 kilómetros uno del otro. El incendio, F, está arriba a la derecha, más allá de B. Desde A, la visual al incendio forma 30 grados con la recta AB; desde B, forma 120 grados. La distancia de A al incendio, d, es la incógnita."><path class="lsc-fig__suelo" d="M6 150H231.2"/><path class="lsc-fig__lado" d="M22 150L209.2 41.92"/><path class="lsc-fig__lado" d="M146.8 150L209.2 41.92"/><path class="lsc-fig__humo" d="M206.2 35.92c-6 -8 6 -12 0 -20c-5 -7 4 -11 1 -17"/><path class="lsc-fig__fuego" d="M203.2 44.92c-1 -6 3 -8 4 -12c2 4 6 6 6 10c0 4 -3 6 -5 6c-3 0 -5 -1 -5 -4z"/><path class="lsc-fig__arco" d="M52 150A30 30 0 0 0 47.98 135"/><path class="lsc-fig__arco" d="M154.8 136.14A16 16 0 0 0 130.8 150"/><text x="70.3" y="141.06" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">30°</text><text x="131.8" y="128.02" class="lsc-fig__angulo lsc-fig__angulo--chico" text-anchor="middle">120°</text><circle class="lsc-fig__punto" cx="22" cy="150" r="3.2"/><circle class="lsc-fig__punto" cx="146.8" cy="150" r="3.2"/><text x="22" y="167" class="lsc-fig__nombre" text-anchor="middle">A</text><text x="146.8" y="167" class="lsc-fig__nombre" text-anchor="middle">B</text><text x="221.2" y="47.92" class="lsc-fig__nombre" text-anchor="start">F</text><text x="84.4" y="167" class="lsc-fig__dato" text-anchor="middle">12 km</text><text x="105.38" y="82.77" class="lsc-fig__dato" text-anchor="middle">d = ?</text></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Dibuja</span><p>A, B y el incendio, F, forman un triángulo. El lado AB
+            mide 12, y la distancia que buscas, d = AF, está enfrente del ángulo de B.</p></li>
+          <li><span class="worked-steps__label">180°</span><p>El ángulo en F es
+            <span class="expresion">180° − 30° − 120° = 30°</span>, y está enfrente de AB.</p></li>
+          <li><span class="worked-steps__label">Elige</span><p>Conoces dos ángulos y un lado: es la ley de senos. La
+            fracción completa es la de AB: <span class="expresion"><span class="fr"><span class="fr__n">12</span><span class="fr__d">sen 30°</span></span> = 12 ÷ <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 24</span>.</p></li>
+          <li><span class="worked-steps__label">Calcula</span><p><span class="expresion">d = 24 · sen 120°</span>
+            <span class="expresion">= 24 · <span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span> = 12√3</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Los ángulos en A y en F miden 30° los dos, así que el
+            triángulo es isósceles: el incendio está a 12&nbsp;km de B, igual que A. Y el lado mayor, 12√3, está enfrente
+            del ángulo mayor, 120°. <strong>El incendio está a 12√3&nbsp;km de A, ≈ 20.8&nbsp;km.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["lsc-angulos", "lsc-senos", "lsc-cosenos", "lsc-cual"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-leyes-<wbr>senos-<wbr>cosenos.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h1m2 0h1m1 0h1m1 0h1m5 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h2m1 0h1m1 0h4m2 0h1m1 0h1m2 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h4m3 0h1m5 0h2m7 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h1m6 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h3m2 0h3m3 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h2m2 0h2m4 0h1m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m2 0h1m2 0h2m2 0h1m2 0h5m1 0h1m1 0h5M4 13.5h1m1 0h2m4 0h1m1 0h3m2 0h1m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h1m1 0h1m1 0h1m1 0h3m2 0h2m2 0h3m1 0h1m2 0h1m2 0h7m2 0h3M4 15.5h1m1 0h1m1 0h1m4 0h1m1 0h5m3 0h6m1 0h4m1 0h2m3 0h1M4 16.5h1m1 0h1m2 0h4m2 0h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h1m2 0h2m4 0h2m2 0h1m2 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1M5 18.5h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1M5 19.5h1m1 0h1m3 0h5m1 0h2m1 0h1m4 0h3m4 0h1m1 0h3M4 20.5h2m1 0h1m1 0h5m1 0h4m3 0h1m3 0h2m1 0h3m1 0h2m1 0h1m1 0h3M5 21.5h3m1 0h1m3 0h1m1 0h3m1 0h2m4 0h3m1 0h1m9 0h1M4 22.5h1m3 0h3m3 0h1m1 0h1m8 0h2m4 0h2m2 0h1m1 0h1m1 0h2M5 23.5h1m1 0h1m3 0h1m3 0h2m3 0h1m2 0h3m1 0h1m2 0h1m2 0h2m5 0h1M5 24.5h2m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h9m1 0h3M5 25.5h1m2 0h1m2 0h2m4 0h2m2 0h1m1 0h3m1 0h4m1 0h1m4 0h1M6 26.5h5m3 0h1m3 0h2m1 0h1m2 0h1m3 0h4m1 0h5m1 0h2M5 27.5h1m1 0h1m3 0h1m1 0h4m1 0h5m2 0h4m1 0h7m3 0h1M7 28.5h1m1 0h3m1 0h2m1 0h1m1 0h3m2 0h1m4 0h7m1 0h1m1 0h3M4 29.5h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1M4 30.5h1m1 0h1m1 0h3m1 0h3m2 0h4m4 0h2m3 0h4m1 0h1m3 0h2M4 31.5h1m2 0h2m4 0h1m2 0h1m2 0h1m2 0h1m1 0h5m2 0h2m1 0h2M4 32.5h1m1 0h1m3 0h5m2 0h1m1 0h3m4 0h1m1 0h9m1 0h1M12 33.5h3m5 0h1m2 0h2m1 0h2m3 0h2m3 0h2M4 34.5h7m5 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m2 0h4m2 0h1m1 0h1m4 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h1m2 0h1m3 0h1m1 0h2m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m2 0h5m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h1m14 0h4M4 39.5h1m5 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m5 0h2m3 0h1m3 0h1M4 40.5h7m1 0h1m1 0h3m3 0h2m4 0h2m1 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaLsc">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaLsc">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:leyes-senos-cosenos" data-modos='[
+      {"id":"angulos","nombre":"Ángulos mayores que 90°","generadores":["lsc-angulos"]},
+      {"id":"senos","nombre":"Ley de senos","generadores":["lsc-senos"]},
+      {"id":"cosenos","nombre":"Ley de cosenos","generadores":["lsc-cosenos"]},
+      {"id":"cual","nombre":"¿Cuál ley?","generadores":["lsc-cual"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["lsc-angulos","lsc-senos","lsc-cosenos","lsc-cual"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-leyes-senos-cosenos.pdf?v=20261206" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/trabajo-mecanico.html">En física: el trabajo mecánico →</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+/* Leyes de senos y cosenos: la escena del triángulo que abre su ángulo, las figuras fijas (las letras de
+   un triángulo, el semicírculo, las dos leyes, el ángulo entre los lados, el lago y el incendio), las tablas
+   y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y
+   relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   El color del nivel marca sólo el ángulo que se mira, el término que cambia de signo y el fuego. Todo lo
+   demás va en los neutros. Los textos de las figuras van con la letra del texto (IBM Plex Sans), que trae
+   cifras claras y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La escena: el triángulo ---------- */
+.lsc-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.lsc-lado {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.lsc-recto {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+.lsc-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+/* El arco que recorre B: a no cambia. */
+.lsc-recorrido {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+}
+
+.lsc-angulo,
+.lsc-vertice,
+.lsc-medida,
+.lsc-estado,
+.lsc-nombre,
+.lsc-igual,
+.lsc-valor,
+.lsc-nota {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.lsc-angulo {
+  fill: var(--color-accent);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium);
+}
+
+.lsc-vertice {
+  fill: var(--color-text-meta);
+  font-size: 12px;
+}
+
+/* Las medidas llevan un borde del color del fondo: las líneas pasan por detrás. */
+.lsc-medida {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.lsc-medida--c { font-weight: var(--font-weight-medium); }
+
+/* ---------- La escena: la columna de la ley de cosenos ---------- */
+.lsc-estado {
+  fill: var(--color-accent);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.lsc-nombre { fill: var(--color-text-secondary); font-size: 12.5px; }
+.lsc-igual { fill: var(--color-text-meta); font-size: 13px; }
+.lsc-valor { fill: var(--color-text-primary); font-size: 13.5px; }
+
+.lsc-valor--termino {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+.lsc-raya {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.lsc-nota { fill: var(--color-text-secondary); font-size: 12px; }
+
+/* ---------- Las figuras fijas ---------- */
+.lsc-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lsc-fig--nombres { max-width: 17rem; }
+.lsc-fig--semicirculo { max-width: 19rem; }
+.lsc-fig--senos,
+.lsc-fig--cosenos { max-width: 15rem; }
+.lsc-fig--entre { max-width: 13rem; }
+.lsc-fig--lago { max-width: 16.5rem; }
+.lsc-fig--incendio { max-width: 17.5rem; }
+
+.lsc-fig__lado {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lsc-fig__arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.lsc-fig__arco--tenue { stroke: var(--color-text-meta); stroke-width: 1.2; }
+
+.lsc-fig__eje,
+.lsc-fig__suelo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+}
+
+.lsc-fig__circulo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+}
+
+.lsc-fig__radio {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+}
+
+.lsc-fig__guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.lsc-fig__guia--fuerte {
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.lsc-fig__punto {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.lsc-fig__lago {
+  fill: var(--color-bg-hover);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+}
+
+.lsc-fig__humo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.lsc-fig__fuego {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.lsc-fig__angulo,
+.lsc-fig__dato,
+.lsc-fig__nombre,
+.lsc-fig__vertice { font-family: var(--font-family-body); font-variant-numeric: tabular-nums; }
+
+.lsc-fig__angulo {
+  fill: var(--color-accent);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.lsc-fig__angulo--chico { font-size: 11.5px; }
+
+.lsc-fig__dato {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.lsc-fig__dato--letra { font-size: 15px; font-weight: var(--font-weight-medium); }
+
+.lsc-fig__nombre {
+  fill: var(--color-text-secondary);
+  font-size: 11.5px;
+}
+
+.lsc-fig__nombre--agua { fill: var(--color-text-meta); font-style: italic; }
+
+.lsc-fig__vertice {
+  fill: var(--color-text-meta);
+  font-size: 12px;
+}
+
+.ejemplo .leccion-figura { margin-top: var(--space-5); }
+.ejemplo .ejemplo__figura { margin: var(--space-4) 0 var(--space-5); }
+
+/* ---------- Al leer ---------- */
+/* Una ley, sola en su renglón. */
+.lsc-formula {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-18);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.lsc-formula .fr { font-size: var(--font-size-16); }
+
+/* Las notas toman aire después de los pasos, de una tabla y de una figura: entre ellas va una pantalla que
+   sólo existe en la tele, así que la regla de dos notas seguidas no las alcanza. */
+.worked-steps ~ .editorial-note,
+.reference-table-wrap + .editorial-note,
+.lsc-tabla-pantalla + .editorial-note,
+.ejemplos + .editorial-note { margin-top: var(--space-5); }
+
+.lsc-tabla-pantalla { margin-top: var(--space-5); }
+
+/* ---------- Tablas ---------- */
+.reference-table tbody th.lsc-expr,
+.reference-table thead th.lsc-expr,
+.lsc-expr {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Los valores de 90° a 150°: cinco columnas cortas, también en el celular. */
+.lsc-tabla { min-width: 0; }
+.lsc-tabla td,
+.lsc-tabla th { text-align: center; }
+.lsc-tabla tbody th { text-align: left; }
+
+/* ¿Cuál ley uso? Tres columnas de texto: cada renglón se nombra con una frase, no con un rótulo. */
+.lsc-cual { min-width: 0; }
+
+.lsc-cual tbody th {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, las tablas y los planteos van con la letra del texto (cifras sin adornos y el signo menos
+   de verdad), como las piezas de la tele en leccion.css. Las figuras ya la traen. */
+html[data-proyeccion] .es-proyectada .lsc-expr,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .reference-table tbody th.lsc-expr,
+html[data-proyeccion] .es-proyectada .reference-table thead th.lsc-expr,
+html[data-proyeccion] .es-proyectada .lsc-expr { font-size: calc(var(--u) * 3.2); }
+
+html[data-proyeccion] .es-proyectada .lsc-tabla td,
+html[data-proyeccion] .es-proyectada .lsc-tabla th { padding: calc(var(--u) * 1.1) calc(var(--u) * 2.6); }
+
+html[data-proyeccion] .es-proyectada .lsc-tabla-pantalla .reference-table-wrap { justify-self: start; }
+
+/* ¿Cuál ley uso? La tabla se lee de lejos. */
+html[data-proyeccion] .es-proyectada .lsc-cual tbody th,
+html[data-proyeccion] .es-proyectada .lsc-cual td { font-size: calc(var(--u) * 2.2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .lsc-cual thead th { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .lsc-cual td { color: var(--color-text-primary); }
+html[data-proyeccion] .es-proyectada .lsc-cual th,
+html[data-proyeccion] .es-proyectada .lsc-cual td { padding: calc(var(--u) * 1.3) calc(var(--u) * 2); }
+
+/* Las figuras miden lo que su pantalla, no los rem de la lectura. Las de al lado de unas fórmulas dejan a
+   las fórmulas su ancho también en una tele 4:3, donde la unidad crece con el alto. */
+html[data-proyeccion] .es-proyectada .lsc-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .lsc-fig--nombres { width: calc(var(--u) * 32); }
+html[data-proyeccion] .es-proyectada .lsc-fig--semicirculo { width: calc(var(--u) * 36); }
+html[data-proyeccion] .es-proyectada .lsc-fig--senos,
+html[data-proyeccion] .es-proyectada .lsc-fig--cosenos { width: calc(var(--u) * 34); }
+html[data-proyeccion] .es-proyectada .lsc-fig--entre { width: calc(var(--u) * 32); }
+
+/* Las dos igualdades de 120°, sin flecha: rótulo y fórmula. Los valores los da el semicírculo de al lado. */
+html[data-proyeccion] .es-proyectada .tele-formulas.lsc-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* Observa: el texto es corto y la escena trae su propia columna de cuentas; se lleva más ancho. */
+html[data-proyeccion] .es-proyectada[data-coseno][data-diapositiva="dos"] {
+  grid-template-columns: minmax(0, .6fr) minmax(0, 1.6fr);
+}
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
