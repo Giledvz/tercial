@@ -1,0 +1,280 @@
+/* Razones trigonométricas: la escena del triángulo que crece y luego abre su ángulo, las figuras
+   fijas (los nombres de los lados, el triángulo de 3, 4 y 5, los dos triángulos notables, los catetos
+   H cos θ y H sen θ, el otro ángulo, el de 8, 15 y 17 y el edificio) y su letra en la tele. El molde de
+   la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>:
+   aquí cada forma declara los suyos.
+   El color del nivel marca sólo el ángulo que se mira y el valor de cada razón. Todo lo demás va en
+   los neutros. Los textos de las figuras van con la letra del texto (IBM Plex Sans), que trae θ y
+   cifras claras: se leen igual al leer y en la tele. */
+
+/* ---------- La escena: el triángulo ---------- */
+.rt-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.rt-lado {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+/* Las copias de los triángulos anteriores, que comparten θ. */
+.rt-copia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 4;
+}
+
+.rt-recto {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.2;
+}
+
+.rt-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+/* El arco que recorre la punta mientras la hipotenusa se queda en 10. */
+.rt-recorrido {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 4;
+}
+
+.rt-angulo,
+.rt-medida,
+.rt-nombre,
+.rt-num,
+.rt-igual,
+.rt-valor,
+.rt-estado,
+.rt-nota {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.rt-angulo {
+  fill: var(--color-accent);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+}
+
+/* Las medidas llevan un borde del color del fondo: las líneas pasan por detrás. */
+.rt-medida {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* ---------- La escena: la columna de las razones ---------- */
+.rt-nombre { fill: var(--color-text-secondary); font-size: 12.5px; }
+.rt-num { fill: var(--color-text-primary); font-size: 13px; }
+.rt-igual { fill: var(--color-text-meta); font-size: 13px; }
+
+.rt-raya {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.rt-valor {
+  fill: var(--color-accent);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.rt-estado {
+  fill: var(--color-accent);
+  font-size: 13.5px;
+  font-weight: var(--font-weight-medium);
+}
+
+.rt-nota { fill: var(--color-text-secondary); font-size: 12px; }
+
+/* ---------- Las figuras fijas ---------- */
+.rt-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.rt-fig--nombres { max-width: 19rem; }
+.rt-fig--345,
+.rt-fig--componentes { max-width: 15.5rem; }
+.rt-fig--notables { max-width: 22rem; }
+.rt-fig--otro { max-width: 12.5rem; }
+.rt-fig--ocho { max-width: 17rem; }
+.rt-fig--edificio { max-width: 14rem; }
+
+.rt-fig__lado {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* La otra mitad del equilátero y del cuadrado. */
+.rt-fig__guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.rt-fig__recto {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.1;
+}
+
+.rt-fig__arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.rt-fig__angulo,
+.rt-fig__dato,
+.rt-fig__nombre { font-family: var(--font-family-body); }
+
+.rt-fig__angulo {
+  fill: var(--color-accent);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.rt-fig__angulo--chico { font-size: 11px; }
+
+.rt-fig__dato {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.rt-fig__nombre {
+  fill: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+.rt-fig--nombres .rt-fig__dato {
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+}
+
+.rt-fig__suelo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 2;
+}
+
+.rt-fig__edificio {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.rt-fig__ventana {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.rt-fig__mirada {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.rt-fig__punto {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.ejemplo .leccion-figura { margin-top: var(--space-5); }
+.ejemplo .ejemplo__figura { margin: var(--space-4) 0 var(--space-5); }
+
+/* Al leer, las notas toman aire después de los pasos, de una tabla y de una figura: entre ellas va
+   una pantalla que sólo existe en la tele, así que la regla de dos notas seguidas no las alcanza. */
+.worked-steps ~ .editorial-note,
+.reference-table-wrap + .editorial-note,
+.rt-tabla-pantalla + .editorial-note,
+.ejemplos + .editorial-note { margin-top: var(--space-5); }
+
+.rt-tabla-pantalla { margin-top: var(--space-5); }
+
+/* ---------- Tablas: las razones se leen como matemáticas ---------- */
+.reference-table tbody th.rt-expr,
+.reference-table thead th.rt-expr,
+.rt-expr {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La tabla de los ángulos notables: cuatro columnas cortas, también en el celular. */
+.rt-tabla { min-width: 0; }
+.rt-tabla td,
+.rt-tabla th { text-align: center; }
+.rt-tabla tbody th { text-align: left; }
+
+/* En el celular, cuando la tabla de las seis razones se apila, la razón va en su propio renglón. */
+@media (max-width: 36rem) {
+  .reference-table--apilada tbody th.rt-expr { margin-bottom: var(--space-1); }
+}
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, las tablas y los planteos van con la letra del texto (cifras sin adornos y θ de
+   verdad), como las piezas de la tele en leccion.css. Las figuras ya la traen. */
+html[data-proyeccion] .es-proyectada .rt-expr,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .reference-table tbody th.rt-expr,
+html[data-proyeccion] .es-proyectada .reference-table thead th.rt-expr,
+html[data-proyeccion] .es-proyectada .rt-expr { font-size: calc(var(--u) * 3.2); }
+
+html[data-proyeccion] .es-proyectada .rt-tabla td,
+html[data-proyeccion] .es-proyectada .rt-tabla th { padding: calc(var(--u) * 1.1) calc(var(--u) * 3); }
+
+html[data-proyeccion] .es-proyectada .rt-tabla-pantalla .reference-table-wrap { justify-self: start; }
+
+/* Las figuras miden lo que su pantalla, no los rem de la lectura. Las de al lado de unas fórmulas
+   dejan a las fórmulas su ancho también en una tele 4:3, donde la unidad crece con el alto. */
+html[data-proyeccion] .es-proyectada .rt-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .rt-fig--345 { width: calc(var(--u) * 32); }
+html[data-proyeccion] .es-proyectada .rt-fig--componentes { width: calc(var(--u) * 31); }
+html[data-proyeccion] .es-proyectada .rt-fig--otro { width: calc(var(--u) * 34); }
+
+/* Las cinco respuestas del primer ejemplo, en dos renglones. */
+html[data-proyeccion] .es-proyectada .tele-respuesta.rt-respuesta-cinco {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  justify-content: start;
+  column-gap: calc(var(--u) * 5);
+  row-gap: calc(var(--u) * 1.4);
+}
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }

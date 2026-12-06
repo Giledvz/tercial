@@ -1,0 +1,325 @@
+/* Leyes de Newton · estilos propios de la lección: las tres escenas de carritos de baleros (inercia,
+   proporción y reacción), las figuras fijas de la fuerza neta y del ejemplo, la tabla de ángulos y su
+   letra en la tele. El molde vive en /assets/css/leccion.css; el piso de las pistas, en ./fisica.css.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo
+   acento: las fuerzas (sus flechas) y las marcas que dejan los carritos van en el color del nivel; los
+   carritos son de madera y lo demás, neutro. */
+
+.escena-newton,
+.newton-graf {
+  --newton-madera: var(--crema-800);
+  --newton-travesano: var(--crema-900);
+  --newton-gris: var(--color-text-meta);
+}
+
+[data-theme="dark"] .escena-newton,
+[data-theme="dark"] .newton-graf { --newton-gris: var(--color-text-secondary); }
+
+/* ---------- Las escenas ---------- */
+.escena-newton {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* El carrito que ya venía rodando entra desde fuera del dibujo. */
+  overflow: hidden;
+}
+
+.newton-piso {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+}
+
+/* El carrito de baleros: tabla y travesaños de madera; los baleros, de metal oscuro con su centro y
+   una muesca que deja ver que ruedan. */
+.newton-tabla { fill: var(--newton-madera); stroke: none; }
+.newton-travesano { fill: var(--newton-travesano); stroke: none; }
+.newton-balero { fill: var(--color-text-primary); stroke: none; }
+.newton-balero__centro { fill: var(--color-border-strong); stroke: none; }
+.newton-balero__muesca { fill: var(--color-bg-page); stroke: none; }
+
+.newton-amarre {
+  fill: none;
+  stroke: var(--newton-gris);
+  stroke-width: 1.2;
+  stroke-linecap: butt;
+}
+
+/* Las fuerzas: el largo de la flecha es su magnitud. */
+.newton-flecha__cuerpo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+}
+
+.newton-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* Las marcas que deja cada segundo la orilla de atrás, y los tramos entre ellas. */
+.newton-marca { fill: var(--color-accent); stroke: none; }
+
+.newton-tramo {
+  fill: var(--color-accent);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  stroke: none;
+}
+
+/* El resorte (atado al carrito de la izquierda) y el hilo que lo sujeta antes de soltarlo. */
+.newton-resorte {
+  fill: none;
+  stroke: var(--newton-gris);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.newton-resorte--tope { stroke-width: 1.4; }
+
+.newton-hilo {
+  fill: none;
+  stroke: var(--newton-gris);
+  stroke-width: .7;
+  stroke-linecap: round;
+}
+
+/* Los letreros: el nombre de cada pista, lo que sale al final, las masas y las fuerzas. */
+.newton-carril {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.newton-carril--simbolo,
+.newton-masa {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-style: italic;
+  stroke: none;
+}
+
+.newton-resultado,
+.newton-fuerza {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.newton-lectura {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+/* Con movimiento reducido, el cuadro final sin transiciones. */
+.escena-newton[data-quieta] * { transition: none !important; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.newton-bloque { margin-top: var(--space-7); }
+.newton-paso { margin-top: var(--space-5); }
+
+/* ---------- Las figuras fijas: fuerzas perpendiculares, la cuerda inclinada y el ejemplo ---------- */
+.newton-graf {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.newton-graf text {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  stroke: none;
+}
+
+.newton-graf__piso {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+}
+
+.newton-graf__caja { fill: var(--newton-madera); stroke: none; }
+
+.newton-graf__cuerda {
+  fill: none;
+  stroke: var(--newton-gris);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.newton-graf__fuerza {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: butt;
+}
+
+.newton-graf__punta { fill: var(--color-accent); stroke: none; }
+
+/* Las componentes: punteadas, en el mismo color, más delgadas. */
+.newton-graf__componente {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  stroke-linecap: butt;
+}
+
+.newton-graf__guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: .9;
+  stroke-dasharray: 2 3;
+}
+
+.newton-graf__arco {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+}
+
+.newton-graf .newton-graf__etiqueta {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.newton-graf .newton-graf__dato {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.newton-graf .newton-graf__dato--caja {
+  fill: var(--color-bg-page);
+  stroke: none;
+}
+
+/* Los rumbos de la caja vista desde arriba: este y norte. */
+.newton-graf .newton-graf__rumbo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-body);
+  font-size: 10.5px;
+  font-style: italic;
+}
+
+.newton-figura { margin: var(--space-6) 0 0; }
+.newton-figura .newton-graf { max-width: 24rem; }
+.ejemplo__grafica { margin: var(--space-4) 0 0; }
+.ejemplo__grafica .newton-graf { max-width: 22rem; }
+
+/* La tabla de ángulos: tres columnas cortas, así que cabe en el celular sin deslizarse de lado (las
+   tablas de referencia piden 42rem). Los valores se leen como en un libro. */
+.reference-table.newton-angulos { min-width: 0; }
+
+.newton-valor {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 1.1em;
+  white-space: nowrap;
+}
+
+/* ---------- g → kg, cm/s² → m/s² y km/h → m/s con paréntesis, igual que en Conversiones y MRUA ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
+   También en los pasos de la práctica, que escribe ejercicios-leyes-newton.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* Las escenas son anchas: en la tele van debajo de su título, medidas por su alto (27 u) y no por el
+   ancho: con width: 100 %, cada vez que el ajuste al alto las encoge vuelven a crecer a lo ancho, y la
+   pantalla termina encogida de más. A 27 u de alto, sus 440 de ancho caben en la tele. */
+html[data-proyeccion] .es-proyectada .escena-newton {
+  width: auto;
+  max-width: 100%;
+  height: calc(var(--u) * 27);
+}
+
+/* En la tele, las cuentas, los planteos de los ejemplos, los letreros de las escenas y de las figuras
+   y las preguntas del reto van con la letra del texto (cifras sin adornos y griegas de verdad), como
+   las piezas de la tele en leccion.css. Ninguna escena de esta lección mide sus textos: sólo cambia
+   la letra. */
+html[data-proyeccion] .es-proyectada .newton-lectura,
+html[data-proyeccion] .es-proyectada .newton-carril,
+html[data-proyeccion] .es-proyectada .newton-resultado,
+html[data-proyeccion] .es-proyectada .newton-masa,
+html[data-proyeccion] .es-proyectada .newton-fuerza,
+html[data-proyeccion] .es-proyectada .newton-graf .newton-graf__etiqueta,
+html[data-proyeccion] .es-proyectada .newton-graf .newton-graf__dato,
+html[data-proyeccion] .es-proyectada .newton-valor,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .newton-figura,
+html[data-proyeccion] .es-proyectada .ejemplo__grafica { margin: 0; }
+
+html[data-proyeccion] .es-proyectada .newton-figura .newton-graf,
+html[data-proyeccion] .es-proyectada .ejemplo__grafica .newton-graf {
+  max-width: none;
+  max-height: calc(var(--u) * 36);
+}
+
+/* Un ejemplo con figura es su propia pantalla: el planteo y la respuesta a la izquierda, la figura a
+   la derecha, grande. */
+html[data-proyeccion] .ejemplo.es-proyectada[data-diapositiva="dos"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+
+/* Los paréntesis de las conversiones son anchos: a 3.2 u, y con su resultado en el renglón de abajo
+   (como en el pizarrón), caben también en una tele 4:3 (1024 × 768), donde la pantalla crece. */
+html[data-proyeccion] .newton-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las fuerzas perpendiculares comparten la pantalla con su figura: a 3.2 u, sus cuatro renglones caben
+   junto a ella sin encoger la pantalla, y el resultado va abajo («= 50 N»), como en el pizarrón. */
+html[data-proyeccion] .newton-perp .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las trampas en el pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, el «sí» y el
+   «no» caben también en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }

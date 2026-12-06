@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Leyes de Newton · Física · Tercial</title>
+<meta name="description" content="La dinámica: por qué se mueven las cosas. Las tres leyes de Newton, F = ma y sus despejes, la masa y el peso, y la fuerza neta en la misma línea, perpendicular o inclinada, con seno y coseno. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-dinamica-leyes-newton">
+<meta name="tercial:resource-title" content="Leyes de Newton">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="leyes-newton">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./leyes-newton.css?v=20261204">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-leyes-newton.js?v=20261204"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-leyes-newton.js?v=20261204"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 11 · Física</p>
+    <h1 class="hero__title">Leyes de <em>Newton</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Por qué se mueven las cosas: una fuerza cambia la velocidad. Aquí ves las tres
+      leyes de Newton, la fuerza neta cuando varias fuerzas van en la misma línea, perpendiculares o inclinadas, y la
+      diferencia entre la masa y el peso.</span><span data-solo-proyeccion>Las tres leyes, la fuerza neta, y la masa y
+      el peso.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 2 del temario: dinámica</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/razones-trigonometricas.html">En matemáticas: las razones trigonométricas</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaNewton" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaNewton">
+        <span class="lesson-section__kicker">Idea central</span> La fuerza neta cambia la velocidad
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una fuerza es un empujón o un jalón.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Sin fuerza neta</span><span>a = 0</span><span class="tele-formulas__flecha">→</span><span>MRU</span></p>
+        <p><span class="tele-formulas__rotulo">Fuerza neta constante</span><span>a constante</span><span class="tele-formulas__flecha">→</span><span>MRUA</span></p>
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>1&nbsp;N = 1&nbsp;kg·m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Tiene magnitud, dirección y sentido.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Por qué se mueven las <em>cosas</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./mru.html">MRU</a> y <a href="./mrua.html">MRUA</a> describiste cómo se mueve algo: dónde está,
+          qué tan rápido va y cómo cambia su velocidad. La <strong>dinámica</strong> pregunta por qué. Estudia las causas
+          del reposo y del movimiento de los cuerpos, y se resume en tres leyes: las de Newton.</p>
+        <p>Una <strong>fuerza</strong> es un empujón o un jalón. Es un vector, como los de
+          <a href="./vectores-proporcionalidad.html">Vectores</a>: tiene magnitud (qué tan fuerte es), dirección y
+          sentido (hacia dónde empuja o jala). Se mide en newtons, N. Un newton es la fuerza que le da a 1&nbsp;kg una
+          aceleración de 1&nbsp;m/s²: <span class="expresion">1&nbsp;N = 1&nbsp;kg·m/s²</span>.</p>
+        <p>Casi nunca actúa una sola fuerza: si estás de pie, la Tierra te jala hacia abajo y el piso te empuja hacia
+          arriba. Lo que cambia la velocidad es la <strong>fuerza neta</strong>, la suma de todas. Si la fuerza neta es 0,
+          <span class="expresion">a = 0</span> y la velocidad no cambia: es el reposo o el MRU de la semana 9. Si la fuerza
+          neta es constante, la aceleración también: es el MRUA de la semana 10.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaNewton" data-diapositiva="una" data-inercia>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaNewton">
+        <span class="lesson-section__kicker">Observa</span> Carritos de baleros
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un carrito de baleros rueda por una pista lisa, sin nada que lo frene, y cada
+      segundo deja una marca en el piso, justo en su orilla de atrás, como el auto de <a href="./mrua.html">MRUA</a>. El de
+      arriba ya venía rodando y nadie lo empuja. El de abajo sale del reposo y recibe una fuerza constante: la flecha.
+      Cada flecha de fuerza sale del carrito que la recibe y mide lo que vale la fuerza.</p>
+    <figure class="leccion-figura">
+      <svg class="escena-newton" data-escena-fisica="inercia" viewBox="0 0 440 142" role="img" aria-labelledby="inerciaTitulo">
+        <title id="inerciaTitulo">Dos pistas lisas, una arriba de otra, vistas de lado. Arriba, un carrito de baleros
+          que ya venía rodando entra por la izquierda; nadie lo empuja, y cada segundo deja una marca en el piso: las
+          marcas quedan a la misma distancia, 4 tramos cada una. Abajo, otro carrito sale del reposo con una fuerza
+          constante, una flecha que sale de su frente: sus marcas se separan 1, 3, 5 y 7 tramos. Los dos llegan juntos
+          a la última marca a los 4 segundos.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Sin fuerza, marcas iguales; con fuerza, 1, 3, 5 y 7.</strong><span data-solo-lectura> El de arriba sigue
+        igual: avanza lo mismo cada segundo, en MRU. El de abajo gana velocidad: cada tramo es más largo que el anterior,
+        en MRUA. Llegan juntos a la última marca, pero el de abajo ya va al doble de rápido.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Es la primera ley: sin fuerza neta, nada cambia, y no hace falta una
+      fuerza para que siga rodando. Y es la segunda: con una fuerza constante, la aceleración es constante. Si el primer
+      tramo mide 1, los siguientes miden 3, 5 y 7, como en MRUA, porque desde el reposo
+      <span class="expresion">x = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>at²</span>.</p>
+    <div class="newton-bloque" data-diapositiva="una" data-proporcion>
+      <p class="section-intro" data-solo-lectura>Ahora tres carritos salen del reposo al mismo tiempo. El primero recibe
+        una fuerza F. El segundo, el doble: 2F, una flecha del doble de largo. El tercero recibe la misma F, pero lleva
+        encima otro carrito igual, bien amarrado: tiene el doble de masa.</p>
+      <figure class="leccion-figura">
+        <svg class="escena-newton" data-escena-fisica="proporcion" viewBox="0 0 440 164" role="img" aria-labelledby="proporcionTitulo">
+          <title id="proporcionTitulo">Tres pistas con un carrito cada una, que salen del reposo al mismo tiempo. Al
+            primero lo empuja una fuerza F; al segundo, una fuerza del doble, 2F, con una flecha del doble de largo; el
+            tercero recibe F, pero lleva otro carrito amarrado encima: el doble de masa. Cada segundo dejan una marca. A
+            los 3 segundos, el de 2F llegó el doble de lejos que el de F, y el de doble masa, a la mitad: sus
+            aceleraciones son a, 2a y un medio de a.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>El doble de fuerza, el doble de aceleración; el doble de masa, la mitad.</strong><span data-solo-lectura>
+          En el mismo tiempo, el de 2F llega el doble de lejos que el de F, y el de doble masa, sólo a la mitad. Es la
+          segunda ley: la aceleración es proporcional a la fuerza e inversamente proporcional a la masa.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+    <div class="newton-bloque" data-diapositiva="una" data-reaccion>
+      <p class="section-intro" data-solo-lectura>Por último, dos carritos se empujan. Entre ellos hay un resorte apretado,
+        sujeto con un hilo. Al cortar el hilo, el resorte empuja a los dos a la vez. El de la izquierda va solo; el de la
+        derecha lleva otro encima: tiene el doble de masa.</p>
+      <figure class="leccion-figura">
+        <svg class="escena-newton" data-escena-fisica="reaccion" viewBox="0 0 440 132" role="img" aria-labelledby="reaccionTitulo">
+          <title id="reaccionTitulo">Dos carritos quietos, uno junto al otro, con un resorte apretado entre ellos y un
+            hilo que los sujeta. El de la izquierda va solo, con masa m; el de la derecha lleva otro encima, con masa 2m.
+            Se corta el hilo y el resorte los empuja a los dos: dos flechas iguales, F, cada una sale del carrito que la
+            recibe y apunta hacia afuera. Las flechas se achican hasta desaparecer cuando el resorte se suelta. Luego los
+            dos ruedan parejo y dejan una marca cada segundo: las del de la izquierda quedan al doble de distancia que
+            las del de la derecha.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Las dos fuerzas son iguales y opuestas.</strong><span data-solo-lectura> Cada flecha sale del carrito
+          que recibe la fuerza: miden lo mismo, apuntan al revés y se acaban al mismo tiempo. Es la tercera ley. Con la
+          misma fuerza, el de menos masa acelera más, así que sale más rápido: con la mitad de masa, al doble. Sus marcas
+          quedan al doble de distancia.</span><span data-solo-proyeccion> El de menos masa sale más rápido.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLeyes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLeyes">
+        <span class="lesson-section__kicker">Reglas</span> Las tres leyes de Newton
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin fuerza neta, sigue en reposo o en MRU.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Primera ley</span><span>F<sub>neta</sub> = 0</span><span class="tele-formulas__flecha">→</span><span>a = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">La fuerza no mantiene el movimiento: lo cambia.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Así vienen en la hoja de Física 4, cada una con la idea que sirve para los
+      problemas.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Primera ley</span><p><em>Ley de la inercia:</em> todo cuerpo permanece en
+        estado de reposo o de movimiento rectilíneo uniforme hasta que llegue una fuerza externa que lo modifique. En la
+        práctica, si la fuerza neta es 0, el cuerpo sigue en reposo o en MRU. No hace falta una fuerza para mantener el
+        movimiento; hace falta para cambiarlo. Por eso, cuando el camión frena de golpe, te vas hacia adelante: nada te
+        frena a ti.</p></li>
+      <li><span class="worked-steps__label">Segunda ley</span><p><em>Ley de la aceleración:</em> la magnitud de la
+        aceleración de un cuerpo es directamente proporcional a la magnitud de la fuerza aplicada e inversamente
+        proporcional a su masa. En fórmula, <span class="expresion">F = ma</span>, con F en N, m en kg y a en m/s². Para
+        darle 2&nbsp;m/s² a un carrito de 8&nbsp;kg hace falta <span class="expresion">F = 8 × 2 = 16&nbsp;N</span>.</p></li>
+      <li><span class="worked-steps__label">Tercera ley</span><p><em>Acción y reacción:</em> a toda acción le corresponde
+        una reacción de igual magnitud pero en sentido opuesto. Las dos fuerzas actúan <strong>en cuerpos
+        distintos</strong>, y por eso no se anulan. Al caminar, tu pie empuja el piso hacia atrás y el piso te empuja
+        hacia adelante. El remo empuja el agua hacia atrás y el agua empuja el remo, y la lancha, hacia adelante. El cohete
+        empuja sus gases hacia abajo y los gases lo empujan hacia arriba.</p></li>
+    </ol>
+    <div class="newton-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los despejes.</strong> Salen como en
+        <a href="./despejes.html">Despejes</a>: si te piden la masa, <span class="expresion">m = <span class="fr"><span class="fr__n">F</span><span class="fr__d">a</span></span></span>;
+        si te piden la aceleración, <span class="expresion">a = <span class="fr"><span class="fr__n">F</span><span class="fr__d">m</span></span></span>.
+        Con el carrito, <span class="expresion">m = 16 ÷ 2 = 8&nbsp;kg</span> y <span class="expresion">a = 16 ÷ 8 = 2&nbsp;m/s²</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La aceleración crece con la fuerza y baja con la masa.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Fuerza</span><span>F = ma</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">F</span><span class="fr__d">a</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Aceleración</span><span>a = <span class="fr"><span class="fr__n">F</span><span class="fr__d">m</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Todo en kg, m/s² y N.</p>
+      </div>
+    </div>
+    <div class="newton-paso newton-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Antes de sustituir, todo en kg, m/s² y N,
+        con un paréntesis, como en <a href="./conversiones-unidades.html">Conversiones</a>. Los gramos pasan a kilogramos:
+        <span class="expresion">2,000&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 2&nbsp;kg</span>.
+        Los cm/s², a m/s²: <span class="expresion">300&nbsp;<span class="conv-u conv-u--tachada">cm</span>/s² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 3&nbsp;m/s²</span>.
+        Así, la fuerza que le da 300&nbsp;cm/s² a un balón medicinal de 2,000&nbsp;g es
+        <span class="expresion">F = 2 × 3 = 6&nbsp;N</span>. Y los km/h pasan a m/s con dos paréntesis, como en el primer
+        ejemplo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Gramos</span><span>2,000&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 2&nbsp;kg</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">cm/s²</span><span>300&nbsp;<span class="conv-u conv-u--tachada">cm</span>/s² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 3&nbsp;m/s²</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con un paréntesis, como en Conversiones.</p>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Un cambio de velocidad.</strong> Si te dan dos velocidades y un
+        tiempo, primero sale la aceleración, como en <a href="./mrua.html">MRUA</a>:
+        <span class="expresion">a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span>.
+        Un carrito de 10&nbsp;kg que pasa de 2&nbsp;m/s a 8&nbsp;m/s en 3&nbsp;s tiene
+        <span class="expresion">a = (8 − 2) ÷ 3 = 2&nbsp;m/s²</span>, así que la fuerza neta que lo acelera es
+        <span class="expresion">F = 10 × 2 = 20&nbsp;N</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si cambia la velocidad, primero saca a.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Primero</span><span>a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Luego</span><span>F = ma</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en MRUA.</p>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Iguales, opuestas y en cuerpos distintos.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Acción</p>
+            <p>tu pie empuja el piso</p>
+            <p>el remo empuja el agua</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Reacción</p>
+            <p>el piso te empuja</p>
+            <p>el agua lo empuja</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPeso" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPeso">
+        <span class="lesson-section__kicker">Reglas</span> Masa y peso
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La masa no cambia; el peso cambia con g.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Peso</span><span>P = mg</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Tierra</span><span>P = 50 × 10 = 500&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Luna</span><span>P = 50 × 1.6 = 80&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 4 lo dice así: el peso es la acción que ejerce la gravedad sobre una masa.
+        El peso se mide en N, mientras que la masa se mide en kg.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La masa</span><p>Es cuánta materia tiene un cuerpo. Se mide en kg y es la
+          misma en todas partes: aquí, en la Luna o en Júpiter.</p></li>
+        <li><span class="worked-steps__label">El peso</span><p>Es la fuerza con que la gravedad lo jala hacia abajo. Sale
+          de la segunda ley, con la aceleración de la gravedad: <span class="expresion">P = mg</span>, con
+          <span class="expresion">g = 10&nbsp;m/s²</span> en la Tierra. En la vida diaria decimos «peso 50&nbsp;kg»; en
+          física, 50&nbsp;kg es la masa, y el peso es <span class="expresion">P = 50 × 10 = 500&nbsp;N</span>.</p></li>
+        <li><span class="worked-steps__label">En la Luna</span><p>Ahí, <span class="expresion">g = 1.6&nbsp;m/s²</span>. La
+          masa sigue siendo 50&nbsp;kg, pero el peso baja a <span class="expresion">P = 50 × 1.6 = 80&nbsp;N</span>: allá
+          pesas menos, aunque tienes la misma masa.</p></li>
+        <li><span class="worked-steps__label">Del peso, la masa</span><p>Se despeja: <span class="expresion">m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span></span>.
+          Si algo pesa 450&nbsp;N en la Tierra, su masa es <span class="expresion">450 ÷ 10 = 45&nbsp;kg</span>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasNeta" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasNeta">
+        <span class="lesson-section__kicker">Reglas</span> La fuerza neta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En la misma línea, se suman o se restan.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Mismo sentido</span><span>50&nbsp;N + 20&nbsp;N = 70&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">En contra</span><span>50&nbsp;N − 20&nbsp;N = 30&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Siempre</span><span>F<sub>neta</sub> = ma</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La fuerza neta es la suma de todas las fuerzas, como vectores. En la misma
+      línea es fácil: si van en el mismo sentido, se suman; si van en sentidos contrarios, se restan, y gana el sentido de
+      la mayor. Si dos fuerzas de 50&nbsp;N y de 20&nbsp;N jalan hacia la derecha, la neta es 70&nbsp;N hacia la derecha;
+      si la de 20&nbsp;N jala hacia la izquierda, es <span class="expresion">50&nbsp;N − 20&nbsp;N = 30&nbsp;N</span>
+      hacia la derecha. Con la neta va la segunda ley: <span class="expresion">F<sub>neta</sub> = ma</span>.</p>
+    <div class="newton-paso newton-perp" data-diapositiva="dos">
+      <p class="editorial-note" data-solo-lectura><strong>Perpendiculares.</strong> No se suman como números: forman un
+        triángulo rectángulo, y la fuerza neta, la resultante, es su hipotenusa, como en
+        <a href="./vectores-proporcionalidad.html">Vectores</a>: <span class="expresion">R = √(x² + y²)</span>. Si una cuerda
+        jala una caja con 30&nbsp;N hacia el este y otra con 40&nbsp;N hacia el norte,
+        <span class="expresion">R = √(30² + 40²) = √2,500 = 50&nbsp;N</span>: la terna 3-4-5 por 10. No son 70&nbsp;N. Su
+        dirección, medida desde el este, es <span class="expresion">θ = tan<sup>−1</sup>(<span class="fr"><span class="fr__n">y</span><span class="fr__d">x</span></span>) = tan<sup>−1</sup>(<span class="fr"><span class="fr__n">40</span><span class="fr__d">30</span></span>) = tan<sup>−1</sup>(<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>)</span>;
+        sin calculadora, se deja así.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Perpendiculares no se suman como números.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Resultante</span><span>R = √(x² + y²)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Dirección</span><span>θ = tan<sup>−1</sup>(<span class="fr"><span class="fr__n">y</span><span class="fr__d">x</span></span>)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Así</span><span>R = √(30² + 40²)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo"></span><span>= 50&nbsp;N</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">No 70&nbsp;N: terna 3-4-5 por 10.</p>
+      </div>
+      <figure class="leccion-figura newton-figura" data-lado="figura"><svg class="newton-graf" viewBox="0 0 230 206" role="img" aria-label="Una caja vista desde arriba. De ella salen una flecha de 30 newtons hacia el este y otra de 40 newtons hacia el norte. Con líneas punteadas se completa el rectángulo; su diagonal, la fuerza neta, mide 50 newtons y forma un ángulo theta con el este."><path class="newton-graf__guia" d="M158,178V50M62,50H158"/><rect class="newton-graf__caja" x="51" y="167" width="22" height="22" rx="1.5"/><path class="newton-graf__fuerza" d="M62,178L151,178"/><path class="newton-graf__punta" d="M158,178L150,182L150,174Z"/><path class="newton-graf__fuerza" d="M62,178L62,57"/><path class="newton-graf__punta" d="M62,50L66,58L58,58Z"/><path class="newton-graf__fuerza" d="M62,178L153.8,55.6"/><path class="newton-graf__punta" d="M158,50L156.4,58.8L150,54Z"/><path class="newton-graf__arco" d="M88,178A26,26,0,0,0,77.6,157.2"/><text class="newton-graf__etiqueta" x="94.2" y="165.9" text-anchor="start">θ</text><text class="newton-graf__dato" x="118" y="198" text-anchor="middle">30 N</text><text class="newton-graf__dato" x="54" y="118" text-anchor="end">40 N</text><text class="newton-graf__etiqueta" x="120.4" y="125.8" text-anchor="start">50 N</text><text class="newton-graf__rumbo" x="166" y="182" text-anchor="start">este</text><text class="newton-graf__rumbo" x="62" y="41" text-anchor="middle">norte</text></svg></figure>
+    </div>
+    <div class="newton-paso" data-diapositiva="dos">
+      <p class="editorial-note" data-solo-lectura><strong>Inclinada.</strong> Si jalas una caja con una cuerda inclinada,
+        la fuerza se parte en dos componentes, con coseno y seno, como en la hoja de Física 3 y en
+        <a href="../matematicas/razones-trigonometricas.html">las razones trigonométricas</a>: la horizontal,
+        <span class="expresion">F<sub>x</sub> = F cos θ</span>, y la vertical, <span class="expresion">F<sub>y</sub> = F sen θ</span>.
+        Si el piso es liso, sólo la horizontal acelera la caja: <span class="expresion">a = <span class="fr"><span class="fr__n">F cos θ</span><span class="fr__d">m</span></span></span>.
+        La vertical sólo la jala hacia arriba; mientras sea menor que su peso, la caja no se despega del piso. Y al revés:
+        dos fuerzas perpendiculares se juntan con Pitágoras, como arriba.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sólo la componente horizontal acelera la caja.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Lo acelera</span><span>F<sub>x</sub> = F cos θ</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Jala hacia arriba</span><span>F<sub>y</sub> = F sen θ</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Luego</span><span>a = <span class="fr"><span class="fr__n">F<sub>x</sub></span><span class="fr__d">m</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+      <figure class="leccion-figura newton-figura" data-lado="figura"><svg class="newton-graf" viewBox="0 0 300 190" role="img" aria-label="Una caja sobre el piso, jalada con una cuerda inclinada. La fuerza F va a lo largo de la cuerda y forma un ángulo theta con el piso. Sus componentes, punteadas: F coseno de theta, horizontal, y F seno de theta, vertical, hacia arriba."><path class="newton-graf__piso" d="M10,172H290"/><rect class="newton-graf__caja" x="34" y="122" width="70" height="50" rx="1.5"/><path class="newton-graf__cuerda" d="M104,122L249.81,19.9"/><path class="newton-graf__guia" d="M202.3,122V53.17M104,53.17H202.3"/><path class="newton-graf__componente" d="M104,122L196.3,122"/><path class="newton-graf__punta" d="M202.3,122L195.3,125.5L195.3,118.5Z"/><path class="newton-graf__componente" d="M104,122L104,59.17"/><path class="newton-graf__punta" d="M104,53.17L107.5,60.17L100.5,60.17Z"/><path class="newton-graf__fuerza" d="M104,122L196.56,57.19"/><path class="newton-graf__punta" d="M202.3,53.17L198.04,61.04L193.45,54.48Z"/><path class="newton-graf__arco" d="M134,122A30,30,0,0,0,128.57,104.79"/><text class="newton-graf__etiqueta" x="142.15" y="113.97" text-anchor="start">θ</text><text class="newton-graf__etiqueta" x="207" y="68" text-anchor="start">F</text><text class="newton-graf__etiqueta" x="159.15" y="140" text-anchor="middle">F cos θ</text><text class="newton-graf__etiqueta" x="96" y="91.59" text-anchor="end">F sen θ</text></svg></figure>
+    </div>
+    <div class="newton-paso" data-diapositiva="una">
+      <p class="tele-idea__frase" data-solo-proyeccion>Sin calculadora, usa estos ángulos.</p>
+      <p class="editorial-note" data-solo-lectura><strong>Sin calculadora.</strong> En el examen, los ángulos suelen ser 30°, 45° o
+        60°, o vienen de la terna 3-4-5: si la cuerda mide 5, avanza 4 y sube 3. Debajo de 45°, el coseno es mayor que el
+        seno: la componente horizontal es la mayor, como viste en Vectores.</p>
+      <div class="reference-table-wrap" role="region" aria-label="El coseno y el seno sin calculadora" tabindex="0">
+        <table class="reference-table newton-angulos">
+          <caption class="visually-hidden">El coseno y el seno de 30°, 45° y 60°, y los de la terna 3-4-5</caption>
+          <thead>
+            <tr><th scope="col">Ángulo</th><th scope="col">cos θ</th><th scope="col">sen θ</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">30°</th><td><span class="newton-valor"><span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span></span></td><td><span class="newton-valor"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></td></tr>
+            <tr><th scope="row">45°</th><td><span class="newton-valor"><span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></span></td><td><span class="newton-valor"><span class="fr"><span class="fr__n">√2</span><span class="fr__d">2</span></span></span></td></tr>
+            <tr><th scope="row">60°</th><td><span class="newton-valor"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></td><td><span class="newton-valor"><span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span></span></td></tr>
+            <tr><th scope="row">Terna 3-4-5</th><td><span class="newton-valor"><span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></span></td><td><span class="newton-valor"><span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoNewton" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoNewton">
+        <span class="lesson-section__kicker">Cuidado</span> Seis trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La masa va en kg; el peso, en N.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P = 50&nbsp;kg</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">m = 50&nbsp;kg, P = 500&nbsp;N</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Masa y peso</span><p>«Peso 50&nbsp;kg» es la masa. El peso es una fuerza y va en
+        N: <span class="expresion">P = 50 × 10 = 500&nbsp;N</span>. Si te dan el peso y te piden la aceleración, primero
+        saca la masa: <span class="expresion">m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Unidades</span><p>Convierte antes de sustituir: los g a kg, los cm/s² a m/s² y
+        los km/h a m/s. Si una fuerza le da 6&nbsp;m/s² a una pelota de 500&nbsp;g, <span class="expresion">500 × 6 = 3,000</span>
+        no es la fuerza en newtons: primero <span class="expresion">500&nbsp;g = 0.5&nbsp;kg</span>, y luego
+        <span class="expresion">F = 0.5 × 6 = 3&nbsp;N</span>.</p></li>
+      <li><span class="worked-steps__label">No se anulan</span><p>Acción y reacción son iguales y opuestas, pero no se
+        anulan: actúan en cuerpos distintos. Sólo se anulan fuerzas que actúan sobre el mismo cuerpo.</p></li>
+      <li><span class="worked-steps__label">El peso y el piso</span><p>De pie, la Tierra te jala hacia abajo y el piso te
+        empuja hacia arriba. Esas dos fuerzas no son acción y reacción: las dos actúan sobre ti. La reacción de tu peso es
+        que tú jalas a la Tierra hacia arriba; la del empuje del piso, que tú empujas el piso hacia abajo.</p></li>
+      <li><span class="worked-steps__label">Velocidad constante</span><p>Si algo va en línea recta y a velocidad
+        constante, la fuerza neta es 0, aunque se mueva. Un auto que va a 80&nbsp;km/h, siempre igual, no tiene fuerza
+        neta: lo que lo impulsa es igual a lo que lo frena.</p></li>
+      <li><span class="worked-steps__label">Inclinada</span><p>Si la fuerza va inclinada, en
+        <span class="expresion">F = ma</span> va <span class="expresion">F cos θ</span>, no F: sólo la componente
+        horizontal acelera la caja.</p></li>
+    </ol>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>m = 500&nbsp;g = 0.5&nbsp;kg</p>
+            <p>a = 6&nbsp;m/s²</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>F = 0.5 × 6 = 3&nbsp;N<span class="tele-veredicto">sí</span></p>
+            <p class="tele-pizarron__mal">500 × 6 = 3,000<span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Acción y reacción no se anulan: actúan en cuerpos distintos.</p>
+        <p class="tele-idea__apoyo">Sólo se anulan fuerzas sobre el mismo cuerpo.</p>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Tu peso y el empuje del piso no son acción y reacción.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Sobre ti</p>
+            <p>tu peso</p>
+            <p>el empuje del piso</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Reacción</p>
+            <p>tú jalas a la Tierra</p>
+            <p>tú empujas el piso</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">A velocidad constante, la fuerza neta es 0.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Velocidad constante</span><span>a = 0</span><span class="tele-formulas__flecha">→</span><span>F<sub>neta</sub> = 0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se mueve, pero no acelera: es un MRU.</p>
+      </div>
+    </div>
+    <div class="newton-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con la fuerza inclinada, usa F cos θ.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">a = <span class="fr"><span class="fr__n">F cos θ</span><span class="fr__d">m</span></span></span></p>
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">a = <span class="fr"><span class="fr__n">F</span><span class="fr__d">m</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosNewton" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosNewton">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: m, F
+        y a y, si hay, v<sub>0</sub>, v<sub>f</sub>, t o θ. Marca el que te piden.</span><span data-solo-proyeccion>m, F y
+        a, con su nombre.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Todo en kg, m/s² y N. Convierte
+        antes de sustituir los g, los cm/s² y los km/h.</span><span data-solo-proyeccion>Todo en kg, m/s² y N.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>F = ma o su despeje. Si te dan dos
+        velocidades, primero a; si la fuerza va inclinada, F cos θ.</span><span data-solo-proyeccion>F = ma, o su
+        despeje.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un auto de 1,200&nbsp;kg pasa de 18&nbsp;km/h a 72&nbsp;km/h en
+          5&nbsp;s. ¿Qué fuerza neta lo acelera?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>a = 3&nbsp;m/s²</p>
+          <p>F = 3,600&nbsp;N</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 1,200&nbsp;kg</span>,
+            <span class="expresion">v<sub>0</sub> = 18&nbsp;km/h</span>, <span class="expresion">v<sub>f</sub> = 72&nbsp;km/h</span>
+            y <span class="expresion">t = 5&nbsp;s</span>. Buscas F.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p><span class="expresion">18 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1 <span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1 <span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 5&nbsp;m/s</span>
+            y <span class="expresion">72 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1 <span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1 <span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 20&nbsp;m/s</span>.
+            Sin calculadora, <span class="expresion">18,000 ÷ 3,600 = 5</span> y <span class="expresion">72,000 ÷ 3,600 = 20</span>.</p></li>
+          <li><span class="worked-steps__label">Aceleración</span><p><span class="expresion">a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span>
+            = <span class="fr"><span class="fr__n">20 − 5</span><span class="fr__d">5</span></span> = <span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span> = 3&nbsp;m/s²</span>.</p></li>
+          <li><span class="worked-steps__label">Fuerza</span><p><span class="expresion">F = ma = 1,200 × 3 = 3,600&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">a = <span class="fr"><span class="fr__n">F</span><span class="fr__d">m</span></span>
+            = 3,600 ÷ 1,200 = 3&nbsp;m/s²</span>. <strong>Lo acelera una fuerza neta de 3,600&nbsp;N.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Jalas una caja de 20&nbsp;kg con una cuerda que forma 60° con
+          el piso, con una fuerza de 80&nbsp;N. El piso es liso. ¿Qué aceleración tiene? ¿Se levanta?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>a = 2&nbsp;m/s²</p>
+          <p>No se levanta: 69&nbsp;N &lt; 200&nbsp;N</p>
+        </div>
+        <figure class="ejemplo__grafica" data-lado="figura"><svg class="newton-graf" viewBox="0 0 260 200" role="img" aria-label="Una caja de 20 kilogramos sobre el piso, jalada con una cuerda que forma 60 grados con el piso, con una fuerza de 80 newtons. Sus componentes: la horizontal mide 40 newtons y la vertical, unos 69 newtons."><path class="newton-graf__piso" d="M8,182H252"/><rect class="newton-graf__caja" x="30" y="136" width="70" height="46" rx="1.5"/><text class="newton-graf__dato newton-graf__dato--caja" x="65" y="163.5" text-anchor="middle">20 kg</text><path class="newton-graf__cuerda" d="M100,136L175,6.1"/><path class="newton-graf__fuerza" d="M100,136L156.5,38.14"/><path class="newton-graf__punta" d="M160,32.08L159.46,41.01L152.54,37.01Z"/><path class="newton-graf__arco" d="M126,136A26,26,0,0,0,113,113.48"/><text class="newton-graf__dato" x="129.44" y="123" text-anchor="start">60°</text><text class="newton-graf__etiqueta" x="168" y="42.08" text-anchor="start">80 N</text><g data-revela><path class="newton-graf__guia" d="M160,136V32.08M100,32.08H160"/><path class="newton-graf__componente" d="M100,136L154,136"/><path class="newton-graf__punta" d="M160,136L153,139.5L153,132.5Z"/><path class="newton-graf__componente" d="M100,136L100,38.08"/><path class="newton-graf__punta" d="M100,32.08L103.5,39.08L96.5,39.08Z"/><text class="newton-graf__etiqueta" x="108" y="153">F<tspan dy="3" font-size="9">x</tspan><tspan dy="-3"> = 40 N</tspan></text><text class="newton-graf__etiqueta" x="92" y="88.04" text-anchor="end">F<tspan dy="3" font-size="9">y</tspan><tspan dy="-3"> ≈ 69 N</tspan></text></g></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 20&nbsp;kg</span>,
+            <span class="expresion">F = 80&nbsp;N</span> y <span class="expresion">θ = 60°</span>. Buscas a.</p></li>
+          <li><span class="worked-steps__label">Componentes</span><p>
+            <span class="expresion">F<sub>x</sub> = F cos 60° = 80 × <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 40&nbsp;N</span>
+            y <span class="expresion">F<sub>y</sub> = F sen 60° = 80 × <span class="fr"><span class="fr__n">√3</span><span class="fr__d">2</span></span> = 40√3&nbsp;N</span>,
+            unos 69&nbsp;N.</p></li>
+          <li><span class="worked-steps__label">Aceleración</span><p>Sólo F<sub>x</sub> la acelera:
+            <span class="expresion">a = <span class="fr"><span class="fr__n">F<sub>x</sub></span><span class="fr__d">m</span></span>
+            = <span class="fr"><span class="fr__n">40</span><span class="fr__d">20</span></span> = 2&nbsp;m/s²</span>.</p></li>
+          <li><span class="worked-steps__label">¿Se levanta?</span><p>Su peso es <span class="expresion">P = mg = 20 × 10 = 200&nbsp;N</span>.
+            La cuerda la jala hacia arriba con unos 69&nbsp;N, menos que 200&nbsp;N: no se levanta.
+            <strong>Acelera a 2&nbsp;m/s² y no se despega del piso.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["newton-fma", "newton-peso", "newton-neta", "newton-leyes"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-leyes-newton.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m4 0h1m3 0h4m1 0h1m3 0h2m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h2m6 0h1m1 0h1m2 0h1m1 0h4m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h5m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m5 0h3m1 0h1m4 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m3 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m3 0h1m1 0h1m2 0h1m3 0h1m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h2m4 0h1m3 0h1m3 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m1 0h1m1 0h3m2 0h9m3 0h5M4 13.5h4m1 0h1m1 0h1m7 0h3m5 0h1m2 0h1m1 0h1m2 0h1m2 0h2M5 14.5h2m2 0h3m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m1 0h8m2 0h3M9 15.5h1m1 0h4m3 0h1m1 0h1m4 0h2m3 0h4m1 0h2m3 0h1M4 16.5h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M7 17.5h2m2 0h3m3 0h2m1 0h2m1 0h5m4 0h1m2 0h1M4 18.5h1m2 0h1m1 0h3m2 0h2m2 0h4m2 0h2m2 0h4m1 0h1m1 0h3m2 0h1M5 19.5h2m1 0h2m3 0h6m1 0h3m2 0h3m2 0h1m1 0h1m1 0h3M4 20.5h2m2 0h1m1 0h1m1 0h1m5 0h1m1 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M4 21.5h2m1 0h2m3 0h4m1 0h3m2 0h1m1 0h4m1 0h2m8 0h1M5 22.5h3m1 0h3m3 0h6m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m3 0h1m2 0h3m1 0h1m2 0h1m3 0h3m2 0h1m1 0h1m2 0h2m5 0h1M10 24.5h2m3 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M5 25.5h1m1 0h3m3 0h2m2 0h2m4 0h2m2 0h2m1 0h1m1 0h1m4 0h1M7 26.5h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h5m1 0h2M4 27.5h2m5 0h2m1 0h1m1 0h1m1 0h3m6 0h2m2 0h6m3 0h1M5 28.5h1m1 0h8m1 0h4m2 0h5m2 0h6m1 0h1m1 0h3M4 29.5h1m1 0h4m1 0h3m4 0h3m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m1 0h1m2 0h3m1 0h2m1 0h2m6 0h3m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m6 0h1m1 0h3m4 0h1m1 0h1m2 0h3m3 0h2m1 0h2m3 0h1M4 32.5h1m1 0h5m1 0h2m2 0h3m1 0h2m4 0h11m1 0h1m1 0h1M12 33.5h2m1 0h1m2 0h1m1 0h2m1 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m6 0h5m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m6 0h5m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h2m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h6m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h2m4 0h1m8 0h4M4 39.5h1m5 0h1m2 0h3m1 0h1m1 0h1m2 0h4m1 0h1m3 0h2m3 0h1m3 0h1M4 40.5h7m1 0h4m1 0h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaNewton">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaNewton">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:leyes-newton" data-modos='[
+      {"id":"fma","nombre":"F = ma","generadores":["newton-fma"]},
+      {"id":"peso","nombre":"Masa y peso","generadores":["newton-peso"]},
+      {"id":"neta","nombre":"La fuerza neta","generadores":["newton-neta"]},
+      {"id":"leyes","nombre":"Las tres leyes","generadores":["newton-leyes"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["newton-fma","newton-peso","newton-neta","newton-leyes"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-leyes-newton.pdf?v=20261204" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/razones-trigonometricas.html">← En matemáticas: las razones trigonométricas</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
