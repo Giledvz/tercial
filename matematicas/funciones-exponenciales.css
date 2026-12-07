@@ -1,0 +1,223 @@
+/* Funciones exponenciales: la escena de duplicar contra sumar y de reducirse a la mitad, la figura fija de 2ˣ y
+   (½)ˣ, las tablas y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone
+   contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   El color del nivel marca sólo la exponencial: su curva, sus puntos y sus valores. La recta que suma, la otra
+   curva de la figura y todo lo demás van en los neutros. Los textos de la escena y de la figura van con la letra
+   del texto (IBM Plex Sans), que trae cifras claras, el ½ y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La escena: duplicar contra sumar ---------- */
+.fex-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.fex-escena .fex-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.fex-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.fex-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.fex-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.fex-marca--letra { font-style: italic; font-size: 13px; }
+
+.fex-recta {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.fex-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.fex-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+/* El punto de la recta es un anillo: en x = 3 se ve alrededor del de la exponencial. */
+.fex-anillo {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.8;
+}
+
+.fex-punto--fijo { stroke-width: 1.2; }
+.fex-anillo--fijo { stroke-width: 1.4; }
+
+/* Los letreros que una línea puede cruzar llevan un borde del color del fondo. */
+.fex-fondo {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.fex-lectura {
+  fill: var(--color-text-primary);
+  font-size: 14px;
+}
+
+.fex-lectura--recta { fill: var(--color-text-secondary); }
+.fex-lectura--curva { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.fex-lectura .fex-fr text { font-size: 12px; }
+.fex-fr rect { fill: currentColor; stroke: none; }
+.fex-lectura--curva .fex-fr { color: var(--color-accent); fill: var(--color-accent); }
+
+.fex-nombre { fill: var(--color-accent); font-size: 13px; }
+.fex-nombre--recta { fill: var(--color-text-secondary); }
+.fex-nota { fill: var(--color-text-meta); font-size: 12px; font-style: italic; }
+
+.fex-escena-figura .fex-escena { max-width: 100%; }
+
+/* ---------- La figura fija: 2ˣ y (½)ˣ ---------- */
+.fex-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fex-fig--graficas { max-width: 19rem; }
+
+.fex-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.fex-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.fex-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.fex-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.fex-fig__curva--otra { stroke: var(--color-text-secondary); }
+
+.fex-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.fex-fig__punto--otra { fill: var(--color-text-secondary); }
+.fex-fig__punto--acento { fill: var(--color-text-primary); }
+
+.fex-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.fex-fig__marca--letra { font-style: italic; font-size: 12.5px; }
+.fex-fig__nombre { fill: var(--color-text-secondary); font-size: 12.5px; }
+.fex-fig__nombre--acento { fill: var(--color-accent); }
+
+/* ---------- Al leer ---------- */
+.fex-tabla-pantalla { margin-top: var(--space-5); }
+.fex-tabla-pantalla + .editorial-note,
+.worked-steps + .fex-tabla-pantalla { margin-top: var(--space-5); }
+.fex-tabla-intro { margin: 0 0 var(--space-3); color: var(--color-text-secondary); }
+.fex-tabla-wrap + .reading-block { margin-top: var(--space-5); }
+
+/* ---------- Tablas ---------- */
+.reference-table tbody th.fex-expr,
+.reference-table thead th.fex-expr,
+.fex-expr {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.reference-table .fex-expr.fex-acento { color: var(--color-accent); }
+
+/* Columnas cortas, también en el celular. */
+.fex-tabla { min-width: 0; }
+.fex-tabla td,
+.fex-tabla th { text-align: center; }
+.fex-tabla tbody th { text-align: left; }
+.fex-tabla td,
+.fex-tabla thead th.fex-expr { padding-inline: var(--space-2); }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, las tablas y los planteos van con la letra del texto (cifras sin adornos y el signo menos de
+   verdad), como las piezas de la tele en leccion.css. La escena y la figura ya la traen. */
+html[data-proyeccion] .es-proyectada .fex-expr,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .reference-table tbody th.fex-expr,
+html[data-proyeccion] .es-proyectada .reference-table thead th.fex-expr,
+html[data-proyeccion] .es-proyectada .fex-expr { font-size: calc(var(--u) * 2.8); }
+
+html[data-proyeccion] .es-proyectada .fex-tabla td,
+html[data-proyeccion] .es-proyectada .fex-tabla th { padding: calc(var(--u) * 1) calc(var(--u) * 1.9); }
+
+html[data-proyeccion] .es-proyectada .fex-tabla tbody th:not(.fex-expr),
+html[data-proyeccion] .es-proyectada .fex-tabla thead th:not(.fex-expr) { font-size: calc(var(--u) * 1.5); }
+
+/* En la tele, la tabla no se recorre de lado: si no cabe a lo ancho (en 4:3), el zoom de la pantalla la encoge. */
+html[data-proyeccion] .es-proyectada .reference-table-wrap { overflow: visible; }
+html[data-proyeccion] .es-proyectada .fex-tabla-wrap { justify-self: start; width: max-content; max-width: none; }
+
+/* Cero, negativo y mitad caben lado a lado: en tres columnas, la pantalla no tiene que encogerse. */
+html[data-proyeccion] .es-proyectada .tele-pizarron.fex-pizarron-tres {
+  grid-template-columns: repeat(3, max-content);
+  column-gap: calc(var(--u) * 7);
+}
+
+/* La figura mide lo que su pantalla, no los rem de la lectura. */
+html[data-proyeccion] .es-proyectada .fex-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .fex-fig--graficas { width: calc(var(--u) * 40); }
+
+/* Dos o tres fórmulas cortas, sin flecha: rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.fex-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* Observa: la escena es ancha; ocupa toda la pantalla, a escala. */
+html[data-proyeccion] .es-proyectada .fex-escena {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 33);
+}
+
+html[data-proyeccion] .es-proyectada[data-exponencial] .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }

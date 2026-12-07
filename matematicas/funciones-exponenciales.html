@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Funciones exponenciales · Matemáticas · Tercial</title>
+<meta name="description" content="La función exponencial f(x) = aˣ: crecer multiplicando en lugar de sumando, su gráfica, que pasa por (0, 1) y nunca toca el eje x, el crecimiento y el decaimiento con C · aˣ, y las ecuaciones exponenciales igualando bases. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-funciones-exponenciales">
+<meta name="tercial:resource-title" content="Funciones exponenciales">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="funciones-exponenciales">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./funciones-exponenciales.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-funciones-exponenciales.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-funciones-exponenciales.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 14 · Matemáticas</p>
+    <h1 class="hero__title">Funciones <em>exponenciales</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En la semana 9, una recta crecía sumando lo mismo en cada paso. Hay otra
+      manera de crecer: multiplicando. Aquí aprendes a crecer multiplicando, la gráfica de la función exponencial, el
+      crecimiento y el decaimiento, y a resolver ecuaciones exponenciales.</span><span data-solo-proyeccion>Hay otra
+      manera de crecer: multiplicando por lo mismo en cada paso.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 14</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/calor-temperatura.html">En física: el calor y la temperatura</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFex" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFex">
+        <span class="lesson-section__kicker">Idea central</span> Sumar o multiplicar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una recta crece sumando; una exponencial, multiplicando.</p>
+      <div class="tele-formulas fex-formulas-par">
+        <p><span class="tele-formulas__rotulo">Suma 2</span><span>y = 2x</span></p>
+        <p><span class="tele-formulas__rotulo">Duplica</span><span>y = 2<sup>x</sup></span></p>
+      </div>
+    </div>
+    <div class="reference-table-wrap fex-tabla-wrap" role="region" aria-label="Los valores de 2x y de 2 a la x, de x = 0 a x = 6" tabindex="0">
+      <table class="reference-table fex-tabla">
+        <caption class="visually-hidden">Los valores de y = 2x y de y = 2 a la x, de x = 0 a x = 6</caption>
+        <thead>
+          <tr><th scope="col" class="fex-expr">x</th><th scope="col" class="fex-expr">0</th><th scope="col" class="fex-expr">1</th><th scope="col" class="fex-expr">2</th><th scope="col" class="fex-expr">3</th><th scope="col" class="fex-expr">4</th><th scope="col" class="fex-expr">5</th><th scope="col" class="fex-expr">6</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row" class="fex-expr">2x</th><td class="fex-expr">0</td><td class="fex-expr">2</td><td class="fex-expr">4</td><td class="fex-expr">6</td><td class="fex-expr">8</td><td class="fex-expr">10</td><td class="fex-expr">12</td></tr>
+          <tr><th scope="row" class="fex-expr fex-acento">2<sup>x</sup></th><td class="fex-expr fex-acento">1</td><td class="fex-expr fex-acento">2</td><td class="fex-expr fex-acento">4</td><td class="fex-expr fex-acento">8</td><td class="fex-expr fex-acento">16</td><td class="fex-expr fex-acento">32</td><td class="fex-expr fex-acento">64</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tele-idea__apoyo fex-apoyo" data-solo-proyeccion>Al principio van parejas; luego, 2<sup>x</sup> deja atrás a la recta.</p>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Dos maneras de <em>crecer</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./funciones.html">Funciones</a>, la recta <span class="expresion">y = 2x</span> sube lo mismo en
+          cada paso: suma 2. Es crecer <strong>sumando</strong>.</p>
+        <p>Hay otra manera: <strong>multiplicar</strong> por lo mismo en cada paso. Si empiezas en 1 y duplicas, te queda
+          1, 2, 4, 8, 16…: son las potencias de 2 de <a href="./potencias-radicales.html">Potencias y radicales</a>,
+          <span class="expresion">y = 2<sup>x</sup></span>. Una función con la x en el exponente es una
+          <strong>función exponencial</strong>.</p>
+        <p>En la tabla, al principio van parejas: en x = 1 y en x = 2 valen lo mismo. Pero en cada paso la recta suma 2,
+          y la exponencial duplica lo que ya tiene: en x = 6, la recta va en 12 y la exponencial, en 64.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaFex" data-diapositiva="una" data-exponencial>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaFex">
+        <span class="lesson-section__kicker">Observa</span> Duplicar contra sumar
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>A la izquierda, dos puntos salen de x = 0 y avanzan paso a paso: uno suma
+      2 en cada paso, sobre la recta y = 2x + 2, y el otro duplica, sobre y = 2<sup>x</sup>. A la derecha, un punto sale
+      de 1 y se reduce a la mitad en cada paso. Las dos gráficas tienen escalas distintas: mira los números del eje y.</p>
+    <figure class="leccion-figura fex-escena-figura">
+      <svg class="escena-mate fex-escena" data-escena-fex="exponencial" viewBox="0 0 700 300" role="img" aria-labelledby="exponencialTitulo">
+        <title id="exponencialTitulo">Dos gráficas con el eje x de 0 a 5. En la de la izquierda, con el eje y de 0 a 32,
+          dos puntos avanzan paso a paso: uno por la recta y igual a 2x más 2, que suma 2 en cada paso, y otro por la curva
+          y igual a 2 a la x, que duplica. En cada x entera se detienen y se leen sus valores: la recta va adelante, con 2
+          contra 1, 4 contra 2 y 6 contra 4; en x igual a 3 se alcanzan, las dos en 8; después la curva se dispara: 16
+          contra 10 y 32 contra 12. En la de la derecha, con el eje y de 0 a 1, un punto sale de 1 y se reduce a la mitad
+          en cada paso: un medio, un cuarto, un octavo, un dieciseisavo, un treintaidosavo. Se acerca al eje x sin
+          tocarlo.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>La recta va adelante, pero en x = 3 se alcanzan y la exponencial se dispara.</strong><span data-solo-lectura>
+        En x = 5, la recta va en 12 y la exponencial, en 32. A la derecha, la mitad de la mitad de la mitad… se acerca a 0,
+        pero nunca llega: la gráfica nunca toca el eje x.</span><span data-solo-proyeccion> La mitad, en cambio, nunca
+        llega a 0.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFuncion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFuncion">
+        <span class="lesson-section__kicker">Reglas</span> La función a<sup>x</sup>
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En f(x) = a<sup>x</sup>, la x está en el exponente.</p>
+      <div class="tele-formulas fex-formulas-par">
+        <p><span class="tele-formulas__rotulo">La base</span><span>a &gt; 0 y a ≠ 1</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se evalúa con las leyes de los exponentes.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Una <strong>función exponencial</strong> es
+      <span class="expresion">f(x) = a<sup>x</sup></span>, con la base a fija y la x en el exponente. La base es positiva
+      y distinta de 1: <span class="expresion">a &gt; 0</span> y <span class="expresion">a ≠ 1</span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Evaluar</span><p>Se cambia x por el número, como en
+        <a href="./funciones.html">Funciones</a>, y se usan las leyes de los exponentes de
+        <a href="./potencias-radicales.html">Potencias y radicales</a>. Con <span class="expresion">f(x) = 4<sup>x</sup></span>:</p></li>
+      <li><span class="worked-steps__label">Cero</span><p>Todo número distinto de 0 elevado a la 0 vale 1:
+        <span class="expresion">f(0) = 4<sup>0</sup> = 1</span>.</p></li>
+      <li><span class="worked-steps__label">Negativo</span><p>El menos manda la potencia abajo:
+        <span class="expresion">f(−2) = 4<sup>−2</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">4<sup>2</sup></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Mitad</span><p>El exponente ½ es la raíz cuadrada:
+        <span class="expresion">f(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>) = 4<sup>1/2</sup> = √4 = 2</span>.</p></li>
+      <li><span class="worked-steps__label">La base</span><p>Si a = 1, <span class="expresion">1<sup>x</sup> = 1</span> con
+        cualquier x: es una recta horizontal, que no crece ni decrece. Si a es negativa, hay x que no se pueden usar:
+        <span class="expresion">(−4)<sup>1/2</sup> = √−4</span> no existe en los reales.</p></li>
+      <li><span class="worked-steps__label">El número e</span><p>La base natural es el número
+        <span class="expresion">e ≈ 2.718</span>, la de <span class="expresion">f(x) = e<sup>x</sup></span>; sus cuentas
+        piden calculadora, así que aquí no las hacemos.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con f(x) = 4<sup>x</sup>:</p>
+        <div class="tele-pizarron fex-pizarron-tres">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Cero</p>
+            <p>f(0) = 4<sup>0</sup></p>
+            <p>f(0) = 1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Negativo</p>
+            <p>f(−2) = 4<sup>−2</sup></p>
+            <p>f(−2) = <span class="fr"><span class="fr__n">1</span><span class="fr__d">4<sup>2</sup></span></span></p>
+            <p>f(−2) = <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Mitad</p>
+            <p>f(½) = 4<sup>1/2</sup></p>
+            <p>f(½) = √4</p>
+            <p>f(½) = 2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La base no puede ser 1 ni negativa.</p>
+        <div class="tele-formulas fex-formulas-par">
+          <p><span class="tele-formulas__rotulo">Con 1</span><span>1<sup>x</sup> = 1 siempre</span></p>
+          <p><span class="tele-formulas__rotulo">Negativa</span><span>(−4)<sup>1/2</sup> = √−4</span></p>
+        </div>
+        <p class="tele-idea__apoyo">√−4 no existe. La base natural es e ≈ 2.718.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaFex" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaFex">
+        <span class="lesson-section__kicker">Compara</span> Crece o decrece
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Toda a<sup>x</sup> pasa por (0, 1).</p>
+      <div class="tele-formulas fex-formulas-par">
+        <p><span class="tele-formulas__rotulo">Crece</span><span>a &gt; 1</span></p>
+        <p><span class="tele-formulas__rotulo">Decrece</span><span>0 &lt; a &lt; 1</span></p>
+      </div>
+      <p class="tele-idea__apoyo">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> es el reflejo de 2<sup>x</sup> en el eje y.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las gráficas de <span class="expresion">y = 2<sup>x</sup></span> y de
+      <span class="expresion">y = (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup></span>, de x = −3 a x = 3. Una sube y la otra baja, pero las
+      dos pasan por (0, 1) y ninguna toca el eje x.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="fex-fig fex-fig--graficas" viewBox="0 0 300 244" role="img" aria-label="Dos curvas en los mismos ejes, con x de menos 3 a 3 y y de 0 a 4. La de y igual a 2 a la x sube hacia la derecha: pasa por (0, 1), (1, 2) y (2, 4). La de y igual a un medio a la x es su reflejo en el eje y: sube hacia la izquierda, por (0, 1), (menos 1, 2) y (menos 2, 4). Las dos pasan por (0, 1) y, del lado donde bajan, se acercan al eje x sin tocarlo."><path class="fex-fig__rejilla" d="M43 174H247M43 126H247M43 78H247M43 30H247"/><path class="fex-fig__eje" d="M35 222H259M145 226V16"/><text x="33" y="178" class="fex-fig__marca" text-anchor="end">1</text><text x="33" y="130" class="fex-fig__marca" text-anchor="end">2</text><text x="33" y="82" class="fex-fig__marca" text-anchor="end">3</text><text x="33" y="34" class="fex-fig__marca" text-anchor="end">4</text><text x="43" y="239" class="fex-fig__marca" text-anchor="middle">−3</text><text x="77" y="239" class="fex-fig__marca" text-anchor="middle">−2</text><text x="111" y="239" class="fex-fig__marca" text-anchor="middle">−1</text><text x="145" y="239" class="fex-fig__marca" text-anchor="middle">0</text><text x="179" y="239" class="fex-fig__marca" text-anchor="middle">1</text><text x="213" y="239" class="fex-fig__marca" text-anchor="middle">2</text><text x="247" y="239" class="fex-fig__marca" text-anchor="middle">3</text><text x="265" y="226" class="fex-fig__marca fex-fig__marca--letra" text-anchor="start">x</text><text x="139" y="14" class="fex-fig__marca fex-fig__marca--letra" text-anchor="end">y</text><path class="fex-fig__curva fex-fig__curva--otra" d="M77 30L77.71 32.75L78.42 35.47L79.13 38.14L79.83 40.78L80.54 43.37L81.25 45.94L81.96 48.46L82.67 50.95L83.38 53.4L84.08 55.82L84.79 58.2L85.5 60.55L86.21 62.86L86.92 65.14L87.63 67.39L88.33 69.61L89.04 71.79L89.75 73.95L90.46 76.07L91.17 78.16L91.88 80.22L92.58 82.26L93.29 84.26L94 86.24L94.71 88.18L95.42 90.1L96.13 91.99L96.83 93.86L97.54 95.69L98.25 97.5L98.96 99.29L99.67 101.05L100.38 102.78L101.08 104.49L101.79 106.18L102.5 107.84L103.21 109.47L103.92 111.09L104.63 112.68L105.33 114.24L106.04 115.79L106.75 117.31L107.46 118.81L108.17 120.29L108.88 121.75L109.58 123.19L110.29 124.6L111 126L111.71 127.38L112.42 128.73L113.13 130.07L113.83 131.39L114.54 132.69L115.25 133.97L115.96 135.23L116.67 136.47L117.38 137.7L118.08 138.91L118.79 140.1L119.5 141.27L120.21 142.43L120.92 143.57L121.63 144.7L122.33 145.8L123.04 146.9L123.75 147.97L124.46 149.04L125.17 150.08L125.88 151.11L126.58 152.13L127.29 153.13L128 154.12L128.71 155.09L129.42 156.05L130.13 157L130.83 157.93L131.54 158.85L132.25 159.75L132.96 160.64L133.67 161.52L134.38 162.39L135.08 163.25L135.79 164.09L136.5 164.92L137.21 165.74L137.92 166.54L138.63 167.34L139.33 168.12L140.04 168.89L140.75 169.66L141.46 170.41L142.17 171.15L142.88 171.87L143.58 172.59L144.29 173.3L145 174L145.71 174.69L146.42 175.37L147.13 176.04L147.83 176.69L148.54 177.34L149.25 177.98L149.96 178.61L150.67 179.24L151.38 179.85L152.08 180.45L152.79 181.05L153.5 181.64L154.21 182.22L154.92 182.79L155.63 183.35L156.33 183.9L157.04 184.45L157.75 184.99L158.46 185.52L159.17 186.04L159.88 186.56L160.58 187.06L161.29 187.57L162 188.06L162.71 188.55L163.42 189.03L164.13 189.5L164.83 189.96L165.54 190.42L166.25 190.88L166.96 191.32L167.67 191.76L168.38 192.2L169.08 192.62L169.79 193.04L170.5 193.46L171.21 193.87L171.92 194.27L172.63 194.67L173.33 195.06L174.04 195.45L174.75 195.83L175.46 196.2L176.17 196.57L176.88 196.94L177.58 197.3L178.29 197.65L179 198L179.71 198.34L180.42 198.68L181.13 199.02L181.83 199.35L182.54 199.67L183.25 199.99L183.96 200.31L184.67 200.62L185.38 200.92L186.08 201.23L186.79 201.52L187.5 201.82L188.21 202.11L188.92 202.39L189.63 202.67L190.33 202.95L191.04 203.22L191.75 203.49L192.46 203.76L193.17 204.02L193.88 204.28L194.58 204.53L195.29 204.78L196 205.03L196.71 205.27L197.42 205.51L198.13 205.75L198.83 205.98L199.54 206.21L200.25 206.44L200.96 206.66L201.67 206.88L202.38 207.1L203.08 207.31L203.79 207.52L204.5 207.73L205.21 207.93L205.92 208.14L206.63 208.33L207.33 208.53L208.04 208.72L208.75 208.91L209.46 209.1L210.17 209.29L210.88 209.47L211.58 209.65L212.29 209.83L213 210L213.71 210.17L214.42 210.34L215.13 210.51L215.83 210.67L216.54 210.84L217.25 211L217.96 211.15L218.67 211.31L219.38 211.46L220.08 211.61L220.79 211.76L221.5 211.91L222.21 212.05L222.92 212.2L223.63 212.34L224.33 212.48L225.04 212.61L225.75 212.75L226.46 212.88L227.17 213.01L227.88 213.14L228.58 213.27L229.29 213.39L230 213.51L230.71 213.64L231.42 213.76L232.13 213.87L232.83 213.99L233.54 214.11L234.25 214.22L234.96 214.33L235.67 214.44L236.38 214.55L237.08 214.66L237.79 214.76L238.5 214.86L239.21 214.97L239.92 215.07L240.63 215.17L241.33 215.27L242.04 215.36L242.75 215.46L243.46 215.55L244.17 215.64L244.88 215.73L245.58 215.82L246.29 215.91L247 216"/><path class="fex-fig__curva" d="M43 216L43.71 215.91L44.42 215.82L45.13 215.73L45.83 215.64L46.54 215.55L47.25 215.46L47.96 215.36L48.67 215.27L49.38 215.17L50.08 215.07L50.79 214.97L51.5 214.86L52.21 214.76L52.92 214.66L53.63 214.55L54.33 214.44L55.04 214.33L55.75 214.22L56.46 214.11L57.17 213.99L57.88 213.87L58.58 213.76L59.29 213.64L60 213.51L60.71 213.39L61.42 213.27L62.13 213.14L62.83 213.01L63.54 212.88L64.25 212.75L64.96 212.61L65.67 212.48L66.38 212.34L67.08 212.2L67.79 212.05L68.5 211.91L69.21 211.76L69.92 211.61L70.63 211.46L71.33 211.31L72.04 211.15L72.75 211L73.46 210.84L74.17 210.67L74.88 210.51L75.58 210.34L76.29 210.17L77 210L77.71 209.83L78.42 209.65L79.13 209.47L79.83 209.29L80.54 209.1L81.25 208.91L81.96 208.72L82.67 208.53L83.38 208.33L84.08 208.14L84.79 207.93L85.5 207.73L86.21 207.52L86.92 207.31L87.63 207.1L88.33 206.88L89.04 206.66L89.75 206.44L90.46 206.21L91.17 205.98L91.88 205.75L92.58 205.51L93.29 205.27L94 205.03L94.71 204.78L95.42 204.53L96.13 204.28L96.83 204.02L97.54 203.76L98.25 203.49L98.96 203.22L99.67 202.95L100.38 202.67L101.08 202.39L101.79 202.11L102.5 201.82L103.21 201.52L103.92 201.23L104.63 200.92L105.33 200.62L106.04 200.31L106.75 199.99L107.46 199.67L108.17 199.35L108.88 199.02L109.58 198.68L110.29 198.34L111 198L111.71 197.65L112.42 197.3L113.13 196.94L113.83 196.57L114.54 196.2L115.25 195.83L115.96 195.45L116.67 195.06L117.38 194.67L118.08 194.27L118.79 193.87L119.5 193.46L120.21 193.04L120.92 192.62L121.63 192.2L122.33 191.76L123.04 191.32L123.75 190.88L124.46 190.42L125.17 189.96L125.88 189.5L126.58 189.03L127.29 188.55L128 188.06L128.71 187.57L129.42 187.06L130.13 186.56L130.83 186.04L131.54 185.52L132.25 184.99L132.96 184.45L133.67 183.9L134.38 183.35L135.08 182.79L135.79 182.22L136.5 181.64L137.21 181.05L137.92 180.45L138.63 179.85L139.33 179.24L140.04 178.61L140.75 177.98L141.46 177.34L142.17 176.69L142.88 176.04L143.58 175.37L144.29 174.69L145 174L145.71 173.3L146.42 172.59L147.13 171.87L147.83 171.15L148.54 170.41L149.25 169.66L149.96 168.89L150.67 168.12L151.38 167.34L152.08 166.54L152.79 165.74L153.5 164.92L154.21 164.09L154.92 163.25L155.63 162.39L156.33 161.52L157.04 160.64L157.75 159.75L158.46 158.85L159.17 157.93L159.88 157L160.58 156.05L161.29 155.09L162 154.12L162.71 153.13L163.42 152.13L164.13 151.11L164.83 150.08L165.54 149.04L166.25 147.97L166.96 146.9L167.67 145.8L168.38 144.7L169.08 143.57L169.79 142.43L170.5 141.27L171.21 140.1L171.92 138.91L172.63 137.7L173.33 136.47L174.04 135.23L174.75 133.97L175.46 132.69L176.17 131.39L176.88 130.07L177.58 128.73L178.29 127.38L179 126L179.71 124.6L180.42 123.19L181.13 121.75L181.83 120.29L182.54 118.81L183.25 117.31L183.96 115.79L184.67 114.24L185.38 112.68L186.08 111.09L186.79 109.47L187.5 107.84L188.21 106.18L188.92 104.49L189.63 102.78L190.33 101.05L191.04 99.29L191.75 97.5L192.46 95.69L193.17 93.86L193.88 91.99L194.58 90.1L195.29 88.18L196 86.24L196.71 84.26L197.42 82.26L198.13 80.22L198.83 78.16L199.54 76.07L200.25 73.95L200.96 71.79L201.67 69.61L202.38 67.39L203.08 65.14L203.79 62.86L204.5 60.55L205.21 58.2L205.92 55.82L206.63 53.4L207.33 50.95L208.04 48.46L208.75 45.94L209.46 43.37L210.17 40.78L210.88 38.14L211.58 35.47L212.29 32.75L213 30"/><circle class="fex-fig__punto fex-fig__punto--otra" cx="77" cy="30" r="3.2"/><circle class="fex-fig__punto fex-fig__punto--otra" cx="111" cy="126" r="3.2"/><circle class="fex-fig__punto" cx="179" cy="126" r="3.2"/><circle class="fex-fig__punto" cx="213" cy="30" r="3.2"/><circle class="fex-fig__punto fex-fig__punto--acento" cx="145" cy="174" r="4"/><text x="213" y="21" class="fex-fig__nombre fex-fig__nombre--acento" text-anchor="middle">y = 2<tspan dy="-5" font-size="72%">x</tspan></text><text x="77" y="21" class="fex-fig__nombre" text-anchor="middle">y = (½)<tspan dy="-5" font-size="72%">x</tspan></text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">(0, 1)</span><p>Con x = 0, <span class="expresion">a<sup>0</sup> = 1</span>:
+        toda a<sup>x</sup> pasa por (0, 1), sin importar la base. No pasa por el origen.</p></li>
+      <li><span class="worked-steps__label">Crece o decrece</span><p>Si a &gt; 1, cada paso multiplica por más de 1 y la
+        gráfica sube: 2<sup>x</sup> crece. Si 0 &lt; a &lt; 1, cada paso multiplica por menos de 1 y la gráfica baja:
+        (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> decrece.</p></li>
+      <li><span class="worked-steps__label">El eje x</span><p>Multiplicar por ½ una y otra vez acerca el resultado a 0,
+        pero nunca llega. La gráfica se acerca al eje x sin tocarlo: el eje x, y = 0, es su <strong>asíntota</strong>.</p></li>
+      <li><span class="worked-steps__label">Dominio y rango</span><p>x puede ser cualquier número: el dominio son todos los
+        reales. a<sup>x</sup> nunca es cero ni negativa: el rango es <span class="expresion">y &gt; 0</span>, o sea
+        (0, ∞), como lo leíste en <a href="./funciones.html">Funciones</a> y en
+        <a href="./funcion-cuadratica.html">Función cuadrática</a>.</p></li>
+      <li><span class="worked-steps__label">El reflejo</span><p><span class="expresion">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> = 2<sup>−x</sup></span>:
+        lo que 2<sup>x</sup> vale en x, (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> lo vale en −x. Su gráfica es el reflejo de la de
+        2<sup>x</sup> en el eje y: (1, 2) y (−1, 2), (2, 4) y (−2, 4).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">a<sup>x</sup> nunca es cero ni negativa.</p>
+        <div class="tele-formulas fex-formulas-par">
+          <p><span class="tele-formulas__rotulo">Dominio</span><span>todos los reales</span></p>
+          <p><span class="tele-formulas__rotulo">Rango</span><span>y &gt; 0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El eje x es su asíntota: se acerca sin tocarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCrecimiento" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCrecimiento">
+        <span class="lesson-section__kicker">Reglas</span> Crecimiento y decaimiento
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">C es el valor del principio; a, el factor de cada paso.</p>
+      <div class="tele-formulas fex-formulas-par">
+        <p><span class="tele-formulas__rotulo">La función</span><span>f(x) = C · a<sup>x</sup></span></p>
+        <p><span class="tele-formulas__rotulo">Se duplica</span><span>a = 2</span></p>
+        <p><span class="tele-formulas__rotulo">A la mitad</span><span>a = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Casi nada empieza en 1. Si algo empieza en C y en cada paso se multiplica
+      por a, después de x pasos vale <span class="expresion">f(x) = C · a<sup>x</sup></span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">C y a</span><p>C es el valor del principio, en x = 0:
+        <span class="expresion">f(0) = C · a<sup>0</sup> = C</span>. a es el factor de cada paso: 2 si se duplica, 3 si se
+        triplica y ½ si se reduce a la mitad. Con a &gt; 1 es <strong>crecimiento</strong>; con 0 &lt; a &lt; 1,
+        <strong>decaimiento</strong>.</p></li>
+      <li><span class="worked-steps__label">Pasos largos</span><p>Si cada paso dura más de una unidad, el exponente cuenta
+        los pasos. Si algo se duplica cada 3 horas, en t horas caben <span class="fr"><span class="fr__n">t</span><span class="fr__d">3</span></span> pasos:
+        <span class="expresion">f(t) = C · 2<sup>t/3</sup></span>.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Primero la potencia y luego por C:
+        <span class="expresion">3 · 2<sup>4</sup> = 3 · 16 = 48</span>, no 6<sup>4</sup>.</p></li>
+    </ol>
+    <div class="fex-tabla-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si se duplica cada 3 horas, el exponente es t/3.</p>
+        <div class="tele-formulas fex-formulas-par">
+          <p><span class="tele-formulas__rotulo">Empieza en 100</span><span>f(t) = 100 · 2<sup>t/3</sup></span></p>
+        </div>
+      </div>
+      <p class="fex-tabla-intro" data-solo-lectura>Con t en horas, empieza en 100 y se duplica cada 3 horas:
+        <span class="expresion">f(t) = 100 · 2<sup>t/3</sup></span>.</p>
+      <div class="reference-table-wrap fex-tabla-wrap" role="region" aria-label="Lo que vale 100 por 2 a la t entre 3, de t = 0 a t = 12 horas" tabindex="0">
+        <table class="reference-table fex-tabla">
+          <caption class="visually-hidden">f(t) = 100 · 2 a la t entre 3: las horas, los pasos y lo que vale</caption>
+          <thead>
+            <tr><th scope="col" class="fex-expr">t</th><th scope="col" class="fex-expr">0</th><th scope="col" class="fex-expr">3</th><th scope="col" class="fex-expr">6</th><th scope="col" class="fex-expr">9</th><th scope="col" class="fex-expr">12</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" class="fex-expr">t/3</th><td class="fex-expr">0</td><td class="fex-expr">1</td><td class="fex-expr">2</td><td class="fex-expr">3</td><td class="fex-expr">4</td></tr>
+            <tr><th scope="row" class="fex-expr">f(t)</th><td class="fex-expr fex-acento">100</td><td class="fex-expr fex-acento">200</td><td class="fex-expr fex-acento">400</td><td class="fex-expr fex-acento">800</td><td class="fex-expr fex-acento">1,600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> un café recién servido se enfría rápido al
+      principio y cada vez más despacio. La diferencia entre su temperatura y la del cuarto se reduce a la mitad cada
+      tantos minutos: es una exponencial que decrece, como C · (½)<sup>x</sup>. Lo ves en
+      <a href="../fisica/calor-temperatura.html">Calor y temperatura</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, algo caliente se enfría cada vez más despacio.</p>
+        <div class="tele-formulas fex-formulas-par">
+          <p><span class="tele-formulas__rotulo">Decrece</span><span>C · (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Su diferencia con el cuarto se reduce a la mitad cada tantos minutos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEcuaciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEcuaciones">
+        <span class="lesson-section__kicker">Reglas</span> Ecuaciones exponenciales
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Iguala las bases; luego, los exponentes.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Misma base</p>
+          <p>2<sup>x</sup> = 32</p>
+          <p>2<sup>x</sup> = 2<sup>5</sup></p>
+          <p>x = 5</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Base 3</p>
+          <p>9<sup>x</sup> = 27</p>
+          <p>3<sup>2x</sup> = 3<sup>3</sup></p>
+          <p>2x = 3</p>
+          <p>x = 3/2</p>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Una <strong>ecuación exponencial</strong> tiene la x en el exponente. Si los
+      dos lados se escriben como potencias de la misma base, los exponentes tienen que ser iguales, y queda una ecuación
+      como las de <a href="./ecuaciones-primer-grado.html">Ecuaciones</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Misma base</span><p><span class="expresion">2<sup>x</sup> = 32</span>. Como
+        32 = 2<sup>5</sup>: <span class="expresion">2<sup>x</sup> = 2<sup>5</sup></span>, así que x = 5.</p></li>
+      <li><span class="worked-steps__label">Otra base</span><p><span class="expresion">9<sup>x</sup> = 27</span>. 9 y 27 son
+        potencias de 3: 9 = 3<sup>2</sup> y 27 = 3<sup>3</sup>. Queda
+        <span class="expresion">(3<sup>2</sup>)<sup>x</sup> = 3<sup>3</sup></span>, o sea
+        <span class="expresion">3<sup>2x</sup> = 3<sup>3</sup></span>: 2x = 3 y
+        <span class="expresion">x = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Fracciones</span><p><span class="expresion">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> = 8</span>.
+        Una fracción es una potencia con exponente negativo: ½ = 2<sup>−1</sup>, así que
+        <span class="expresion">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> = 2<sup>−x</sup></span>. Con 8 = 2<sup>3</sup>: −x = 3 y
+        x = −3.</p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p>Sustituye la x: <span class="expresion">9<sup>3/2</sup> =
+        (√9)<sup>3</sup> = 3<sup>3</sup> = 27</span>. Sí cumple.</p></li>
+      <li><span class="worked-steps__label">Sin base común</span><p>Si las bases no se pueden igualar, como en
+        <span class="expresion">2<sup>x</sup> = 5</span>, hacen falta los logaritmos. Son de la semana 15.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una fracción es una potencia con exponente negativo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Base 2</p>
+            <p>(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>x</sup> = 8</p>
+            <p>2<sup>−x</sup> = 2<sup>3</sup></p>
+            <p>−x = 3</p>
+            <p>x = −3</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Sin bases iguales, hacen falta logaritmos: semana 15.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoFex" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFex">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El exponente no multiplica a la base.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2<sup>3</sup> = 2 · 3 = 6</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2<sup>3</sup> = 2 · 2 · 2 = 8</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El exponente cuenta cuántas veces va la base.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">No es por</span><p><span class="expresion">2<sup>3</sup></span> no es 2 · 3:
+        es <span class="expresion">2 · 2 · 2 = 8</span>. El exponente cuenta cuántas veces se multiplica la base.</p></li>
+      <li><span class="worked-steps__label">El menos</span><p><span class="expresion">2<sup>−3</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2<sup>3</sup></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span></span>,
+        no −8: el menos del exponente manda la potencia abajo; no hace negativo el resultado.</p></li>
+      <li><span class="worked-steps__label">Nunca 0</span><p>a<sup>x</sup> nunca es cero ni negativa:
+        <span class="expresion">2<sup>x</sup> = 0</span> y <span class="expresion">2<sup>x</sup> = −4</span> no tienen
+        solución.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>En C · a<sup>x</sup>, primero la potencia y luego por C:
+        <span class="expresion">3 · 2<sup>4</sup> = 3 · 16 = 48</span>, no <span class="expresion">6<sup>4</sup> = 1,296</span>.</p></li>
+      <li><span class="worked-steps__label">Duplicar</span><p>Duplicar no es sumar 2: de 100 siguen 200, 400, 800…, no
+        102, 104, 106…</p></li>
+      <li><span class="worked-steps__label">(0, 1)</span><p>Todas las a<sup>x</sup> pasan por (0, 1), no por el origen:
+        <span class="expresion">2<sup>0</sup> = 1</span>, no 0.</p></li>
+    </ol>
+    <div class="fex-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El menos del exponente no hace negativo el resultado.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2<sup>−3</sup> = −8</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2<sup>−3</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2<sup>3</sup></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">El menos manda la potencia abajo.</p>
+      </div>
+    </div>
+    <div class="fex-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">a<sup>x</sup> nunca es cero ni negativa.</p>
+        <div class="tele-formulas fex-formulas-par">
+          <p><span class="tele-formulas__rotulo">Sin solución</span><span>2<sup>x</sup> = 0</span></p>
+          <p><span class="tele-formulas__rotulo">Sin solución</span><span>2<sup>x</sup> = −4</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fex-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero la potencia, luego por C.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">3 · 2<sup>4</sup> = 6<sup>4</sup></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">3 · 2<sup>4</sup> = 3 · 16 = 48</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fex-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Duplicar no es sumar 2.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">100, 102, 104, 106</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">100, 200, 400, 800</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fex-trampa" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Todas pasan por (0, 1), no por el origen.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2<sup>0</sup> = 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2<sup>0</sup> = 1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFex" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFex">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: con C · a<sup>x</sup> y las leyes de los exponentes.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un cultivo empieza con 500 bacterias, y la cantidad se
+          triplica cada hora. ¿Cuántas hay a las 3 horas? ¿A las cuántas horas llega a 40,500?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>f(3) = 13,500 bacterias</p>
+          <p>t = 4 horas</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La fórmula</span><p>Empieza en C = 500 y se multiplica por 3 cada hora:
+            <span class="expresion">f(t) = 500 · 3<sup>t</sup></span>, con t en horas.</p></li>
+          <li><span class="worked-steps__label">A las 3 horas</span><p>Primero la potencia y luego por 500:
+            <span class="expresion">f(3) = 500 · 3<sup>3</sup> = 500 · 27 = 13,500</span>.</p></li>
+          <li><span class="worked-steps__label">La ecuación</span><p><span class="expresion">500 · 3<sup>t</sup> = 40,500</span>.
+            Primero divide entre 500: <span class="expresion">3<sup>t</sup> = 81</span>.</p></li>
+          <li><span class="worked-steps__label">Igualar bases</span><p>81 = 3<sup>4</sup>, así que
+            <span class="expresion">3<sup>t</sup> = 3<sup>4</sup></span> y t = 4. <strong>A las 3 horas hay 13,500
+            bacterias, y a las 4 horas llega a 40,500.</strong></p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">f(4) = 500 · 3<sup>4</sup> =
+            500 · 81 = 40,500</span>. Sí cumple.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una dosis de 400&nbsp;mg de un medicamento se reduce a la
+          mitad en la sangre cada 6 horas. ¿Cuánto queda a las 18 horas?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>f(18) = 50&nbsp;mg</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La fórmula</span><p>Empieza en 400 y cada 6 horas se multiplica por ½:
+            <span class="expresion">f(t) = 400 · (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>t/6</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Los pasos</span><p>En 18 horas caben 18 ÷ 6 = 3 pasos de 6 horas: el
+            exponente es 3.</p></li>
+          <li><span class="worked-steps__label">La cuenta</span><p><span class="expresion">f(18) = 400 · (<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>3</sup>
+            = 400 · <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span> = 50</span>. <strong>A las 18 horas quedan 50&nbsp;mg.</strong></p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Paso a paso: 400&nbsp;mg al principio, 200 a las 6 horas,
+            100 a las 12 y 50 a las 18.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fex-evalua", "fex-grafica", "fex-ecuaciones", "fex-crecimiento"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-funciones-<wbr>exponenciales.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m5 0h1m1 0h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m4 0h1m1 0h2m1 0h2m4 0h1m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h3m4 0h2m5 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h1m6 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m3 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m5 0h1m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h4m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h2m1 0h2m2 0h2m1 0h2m1 0h5m3 0h5M4 13.5h3m2 0h1m2 0h2m1 0h2m1 0h2m1 0h4m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2M4 14.5h1m2 0h1m2 0h1m2 0h2m1 0h6m4 0h1m1 0h8m2 0h3M4 15.5h2m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m3 0h5m2 0h1m1 0h2m1 0h2m3 0h1M4 16.5h4m1 0h6m1 0h2m1 0h3m1 0h1m2 0h5m1 0h3m1 0h1m1 0h3M4 17.5h3m5 0h1m2 0h2m3 0h1m2 0h5m4 0h1m2 0h1M4 18.5h3m2 0h2m1 0h3m1 0h1m1 0h4m2 0h1m3 0h2m1 0h1m1 0h5m2 0h1M4 19.5h2m3 0h1m10 0h1m1 0h1m2 0h3m2 0h1m1 0h1m2 0h2M4 20.5h2m3 0h4m1 0h1m1 0h3m3 0h1m3 0h4m1 0h1m1 0h2m1 0h1m1 0h3M4 21.5h1m2 0h1m4 0h2m1 0h2m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m5 0h1M5 22.5h2m2 0h2m2 0h1m1 0h4m5 0h3m4 0h2m2 0h1m1 0h1m1 0h2M5 23.5h1m2 0h2m1 0h2m3 0h1m3 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2m5 0h1M6 24.5h3m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m4 0h5m1 0h3m1 0h3M4 25.5h2m1 0h3m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m1 0h1m4 0h1M4 26.5h1m1 0h7m2 0h3m1 0h1m1 0h1m2 0h2m2 0h1m1 0h2m1 0h5m1 0h2M5 27.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h4m2 0h4m1 0h7m3 0h1M5 28.5h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m1 0h2m3 0h2m1 0h3m2 0h1m2 0h4m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m3 0h3m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m2 0h1m1 0h1m1 0h1m2 0h1m4 0h1m2 0h1m1 0h3m1 0h1m5 0h2M4 32.5h1m4 0h2m1 0h1m2 0h1m1 0h1m1 0h3m4 0h1m1 0h9m1 0h2M12 33.5h1m2 0h1m1 0h2m1 0h1m2 0h5m3 0h2m3 0h2M4 34.5h7m3 0h1m3 0h3m1 0h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m5 0h3m2 0h1m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m3 0h3m2 0h1m3 0h1m2 0h8m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h4m2 0h3m2 0h3m1 0h1m1 0h2m2 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m5 0h1m8 0h4M4 39.5h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h2m2 0h1m2 0h3m2 0h1m3 0h1M4 40.5h7m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFex">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFex">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:funciones-exponenciales" data-modos='[
+      {"id":"evalua","nombre":"Evalúa","generadores":["fex-evalua"]},
+      {"id":"grafica","nombre":"La gráfica","generadores":["fex-grafica"]},
+      {"id":"ecuaciones","nombre":"Ecuaciones","generadores":["fex-ecuaciones"]},
+      {"id":"crecimiento","nombre":"Crecimiento","generadores":["fex-crecimiento"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fex-evalua","fex-grafica","fex-ecuaciones","fex-crecimiento"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-funciones-exponenciales.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/calor-temperatura.html">En física: el calor y la temperatura →</a>
+  </nav>
+</footer>
+</body>
+</html>

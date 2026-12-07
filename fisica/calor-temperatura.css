@@ -1,0 +1,336 @@
+/* Calor y temperatura · estilos propios de la lección: las dos escenas (el bloque de hierro que baja al
+   agua y las dos lamparillas), la figura de las tres escalas, las tablas y su letra en la tele. El molde
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada
+   forma declara los suyos. Un solo acento: el calor y la temperatura (las columnas y los bulbos de los
+   termómetros, las flechas, las llamas y las lecturas). El agua, el hierro, el vidrio y la mesa son
+   neutros. */
+
+.escena-calor,
+.calor-escalas {
+  --calor-agua: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+  --calor-metal: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  --calor-vidrio: var(--color-text-secondary);
+  --calor-gris: var(--color-text-meta);
+}
+
+/* ---------- Las escenas ---------- */
+.escena-calor {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.calor-mesa {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+}
+
+/* El agua: la de atrás del bloque, llena; la de enfrente, más tenue, para que el bloque se vea dentro. */
+.calor-agua { fill: var(--calor-agua); stroke: none; }
+.calor-agua--frente { fill-opacity: .55; }
+
+.calor-agua__superficie {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: 1.1;
+}
+
+.calor-vaso {
+  fill: none;
+  stroke: var(--calor-vidrio);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.calor-hilo {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: .8;
+}
+
+.calor-argolla {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: 1.1;
+}
+
+/* El hierro: un cubo con su orilla de luz arriba a la izquierda y su sombra abajo a la derecha. */
+.calor-metal { fill: var(--calor-metal); stroke: none; }
+
+.calor-metal__luz,
+.calor-metal__sombra,
+.calor-metal__brillo {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.calor-metal__luz { stroke: color-mix(in srgb, var(--color-bg-page) 55%, transparent); }
+.calor-metal__sombra { stroke: color-mix(in srgb, var(--color-text-primary) 35%, transparent); }
+.calor-metal__brillo { stroke: color-mix(in srgb, var(--color-bg-page) 40%, transparent); stroke-width: 1; }
+
+/* Las lamparillas de alcohol, el tripié y la rejilla. */
+.calor-lamparilla,
+.calor-lamparilla__cuello {
+  fill: color-mix(in srgb, var(--color-text-meta) 12%, transparent);
+  stroke: var(--calor-vidrio);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.calor-mecha {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.calor-tripie,
+.calor-rejilla {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.calor-rejilla { stroke-width: 2.2; }
+
+.calor-llama__fuera { fill: var(--color-accent); fill-opacity: .75; stroke: none; }
+.calor-llama__dentro { fill: var(--color-bg-page); fill-opacity: .7; stroke: none; }
+
+/* El calor que pasa: flechas en el acento, más largas mientras más calor pasa cada segundo. */
+.calor-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.calor-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+.calor-rotulo {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-style: italic;
+  stroke: none;
+}
+
+/* Los termómetros: tubo de vidrio, bulbo y columna en el acento. */
+.calor-termometro__tubo {
+  fill: var(--color-bg-page);
+  stroke: var(--calor-vidrio);
+  stroke-width: 1.1;
+}
+
+.calor-termometro__bulbo,
+.calor-termometro__columna { fill: var(--color-accent); stroke: none; }
+
+.calor-lectura {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+.calor-nombre,
+.calor-cuenta__rotulo,
+.calor-guia__texto,
+.calor-escalas__agua,
+.calor-escalas__nombre {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-style: italic;
+  stroke: none;
+}
+
+.calor-escala__raya {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: .8;
+}
+
+.calor-escala__texto {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-display);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+.calor-guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: .9;
+  stroke-dasharray: 2 3;
+}
+
+.calor-sub { font-size: .75em; }
+
+.calor-cuenta {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+/* Con movimiento reducido, el cuadro fijo sin transiciones. */
+.escena-calor[data-quieta] * { transition: none !important; }
+
+/* ---------- Las tres escalas ---------- */
+.calor-escalas {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.calor-escalas__guia {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .9;
+  stroke-dasharray: 2 3;
+}
+
+.calor-escalas__guia--lee { stroke: var(--color-accent); }
+
+.calor-escalas__raya {
+  fill: none;
+  stroke: var(--calor-gris);
+  stroke-width: .8;
+}
+
+.calor-escalas__dato {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+.calor-escalas__lee {
+  fill: var(--color-accent);
+  font-family: var(--font-family-display);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+/* Las guías pasan por detrás de los números: cada número lleva un borde del color del fondo. */
+.calor-escalas__dato,
+.calor-escalas__lee {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.calor-escalas-figura { margin-block: var(--space-6); }
+
+/* ---------- Las tablas ---------- */
+/* Tres columnas cortas: caben en un celular sin desplazarse. */
+.reference-table.calor-tabla { min-width: 0; }
+
+/* Los encabezados llevan unidades (g, cal, J): en mayúsculas cambiarían de significado. */
+.calor-tabla--ce thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.calor-tabla td { font-variant-numeric: tabular-nums; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.calor-bloque { margin-top: var(--space-7); }
+.calor-paso { margin-top: var(--space-5); }
+
+/* ---------- kg → g y cal → J con paréntesis, igual que en Conversiones y Energía mecánica ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
+   También en los pasos de la práctica, que escribe ejercicios-calor-temperatura.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-calor {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 38);
+}
+
+/* La figura de las escalas va en una columna «compacta», que mide lo que ella: se le da su alto y el
+   ancho sale del viewBox. */
+html[data-proyeccion] .es-proyectada .calor-escalas {
+  width: auto;
+  max-width: none;
+  height: calc(var(--u) * 34);
+}
+
+/* En una tele 4:3 (o un iPad) la letra de las fórmulas no se encoge al par del ancho: la figura baja a
+   23 u para no encimarse con «°F = 9/5 °C + 32». */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .calor-escalas { height: calc(var(--u) * 23); }
+}
+
+html[data-proyeccion] .es-proyectada .calor-escalas-figura { margin: 0; }
+
+/* En la tele, los letreros de las escenas y de la figura, los planteos de los ejemplos y las preguntas
+   del reto van con la letra de las cuentas (cifras sin adornos), como las piezas de la tele en
+   leccion.css. Ninguna escena mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .calor-lectura,
+html[data-proyeccion] .es-proyectada .calor-nombre,
+html[data-proyeccion] .es-proyectada .calor-cuenta,
+html[data-proyeccion] .es-proyectada .calor-cuenta__rotulo,
+html[data-proyeccion] .es-proyectada .calor-rotulo,
+html[data-proyeccion] .es-proyectada .calor-guia__texto,
+html[data-proyeccion] .es-proyectada .calor-escala__texto,
+html[data-proyeccion] .es-proyectada .calor-escalas text,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Los paréntesis de las conversiones son anchos: a 3.2 u caben también en una tele 4:3 (1024 × 768). */
+html[data-proyeccion] .calor-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Calor y temperatura · Física · Tercial</title>
+<meta name="description" content="La temperatura dice qué tan caliente está algo; el calor es la energía que pasa del cuerpo caliente al frío. Las escalas °C, °F y K, el calor específico, Q = m · Ce · (Tf − Ti), y el equilibrio. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-calor-temperatura">
+<meta name="tercial:resource-title" content="Calor y temperatura">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="calor-temperatura">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./calor-temperatura.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-calor-temperatura.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-calor-temperatura.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 14 · Física</p>
+    <h1 class="hero__title">Calor y <em>temperatura</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Qué tan caliente está algo y la energía que pasa de un cuerpo a otro. Aquí ves la
+      diferencia entre calor y temperatura, las escalas, el calor específico y el equilibrio.</span><span data-solo-proyeccion>Calor y temperatura, las escalas, el calor específico y el equilibrio.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 4 del temario: termodinámica</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/funciones-exponenciales.html">En matemáticas: las funciones exponenciales</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCalor" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCalor">
+        <span class="lesson-section__kicker">Idea central</span> Calor no es temperatura
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La temperatura dice qué tan caliente está; el calor es energía que pasa.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Temperatura</span><span>T: °C, °F o K</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Calor</span><span>Q: cal o J</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Va del caliente al frío.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Qué tan caliente y <em>cuánta energía pasa</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>La hoja de Física 8 las distingue así. La <strong>temperatura</strong> indica qué tan caliente o frío está un
+          cuerpo: es el valor de la energía cinética media de sus moléculas, o sea, qué tan rápido se mueven en promedio. Se
+          mide con un termómetro, en grados Celsius (°C), en grados Fahrenheit (°F) o en kelvin (K).</p>
+        <p>El <strong>calor</strong> es energía que pasa del cuerpo que está a mayor temperatura al que está a menor, hasta
+          que los dos quedan a la misma: el <strong>equilibrio</strong>. Por sí solo nunca pasa al revés, del frío al
+          caliente. Como es energía, se mide en joules, J, o en calorías, cal.</p>
+        <p>El calor no se guarda: lo que tiene un cuerpo es energía, y el calor es la que pasa de uno a otro. Ya lo viste en
+          <a href="./energia-mecanica.html">Energía mecánica</a>: con fricción, la energía mecánica del columpio se vuelve
+          calor.</p>
+        <p>En esta lección, <strong>T</strong> es la temperatura, con subíndices: T<sub>i</sub>, la inicial;
+          T<sub>f</sub>, la final, y T<sub>e</sub>, la de equilibrio. En <a href="./trabajo-mecanico.html">Trabajo
+          mecánico</a>, T era el trabajo; aquí no.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="calor-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Más temperatura no es más calor.</strong> Una taza con
+        200&nbsp;g de café a 90&nbsp;°C y una alberca inflable con 1,000&nbsp;kg de agua tibia, a 27&nbsp;°C, se enfrían en
+        la noche hasta 20&nbsp;°C. Cada gramo de agua cede 1&nbsp;cal por cada grado que baja, y el café es casi pura agua.
+        La taza: 200&nbsp;g que bajan 70&nbsp;°C ceden <span class="expresion">200 × 70 = 14,000&nbsp;cal</span>. La
+        alberca: 1,000,000&nbsp;g que bajan 7&nbsp;°C ceden <span class="expresion">1,000,000 × 7 = 7,000,000&nbsp;cal</span>,
+        500 veces más, aunque está más fría. La temperatura no depende de cuánta agua hay; el calor que cede, sí.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Más temperatura no es más calor.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Taza</p>
+            <p>200&nbsp;g</p>
+            <p>de 90 a 20&nbsp;°C</p>
+            <p>200 × 70</p>
+            <p>= 14,000&nbsp;cal</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Alberca</p>
+            <p>1,000,000&nbsp;g</p>
+            <p>de 27 a 20&nbsp;°C</p>
+            <p>1,000,000 × 7</p>
+            <p>= 7,000,000&nbsp;cal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>Cómo viaja el calor.</strong> La hoja de Física 8 trae tres formas:</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">Conducción</span><p>Por choques entre las moléculas de un sólido, de una a
+            la siguiente. Una cuchara metida en el café se calienta hasta el mango. En el vacío no hay conducción.</p></li>
+          <li><span class="worked-steps__label">Convección</span><p>Un líquido o un gas se mueve y se lleva el calor. En una
+            olla al fuego, el agua de abajo se calienta y sube, y la de arriba, más fría, baja.</p></li>
+          <li><span class="worked-steps__label">Radiación</span><p>Por ondas electromagnéticas, como la luz. Así llega el
+            calor del Sol, aun a través del vacío, o el de una fogata a tu cara.</p></li>
+        </ol>
+        <p class="editorial-note"><strong>La dilatación.</strong> Casi todos los cuerpos crecen un poco al calentarse y se
+          encogen al enfriarse: se dilatan y se contraen.</p>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El calor viaja de tres maneras.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Conducción</span><span>una cuchara en el café</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Convección</span><span>el agua de una olla</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Radiación</span><span>el Sol o una fogata</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Al calentarse, casi todo se dilata.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaCalor" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCalor">
+        <span class="lesson-section__kicker">Observa</span> Hasta la misma temperatura
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un bloque de hierro de 500&nbsp;g sale del agua hirviendo, a 100&nbsp;°C, y
+      baja a un vaso con 550&nbsp;g de agua a 23&nbsp;°C. Cada uno tiene su termómetro. Las flechas son el calor que pasa
+      del hierro al agua: entre más diferencia de temperatura, más largas.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-calor" data-escena-fisica="equilibrio" viewBox="0 0 440 300" role="img" aria-labelledby="equilibrioTitulo">
+        <title id="equilibrioTitulo">Un bloque de hierro a 100 grados baja colgado de un hilo a un vaso de precipitados con
+          agua a 23 grados y se queda en el fondo; el agua lo cubre. Unas flechas salen del bloque hacia el agua y se acortan
+          hasta desaparecer. Dos termómetros: el del hierro baja de 100 a 30 grados y el del agua sube de 23 a 30. El hierro
+          cede 3,850 calorías y el agua gana 3,850 calorías.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El hierro cede 3,850&nbsp;cal y el agua gana 3,850&nbsp;cal: los dos quedan a 30&nbsp;°C.</strong><span data-solo-lectura>
+        En cada momento, lo que cede uno es lo que gana el otro. El hierro baja 70&nbsp;°C y el agua sube sólo 7&nbsp;°C:
+        ninguno pasa de 30&nbsp;°C.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="calor-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, 100&nbsp;g de agua en un vaso y 100&nbsp;g de hierro, los dos a
+        20&nbsp;°C, sobre dos lamparillas iguales. Supón que las dos llamas les dan el mismo calor cada segundo.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-calor" data-escena-fisica="mismo-calor" viewBox="0 0 440 300" role="img" aria-labelledby="mismoCalorTitulo">
+          <title id="mismoCalorTitulo">Dos lamparillas de alcohol iguales: una calienta un vaso con 100 gramos de agua y la
+            otra un cubito de hierro de 100 gramos, los dos a 20 grados. Cada uno recibe el mismo calor, hasta 1,100 calorías.
+            El termómetro del agua sube a 31 grados y el del hierro a 120.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con el mismo calor, 1,100&nbsp;cal, el agua sube 11&nbsp;°C y el hierro, 100&nbsp;°C.</strong><span data-solo-lectura>
+          El hierro se calienta unas 9 veces más rápido. Lo dice su calor específico, que verás abajo: el del hierro es
+          0.11 y el del agua, 1, y <span class="expresion">1 ÷ 0.11 ≈ 9</span>. El agua tarda mucho en calentarse.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEscalas" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEscalas">
+        <span class="lesson-section__kicker">Reglas</span> Las escalas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Tres escalas, con el agua de referencia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Kelvin</span><span>K = °C + 273</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Fahrenheit</span><span>°F = <span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span>&nbsp;°C + 32</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Los kelvin van sin °.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Cada escala le pone sus números a dos temperaturas del agua: cuando se congela y cuando
+        hierve. Así viene en la tabla de la hoja de Física 8:</p>
+      <div class="reference-table-wrap" role="region" aria-label="Las tres escalas y el agua" tabindex="0">
+        <table class="reference-table calor-tabla">
+          <caption class="visually-hidden">Dónde se congela y dónde hierve el agua en cada escala</caption>
+          <thead>
+            <tr><th scope="col">Escala</th><th scope="col">Se congela el agua</th><th scope="col">Hierve el agua</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Celsius</th><td>0&nbsp;°C</td><td>100&nbsp;°C</td></tr>
+            <tr><th scope="row">Fahrenheit</th><td>32&nbsp;°F</td><td>212&nbsp;°F</td></tr>
+            <tr><th scope="row">Kelvin</th><td>273&nbsp;K</td><td>373&nbsp;K</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <figure class="leccion-figura calor-escalas-figura" data-lado="figura">
+      <svg class="calor-escalas" viewBox="0 0 350 250" role="img" aria-labelledby="escalasTitulo"><title id="escalasTitulo">Tres termómetros, uno por escala, a escala: el agua se congela a 0 grados Celsius, 32 grados Fahrenheit y 273 kelvin, y hierve a 100 grados Celsius, 212 grados Fahrenheit y 373 kelvin. Los tres marcan la misma temperatura: 30 grados Celsius, 86 grados Fahrenheit y 303 kelvin.</title><path class="calor-escalas__guia" d="M8,46H340M8,196H340"/><path class="calor-escalas__guia calor-escalas__guia--lee" d="M8,151H340"/><text class="calor-escalas__agua" x="8" y="40">hierve el agua</text><text class="calor-escalas__agua" x="8" y="190">se congela</text><rect class="calor-termometro__tubo" x="106.5" y="28" width="11" height="190" rx="5.5"/><circle class="calor-termometro__tubo" cx="112" cy="218" r="9.5"/><circle class="calor-termometro__bulbo" cx="112" cy="218" r="6.5"/><rect class="calor-termometro__columna" x="110" y="151" width="4" height="67"/><path class="calor-escalas__raya" d="M106,196h-6M106,181h-4M106,166h-4M106,151h-4M106,136h-4M106,121h-6M106,106h-4M106,91h-4M106,76h-4M106,61h-4M106,46h-6"/><text class="calor-escalas__dato" x="122" y="200">0 °C</text><text class="calor-escalas__dato" x="122" y="50">100 °C</text><text class="calor-escalas__lee" x="122" y="155">30 °C</text><text class="calor-escalas__nombre" x="112" y="248" text-anchor="middle">Celsius</text><rect class="calor-termometro__tubo" x="196.5" y="28" width="11" height="190" rx="5.5"/><circle class="calor-termometro__tubo" cx="202" cy="218" r="9.5"/><circle class="calor-termometro__bulbo" cx="202" cy="218" r="6.5"/><rect class="calor-termometro__columna" x="200" y="151" width="4" height="67"/><path class="calor-escalas__raya" d="M196,189.33h-4M196,181h-4M196,172.67h-4M196,164.33h-4M196,156h-4M196,147.67h-4M196,139.33h-4M196,131h-4M196,122.67h-4M196,114.33h-4M196,106h-4M196,97.67h-4M196,89.33h-4M196,81h-4M196,72.67h-4M196,64.33h-4M196,56h-4M196,47.67h-4M196,196h-6M196,46h-6"/><text class="calor-escalas__dato" x="212" y="200">32 °F</text><text class="calor-escalas__dato" x="212" y="50">212 °F</text><text class="calor-escalas__lee" x="212" y="155">86 °F</text><text class="calor-escalas__nombre" x="202" y="248" text-anchor="middle">Fahrenheit</text><rect class="calor-termometro__tubo" x="286.5" y="28" width="11" height="190" rx="5.5"/><circle class="calor-termometro__tubo" cx="292" cy="218" r="9.5"/><circle class="calor-termometro__bulbo" cx="292" cy="218" r="6.5"/><rect class="calor-termometro__columna" x="290" y="151" width="4" height="67"/><path class="calor-escalas__raya" d="M286,196h-6M286,181h-4M286,166h-4M286,151h-4M286,136h-4M286,121h-6M286,106h-4M286,91h-4M286,76h-4M286,61h-4M286,46h-6"/><text class="calor-escalas__dato" x="302" y="200">273 K</text><text class="calor-escalas__dato" x="302" y="50">373 K</text><text class="calor-escalas__lee" x="302" y="155">303 K</text><text class="calor-escalas__nombre" x="292" y="248" text-anchor="middle">Kelvin</text></svg>
+    </figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Kelvin</span><p><span class="expresion">K = °C + 273</span>: los kelvin empiezan
+        273 más arriba, y un kelvin mide lo mismo que un grado Celsius. 30&nbsp;°C son
+        <span class="expresion">30 + 273 = 303&nbsp;K</span>; 253&nbsp;K son <span class="expresion">253 − 273 = −20&nbsp;°C</span>,
+        como en un congelador. Los kelvin se escriben sin °: 303&nbsp;K, no 303&nbsp;°K.</p></li>
+      <li><span class="worked-steps__label">Fahrenheit</span><p>De 0&nbsp;°C a 100&nbsp;°C hay 100 grados; de 32&nbsp;°F a
+        212&nbsp;°F hay 180. Cada grado Celsius son <span class="expresion"><span class="fr"><span class="fr__n">180</span><span class="fr__d">100</span></span> = <span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span> = 1.8&nbsp;°F</span>,
+        y el 0&nbsp;°C está en 32&nbsp;°F: <span class="expresion">°F = <span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span>&nbsp;°C + 32</span>.
+        Es una recta, como en <a href="../matematicas/funciones.html">Funciones</a>: pendiente
+        <span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span> y ordenada al origen 32. 30&nbsp;°C son
+        <span class="expresion"><span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span> × 30 + 32 = 54 + 32 = 86&nbsp;°F</span>.</p></li>
+      <li><span class="worked-steps__label">Al revés</span><p><span class="expresion">°C = <span class="fr"><span class="fr__n">5</span><span class="fr__d">9</span></span> (°F − 32)</span>:
+        primero se resta 32 y luego se multiplica. 104&nbsp;°F son
+        <span class="expresion"><span class="fr"><span class="fr__n">5</span><span class="fr__d">9</span></span> (104 − 32) = <span class="fr"><span class="fr__n">5</span><span class="fr__d">9</span></span> × 72 = 40&nbsp;°C</span>:
+        una fiebre alta.</p></li>
+      <li><span class="worked-steps__label">Un cambio</span><p>Si el agua pasa de 20&nbsp;°C a 30&nbsp;°C, sube 10&nbsp;°C,
+        que son 10&nbsp;K y 18&nbsp;°F. En un cambio no cuentan el + 273 ni el + 32: un cambio de 1&nbsp;°C es de 1&nbsp;K,
+        pero de 1.8&nbsp;°F.</p></li>
+    </ol>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del hielo al hervor hay 100&nbsp;°C o 180&nbsp;°F.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Fahrenheit</span><span>°F = <span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span>&nbsp;°C + 32</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Celsius</span><span>°C = <span class="fr"><span class="fr__n">5</span><span class="fr__d">9</span></span> (°F − 32)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Ejemplo</span><span><span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span> × 30 + 32 = 86&nbsp;°F</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un cambio de 1&nbsp;°C es 1&nbsp;K, pero 1.8&nbsp;°F.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Kelvin</span><span>sube 10&nbsp;°C</span><span class="tele-formulas__flecha">→</span><span>10&nbsp;K</span></p>
+          <p><span class="tele-formulas__rotulo">Fahrenheit</span><span>sube 10&nbsp;°C</span><span class="tele-formulas__flecha">→</span><span>18&nbsp;°F</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sin el 273 ni el 32.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEspecifico" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEspecifico">
+        <span class="lesson-section__kicker">Reglas</span> El calor específico
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El calor depende de la masa, la sustancia y el cambio de temperatura.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Calor</span><span>Q = m · C<sub>e</sub> · (T<sub>f</sub> − T<sub>i</sub>)</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">m en gramos; C<sub>e</sub> de la tabla.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>caloría</strong> es el calor que sube 1&nbsp;°C a un gramo de agua, y
+        <span class="expresion">1&nbsp;cal = 4.18&nbsp;J</span>. El <strong>calor específico</strong>, C<sub>e</sub>, es el
+        calor que necesita un gramo de una sustancia para subir 1&nbsp;°C: el del agua es 1&nbsp;cal/(g·°C). Para que
+        m gramos pasen de T<sub>i</sub> a T<sub>f</sub> hace falta
+        <span class="expresion">Q = m · C<sub>e</sub> · (T<sub>f</sub> − T<sub>i</sub>)</span>, con la masa en gramos,
+        porque la tabla es por gramo, y C<sub>e</sub> de la tabla de la hoja de Física 8.</p>
+    </div>
+    <div class="calor-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El agua tiene el C<sub>e</sub> más grande: tarda en calentarse.</p>
+      </div>
+      <div class="reference-table-wrap" role="region" aria-label="Calores específicos" tabindex="0">
+        <table class="reference-table calor-tabla calor-tabla--ce">
+          <caption class="visually-hidden">Los calores específicos de la hoja de Física 8, en calorías y en joules por gramo y por grado Celsius</caption>
+          <thead>
+            <tr><th scope="col">Sustancia</th><th scope="col">C<sub>e</sub> en cal/(g·°C)</th><th scope="col">C<sub>e</sub> en J/(g·°C)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Agua</th><td>1.0</td><td>4.182</td></tr>
+            <tr data-solo-lectura><th scope="row">Aire seco</th><td>0.241</td><td>1.009</td></tr>
+            <tr><th scope="row">Aluminio</th><td>0.214</td><td>0.896</td></tr>
+            <tr data-solo-lectura><th scope="row">Bronce</th><td>0.092</td><td>0.385</td></tr>
+            <tr><th scope="row">Cobre</th><td>0.092</td><td>0.385</td></tr>
+            <tr data-solo-lectura><th scope="row">Concreto</th><td>0.22</td><td>0.92</td></tr>
+            <tr><th scope="row">Hielo (a 0&nbsp;°C)</th><td>0.5</td><td>2.09</td></tr>
+            <tr><th scope="row">Hierro</th><td>0.11</td><td>0.46</td></tr>
+            <tr><th scope="row">Plomo</th><td>0.031</td><td>0.13</td></tr>
+            <tr><th scope="row">Vidrio</th><td>0.186</td><td>0.779</td></tr>
+            <tr data-solo-lectura><th scope="row">Zinc</th><td>0.093</td><td>0.389</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>El agua tarda en calentarse.</strong> Su C<sub>e</sub> es el más
+        grande de la tabla: para subir lo mismo, necesita más calor que cualquier otra sustancia, como en la escena. Por eso
+        la arena de la playa quema a mediodía y el mar sigue fresco.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Con números</span><p>Un molde de aluminio de 300&nbsp;g se calienta de
+        20&nbsp;°C a 70&nbsp;°C:
+        <span class="expresion">Q = 300 × 0.214 × (70 − 20) = 3,210&nbsp;cal</span>.</p></li>
+      <li><span class="worked-steps__label">El signo</span><p>Primero T<sub>f</sub> y luego T<sub>i</sub>. Si Q sale
+        positivo, el cuerpo gana calor; si sale negativo, lo cede. Un vaso de vidrio de 200&nbsp;g se enfría de 80&nbsp;°C a
+        30&nbsp;°C: <span class="expresion">Q = 200 × 0.186 × (30 − 80) = −1,860&nbsp;cal</span>.
+        Cede 1,860&nbsp;cal.</p></li>
+      <li><span class="worked-steps__label">Al revés</span><p>Como en <a href="./despejes.html">Despejes</a>:
+        <span class="expresion">m = <span class="fr"><span class="fr__n">Q</span><span class="fr__d">C<sub>e</sub> (T<sub>f</sub> − T<sub>i</sub>)</span></span></span> y
+        <span class="expresion">T<sub>f</sub> − T<sub>i</sub> = <span class="fr"><span class="fr__n">Q</span><span class="fr__d">m C<sub>e</sub></span></span></span>.
+        Si una olla de cobre recibe 920&nbsp;cal y sube de 20&nbsp;°C a 70&nbsp;°C, su masa es
+        <span class="expresion">m = <span class="fr"><span class="fr__n">920</span><span class="fr__d">0.092 × 50</span></span> = <span class="fr"><span class="fr__n">920</span><span class="fr__d">4.6</span></span> = 200&nbsp;g</span>.
+        Si 500&nbsp;g de agua a 15&nbsp;°C reciben 10,000&nbsp;cal, suben
+        <span class="expresion"><span class="fr"><span class="fr__n">10,000</span><span class="fr__d">500 × 1</span></span> = 20&nbsp;°C</span>:
+        llegan a <span class="expresion">15 + 20 = 35&nbsp;°C</span>.</p></li>
+    </ol>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Q negativo: el cuerpo cede calor.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>m = 200&nbsp;g</p>
+            <p>C<sub>e</sub> = 0.186</p>
+            <p>T<sub>i</sub> = 80&nbsp;°C</p>
+            <p>T<sub>f</sub> = 30&nbsp;°C</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>Q = 200 × 0.186 × (30 − 80)</p>
+            <p>Q = −1,860&nbsp;cal</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del despeje, la masa o el cambio de temperatura.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">Q</span><span class="fr__d">C<sub>e</sub> (T<sub>f</sub> − T<sub>i</sub>)</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Cambio</span><span>T<sub>f</sub> − T<sub>i</sub> = <span class="fr"><span class="fr__n">Q</span><span class="fr__d">m C<sub>e</sub></span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Despejes.</p>
+      </div>
+    </div>
+    <div class="calor-paso calor-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Con paréntesis, como en
+        <a href="./conversiones-unidades.html">Conversiones</a>. Los kg pasan a g:
+        <span class="expresion">2.5&nbsp;<span class="conv-u conv-u--tachada">kg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;g</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kg</span></span></span><span class="conv-par">)</span></span> = 2,500&nbsp;g</span>.
+        Las calorías pasan a joules:
+        <span class="expresion">500&nbsp;<span class="conv-u conv-u--tachada">cal</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">4.18&nbsp;J</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">cal</span></span></span><span class="conv-par">)</span></span> = 2,090&nbsp;J</span>.
+        Y si usas el C<sub>e</sub> en J/(g·°C) de la tabla, Q sale directo en joules.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte con un paréntesis.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Gramos</span><span>2.5&nbsp;<span class="conv-u conv-u--tachada">kg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;g</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kg</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>2,500&nbsp;g</span></p>
+          <p><span class="tele-formulas__rotulo">Joules</span><span>500&nbsp;<span class="conv-u conv-u--tachada">cal</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">4.18&nbsp;J</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">cal</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>2,090&nbsp;J</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Conversiones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEquilibrio" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEquilibrio">
+        <span class="lesson-section__kicker">Reglas</span> El equilibrio
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Lo que cede el caliente lo gana el frío.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Cede</span><span>m<sub>1</sub> C<sub>e1</sub> (T<sub>1</sub> − T<sub>e</sub>)</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Gana</span><span>m<sub>2</sub> C<sub>e2</sub> (T<sub>e</sub> − T<sub>2</sub>)</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Iguala</span><span>cede = gana</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Si dos cuerpos se tocan, el calor pasa del caliente, 1, a T<sub>1</sub>, al frío, 2, a
+        T<sub>2</sub>, hasta que llegan a una misma temperatura, la de equilibrio, T<sub>e</sub>. Nada se pierde: el calor
+        que cede uno es el que gana el otro. Cada uno se escribe positivo, la temperatura mayor menos la menor:
+        <span class="expresion">m<sub>1</sub> C<sub>e1</sub> (T<sub>1</sub> − T<sub>e</sub>) = m<sub>2</sub> C<sub>e2</sub> (T<sub>e</sub> − T<sub>2</sub>)</span>.
+        Luego se despeja T<sub>e</sub>, como en <a href="../matematicas/ecuaciones-primer-grado.html">Ecuaciones</a>. Como
+        uno se enfría y el otro se calienta, T<sub>e</sub> queda entre las dos.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La escena</span><p>El hierro cede
+          <span class="expresion">500 × 0.11 = 55&nbsp;cal</span> por cada grado que baja; el agua gana
+          <span class="expresion">550 × 1 = 550&nbsp;cal</span> por cada grado que sube:
+          <span class="expresion">55 (100 − T<sub>e</sub>) = 550 (T<sub>e</sub> − 23)</span>. Entre 55:
+          <span class="expresion">100 − T<sub>e</sub> = 10 (T<sub>e</sub> − 23) = 10T<sub>e</sub> − 230</span>, así que
+          <span class="expresion">330 = 11T<sub>e</sub></span> y <span class="expresion">T<sub>e</sub> = 30&nbsp;°C</span>.
+          Comprueba: el hierro cede <span class="expresion">55 × 70 = 3,850&nbsp;cal</span> y el agua gana
+          <span class="expresion">550 × 7 = 3,850&nbsp;cal</span>.</p></li>
+        <li><span class="worked-steps__label">Dos aguas</span><p>Si los dos son agua, el C<sub>e</sub> está de los dos lados
+          y se cancela. Con la misma masa, T<sub>e</sub> queda justo a la mitad; con más masa de un lado, más cerca de su
+          temperatura.</p></li>
+        <li><span class="worked-steps__label">La ley cero</span><p>Si A está en equilibrio con B, y B con C, entonces A y C
+          también lo están: si se tocan, no se pasan calor. Así funciona un termómetro: es B. Queda a la temperatura de lo que
+          mide.</p></li>
+      </ol>
+      <p class="editorial-note"><strong>En matemáticas.</strong> En la escena, el hierro se enfría rápido al principio y cada
+        vez más despacio: entre menos diferencia de temperatura, menos calor pasa cada segundo. Lo mismo le pasa a un café
+        recién servido, que se acerca poco a poco a la temperatura del cuarto: la diferencia se va reduciendo siempre en la
+        misma proporción. Esa forma de bajar es una función exponencial que decrece; la ves en
+        <a href="../matematicas/funciones-exponenciales.html">Funciones exponenciales</a>.</p>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Hierro: 55&nbsp;cal por grado; agua: 550.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Iguala</span><span>55 (100 − T<sub>e</sub>) = 550 (T<sub>e</sub> − 23)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Simplifica</span><span>100 − T<sub>e</sub> = 10T<sub>e</sub> − 230</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Despeja</span><span>T<sub>e</sub> = <span class="fr"><span class="fr__n">330</span><span class="fr__d">11</span></span> = 30&nbsp;°C</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si A está en equilibrio con B, y B con C, A y C también lo están.</p>
+        <p class="tele-idea__apoyo">Es la ley cero. Así funciona un termómetro: es B.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoCalor" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCalor">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La masa va en gramos.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">Q = 2 × 1 × 30 = 60&nbsp;cal</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">Q = 2,000 × 1 × 30 = 60,000&nbsp;cal</span></p>
+      </div>
+      <p class="tele-idea__apoyo">2&nbsp;kg de agua que suben 30&nbsp;°C.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Calor no es temperatura</span><p>La temperatura dice qué tan caliente está algo;
+        el calor es la energía que pasa. Algo muy caliente puede ceder poco calor si es poquito, como la taza junto a la
+        alberca.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Va <span class="expresion">T<sub>f</sub> − T<sub>i</sub></span>,
+        en ese orden: el final menos el inicial. El signo dice si gana o cede: de 80&nbsp;°C a 30&nbsp;°C,
+        <span class="expresion">30 − 80 = −50&nbsp;°C</span>, y Q sale negativo porque cede.</p></li>
+      <li><span class="worked-steps__label">La masa, en gramos</span><p>La tabla es por gramo. 2&nbsp;kg de agua que suben
+        30&nbsp;°C necesitan <span class="expresion">2,000 × 1 × 30 = 60,000&nbsp;cal</span>, no
+        <span class="expresion">2 × 1 × 30 = 60&nbsp;cal</span>. En Energía mecánica la masa iba en kg; aquí no.</p></li>
+      <li><span class="worked-steps__label">Los cambios</span><p>Un cambio de temperatura en °C es el mismo en K, pero no en
+        °F: si sube 10&nbsp;°C, sube 10&nbsp;K y 18&nbsp;°F, no <span class="expresion">10 × 1.8 + 32 = 50&nbsp;°F</span>.</p></li>
+      <li><span class="worked-steps__label">Los kelvin</span><p><span class="expresion">K = °C + 273</span>, no al revés, y
+        sin °: 30&nbsp;°C son 303&nbsp;K, no 303&nbsp;°K ni <span class="expresion">30 − 273</span>.</p></li>
+      <li><span class="worked-steps__label">Entre las dos</span><p>La temperatura de equilibrio queda entre las dos del
+        principio. Si te sale más alta que la del caliente o más baja que la del frío, hay un error en la cuenta.</p></li>
+      <li><span class="worked-steps__label">Sin mezclar unidades</span><p>El agua tiene
+        <span class="expresion">C<sub>e</sub> = 1&nbsp;cal/(g·°C)</span> y también
+        <span class="expresion">4.182&nbsp;J/(g·°C)</span>: es lo mismo en dos unidades. Con el primero, Q sale en cal; con
+        el segundo, en J.</p></li>
+    </ol>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero T<sub>f</sub>, luego T<sub>i</sub>.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">80 − 30 = 50&nbsp;°C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">30 − 80 = −50&nbsp;°C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se enfría de 80&nbsp;°C a 30&nbsp;°C: cede.</p>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un cambio, °C y K van igual; °F, no.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">10 × 1.8 + 32 = 50&nbsp;°F</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">10 × 1.8 = 18&nbsp;°F</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sube 10&nbsp;°C.</p>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">A los °C se les suma 273, y los kelvin van sin&nbsp;°.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">30 − 273 = −243&nbsp;°K</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">30 + 273 = 303&nbsp;K</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">T<sub>e</sub> queda entre las dos temperaturas.</p>
+        <p class="tele-idea__apoyo">Si sale fuera, hay un error en la cuenta.</p>
+      </div>
+    </div>
+    <div class="calor-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">No mezcles calorías y joules.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Agua, en cal</span><span>C<sub>e</sub> = 1&nbsp;cal/(g·°C)</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Agua, en J</span><span>C<sub>e</sub> = 4.182&nbsp;J/(g·°C)</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Q sale en cal o en J.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCalor" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCalor">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: m,
+        C<sub>e</sub>, T<sub>i</sub>, T<sub>f</sub> o Q. Marca el que te piden.</span><span data-solo-proyeccion>Cada dato
+        con su nombre.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>La masa en gramos. Q sale en cal si
+        C<sub>e</sub> está en cal/(g·°C), y en J si está en J/(g·°C).</span><span data-solo-proyeccion>Masa en gramos;
+        cal o J.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>Q = m · C<sub>e</sub> ·
+        (T<sub>f</sub> − T<sub>i</sub>) o, si dos cuerpos se tocan, cede = gana.</span><span data-solo-proyeccion>Q = m ·
+        C<sub>e</sub> · (T<sub>f</sub> − T<sub>i</sub>) o cede = gana.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">En una olla calientas 2&nbsp;kg de agua de la llave, de
+          20&nbsp;°C a 70&nbsp;°C. ¿Cuánto calor recibe el agua, en calorías y en joules?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Q = 100,000&nbsp;cal</p>
+          <p>Q = 418,000&nbsp;J</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 2&nbsp;kg</span>,
+            <span class="expresion">C<sub>e</sub> = 1&nbsp;cal/(g·°C)</span>, porque es agua,
+            <span class="expresion">T<sub>i</sub> = 20&nbsp;°C</span> y <span class="expresion">T<sub>f</sub> = 70&nbsp;°C</span>.
+            Buscas Q.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p>La masa, en gramos, con un paréntesis:
+            <span class="expresion">2&nbsp;<span class="conv-u conv-u--tachada">kg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;g</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kg</span></span></span><span class="conv-par">)</span></span> = 2,000&nbsp;g</span>.</p></li>
+          <li><span class="worked-steps__label">Calor</span><p>
+            <span class="expresion">Q = 2,000 × 1 × (70 − 20) = 2,000 × 50 = 100,000&nbsp;cal</span>. Es positivo: el agua
+            gana calor.</p></li>
+          <li><span class="worked-steps__label">En joules</span><p>
+            <span class="expresion">100,000&nbsp;<span class="conv-u conv-u--tachada">cal</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">4.18&nbsp;J</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">cal</span></span></span><span class="conv-par">)</span></span> = 418,000&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">T<sub>f</sub> − T<sub>i</sub> = <span class="fr"><span class="fr__n">100,000</span><span class="fr__d">2,000 × 1</span></span> = 50&nbsp;°C</span>,
+            y <span class="expresion">20 + 50 = 70&nbsp;°C</span>. <strong>Recibe 100,000&nbsp;cal, que son
+            418,000&nbsp;J.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Para el baño de un bebé, mezclas 6&nbsp;kg de agua caliente, a
+          60&nbsp;°C, con 9&nbsp;kg de agua fría, a 20&nbsp;°C. ¿A qué temperatura queda el agua?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>6 (60 − T<sub>e</sub>) = 9 (T<sub>e</sub> − 20)</p>
+          <p>T<sub>e</sub> = 36&nbsp;°C</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>La caliente: <span class="expresion">m<sub>1</sub> = 6&nbsp;kg = 6,000&nbsp;g</span>
+            y <span class="expresion">T<sub>1</sub> = 60&nbsp;°C</span>. La fría:
+            <span class="expresion">m<sub>2</sub> = 9&nbsp;kg = 9,000&nbsp;g</span> y
+            <span class="expresion">T<sub>2</sub> = 20&nbsp;°C</span>. Las dos son agua:
+            <span class="expresion">C<sub>e</sub> = 1&nbsp;cal/(g·°C)</span>. Buscas T<sub>e</sub>.</p></li>
+          <li><span class="worked-steps__label">Cede = gana</span><p>
+            <span class="expresion">6,000 × 1 × (60 − T<sub>e</sub>) = 9,000 × 1 × (T<sub>e</sub> − 20)</span>. Entre 1,000:
+            <span class="expresion">6 (60 − T<sub>e</sub>) = 9 (T<sub>e</sub> − 20)</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">360 − 6T<sub>e</sub> = 9T<sub>e</sub> − 180</span>, así que
+            <span class="expresion">540 = 15T<sub>e</sub></span> y
+            <span class="expresion">T<sub>e</sub> = <span class="fr"><span class="fr__n">540</span><span class="fr__d">15</span></span> = 36&nbsp;°C</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>La caliente cede
+            <span class="expresion">6,000 × (60 − 36) = 144,000&nbsp;cal</span> y la fría gana
+            <span class="expresion">9,000 × (36 − 20) = 144,000&nbsp;cal</span>. Y 36&nbsp;°C queda entre 20&nbsp;°C y
+            60&nbsp;°C. <strong>El agua queda a 36&nbsp;°C, buena para el baño.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["calor-escalas", "calor-especifico", "calor-equilibrio", "calor-escalas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-calor-temperatura.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h1m2 0h2m2 0h1m2 0h4m1 0h3m2 0h7M4 5.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h2m2 0h2m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h2m3 0h1m2 0h2m1 0h1m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h1m1 0h2m3 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h4m1 0h2m2 0h3m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h2m1 0h1m4 0h2m1 0h1m1 0h5m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h4m3 0h1m2 0h5m1 0h2M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h2m8 0h5m1 0h1m1 0h1m4 0h1m2 0h1M4 13.5h4m3 0h1m1 0h1m1 0h3m1 0h1m3 0h2m3 0h2m2 0h3m3 0h1m1 0h1M4 14.5h1m1 0h1m3 0h2m5 0h2m2 0h1m1 0h3m3 0h1m3 0h5m1 0h2M5 15.5h3m4 0h5m2 0h1m1 0h2m1 0h9m1 0h1m1 0h1m2 0h1M4 16.5h2m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h3m2 0h2m1 0h1m1 0h2m2 0h1m1 0h2M5 17.5h1m1 0h1m1 0h1m2 0h1m4 0h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h3m4 0h2M4 18.5h3m1 0h1m1 0h1m5 0h1m5 0h1m2 0h1m2 0h1m3 0h1m1 0h2m2 0h1m1 0h1M4 19.5h5m2 0h4m2 0h1m2 0h4m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h2M5 20.5h1m2 0h4m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h2M4 21.5h1m1 0h3m2 0h3m2 0h1m1 0h6m1 0h2m1 0h1m1 0h1m2 0h3m4 0h1M5 22.5h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m7 0h1m1 0h1m1 0h1m2 0h2m1 0h3M4 23.5h4m3 0h2m1 0h2m1 0h2m1 0h4m1 0h1m1 0h4m4 0h1m3 0h1M4 24.5h2m1 0h1m2 0h1m1 0h5m1 0h4m2 0h2m2 0h2m3 0h2M4 25.5h1m2 0h1m3 0h2m1 0h1m1 0h2m4 0h1m1 0h2m3 0h2m1 0h4m1 0h1m1 0h2M4 26.5h1m1 0h1m3 0h1m1 0h1m3 0h3m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h3M4 27.5h2m1 0h2m3 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h2m3 0h1m2 0h1M4 28.5h1m3 0h1m1 0h1m2 0h1m1 0h2m6 0h3m3 0h1m3 0h2m2 0h1m1 0h2M5 29.5h1m1 0h1m3 0h2m6 0h1m1 0h1m1 0h3m2 0h2m2 0h3m2 0h1m1 0h2M4 30.5h1m1 0h1m1 0h7m1 0h2m5 0h2m8 0h1m1 0h6M5 31.5h3m1 0h1m1 0h4m4 0h1m1 0h1m2 0h4m1 0h1m2 0h2m5 0h1M4 32.5h1m1 0h2m1 0h4m3 0h1m4 0h1m1 0h3m2 0h2m1 0h7M12 33.5h2m1 0h3m2 0h3m1 0h3m1 0h2m1 0h2m3 0h2m1 0h2M4 34.5h7m2 0h1m1 0h2m5 0h1m8 0h2m1 0h1m1 0h2m1 0h2M4 35.5h1m5 0h1m2 0h1m1 0h1m2 0h5m2 0h1m1 0h4m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h2m2 0h2m2 0h6m2 0h1M4 37.5h1m1 0h3m1 0h1m3 0h1m2 0h7m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m3 0h4m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m2 0h2M4 39.5h1m5 0h1m4 0h2m1 0h1m1 0h2m2 0h2m3 0h1m1 0h2m1 0h3m2 0h1M4 40.5h7m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m4 0h2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCalor">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCalor">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:calor-temperatura" data-modos='[
+      {"id":"escalas","nombre":"Escalas","generadores":["calor-escalas"]},
+      {"id":"especifico","nombre":"Calor específico","generadores":["calor-especifico"]},
+      {"id":"equilibrio","nombre":"Equilibrio","generadores":["calor-equilibrio"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["calor-escalas","calor-especifico","calor-equilibrio"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-calor-temperatura.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/funciones-exponenciales.html">← En matemáticas: las funciones exponenciales</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
