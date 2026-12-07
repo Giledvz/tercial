@@ -1,0 +1,430 @@
+/* Funciones trigonométricas: la escena del punto que gira y dibuja las gráficas, las figuras fijas (la vuelta
+   de 390°, el radián, los cuadrantes, el ángulo de referencia, las dos gráficas, la amplitud, la rueda de la
+   fortuna y la onda del ejemplo), las tablas y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara
+   los suyos.
+   El color del nivel marca sólo lo que se mira: el punto que gira, el cateto que se grafica, la curva que se
+   dibuja y el ángulo. Todo lo demás va en los neutros. Los textos de la escena y de las figuras van con la letra
+   del texto (IBM Plex Sans), que trae cifras claras, la π y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La escena: el punto que gira ---------- */
+.ftr-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ftr-escena .ftr-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.ftr-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.ftr-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.ftr-circulo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+}
+
+.ftr-radio {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ftr-cateto {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ftr-cateto--activo,
+.ftr-barra {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ftr-barra { stroke-width: 2.2; }
+
+.ftr-recto {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.ftr-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+/* La línea que lleva la altura del punto a la gráfica. */
+.ftr-guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.ftr-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* La gráfica de la vuelta anterior: se queda, tenue, para comparar. */
+.ftr-curva--tenue {
+  stroke: var(--color-text-meta);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.ftr-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.5;
+}
+
+.ftr-centro { fill: var(--color-text-primary); stroke: none; }
+
+.ftr-marca { fill: var(--color-text-secondary); font-size: 12px; }
+.ftr-marca rect { fill: var(--color-text-secondary); stroke: none; }
+.ftr-grados { fill: var(--color-text-meta); font-size: 10.5px; }
+.ftr-cuadrante { fill: var(--color-text-meta); font-size: 11px; font-style: italic; }
+
+/* Los letreros que la guía punteada puede cruzar llevan un borde del color del fondo. */
+.ftr-fondo {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* Lo que se lee en vivo: el ángulo y el valor. Llevan un borde del color del fondo: las líneas pasan por detrás. */
+.ftr-lectura {
+  fill: var(--color-text-primary);
+  font-size: 14px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ftr-lectura--angulo {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+.ftr-nombre { fill: var(--color-text-secondary); font-size: 12.5px; }
+
+/* ---------- Las figuras fijas ---------- */
+.ftr-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ftr-fig--vuelta { max-width: 15rem; }
+.ftr-fig--radian { max-width: 14rem; }
+.ftr-fig--cuadrantes { max-width: 17.5rem; }
+.ftr-fig--referencia { max-width: 16rem; }
+.ftr-fig--graficas,
+.ftr-fig--amplitud,
+.ftr-fig--onda { max-width: 20rem; }
+.ftr-fig--rueda { max-width: 16rem; }
+
+.ftr-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ftr-fig__eje,
+.ftr-fig__suelo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.ftr-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.ftr-fig__circulo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+}
+
+.ftr-fig__circulo--tenue { stroke: var(--color-border-strong); stroke-width: 1.1; }
+
+.ftr-fig__radio {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ftr-fig__arco,
+.ftr-fig__espiral {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ftr-fig__arco--grueso { stroke-width: 3.2; }
+.ftr-fig__arco--tenue { stroke: var(--color-text-meta); stroke-width: 1.1; }
+
+.ftr-fig__guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.ftr-fig__guia--fuerte { stroke: var(--color-text-primary); stroke-width: 1.3; }
+
+.ftr-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.ftr-fig__curva--tenue {
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+.ftr-fig__cota {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.ftr-fig__punto {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.ftr-fig__punto--acento { fill: var(--color-accent); }
+.ftr-fig__punto--tenue { fill: var(--color-text-meta); }
+
+/* La rueda de la fortuna: estructura en los neutros; la canastilla de la cuenta, en el color del nivel. */
+.ftr-fig__rueda {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ftr-fig__rueda--fina { stroke: var(--color-border-strong); stroke-width: 1; }
+
+.ftr-fig__canasta {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.ftr-fig__canasta--suya { fill: var(--color-accent); stroke: var(--color-accent); }
+
+.ftr-fig__eje-rueda {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+}
+
+.ftr-fig__giro {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ftr-fig__angulo {
+  fill: var(--color-accent);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+}
+
+.ftr-fig__dato {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ftr-fig__dato--letra { font-size: 15px; font-style: italic; }
+
+.ftr-fig__nombre { fill: var(--color-text-secondary); font-size: 12px; }
+.ftr-fig__cuadrante { fill: var(--color-text-meta); font-size: 13px; font-style: italic; }
+.ftr-fig__signo { fill: var(--color-text-primary); font-size: 12.5px; }
+.ftr-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.ftr-fig__marca rect { fill: var(--color-text-secondary); stroke: none; }
+.ftr-fig__grados { fill: var(--color-text-meta); font-size: 10px; }
+
+.ejemplo .leccion-figura { margin-top: var(--space-5); }
+.ejemplo .ejemplo__figura { margin: var(--space-4) 0 var(--space-5); }
+
+/* ---------- Al leer ---------- */
+/* La amplitud y el periodo, solos en su renglón. */
+.ftr-formula {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-18);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.ftr-formula .fr { font-size: var(--font-size-16); }
+
+/* El paréntesis de una conversión, como en Conversiones: alto, para que abrace la fracción. */
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* Las notas y los pasos toman aire después de una tabla o de una pantalla que sólo existe en la tele. */
+.worked-steps ~ .editorial-note,
+.ftr-tabla-pantalla + .editorial-note { margin-top: var(--space-5); }
+
+.ftr-tabla-pantalla,
+.ftr-referencia { margin-top: var(--space-5); }
+
+.ftr-tabla-pantalla + .worked-steps,
+.ftr-referencia + .worked-steps,
+.ftr-tabla-pantalla + [data-solo-proyeccion] + .ftr-referencia { margin-top: var(--space-5); }
+
+.ftr-escena-figura .ftr-escena { max-width: 100%; }
+
+/* ---------- Tablas ---------- */
+.reference-table tbody th.ftr-expr,
+.reference-table thead th.ftr-expr,
+.ftr-expr {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Los notables y los valores sobre los ejes: columnas cortas, también en el celular. */
+.ftr-tabla { min-width: 0; }
+.ftr-tabla td,
+.ftr-tabla th { text-align: center; }
+.ftr-tabla tbody th { text-align: left; }
+.ftr-tabla td,
+.ftr-tabla thead th.ftr-expr { padding-inline: var(--space-2); }
+
+/* El seno y el coseno: cada renglón se nombra con una frase, no con un rótulo. */
+.ftr-compara { min-width: 0; }
+
+.ftr-compara tbody th {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.ftr-compara td { text-align: center; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, las tablas y los planteos van con la letra del texto (cifras sin adornos, la π y el signo menos
+   de verdad), como las piezas de la tele en leccion.css. La escena y las figuras ya la traen. */
+html[data-proyeccion] .es-proyectada .ftr-expr,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .reference-table tbody th.ftr-expr,
+html[data-proyeccion] .es-proyectada .reference-table thead th.ftr-expr,
+html[data-proyeccion] .es-proyectada .ftr-expr { font-size: calc(var(--u) * 3); }
+
+html[data-proyeccion] .es-proyectada .ftr-tabla td,
+html[data-proyeccion] .es-proyectada .ftr-tabla th { padding: calc(var(--u) * 1.1) calc(var(--u) * 1.8); }
+
+html[data-proyeccion] .es-proyectada .ftr-tabla tbody th:not(.ftr-expr),
+html[data-proyeccion] .es-proyectada .ftr-tabla thead th:not(.ftr-expr) { font-size: calc(var(--u) * 1.5); }
+
+html[data-proyeccion] .es-proyectada .ftr-tabla-pantalla .reference-table-wrap { justify-self: start; }
+/* En la tele, la tabla no se recorre de lado: si no cabe a lo ancho (en 4:3), el zoom de la pantalla la encoge. */
+html[data-proyeccion] .es-proyectada .reference-table-wrap { overflow: visible; }
+html[data-proyeccion] .es-proyectada .ftr-tabla-pantalla .reference-table-wrap { width: max-content; max-width: none; }
+
+/* El seno y el coseno: la tabla se lee de lejos. */
+html[data-proyeccion] .es-proyectada .ftr-compara tbody th { font-size: calc(var(--u) * 2.2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .ftr-compara thead th:not(.ftr-expr) { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .ftr-compara .ftr-expr { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .ftr-compara th,
+html[data-proyeccion] .es-proyectada .ftr-compara td { padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4); }
+
+/* Las figuras miden lo que su pantalla, no los rem de la lectura. */
+html[data-proyeccion] .es-proyectada .ftr-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .ftr-fig--vuelta { width: calc(var(--u) * 30); }
+html[data-proyeccion] .es-proyectada .ftr-fig--radian { width: calc(var(--u) * 32); }
+html[data-proyeccion] .es-proyectada .ftr-fig--cuadrantes { width: calc(var(--u) * 34); }
+html[data-proyeccion] .es-proyectada .ftr-fig--referencia { width: calc(var(--u) * 32); }
+html[data-proyeccion] .es-proyectada .ftr-fig--graficas { width: calc(var(--u) * 36); }
+html[data-proyeccion] .es-proyectada .ftr-fig--amplitud { width: calc(var(--u) * 42); }
+
+/* Dos o tres fórmulas cortas, sin flecha: rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.ftr-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* Observa: la escena es ancha; ocupa toda la pantalla, a escala. */
+html[data-proyeccion] .es-proyectada .ftr-escena {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 33);
+}
+
+html[data-proyeccion] .es-proyectada[data-giro] .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }

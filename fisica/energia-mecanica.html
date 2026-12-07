@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Energía mecánica · Física · Tercial</title>
+<meta name="description" content="La energía es la capacidad de hacer un trabajo. La energía cinética, Ec = mv²/2; la potencial, Ep = mgh; y su conservación: sin fricción, Em = Ec + Ep no cambia. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-energia-mecanica">
+<meta name="tercial:resource-title" content="Energía mecánica">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="energia-mecanica">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./energia-mecanica.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-energia-mecanica.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-energia-mecanica.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 13 · Física</p>
+    <h1 class="hero__title">Energía <em>mecánica</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>La energía de los cuerpos. Aquí ves qué es la energía, la cinética de lo
+      que se mueve, la potencial de lo que está alto y cómo una se vuelve la otra sin que la suma cambie.</span><span data-solo-proyeccion>La energía cinética, la potencial y su conservación.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 3 del temario: energía</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/funciones-trigonometricas.html">En matemáticas: las funciones trigonométricas</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaEnergia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaEnergia">
+        <span class="lesson-section__kicker">Idea central</span> La capacidad de hacer un trabajo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La energía es la capacidad de hacer un trabajo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>el joule, J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Como el trabajo</span><span>1&nbsp;J = 1&nbsp;N·m</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Es un escalar: no tiene dirección.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Lo que se guarda para <em>trabajar</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>La hoja de Física 8 la define así: la <strong>energía</strong> es la capacidad para efectuar un trabajo. Un
+          cuerpo tiene energía si puede mover algo, empujarlo, subirlo o romperlo.</p>
+        <p>Se mide en joules, J, como el trabajo de <a href="./trabajo-mecanico.html">Trabajo mecánico</a>:
+          <span class="expresion">1&nbsp;J = 1&nbsp;N·m</span>. Y, como el trabajo, es un escalar: no tiene dirección, sólo un
+          número con su unidad.</p>
+        <p>El trabajo y la energía van de la mano. Cuando subes una caja, haces un trabajo; ese trabajo no se pierde: la
+          caja queda arriba con energía. Si la sueltas, al caer puede hacer un trabajo, como aplastar una lata.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="energia-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Hay muchos tipos: calorífica, eléctrica, química, hidráulica, eólica, nuclear y mecánica.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cinética</span><span>E<sub>c</sub>, por moverse</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Potencial</span><span>E<sub>p</sub>, por su altura</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Aquí, la mecánica: la de los cuerpos.</p>
+      </div>
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>Tipos de energía.</strong> La energía se presenta de muchas formas. La hoja de
+          Física 8 trae siete:</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">Calorífica</span><p>La de quemar carbón, madera, petróleo, gas o gasolina.</p></li>
+          <li><span class="worked-steps__label">Eléctrica</span><p>La del flujo de electrones por un conductor: da luz, calor y magnetismo.</p></li>
+          <li><span class="worked-steps__label">Química</span><p>La de las sustancias que reaccionan, como en una pila o un explosivo.</p></li>
+          <li><span class="worked-steps__label">Hidráulica</span><p>La del agua que corre o cae, como en una presa que mueve una turbina.</p></li>
+          <li><span class="worked-steps__label">Eólica</span><p>La del viento, que mueve un molino o un aerogenerador.</p></li>
+          <li><span class="worked-steps__label">Nuclear</span><p>La que mantiene unido el núcleo de los átomos.</p></li>
+          <li><span class="worked-steps__label">Mecánica</span><p>La de los cuerpos, por su rapidez o por su posición. Se divide
+            en dos: la <strong>cinética</strong>, que tiene un cuerpo por moverse, y la <strong>potencial</strong>, que tiene
+            por su altura. Es la de esta lección.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaEnergia" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaEnergia">
+        <span class="lesson-section__kicker">Observa</span> La suma no cambia
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una maceta colgante de 2&nbsp;kg se suelta de su gancho, a 5&nbsp;m del
+      suelo. Cae como en <a href="./mrua.html">MRUA</a>, con <span class="expresion">g = 10&nbsp;m/s²</span>, pero en cámara
+      lenta: aquí el tiempo corre cinco veces más despacio. Las sombras la marcan cada 0.2&nbsp;s. A la derecha, tres barras
+      en joules: E<sub>p</sub> con su altura, E<sub>c</sub> con su rapidez y E<sub>m</sub>, la suma de las dos.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-energia" data-escena-fisica="maceta" viewBox="0 0 440 286" role="img" aria-labelledby="macetaTitulo">
+        <title id="macetaTitulo">Una maceta cuelga de un gancho bajo un balcón, a 5 metros del suelo, junto a una regla de 0
+          a 5 metros. Se suelta y cae cada vez más rápido; unas sombras la marcan cada 0.2 segundos. A la derecha, tres
+          barras: la energía potencial baja de 100 a 0 joules, la cinética sube de 0 a 100 joules y la mecánica, su suma,
+          se queda en 100 joules.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Arriba, E<sub>p</sub>&nbsp;=&nbsp;2&nbsp;×&nbsp;10&nbsp;×&nbsp;5&nbsp;=&nbsp;100&nbsp;J. Al llegar,
+        <span class="expresion">E<sub>c</sub>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2&nbsp;×&nbsp;10²</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;100&nbsp;J</span>.</strong><span data-solo-lectura>
+        Mientras cae, lo que pierde la potencial lo gana la cinética: E<sub>m</sub> se queda en 100&nbsp;J todo el camino.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="energia-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora un niño en un columpio. Con él, el columpio tiene 25&nbsp;kg, y sus
+        cadenas miden 2.5&nbsp;m. Lo sueltan a 0.8&nbsp;m arriba del punto más bajo del asiento; ese punto es la referencia:
+        ahí, <span class="expresion">h = 0</span>. Sin fricción, va y viene sin parar.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-energia" data-escena-fisica="columpio" viewBox="0 0 440 286" role="img" aria-labelledby="columpioTitulo">
+          <title id="columpioTitulo">Un niño en un columpio que cuelga de la rama de un árbol va y viene. En cada extremo sube
+            a 0.8 metros sobre el punto más bajo y se detiene un instante; abajo va a 4 metros por segundo. A la derecha,
+            tres barras: en los extremos, la energía potencial vale 200 joules y la cinética 0; abajo, al revés. La
+            mecánica se queda en 200 joules.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>En los extremos, v&nbsp;=&nbsp;0: toda es potencial, <span class="expresion">E<sub>p</sub>&nbsp;=&nbsp;25&nbsp;×&nbsp;10&nbsp;×&nbsp;0.8&nbsp;=&nbsp;200&nbsp;J</span>.
+          Abajo, toda es cinética: <span class="expresion">E<sub>c</sub>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">25&nbsp;×&nbsp;4²</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;200&nbsp;J</span>.</strong><span data-solo-lectura>
+          Sin fricción, sube a la misma altura del otro lado, y E<sub>m</sub> no cambia.</span></p>
+      </div>
+    </div>
+    <div class="energia-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>El mismo columpio, ahora con fricción: la cadena roza con su gancho y el
+        aire frena al niño. La cuarta barra es el calor.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-energia" data-escena-fisica="friccion" viewBox="0 0 440 286" role="img" aria-labelledby="friccionTitulo">
+          <title id="friccionTitulo">El mismo columpio, con fricción: cada vez sube menos, hasta que se detiene. A la derecha,
+            cuatro barras sin números: la energía potencial, la cinética, la mecánica, que baja poco a poco, y el calor, que
+            sube lo mismo que baja la mecánica.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con fricción, E<sub>m</sub> baja poco a poco: se vuelve calor.</strong><span data-solo-lectura> La
+          energía no se pierde, se transforma: lo que le falta a E<sub>m</sub> es el calor de la cadena y del aire. Cada vez
+          sube menos, hasta que se detiene.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPotencial" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPotencial">
+        <span class="lesson-section__kicker">Reglas</span> Energía potencial
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Por estar alto, un cuerpo guarda energía.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Potencial</span><span>E<sub>p</sub> = mgh</span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Con el peso</span><span>E<sub>p</sub> = Ph</span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">h es la altura sobre el piso que tomes de referencia.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Un cuerpo que está alto tiene energía guardada: si lo sueltas, al caer puede hacer un
+        trabajo. Es la <strong>energía potencial</strong>, <span class="expresion">E<sub>p</sub> = mgh</span>, con la masa m
+        en kg, <span class="expresion">g = 10&nbsp;m/s²</span> y la altura h en m: da joules. La altura se mide desde el piso
+        que tomes como referencia: el suelo, una mesa o el punto más bajo de un columpio.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con la masa</span><p>Una mochila de 4&nbsp;kg en una repisa a 2.5&nbsp;m del
+          suelo tiene <span class="expresion">E<sub>p</sub> = 4 × 10 × 2.5 = 100&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">Con el peso</span><p>El peso, <span class="expresion">P = mg</span>, ya trae la
+          g, así que <span class="expresion">E<sub>p</sub> = Ph</span>. Una piedra que pesa 30&nbsp;N, a 4&nbsp;m de altura,
+          tiene <span class="expresion">E<sub>p</sub> = 30 × 4 = 120&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">Al revés</span><p>Como en <a href="./despejes.html">Despejes</a>:
+          <span class="expresion">m = <span class="fr"><span class="fr__n">E<sub>p</sub></span><span class="fr__d">gh</span></span></span> y
+          <span class="expresion">h = <span class="fr"><span class="fr__n">E<sub>p</sub></span><span class="fr__d">mg</span></span></span>.
+          Si una caja de 3&nbsp;kg tiene 180&nbsp;J, está a
+          <span class="expresion">h = <span class="fr"><span class="fr__n">180</span><span class="fr__d">3 × 10</span></span> = 6&nbsp;m</span>.
+          Si algo a 2&nbsp;m tiene 80&nbsp;J, su masa es
+          <span class="expresion">m = <span class="fr"><span class="fr__n">80</span><span class="fr__d">10 × 2</span></span> = 4&nbsp;kg</span>.</p></li>
+      </ol>
+    </div>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del despeje, la masa o la altura.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">E<sub>p</sub></span><span class="fr__d">gh</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Altura</span><span>h = <span class="fr"><span class="fr__n">E<sub>p</sub></span><span class="fr__d">mg</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Con números</span><span>h = <span class="fr"><span class="fr__n">180</span><span class="fr__d">3 × 10</span></span> = 6&nbsp;m</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Caja: 3&nbsp;kg, 180&nbsp;J.</p>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Es el trabajo que guardaste.</strong> En
+        <a href="./trabajo-mecanico.html">Trabajo mecánico</a> viste que subir algo cuesta
+        <span class="expresion">T = Ph = mgh</span>. Es la misma cuenta que la de E<sub>p</sub>: el trabajo que haces al
+        subirlo se queda guardado como energía potencial. Subir una caja de 8&nbsp;kg a 1.5&nbsp;m cuesta
+        <span class="expresion">T = 8 × 10 × 1.5 = 120&nbsp;J</span>, y arriba la caja tiene
+        <span class="expresion">E<sub>p</sub> = 120&nbsp;J</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El trabajo que haces al subirlo se queda guardado.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Al subirlo</span><span>T = mgh</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Ya arriba</span><span>E<sub>p</sub> = mgh</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Trabajo mecánico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCinetica" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCinetica">
+        <span class="lesson-section__kicker">Reglas</span> Energía cinética
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Por moverse, un cuerpo tiene energía.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Cinética</span><span>E<sub>c</sub> = <span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Masa</span><span>m = <span class="fr"><span class="fr__n">2E<sub>c</sub></span><span class="fr__d">v²</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Rapidez</span><span>v² = <span class="fr"><span class="fr__n">2E<sub>c</sub></span><span class="fr__d">m</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Para la rapidez, al final la raíz.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Todo lo que se mueve tiene energía: si choca, puede empujar algo o romperlo. Es la
+        <strong>energía cinética</strong>, <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span></span>,
+        con la masa m en kg y la rapidez v en m/s: da joules. Primero el cuadrado de la rapidez, luego por la masa y luego
+        entre 2.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con números</span><p>Un perro de 20&nbsp;kg corre a 5&nbsp;m/s:
+          <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">20 × 5²</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">20 × 25</span><span class="fr__d">2</span></span> = 250&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">Al revés</span><p>Como en <a href="./despejes.html">Despejes</a>:
+          <span class="expresion">m = <span class="fr"><span class="fr__n">2E<sub>c</sub></span><span class="fr__d">v²</span></span></span>.
+          Para la rapidez, primero <span class="expresion">v² = <span class="fr"><span class="fr__n">2E<sub>c</sub></span><span class="fr__d">m</span></span></span>
+          y al final la raíz, como en <a href="../matematicas/potencias-radicales.html">Potencias y radicales</a>. Si una
+          pelota de 0.2&nbsp;kg lleva 10&nbsp;J,
+          <span class="expresion">v² = <span class="fr"><span class="fr__n">2 × 10</span><span class="fr__d">0.2</span></span> = 100</span> y
+          <span class="expresion">v = √100 = 10&nbsp;m/s</span>.</p></li>
+      </ol>
+    </div>
+    <div class="energia-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La rapidez va al cuadrado.</strong> Con el doble de rapidez, la
+        energía es <span class="expresion">2² = 4</span> veces mayor; con el triple,
+        <span class="expresion">3² = 9</span> veces. Una pelota de 0.5&nbsp;kg a 4&nbsp;m/s lleva
+        <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">0.5 × 16</span><span class="fr__d">2</span></span> = 4&nbsp;J</span>;
+        a 8&nbsp;m/s, <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">0.5 × 64</span><span class="fr__d">2</span></span> = 16&nbsp;J</span>:
+        cuatro veces más.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Doble de rapidez, cuatro veces la energía.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">4&nbsp;m/s</span><span>E<sub>c</sub> = <span class="fr"><span class="fr__n">0.5 × 16</span><span class="fr__d">2</span></span> = 4&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">8&nbsp;m/s</span><span>E<sub>c</sub> = <span class="fr"><span class="fr__n">0.5 × 64</span><span class="fr__d">2</span></span> = 16&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Una pelota de 0.5&nbsp;kg.</p>
+      </div>
+    </div>
+    <div class="energia-paso energia-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las unidades.</strong> Antes de sustituir, la masa en kg y la
+        rapidez en m/s, con paréntesis, como en <a href="./conversiones-unidades.html">Conversiones</a>. Los g pasan a kg:
+        <span class="expresion">400&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 0.4&nbsp;kg</span>.
+        Los km/h pasan a m/s con dos paréntesis, uno para la distancia y otro para el tiempo:
+        <span class="expresion">36 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 10&nbsp;m/s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte antes de sustituir.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Gramos</span><span>400&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>0.4&nbsp;kg</span></p>
+          <p><span class="tele-formulas__rotulo">km/h</span><span>36 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span></span><span>=</span><span>10&nbsp;m/s</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Conversiones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasConservacion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasConservacion">
+        <span class="lesson-section__kicker">Reglas</span> La conservación
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin fricción, la energía mecánica no cambia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Mecánica</span><span>E<sub>m</sub> = E<sub>c</sub> + E<sub>p</sub></span><span class="tele-formulas__flecha"></span><span></span></p>
+        <p><span class="tele-formulas__rotulo">Dos puntos</span><span>E<sub>c1</sub> + E<sub>p1</sub> = E<sub>c2</sub> + E<sub>p2</sub></span><span class="tele-formulas__flecha"></span><span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">No se crea ni se destruye.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>energía mecánica</strong> es la suma de las dos:
+        <span class="expresion">E<sub>m</sub> = E<sub>c</sub> + E<sub>p</sub></span>. La ley de la conservación de la energía
+        dice que la energía no se crea ni se destruye, sólo se transforma. Sin fricción, lo que pierde la potencial lo gana
+        la cinética, y al revés: E<sub>m</sub> es la misma en todo punto, como en la escena.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Dos puntos</span><p>Para comparar dos momentos, usa subíndices: 1 para el
+          primero y 2 para el segundo, y di con palabras cuál es cada uno (1, arriba; 2, abajo). Sin fricción,
+          <span class="expresion">E<sub>c1</sub> + E<sub>p1</sub> = E<sub>c2</sub> + E<sub>p2</sub></span>.</p></li>
+        <li><span class="worked-steps__label">Con fricción</span><p>La fricción y el aire frenan: E<sub>m</sub> baja poco a
+          poco, y esa energía se vuelve calor. La energía no se pierde, pero ya no es mecánica. Aquí sólo como idea.</p></li>
+      </ol>
+      <p class="editorial-note"><strong>En matemáticas.</strong> Una suma que no cambia mientras sus partes se turnan
+        también está en <a href="../matematicas/funciones-trigonometricas.html">las funciones trigonométricas</a>: mientras
+        un punto gira en el círculo, cuando el seno crece el coseno baja, y
+        <span class="expresion">sen²θ + cos²θ</span> siempre vale 1, como aquí E<sub>c</sub> + E<sub>p</sub>.</p>
+    </div>
+    <div class="energia-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Algo que cae desde el reposo.</strong> Arriba, en reposo,
+        <span class="expresion">E<sub>c1</sub> = 0</span>; abajo, en el piso, <span class="expresion">E<sub>p2</sub> = 0</span>.
+        Toda la potencial se vuelve cinética:
+        <span class="expresion">mgh = <span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span></span>.
+        La masa está de los dos lados y se cancela: sin aire, una maceta y una canica que caen de la misma altura llegan
+        igual de rápido, como en <a href="./mrua.html">MRUA</a>. Queda
+        <span class="expresion">gh = <span class="fr"><span class="fr__n">v²</span><span class="fr__d">2</span></span></span>: lo mismo
+        que da <span class="expresion">v<sub>f</sub>² − v<sub>0</sub>² = 2ad</span> de MRUA, con v<sub>0</sub>&nbsp;=&nbsp;0,
+        a&nbsp;=&nbsp;g y d&nbsp;=&nbsp;h.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si cae desde el reposo, toda la potencial se vuelve cinética.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>E<sub>c1</sub> = 0</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Abajo</span><span>E<sub>p2</sub> = 0</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Queda</span><span>mgh = <span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span></span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La masa se cancela: todos caen igual.</p>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Algo que se lanza hacia arriba.</strong> Abajo, al salir, toda es
+        cinética; arriba, donde <span class="expresion">v = 0</span>, toda es potencial. A media altura,
+        <span class="expresion">E<sub>c</sub> + E<sub>p</sub></span> sigue valiendo lo mismo. Una pelota de 0.2&nbsp;kg sale
+        hacia arriba a 10&nbsp;m/s: abajo,
+        <span class="expresion">E<sub>c1</sub> = <span class="fr"><span class="fr__n">0.2 × 10²</span><span class="fr__d">2</span></span> = 10&nbsp;J</span>.
+        A 3&nbsp;m de altura, <span class="expresion">E<sub>p2</sub> = 0.2 × 10 × 3 = 6&nbsp;J</span>, así que le quedan
+        <span class="expresion">E<sub>c2</sub> = 10 − 6 = 4&nbsp;J</span>. Arriba toda es potencial, 10&nbsp;J: sube hasta
+        <span class="expresion">h = <span class="fr"><span class="fr__n">10</span><span class="fr__d">0.2 × 10</span></span> = 5&nbsp;m</span>.
+        Con la energía no hace falta el signo de la velocidad, como en el tiro vertical: E<sub>c</sub> nunca es negativa.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Subiendo, la cinética se vuelve potencial.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">A 3&nbsp;m</span><span>E<sub>p2</sub> = 0.2 × 10 × 3 = 6&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+          <p><span class="tele-formulas__rotulo">Queda</span><span>E<sub>c2</sub> = 10 − 6 = 4&nbsp;J</span><span class="tele-formulas__flecha"></span><span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Pelota de 0.2&nbsp;kg con 10&nbsp;J.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoEnergia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoEnergia">
+        <span class="lesson-section__kicker">Cuidado</span> Seis trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La rapidez, al cuadrado; no por 2.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">E<sub>c</sub> = <span class="fr"><span class="fr__n">4 × 10</span><span class="fr__d">2</span></span> = 20&nbsp;J</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">E<sub>c</sub> = <span class="fr"><span class="fr__n">4 × 25</span><span class="fr__d">2</span></span> = 50&nbsp;J</span></p>
+      </div>
+      <p class="tele-idea__apoyo">4&nbsp;kg a 5&nbsp;m/s.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Al cuadrado</span><p>La rapidez va al cuadrado, no se multiplica por 2. Primero
+        el cuadrado, luego por la masa y luego entre 2: con 4&nbsp;kg a 5&nbsp;m/s,
+        <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">4 × 25</span><span class="fr__d">2</span></span> = 50&nbsp;J</span>, no
+        <span class="expresion"><span class="fr"><span class="fr__n">4 × 10</span><span class="fr__d">2</span></span> = 20&nbsp;J</span>.</p></li>
+      <li><span class="worked-steps__label">La masa, en kg</span><p>En E<sub>c</sub> va la masa en kg: los g pasan a kg, y si
+        te dan el peso en N, primero <span class="expresion">m = <span class="fr"><span class="fr__n">P</span><span class="fr__d">g</span></span></span>.
+        Algo que pesa 20&nbsp;N a 3&nbsp;m/s tiene <span class="expresion">m = 20 ÷ 10 = 2&nbsp;kg</span> y
+        <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">2 × 9</span><span class="fr__d">2</span></span> = 9&nbsp;J</span>, no
+        <span class="expresion"><span class="fr"><span class="fr__n">20 × 9</span><span class="fr__d">2</span></span> = 90&nbsp;J</span>.</p></li>
+      <li><span class="worked-steps__label">La altura</span><p>En E<sub>p</sub>, h es la altura sobre la referencia, no lo
+        que recorre sobre una rampa o una resbaladilla.</p></li>
+      <li><span class="worked-steps__label">Nunca negativa</span><p>La energía cinética nunca es negativa: la rapidez va al
+        cuadrado, así que, vaya hacia arriba o hacia abajo, E<sub>c</sub> es positiva o cero.</p></li>
+      <li><span class="worked-steps__label">La raíz</span><p>Al despejar la rapidez, falta sacar la raíz: si
+        <span class="expresion">v² = 49</span>, <span class="expresion">v = 7&nbsp;m/s</span>, no 49&nbsp;m/s.</p></li>
+      <li><span class="worked-steps__label">Sin fricción</span><p>E<sub>m</sub> se conserva sólo si no hay fricción. Con
+        fricción, baja: una parte se vuelve calor.</p></li>
+    </ol>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Masa, no peso.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>P = 20&nbsp;N</p>
+            <p>v = 3&nbsp;m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>m = <span class="fr"><span class="fr__n">20</span><span class="fr__d">10</span></span> = 2&nbsp;kg</p>
+            <p>E<sub>c</sub> = <span class="fr"><span class="fr__n">2 × 9</span><span class="fr__d">2</span></span> = 9&nbsp;J<span class="tele-veredicto">sí</span></p>
+            <p class="tele-pizarron__mal"><span class="fr"><span class="fr__n">20 × 9</span><span class="fr__d">2</span></span> = 90&nbsp;J<span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En E<sub>p</sub> va la altura, no el largo de la rampa.</p>
+        <p class="tele-idea__apoyo">La altura sobre la referencia.</p>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La energía cinética nunca es negativa.</p>
+        <p class="tele-idea__apoyo">Vaya hacia arriba o hacia abajo: la rapidez va al cuadrado.</p>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al despejar la rapidez, falta la raíz.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">v = 49&nbsp;m/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">v² = 49 → v = 7&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="energia-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">E<sub>m</sub> se conserva sólo sin fricción.</p>
+        <p class="tele-idea__apoyo">Con fricción, baja: una parte se vuelve calor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosEnergia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosEnergia">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: m, v, h
+        o P. Marca el que te piden.</span><span data-solo-proyeccion>m, v, h o P, con su nombre.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Todo en kg, m, m/s y J. Convierte
+        antes de sustituir los g y los km/h.</span><span data-solo-proyeccion>Todo en kg, m, m/s y J.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>E<sub>c</sub>, E<sub>p</sub> o, si
+        compara dos puntos, E<sub>c1</sub> + E<sub>p1</sub> = E<sub>c2</sub> + E<sub>p2</sub>.</span><span data-solo-proyeccion>E<sub>c</sub>,
+        E<sub>p</sub> o la conservación.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una ciclista y su bicicleta tienen juntas 60&nbsp;kg y van a
+          18&nbsp;km/h. ¿Qué energía cinética llevan?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>v = 5&nbsp;m/s</p>
+          <p>E<sub>c</sub> = 750&nbsp;J</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 60&nbsp;kg</span> y
+            <span class="expresion">v = 18&nbsp;km/h</span>. Buscas E<sub>c</sub>.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p>La rapidez, a m/s, con dos paréntesis:
+            <span class="expresion">18 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = <span class="fr"><span class="fr__n">18,000&nbsp;m</span><span class="fr__d">3,600&nbsp;s</span></span> = 5&nbsp;m/s</span>.</p></li>
+          <li><span class="worked-steps__label">Energía</span><p>
+            <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">60 × 5²</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">60 × 25</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">1,500</span><span class="fr__d">2</span></span> = 750&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">m = <span class="fr"><span class="fr__n">2E<sub>c</sub></span><span class="fr__d">v²</span></span>
+            = <span class="fr"><span class="fr__n">1,500</span><span class="fr__d">25</span></span> = 60&nbsp;kg</span>. <strong>Llevan una energía
+            cinética de 750&nbsp;J.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un niño de 30&nbsp;kg se suelta desde arriba de una resbaladilla
+          lisa de 3&nbsp;m de largo y 1.8&nbsp;m de alto. ¿Con qué rapidez llega abajo?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>E<sub>c2</sub> = E<sub>p1</sub> = 540&nbsp;J</p>
+          <p>v = 6&nbsp;m/s</p>
+        </div>
+        <figure class="ejemplo__grafica" data-lado="figura"><svg class="energia-graf" viewBox="0 0 260 196" role="img" aria-label="Una resbaladilla vista de lado: una escalera sube a una plataforma a 1.8 metros del suelo, y de ahí baja la rampa lisa, de 3 metros de largo, hasta el suelo."><path class="energia-graf__piso" d="M8,176H252"/><path class="energia-graf__poste" d="M38,176V82M70,176V86"/><path class="energia-graf__peldanos" d="M38,158H52M38,140H52M38,122H52M38,104H52"/><path class="energia-graf__poste" d="M52,176V86"/><path class="energia-graf__barandal" d="M36,86V62H70V86"/><path class="energia-graf__plataforma" d="M34,86H72"/><path class="energia-graf__rampa" d="M72,86L192,176"/><path class="energia-graf__orilla" d="M72,80L196,173"/><path class="energia-graf__guia" d="M72,86H226"/><path class="energia-graf__cota" d="M220,86V176M214,86H226M214,176H226"/><text class="energia-graf__dato" x="230" y="135" text-anchor="start">1.8 m</text><text class="energia-graf__dato" transform="translate(140 118) rotate(36.87)" text-anchor="middle">3 m</text><text x="132" y="191" text-anchor="middle">suelo</text></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 30&nbsp;kg</span> y
+            <span class="expresion">h = 1.8&nbsp;m</span>. Buscas v. El largo, 3&nbsp;m, no se usa: en E<sub>p</sub> va la
+            altura.</p></li>
+          <li><span class="worked-steps__label">Los dos puntos</span><p>1, arriba, en reposo:
+            <span class="expresion">E<sub>c1</sub> = 0</span> y
+            <span class="expresion">E<sub>p1</sub> = mgh = 30 × 10 × 1.8 = 540&nbsp;J</span>. 2, abajo:
+            <span class="expresion">E<sub>p2</sub> = 0</span>.</p></li>
+          <li><span class="worked-steps__label">Conservación</span><p>Es lisa, así que no hay fricción:
+            <span class="expresion">E<sub>c1</sub> + E<sub>p1</sub> = E<sub>c2</sub> + E<sub>p2</sub></span>, o sea
+            <span class="expresion">0 + 540 = E<sub>c2</sub> + 0</span> y <span class="expresion">E<sub>c2</sub> = 540&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">Rapidez</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">30v²</span><span class="fr__d">2</span></span> = 540</span>, así que
+            <span class="expresion">15v² = 540</span>, <span class="expresion">v² = 36</span> y
+            <span class="expresion">v = √36 = 6&nbsp;m/s</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Si cayera derecho desde 1.8&nbsp;m, con
+            <a href="./mrua.html">MRUA</a>: <span class="expresion">v<sub>f</sub>² − 0² = 2 × 10 × 1.8 = 36</span> y
+            <span class="expresion">v<sub>f</sub> = 6&nbsp;m/s</span>. Lo mismo: sin fricción, la rapidez abajo sólo depende
+            de la altura, no del camino. <strong>Llega abajo a 6&nbsp;m/s.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["energia-cinetica", "energia-potencial", "energia-conservacion", "energia-conservacion"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-energia-mecanica.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h2m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h7M4 5.5h1m5 0h1m2 0h1m4 0h4m2 0h3m5 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h5m1 0h1m3 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h4m3 0h2m2 0h2m1 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m4 0h3m2 0h5m2 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m5 0h4m1 0h4m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h3m2 0h1m1 0h3m2 0h1m2 0h4m2 0h1m1 0h5m2 0h1M4 13.5h1m4 0h1m5 0h1m1 0h2m1 0h2m1 0h5m1 0h4m3 0h4M4 14.5h3m3 0h4m3 0h1m2 0h1m1 0h1m1 0h1m2 0h5m3 0h1M4 15.5h3m2 0h1m4 0h5m2 0h2m2 0h1m4 0h3m1 0h3m1 0h2M4 16.5h1m3 0h1m1 0h3m2 0h2m1 0h4m1 0h4m1 0h1m2 0h5m1 0h4M7 17.5h2m3 0h1m1 0h4m1 0h3m4 0h2m2 0h3m3 0h2M6 18.5h1m2 0h2m1 0h4m1 0h1m1 0h1m2 0h1m1 0h4m2 0h3m2 0h5M4 19.5h1m1 0h4m1 0h2m2 0h1m9 0h2m1 0h1m1 0h1m4 0h2m1 0h3M4 20.5h4m2 0h2m3 0h6m2 0h6m4 0h3m1 0h4M6 21.5h1m1 0h2m2 0h1m1 0h1m1 0h3m3 0h2m3 0h1m2 0h3m2 0h3m1 0h1M6 22.5h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h2M5 23.5h1m3 0h1m1 0h1m1 0h1m1 0h2m2 0h9m2 0h1m7 0h2M6 24.5h1m1 0h1m1 0h2m2 0h2m2 0h1m2 0h1m2 0h5m3 0h4m2 0h1M4 25.5h1m1 0h2m3 0h2m1 0h2m1 0h1m1 0h1m7 0h3m1 0h2m2 0h2M5 26.5h1m1 0h4m1 0h1m5 0h4m2 0h2m1 0h1m2 0h3m1 0h5M5 27.5h1m2 0h2m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m3 0h2m1 0h4m1 0h2M4 28.5h1m1 0h3m1 0h4m3 0h1m4 0h1m2 0h2m1 0h1m4 0h3m1 0h4M4 29.5h1m1 0h3m4 0h1m1 0h4m1 0h1m2 0h2m2 0h1m1 0h4m3 0h1M6 30.5h7m1 0h1m1 0h2m2 0h3m1 0h2m1 0h1m2 0h3m1 0h2m2 0h1M6 31.5h2m3 0h1m2 0h1m6 0h1m3 0h1m2 0h1m3 0h2m1 0h1m2 0h1m1 0h1M4 32.5h2m2 0h1m1 0h2m1 0h2m1 0h1m2 0h3m1 0h6m3 0h9M12 33.5h1m1 0h1m3 0h4m4 0h2m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m3 0h4m1 0h1m3 0h1m1 0h4m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m3 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m3 0h2m2 0h1m3 0h2m3 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m2 0h3m3 0h3m1 0h5m8 0h1m1 0h2M4 40.5h7m1 0h2m1 0h1m4 0h2m2 0h3m4 0h1m1 0h3m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaEnergia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaEnergia">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:energia-mecanica" data-modos='[
+      {"id":"cinetica","nombre":"Energía cinética","generadores":["energia-cinetica"]},
+      {"id":"potencial","nombre":"Energía potencial","generadores":["energia-potencial"]},
+      {"id":"conservacion","nombre":"Conservación","generadores":["energia-conservacion"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["energia-cinetica","energia-potencial","energia-conservacion"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-energia-mecanica.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/funciones-trigonometricas.html">← En matemáticas: las funciones trigonométricas</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
