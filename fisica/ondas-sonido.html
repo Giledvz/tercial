@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Ondas y sonido · Física · Tercial</title>
+<meta name="description" content="Una onda lleva energía de un lugar a otro sin llevar materia. Ondas transversales y longitudinales, sus características, T = 1/f, v = λ f y el sonido: el espectro audible, su rapidez en cada medio, el eco, el trueno y los decibeles. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-ondas-sonido">
+<meta name="tercial:resource-title" content="Ondas y sonido">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="ondas-sonido">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./ondas-sonido.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-ondas-sonido.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-ondas-sonido.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 15 · Física</p>
+    <h1 class="hero__title">Ondas y <em>sonido</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una onda lleva energía de un lugar a otro sin llevar materia. Aquí ves qué es una
+      onda, sus características, la rapidez <span class="expresion">v = λ f</span> y el sonido.</span><span data-solo-proyeccion>Qué es una onda, sus características, la rapidez y el sonido.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 5 del temario: ondas</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/funciones-logaritmicas.html">En matemáticas: las funciones logarítmicas</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaOndas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaOndas">
+        <span class="lesson-section__kicker">Idea central</span> Lo que avanza es la forma
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una onda lleva energía de un lugar a otro, no materia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Transversal</span><span>vibra de lado: la cuerda</span></p>
+        <p><span class="tele-formulas__rotulo">Longitudinal</span><span>vibra a lo largo: el sonido</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Las ondas mecánicas necesitan un medio.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Energía que viaja, <em>materia que se queda</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>La hoja de Física 9 lo dice así: un <strong>movimiento ondulatorio</strong> transmite energía de una parte a otra
+          sin que haya transferencia de materia. Piensa en una ola: el agua sube y baja en su lugar, y lo que avanza es la
+          forma. Un corcho que flota sube y baja con ella, pero no se va con la ola.</p>
+        <p>Las <strong>ondas mecánicas</strong> necesitan un medio material para viajar: una cuerda, el agua, el aire. Son de
+          dos tipos. En las <strong>transversales</strong>, las partículas del medio vibran de lado, perpendiculares a la
+          dirección en que avanza la onda, como en una cuerda. En las <strong>longitudinales</strong>, vibran a lo largo, en
+          la misma dirección en que avanza, como en un resorte o en el sonido.</p>
+        <p>En esta lección, <strong>T</strong> es el periodo: lo que dura una vibración. En
+          <a href="./trabajo-mecanico.html">Trabajo mecánico</a>, T era el trabajo, y en
+          <a href="./calor-temperatura.html">Calor y temperatura</a>, la temperatura; aquí no.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaOndas" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaOndas">
+        <span class="lesson-section__kicker">Observa</span> La forma avanza; la cuerda, no
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una mano mueve la punta de una cuerda larga, arriba y abajo, siempre al mismo
+      ritmo. Mira el punto marcado: espera a que llegue la onda y luego sólo sube y baja. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-ondas" data-escena-fisica="cuerda" viewBox="0 0 480 250" role="img" aria-labelledby="cuerdaTitulo">
+        <title id="cuerdaTitulo">Una mano mueve arriba y abajo la punta de una cuerda larga. La onda avanza hacia la derecha
+          mientras un punto marcado de la cuerda sólo sube y baja. Se marcan la línea de equilibrio, la amplitud A, de la
+          línea de equilibrio a la cresta, una cresta, un valle y la longitud de onda, de cresta a cresta. Un aro sigue a una
+          cresta: en un periodo avanza exactamente una longitud de onda.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada punto sólo sube y baja; en cada periodo T, la forma avanza una λ.</strong><span data-solo-lectura>
+        Por eso la onda avanza con rapidez <span class="expresion">v = <span class="fr"><span class="fr__n">λ</span><span class="fr__d">T</span></span></span>.
+        Una foto de la cuerda es la gráfica de un seno, <span class="expresion">y = A sen(Bx)</span>, la de
+        <a href="../matematicas/funciones-trigonometricas.html">Funciones trigonométricas</a>: A es la amplitud y el periodo
+        de esa gráfica, en metros, es la λ. Y si sigues un solo punto contra el tiempo, también sale un seno: su periodo,
+        en segundos, es T.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>Las características de una onda.</strong> Así las define la hoja de Física 9:</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">Cresta y valle</span><p>El punto más alto de la onda y el más bajo.</p></li>
+          <li><span class="worked-steps__label">Elongación</span><p>La distancia de cualquier punto de la onda a su posición
+            de equilibrio: la que cambia en el punto marcado mientras sube y baja.</p></li>
+          <li><span class="worked-steps__label">Amplitud, A</span><p>La elongación más grande: de la línea de equilibrio a
+            una cresta, o a un valle.</p></li>
+          <li><span class="worked-steps__label">Longitud de onda, λ</span><p>La distancia entre dos crestas, o entre dos
+            valles, seguidos. Se lee «lambda» y se mide en metros.</p></li>
+          <li><span class="worked-steps__label">Nodo</span><p>Un punto donde la onda cruza la línea de equilibrio.</p></li>
+          <li><span class="worked-steps__label">Frecuencia y periodo</span><p>Cuántas vibraciones completas hay en cada
+            segundo, f, y lo que dura cada una, T. Las ves en la siguiente regla.</p></li>
+        </ol>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las partes de una onda.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Amplitud A</span><span>del equilibrio a la cresta</span></p>
+          <p><span class="tele-formulas__rotulo">Longitud λ</span><span>de cresta a cresta</span></p>
+          <p><span class="tele-formulas__rotulo">Nodo</span><span>donde cruza el equilibrio</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La foto de la cuerda: un seno.</p>
+      </div>
+    </div>
+    <div class="ondas-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora un resorte largo. Un émbolo empuja y jala su punta: las espiras se
+        juntan en unas partes, las <strong>compresiones</strong>, y se separan en otras, las <strong>expansiones</strong>. Mira
+        la espira marcada.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-ondas" data-escena-fisica="resorte" viewBox="0 0 480 150" role="img" aria-labelledby="resorteTitulo">
+          <title id="resorteTitulo">Un émbolo empuja y jala la punta de un resorte largo. Las compresiones, donde las espiras
+            se juntan, y las expansiones, donde se separan, avanzan hacia la derecha. Una espira marcada sólo va y viene
+            alrededor de su lugar.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>En un resorte, cada espira va y viene; las compresiones avanzan.</strong><span data-solo-lectura> Es una
+          onda longitudinal: el medio vibra a lo largo, en la misma dirección en que avanza la onda. Así viaja el sonido en el
+          aire: capas de aire que se juntan y se separan.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPeriodo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPeriodo">
+        <span class="lesson-section__kicker">Reglas</span> Periodo y frecuencia
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La frecuencia: vibraciones por segundo. El periodo: lo que dura una.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Periodo</span><span>T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Frecuencia</span><span>f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">T</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">f en hertz; T en segundos.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>frecuencia</strong>, f, es el número de vibraciones completas en cada segundo. Se
+        mide en hertz: <span class="expresion">1&nbsp;Hz = <span class="fr"><span class="fr__n">1</span><span class="fr__d">s</span></span></span>,
+        una vibración por segundo. El <strong>periodo</strong>, T, es lo que tarda una vibración completa, en segundos. Uno
+        es el inverso del otro: <span class="expresion">T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span></span>
+        y <span class="expresion">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">T</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con números</span><p>Una frecuencia de 50&nbsp;Hz es 50 vueltas por segundo:
+          cada una dura <span class="expresion">T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">50</span></span> = 0.02&nbsp;s</span>.
+          Al revés, si cada vuelta dura 0.02&nbsp;s, en un segundo caben
+          <span class="expresion">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">0.02</span></span> = 50&nbsp;Hz</span>.</p></li>
+        <li><span class="worked-steps__label">Más rápido, más corto</span><p>Entre más vibraciones caben en un segundo, menos
+          dura cada una: si la frecuencia sube al doble, el periodo baja a la mitad.</p></li>
+      </ol>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">50&nbsp;Hz son 50 vibraciones por segundo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Frecuencia</span><span>f = 50&nbsp;Hz</span></p>
+          <p><span class="tele-formulas__rotulo">Periodo</span><span>T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">50</span></span> = 0.02&nbsp;s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso ondas-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Convierte antes.</strong> Con un paréntesis, como en
+        <a href="./conversiones-unidades.html">Conversiones</a>. Si el periodo es de 8&nbsp;ms:
+        <span class="expresion">8&nbsp;<span class="conv-u conv-u--tachada">ms</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;s</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">ms</span></span></span><span class="conv-par">)</span></span> = 0.008&nbsp;s</span>,
+        y <span class="expresion">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">0.008</span></span> = 125&nbsp;Hz</span>.
+        Si la frecuencia es de 2&nbsp;kHz:
+        <span class="expresion">2&nbsp;<span class="conv-u conv-u--tachada">kHz</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;Hz</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kHz</span></span></span><span class="conv-par">)</span></span> = 2,000&nbsp;Hz</span>,
+        y <span class="expresion">T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2,000</span></span> = 0.0005&nbsp;s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte antes, con un paréntesis.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Segundos</span><span>8&nbsp;<span class="conv-u conv-u--tachada">ms</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;s</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">ms</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>0.008&nbsp;s</span></p>
+          <p><span class="tele-formulas__rotulo">Hertz</span><span>2&nbsp;<span class="conv-u conv-u--tachada">kHz</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;Hz</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kHz</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>2,000&nbsp;Hz</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Conversiones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRapidez" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRapidez">
+        <span class="lesson-section__kicker">Reglas</span> La rapidez de una onda
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En cada periodo, la onda avanza una λ.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Rapidez</span><span>v = <span class="fr"><span class="fr__n">λ</span><span class="fr__d">T</span></span> = λ f</span></p>
+        <p><span class="tele-formulas__rotulo">Longitud</span><span>λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Frecuencia</span><span>f = <span class="fr"><span class="fr__n">v</span><span class="fr__d">λ</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Como en Despejes.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>rapidez de propagación</strong>, v, es la rapidez con la que avanza la onda. Como
+        en la escena, en un periodo T la forma avanza exactamente una longitud de onda, así que
+        <span class="expresion">v = <span class="fr"><span class="fr__n">λ</span><span class="fr__d">T</span></span></span>; y
+        como <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">T</span></span> = f</span>,
+        también <span class="expresion">v = λ f</span>. Así viene en la hoja de Física 9. Para buscar λ o f se despeja, como en
+        <a href="./despejes.html">Despejes</a>: <span class="expresion">λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span>
+        y <span class="expresion">f = <span class="fr"><span class="fr__n">v</span><span class="fr__d">λ</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con números</span><p>En un estanque, las crestas de las olas están a 0.4&nbsp;m
+          una de otra y por una piedra pasa una cada 0.5&nbsp;s: <span class="expresion">λ = 0.4&nbsp;m</span> y
+          <span class="expresion">T = 0.5&nbsp;s</span>. Avanzan a
+          <span class="expresion">v = <span class="fr"><span class="fr__n">0.4</span><span class="fr__d">0.5</span></span> = 0.8&nbsp;m/s</span>.
+          Con la frecuencia sale lo mismo: <span class="expresion">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">0.5</span></span> = 2&nbsp;Hz</span>
+          y <span class="expresion">v = 0.4 × 2 = 0.8&nbsp;m/s</span>.</p></li>
+      </ol>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las olas de un estanque.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>λ = 0.4&nbsp;m</p>
+            <p>T = 0.5&nbsp;s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>v = <span class="fr"><span class="fr__n">0.4</span><span class="fr__d">0.5</span></span></p>
+            <p>v = 0.8&nbsp;m/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La rapidez la pone el medio, no la fuente.</strong> En el aire,
+        todos los sonidos van a 340&nbsp;m/s, graves y agudos. Si sube la frecuencia, baja la longitud de onda. Una voz grave,
+        de 85&nbsp;Hz, tiene <span class="expresion">λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">85</span></span> = 4&nbsp;m</span>;
+        una nota diez veces más aguda, de 850&nbsp;Hz, tiene
+        <span class="expresion">λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">850</span></span> = 0.4&nbsp;m</span>,
+        diez veces más corta.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En el aire, grave o agudo, va a 340&nbsp;m/s.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Grave</p>
+            <p>f = 85&nbsp;Hz</p>
+            <p>λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">85</span></span></p>
+            <p>λ = 4&nbsp;m</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Agudo</p>
+            <p>f = 850&nbsp;Hz</p>
+            <p>λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">850</span></span></p>
+            <p>λ = 0.4&nbsp;m</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSonido" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSonido">
+        <span class="lesson-section__kicker">Reglas</span> El sonido
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El sonido es una onda mecánica longitudinal.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Lo oímos</span><span>de 15 a 20,000&nbsp;Hz</span></p>
+        <p><span class="tele-formulas__rotulo">En el vacío</span><span>no viaja</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Necesita un medio que vibre.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 9 lo dice así: el sonido es el fenómeno físico que estimula al oído. Lo
+        oímos cuando algo vibra entre 15 y 20,000&nbsp;Hz: es el <strong>espectro audible</strong>. Más grave que eso es el
+        <strong>infrasonido</strong>, como el de un elefante que llama a su manada; más agudo, el <strong>ultrasonido</strong>,
+        como el de un murciélago. Las ondas sonoras son mecánicas y longitudinales: el aire se junta y se separa, como el
+        resorte. Por eso un sonido, por intenso que sea, no viaja en el vacío: no hay material que vibre.</p>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La rapidez del sonido depende del medio.</p>
+      </div>
+      <p class="section-intro" data-solo-lectura>La rapidez del sonido depende del medio y de su temperatura. Así viene en la
+        tabla de la hoja de Física 9:</p>
+      <div class="reference-table-wrap" role="region" aria-label="La rapidez del sonido en cada medio" tabindex="0">
+        <table class="reference-table ondas-tabla">
+          <caption class="visually-hidden">La rapidez del sonido en gases, líquidos y sólidos, según la hoja de Física 9</caption>
+          <thead>
+            <tr><th scope="col">Medio</th><th scope="col">Rapidez del sonido (m/s)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Aire (20&nbsp;°C)</th><td>340</td></tr>
+            <tr data-solo-lectura><th scope="row">Hidrógeno (0&nbsp;°C)</th><td>1,286</td></tr>
+            <tr data-solo-lectura><th scope="row">Oxígeno (0&nbsp;°C)</th><td>317</td></tr>
+            <tr><th scope="row">Helio (0&nbsp;°C)</th><td>972</td></tr>
+            <tr><th scope="row">Agua (25&nbsp;°C)</th><td>1,493</td></tr>
+            <tr><th scope="row">Agua de mar (25&nbsp;°C)</th><td>1,533</td></tr>
+            <tr><th scope="row">Aluminio</th><td>5,100</td></tr>
+            <tr data-solo-lectura><th scope="row">Cobre</th><td>3,560</td></tr>
+            <tr><th scope="row">Hierro</th><td>5,130</td></tr>
+            <tr data-solo-lectura><th scope="row">Plomo</th><td>1,322</td></tr>
+            <tr><th scope="row">Caucho</th><td>54</td></tr>
+            <tr><th scope="row">Vacío</th><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Más rápido en los sólidos.</strong> En casi todos los sólidos y
+        líquidos el sonido va más rápido que en el aire: en el hierro, unas 15 veces más. Por eso, en las películas, alguien
+        pega la oreja al riel para oír el tren antes de que llegue. El caucho, blando, es la excepción. En el vacío no viaja.</p>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Intensidad</span><p>Si el sonido es fuerte o débil. Se mide en decibeles, dB.</p></li>
+        <li><span class="worked-steps__label">Tono</span><p>Depende de la frecuencia: a mayor frecuencia, el sonido es más
+          alto o agudo; a menor frecuencia, más bajo o grave.</p></li>
+        <li><span class="worked-steps__label">Timbre</span><p>Lo que te deja reconocer qué produce un sonido: una guitarra y
+          un piano que dan la misma nota, igual de fuerte, no suenan igual.</p></li>
+      </ol>
+      <p class="editorial-note" data-solo-lectura><strong>El efecto Doppler.</strong> Si la fuente o quien escucha se mueven,
+        la frecuencia que se oye cambia: la sirena de una ambulancia se oye más aguda cuando se acerca y más grave cuando se
+        aleja.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Tres cualidades del sonido.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Intensidad</span><span>fuerte o débil, en dB</span></p>
+          <p><span class="tele-formulas__rotulo">Tono</span><span>agudo o grave, en Hz</span></p>
+          <p><span class="tele-formulas__rotulo">Timbre</span><span>qué lo produce</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El eco.</strong> El sonido rebota en una pared y vuelve: recorre la
+        distancia dos veces, de ida y de vuelta. Va con rapidez constante, como en <a href="./mru.html">MRU</a>, así que lo
+        que recorre es <span class="expresion">2d = v t</span>. Si aplaudes frente a una barda y el eco vuelve en 0.4&nbsp;s,
+        <span class="expresion">2d = 340 × 0.4 = 136&nbsp;m</span>, así que la barda está a
+        <span class="expresion">d = 68&nbsp;m</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El eco va y vuelve: recorre 2d.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>t = 0.4&nbsp;s</p>
+            <p>v = 340&nbsp;m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>2d = 340 × 0.4 = 136&nbsp;m</p>
+            <p>d = 68&nbsp;m</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El rayo y el trueno.</strong> Salen al mismo tiempo, pero la luz
+        llega casi al instante y el trueno, a 340&nbsp;m/s, tarda. Si lo oyes t segundos después del rayo, la tormenta está
+        a <span class="expresion">d = 340 t</span>, sólo de ida. Con 4&nbsp;s:
+        <span class="expresion">d = 340 × 4 = 1,360&nbsp;m</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La luz llega casi al instante; el trueno tarda.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Trueno</span><span>d = 340 t</span></p>
+          <p><span class="tele-formulas__rotulo">t = 4&nbsp;s</span><span>d = 340 × 4 = 1,360&nbsp;m</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>Los decibeles.</strong> La intensidad se mide en decibeles, y la escala no es
+          pareja: <strong>cada 10&nbsp;dB más, el sonido es 10 veces más intenso</strong>. De una biblioteca, a unos
+          40&nbsp;dB, a una calle con tráfico, a unos 70&nbsp;dB, hay tres saltos de 10&nbsp;dB:
+          <span class="expresion">10 × 10 × 10 = 1,000</span> veces más intenso. Una conversación, a unos 60&nbsp;dB, es
+          <span class="expresion">10<sup>6</sup> = 1,000,000</span> de veces más intensa que el sonido más débil que oímos,
+          el de 0&nbsp;dB. Los decibeles cuentan cuántas veces se multiplicó por 10: eso es un logaritmo, y lo ves en
+          <a href="../matematicas/funciones-logaritmicas.html">Funciones logarítmicas</a>.</p>
+        <div class="reference-table-wrap" role="region" aria-label="Algunos sonidos y sus decibeles" tabindex="0">
+          <table class="reference-table ondas-tabla">
+            <caption class="visually-hidden">Algunos sonidos de todos los días, con sus decibeles aproximados</caption>
+            <thead>
+              <tr><th scope="col">Sonido</th><th scope="col">Unos</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Lo más débil que oímos</th><td>0&nbsp;dB</td></tr>
+              <tr><th scope="row">Un susurro</th><td>20&nbsp;dB</td></tr>
+              <tr><th scope="row">Una biblioteca</th><td>40&nbsp;dB</td></tr>
+              <tr><th scope="row">Una conversación</th><td>60&nbsp;dB</td></tr>
+              <tr><th scope="row">Una calle con tráfico</th><td>70 a 80&nbsp;dB</td></tr>
+              <tr><th scope="row">Un concierto de rock</th><td>110&nbsp;dB</td></tr>
+              <tr><th scope="row">Empieza a doler</th><td>120&nbsp;dB</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada 10&nbsp;dB más: 10 veces más intenso.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">40 → 70&nbsp;dB</span><span>10<sup>3</sup> = 1,000 veces</span></p>
+          <p><span class="tele-formulas__rotulo">0 → 60&nbsp;dB</span><span>10<sup>6</sup> = un millón de veces</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En matemáticas, eso es un logaritmo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoOndas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoOndas">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La onda no lleva materia.</p>
+      <p class="tele-idea__apoyo">Un corcho en una ola sube y baja; no se va con ella.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La onda no lleva materia</span><p>Un corcho en una ola sube y baja, pero no avanza
+        con ella. Lo que viaja es la energía y la forma.</p></li>
+      <li><span class="worked-steps__label">El periodo es el inverso</span><p><span class="expresion">T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span></span>,
+        no <span class="expresion">T = f</span>. Con 20&nbsp;Hz, el periodo es
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span> = 0.05&nbsp;s</span>,
+        no 20&nbsp;s. En hertz va la frecuencia; en segundos, el periodo.</p></li>
+      <li><span class="worked-steps__label">La pone el medio</span><p>La rapidez depende del medio, no de la frecuencia. En el
+        aire, un sonido agudo y uno grave van igual de rápido, a 340&nbsp;m/s; lo que cambia es su λ.</p></li>
+      <li><span class="worked-steps__label">El eco, a la mitad</span><p>Si el eco tarda 1&nbsp;s, el sonido recorrió
+        <span class="expresion">340 × 1 = 340&nbsp;m</span> de ida y vuelta: la pared está a 170&nbsp;m, no a 340&nbsp;m.</p></li>
+      <li><span class="worked-steps__label">La amplitud</span><p>Se mide desde la posición de equilibrio, no de la cresta al
+        valle. Si de la cresta al valle hay 40&nbsp;cm, la amplitud es de 20&nbsp;cm.</p></li>
+      <li><span class="worked-steps__label">Convierte antes</span><p>Los ms a s, los cm a m y los kHz a Hz. Con
+        T = 4&nbsp;ms, <span class="expresion">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">0.004</span></span> = 250&nbsp;Hz</span>,
+        no <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span> = 0.25&nbsp;Hz</span>.</p></li>
+      <li><span class="worked-steps__label">En el vacío, nada</span><p>El sonido no viaja en el vacío: en el espacio no se oye
+        una explosión, por fuerte que sea.</p></li>
+      <li><span class="worked-steps__label">Los decibeles</span><p>20&nbsp;dB más no es el doble: son dos saltos de
+        10&nbsp;dB, <span class="expresion">10 × 10 = 100</span> veces más intenso.</p></li>
+    </ol>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El periodo es al revés de la frecuencia.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f = 20&nbsp;Hz → T = 20&nbsp;s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">T = <span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span> = 0.05&nbsp;s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La rapidez la pone el medio, no la frecuencia.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">más agudo, más rápido</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">en el aire, todos a 340&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el eco, la distancia es la mitad.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d = 340 × 1 = 340&nbsp;m</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2d = 340 → d = 170&nbsp;m</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El eco tarda 1&nbsp;s.</p>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La amplitud se mide desde el equilibrio.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">A = 40&nbsp;cm</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">A = 20&nbsp;cm</span></p>
+        </div>
+        <p class="tele-idea__apoyo">De la cresta al valle hay 40&nbsp;cm.</p>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Convierte antes: ms a s, cm a m, kHz a Hz.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span> = 0.25&nbsp;Hz</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f = <span class="fr"><span class="fr__n">1</span><span class="fr__d">0.004</span></span> = 250&nbsp;Hz</span></p>
+        </div>
+        <p class="tele-idea__apoyo">T = 4&nbsp;ms</p>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El sonido no viaja en el vacío.</p>
+        <p class="tele-idea__apoyo">En el espacio no se oye una explosión.</p>
+      </div>
+    </div>
+    <div class="ondas-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">20&nbsp;dB más no es el doble.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2 veces más intenso</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">10 × 10 = 100 veces</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosOndas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosOndas">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: f, T,
+        λ, v, d o t. Marca el que te piden.</span><span data-solo-proyeccion>Cada dato con su nombre.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Hz y s; m y m/s. Los ms, los cm y los
+        kHz se convierten antes.</span><span data-solo-proyeccion>Hz, s, m y m/s.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>v = λ f, sus despejes, T = 1/f o, en un
+        eco, 2d = v t.</span><span data-solo-proyeccion>v = λ f, T = 1/f o 2d = v t.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una bocina a prueba de agua da un pitido de 1,000&nbsp;Hz. ¿Qué
+          longitud de onda tiene en el aire, a 340&nbsp;m/s, y en el agua, a 1,493&nbsp;m/s?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>En el aire, λ = 0.34&nbsp;m</p>
+          <p>En el agua, λ = 1.493&nbsp;m</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">f = 1,000&nbsp;Hz</span>; en el aire,
+            <span class="expresion">v = 340&nbsp;m/s</span>, y en el agua, <span class="expresion">v = 1,493&nbsp;m/s</span>,
+            de la tabla. Buscas λ en cada uno.</p></li>
+          <li><span class="worked-steps__label">Fórmula</span><p>De <span class="expresion">v = λ f</span>, despejas:
+            <span class="expresion">λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">En el aire</span><p>
+            <span class="expresion">λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">1,000</span></span> = 0.34&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">En el agua</span><p>
+            <span class="expresion">λ = <span class="fr"><span class="fr__n">1,493</span><span class="fr__d">1,000</span></span> = 1.493&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">0.34 × 1,000 = 340</span> y
+            <span class="expresion">1.493 × 1,000 = 1,493</span>: sí. La frecuencia es la misma en los dos, porque la pone la
+            bocina; en el agua el sonido va unas 4.4 veces más rápido, y su λ es unas 4.4 veces más larga.
+            <strong>En el aire, λ = 0.34&nbsp;m; en el agua, λ = 1.493&nbsp;m.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Silbas en una barranca y oyes el eco 3&nbsp;s después. Si el
+          sonido va a 340&nbsp;m/s, ¿a qué distancia está la pared de enfrente?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>2d = 340 × 3 = 1,020&nbsp;m</p>
+          <p>d = 510&nbsp;m</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">t = 3&nbsp;s</span> y
+            <span class="expresion">v = 340&nbsp;m/s</span>. Buscas d, la distancia a la pared.</p></li>
+          <li><span class="worked-steps__label">Va y vuelve</span><p>En 3&nbsp;s el sonido llega a la pared y regresa:
+            recorre <span class="expresion">2d = v t = 340 × 3 = 1,020&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">d = <span class="fr"><span class="fr__n">1,020</span><span class="fr__d">2</span></span> = 510&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>De ida y vuelta son
+            <span class="expresion">2 × 510 = 1,020&nbsp;m</span>, y a 340&nbsp;m/s tardan
+            <span class="expresion"><span class="fr"><span class="fr__n">1,020</span><span class="fr__d">340</span></span> = 3&nbsp;s</span>:
+            sí. <strong>La pared está a 510&nbsp;m.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["ondas-periodo", "ondas-rapidez", "ondas-sonido", "ondas-rapidez"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-ondas-sonido.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h3m4 0h2m1 0h1m3 0h2m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h4m3 0h2m1 0h1m2 0h1m1 0h5m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m4 0h5m6 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h2m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m3 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h3m4 0h1m2 0h1m3 0h1m2 0h3m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m2 0h1m1 0h1m3 0h1m3 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m1 0h2m1 0h2m2 0h9m1 0h1m1 0h5M4 13.5h1m2 0h1m3 0h1m7 0h3m5 0h1m4 0h1m2 0h1m2 0h2M5 14.5h1m1 0h1m1 0h4m3 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h8m2 0h3M7 15.5h1m1 0h1m3 0h2m3 0h1m1 0h1m4 0h2m3 0h4m1 0h2m3 0h1M4 16.5h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h1m1 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h1m2 0h2m2 0h3m4 0h1m1 0h2m1 0h5m1 0h1m2 0h1m2 0h1M4 18.5h1m2 0h1m1 0h3m2 0h2m1 0h1m1 0h3m2 0h2m2 0h4m1 0h1m1 0h3m2 0h1M4 19.5h1m1 0h1m1 0h2m3 0h1m1 0h3m2 0h3m2 0h3m4 0h2m1 0h2M7 20.5h1m2 0h1m1 0h1m1 0h1m5 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M4 21.5h2m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1m1 0h4m1 0h1m9 0h1M5 22.5h1m1 0h1m1 0h2m1 0h1m3 0h5m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h4m1 0h1m2 0h5m2 0h1m3 0h3m2 0h1m1 0h1m2 0h2m5 0h1M10 24.5h1m4 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M5 25.5h1m1 0h1m1 0h1m3 0h2m3 0h1m4 0h2m2 0h4m1 0h1m4 0h1M4 26.5h1m2 0h1m2 0h2m6 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2M8 27.5h1m2 0h3m2 0h2m1 0h2m6 0h2m1 0h3m2 0h2m3 0h1M4 28.5h1m2 0h1m1 0h3m2 0h1m1 0h2m1 0h1m2 0h5m2 0h6m1 0h1m1 0h3M4 29.5h5m3 0h2m1 0h1m2 0h3m4 0h1m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m2 0h1m1 0h9m6 0h3m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m1 0h1m6 0h2m5 0h1m1 0h1m2 0h3m3 0h1m2 0h2m3 0h1M4 32.5h1m1 0h8m2 0h3m1 0h2m4 0h11m1 0h1m1 0h1M12 33.5h2m1 0h1m2 0h1m1 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m2 0h2m3 0h4m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m4 0h5m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m3 0h5m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h2m13 0h4M4 39.5h1m5 0h1m2 0h2m2 0h1m1 0h1m2 0h4m1 0h1m3 0h4m1 0h1m3 0h1M4 40.5h7m1 0h3m2 0h1m1 0h3m1 0h1m2 0h2m1 0h2m3 0h1m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaOndas">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaOndas">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:ondas-sonido" data-modos='[
+      {"id":"periodo","nombre":"Periodo y frecuencia","generadores":["ondas-periodo"]},
+      {"id":"rapidez","nombre":"Rapidez de una onda","generadores":["ondas-rapidez"]},
+      {"id":"sonido","nombre":"El sonido","generadores":["ondas-sonido"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["ondas-periodo","ondas-rapidez","ondas-sonido"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-ondas-sonido.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/funciones-logaritmicas.html">← En matemáticas: las funciones logarítmicas</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

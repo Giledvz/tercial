@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Funciones logarítmicas · Matemáticas · Tercial</title>
+<meta name="description" content="El logaritmo, la operación al revés de la exponencial: qué es, cómo se evalúa y se cambia de forma, sus propiedades y el cambio de base, su gráfica, que es el reflejo de aˣ en la recta y = x, y las ecuaciones exponenciales y logarítmicas, con la comprobación del dominio. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-funciones-logaritmicas">
+<meta name="tercial:resource-title" content="Funciones logarítmicas">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="funciones-logaritmicas">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./funciones-logaritmicas.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-funciones-logaritmicas.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-funciones-logaritmicas.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 15 · Matemáticas</p>
+    <h1 class="hero__title">Funciones <em>logarítmicas</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En la semana 14, la exponencial elevaba una base a un exponente:
+      2<sup>3</sup> = 8. El logaritmo hace la pregunta al revés: ¿a qué exponente hay que elevar 2 para llegar a 8?
+      Aquí aprendes qué es un logaritmo, sus propiedades, su gráfica y a resolver ecuaciones con logaritmos.</span><span data-solo-proyeccion>Qué
+      es un logaritmo, sus propiedades, su gráfica y las ecuaciones.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 15</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/ondas-sonido.html">En física: las ondas y el sonido</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFlg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFlg">
+        <span class="lesson-section__kicker">Idea central</span> ¿A qué exponente?
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El logaritmo contesta: ¿a qué exponente hay que elevar la base?</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Base 2</span><span>log<sub>2</sub> 8 = 3</span><span class="tele-formulas__flecha">porque</span><span>2<sup>3</sup> = 8</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Es la operación al revés de la exponencial.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La pregunta al <em>revés</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./funciones-exponenciales.html">Funciones exponenciales</a> elevabas una base a un exponente:
+          <span class="expresion">2<sup>3</sup> = 8</span>. El logaritmo hace la pregunta al revés: ¿a qué exponente hay
+          que elevar 2 para llegar a 8? La respuesta es 3, y se escribe <span class="expresion">log<sub>2</sub> 8 = 3</span>.
+          Se lee «logaritmo base 2 de 8 es 3».</p>
+        <p>En general, <span class="expresion">log<sub>a</sub> x = y</span> quiere decir
+          <span class="expresion">a<sup>y</sup> = x</span>: el logaritmo <strong>es un exponente</strong>. La base es la
+          de siempre, positiva y distinta de 1: <span class="expresion">a &gt; 0</span> y
+          <span class="expresion">a ≠ 1</span>. Y x tiene que ser positiva, <span class="expresion">x &gt; 0</span>,
+          porque a<sup>y</sup> nunca es cero ni negativa.</p>
+        <p>Por eso el logaritmo es la operación al revés de la exponencial: una eleva la base al exponente; el otro
+          encuentra el exponente.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El logaritmo es un exponente.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Definición</span><span>log<sub>a</sub> x = y</span><span class="tele-formulas__flecha">quiere decir</span><span>a<sup>y</sup> = x</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con a &gt; 0, a ≠ 1 y x &gt; 0.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaFlg" data-diapositiva="una" data-logaritmo>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaFlg">
+        <span class="lesson-section__kicker">Observa</span> Del reflejo a la escalera
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Los puntos de y = 2<sup>x</sup> se reflejan uno por uno en la recta
+      y = x: cada punto (k, 2<sup>k</sup>) pasa a (2<sup>k</sup>, k). La línea que une un punto con su reflejo cruza
+      y = x en ángulo recto, y sus dos mitades miden lo mismo. Los dos ejes tienen la misma escala.</p>
+    <figure class="leccion-figura flg-escena-figura">
+      <svg class="escena-mate flg-escena" data-escena-flg="reflejo" viewBox="0 0 640 340" role="img" aria-labelledby="reflejoTitulo">
+        <title id="reflejoTitulo">Unos ejes con la misma escala en x y en y, y la recta y igual a x, punteada. Primero se
+          dibuja la curva y igual a 2 a la x, con sus puntos (menos 2, un cuarto), (menos 1, un medio), (0, 1), (1, 2),
+          (2, 4) y (3, 8). Uno por uno, cada punto se refleja en la recta y igual a x: una copia viaja en línea recta,
+          cruzando la recta en ángulo recto, hasta el punto con las coordenadas intercambiadas: (0, 1) pasa a (1, 0),
+          (1, 2) a (2, 1), (2, 4) a (4, 2), (3, 8) a (8, 3), (menos 1, un medio) a (un medio, menos 1) y (menos 2, un
+          cuarto) a (un cuarto, menos 2). A un lado se apunta cada pareja con su logaritmo, como logaritmo base 2 de 4
+          igual a 2. Luego se dibuja la curva y igual a logaritmo base 2 de x, que pasa por los puntos reflejados y
+          nunca toca el eje y. Al final, una escalera: de (1, 0) a (2, 1), a (4, 2) y a (8, 3); en cada escalón, x se
+          multiplica por 2 y y sube sólo 1.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada punto (k, 2<sup>k</sup>) pasa a (2<sup>k</sup>, k): así se forma y = log<sub>2</sub> x.</strong><span data-solo-lectura>
+        Después, la escalera: de 1 a 2, a 4 y a 8, x se multiplica por 2 en cada escalón, y y sube sólo 1. El logaritmo
+        crece, pero cada vez más despacio.</span><span data-solo-proyeccion> Cada vez que x se multiplica por 2, y sube
+        sólo 1.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEvaluar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEvaluar">
+        <span class="lesson-section__kicker">Reglas</span> Evaluar y cambiar de forma
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las dos formas dicen lo mismo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Base 5</span><span>5<sup>3</sup> = 125</span><span class="tele-formulas__flecha">↔</span><span>log<sub>5</sub> 125 = 3</span></p>
+      </div>
+      <p class="tele-idea__apoyo">La base se queda como base; el exponente es el logaritmo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para evaluar un logaritmo, pásalo a la forma exponencial y busca el
+      exponente. <span class="expresion">log<sub>a</sub> x = y</span> y <span class="expresion">a<sup>y</sup> = x</span>
+      dicen lo mismo.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cambiar de forma</span><p>La base se queda como base, y el exponente es el
+        logaritmo: <span class="expresion">5<sup>3</sup> = 125</span> es <span class="expresion">log<sub>5</sub> 125 = 3</span>,
+        y al revés.</p></li>
+      <li><span class="worked-steps__label">Una fracción</span><p><span class="expresion">log<sub>3</sub> <span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span></span>:
+        ¿3 a qué exponente da <span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span>? Como <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">3<sup>2</sup></span></span> = 3<sup>−2</sup></span>,
+        <span class="expresion">log<sub>3</sub> <span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span> = −2</span>. El exponente negativo manda la potencia abajo,
+        como en <a href="./potencias-radicales.html">Potencias y radicales</a>.</p></li>
+      <li><span class="worked-steps__label">Una raíz</span><p><span class="expresion">log<sub>4</sub> 2</span>: 2 es la raíz
+        cuadrada de 4, y <span class="expresion">4<sup>1/2</sup> = √4 = 2</span>. Así que
+        <span class="expresion">log<sub>4</sub> 2 = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Siempre</span><p>Como <span class="expresion">a<sup>0</sup> = 1</span>,
+        <span class="expresion">log<sub>a</sub> 1 = 0</span> con cualquier base. Como <span class="expresion">a<sup>1</sup> = a</span>,
+        <span class="expresion">log<sub>a</sub> a = 1</span>.</p></li>
+      <li><span class="worked-steps__label">Base 10</span><p>El logaritmo en base 10, el <strong>común</strong>, se escribe
+        sin la base: <span class="expresion">log 1,000 = 3</span>, porque <span class="expresion">10<sup>3</sup> = 1,000</span>.
+        Con una potencia de 10 como 1,000, el logaritmo común es su número de ceros.</p></li>
+      <li><span class="worked-steps__label">Base e</span><p>El logaritmo en base <span class="expresion">e ≈ 2.718</span>, el
+        <strong>natural</strong>, se escribe ln: <span class="expresion">ln e = 1</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿3 a qué exponente da un noveno?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Fracción</p>
+            <p>log<sub>3</sub> <span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span> = y</p>
+            <p>3<sup>y</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span></p>
+            <p>3<sup>y</sup> = 3<sup>−2</sup></p>
+            <p>y = −2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿4 a qué exponente da 2?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Raíz</p>
+            <p>log<sub>4</sub> 2 = y</p>
+            <p>4<sup>y</sup> = 2</p>
+            <p>4<sup>y</sup> = 4<sup>1/2</sup></p>
+            <p>y = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con cualquier base:</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">De 1</span><span>log<sub>a</sub> 1 = 0</span><span class="tele-formulas__flecha">porque</span><span>a<sup>0</sup> = 1</span></p>
+          <p><span class="tele-formulas__rotulo">De la base</span><span>log<sub>a</sub> a = 1</span><span class="tele-formulas__flecha">porque</span><span>a<sup>1</sup> = a</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sin base escrita, es base 10.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Común</span><span>log 1,000 = 3</span></p>
+          <p><span class="tele-formulas__rotulo">Natural</span><span>ln e = 1</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Porque 10<sup>3</sup> = 1,000. ln es el logaritmo en base e ≈ 2.718.</p>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> la intensidad de un sonido se mide en
+      decibeles, y esa escala cuenta cuántas veces se multiplicó por 10. Un millón de veces es multiplicar por 10 seis
+      veces: <span class="expresion">log 1,000,000 = 6</span>. Lo ves en
+      <a href="../fisica/ondas-sonido.html">Ondas y sonido</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, los decibeles cuentan cuántas veces se multiplicó por 10.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Un millón</span><span>log 1,000,000 = 6</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es multiplicar por 10 seis veces: 10<sup>6</sup> = 1,000,000.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPropiedades" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPropiedades">
+        <span class="lesson-section__kicker">Reglas</span> Las propiedades
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las leyes de los exponentes, al revés.</p>
+      <div class="tele-formulas flg-formulas-par">
+        <p><span class="tele-formulas__rotulo">Producto</span><span>log<sub>a</sub> (MN) = log<sub>a</sub> M + log<sub>a</sub> N</span></p>
+        <p><span class="tele-formulas__rotulo">Cociente</span><span>log<sub>a</sub> <span class="fr"><span class="fr__n">M</span><span class="fr__d">N</span></span> = log<sub>a</sub> M − log<sub>a</sub> N</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Un logaritmo es un exponente, así que se porta como los exponentes de
+      <a href="./potencias-radicales.html">Potencias y radicales</a>: al multiplicar potencias de la misma base, los
+      exponentes se suman; al dividir, se restan, y al elevar a una potencia, se multiplican.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Producto</span><p><span class="expresion">log<sub>a</sub> (MN) = log<sub>a</sub> M + log<sub>a</sub> N</span>.
+        Por ejemplo, <span class="expresion">log<sub>3</sub> (9 · 27) = log<sub>3</sub> 9 + log<sub>3</sub> 27 = 2 + 3 = 5</span>.
+        Comprueba: 9 · 27 = 243 = 3<sup>5</sup>.</p></li>
+      <li><span class="worked-steps__label">Cociente</span><p><span class="expresion">log<sub>a</sub> <span class="fr"><span class="fr__n">M</span><span class="fr__d">N</span></span> = log<sub>a</sub> M − log<sub>a</sub> N</span>.
+        Por ejemplo, <span class="expresion">log<sub>2</sub> <span class="fr"><span class="fr__n">64</span><span class="fr__d">4</span></span> = log<sub>2</sub> 64 − log<sub>2</sub> 4 = 6 − 2 = 4</span>.
+        Comprueba: <span class="fr"><span class="fr__n">64</span><span class="fr__d">4</span></span> = 16 = 2<sup>4</sup>.</p></li>
+      <li><span class="worked-steps__label">Potencia</span><p><span class="expresion">log<sub>a</sub> M<sup>n</sup> = n log<sub>a</sub> M</span>:
+        el exponente sale adelante. Por ejemplo, <span class="expresion">log<sub>5</sub> 25<sup>3</sup> = 3 log<sub>5</sub> 25 = 3 · 2 = 6</span>.</p></li>
+      <li><span class="worked-steps__label">Sin calculadora</span><p>Ni log 5 ni log 2 son exactos, pero juntos sí:
+        <span class="expresion">log 5 + log 2 = log (5 · 2) = log 10 = 1</span>.</p></li>
+      <li><span class="worked-steps__label">Desarrollar</span><p>Las propiedades también separan un logaritmo en varios:
+        <span class="expresion">log<sub>2</sub> (x<sup>3</sup>y) = log<sub>2</sub> x<sup>3</sup> + log<sub>2</sub> y = 3 log<sub>2</sub> x + log<sub>2</sub> y</span>.
+        Leídas al revés, juntan varios en uno.</p></li>
+      <li><span class="worked-steps__label">Cambio de base</span><p>Para pasar a una base cómoda:
+        <span class="expresion">log<sub>a</sub> x = <span class="fr"><span class="fr__n">log<sub>b</sub> x</span><span class="fr__d">log<sub>b</sub> a</span></span></span>. 8 y 32 son
+        potencias de 2, así que <span class="expresion">log<sub>8</sub> 32 = <span class="fr"><span class="fr__n">log<sub>2</sub> 32</span><span class="fr__d">log<sub>2</sub> 8</span></span> = <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span></span>.
+        Comprueba: <span class="expresion">8<sup>5/3</sup> = 2<sup>5</sup> = 32</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con números:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Producto</p>
+            <p>log<sub>3</sub> (9 · 27)</p>
+            <p>= log<sub>3</sub> 9 + log<sub>3</sub> 27</p>
+            <p>= 2 + 3</p>
+            <p>= 5</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Cociente</p>
+            <p>log<sub>2</sub> <span class="fr"><span class="fr__n">64</span><span class="fr__d">4</span></span></p>
+            <p>= log<sub>2</sub> 64 − log<sub>2</sub> 4</p>
+            <p>= 6 − 2</p>
+            <p>= 4</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El exponente sale adelante.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Potencia</span><span>log<sub>a</sub> M<sup>n</sup> = n log<sub>a</sub> M</span></p>
+        </div>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p>log<sub>5</sub> 25<sup>3</sup></p>
+            <p>= 3 log<sub>5</sub> 25</p>
+            <p>= 3 · 2</p>
+            <p>= 6</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Ni log 5 ni log 2 son exactos; juntos, sí.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Juntar</p>
+            <p>log 5 + log 2</p>
+            <p>= log (5 · 2)</p>
+            <p>= log 10</p>
+            <p>= 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las propiedades también separan.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Desarrollar</p>
+            <p>log<sub>2</sub> (x<sup>3</sup>y)</p>
+            <p>= log<sub>2</sub> x<sup>3</sup> + log<sub>2</sub> y</p>
+            <p>= 3 log<sub>2</sub> x + log<sub>2</sub> y</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El cambio de base pasa a una base cómoda.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Cambio de base</span><span>log<sub>a</sub> x = <span class="fr"><span class="fr__n">log<sub>b</sub> x</span><span class="fr__d">log<sub>b</sub> a</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">8 y 32 son potencias de 2.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Base 2</p>
+            <p>log<sub>8</sub> 32 = <span class="fr"><span class="fr__n">log<sub>2</sub> 32</span><span class="fr__d">log<sub>2</sub> 8</span></span></p>
+            <p>log<sub>8</sub> 32 = <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaFlg" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaFlg">
+        <span class="lesson-section__kicker">Compara</span> Crece o decrece
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Toda log<sub>a</sub> x pasa por (1, 0).</p>
+      <div class="tele-formulas flg-formulas-par">
+        <p><span class="tele-formulas__rotulo">Crece</span><span>a &gt; 1</span></p>
+        <p><span class="tele-formulas__rotulo">Decrece</span><span>0 &lt; a &lt; 1</span></p>
+      </div>
+      <p class="tele-idea__apoyo">log<sub>½</sub> x es el reflejo de log<sub>2</sub> x en el eje x.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las gráficas de <span class="expresion">y = log<sub>2</sub> x</span> y de
+      <span class="expresion">y = log<sub>½</sub> x</span>, con la misma escala en los dos ejes. Una sube y la otra baja,
+      pero las dos pasan por (1, 0) y ninguna toca el eje y.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="flg-fig flg-fig--graficas" viewBox="0 0 316 256" role="img" aria-label="Dos curvas en los mismos ejes, con la misma escala, x de 0 a 8 y y de menos 3 a 3. La de y igual a logaritmo base 2 de x sube hacia la derecha cada vez más despacio: pasa por (un medio, menos 1), (1, 0), (2, 1), (4, 2) y (8, 3). La de y igual a logaritmo base un medio de x es su reflejo en el eje x: baja, por (un medio, 1), (1, 0), (2, menos 1), (4, menos 2) y (8, menos 3). Las dos pasan por (1, 0) y, cerca de x igual a 0, se acercan al eje y sin tocarlo."><path class="flg-fig__rejilla" d="M34 218H289M34 188H289M34 158H289M34 98H289M34 68H289M34 38H289M64 227V29M94 227V29M154 227V29M274 227V29"/><path class="flg-fig__eje" d="M34 128H301M34 230V23"/><text x="27" y="222" class="flg-fig__marca" text-anchor="end">−3</text><text x="27" y="192" class="flg-fig__marca" text-anchor="end">−2</text><text x="27" y="162" class="flg-fig__marca" text-anchor="end">−1</text><text x="27" y="102" class="flg-fig__marca" text-anchor="end">1</text><text x="27" y="72" class="flg-fig__marca" text-anchor="end">2</text><text x="27" y="42" class="flg-fig__marca" text-anchor="end">3</text><text x="64" y="145" class="flg-fig__marca flg-fondo" text-anchor="middle">1</text><text x="94" y="145" class="flg-fig__marca flg-fondo" text-anchor="middle">2</text><text x="154" y="145" class="flg-fig__marca flg-fondo" text-anchor="middle">4</text><text x="274" y="145" class="flg-fig__marca flg-fondo" text-anchor="middle">8</text><text x="306" y="132" class="flg-fig__marca flg-fig__marca--letra" text-anchor="start">x</text><text x="27" y="25" class="flg-fig__marca flg-fig__marca--letra" text-anchor="end">y</text><path class="flg-fig__curva flg-fig__curva--otra" d="M38.16 42.5L38.22 43.09L38.28 43.69L38.34 44.28L38.4 44.87L38.46 45.47L38.52 46.06L38.58 46.66L38.64 47.25L38.71 47.84L38.77 48.44L38.84 49.03L38.91 49.62L38.97 50.22L39.04 50.81L39.11 51.41L39.18 52L39.25 52.59L39.33 53.19L39.4 53.78L39.47 54.37L39.55 54.97L39.63 55.56L39.7 56.16L39.78 56.75L39.86 57.34L39.94 57.94L40.03 58.53L40.11 59.12L40.19 59.72L40.28 60.31L40.37 60.91L40.45 61.5L40.54 62.09L40.63 62.69L40.73 63.28L40.82 63.87L40.91 64.47L41.01 65.06L41.1 65.66L41.2 66.25L41.3 66.84L41.4 67.44L41.51 68.03L41.61 68.62L41.71 69.22L41.82 69.81L41.93 70.41L42.04 71L42.15 71.59L42.26 72.19L42.38 72.78L42.49 73.37L42.61 73.97L42.73 74.56L42.85 75.16L42.97 75.75L43.09 76.34L43.22 76.94L43.35 77.53L43.48 78.12L43.61 78.72L43.74 79.31L43.87 79.91L44.01 80.5L44.15 81.09L44.29 81.69L44.43 82.28L44.58 82.87L44.72 83.47L44.87 84.06L45.02 84.66L45.17 85.25L45.33 85.84L45.48 86.44L45.64 87.03L45.8 87.62L45.97 88.22L46.13 88.81L46.3 89.41L46.47 90L46.64 90.59L46.82 91.19L46.99 91.78L47.17 92.37L47.35 92.97L47.54 93.56L47.73 94.16L47.91 94.75L48.11 95.34L48.3 95.94L48.5 96.53L48.7 97.12L48.9 97.72L49.11 98.31L49.32 98.91L49.53 99.5L49.74 100.09L49.96 100.69L50.18 101.28L50.4 101.87L50.63 102.47L50.86 103.06L51.09 103.66L51.33 104.25L51.57 104.84L51.81 105.44L52.06 106.03L52.31 106.62L52.56 107.22L52.82 107.81L53.08 108.41L53.34 109L53.61 109.59L53.88 110.19L54.15 110.78L54.43 111.37L54.71 111.97L55 112.56L55.29 113.16L55.58 113.75L55.88 114.34L56.18 114.94L56.49 115.53L56.8 116.12L57.12 116.72L57.44 117.31L57.76 117.91L58.09 118.5L58.42 119.09L58.76 119.69L59.1 120.28L59.45 120.87L59.8 121.47L60.15 122.06L60.52 122.66L60.88 123.25L61.25 123.84L61.63 124.44L62.01 125.03L62.4 125.62L62.79 126.22L63.19 126.81L63.59 127.41L64 128L64.41 128.59L64.83 129.19L65.26 129.78L65.69 130.37L66.13 130.97L66.57 131.56L67.02 132.16L67.48 132.75L67.94 133.34L68.41 133.94L68.89 134.53L69.37 135.12L69.86 135.72L70.35 136.31L70.85 136.91L71.36 137.5L71.88 138.09L72.4 138.69L72.93 139.28L73.47 139.87L74.02 140.47L74.57 141.06L75.13 141.66L75.7 142.25L76.27 142.84L76.86 143.44L77.45 144.03L78.05 144.62L78.66 145.22L79.27 145.81L79.9 146.41L80.53 147L81.18 147.59L81.83 148.19L82.49 148.78L83.16 149.37L83.84 149.97L84.53 150.56L85.22 151.16L85.93 151.75L86.65 152.34L87.38 152.94L88.11 153.53L88.86 154.12L89.62 154.72L90.39 155.31L91.17 155.91L91.96 156.5L92.76 157.09L93.57 157.69L94.39 158.28L95.22 158.87L96.07 159.47L96.93 160.06L97.8 160.66L98.68 161.25L99.57 161.84L100.48 162.44L101.4 163.03L102.33 163.62L103.27 164.22L104.23 164.81L105.2 165.41L106.18 166L107.18 166.59L108.19 167.19L109.21 167.78L110.25 168.37L111.3 168.97L112.37 169.56L113.46 170.16L114.55 170.75L115.67 171.34L116.79 171.94L117.94 172.53L119.1 173.12L120.27 173.72L121.46 174.31L122.67 174.91L123.9 175.5L125.14 176.09L126.4 176.69L127.67 177.28L128.97 177.87L130.28 178.47L131.61 179.06L132.96 179.66L134.32 180.25L135.71 180.84L137.12 181.44L138.54 182.03L139.98 182.62L141.45 183.22L142.93 183.81L144.44 184.41L145.96 185L147.51 185.59L149.08 186.19L150.67 186.78L152.28 187.37L153.91 187.97L155.57 188.56L157.25 189.16L158.95 189.75L160.67 190.34L162.42 190.94L164.2 191.53L166 192.12L167.82 192.72L169.67 193.31L171.54 193.91L173.44 194.5L175.37 195.09L177.32 195.69L179.3 196.28L181.31 196.87L183.34 197.47L185.41 198.06L187.5 198.66L189.62 199.25L191.77 199.84L193.95 200.44L196.16 201.03L198.4 201.62L200.67 202.22L202.97 202.81L205.3 203.41L207.67 204L210.07 204.59L212.5 205.19L214.96 205.78L217.46 206.37L220 206.97L222.57 207.56L225.17 208.16L227.81 208.75L230.49 209.34L233.2 209.94L235.96 210.53L238.75 211.12L241.57 211.72L244.44 212.31L247.35 212.91L250.29 213.5L253.28 214.09L256.31 214.69L259.38 215.28L262.5 215.87L265.65 216.47L268.85 217.06L272.1 217.66L275.38 218.25L278.72 218.84L282.1 219.44L285.53 220.03L289 220.62"/><path class="flg-fig__curva" d="M38.16 213.5L38.22 212.91L38.28 212.31L38.34 211.72L38.4 211.13L38.46 210.53L38.52 209.94L38.58 209.34L38.64 208.75L38.71 208.16L38.77 207.56L38.84 206.97L38.91 206.38L38.97 205.78L39.04 205.19L39.11 204.59L39.18 204L39.25 203.41L39.33 202.81L39.4 202.22L39.47 201.63L39.55 201.03L39.63 200.44L39.7 199.84L39.78 199.25L39.86 198.66L39.94 198.06L40.03 197.47L40.11 196.88L40.19 196.28L40.28 195.69L40.37 195.09L40.45 194.5L40.54 193.91L40.63 193.31L40.73 192.72L40.82 192.13L40.91 191.53L41.01 190.94L41.1 190.34L41.2 189.75L41.3 189.16L41.4 188.56L41.51 187.97L41.61 187.38L41.71 186.78L41.82 186.19L41.93 185.59L42.04 185L42.15 184.41L42.26 183.81L42.38 183.22L42.49 182.63L42.61 182.03L42.73 181.44L42.85 180.84L42.97 180.25L43.09 179.66L43.22 179.06L43.35 178.47L43.48 177.88L43.61 177.28L43.74 176.69L43.87 176.09L44.01 175.5L44.15 174.91L44.29 174.31L44.43 173.72L44.58 173.13L44.72 172.53L44.87 171.94L45.02 171.34L45.17 170.75L45.33 170.16L45.48 169.56L45.64 168.97L45.8 168.38L45.97 167.78L46.13 167.19L46.3 166.59L46.47 166L46.64 165.41L46.82 164.81L46.99 164.22L47.17 163.63L47.35 163.03L47.54 162.44L47.73 161.84L47.91 161.25L48.11 160.66L48.3 160.06L48.5 159.47L48.7 158.88L48.9 158.28L49.11 157.69L49.32 157.09L49.53 156.5L49.74 155.91L49.96 155.31L50.18 154.72L50.4 154.13L50.63 153.53L50.86 152.94L51.09 152.34L51.33 151.75L51.57 151.16L51.81 150.56L52.06 149.97L52.31 149.38L52.56 148.78L52.82 148.19L53.08 147.59L53.34 147L53.61 146.41L53.88 145.81L54.15 145.22L54.43 144.63L54.71 144.03L55 143.44L55.29 142.84L55.58 142.25L55.88 141.66L56.18 141.06L56.49 140.47L56.8 139.88L57.12 139.28L57.44 138.69L57.76 138.09L58.09 137.5L58.42 136.91L58.76 136.31L59.1 135.72L59.45 135.13L59.8 134.53L60.15 133.94L60.52 133.34L60.88 132.75L61.25 132.16L61.63 131.56L62.01 130.97L62.4 130.38L62.79 129.78L63.19 129.19L63.59 128.59L64 128L64.41 127.41L64.83 126.81L65.26 126.22L65.69 125.63L66.13 125.03L66.57 124.44L67.02 123.84L67.48 123.25L67.94 122.66L68.41 122.06L68.89 121.47L69.37 120.88L69.86 120.28L70.35 119.69L70.85 119.09L71.36 118.5L71.88 117.91L72.4 117.31L72.93 116.72L73.47 116.13L74.02 115.53L74.57 114.94L75.13 114.34L75.7 113.75L76.27 113.16L76.86 112.56L77.45 111.97L78.05 111.38L78.66 110.78L79.27 110.19L79.9 109.59L80.53 109L81.18 108.41L81.83 107.81L82.49 107.22L83.16 106.63L83.84 106.03L84.53 105.44L85.22 104.84L85.93 104.25L86.65 103.66L87.38 103.06L88.11 102.47L88.86 101.88L89.62 101.28L90.39 100.69L91.17 100.09L91.96 99.5L92.76 98.91L93.57 98.31L94.39 97.72L95.22 97.13L96.07 96.53L96.93 95.94L97.8 95.34L98.68 94.75L99.57 94.16L100.48 93.56L101.4 92.97L102.33 92.38L103.27 91.78L104.23 91.19L105.2 90.59L106.18 90L107.18 89.41L108.19 88.81L109.21 88.22L110.25 87.63L111.3 87.03L112.37 86.44L113.46 85.84L114.55 85.25L115.67 84.66L116.79 84.06L117.94 83.47L119.1 82.88L120.27 82.28L121.46 81.69L122.67 81.09L123.9 80.5L125.14 79.91L126.4 79.31L127.67 78.72L128.97 78.13L130.28 77.53L131.61 76.94L132.96 76.34L134.32 75.75L135.71 75.16L137.12 74.56L138.54 73.97L139.98 73.38L141.45 72.78L142.93 72.19L144.44 71.59L145.96 71L147.51 70.41L149.08 69.81L150.67 69.22L152.28 68.63L153.91 68.03L155.57 67.44L157.25 66.84L158.95 66.25L160.67 65.66L162.42 65.06L164.2 64.47L166 63.88L167.82 63.28L169.67 62.69L171.54 62.09L173.44 61.5L175.37 60.91L177.32 60.31L179.3 59.72L181.31 59.13L183.34 58.53L185.41 57.94L187.5 57.34L189.62 56.75L191.77 56.16L193.95 55.56L196.16 54.97L198.4 54.38L200.67 53.78L202.97 53.19L205.3 52.59L207.67 52L210.07 51.41L212.5 50.81L214.96 50.22L217.46 49.63L220 49.03L222.57 48.44L225.17 47.84L227.81 47.25L230.49 46.66L233.2 46.06L235.96 45.47L238.75 44.88L241.57 44.28L244.44 43.69L247.35 43.09L250.29 42.5L253.28 41.91L256.31 41.31L259.38 40.72L262.5 40.13L265.65 39.53L268.85 38.94L272.1 38.34L275.38 37.75L278.72 37.16L282.1 36.56L285.53 35.97L289 35.38"/><circle class="flg-fig__punto" cx="49" cy="158" r="3.2"/><circle class="flg-fig__punto flg-fig__punto--otra" cx="49" cy="98" r="3.2"/><circle class="flg-fig__punto" cx="94" cy="98" r="3.2"/><circle class="flg-fig__punto flg-fig__punto--otra" cx="94" cy="158" r="3.2"/><circle class="flg-fig__punto" cx="154" cy="68" r="3.2"/><circle class="flg-fig__punto flg-fig__punto--otra" cx="154" cy="188" r="3.2"/><circle class="flg-fig__punto" cx="274" cy="38" r="3.2"/><circle class="flg-fig__punto flg-fig__punto--otra" cx="274" cy="218" r="3.2"/><circle class="flg-fig__punto flg-fig__punto--acento" cx="64" cy="128" r="4"/><text x="289" y="24.38" class="flg-fig__nombre flg-fig__nombre--acento" text-anchor="end">y = log<tspan dy="4" font-size="72%">2</tspan><tspan dy="-4"> x</tspan></text><text x="289" y="241.62" class="flg-fig__nombre" text-anchor="end">y = log<tspan dy="4" font-size="72%">½</tspan><tspan dy="-4"> x</tspan></text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El reflejo</span><p>La gráfica de <span class="expresion">y = log<sub>a</sub> x</span>
+        es el reflejo de la de <span class="expresion">y = a<sup>x</sup></span> en la recta y = x, como lo viste en la
+        escena: lo que en una es (2, 4), en la otra es (4, 2).</p></li>
+      <li><span class="worked-steps__label">(1, 0)</span><p>Con x = 1, <span class="expresion">log<sub>a</sub> 1 = 0</span>:
+        toda log<sub>a</sub> x pasa por (1, 0), sin importar la base. Es el reflejo de (0, 1), por donde pasan todas las
+        a<sup>x</sup>.</p></li>
+      <li><span class="worked-steps__label">Crece o decrece</span><p>Si a &gt; 1, la gráfica sube, cada vez más despacio:
+        para que log<sub>2</sub> x suba de 2 a 3, x tiene que ir de 4 a 8. Si 0 &lt; a &lt; 1, la gráfica baja:
+        <span class="expresion">log<sub>½</sub> 2 = −1</span>, porque (½)<sup>−1</sup> = 2.</p></li>
+      <li><span class="worked-steps__label">El eje y</span><p>Cerca de x = 0, la gráfica se acerca al eje y sin tocarlo:
+        el eje y, x = 0, es su <strong>asíntota</strong>.</p></li>
+      <li><span class="worked-steps__label">Dominio y rango</span><p>No hay logaritmo de 0 ni de un negativo: el dominio
+        es <span class="expresion">x &gt; 0</span>, o sea (0, ∞). En cambio, y puede ser cualquier número: el rango son
+        todos los reales. Son el dominio y el rango de a<sup>x</sup>, intercambiados, como los leíste en
+        <a href="./funciones.html">Funciones</a>.</p></li>
+      <li><span class="worked-steps__label">En el eje x</span><p><span class="expresion">log<sub>½</sub> x = −log<sub>2</sub> x</span>:
+        la gráfica de log<sub>½</sub> x es el reflejo de la de log<sub>2</sub> x en el eje x: (2, 1) y (2, −1), (4, 2) y
+        (4, −2).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">No hay logaritmo de 0 ni de un negativo.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Dominio</span><span>x &gt; 0</span></p>
+          <p><span class="tele-formulas__rotulo">Rango</span><span>todos los reales</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El eje y es su asíntota: se acerca sin tocarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEcuaciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEcuaciones">
+        <span class="lesson-section__kicker">Reglas</span> Ecuaciones con logaritmos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Si las bases no se pueden igualar, cambia de forma.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Exponencial</p>
+          <p>2<sup>x</sup> = 5</p>
+          <p>x = log<sub>2</sub> 5</p>
+        </div>
+      </div>
+      <p class="tele-idea__apoyo">log<sub>2</sub> 5 se deja así: está entre 2 y 3.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>En una <strong>ecuación exponencial</strong>, la x está en el exponente; en
+      una <strong>logarítmica</strong>, adentro de un logaritmo. En las dos se cambia de forma, y queda una ecuación
+      como las de <a href="./ecuaciones-primer-grado.html">Ecuaciones</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Exponencial</span><p><span class="expresion">2<sup>x</sup> = 5</span>: 5 no es
+        potencia de 2, así que las bases no se pueden igualar como en
+        <a href="./funciones-exponenciales.html">Funciones exponenciales</a>. Se pasa a la forma logarítmica:
+        <span class="expresion">x = log<sub>2</sub> 5</span>, y se deja así. Está entre 2 y 3, porque
+        2<sup>2</sup> = 4 y 2<sup>3</sup> = 8.</p></li>
+      <li><span class="worked-steps__label">Logarítmica</span><p><span class="expresion">log<sub>2</sub> (x + 1) = 3</span>.
+        Se pasa a la forma exponencial: <span class="expresion">x + 1 = 2<sup>3</sup> = 8</span>, así que x = 7.
+        Comprueba: <span class="expresion">log<sub>2</sub> (7 + 1) = log<sub>2</sub> 8 = 3</span>.</p></li>
+      <li><span class="worked-steps__label">Con propiedades</span><p><span class="expresion">log x + log (x − 3) = 1</span>.
+        Primero se juntan: <span class="expresion">log [x(x − 3)] = 1</span>. En forma exponencial,
+        <span class="expresion">x(x − 3) = 10<sup>1</sup> = 10</span>, o sea
+        <span class="expresion">x<sup>2</sup> − 3x − 10 = 0</span>, una ecuación de segundo grado como las de
+        <a href="./cuadraticas-sistemas.html">Cuadráticas</a>. Se factoriza:
+        <span class="expresion">(x − 5)(x + 2) = 0</span>, y x = 5 o x = −2.</p></li>
+      <li><span class="worked-steps__label">El dominio</span><p>x = −2 no sirve: pide log (−2), y no hay logaritmo de un
+        negativo. <strong>Siempre se comprueba el dominio.</strong> Con x = 5:
+        <span class="expresion">log 5 + log 2 = log 10 = 1</span>. Sí cumple.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con un logaritmo, también se cambia de forma.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Logarítmica</p>
+            <p>log<sub>2</sub> (x + 1) = 3</p>
+            <p>x + 1 = 2<sup>3</sup></p>
+            <p>x + 1 = 8</p>
+            <p>x = 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Junta y cambia de forma.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Base 10</p>
+            <p>log x + log (x − 3) = 1</p>
+            <p>log [x(x − 3)] = 1</p>
+            <p>x(x − 3) = 10</p>
+            <p>x<sup>2</sup> − 3x − 10 = 0</p>
+            <p>(x − 5)(x + 2) = 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Siempre se comprueba el dominio.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">x = 5</p>
+            <p>log 5 + log 2</p>
+            <p>= log 10</p>
+            <p>= 1<span class="tele-veredicto">sí</span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">x = −2</p>
+            <p>log (−2)<span class="tele-veredicto tele-veredicto--no">no existe</span></p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">x = −2 se descarta.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoFlg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFlg">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El logaritmo de una suma no se separa.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">log<sub>2</sub> (4 + 4) = log<sub>2</sub> 4 + log<sub>2</sub> 4</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">log<sub>2</sub> (4 + 4) = log<sub>2</sub> 8 = 3</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Una suma</span><p><span class="expresion">log (M + N)</span> no es
+        <span class="expresion">log M + log N</span>. Con números:
+        <span class="expresion">log<sub>2</sub> (4 + 4) = log<sub>2</sub> 8 = 3</span>, pero
+        <span class="expresion">log<sub>2</sub> 4 + log<sub>2</sub> 4 = 2 + 2 = 4</span>. La propiedad es para un
+        producto: <span class="expresion">log<sub>2</sub> (4 · 4) = log<sub>2</sub> 16 = 4</span>.</p></li>
+      <li><span class="worked-steps__label">No es dividir</span><p><span class="expresion">log<sub>2</sub> 8</span> no es
+        <span class="expresion"><span class="fr"><span class="fr__n">8</span><span class="fr__d">2</span></span> = 4</span>: es el exponente, 3, porque 2<sup>3</sup> = 8.</p></li>
+      <li><span class="worked-steps__label">El de 1</span><p><span class="expresion">log<sub>a</sub> 1 = 0</span>, no 1,
+        porque a<sup>0</sup> = 1. El que vale 1 es <span class="expresion">log<sub>a</sub> a</span>.</p></li>
+      <li><span class="worked-steps__label">Ni 0 ni negativos</span><p>No hay logaritmo de 0 ni de un negativo: una
+        solución que lo pida se descarta, como x = −2 en la ecuación de arriba.</p></li>
+      <li><span class="worked-steps__label">El cuadrado</span><p><span class="expresion">(log x)<sup>2</sup></span> no es
+        <span class="expresion">2 log x</span>. Con base 2 y x = 8:
+        <span class="expresion">(log<sub>2</sub> 8)<sup>2</sup> = 3<sup>2</sup> = 9</span>, pero
+        <span class="expresion">2 log<sub>2</sub> 8 = log<sub>2</sub> 8<sup>2</sup> = log<sub>2</sub> 64 = 6</span>. El
+        exponente sale adelante sólo si está adentro del logaritmo, pegado al número: en log<sub>2</sub> 8<sup>2</sup>, sí; en
+        (log<sub>2</sub> 8)<sup>2</sup>, no.</p></li>
+      <li><span class="worked-steps__label">Las formas</span><p><span class="expresion">log<sub>a</sub> x = y</span> es
+        <span class="expresion">a<sup>y</sup> = x</span>, no <span class="expresion">x<sup>y</sup> = a</span>. La base
+        del logaritmo es la base de la potencia: <span class="expresion">log<sub>2</sub> 8 = 3</span> es
+        2<sup>3</sup> = 8, no 8<sup>3</sup> = 2.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El logaritmo es un exponente, no una división.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">log<sub>2</sub> 8 = <span class="fr"><span class="fr__n">8</span><span class="fr__d">2</span></span> = 4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">log<sub>2</sub> 8 = 3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Porque 2<sup>3</sup> = 8.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El logaritmo de 1 es 0.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">log<sub>a</sub> 1 = 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">log<sub>a</sub> 1 = 0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Porque a<sup>0</sup> = 1.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">No hay logaritmo de 0 ni de un negativo.</p>
+        <div class="tele-formulas flg-formulas-par">
+          <p><span class="tele-formulas__rotulo">No existe</span><span>log 0</span></p>
+          <p><span class="tele-formulas__rotulo">No existe</span><span>log (−2)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Una solución que lo pida se descarta.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sólo sale adelante el exponente de adentro del logaritmo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(log<sub>2</sub> 8)<sup>2</sup> = 2 log<sub>2</sub> 8 = 6</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(log<sub>2</sub> 8)<sup>2</sup> = 3<sup>2</sup> = 9</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La base del logaritmo es la base de la potencia.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">log<sub>2</sub> 8 = 3 es 8<sup>3</sup> = 2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">log<sub>2</sub> 8 = 3 es 2<sup>3</sup> = 8</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFlg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFlg">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: con la definición, las propiedades y la comprobación.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Resuelve log<sub>3</sub> x + log<sub>3</sub> (x + 6) = 3.
+          Comprueba las soluciones.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x = 3</p>
+          <p>x = −9 no sirve</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Juntar</span><p>Dos logaritmos de la misma base que se suman son el
+            logaritmo del producto: <span class="expresion">log<sub>3</sub> [x(x + 6)] = 3</span>.</p></li>
+          <li><span class="worked-steps__label">Cambiar de forma</span><p><span class="expresion">x(x + 6) = 3<sup>3</sup> = 27</span>,
+            o sea <span class="expresion">x<sup>2</sup> + 6x − 27 = 0</span>.</p></li>
+          <li><span class="worked-steps__label">Factorizar</span><p>Dos números que multiplicados den −27 y sumados den 6:
+            9 y −3. <span class="expresion">(x + 9)(x − 3) = 0</span>, así que x = −9 o x = 3.</p></li>
+          <li><span class="worked-steps__label">El dominio</span><p>x = −9 pide <span class="expresion">log<sub>3</sub> (−9)</span>,
+            que no existe: se descarta.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con x = 3:
+            <span class="expresion">log<sub>3</sub> 3 + log<sub>3</sub> 9 = 1 + 2 = 3</span>. Sí cumple.
+            <strong>La solución es x = 3.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>El pH dice qué tan ácida es una
+          sustancia: pH = −log [H<sup>+</sup>], donde [H<sup>+</sup>] es su concentración de iones de hidrógeno, en
+          mol/L.</span><span data-solo-proyeccion>pH = −log [H<sup>+</sup>].</span> El jugo de limón tiene
+          [H<sup>+</sup>] = 0.01&nbsp;mol/L, y el café, 0.00001&nbsp;mol/L. ¿Qué pH tiene cada uno? ¿Cuántas veces más
+          ácido es el limón?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Limón: pH = 2</p>
+          <p>Café: pH = 5</p>
+          <p>1,000 veces más ácido</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Potencias de 10</span><p><span class="expresion">0.01 = <span class="fr"><span class="fr__n">1</span><span class="fr__d">100</span></span> = 10<sup>−2</sup></span>
+            y <span class="expresion">0.00001 = <span class="fr"><span class="fr__n">1</span><span class="fr__d">100,000</span></span> = 10<sup>−5</sup></span>.</p></li>
+          <li><span class="worked-steps__label">El limón</span><p><span class="expresion">pH = −log 10<sup>−2</sup> = −(−2) = 2</span>.</p></li>
+          <li><span class="worked-steps__label">El café</span><p><span class="expresion">pH = −log 10<sup>−5</sup> = −(−5) = 5</span>.</p></li>
+          <li><span class="worked-steps__label">Cuántas veces</span><p>Se dividen las concentraciones:
+            <span class="expresion"><span class="fr"><span class="fr__n">10<sup>−2</sup></span><span class="fr__d">10<sup>−5</sup></span></span> = 10<sup>−2 − (−5)</sup> = 10<sup>3</sup> = 1,000</span>.
+            <strong>El limón tiene pH 2 y el café, pH 5; el limón es 1,000 veces más ácido.</strong></p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Cada punto menos de pH es 10 veces más ácido: de 5 a 2
+            bajan 3 puntos, y 10 · 10 · 10 = 1,000.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["flg-evalua", "flg-propiedades", "flg-ecuaciones", "flg-grafica"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-funciones-<wbr>logaritmicas.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h4m2 0h5m1 0h2m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h2m6 0h1m4 0h1m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m4 0h3m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m5 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h2m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h4m3 0h2m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m2 0h2m4 0h1m1 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h2m1 0h2m1 0h1m2 0h2m2 0h5m3 0h5M5 13.5h1m1 0h1m5 0h1m1 0h10m2 0h1m2 0h1m1 0h1m2 0h1m2 0h2M4 14.5h2m1 0h1m2 0h1m1 0h4m2 0h1m2 0h1m4 0h1m1 0h8m2 0h3M4 15.5h4m4 0h1m1 0h1m3 0h1m1 0h1m4 0h4m1 0h1m1 0h2m1 0h2m3 0h1M8 16.5h3m4 0h2m3 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M5 17.5h1m1 0h1m4 0h3m2 0h1m2 0h2m1 0h2m1 0h2m4 0h1m2 0h1M4 18.5h1m2 0h2m1 0h1m1 0h4m1 0h5m2 0h3m1 0h2m1 0h1m1 0h5m2 0h1M6 19.5h4m1 0h1m3 0h4m1 0h3m2 0h3m2 0h1m1 0h1m2 0h2M10 20.5h2m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3M4 21.5h1m2 0h1m7 0h3m1 0h1m2 0h4m1 0h1m1 0h1m2 0h2m5 0h1M10 22.5h1m5 0h2m1 0h2m4 0h2m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m2 0h1m2 0h1m7 0h1m3 0h3m2 0h1m1 0h2m1 0h2m5 0h1M4 24.5h1m2 0h4m5 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3M6 25.5h2m1 0h1m2 0h2m1 0h2m1 0h1m4 0h2m2 0h4m1 0h1m4 0h1M4 26.5h1m2 0h1m2 0h8m1 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h5m1 0h2M8 27.5h1m5 0h3m1 0h3m4 0h4m1 0h7m3 0h1M5 28.5h2m2 0h5m5 0h1m2 0h2m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h4m3 0h2m3 0h5m2 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m1 0h1m3 0h2m3 0h3m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m2 0h2m2 0h2m1 0h2m1 0h1m2 0h1m1 0h2m1 0h3m6 0h2m3 0h2M4 32.5h1m2 0h1m1 0h2m1 0h3m1 0h2m2 0h2m4 0h1m1 0h9m1 0h2M12 33.5h1m1 0h1m5 0h2m1 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m2 0h1m3 0h1m1 0h3m2 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m2 0h2m1 0h6m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h7m3 0h1m1 0h1m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h4m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m12 0h4M4 39.5h1m5 0h1m4 0h3m1 0h1m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m3 0h1M4 40.5h7m1 0h2m5 0h3m4 0h2m1 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFlg">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFlg">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:funciones-logaritmicas" data-modos='[
+      {"id":"evalua","nombre":"Evalúa","generadores":["flg-evalua"]},
+      {"id":"propiedades","nombre":"Propiedades","generadores":["flg-propiedades"]},
+      {"id":"ecuaciones","nombre":"Ecuaciones","generadores":["flg-ecuaciones"]},
+      {"id":"grafica","nombre":"La gráfica","generadores":["flg-grafica"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["flg-evalua","flg-propiedades","flg-ecuaciones","flg-grafica"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-funciones-logaritmicas.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/ondas-sonido.html">En física: las ondas y el sonido →</a>
+  </nav>
+</footer>
+</body>
+</html>

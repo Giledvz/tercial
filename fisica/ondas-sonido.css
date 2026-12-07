@@ -1,0 +1,205 @@
+/* Ondas y sonido · estilos propios de la lección: las dos escenas (la cuerda y el resorte), las tablas
+   y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se mide (el punto y la
+   espira marcados, la amplitud, la llave de λ y el aro que sigue a una cresta). La cuerda, el resorte,
+   la mano, el riel y las guías son neutros. */
+
+/* ---------- Las escenas ---------- */
+.escena-ondas {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.ondas-cuerda {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ondas-riel,
+.ondas-varilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ondas-varilla { stroke-width: 3; }
+
+.ondas-mano {
+  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  stroke: none;
+}
+
+/* La línea de equilibrio y el nivel de las crestas. */
+.ondas-equilibrio,
+.ondas-nivel {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.ondas-nivel { stroke: var(--color-text-meta); stroke-opacity: .55; }
+
+/* El camino del punto marcado (y de la espira): por ahí sube y baja, o va y viene. */
+.ondas-guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.ondas-reposo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ondas-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
+
+.ondas-aro {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.ondas-llave {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+.ondas-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.ondas-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+.ondas-flecha-v {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ondas-flecha-v__punta { fill: var(--color-text-meta); stroke: none; }
+
+.ondas-espira {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+}
+
+.ondas-espira--marca { stroke: var(--color-accent); stroke-width: 2.2; }
+
+/* Los rótulos van en la letra del texto, que trae λ (Fraunces no la tiene). */
+.ondas-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.ondas-simbolo {
+  fill: var(--color-accent);
+  font-family: var(--font-family-body);
+  font-size: 15px;
+  font-style: italic;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-ondas[data-quieta] * { transition: none !important; }
+
+/* ---------- Las tablas ---------- */
+/* Dos columnas cortas: caben en un celular sin desplazarse. */
+.reference-table.ondas-tabla { min-width: 0; }
+
+/* Los encabezados llevan unidades (m/s): en mayúsculas cambiarían de significado. */
+.ondas-tabla thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ondas-tabla td { font-variant-numeric: tabular-nums; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.ondas-bloque { margin-top: var(--space-7); }
+.ondas-paso { margin-top: var(--space-5); }
+
+/* ---------- ms → s y kHz → Hz con paréntesis, igual que en Conversiones y Calor y temperatura ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
+   También en los pasos de la práctica, que escribe ejercicios-ondas-sonido.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-ondas {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 38);
+}
+
+/* En la tele, los letreros de las escenas, la frase que las acompaña, los planteos de los ejemplos y
+   las preguntas del reto van con la letra de las cuentas (cifras sin adornos y λ de verdad), como las
+   piezas de la tele en leccion.css. Ninguna escena mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .ondas-rotulo,
+html[data-proyeccion] .es-proyectada .ondas-simbolo,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ondas-tabla,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Aquí ninguna fórmula lleva flecha: dos columnas, el rótulo y lo que dice. Con las dos columnas vacías
+   de leccion.css, sus huecos alargaban la caja más allá del borde derecho en una tele 4:3. Sólo las
+   conversiones usan las cuatro: rótulo · cuenta · = · resultado. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .ondas-convierte .tele-formulas { grid-template-columns: repeat(4, auto); }
+
+/* Los paréntesis de las conversiones son anchos: a 3.2 u caben también en una tele 4:3 (1024 × 768). */
+html[data-proyeccion] .ondas-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
