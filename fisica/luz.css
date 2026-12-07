@@ -1,0 +1,220 @@
+/* La luz · estilos propios de la lección: las dos escenas (el láser que rebota en un espejo y el que cruza
+   un bloque de vidrio), las tablas del índice de refracción y del espectro, la conversión con paréntesis y
+   su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío
+   a todo <svg>: aquí cada forma declara los suyos. Un solo acento: la luz (el rayo, su pulso y sus puntas)
+   y los ángulos que se miden. El espejo, el vidrio, las normales y el láser son neutros. */
+
+.escena-luz {
+  --luz-gris: var(--color-text-meta);
+  --luz-vidrio: color-mix(in srgb, var(--color-text-meta) 16%, transparent);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- El espejo ---------- */
+.luz-espejo {
+  fill: color-mix(in srgb, var(--color-text-meta) 22%, var(--color-bg-page));
+  stroke: none;
+}
+
+.luz-espejo__cara {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.luz-espejo__respaldo {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+/* ---------- El bloque de vidrio ---------- */
+.luz-vidrio {
+  fill: var(--luz-vidrio);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+}
+
+/* ---------- La normal, el rayo y los ángulos ---------- */
+.luz-normal {
+  fill: none;
+  stroke: var(--luz-gris);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 3;
+}
+
+.luz-rayo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.luz-rayo__punta,
+.luz-pulso { fill: var(--color-accent); stroke: none; }
+
+.luz-pulso { stroke: var(--color-bg-page); stroke-width: 1.4; }
+
+.luz-punto { fill: var(--color-text-secondary); stroke: none; }
+
+.luz-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+/* ---------- El apuntador láser ---------- */
+.luz-laser {
+  fill: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.luz-laser__punta {
+  fill: var(--color-text-secondary);
+  stroke: none;
+}
+
+.luz-laser__boton {
+  fill: var(--color-text-secondary);
+  stroke: none;
+}
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.luz-rotulo {
+  fill: var(--luz-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.luz-rotulo--fuerte { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+
+.luz-valor {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.luz-valor--angulo { font-size: 14px; }
+
+.luz-pot { font-size: .72em; }
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .luz-rotulo { font-size: 14px; }
+  .luz-valor { font-size: 15px; }
+  .luz-valor--angulo { font-size: 16px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-luz[data-quieta] * { transition: none !important; }
+
+/* ---------- Las tablas: el índice de refracción y el espectro ---------- */
+.reference-table.luz-tabla { min-width: 0; }
+
+/* Los encabezados llevan unidades (m/s, nm): en mayúsculas cambiarían de significado. */
+.luz-tabla thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.luz-tabla td { font-variant-numeric: tabular-nums; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.luz-bloque { margin-top: var(--space-7); }
+.luz-paso { margin-top: var(--space-5); }
+
+/* ---------- km/s → m/s con un paréntesis, igual que en Conversiones ----------
+   La unidad que se cancela lleva su raya en el acento y el paréntesis es tan alto como su fracción. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-luz {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+/* En la tele, los letreros de las escenas, la frase que las acompaña, los planteos de los ejemplos y las
+   preguntas del reto van con la letra de las cuentas: cifras sin adornos y λ de verdad. Ninguna escena
+   mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .luz-rotulo,
+html[data-proyeccion] .es-proyectada .luz-valor,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. La conversión usa cuatro
+   (rótulo · cuenta · = · resultado). Su pantalla es el mismo contenedor que lleva .luz-convierte. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .luz-convierte.es-proyectada .tele-formulas { grid-template-columns: repeat(4, auto); }
+
+/* El paréntesis de la conversión es ancho: a 3.2 u cabe también en una tele 4:3 (1024 × 768). */
+html[data-proyeccion] .luz-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
+   largas no se salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}
+
+/* leccion.js agranda una pantalla corta hasta que algo toca el borde de la tele, sin contar el margen: la
+   conversión, ancha y bajita, llegaría hasta la orilla en 4:3. Este hueco invisible, del ancho del
+   margen y pegado a la derecha de las fórmulas, hace que se detenga antes. */
+html[data-proyeccion] .luz-convierte.es-proyectada .tele-formulas { position: relative; }
+html[data-proyeccion] .luz-convierte.es-proyectada .tele-formulas::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--u) * 6);
+  height: 1px;
+}

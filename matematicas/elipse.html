@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La elipse · Matemáticas · Tercial</title>
+<meta name="description" content="La elipse en el plano: todos los puntos cuya suma de distancias a dos focos es siempre la misma. Se dibuja con un hilo y dos clavos. Sus ecuaciones con el centro en el origen y en C(h, k), cómo leer sus vértices, sus focos, sus ejes, su excentricidad y su lado recto, cómo escribirla con el centro, los vértices y los focos, y la forma general, de ida y de regreso completando el cuadrado con su factor. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-elipse">
+<meta name="tercial:resource-title" content="La elipse">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="elipse">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./elipse.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-elipse.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-elipse.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 19 · Matemáticas</p>
+    <h1 class="hero__title">La <em>elipse</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En La circunferencia juntaste los puntos que están a la misma distancia
+      de un centro, y en La parábola, los que están a la misma distancia de un foco y de una directriz. Ahora hay dos
+      focos, y lo que no cambia es la suma: lo que hay de cada punto a un foco, más lo que hay al otro. Esos puntos forman
+      una elipse. Aquí lees sus focos, sus ejes y su excentricidad, escribes sus ecuaciones y la pasas a la forma general
+      y de regreso.</span><span data-solo-proyeccion>La elipse: sus focos, sus ejes y su excentricidad, sus ecuaciones y
+      la forma general.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 19</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/luz.html">En física: la luz</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaEli" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaEli">
+        <span class="lesson-section__kicker">Idea central</span> Dos distancias que siempre suman lo mismo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una elipse: los puntos cuya suma de distancias a dos focos es siempre 2a.</p>
+      <div class="tele-formulas eli-formulas-par">
+        <p><span class="tele-formulas__rotulo">La suma</span><span>PF<sub>1</sub> + PF<sub>2</sub> = 2a</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se dibuja con dos clavos y un hilo.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Dos clavos <em>y un hilo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Clava dos clavos en una tabla, amarra a ellos las puntas de un hilo más largo que la distancia entre los clavos
+          y estíralo con la punta de un lápiz. Si mueves el lápiz con el hilo siempre tenso, dibuja una curva cerrada, como
+          un círculo aplastado: una <strong>elipse</strong>. Así trazan los jardineros los prados con esta forma, con dos
+          estacas y una cuerda. Los clavos son sus <strong>focos</strong>.</p>
+        <p>El hilo no cambia de largo: lo que hay del lápiz a un clavo, más lo que hay al otro, siempre suma lo mismo. A ese
+          largo se le llama <strong>2a</strong>. Cada distancia sale con la fórmula de <a href="./recta.html">La recta</a>,
+          así que la condición se vuelve una ecuación. Y si juntas los dos clavos en uno, el hilo se dobla a la mitad y el
+          lápiz dibuja una circunferencia de radio a, como las de <a href="./circunferencia.html">La circunferencia</a>: la
+          circunferencia es una elipse con los dos focos juntos.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaEli" data-diapositiva="una" data-elipse>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaEli">
+        <span class="lesson-section__kicker">Observa</span> El hilo, siempre tenso
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Los focos son F<sub>1</sub>(−3, 0) y F<sub>2</sub>(3, 0), en una
+      cuadrícula con la misma escala en los dos ejes, y el hilo mide 10. El lápiz P lo mantiene tenso y recorre la curva.
+      En cada parada se mide cada tramo del hilo, de P a un foco. Al final aparece el triángulo de a, b y c.</p>
+    <figure class="leccion-figura eli-escena-figura">
+      <svg class="escena-mate eli-escena" data-escena-eli="elipse" viewBox="0 0 640 330" role="img" aria-labelledby="eliTitulo">
+        <title id="eliTitulo">Unos ejes con la misma escala en x y en y, con dos clavos en los focos, F1 en (menos 3, 0) y
+          F2 en (3, 0), y un hilo de largo 10 amarrado a los dos. El lápiz P aparece arriba, en B(0, 4), y el hilo va de P a
+          cada clavo: 5 y 5. Con el hilo tenso, P baja por la derecha hasta (3, 3.2), justo arriba de F2: 6.8 a F1 y 3.2 a
+          F2. Sigue hasta el vértice V(5, 0): 8 y 2. Da la vuelta por abajo y sube por la izquierda hasta (menos 4, 2.4):
+          2.6 y 7.4. Siempre suman 10. La curva que dibuja es la elipse. Al final, P vuelve a B(0, 4) y aparece un
+          triángulo rectángulo: del centro a B, b igual a 4; del centro a F2, c igual a 3; y de B a F2, el hilo, a igual a
+          5. c cuadrada igual a 25 menos 16, igual a 9, y la ecuación: x cuadrada sobre 25 más y cuadrada sobre 16 igual a
+          1.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>En cada punto, los dos tramos suman 10.</strong><span data-solo-lectura> Ése es el largo del hilo, 2a, así
+        que a = 5. Desde B(0, 4), la punta de arriba, el hilo llega a cada foco con 5: ahí se ve el triángulo de catetos
+        b = 4 y c = 3, con a = 5 de hipotenusa. La ecuación de esta elipse es
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">25</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">16</span></span> = 1</span>.</span><span data-solo-proyeccion> Ésa
+        es la elipse x<sup>2</sup>/25 + y<sup>2</sup>/16 = 1.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasOrigen" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasOrigen">
+        <span class="lesson-section__kicker">Reglas</span> Con el centro en el origen
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El denominador mayor es a<sup>2</sup>:</p>
+      <div class="tele-formulas eli-formulas-par">
+        <p><span class="tele-formulas__rotulo">Horizontal</span><span><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> = 1</span></p>
+        <p><span class="tele-formulas__rotulo">Vertical</span><span><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> = 1</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Pon el centro de la elipse en el origen y los focos sobre uno de los ejes,
+      a la misma distancia del centro. Esa distancia se llama <strong>c</strong>. Del centro a cada punta de la elipse en
+      el eje de los focos hay <strong>a</strong>, la mitad del hilo, y a cada punta del otro eje, <strong>b</strong>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Horizontal</span><p>Si los focos están sobre el eje x, en F(−c, 0) y F(c, 0),
+        la ecuación es <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> = 1</span>,
+        con a mayor que b. El eje largo, el <strong>eje mayor</strong>, es horizontal, y sus puntas son los
+        <strong>vértices</strong>, V(−a, 0) y V(a, 0). Las puntas del eje corto, el <strong>eje menor</strong>, son
+        B(0, −b) y B(0, b).</p></li>
+      <li><span class="worked-steps__label">Vertical</span><p>Si los focos están sobre el eje y, en F(0, −c) y F(0, c), la
+        a<sup>2</sup> pasa abajo de la y: <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> = 1</span>,
+        con los vértices en V(0, −a) y V(0, a). El denominador mayor siempre es a<sup>2</sup>, y dice dónde está el eje
+        mayor: bajo la x, horizontal; bajo la y, vertical.</p></li>
+      <li><span class="worked-steps__label">c, con Pitágoras</span><p>Desde B(0, b), la punta de arriba, los dos tramos del
+        hilo miden lo mismo, así que cada uno mide a. Con el centro y un foco forman un triángulo rectángulo de catetos b y
+        c, con a de hipotenusa: <span class="expresion">a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup></span>, o sea
+        <span class="expresion">c<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup></span>. Ése es el triángulo del final de la
+        escena: <span class="expresion">c<sup>2</sup> = 25 − 16 = 9</span> y c = 3.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">64</span></span> = 1</span>, el 100 está bajo la x: es
+        horizontal, con a = 10 y b = 8. Así que <span class="expresion">c<sup>2</sup> = 100 − 64 = 36</span> y c = 6. Los
+        vértices son V(−10, 0) y V(10, 0); las puntas del eje menor, B(0, −8) y B(0, 8); y los focos, F(−6, 0) y
+        F(6, 0).</p></li>
+      <li><span class="worked-steps__label">Los ejes</span><p>El eje mayor mide 2a; el menor, 2b; y de un foco al otro hay
+        2c. En la del ejemplo: 20, 16 y 12.</p></li>
+      <li><span class="worked-steps__label">La excentricidad</span><p>Dice qué tan alargada es:
+        <span class="expresion">e = <span class="fr"><span class="fr__n">c</span><span class="fr__d">a</span></span></span>. Como c es menor que a, queda entre 0 y 1: cerca de 0, la elipse es
+        casi una circunferencia; cerca de 1, muy alargada. En la del ejemplo,
+        <span class="expresion">e = <span class="fr"><span class="fr__n">6</span><span class="fr__d">10</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span>. Las órbitas de los planetas son elipses casi
+        redondas: la de la Tierra tiene e ≈ 0.017.</p></li>
+      <li><span class="worked-steps__label">El lado recto</span><p>Es la cuerda que pasa por un foco, de un lado de la elipse
+        al otro, en perpendicular al eje mayor: lo ancha que es a la altura del foco. Mide
+        <span class="expresion"><span class="fr"><span class="fr__n">2b<sup>2</sup></span><span class="fr__d">a</span></span></span>. En la del ejemplo,
+        <span class="expresion"><span class="fr"><span class="fr__n">2 · 64</span><span class="fr__d">10</span></span> = <span class="fr"><span class="fr__n">128</span><span class="fr__d">10</span></span> = 12.8</span>.</p></li>
+      <li><span class="worked-steps__label">Vertical</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">144</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">169</span></span> = 1</span>, el denominador mayor, 169,
+        está bajo la y: es vertical, con a = 13 y b = 12. Como
+        <span class="expresion">c<sup>2</sup> = 169 − 144 = 25</span>, c = 5: los vértices son V(0, −13) y V(0, 13), y los
+        focos, F(0, −5) y F(0, 5).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El 100 está bajo la x: es horizontal.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">64</span></span> = 1</p>
+            <p>a = 10</p>
+            <p>b = 8</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pitágoras</p>
+            <p>c<sup>2</sup> = 100 − 64 = 36</p>
+            <p>c = 6</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sus puntos y sus ejes:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Los puntos</p>
+            <p>V(±10, 0)</p>
+            <p>B(0, ±8)</p>
+            <p>F(±6, 0)</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Los ejes</p>
+            <p>eje mayor: 2a = 20</p>
+            <p>eje menor: 2b = 16</p>
+            <p>entre los focos: 2c = 12</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">e está entre 0 y 1: cerca de 0, casi redonda.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La excentricidad</p>
+            <p>e = <span class="fr"><span class="fr__n">c</span><span class="fr__d">a</span></span> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">10</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El lado recto</p>
+            <p><span class="fr"><span class="fr__n">2b<sup>2</sup></span><span class="fr__d">a</span></span> = <span class="fr"><span class="fr__n">2 · 64</span><span class="fr__d">10</span></span> = 12.8</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El 169 está bajo la y: vertical.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">144</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">169</span></span> = 1</p>
+            <p>a = 13</p>
+            <p>b = 12</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pitágoras</p>
+            <p>c<sup>2</sup> = 169 − 144 = 25</p>
+            <p>c = 5</p>
+            <p>F(0, ±5)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> lo que sale de un foco de una elipse rebota en
+      ella y llega al otro foco. En una «galería de los susurros», un salón con techo o paredes en forma de elipse, alguien
+      habla quedito en un foco y se le oye en el otro, al otro lado del salón. La luz rebota igual: lo ves en
+      <a href="../fisica/luz.html">La luz</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física: lo que sale de un foco rebota en la elipse y llega al otro.</p>
+        <p class="tele-idea__apoyo">Así funcionan las galerías de los susurros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaEli" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaEli">
+        <span class="lesson-section__kicker">Compara</span> ¿Horizontal o vertical?
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El denominador mayor dice hacia dónde es larga.</p>
+      <p class="tele-idea__apoyo">Bajo la x: horizontal. Bajo la y: vertical. Los focos siempre van en el eje mayor.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>En la figura, dos elipses con el centro en el origen, a = 5 y b = 3, con la
+      misma escala en los dos ejes; cada una con sus focos.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="eli-fig eli-fig--compara" viewBox="0 0 290 162" role="img" aria-labelledby="comparaTitulo"><title id="comparaTitulo">Dos elipses con el centro en el origen, cada una en su cuadro, con la misma escala en x y en y. A la izquierda, x cuadrada sobre 25 más y cuadrada sobre 9 igual a 1: el 25 está bajo la x, así que es ancha, de menos 5 a 5 en x y de menos 3 a 3 en y, con sus focos en (menos 4, 0) y (4, 0), sobre el eje mayor horizontal. A la derecha, x cuadrada sobre 9 más y cuadrada sobre 25 igual a 1: el 25 está bajo la y, así que es alta, de menos 3 a 3 en x y de menos 5 a 5 en y, con sus focos en (0, menos 4) y (0, 4), sobre el eje mayor vertical. Es la misma elipse, girada.</title><path class="eli-fig__rejilla" d="M8 124V4M8 124H128M18 124V4M8 114H128M28 124V4M8 104H128M38 124V4M8 94H128M48 124V4M8 84H128M58 124V4M8 74H128M78 124V4M8 54H128M88 124V4M8 44H128M98 124V4M8 34H128M108 124V4M8 24H128M118 124V4M8 14H128M128 124V4M8 4H128"/><path class="eli-fig__eje" d="M8 64H128M68 124V4"/><path class="eli-fig__curva" d="M118 64L117.93 62.43L117.73 60.86L117.38 59.31L116.91 57.76L116.3 56.24L115.55 54.73L114.68 53.25L113.68 51.8L112.55 50.38L111.3 49L109.93 47.66L108.45 46.37L106.86 45.12L105.16 43.93L103.36 42.79L101.46 41.71L99.47 40.69L97.39 39.73L95.23 38.84L93 38.02L90.7 37.27L88.34 36.59L85.92 35.99L83.45 35.47L80.94 35.02L78.4 34.66L75.82 34.37L73.23 34.16L70.62 34.04L68 34L65.38 34.04L62.77 34.16L60.18 34.37L57.6 34.66L55.06 35.02L52.55 35.47L50.08 35.99L47.66 36.59L45.3 37.27L43 38.02L40.77 38.84L38.61 39.73L36.53 40.69L34.54 41.71L32.64 42.79L30.84 43.93L29.14 45.12L27.55 46.37L26.07 47.66L24.7 49L23.45 50.38L22.32 51.8L21.32 53.25L20.45 54.73L19.7 56.24L19.09 57.76L18.62 59.31L18.27 60.86L18.07 62.43L18 64L18.07 65.57L18.27 67.14L18.62 68.69L19.09 70.24L19.7 71.76L20.45 73.27L21.32 74.75L22.32 76.2L23.45 77.62L24.7 79L26.07 80.34L27.55 81.63L29.14 82.88L30.84 84.07L32.64 85.21L34.54 86.29L36.53 87.31L38.61 88.27L40.77 89.16L43 89.98L45.3 90.73L47.66 91.41L50.08 92.01L52.55 92.53L55.06 92.98L57.6 93.34L60.18 93.63L62.77 93.84L65.38 93.96L68 94L70.62 93.96L73.23 93.84L75.82 93.63L78.4 93.34L80.94 92.98L83.45 92.53L85.92 92.01L88.34 91.41L90.7 90.73L93 89.98L95.23 89.16L97.39 88.27L99.47 87.31L101.46 86.29L103.36 85.21L105.16 84.07L106.86 82.88L108.45 81.63L109.93 80.34L111.3 79L112.55 77.62L113.68 76.2L114.68 74.75L115.55 73.27L116.3 71.76L116.91 70.24L117.38 68.69L117.73 67.14L117.93 65.57L118 64Z"/><circle class="eli-fig__foco" cx="28" cy="64" r="2.8"/><circle class="eli-fig__foco" cx="108" cy="64" r="2.8"/><text x="35" y="60" class="eli-fig__letra" text-anchor="middle">F</text><text x="101" y="60" class="eli-fig__letra" text-anchor="middle">F</text><text x="68" y="141" class="eli-fig__ecuacion" text-anchor="middle">x²/25 + y²/9 = 1</text><text x="68" y="156" class="eli-fig__lado" text-anchor="middle">eje mayor horizontal</text><path class="eli-fig__rejilla" d="M162 124V4M162 124H282M172 124V4M162 114H282M182 124V4M162 104H282M192 124V4M162 94H282M202 124V4M162 84H282M212 124V4M162 74H282M232 124V4M162 54H282M242 124V4M162 44H282M252 124V4M162 34H282M262 124V4M162 24H282M272 124V4M162 14H282M282 124V4M162 4H282"/><path class="eli-fig__eje" d="M162 64H282M222 124V4"/><path class="eli-fig__curva" d="M252 64L251.96 61.38L251.84 58.77L251.63 56.18L251.34 53.6L250.98 51.06L250.53 48.55L250.01 46.08L249.41 43.66L248.73 41.3L247.98 39L247.16 36.77L246.27 34.61L245.31 32.53L244.29 30.54L243.21 28.64L242.07 26.84L240.88 25.14L239.63 23.55L238.34 22.07L237 20.7L235.62 19.45L234.2 18.32L232.75 17.32L231.27 16.45L229.76 15.7L228.24 15.09L226.69 14.62L225.14 14.27L223.57 14.07L222 14L220.43 14.07L218.86 14.27L217.31 14.62L215.76 15.09L214.24 15.7L212.73 16.45L211.25 17.32L209.8 18.32L208.38 19.45L207 20.7L205.66 22.07L204.37 23.55L203.12 25.14L201.93 26.84L200.79 28.64L199.71 30.54L198.69 32.53L197.73 34.61L196.84 36.77L196.02 39L195.27 41.3L194.59 43.66L193.99 46.08L193.47 48.55L193.02 51.06L192.66 53.6L192.37 56.18L192.16 58.77L192.04 61.38L192 64L192.04 66.62L192.16 69.23L192.37 71.82L192.66 74.4L193.02 76.94L193.47 79.45L193.99 81.92L194.59 84.34L195.27 86.7L196.02 89L196.84 91.23L197.73 93.39L198.69 95.47L199.71 97.46L200.79 99.36L201.93 101.16L203.12 102.86L204.37 104.45L205.66 105.93L207 107.3L208.38 108.55L209.8 109.68L211.25 110.68L212.73 111.55L214.24 112.3L215.76 112.91L217.31 113.38L218.86 113.73L220.43 113.93L222 114L223.57 113.93L225.14 113.73L226.69 113.38L228.24 112.91L229.76 112.3L231.27 111.55L232.75 110.68L234.2 109.68L235.62 108.55L237 107.3L238.34 105.93L239.63 104.45L240.88 102.86L242.07 101.16L243.21 99.36L244.29 97.46L245.31 95.47L246.27 93.39L247.16 91.23L247.98 89L248.73 86.7L249.41 84.34L250.01 81.92L250.53 79.45L250.98 76.94L251.34 74.4L251.63 71.82L251.84 69.23L251.96 66.62L252 64Z"/><circle class="eli-fig__foco" cx="222" cy="104" r="2.8"/><circle class="eli-fig__foco" cx="222" cy="24" r="2.8"/><text x="226" y="101.5" class="eli-fig__letra" text-anchor="start">F</text><text x="226" y="32.5" class="eli-fig__letra" text-anchor="start">F</text><text x="222" y="141" class="eli-fig__ecuacion" text-anchor="middle">x²/9 + y²/25 = 1</text><text x="222" y="156" class="eli-fig__lado" text-anchor="middle">eje mayor vertical</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El eje mayor</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">25</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">9</span></span> = 1</span>, el 25 está bajo la x: es
+        ancha, de −5 a 5 en x y de −3 a 3 en y. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>, el 25 está bajo la y: es
+        alta. Es la misma elipse, girada.</p></li>
+      <li><span class="worked-steps__label">Los focos</span><p>En las dos,
+        <span class="expresion">c<sup>2</sup> = 25 − 9 = 16</span> y c = 4. Van en el eje mayor, adentro de la elipse:
+        F(−4, 0) y F(4, 0) en la ancha; F(0, −4) y F(0, 4) en la alta.</p></li>
+      <li><span class="worked-steps__label">Lo que no cambia</span><p>Las dos tienen el mismo eje mayor, 10; el mismo eje
+        menor, 6; la misma excentricidad, <span class="expresion"><span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></span>; y el mismo lado recto,
+        <span class="expresion"><span class="fr"><span class="fr__n">2 · 9</span><span class="fr__d">5</span></span> = <span class="fr"><span class="fr__n">18</span><span class="fr__d">5</span></span></span>.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasCentro" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCentro">
+        <span class="lesson-section__kicker">Reglas</span> Con el centro en C(h, k)
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El centro lleva el signo contrario:</p>
+      <div class="tele-formulas eli-formulas-par">
+        <p><span class="tele-formulas__rotulo">Horizontal</span><span><span class="fr"><span class="fr__n">(x − h)<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">(y − k)<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> = 1</span></p>
+        <p><span class="tele-formulas__rotulo">Vertical</span><span><span class="fr"><span class="fr__n">(x − h)<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">(y − k)<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> = 1</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si el centro no está en el origen sino en C(h, k), la elipse se recorre,
+      como la de <a href="./circunferencia.html">La circunferencia</a>: la x se vuelve x − h y la y, y − k. Los vértices,
+      los focos y las puntas del eje menor se recorren con ella.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La forma</span><p>
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − h)<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">(y − k)<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> = 1</span>
+        tiene el eje mayor horizontal, y
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − h)<sup>2</sup></span><span class="fr__d">b<sup>2</sup></span></span> + <span class="fr"><span class="fr__n">(y − k)<sup>2</sup></span><span class="fr__d">a<sup>2</sup></span></span> = 1</span>,
+        vertical. Otra vez, el denominador mayor es a<sup>2</sup>. El centro lleva el signo contrario al del
+        paréntesis.</p></li>
+      <li><span class="worked-steps__label">Lee</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − 1)<sup>2</sup></span><span class="fr__d">16</span></span> + <span class="fr"><span class="fr__n">(y + 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>, el centro es
+        C(1, −2). El 25 está bajo la y: es vertical, con a = 5 y b = 4, y
+        <span class="expresion">c<sup>2</sup> = 25 − 16 = 9</span>, así que c = 3. Los vértices, 5 arriba y 5 abajo del
+        centro: V(1, 3) y V(1, −7). Los focos, a 3: F(1, 1) y F(1, −5). Las puntas del eje menor, a 4 a los lados:
+        B(−3, −2) y B(5, −2).</p></li>
+      <li><span class="worked-steps__label">Centro, vértice y foco</span><p>Con el centro C(−4, 1), un vértice V(6, 1) y
+        un foco F(4, 1), los tres tienen la misma y: el eje mayor es horizontal. Del centro al vértice hay
+        <span class="expresion">a = 6 − (−4) = 10</span>, y del centro al foco,
+        <span class="expresion">c = 4 − (−4) = 8</span>. Así que
+        <span class="expresion">b<sup>2</sup> = a<sup>2</sup> − c<sup>2</sup> = 100 − 64 = 36</span>, y la ecuación es
+        <span class="expresion"><span class="fr"><span class="fr__n">(x + 4)<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">(y − 1)<sup>2</sup></span><span class="fr__d">36</span></span> = 1</span>.</p></li>
+      <li><span class="worked-steps__label">Vértices y focos</span><p>Con los vértices V(−3, −3) y V(−3, 7) y los focos
+        F(−3, −2) y F(−3, 6), todos tienen la misma x: es vertical. El centro es el punto medio de los vértices:
+        <span class="expresion">k = <span class="fr"><span class="fr__n">−3 + 7</span><span class="fr__d">2</span></span> = 2</span>, así que C(−3, 2). Del centro a un vértice,
+        <span class="expresion">a = 7 − 2 = 5</span>; a un foco, <span class="expresion">c = 6 − 2 = 4</span>; y
+        <span class="expresion">b<sup>2</sup> = 25 − 16 = 9</span>. La ecuación es
+        <span class="expresion"><span class="fr"><span class="fr__n">(x + 3)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y − 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El 25 está bajo la y: es vertical.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p><span class="fr"><span class="fr__n">(x − 1)<sup>2</sup></span><span class="fr__d">16</span></span> + <span class="fr"><span class="fr__n">(y + 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</p>
+            <p>C(1, −2)</p>
+            <p>a = 5</p>
+            <p>b = 4</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con C(1, −2), a = 5 y b = 4:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pitágoras</p>
+            <p>c<sup>2</sup> = 25 − 16 = 9</p>
+            <p>c = 3</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Los puntos</p>
+            <p>V(1, 3) y V(1, −7)</p>
+            <p>F(1, 1) y F(1, −5)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">C(−4, 1), V(6, 1) y F(4, 1):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p>a = 6 − (−4) = 10</p>
+            <p>c = 4 − (−4) = 8</p>
+            <p>b<sup>2</sup> = 100 − 64 = 36</p>
+            <p><span class="fr"><span class="fr__n">(x + 4)<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">(y − 1)<sup>2</sup></span><span class="fr__d">36</span></span> = 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Vértices V(−3, −3) y V(−3, 7); focos F(−3, −2) y F(−3, 6):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El centro, a la mitad</p>
+            <p>k = <span class="fr"><span class="fr__n">−3 + 7</span><span class="fr__d">2</span></span> = 2</p>
+            <p>C(−3, 2)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con C(−3, 2):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p>a = 7 − 2 = 5</p>
+            <p>c = 6 − 2 = 4</p>
+            <p>b<sup>2</sup> = 25 − 16 = 9</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La ecuación</p>
+            <p><span class="fr"><span class="fr__n">(x + 3)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y − 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasGeneral" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasGeneral">
+        <span class="lesson-section__kicker">Reglas</span> La forma general
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La forma general:</p>
+      <div class="tele-formulas">
+        <p><span>Ax<sup>2</sup> + Cy<sup>2</sup> + Dx + Ey + F = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">A y C, del mismo signo y distintos. Aquí F es el número solo, no un foco.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si multiplicas por el común denominador, desarrollas los binomios al
+      cuadrado, como en <a href="./productos-notables.html">Productos notables</a>, y pasas todo a un lado, la ecuación
+      queda en su <strong>forma general</strong>. Para regresar se completa el cuadrado, como en
+      <a href="./circunferencia.html">La circunferencia</a> y <a href="./parabola.html">La parábola</a>, con un cuidado
+      más: el factor.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La forma</span><p>
+        <span class="expresion">Ax<sup>2</sup> + Cy<sup>2</sup> + Dx + Ey + F = 0</span>, con A y C del mismo signo y
+        distintos. Si fueran iguales, sería una circunferencia; si sólo una letra fuera al cuadrado, una parábola.
+        <strong>Ojo con la letra F:</strong> en la forma general, F es el número solo, como en la circunferencia y la
+        parábola; los focos siempre se escriben como puntos, con sus coordenadas, como F(1, 1).</p></li>
+      <li><span class="worked-steps__label">A la general</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − 3)<sup>2</sup></span><span class="fr__d">25</span></span> + <span class="fr"><span class="fr__n">(y + 2)<sup>2</sup></span><span class="fr__d">16</span></span> = 1</span>, multiplica todo
+        por <span class="expresion">25 · 16 = 400</span>:
+        <span class="expresion">16(x − 3)<sup>2</sup> + 25(y + 2)<sup>2</sup> = 400</span>. Desarrolla:
+        <span class="expresion">16(x<sup>2</sup> − 6x + 9) + 25(y<sup>2</sup> + 4y + 4) = 400</span>, o sea
+        <span class="expresion">16x<sup>2</sup> − 96x + 144 + 25y<sup>2</sup> + 100y + 100 = 400</span>. Pasa el 400 al
+        otro lado y junta los números:
+        <span class="expresion">16x<sup>2</sup> + 25y<sup>2</sup> − 96x + 100y − 156 = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Saca el factor</span><p>En
+        <span class="expresion">4x<sup>2</sup> + 9y<sup>2</sup> − 16x + 18y − 11 = 0</span>, junta lo de x y lo de y, y
+        pasa el número solo al otro lado: <span class="expresion">4x<sup>2</sup> − 16x + 9y<sup>2</sup> + 18y = 11</span>.
+        Saca el factor de cada cuadrado: <span class="expresion">4(x<sup>2</sup> − 4x) + 9(y<sup>2</sup> + 2y) = 11</span>.</p></li>
+      <li><span class="worked-steps__label">Completa</span><p>Adentro, completa cada cuadrado: la mitad de −4 es −2, y
+        <span class="expresion">(−2)<sup>2</sup> = 4</span>; la mitad de 2 es 1, y
+        <span class="expresion">1<sup>2</sup> = 1</span>. Pero el 4 queda multiplicado por su factor: de verdad sumaste
+        <span class="expresion">4 · 4 = 16</span>, y con la y, <span class="expresion">9 · 1 = 9</span>. Súmalos del otro
+        lado: <span class="expresion">4(x<sup>2</sup> − 4x + 4) + 9(y<sup>2</sup> + 2y + 1) = 11 + 16 + 9</span>, o sea
+        <span class="expresion">4(x − 2)<sup>2</sup> + 9(y + 1)<sup>2</sup> = 36</span>.</p></li>
+      <li><span class="worked-steps__label">Divide</span><p>A la derecha tiene que quedar 1: divide todo entre 36. Como
+        <span class="expresion">36 ÷ 4 = 9</span> y <span class="expresion">36 ÷ 9 = 4</span>, queda
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − 2)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y + 1)<sup>2</sup></span><span class="fr__d">4</span></span> = 1</span>: el centro es
+        C(2, −1), es horizontal, con a = 3 y b = 2.</p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p>El vértice V(5, −1), 3 a la derecha del centro, cumple la
+        general: <span class="expresion">4 · 25 + 9 · 1 − 16 · 5 + 18 · (−1) − 11</span>, o sea
+        <span class="expresion">100 + 9 − 80 − 18 − 11 = 0</span>.
+        Sí.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por 400, a la general:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Desarrolla</p>
+            <p><span class="fr"><span class="fr__n">(x − 3)<sup>2</sup></span><span class="fr__d">25</span></span> + <span class="fr"><span class="fr__n">(y + 2)<sup>2</sup></span><span class="fr__d">16</span></span> = 1</p>
+            <p>16(x − 3)<sup>2</sup> + 25(y + 2)<sup>2</sup> = 400</p>
+            <p>16x<sup>2</sup> + 25y<sup>2</sup> − 96x + 100y − 156 = 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De la general a la ordinaria: saca el factor.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Agrupa</p>
+            <p>4x<sup>2</sup> + 9y<sup>2</sup> − 16x + 18y − 11 = 0</p>
+            <p>4(x<sup>2</sup> − 4x) + 9(y<sup>2</sup> + 2y) = 11</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Completa: lo de adentro va por su factor.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Completa</p>
+            <p>4(x<sup>2</sup> − 4x + 4) + 9(y<sup>2</sup> + 2y + 1)</p>
+            <p>= 11 + 16 + 9 = 36</p>
+            <p>4(x − 2)<sup>2</sup> + 9(y + 1)<sup>2</sup> = 36</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Que quede 1: divide entre 36.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Divide</p>
+            <p>4(x − 2)<sup>2</sup> + 9(y + 1)<sup>2</sup> = 36</p>
+            <p><span class="fr"><span class="fr__n">(x − 2)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y + 1)<sup>2</sup></span><span class="fr__d">4</span></span> = 1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lee</p>
+            <p>C(2, −1)</p>
+            <p>a = 3</p>
+            <p>b = 2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoEli" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoEli">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En <span class="expresion">x<sup>2</sup>/64 + y<sup>2</sup>/100 = 1</span>, a<sup>2</sup> es el denominador mayor:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">a = 8, horizontal</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">a = 10, vertical</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El denominador mayor</span><p>En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">64</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">100</span></span> = 1</span>, a<sup>2</sup> es 100, aunque
+        esté bajo la y: a = 10 y el eje mayor es vertical. No es a = 8 ni horizontal.</p></li>
+      <li><span class="worked-steps__label">c, con una resta</span><p>
+        <span class="expresion">c<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup></span>, no
+        a<sup>2</sup> + b<sup>2</sup>: a es la hipotenusa, el lado más largo. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">169</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>,
+        <span class="expresion">c<sup>2</sup> = 169 − 25 = 144</span> y c = 12; no c<sup>2</sup> = 194.</p></li>
+      <li><span class="worked-steps__label">Los focos</span><p>Van en el eje mayor, adentro de la elipse. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">36</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">100</span></span> = 1</span>, el eje mayor es vertical y
+        <span class="expresion">c<sup>2</sup> = 100 − 36 = 64</span>, c = 8: los focos son F(0, −8) y F(0, 8). F(−8, 0) y
+        F(8, 0) quedarían afuera: esta elipse sólo llega de x = −6 a x = 6.</p></li>
+      <li><span class="worked-steps__label">El eje mayor</span><p>Mide 2a, no a. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">169</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>, a = 13: el eje mayor mide
+        26.</p></li>
+      <li><span class="worked-steps__label">La excentricidad</span><p>En una elipse es menor que 1, porque c es menor que a.
+        En <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">169</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>,
+        <span class="expresion">e = <span class="fr"><span class="fr__n">12</span><span class="fr__d">13</span></span></span>, no <span class="expresion"><span class="fr"><span class="fr__n">13</span><span class="fr__d">12</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">El centro</span><p>Lleva el signo contrario al del paréntesis: en
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − 4)<sup>2</sup></span><span class="fr__d">25</span></span> + <span class="fr"><span class="fr__n">(y + 3)<sup>2</sup></span><span class="fr__d">9</span></span> = 1</span>, el centro es
+        C(4, −3), no C(−4, 3).</p></li>
+      <li><span class="worked-steps__label">Con un factor</span><p>Al completar el cuadrado adentro de un factor, del otro
+        lado se suma el número por su factor. En <span class="expresion">4(x<sup>2</sup> − 4x + 4)</span> se sumaron
+        <span class="expresion">4 · 4 = 16</span>, no 4.</p></li>
+      <li><span class="worked-steps__label">Un 1 a la derecha</span><p>La ordinaria lleva 1 a la derecha: se divide todo.
+        <span class="expresion">4(x − 2)<sup>2</sup> + 9(y + 1)<sup>2</sup> = 36</span> todavía no se lee; entre 36 queda
+        <span class="expresion"><span class="fr"><span class="fr__n">(x − 2)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y + 1)<sup>2</sup></span><span class="fr__d">4</span></span> = 1</span>. Abajo de
+        (x − 2)<sup>2</sup> va <span class="expresion">36 ÷ 4 = 9</span>, no el 4 del factor: el factor no se pasa
+        abajo.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">x<sup>2</sup>/169 + y<sup>2</sup>/25 = 1</span>, c<sup>2</sup> es una resta:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">c<sup>2</sup> = 169 + 25 = 194</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">c<sup>2</sup> = 169 − 25 = 144</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">x<sup>2</sup>/36 + y<sup>2</sup>/100 = 1</span>, los focos van en el eje mayor:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">F(±8, 0)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">F(0, ±8)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">x<sup>2</sup>/169 + y<sup>2</sup>/25 = 1</span>, el eje mayor mide 2a:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">13</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">26</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">x<sup>2</sup>/169 + y<sup>2</sup>/25 = 1</span>, la excentricidad es menor que 1:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">e = <span class="fr"><span class="fr__n">13</span><span class="fr__d">12</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">e = <span class="fr"><span class="fr__n">12</span><span class="fr__d">13</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">(x − 4)<sup>2</sup>/25 + (y + 3)<sup>2</sup>/9 = 1</span>, el signo cambia:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">C(−4, 3)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">C(4, −3)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="expresion">4(x<sup>2</sup> − 4x + 4)</span>, el 4 de adentro va por su factor:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">se suman 4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">se suman 4 · 4 = 16</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Abajo de (x − 2)<sup>2</sup> va 36 ÷ 4:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">(x − 2)<sup>2</sup></span><span class="fr__d">4</span></span> + <span class="fr"><span class="fr__n">(y + 1)<sup>2</sup></span><span class="fr__d">9</span></span> = 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">(x − 2)<sup>2</sup></span><span class="fr__d">9</span></span> + <span class="fr"><span class="fr__n">(y + 1)<sup>2</sup></span><span class="fr__d">4</span></span> = 1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosEli" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosEli">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: saca los factores, completa, divide y comprueba.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>Encuentra el centro, los vértices, los
+          focos y la excentricidad de <span class="expresion">25x<sup>2</sup> + 16y<sup>2</sup> + 50x − 64y − 311 = 0</span>, y
+          comprueba con un vértice.</span><span data-solo-proyeccion>El centro, los vértices, los focos y la excentricidad de
+          <span class="expresion">25x<sup>2</sup> + 16y<sup>2</sup> + 50x − 64y − 311 = 0</span>.</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">(x + 1)<sup>2</sup></span><span class="fr__d">16</span></span> + <span class="fr"><span class="fr__n">(y − 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</p>
+          <p>C(−1, 2) · V(−1, 7) y V(−1, −3)</p>
+          <p>F(−1, 5) y F(−1, −1) · e = <span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Saca el factor</span><p>Junta lo de x y lo de y, y pasa el número solo al
+            otro lado: <span class="expresion">25x<sup>2</sup> + 50x + 16y<sup>2</sup> − 64y = 311</span>. Saca el factor de
+            cada cuadrado: <span class="expresion">25(x<sup>2</sup> + 2x) + 16(y<sup>2</sup> − 4y) = 311</span>.</p></li>
+          <li><span class="worked-steps__label">Completa</span><p>La mitad de 2 es 1, y
+            <span class="expresion">1<sup>2</sup> = 1</span>: por su factor, <span class="expresion">25 · 1 = 25</span>. La
+            mitad de −4 es −2, y <span class="expresion">(−2)<sup>2</sup> = 4</span>: por su factor,
+            <span class="expresion">16 · 4 = 64</span>. Así,
+            <span class="expresion">25(x<sup>2</sup> + 2x + 1) + 16(y<sup>2</sup> − 4y + 4) = 311 + 25 + 64</span>, o sea
+            <span class="expresion">25(x + 1)<sup>2</sup> + 16(y − 2)<sup>2</sup> = 400</span>.</p></li>
+          <li><span class="worked-steps__label">Divide</span><p>Entre 400:
+            <span class="expresion">400 ÷ 25 = 16</span> y <span class="expresion">400 ÷ 16 = 25</span>, así que
+            <span class="expresion"><span class="fr"><span class="fr__n">(x + 1)<sup>2</sup></span><span class="fr__d">16</span></span> + <span class="fr"><span class="fr__n">(y − 2)<sup>2</sup></span><span class="fr__d">25</span></span> = 1</span>.</p></li>
+          <li><span class="worked-steps__label">Lee</span><p>El centro es C(−1, 2). El 25 está bajo la y: es vertical, con
+            a = 5 y b = 4, y <span class="expresion">c<sup>2</sup> = 25 − 16 = 9</span>, c = 3. Los vértices, 5 arriba y 5
+            abajo del centro: V(−1, 7) y V(−1, −3). Los focos, a 3: F(−1, 5) y F(−1, −1). Y
+            <span class="expresion">e = <span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>El vértice V(−1, 7) cumple la general:
+            <span class="expresion">25 · 1 + 16 · 49 + 50 · (−1) − 64 · 7 − 311</span>, o sea
+            <span class="expresion">25 + 784 − 50 − 448 − 311 = 0</span>. Sí.
+            <strong>C(−1, 2); V(−1, 7) y V(−1, −3); F(−1, 5) y F(−1, −1); e = 3/5.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>El arco de un túnel tiene forma de media
+          elipse: mide 20&nbsp;m de ancho en el piso y 6&nbsp;m de alto en el centro. ¿Qué altura tiene el arco a 8&nbsp;m
+          del centro?</span><span data-solo-proyeccion>Un túnel con forma de media elipse mide 20&nbsp;m de ancho y
+          6&nbsp;m de alto. ¿Qué altura tiene a 8&nbsp;m del centro?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">36</span></span> = 1</p>
+          <p>A 8&nbsp;m del centro: 3.6&nbsp;m de alto</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los ejes</span><p>Pon el centro del piso en el origen, con el piso sobre el
+            eje x. El ancho, 20&nbsp;m, es el eje mayor, así que a = 10; la altura, 6&nbsp;m, es b. Es horizontal:
+            <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">36</span></span> = 1</span>, en metros.</p></li>
+          <li><span class="worked-steps__label">Sustituye</span><p>A 8&nbsp;m del centro, x = 8:
+            <span class="expresion"><span class="fr"><span class="fr__n">64</span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">36</span></span> = 1</span>, así que
+            <span class="expresion"><span class="fr"><span class="fr__n">y<sup>2</sup></span><span class="fr__d">36</span></span> = 1 − <span class="fr"><span class="fr__n">64</span><span class="fr__d">100</span></span> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">100</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">y<sup>2</sup> = <span class="fr"><span class="fr__n">36 · 36</span><span class="fr__d">100</span></span></span>; saca raíz arriba y abajo:
+            <span class="expresion">y = <span class="fr"><span class="fr__n">6 · 6</span><span class="fr__d">10</span></span> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">10</span></span> = 3.6</span>. Sólo la positiva: el arco va arriba del
+            piso.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">8<sup>2</sup></span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">3.6<sup>2</sup></span><span class="fr__d">36</span></span> = <span class="fr"><span class="fr__n">64</span><span class="fr__d">100</span></span> + <span class="fr"><span class="fr__n">12.96</span><span class="fr__d">36</span></span> = 0.64 + 0.36 = 1</span>.
+            Sí. Y a 8&nbsp;m del centro están los focos, porque <span class="expresion">c<sup>2</sup> = 100 − 36 = 64</span> y
+            c = 8: esa altura es la mitad del lado recto, <span class="expresion"><span class="fr"><span class="fr__n">2 · 36</span><span class="fr__d">10</span></span> = 7.2</span>.
+            <strong>A 8&nbsp;m del centro, el arco mide 3.6&nbsp;m de alto.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["eli-elementos", "eli-ecuacion", "eli-general"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>elipse.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m2 0h2m3 0h5m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m1 0h4m3 0h2m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h4m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m2 0h1m3 0h2m1 0h3m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m3 0h2m6 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m1 0h3m4 0h1m2 0h1m1 0h2M8 13.5h2m2 0h1m1 0h4m2 0h8m2 0h2m1 0h2m1 0h1M4 14.5h1m1 0h2m1 0h4m1 0h2m1 0h1m2 0h2m2 0h1m1 0h8m2 0h1M6 15.5h1m7 0h2m6 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M6 16.5h3m1 0h1m1 0h3m3 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2M7 17.5h3m2 0h1m2 0h6m1 0h2m1 0h1m2 0h2m1 0h1m2 0h2M5 18.5h3m2 0h1m4 0h2m3 0h7m3 0h1m1 0h3M5 19.5h1m1 0h1m1 0h1m1 0h1m2 0h6m2 0h1m1 0h2m3 0h3m1 0h2M5 20.5h2m2 0h2m1 0h2m1 0h3m4 0h4m1 0h1m1 0h2m1 0h3M4 21.5h1m2 0h3m2 0h1m1 0h6m4 0h1m1 0h5m1 0h2m1 0h2M4 22.5h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h4m2 0h1m2 0h1m2 0h2m1 0h2m1 0h2M6 23.5h1m4 0h4m1 0h1m1 0h1m1 0h2m4 0h3m1 0h1m1 0h1m2 0h2M5 24.5h6m1 0h5m4 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h1m3 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m2 0h1m2 0h1M6 26.5h1m3 0h1m2 0h2m6 0h1m3 0h3m1 0h2m3 0h3M5 27.5h1m1 0h2m2 0h3m2 0h1m2 0h1m2 0h2m2 0h1m3 0h4M4 28.5h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h6m1 0h2M12 29.5h1m2 0h1m1 0h5m1 0h1m3 0h2m3 0h2M4 30.5h7m1 0h3m6 0h1m1 0h6m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h1m3 0h1m3 0h1m4 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m2 0h1m2 0h2m1 0h1m2 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h8m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h1m2 0h1m1 0h1m1 0h3m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaEli">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaEli">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:elipse" data-modos='[
+      {"id":"elementos","nombre":"Sus elementos","generadores":["eli-elementos"]},
+      {"id":"ecuacion","nombre":"La ecuación","generadores":["eli-ecuacion"]},
+      {"id":"general","nombre":"Forma general","generadores":["eli-general"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["eli-elementos","eli-ecuacion","eli-general"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-elipse.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/luz.html">En física: la luz →</a>
+  </nav>
+</footer>
+</body>
+</html>
