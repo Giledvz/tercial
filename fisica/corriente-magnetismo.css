@@ -1,0 +1,287 @@
+/* Corriente eléctrica y magnetismo · estilos propios de la lección: las tres figuras (el circuito con su
+   gráfica, las brújulas alrededor del cable y el imán con sus líneas), las conversiones con paréntesis y
+   su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío
+   a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se mide (los puntos y la recta
+   de la gráfica) y el norte (de cada aguja y del imán). El cable, las piezas, los electrones, las
+   circunferencias del campo y las líneas del imán son neutros. */
+
+/* ---------- Las figuras ---------- */
+.escena-cm {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* El circuito: el cable, las placas de la fuente, la resistencia y el amperímetro. */
+.cm-cable,
+.cm-zigzag {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cm-placa {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+}
+
+.cm-placa--corta { stroke-width: 5; }
+
+.cm-amperimetro {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+}
+
+.cm-letra {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 15px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* Los electrones: puntitos neutros que corren por el cable. */
+.cm-electron {
+  fill: var(--color-text-meta);
+  stroke: none;
+}
+
+/* La gráfica: ejes y guías neutros; los puntos, el aro y la recta, en el acento. */
+.cm-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.cm-guia {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.cm-triangulo {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cm-recta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.cm-punto {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.cm-marca {
+  fill: var(--color-bg-page);
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+/* Las brújulas: la caja neutra; la mitad norte de la aguja, en el acento. */
+.cm-brujula {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.cm-aguja-n {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.cm-aguja-s {
+  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
+  stroke: none;
+}
+
+.cm-pivote {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+/* El cable visto desde arriba, el sentido de la corriente y las circunferencias del campo. */
+.cm-alambre {
+  fill: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+}
+
+.cm-sentido {
+  fill: var(--color-text-primary);
+  stroke: none;
+}
+
+.cm-sentido-cruz {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cm-campo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.cm-norte {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+}
+
+.cm-norte__punta {
+  fill: var(--color-text-meta);
+  stroke: none;
+}
+
+/* El imán: el sur neutro y el norte en el acento, con su letra en el color del fondo. */
+.cm-iman-s {
+  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
+  stroke: none;
+}
+
+.cm-iman-n {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.cm-iman-letra {
+  fill: var(--color-bg-page);
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold, 600);
+  stroke: none;
+}
+
+.cm-linea {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.cm-linea__punta {
+  fill: var(--color-text-meta);
+  stroke: none;
+}
+
+/* Los rótulos van en la letra del texto, que trae Ω (Fraunces no la tiene). */
+.cm-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.cm-lectura {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* En un celular las figuras miden unos 350 px de ancho: sus letreros crecen para no bajar de 11 px. */
+@media (max-width: 36rem) {
+  .cm-rotulo { font-size: 15.5px; }
+  .cm-lectura { font-size: 15.5px; }
+  .cm-letra { font-size: 16px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-cm[data-quieta] * { transition: none !important; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.cm-paso { margin-top: var(--space-5); }
+.cm-bloque { margin-top: var(--space-7); }
+
+/* ---------- mA → A y kΩ → Ω con paréntesis, igual que en Conversiones y Ley de Coulomb ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
+   También en los pasos de la práctica, que escribe ejercicios-corriente-magnetismo.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* Cada figura es su propia pantalla, a dos columnas: la figura, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-cm {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+/* En la tele, los letreros de las figuras, la frase que las acompaña, los planteos de los ejemplos y las
+   preguntas del reto van con la letra de las cuentas: cifras sin adornos y Ω de verdad. Ninguna figura
+   mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .cm-rotulo,
+html[data-proyeccion] .es-proyectada .cm-lectura,
+html[data-proyeccion] .es-proyectada .cm-letra,
+html[data-proyeccion] .es-proyectada .cm-iman-letra,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Con las cuatro columnas de
+   leccion.css, sus huecos alargaban la caja más allá del borde derecho en una tele 4:3. Las conversiones
+   usan cuatro (rótulo · cuenta · = · resultado), y el motor y el generador, las suyas con la flecha. La
+   pantalla de las conversiones es el mismo contenedor que lleva .cm-convierte, por eso va pegado. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .cm-convierte.es-proyectada .tele-formulas,
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* Los paréntesis de las conversiones son anchos: van a 3.2 u (y a 2.8 u en una tele 4:3, abajo). */
+html[data-proyeccion] .cm-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u caben las fórmulas. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  /* Las conversiones, con sus paréntesis, a 2.8 u: a 3.2 u se salían 3 px en 1024 × 768. */
+  html[data-proyeccion] .cm-convierte.es-proyectada .tele-formulas { font-size: calc(var(--u) * 2.8); }
+}

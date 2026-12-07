@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La circunferencia · Matemáticas · Tercial</title>
+<meta name="description" content="La circunferencia en el plano: todos los puntos a la misma distancia de un centro. Su ecuación ordinaria, cómo leer su centro y su radio, cómo escribirla con un punto o con un diámetro, si un punto queda dentro, sobre o fuera, y la forma general, de ida y de regreso completando el cuadrado. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-circunferencia">
+<meta name="tercial:resource-title" content="La circunferencia">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="circunferencia">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./circunferencia.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-circunferencia.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-circunferencia.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 17 · Matemáticas</p>
+    <h1 class="hero__title">La <em>circunferencia</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En La recta sacaste la distancia entre dos puntos. Si dejas fijo un
+      punto y una distancia, todos los puntos que quedan a esa distancia forman una circunferencia. Aquí escribes su
+      ecuación, lees su centro y su radio, la pasas a la forma general y regresas completando el
+      cuadrado.</span><span data-solo-proyeccion>La ecuación de la circunferencia, su centro y su radio, la forma
+      general y cómo pasar de una a otra.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 17</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/corriente-magnetismo.html">En física: la corriente eléctrica y el magnetismo</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCir" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCir">
+        <span class="lesson-section__kicker">Idea central</span> Todos a la misma distancia
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una circunferencia son todos los puntos que están a la misma distancia de un centro.</p>
+      <div class="tele-formulas cir-formulas-par">
+        <p><span class="tele-formulas__rotulo">El centro</span><span>C(h, k)</span></p>
+        <p><span class="tele-formulas__rotulo">Esa distancia</span><span>r, el radio</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con Pitágoras, se vuelve una ecuación.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La misma distancia, <em>siempre</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Clava una estaca en el patio, amárrale una cuerda de 5&nbsp;m y camina alrededor con la cuerda estirada: tus
+          pasos dibujan una circunferencia. Cada punto del camino está a 5&nbsp;m de la estaca. Eso es una
+          <strong>circunferencia</strong>: todos los puntos que están a la misma distancia, el <strong>radio</strong>,
+          de un punto fijo, el <strong>centro</strong>.</p>
+        <p>En el plano cartesiano, el centro tiene coordenadas, <span class="expresion">C(h, k)</span>, y cada punto de
+          la circunferencia también, <span class="expresion">(x, y)</span>. En <a href="./recta.html">La recta</a>
+          sacaste la distancia entre dos puntos con Pitágoras. Si esa distancia tiene que valer siempre r, la condición
+          se vuelve una ecuación: la <strong>ecuación de la circunferencia</strong>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaCir" data-diapositiva="una" data-circunferencia>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCir">
+        <span class="lesson-section__kicker">Observa</span> Siempre a la misma distancia
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El centro es C(7, 6) y el radio, 5, en una cuadrícula con la misma
+      escala en los dos ejes. P le da la vuelta al centro. En cada parada, lo que avanza y lo que sube desde C son los
+      catetos de un triángulo rectángulo, y el radio es su hipotenusa. Al final, la ecuación se desarrolla hasta la
+      forma general.</p>
+    <figure class="leccion-figura cir-escena-figura">
+      <svg class="escena-mate cir-escena" data-escena-cir="circunferencia" viewBox="0 0 640 330" role="img" aria-labelledby="circTitulo">
+        <title id="circTitulo">Unos ejes con la misma escala en x y en y, y el centro C(7, 6). Aparece el punto P(10, 10):
+          de C se avanza 3 a la derecha y se sube 4 hasta P, con un ángulo recto en la esquina, y la hipotenusa, de C a
+          P, es el radio, 5. A un lado se escribe 10 menos 7, al cuadrado, más 10 menos 6, al cuadrado, igual a 9 más
+          16, igual a 25. Luego P le da la vuelta al centro en cuatro tramos y va dejando dibujada la circunferencia; el
+          triángulo lo sigue. En (3, 9), en (4, 2) y en (11, 3) se detiene, y las cuentas vuelven a dar 25. Al
+          regresar a (10, 10), la circunferencia queda completa y se escribe su ecuación: x menos 7, al cuadrado, más y
+          menos 6, al cuadrado, igual a 25; desarrollada, x cuadrada menos 14x más 49 más y cuadrada menos 12y más 36
+          igual a 25; y su forma general, x cuadrada más y cuadrada menos 14x menos 12y más 60 igual a 0.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>En cada punto, los catetos al cuadrado suman 25: el radio al cuadrado.</strong><span data-solo-lectura>
+        Por eso todos los puntos de esta circunferencia cumplen
+        <span class="expresion">(x − 7)<sup>2</sup> + (y − 6)<sup>2</sup> = 25</span>, y ningún otro punto la cumple.
+        Desarrollada, es <span class="expresion">x<sup>2</sup> + y<sup>2</sup> − 14x − 12y + 60 = 0</span>.</span><span data-solo-proyeccion>
+        Ésa es su ecuación.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasOrdinaria" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasOrdinaria">
+        <span class="lesson-section__kicker">Reglas</span> La ecuación ordinaria
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con centro (h, k) y radio r, cada punto cumple:</p>
+      <div class="tele-formulas cir-formulas-par">
+        <p><span class="tele-formulas__rotulo">Ordinaria</span><span>(x − h)<sup>2</sup> + (y − k)<sup>2</sup> = r<sup>2</sup></span></p>
+        <p><span class="tele-formulas__rotulo">En el origen</span><span>x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La distancia de un punto (x, y) al centro (h, k) sale con la fórmula de
+      <a href="./recta.html">La recta</a>. Si esa distancia tiene que ser r, se elevan los dos lados al cuadrado y la
+      raíz se va.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">De la distancia</span><p>
+        <span class="expresion"><span class="cir-raiz cir-raiz--alta"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">(x − h)<sup>2</sup> + (y − k)<sup>2</sup></span></span> = r</span>. Al cuadrado:
+        <span class="expresion">(x − h)<sup>2</sup> + (y − k)<sup>2</sup> = r<sup>2</sup></span>. Ésa es la
+        <strong>ecuación ordinaria</strong>: el centro es (h, k) y el radio, r.</p></li>
+      <li><span class="worked-steps__label">En el origen</span><p>Con h = 0 y k = 0 queda
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup></span>. En
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> = 49</span>, el centro es (0, 0) y el radio, 7.</p></li>
+      <li><span class="worked-steps__label">El centro</span><p>En
+        <span class="expresion">(x + 3)<sup>2</sup> + (y − 2)<sup>2</sup> = 25</span>, el primer paréntesis es
+        <span class="expresion">x − (−3)</span>, así que h = −3; el segundo da k = 2. El centro es (−3, 2): las
+        coordenadas llevan el signo contrario al de los paréntesis.</p></li>
+      <li><span class="worked-steps__label">El radio</span><p>Lo de la derecha es r<sup>2</sup>. Como
+        <span class="expresion">5<sup>2</sup> = 25</span>, el radio es <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">25</span></span> = 5</span>.</p></li>
+      <li><span class="worked-steps__label">Escribirla</span><p>Con centro (5, −2) y radio 4:
+        <span class="expresion">(x − 5)<sup>2</sup> + (y − (−2))<sup>2</sup> = 4<sup>2</sup></span>, o sea
+        <span class="expresion">(x − 5)<sup>2</sup> + (y + 2)<sup>2</sup> = 16</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En (x + 3)<sup>2</sup> + (y − 2)<sup>2</sup> = 25:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El centro</p>
+            <p>x + 3 = x − (−3)</p>
+            <p>C(−3, 2)</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El radio</p>
+            <p>r<sup>2</sup> = 25</p>
+            <p>r = 5</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">El centro lleva el signo contrario.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con centro (5, −2) y radio 4:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La ecuación</p>
+            <p>(x − 5)<sup>2</sup> + (y − (−2))<sup>2</sup> = 4<sup>2</sup></p>
+            <p>(x − 5)<sup>2</sup> + (y + 2)<sup>2</sup> = 16</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> alrededor de un cable recto con corriente
+      eléctrica se forma un campo magnético, y sus líneas son circunferencias con centro en el cable: una brújula
+      puesta en cualquier punto de una de ellas apunta a lo largo de la circunferencia. Lo ves en
+      <a href="../fisica/corriente-magnetismo.html">Corriente eléctrica y magnetismo</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, el campo magnético alrededor de un cable con corriente forma circunferencias.</p>
+        <p class="tele-idea__apoyo">Todas tienen su centro en el cable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRadio" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRadio">
+        <span class="lesson-section__kicker">Reglas</span> Con un punto o con un diámetro
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin el radio, sácalo con la distancia.</p>
+      <div class="tele-formulas cir-formulas-par">
+        <p><span class="tele-formulas__rotulo">Con un punto</span><span>r<sup>2</sup> = (x − h)<sup>2</sup> + (y − k)<sup>2</sup></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con un diámetro: el centro, su punto medio; el radio, la mitad.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si no te dan el radio, sale de una distancia, como en
+      <a href="./recta.html">La recta</a>: la del centro a un punto de la circunferencia, o la mitad de un diámetro.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Centro y un punto</span><p>Con centro (−1, 4) y que pasa por (5, −4), el
+        radio es la distancia del centro al punto:
+        <span class="expresion">r<sup>2</sup> = (5 − (−1))<sup>2</sup> + (−4 − 4)<sup>2</sup></span>, o sea
+        <span class="expresion">r<sup>2</sup> = 6<sup>2</sup> + (−8)<sup>2</sup> = 36 + 64 = 100</span>.
+        La ecuación: <span class="expresion">(x + 1)<sup>2</sup> + (y − 4)<sup>2</sup> = 100</span>. El radio es 10.</p></li>
+      <li><span class="worked-steps__label">Sin sacar la raíz</span><p>Con centro (1, −3) y que pasa por (3, 0):
+        <span class="expresion">r<sup>2</sup> = (3 − 1)<sup>2</sup> + (0 − (−3))<sup>2</sup> = 4 + 9 = 13</span>. La
+        ecuación lleva r<sup>2</sup>, así que no hace falta la raíz:
+        <span class="expresion">(x − 1)<sup>2</sup> + (y + 3)<sup>2</sup> = 13</span>. El radio es
+        <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">13</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Con un diámetro</span><p>Un diámetro va de A(−5, 8) a B(7, −8). El centro
+        es su punto medio: <span class="expresion">(<span class="fr"><span class="fr__n">−5 + 7</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">8 + (−8)</span><span class="fr__d">2</span></span>) = (1, 0)</span>. El diámetro
+        mide <span class="expresion"><span class="cir-raiz cir-raiz--alta"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">12<sup>2</sup> + (−16)<sup>2</sup></span></span> = <span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">400</span></span> = 20</span>, y el
+        radio es la mitad: r = 10. Como k = 0, queda
+        <span class="expresion">(x − 1)<sup>2</sup> + y<sup>2</sup> = 100</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Centro (−1, 4); pasa por (5, −4):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El radio</p>
+            <p>r<sup>2</sup> = (5 − (−1))<sup>2</sup> + (−4 − 4)<sup>2</sup></p>
+            <p>r<sup>2</sup> = 100</p>
+          </div>
+        </div>
+        <div class="tele-formulas cir-formulas-par">
+          <p><span class="tele-formulas__rotulo">La ecuación</span><span>(x + 1)<sup>2</sup> + (y − 4)<sup>2</sup> = 100</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Centro (1, −3); pasa por (3, 0):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El radio</p>
+            <p>r<sup>2</sup> = 2<sup>2</sup> + 3<sup>2</sup></p>
+            <p>r<sup>2</sup> = 13</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La ecuación</p>
+            <p>(x − 1)<sup>2</sup> + (y + 3)<sup>2</sup> = 13</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">No hace falta la raíz.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Diámetro de A(−5, 8) a B(7, −8):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El centro</p>
+            <p>h = <span class="fr"><span class="fr__n">−5 + 7</span><span class="fr__d">2</span></span> = 1</p>
+            <p>k = <span class="fr"><span class="fr__n">8 + (−8)</span><span class="fr__d">2</span></span> = 0</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El radio</p>
+            <p>d = <span class="cir-raiz cir-raiz--alta"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">12<sup>2</sup> + (−16)<sup>2</sup></span></span></p>
+            <p>d = 20</p>
+            <p>r = 10</p>
+          </div>
+        </div>
+        <div class="tele-formulas cir-formulas-par">
+          <p><span class="tele-formulas__rotulo">La ecuación</span><span>(x − 1)<sup>2</sup> + y<sup>2</sup> = 100</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaCir" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaCir">
+        <span class="lesson-section__kicker">Compara</span> ¿Dentro, sobre o fuera?
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sustituye el punto y compáralo con r<sup>2</sup>.</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Con radio 5</p>
+          <p>(−2, −3): 9 + 1 = 10<span class="tele-veredicto">dentro</span></p>
+          <p>(4, 2): 9 + 16 = 25<span class="tele-veredicto">sobre</span></p>
+          <p>(6, −5): 25 + 9 = 34<span class="tele-veredicto">fuera</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>En la figura, con la misma escala en los dos ejes:
+      <span class="expresion">(x − 1)<sup>2</sup> + (y + 2)<sup>2</sup> = 25</span>, de centro C(1, −2) y radio 5, y
+      tres puntos unidos al centro.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="cir-fig cir-fig--posicion" viewBox="0 0 286 242" role="img" aria-labelledby="posicionTitulo"><title id="posicionTitulo">Una cuadrícula con la misma escala en x y en y. La circunferencia de centro C(1, menos 2) y radio 5, en el color. Tres puntos, cada uno unido al centro con una línea punteada: (menos 2, menos 3) queda dentro, más cerca del centro que el radio; (4, 2) queda sobre la circunferencia, justo a 5; y (6, menos 5) queda fuera, más lejos que el radio.</title><path class="cir-fig__rejilla" d="M18 234V8M38 234V8M58 234V8M78 234V8M98 234V8M118 234V8M138 234V8M158 234V8M178 234V8M198 234V8M218 234V8M238 234V8M258 234V8M278 234V8M8 224H278M8 204H278M8 184H278M8 164H278M8 144H278M8 124H278M8 104H278M8 84H278M8 64H278M8 44H278M8 24H278"/><path class="cir-fig__circ" d="M218 124A100 100 0 0 0 18 124A100 100 0 0 0 218 124"/><path class="cir-fig__guia" d="M113.26 125.58L62.74 142.42"/><path class="cir-fig__guia" d="M121 120L175 48"/><path class="cir-fig__guia" d="M122.29 126.57L213.71 181.43"/><circle class="cir-fig__centro" cx="118" cy="124" r="3.4"/><circle class="cir-fig__punto" cx="58" cy="144" r="4"/><circle class="cir-fig__punto" cx="178" cy="44" r="4"/><circle class="cir-fig__punto" cx="218" cy="184" r="4"/><text x="111" y="115" class="cir-fig__nombre cir-fig__nombre--fuerte" text-anchor="end">C(1, −2)</text><text x="65" y="161" class="cir-fig__nombre cir-fig__nombre--fuerte" text-anchor="start">(−2, −3)</text><text x="65" y="177" class="cir-fig__nombre" text-anchor="start">dentro</text><text x="186" y="43" class="cir-fig__nombre cir-fig__nombre--fuerte" text-anchor="start">(4, 2)</text><text x="186" y="27" class="cir-fig__nombre" text-anchor="start">sobre</text><text x="226" y="183" class="cir-fig__nombre cir-fig__nombre--fuerte" text-anchor="start">(6, −5)</text><text x="226" y="200" class="cir-fig__nombre" text-anchor="start">fuera</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La regla</span><p>Sustituye el punto en
+        <span class="expresion">(x − h)<sup>2</sup> + (y − k)<sup>2</sup></span>: da su distancia al centro, al
+        cuadrado. Si da menos que r<sup>2</sup>, el punto está más cerca que el radio: <strong>dentro</strong>. Si da
+        lo mismo, <strong>sobre</strong> la circunferencia. Si da más, <strong>fuera</strong>.</p></li>
+      <li><span class="worked-steps__label">Dentro</span><p>(−2, −3):
+        <span class="expresion">(−2 − 1)<sup>2</sup> + (−3 + 2)<sup>2</sup> = 9 + 1 = 10</span>, y
+        <span class="expresion">10 &lt; 25</span>.</p></li>
+      <li><span class="worked-steps__label">Sobre</span><p>(4, 2):
+        <span class="expresion">(4 − 1)<sup>2</sup> + (2 + 2)<sup>2</sup> = 9 + 16 = 25</span>: justo r<sup>2</sup>.</p></li>
+      <li><span class="worked-steps__label">Fuera</span><p>(6, −5):
+        <span class="expresion">(6 − 1)<sup>2</sup> + (−5 + 2)<sup>2</sup> = 25 + 9 = 34</span>, y
+        <span class="expresion">34 &gt; 25</span>.</p></li>
+      <li><span class="worked-steps__label">Sin raíces</span><p>No hace falta sacar la raíz: si d<sup>2</sup> es
+        menor que r<sup>2</sup>, d es menor que r. Con 10 y 25, las distancias son
+        <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">10</span></span></span> y 5.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasGeneral" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasGeneral">
+        <span class="lesson-section__kicker">Reglas</span> La forma general
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Desarrolla los cuadrados y pasa todo a un lado.</p>
+      <div class="tele-formulas cir-formulas-par">
+        <p><span class="tele-formulas__rotulo">General</span><span>x<sup>2</sup> + y<sup>2</sup> + Dx + Ey + F = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Igualada a 0, con números enteros.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si desarrollas los dos binomios al cuadrado, como en
+      <a href="./productos-notables.html">Productos notables</a>, y pasas todo a un lado, la ecuación queda en su
+      <strong>forma general</strong>. Para regresar, se completa el cuadrado.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La forma</span><p>
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + Dx + Ey + F = 0</span>, con D, E y F números. En una
+        circunferencia, x<sup>2</sup> y y<sup>2</sup> llevan el mismo número, 1, y no hay término con xy.</p></li>
+      <li><span class="worked-steps__label">A la general</span><p>En
+        <span class="expresion">(x − 3)<sup>2</sup> + (y + 5)<sup>2</sup> = 16</span>, desarrolla:
+        <span class="expresion">(x − 3)<sup>2</sup> = x<sup>2</sup> − 6x + 9</span> y
+        <span class="expresion">(y + 5)<sup>2</sup> = y<sup>2</sup> + 10y + 25</span>. Queda
+        <span class="expresion">x<sup>2</sup> − 6x + 9 + y<sup>2</sup> + 10y + 25 = 16</span>. Pasa el 16 restando y
+        junta los números: <span class="expresion">x<sup>2</sup> + y<sup>2</sup> − 6x + 10y + 18 = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Completar el cuadrado</span><p>
+        <span class="expresion">x<sup>2</sup> + 6x</span> es el principio de
+        <span class="expresion">(x + 3)<sup>2</sup> = x<sup>2</sup> + 6x + 9</span>: le falta el 9. La mitad del 6 es
+        3, y <span class="expresion">3<sup>2</sup> = 9</span>. Así que
+        <span class="expresion">x<sup>2</sup> + 6x = (x + 3)<sup>2</sup> − 9</span>. Igual,
+        <span class="expresion">y<sup>2</sup> − 8y = (y − 4)<sup>2</sup> − 16</span>. Es el trinomio cuadrado
+        perfecto de <a href="./factorizacion.html">Factorización</a>.</p></li>
+      <li><span class="worked-steps__label">A la ordinaria</span><p>En
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + 6x − 8y + 9 = 0</span>, pasa el 9:
+        <span class="expresion">x<sup>2</sup> + 6x + y<sup>2</sup> − 8y = −9</span>. Completa los dos cuadrados: suma
+        9 y 16 de los dos lados, como en <a href="./ecuaciones-primer-grado.html">Ecuaciones</a>:
+        <span class="expresion">x<sup>2</sup> + 6x + 9 + y<sup>2</sup> − 8y + 16 = −9 + 9 + 16</span>, o sea
+        <span class="expresion">(x + 3)<sup>2</sup> + (y − 4)<sup>2</sup> = 16</span>. El centro es (−3, 4) y el
+        radio, 4.</p></li>
+      <li><span class="worked-steps__label">El atajo</span><p>El centro es
+        <span class="expresion">(−<span class="fr"><span class="fr__n">D</span><span class="fr__d">2</span></span>, −<span class="fr"><span class="fr__n">E</span><span class="fr__d">2</span></span>)</span>: la mitad del número que acompaña a x, con el signo
+        contrario, y lo mismo con y. Con D = 6 y E = −8, el centro es (−3, 4). Y
+        <span class="expresion">r<sup>2</sup> = h<sup>2</sup> + k<sup>2</sup> − F = 9 + 16 − 9 = 16</span>.</p></li>
+      <li><span class="worked-steps__label">Si no es</span><p>
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + 6x + 2y + 14 = 0</span> da
+        <span class="expresion">(x + 3)<sup>2</sup> + (y + 1)<sup>2</sup> = 9 + 1 − 14 = −4</span>. Dos cuadrados
+        nunca suman un negativo, como <span class="expresion">x<sup>2</sup> = −4</span> en
+        <a href="./cuadraticas-sistemas.html">Cuadráticas</a>: ningún punto la cumple, y no es una circunferencia. Y
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> − 2x + 8y + 17 = 0</span> da
+        <span class="expresion">(x − 1)<sup>2</sup> + (y + 4)<sup>2</sup> = 0</span>: sólo la cumple el punto
+        (1, −4).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De (x − 3)<sup>2</sup> + (y + 5)<sup>2</sup> = 16 a la general:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Desarrolla</p>
+            <p>x<sup>2</sup> − 6x + 9 + y<sup>2</sup> + 10y + 25 = 16</p>
+            <p>x<sup>2</sup> + y<sup>2</sup> − 6x + 10y + 18 = 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Completa el cuadrado: la mitad, al cuadrado.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">La mitad de 6</span><span>x<sup>2</sup> + 6x</span><span class="tele-formulas__flecha">→</span><span>(x + 3)<sup>2</sup> − 9</span></p>
+          <p><span class="tele-formulas__rotulo">La mitad de 8</span><span>y<sup>2</sup> − 8y</span><span class="tele-formulas__flecha">→</span><span>(y − 4)<sup>2</sup> − 16</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De x<sup>2</sup> + y<sup>2</sup> + 6x − 8y + 9 = 0 a la ordinaria:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Completa</p>
+            <p>x<sup>2</sup> + 6x + y<sup>2</sup> − 8y = −9</p>
+            <p>x<sup>2</sup> + 6x + 9 + y<sup>2</sup> − 8y + 16 = −9 + 9 + 16</p>
+            <p>(x + 3)<sup>2</sup> + (y − 4)<sup>2</sup> = 16</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El centro: la mitad de cada número, con el signo contrario.</p>
+        <div class="tele-formulas cir-formulas-par">
+          <p><span class="tele-formulas__rotulo">Centro</span><span>(−<span class="fr"><span class="fr__n">D</span><span class="fr__d">2</span></span>, −<span class="fr"><span class="fr__n">E</span><span class="fr__d">2</span></span>)</span></p>
+          <p><span class="tele-formulas__rotulo">Con 6 y −8</span><span>(−3, 4)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si queda un negativo, no es circunferencia.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Completa</p>
+            <p>x<sup>2</sup> + y<sup>2</sup> + 6x + 2y + 14 = 0</p>
+            <p>(x + 3)<sup>2</sup> + (y + 1)<sup>2</sup> = −4<span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Si queda 0, es un punto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoCir" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCir">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En (x + 2)<sup>2</sup> + (y − 5)<sup>2</sup> = 9, el centro lleva el signo contrario.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">C(2, −5)</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">C(−2, 5)</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El signo del centro</span><p>
+        <span class="expresion">(x − 2)<sup>2</sup></span> es centro en 2;
+        <span class="expresion">(x + 2)<sup>2</sup></span>, en −2. En
+        <span class="expresion">(x + 2)<sup>2</sup> + (y − 5)<sup>2</sup> = 9</span>, el centro es (−2, 5), no
+        (2, −5).</p></li>
+      <li><span class="worked-steps__label">El radio</span><p>Lo de la derecha es r<sup>2</sup>. En
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> = 16</span>, el radio es 4, no 16.</p></li>
+      <li><span class="worked-steps__label">El binomio</span><p>
+        <span class="expresion">(x − 3)<sup>2</sup></span> no es <span class="expresion">x<sup>2</sup> − 9</span> ni
+        <span class="expresion">x<sup>2</sup> + 9</span>: es <span class="expresion">x<sup>2</sup> − 6x + 9</span>,
+        con el doble producto.</p></li>
+      <li><span class="worked-steps__label">Los dos lados</span><p>En
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + 4x − 5 = 0</span>, al completar sumas 4 del lado
+        izquierdo: súmalo también del derecho.
+        <span class="expresion">x<sup>2</sup> + 4x + 4 + y<sup>2</sup> = 5 + 4</span>, así que
+        <span class="expresion">(x + 2)<sup>2</sup> + y<sup>2</sup> = 9</span>, no = 5.</p></li>
+      <li><span class="worked-steps__label">El diámetro</span><p>El radio es la mitad del diámetro: si el diámetro
+        mide 10, r = 5 y r<sup>2</sup> = 25.</p></li>
+      <li><span class="worked-steps__label">Un negativo</span><p>Si al completar queda
+        r<sup>2</sup> negativo, no es una circunferencia: ningún punto la cumple.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En x<sup>2</sup> + y<sup>2</sup> = 16, el radio es la raíz.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">r = 16</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">r = 4</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El binomio al cuadrado lleva el doble producto.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(x − 3)<sup>2</sup> = x<sup>2</sup> − 9</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(x − 3)<sup>2</sup> = x<sup>2</sup> − 6x + 9</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En x<sup>2</sup> + y<sup>2</sup> + 4x − 5 = 0, suma 4 de los dos lados.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(x + 2)<sup>2</sup> + y<sup>2</sup> = 5</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(x + 2)<sup>2</sup> + y<sup>2</sup> = 9</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con un diámetro de 10, el radio es la mitad.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">r = 10</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">r = 5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos cuadrados nunca suman un negativo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">r<sup>2</sup> = −4: radio 2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">r<sup>2</sup> = −4: ningún punto</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCir" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCir">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: completa el cuadrado, una cuenta por renglón, y comprueba.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>Encuentra el centro y el radio de
+          x<sup>2</sup> + y<sup>2</sup> + 8x − 2y − 19 = 0, y comprueba con un punto.</span><span data-solo-proyeccion>El
+          centro y el radio de x<sup>2</sup> + y<sup>2</sup> + 8x − 2y − 19 = 0.</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>(x + 4)<sup>2</sup> + (y − 1)<sup>2</sup> = 36</p>
+          <p>C(−4, 1)</p>
+          <p>r = 6</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Agrupa</span><p>Junta las x, junta las y y pasa el número:
+            <span class="expresion">x<sup>2</sup> + 8x + y<sup>2</sup> − 2y = 19</span>.</p></li>
+          <li><span class="worked-steps__label">Completa</span><p>La mitad de 8 es 4, y
+            <span class="expresion">4<sup>2</sup> = 16</span>; la mitad de −2 es −1, y
+            <span class="expresion">(−1)<sup>2</sup> = 1</span>. Suma 16 y 1 de los dos lados:
+            <span class="expresion">x<sup>2</sup> + 8x + 16 + y<sup>2</sup> − 2y + 1 = 19 + 16 + 1</span>.</p></li>
+          <li><span class="worked-steps__label">Factoriza</span><p>
+            <span class="expresion">(x + 4)<sup>2</sup> + (y − 1)<sup>2</sup> = 36</span>.</p></li>
+          <li><span class="worked-steps__label">Lee</span><p>El centro es (−4, 1), con los signos contrarios, y el
+            radio, <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">36</span></span> = 6</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>El punto (2, 1) está 6 a la derecha del centro, así
+            que debe cumplir la ecuación:
+            <span class="expresion">2<sup>2</sup> + 1<sup>2</sup> + 8(2) − 2(1) − 19 = 4 + 1 + 16 − 2 − 19 = 0</span>.
+            Sí. <strong>C(−4, 1) y r = 6.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>En el plano de un parque, con la
+          cuadrícula en metros, un aspersor está en (−2, 1) y moja hasta 10&nbsp;m a la redonda. Escribe la ecuación del
+          borde de lo que riega. ¿Moja la banca que está en (3, 8)? ¿Y los juegos, en (−7, 10)?</span><span data-solo-proyeccion>Un
+          aspersor en (−2, 1) moja hasta 10&nbsp;m. ¿Cuál es la ecuación de su borde? ¿Moja la banca en (3, 8)? ¿Y los
+          juegos en (−7, 10)?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>(x + 2)<sup>2</sup> + (y − 1)<sup>2</sup> = 100</p>
+          <p>Banca: 74 &lt; 100, sí la moja</p>
+          <p>Juegos: 106 &gt; 100, no</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La ecuación</span><p>El centro es (−2, 1) y el radio, 10:
+            <span class="expresion">(x + 2)<sup>2</sup> + (y − 1)<sup>2</sup> = 100</span>.</p></li>
+          <li><span class="worked-steps__label">La banca</span><p>
+            <span class="expresion">(3 + 2)<sup>2</sup> + (8 − 1)<sup>2</sup> = 25 + 49 = 74</span>. Como
+            <span class="expresion">74 &lt; 100</span>, está dentro: sí la moja. Está a
+            <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">74</span></span> ≈ 8.6&nbsp;m</span> del aspersor.</p></li>
+          <li><span class="worked-steps__label">Los juegos</span><p>
+            <span class="expresion">(−7 + 2)<sup>2</sup> + (10 − 1)<sup>2</sup> = 25 + 81 = 106</span>. Como
+            <span class="expresion">106 &gt; 100</span>, están fuera: no los moja, por poco. Están a
+            <span class="expresion"><span class="cir-raiz"><span class="cir-raiz__signo">√</span><span class="cir-raiz__dentro">106</span></span> ≈ 10.3&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">La respuesta</span><p><strong>El borde es
+            (x + 2)<sup>2</sup> + (y − 1)<sup>2</sup> = 100; la banca sí se moja y los juegos no.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cir-centro", "cir-ecuacion", "cir-general", "cir-posicion"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>circunferencia.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h1m1 0h8m1 0h1m2 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m3 0h5m1 0h1m2 0h1m1 0h4m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h4m4 0h4m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m3 0h1m2 0h1m1 0h1m2 0h2m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m2 0h1m3 0h1m3 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h3m1 0h2m3 0h3m1 0h2m1 0h2m3 0h5M6 13.5h1m4 0h2m1 0h3m2 0h3m5 0h1m2 0h1m1 0h1m2 0h1m2 0h2M5 14.5h2m1 0h3m1 0h1m3 0h1m4 0h1m2 0h1m1 0h1m1 0h4m1 0h3m2 0h3M5 15.5h1m1 0h1m1 0h1m4 0h1m2 0h1m2 0h1m4 0h3m2 0h1m1 0h2m1 0h2m3 0h1M4 16.5h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m4 0h5m1 0h3m1 0h1m1 0h3M4 17.5h3m1 0h1m3 0h2m3 0h1m2 0h2m1 0h5m4 0h1m2 0h1M5 18.5h2m3 0h2m2 0h2m2 0h4m2 0h1m1 0h1m1 0h2m1 0h1m2 0h4m2 0h1M4 19.5h1m2 0h2m3 0h3m2 0h2m1 0h3m2 0h1m1 0h1m4 0h2m1 0h2M4 20.5h3m1 0h3m4 0h4m1 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M5 21.5h2m4 0h1m1 0h2m3 0h2m2 0h1m1 0h2m1 0h3m2 0h1m6 0h1M5 22.5h8m1 0h2m1 0h4m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h1m2 0h3m1 0h3m4 0h2m3 0h3m2 0h1m1 0h5m5 0h1M4 24.5h4m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M4 25.5h2m1 0h3m1 0h1m5 0h1m5 0h2m2 0h2m1 0h1m1 0h1m4 0h1M6 26.5h2m2 0h1m1 0h1m2 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h2M5 27.5h1m3 0h1m1 0h1m6 0h3m6 0h2m1 0h7m3 0h1M5 28.5h3m2 0h8m1 0h1m2 0h5m1 0h7m1 0h1m1 0h3M4 29.5h3m1 0h1m2 0h1m1 0h1m1 0h6m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m1 0h1m1 0h1m1 0h2m1 0h5m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m5 0h2m3 0h2M4 32.5h1m2 0h1m1 0h3m2 0h1m5 0h2m4 0h11m1 0h3M12 33.5h2m6 0h2m1 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m3 0h3m2 0h3m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m1 0h8m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h6m1 0h2m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m1 0h5m2 0h1m1 0h4m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h3m4 0h2m1 0h2m13 0h4M4 39.5h1m5 0h1m3 0h2m2 0h2m2 0h4m1 0h2m2 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h2m5 0h3m1 0h1m2 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCir">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCir">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:circunferencia" data-modos='[
+      {"id":"centro","nombre":"Centro y radio","generadores":["cir-centro"]},
+      {"id":"ecuacion","nombre":"La ecuación","generadores":["cir-ecuacion"]},
+      {"id":"general","nombre":"Forma general","generadores":["cir-general"]},
+      {"id":"posicion","nombre":"¿Dentro, sobre o fuera?","generadores":["cir-posicion"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cir-centro","cir-ecuacion","cir-general","cir-posicion"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-circunferencia.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/corriente-magnetismo.html">En física: la corriente eléctrica y el magnetismo →</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Corriente eléctrica y magnetismo · Física · Tercial</title>
+<meta name="description" content="La corriente eléctrica es carga que se mueve por un conductor. La ley de Ohm, V = IR; la potencia eléctrica, P = VI; y el magnetismo: los imanes, Oersted, el electroimán, Faraday, el motor y el generador. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-corriente-magnetismo">
+<meta name="tercial:resource-title" content="Corriente eléctrica y magnetismo">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="corriente-magnetismo">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./corriente-magnetismo.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-corriente-magnetismo.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-corriente-magnetismo.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 17 · Física</p>
+    <h1 class="hero__title">Corriente eléctrica y <em>magnetismo</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuando la carga se mueve por un cable, hay corriente eléctrica. Aquí ves la
+      corriente, la ley de Ohm, la potencia eléctrica y el magnetismo, que también nace de la corriente.</span><span data-solo-proyeccion>La corriente, la ley de Ohm, la potencia eléctrica y el magnetismo.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 6 del temario: electromagnetismo</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/circunferencia.html">En matemáticas: la circunferencia</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCorriente" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCorriente">
+        <span class="lesson-section__kicker">Idea central</span> Carga que se mueve
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La corriente eléctrica es carga que se mueve por un conductor.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Corriente</span><span>I = <span class="fr"><span class="fr__n">q</span><span class="fr__d">t</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Un ampere</span><span>1&nbsp;A = <span class="fr"><span class="fr__n">1&nbsp;C</span><span class="fr__d">1&nbsp;s</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">En un cable, se mueven los electrones.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Coulombs que pasan, <em>cada segundo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>La hoja de Física 10 lo dice así: la <strong>corriente eléctrica</strong> es un movimiento de cargas a través de
+          un conductor. En un cable de cobre, las cargas que se mueven son los electrones, los mismos de
+          <a href="./ley-coulomb.html">Ley de Coulomb</a>; los protones se quedan en su lugar.</p>
+        <p>La corriente se escribe con I, de <em>intensidad</em>, y se mide en <strong>amperes</strong>, A: cuántos
+          coulombs pasan cada segundo por un corte del cable, su sección transversal. Por eso
+          <span class="expresion">I = <span class="fr"><span class="fr__n">q</span><span class="fr__d">t</span></span></span>, con la
+          carga q en coulombs y el tiempo t en segundos. Si por un cable pasan 6&nbsp;C en 3&nbsp;s, la corriente es
+          <span class="expresion">I = <span class="fr"><span class="fr__n">6</span><span class="fr__d">3</span></span> = 2&nbsp;A</span>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="cm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El voltaje empuja; la resistencia frena.</strong> Para que la carga
+        se mueva hace falta una <strong>diferencia de potencial</strong>, o voltaje: el de una pila o el del enchufe. Se mide
+        en <strong>volts</strong>, V. La hoja la define como el trabajo que hacen las fuerzas eléctricas por cada coulomb
+        que mueven de un punto a otro: un volt es un joule por cada coulomb, y una pila de 1.5&nbsp;V le da 1.5&nbsp;J a
+        cada coulomb que pasa por ella. El conductor se opone al paso de la corriente con su <strong>resistencia</strong>,
+        que se mide en <strong>ohms</strong>, Ω (la letra griega omega): un ohm es la resistencia por la que pasa
+        1&nbsp;A cuando se le aplica 1&nbsp;V.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El voltaje empuja la carga; la resistencia la frena.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Voltaje, en volts</span><span>1&nbsp;V = <span class="fr"><span class="fr__n">1&nbsp;J</span><span class="fr__d">1&nbsp;C</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Resistencia, en ohms</span><span>1&nbsp;Ω = <span class="fr"><span class="fr__n">1&nbsp;V</span><span class="fr__d">1&nbsp;A</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>De qué depende la resistencia.</strong> La hoja da cuatro factores:</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">Naturaleza</span><p>El material del conductor. El cobre conduce mejor que el
+            hierro: un cable de cobre tiene menos resistencia que uno de hierro del mismo largo y del mismo grosor.</p></li>
+          <li><span class="worked-steps__label">Longitud</span><p>Más largo, más resistencia: la carga tiene que recorrer más
+            cable. Con el doble de largo, el doble de resistencia.</p></li>
+          <li><span class="worked-steps__label">Sección transversal</span><p>El grosor del cable. Más grueso, menos
+            resistencia: la carga tiene más espacio para pasar. Por eso una plancha, que jala mucha corriente, lleva un cable
+            más grueso que un cargador.</p></li>
+          <li><span class="worked-steps__label">Temperatura</span><p>En un metal, más caliente, más resistencia. El filamento de
+            un foco incandescente se pone al rojo, y su resistencia sube mucho.</p></li>
+        </ol>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La resistencia depende de cuatro cosas.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Material</span><span>el cobre, menos que el hierro</span></p>
+          <p><span class="tele-formulas__rotulo">Longitud</span><span>más largo, más</span></p>
+          <p><span class="tele-formulas__rotulo">Grosor</span><span>más grueso, menos</span></p>
+          <p><span class="tele-formulas__rotulo">Temperatura</span><span>más caliente, más</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaOhm" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaOhm">
+        <span class="lesson-section__kicker">Observa</span> El doble de voltaje, el doble de corriente
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una fuente de voltaje del laboratorio, como una pila que se puede ajustar,
+      conectada a una resistencia de 4&nbsp;Ω y a un amperímetro, que mide la corriente. El voltaje sube por pasos: 4, 8 y
+      12&nbsp;V. Los puntitos del cable son electrones. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-cm" data-escena-fisica="ohm" viewBox="0 0 480 250" role="img" aria-labelledby="ohmTitulo">
+        <title id="ohmTitulo">Una fuente de voltaje conectada en un circuito a una resistencia de 4 Ω y a un amperímetro.
+          El voltaje sube de 0 a 4, 8 y 12 V, y el amperímetro marca 1, 2 y 3 A; los electrones del cable van más rápido.
+          A la derecha, la gráfica del voltaje contra la corriente: cada pareja deja un punto, y los puntos (0, 0), (1, 4),
+          (2, 8) y (3, 12) quedan en una recta que pasa por el origen. Su pendiente, 4 V entre 1 A, es la resistencia:
+          4 Ω.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Con la misma resistencia, el doble de voltaje da el doble de corriente.</strong><span data-solo-lectura> Con
+        4&nbsp;V pasa 1&nbsp;A; con 8&nbsp;V, 2&nbsp;A; con 12&nbsp;V, 3&nbsp;A, y los electrones van más rápido. Cada pareja
+        es un punto de la gráfica del voltaje contra la corriente, y los puntos quedan en una recta que pasa por el origen:
+        sin voltaje, no hay corriente. Su pendiente, lo que sube entre lo que avanza, es 4&nbsp;V entre 1&nbsp;A: los
+        4&nbsp;Ω de la resistencia. La pendiente de una recta la viste en <a href="../matematicas/recta.html">La recta</a>, en
+        matemáticas.</span><span data-solo-proyeccion> Los puntos quedan en una recta que pasa por el origen.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="cm-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora un cable largo y recto, visto desde arriba: es el círculo del
+        centro. A su alrededor hay ocho brújulas. Primero no hay corriente; luego la corriente sale de la pantalla, hacia ti,
+        y al final se invierte. Va en cámara lenta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-cm" data-escena-fisica="oersted" viewBox="0 0 480 250" role="img" aria-labelledby="oerstedTitulo">
+          <title id="oerstedTitulo">Un cable recto visto desde arriba, con ocho brújulas a su alrededor. Sin corriente,
+            todas apuntan al norte. Cuando la corriente sale de la pantalla, cada brújula gira sobre su centro hasta quedar
+            tangente a la circunferencia que pasa por ella, y aparecen tres circunferencias con centro en el cable. Cuando la
+            corriente se invierte y entra a la pantalla, todas las brújulas giran media vuelta.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La corriente hace girar las brújulas.</strong><span data-solo-lectura> Sin corriente, todas apuntan al
+          norte, como cualquier brújula. Con corriente, cada una se acomoda a lo largo de la circunferencia que pasa por ella:
+          las líneas del campo magnético de un cable son circunferencias con centro en el cable. Si la corriente se invierte,
+          el campo también, y todas giran media vuelta. Lo descubrió Oersted en 1820.</span><span data-solo-proyeccion> Quedan
+          tangentes a circunferencias con centro en el cable.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasOhm" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasOhm">
+        <span class="lesson-section__kicker">Reglas</span> La ley de Ohm
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El voltaje es la corriente por la resistencia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Ley de Ohm</span><span>V = IR</span></p>
+        <p><span class="tele-formulas__rotulo">Corriente</span><span>I = <span class="fr"><span class="fr__n">V</span><span class="fr__d">R</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Resistencia</span><span>R = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">V en volts, I en amperes, R en ohms.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 10 lo dice así: la intensidad de la corriente que pasa por un conductor es
+        directamente proporcional a la diferencia de potencial aplicada a sus extremos e inversamente proporcional a su
+        resistencia. Es la <strong>ley de Ohm</strong>: <span class="expresion">V = IR</span>, con V el voltaje en volts, I
+        la intensidad de corriente en amperes y R la resistencia en ohms.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Directamente proporcional</span><p>Con la misma resistencia, el doble de
+          voltaje da el doble de corriente. Es lo que viste en la escena.</p></li>
+        <li><span class="worked-steps__label">Inversamente proporcional</span><p>Con el mismo voltaje, el doble de resistencia
+          deja pasar la mitad de corriente.</p></li>
+        <li><span class="worked-steps__label">Para la corriente</span><p>Despeja, como en <a href="./despejes.html">Despejes</a>:
+          R multiplica a I, así que pasa dividiendo,
+          <span class="expresion">I = <span class="fr"><span class="fr__n">V</span><span class="fr__d">R</span></span></span>. Con
+          12&nbsp;V y 4&nbsp;Ω, <span class="expresion">I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">4</span></span> = 3&nbsp;A</span>.</p></li>
+        <li><span class="worked-steps__label">Para la resistencia</span><p>
+          <span class="expresion">R = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span></span>. Con
+          12&nbsp;V y 3&nbsp;A, <span class="expresion">R = <span class="fr"><span class="fr__n">12</span><span class="fr__d">3</span></span> = 4&nbsp;Ω</span>.</p></li>
+      </ol>
+      <p class="editorial-note">La escena usa una resistencia, y no un foco, porque la de un foco no se queda fija: su
+        filamento se calienta y su resistencia sube.</p>
+    </div>
+    <div class="cm-paso cm-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Convierte antes de sustituir.</strong> Los miliamperes, mA, a
+        amperes, y los kiloohms, kΩ, a ohms, con un paréntesis, como en <a href="./conversiones-unidades.html">Conversiones</a>:
+        <span class="expresion">1&nbsp;A = 1,000&nbsp;mA</span> y <span class="expresion">1&nbsp;kΩ = 1,000&nbsp;Ω</span>. Así,
+        <span class="expresion">250&nbsp;<span class="conv-u conv-u--tachada">mA</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;A</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">mA</span></span></span><span class="conv-par">)</span></span> = 0.25&nbsp;A</span>
+        y <span class="expresion">2&nbsp;<span class="conv-u conv-u--tachada">kΩ</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;Ω</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kΩ</span></span></span><span class="conv-par">)</span></span> = 2,000&nbsp;Ω</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Convierte antes, con un paréntesis.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Corriente</span><span>250&nbsp;<span class="conv-u conv-u--tachada">mA</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;A</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">mA</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>0.25&nbsp;A</span></p>
+          <p><span class="tele-formulas__rotulo">Resistencia</span><span>2&nbsp;<span class="conv-u conv-u--tachada">kΩ</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;Ω</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kΩ</span></span></span><span class="conv-par">)</span></span></span><span>=</span><span>2,000&nbsp;Ω</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPotencia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPotencia">
+        <span class="lesson-section__kicker">Reglas</span> La potencia eléctrica
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La potencia es la energía que gasta un aparato cada segundo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Potencia</span><span>P = VI</span></p>
+        <p><span class="tele-formulas__rotulo">Un watt</span><span>1&nbsp;W = <span class="fr"><span class="fr__n">1&nbsp;J</span><span class="fr__d">1&nbsp;s</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Aquí P es la potencia, no el peso.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 10 la define así: la <strong>potencia eléctrica</strong> es la rapidez con
+        que se realiza un trabajo; también es la energía que consume una máquina o un aparato eléctrico en un segundo. Su
+        fórmula es <span class="expresion">P = VI</span>, con P la potencia en <strong>watts</strong>, W, V el voltaje en volts
+        e I la corriente en amperes. Un watt es un joule cada segundo.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">P es la potencia</span><p>En esta lección, P es la potencia, como en la hoja. En
+          mecánica, en <a href="./leyes-newton.html">Leyes de Newton</a>, P era el peso: es otra cosa.</p></li>
+        <li><span class="worked-steps__label">Lo que gasta</span><p>Un aparato que trabaja más tiempo gasta más energía: la
+          potencia por el tiempo. Un foco de 100&nbsp;W encendido 10&nbsp;s gasta
+          <span class="expresion">100 × 10 = 1,000&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">La etiqueta</span><p>La potencia de un aparato viene en su etiqueta, en watts. El
+          enchufe de una casa en México da unos 120 o 127&nbsp;V.</p></li>
+      </ol>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>De dos en dos.</strong> Si conoces la potencia y el voltaje, y te
+        piden la resistencia, no hace falta otra fórmula: primero la corriente, con
+        <span class="expresion">I = <span class="fr"><span class="fr__n">P</span><span class="fr__d">V</span></span></span>, y luego
+        la resistencia, con la ley de Ohm,
+        <span class="expresion">R = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span></span>. Un
+        tostador de 600&nbsp;W conectado a 120&nbsp;V jala
+        <span class="expresion">I = <span class="fr"><span class="fr__n">600</span><span class="fr__d">120</span></span> = 5&nbsp;A</span>,
+        y su resistencia es <span class="expresion">R = <span class="fr"><span class="fr__n">120</span><span class="fr__d">5</span></span> = 24&nbsp;Ω</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con la potencia y el voltaje, primero la corriente.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Un tostador</p>
+            <p>P = 600&nbsp;W</p>
+            <p>V = 120&nbsp;V</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Calcula</p>
+            <p>I = <span class="fr"><span class="fr__n">600</span><span class="fr__d">120</span></span> = 5&nbsp;A</p>
+            <p>R = <span class="fr"><span class="fr__n">120</span><span class="fr__d">5</span></span> = 24&nbsp;Ω</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasMagnetismo" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasMagnetismo">
+        <span class="lesson-section__kicker">Reglas</span> El magnetismo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Polos iguales se repelen; distintos se atraen.</p>
+      <p class="tele-idea__apoyo">Las líneas salen del norte y entran por el sur. Una brújula se alinea con ellas.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 10 lo dice así: los imanes tienen dos polos, <strong>norte</strong> y
+        <strong>sur</strong>, y producen un <strong>campo magnético</strong> a su alrededor. Las líneas del campo salen del
+        polo norte y entran por el polo sur.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Iguales se repelen</span><p>Dos nortes, o dos sures, se empujan; un norte y un
+          sur se jalan. Como las cargas de <a href="./ley-coulomb.html">Ley de Coulomb</a>.</p></li>
+        <li><span class="worked-steps__label">La brújula</span><p>Es un imán chiquito: una aguja que gira. Se alinea con las
+          líneas del campo, y su norte apunta hacia donde van. Lejos de otros imanes, apunta al norte, porque la Tierra
+          también es un imán.</p></li>
+      </ol>
+    </div>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-cm" data-escena-fisica="iman" viewBox="0 0 480 210" role="img" aria-labelledby="imanTitulo">
+        <title id="imanTitulo">Un imán de barra, con el polo sur a la izquierda y el norte a la derecha. Sus líneas de campo
+          salen del norte, dan la vuelta y entran por el sur; las flechas marcan su sentido. Cinco brújulas alrededor se
+          alinean con las líneas: su norte apunta hacia donde van.</title>
+      </svg>
+      <figcaption class="atom-figure__caption" data-solo-lectura>Las líneas de un imán de barra, calculadas. El norte de cada
+        aguja, en color, apunta hacia donde van las líneas.</figcaption>
+    </figure>
+    <div class="cm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>No hay imanes de un solo polo.</strong> Si partes un imán por la
+        mitad, no te queda un norte de un lado y un sur del otro: cada pedazo es un imán completo, con su norte y su sur. La
+        hoja lo llama la ley de Gauss magnética: no existe un imán con un solo polo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si partes un imán, cada pedazo tiene sus dos polos.</p>
+        <p class="tele-idea__apoyo">No hay imanes de un solo polo: es la ley de Gauss magnética.</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>Oersted, 1820.</strong> La hoja lo cuenta así: el científico danés Hans Christian
+          Oersted descubrió que un cable con corriente movía una aguja de metal que estaba cerca. La corriente crea un campo
+          magnético: de ahí nace el <strong>electromagnetismo</strong>, la parte de la física que une la electricidad y el
+          magnetismo. Alrededor de un cable recto, las líneas del campo son circunferencias con centro en el cable, como en
+          la escena. Qué es una circunferencia, y su ecuación, lo ves en
+          <a href="../matematicas/circunferencia.html">La circunferencia</a>, en matemáticas.</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">La mano derecha</span><p>Apunta el pulgar de tu mano derecha en el sentido de la
+            corriente: tus dedos doblados dan el sentido de las líneas. En la escena la corriente sale de la pantalla, y las
+            líneas van al revés de las manecillas del reloj.</p></li>
+          <li><span class="worked-steps__label">Al invertirla</span><p>Si la corriente se invierte, el campo también: las
+            brújulas giran media vuelta.</p></li>
+          <li><span class="worked-steps__label">El sentido de la corriente</span><p>Se toma del + al − de la pila, por fuera de
+            ella. Los electrones van al revés: el sentido se acordó antes de saber que eran ellos los que se movían.</p></li>
+        </ol>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un cable con corriente crea un campo magnético.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Si se invierte</span><span>el campo también</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sus líneas son circunferencias con centro en el cable: lo ves en matemáticas.</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El electroimán.</strong> Enrolla un alambre forrado en un clavo de
+        hierro, como un resorte —eso es una <strong>bobina</strong>— y conecta sus puntas a una pila: el clavo se vuelve un
+        imán y levanta clips. Al desconectar la pila, deja de serlo. Es un imán que se prende y se apaga: así levantan
+        chatarra las grúas de los deshuesaderos y así suenan algunos timbres.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una bobina con corriente se vuelve un imán.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Con corriente</span><span>es un imán</span></p>
+          <p><span class="tele-formulas__rotulo">Sin corriente</span><span>ya no</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es un electroimán: se prende y se apaga.</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Faraday: el camino de regreso.</strong> Si una corriente crea un
+        campo magnético, ¿un imán puede crear una corriente? Sí, pero sólo si se mueve. Mete un imán en una bobina conectada
+        a un amperímetro: mientras entra, el amperímetro marca corriente; si lo dejas quieto adentro, marca cero; al sacarlo,
+        marca corriente en el otro sentido. Es la ley de Faraday, o de inducción: un campo magnético que cambia induce una
+        corriente, y mientras más rápido cambia, más corriente.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un imán que se mueve dentro de una bobina induce una corriente.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Imán quieto</span><span>no hay corriente</span></p>
+          <p><span class="tele-formulas__rotulo">Imán que se mueve</span><span>sí hay</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Más rápido, más corriente.</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>El generador y el motor.</strong> El <strong>generador</strong> convierte el
+          movimiento en electricidad: una bobina gira entre imanes y, por la ley de Faraday, se induce una corriente. Así
+          funcionan las plantas eléctricas, donde el agua, el vapor o el viento hacen girar los generadores, y el dinamo de
+          una bicicleta. El <strong>motor</strong> hace lo contrario: convierte la electricidad en movimiento. Su bobina, con
+          corriente, se vuelve un imán, como descubrió Oersted, y los imanes que la rodean la empujan y la hacen girar. Lo
+          llevan la licuadora, el ventilador y la lavadora.</p>
+        <p class="editorial-note"><strong>Maxwell.</strong> James Clerk Maxwell reunió todo esto —las leyes de Gauss de la
+          electricidad y del magnetismo, la de Faraday y la de Ampère— en cuatro ecuaciones, y unió la electricidad y el
+          magnetismo en una sola teoría: el electromagnetismo.</p>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El generador hace electricidad; el motor la usa para moverse.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Generador</span><span>movimiento</span><span class="tele-formulas__flecha">→</span><span>electricidad</span></p>
+          <p><span class="tele-formulas__rotulo">Motor</span><span>electricidad</span><span class="tele-formulas__flecha">→</span><span>movimiento</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Maxwell unió la electricidad y el magnetismo en cuatro ecuaciones.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoCorriente" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCorriente">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Para la corriente, divide el voltaje entre la resistencia.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">I = 12 × 4 = 48&nbsp;A</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">4</span></span> = 3&nbsp;A</span></p>
+      </div>
+      <p class="tele-idea__apoyo">V = 12&nbsp;V y R = 4&nbsp;Ω</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Divide</span><p>Con 12&nbsp;V y 4&nbsp;Ω, la corriente es
+        <span class="expresion">I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">4</span></span> = 3&nbsp;A</span>.
+        No <span class="expresion">12 × 4 = 48&nbsp;A</span>, ni
+        <span class="expresion"><span class="fr"><span class="fr__n">4</span><span class="fr__d">12</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>&nbsp;A</span>:
+        el voltaje va arriba.</p></li>
+      <li><span class="worked-steps__label">Los mA</span><p>Se pasan a amperes antes de sustituir. Con 500&nbsp;mA y 8&nbsp;Ω,
+        <span class="expresion">V = 0.5 × 8 = 4&nbsp;V</span>, no <span class="expresion">500 × 8 = 4,000&nbsp;V</span>.</p></li>
+      <li><span class="worked-steps__label">Los kΩ</span><p>Se pasan a ohms. Con 6&nbsp;V y 2&nbsp;kΩ,
+        <span class="expresion">I = <span class="fr"><span class="fr__n">6</span><span class="fr__d">2,000</span></span> = 0.003&nbsp;A</span>,
+        o sea 3&nbsp;mA, no <span class="expresion"><span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3&nbsp;A</span>.</p></li>
+      <li><span class="worked-steps__label">Largo y grueso</span><p>Más largo, más resistencia; más grueso, menos. No al
+        revés.</p></li>
+      <li><span class="worked-steps__label">Por, no entre</span><p>La potencia es el voltaje por la corriente. Una secadora de
+        pelo a 127&nbsp;V que jala 10&nbsp;A tiene <span class="expresion">P = 127 × 10 = 1,270&nbsp;W</span>, no
+        <span class="expresion"><span class="fr"><span class="fr__n">127</span><span class="fr__d">10</span></span> = 12.7&nbsp;W</span>.
+        Y los watts son de la potencia, no de la corriente: un foco de 100&nbsp;W no jala 100&nbsp;A.</p></li>
+      <li><span class="worked-steps__label">Primero la corriente</span><p>Con la potencia y el voltaje, la resistencia no es
+        <span class="expresion"><span class="fr"><span class="fr__n">P</span><span class="fr__d">V</span></span></span>: eso es la
+        corriente. El tostador de 600&nbsp;W a 120&nbsp;V jala 5&nbsp;A, y su resistencia es
+        <span class="expresion">R = <span class="fr"><span class="fr__n">120</span><span class="fr__d">5</span></span> = 24&nbsp;Ω</span>,
+        no 5&nbsp;Ω.</p></li>
+      <li><span class="worked-steps__label">Un imán partido</span><p>Cada pedazo tiene su norte y su sur. No queda un norte
+        suelto.</p></li>
+      <li><span class="worked-steps__label">Motor y generador</span><p>El motor convierte la electricidad en movimiento; el
+        generador, el movimiento en electricidad. No al revés.</p></li>
+      <li><span class="worked-steps__label">El imán quieto</span><p>Un imán quieto dentro de una bobina no induce corriente:
+        tiene que moverse.</p></li>
+    </ol>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los mA se pasan a A.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">V = 500 × 8 = 4,000&nbsp;V</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">V = 0.5 × 8 = 4&nbsp;V</span></p>
+        </div>
+        <p class="tele-idea__apoyo">I = 500&nbsp;mA y R = 8&nbsp;Ω</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los kΩ se pasan a Ω.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">I = <span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3&nbsp;A</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">I = <span class="fr"><span class="fr__n">6</span><span class="fr__d">2,000</span></span> = 0.003&nbsp;A</span></p>
+        </div>
+        <p class="tele-idea__apoyo">V = 6&nbsp;V y R = 2&nbsp;kΩ</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un cable más grueso tiene menos resistencia.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">más grueso, más resistencia</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">más grueso, menos resistencia</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Y uno más largo, más.</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La potencia es el voltaje por la corriente.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P = <span class="fr"><span class="fr__n">127</span><span class="fr__d">10</span></span> = 12.7&nbsp;W</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P = 127 × 10 = 1,270&nbsp;W</span></p>
+        </div>
+        <p class="tele-idea__apoyo">V = 127&nbsp;V e I = 10&nbsp;A</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero la corriente.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">R = <span class="fr"><span class="fr__n">600</span><span class="fr__d">120</span></span> = 5&nbsp;Ω</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">I = <span class="fr"><span class="fr__n">600</span><span class="fr__d">120</span></span> = 5&nbsp;A</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Luego</span><span class="tele-contraste__bien">R = <span class="fr"><span class="fr__n">120</span><span class="fr__d">5</span></span> = 24&nbsp;Ω</span></p>
+        </div>
+        <p class="tele-idea__apoyo">P = 600&nbsp;W y V = 120&nbsp;V</p>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si partes un imán, no queda un norte suelto.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">un norte y un sur sueltos</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">dos imanes, cada uno con N y S</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El motor usa la electricidad; el generador la produce.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">motor: movimiento → electricidad</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">motor: electricidad → movimiento</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un imán quieto no induce corriente.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">imán quieto: hay corriente</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">sólo mientras se mueve</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCorriente" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCorriente">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: V, I, R o
+        P. Marca el que te piden.</span><span data-solo-proyeccion>Nombra cada dato.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Volts, amperes, ohms y watts. Los mA y
+        los kΩ se convierten antes.</span><span data-solo-proyeccion>mA a A; kΩ a Ω.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>V = IR, P = VI o sus despejes. Si te dan
+        la potencia y te piden la resistencia, primero la corriente.</span><span data-solo-proyeccion>V = IR y P = VI.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una plancha de 1,200&nbsp;W se conecta a 120&nbsp;V. ¿Qué
+          corriente pasa por ella? ¿Cuánto vale su resistencia?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>I = 10&nbsp;A</p>
+          <p>R = 12&nbsp;Ω</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">P = 1,200&nbsp;W</span> y
+            <span class="expresion">V = 120&nbsp;V</span>. Buscas I y R.</p></li>
+          <li><span class="worked-steps__label">La corriente</span><p>De <span class="expresion">P = VI</span>,
+            <span class="expresion">I = <span class="fr"><span class="fr__n">P</span><span class="fr__d">V</span></span> = <span class="fr"><span class="fr__n">1,200</span><span class="fr__d">120</span></span> = 10&nbsp;A</span>.</p></li>
+          <li><span class="worked-steps__label">La resistencia</span><p>Con la ley de Ohm,
+            <span class="expresion">R = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">10</span></span> = 12&nbsp;Ω</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">P = VI = 120 × 10 = 1,200&nbsp;W</span>:
+            sí. Y <span class="expresion">V = IR = 10 × 12 = 120&nbsp;V</span>: sí.
+            <strong>Pasan 10&nbsp;A, y su resistencia es de 12&nbsp;Ω.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">El foquito de una linterna se conecta a 4.5&nbsp;V y deja pasar
+          300&nbsp;mA. ¿Cuánto vale su resistencia?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>R = 15&nbsp;Ω</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">V = 4.5&nbsp;V</span> e
+            <span class="expresion">I = 300&nbsp;mA</span>. Buscas R.</p></li>
+          <li><span class="worked-steps__label">Convierte</span><p>
+            <span class="expresion">300&nbsp;<span class="conv-u conv-u--tachada">mA</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;A</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">mA</span></span></span><span class="conv-par">)</span></span> = 0.3&nbsp;A</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">R = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span> = <span class="fr"><span class="fr__n">4.5</span><span class="fr__d">0.3</span></span> = 15&nbsp;Ω</span>:
+            es lo mismo que 45 entre 3.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">V = IR = 0.3 × 15 = 4.5&nbsp;V</span>:
+            sí. <strong>Su resistencia es de 15&nbsp;Ω.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["corriente-ohm", "corriente-potencia", "corriente-magnetismo", "corriente-ohm"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-corriente-magnetismo.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h4m3 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h4m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m2 0h4m5 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m4 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h2m2 0h1m1 0h2m3 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m5 0h1m3 0h1m2 0h1m4 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m1 0h2m5 0h3m1 0h1M4 12.5h1m1 0h5m6 0h2m3 0h2m2 0h2m1 0h2m3 0h5M4 13.5h2m1 0h1m3 0h4m2 0h5m4 0h2m4 0h1m2 0h1m2 0h2M4 14.5h2m1 0h2m1 0h1m2 0h2m1 0h1m4 0h1m4 0h1m2 0h7m2 0h3M4 15.5h1m1 0h2m5 0h5m2 0h1m2 0h4m3 0h4m1 0h2m3 0h1M6 16.5h1m1 0h1m1 0h1m2 0h2m5 0h2m4 0h1m1 0h7m1 0h1m1 0h3M4 17.5h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h2m1 0h5m4 0h1m2 0h1M4 18.5h1m1 0h1m2 0h2m1 0h4m1 0h1m1 0h3m2 0h1m3 0h1m1 0h2m2 0h4m2 0h1M5 19.5h1m2 0h2m1 0h4m2 0h1m2 0h3m2 0h3m2 0h1m1 0h2m1 0h2M4 20.5h1m1 0h6m2 0h1m1 0h1m1 0h1m1 0h1m5 0h4m1 0h1m1 0h2m1 0h1m1 0h3M5 21.5h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h4m1 0h1m1 0h1m2 0h1m6 0h1M6 22.5h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h1m9 0h3m1 0h2m4 0h2m1 0h1m2 0h2m1 0h2m5 0h1M5 24.5h1m2 0h5m1 0h1m1 0h1m1 0h2m1 0h1m4 0h5m1 0h3m1 0h3M4 25.5h1m1 0h4m1 0h2m1 0h4m5 0h2m2 0h4m1 0h1m4 0h1M6 26.5h2m2 0h1m3 0h1m1 0h4m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h3m1 0h2M5 27.5h1m6 0h1m1 0h2m2 0h3m4 0h4m1 0h4m1 0h2m3 0h1M8 28.5h5m2 0h2m1 0h2m2 0h2m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h3m2 0h1m2 0h1m1 0h3m1 0h3m2 0h3m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m1 0h1m1 0h5m4 0h1m7 0h2m3 0h2m1 0h1m1 0h1m3 0h2M4 31.5h1m1 0h4m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h3m6 0h2m3 0h1M4 32.5h1m1 0h6m3 0h1m2 0h1m1 0h2m4 0h1m1 0h9m1 0h1M12 33.5h4m2 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h2m3 0h2M4 34.5h7m2 0h4m2 0h3m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h2m3 0h5m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h2m3 0h1m3 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m14 0h4M4 39.5h1m5 0h1m2 0h1m1 0h1m2 0h2m2 0h4m2 0h1m3 0h1m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h4m1 0h1m1 0h3m1 0h1m2 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCorriente">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCorriente">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:corriente-magnetismo" data-modos='[
+      {"id":"ohm","nombre":"Ley de Ohm","generadores":["corriente-ohm"]},
+      {"id":"potencia","nombre":"Potencia eléctrica","generadores":["corriente-potencia"]},
+      {"id":"magnetismo","nombre":"Magnetismo","generadores":["corriente-magnetismo"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["corriente-ohm","corriente-potencia","corriente-magnetismo"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-corriente-magnetismo.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/circunferencia.html">← En matemáticas: la circunferencia</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
