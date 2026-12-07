@@ -1,0 +1,437 @@
+/* Densidad y presión · estilos propios de la lección: las dos escenas (el sensor que baja en el tanque y
+   el cubo que entra al agua colgado de un dinamómetro), la prensa hidráulica, la tabla de densidades, las
+   conversiones con paréntesis y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css
+   le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo
+   que se mide (la membrana del sensor, los puntos y la recta de la gráfica, la aguja del dinamómetro y
+   las flechas de las fuerzas). El agua, el concreto, el metal, el vidrio y los soportes son neutros. */
+
+.escena-dp,
+.dp-prensa {
+  --dp-agua: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+  --dp-metal: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  --dp-vidrio: var(--color-text-secondary);
+  --dp-gris: var(--color-text-meta);
+}
+
+/* ---------- Las escenas ---------- */
+.escena-dp {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* El agua: la de atrás del cubo, llena; la de enfrente, más tenue, para que el cubo se vea dentro. */
+.dp-agua { fill: var(--dp-agua); stroke: none; }
+.dp-agua--frente { fill-opacity: .55; }
+
+.dp-agua__superficie {
+  fill: none;
+  stroke: var(--dp-gris);
+  stroke-width: 1.1;
+}
+
+/* El tanque: paredes y fondo de concreto, en corte, y el piso a los lados. */
+.dp-concreto {
+  fill: color-mix(in srgb, var(--color-border-strong) 55%, var(--color-bg-page));
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.dp-suelo,
+.dp-mesa {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* El pescante y el soporte universal; la polea, la nuez y la base. */
+.dp-soporte {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dp-polea,
+.dp-nuez,
+.dp-soporte-base {
+  fill: color-mix(in srgb, var(--color-text-secondary) 40%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.dp-cable,
+.dp-hilo {
+  fill: none;
+  stroke: var(--dp-gris);
+  stroke-width: 1.2;
+}
+
+/* El sensor: un cilindro de metal; su membrana, lo que mide, en el acento. */
+.dp-sensor {
+  fill: var(--dp-metal);
+  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke-width: 1;
+}
+
+.dp-sensor__membrana {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* La cota de la profundidad, de la superficie a la membrana. */
+.dp-cota {
+  fill: none;
+  stroke: var(--dp-gris);
+  stroke-width: 1.1;
+}
+
+.dp-cota--guia { stroke-dasharray: 2 3; }
+.dp-cota__punta { fill: var(--dp-gris); stroke: none; }
+
+/* La gráfica de la presión contra la profundidad. */
+.dp-graf__reja {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: .8;
+}
+
+.dp-graf__eje {
+  fill: none;
+  stroke: var(--dp-gris);
+  stroke-width: 1.2;
+}
+
+.dp-graf__num {
+  fill: var(--dp-gris);
+  font-family: var(--font-family-body);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  stroke: none;
+}
+
+.dp-graf__nombre {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  font-style: italic;
+  stroke: none;
+}
+
+/* La unidad va derecha aunque esté junto a P_h, que va en cursiva. */
+.dp-graf__unidad {
+  fill: var(--dp-gris);
+  font-family: var(--font-family-body);
+  font-size: 11px;
+  font-style: normal;
+  stroke: none;
+}
+
+.dp-recta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.dp-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.2; }
+
+/* El cubo de aluminio (y su cuadro en el diagrama de fuerzas) y su argolla. */
+.dp-metal {
+  fill: var(--dp-metal);
+  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke-width: 1;
+}
+
+.dp-metal__luz {
+  fill: none;
+  stroke: var(--color-bg-page);
+  stroke-opacity: .45;
+  stroke-width: 1.4;
+}
+
+.dp-metal__sombra {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-opacity: .18;
+  stroke-width: 1.4;
+}
+
+.dp-argolla,
+.dp-gancho {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+}
+
+/* El vaso de precipitados y sus marcas de litro. */
+.dp-vaso {
+  fill: none;
+  stroke: var(--dp-vidrio);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.dp-marca {
+  fill: none;
+  stroke: var(--dp-vidrio);
+  stroke-width: 1;
+}
+
+.dp-marca__texto {
+  fill: var(--dp-gris);
+  font-family: var(--font-family-body);
+  font-size: 10px;
+  stroke: none;
+}
+
+/* El dinamómetro: un tubo con su escala, el resorte adentro, la aguja (lo que se lee, en el acento), la
+   varilla y el aro. */
+.dp-dinamo {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+.dp-dinamo__tapa { fill: var(--color-text-secondary); stroke: none; }
+
+.dp-dinamo__escala {
+  fill: none;
+  stroke: var(--dp-gris);
+  stroke-width: 1;
+}
+
+.dp-resorte {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.dp-varilla {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+}
+
+.dp-aguja {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Las fuerzas: lo único, junto con lo que se mide, en el acento. */
+.dp-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.dp-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* Los letreros van en la letra del texto, que trae ρ (Fraunces no la tiene). */
+.dp-rotulo {
+  fill: var(--dp-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.dp-rotulo--letra {
+  fill: var(--color-text-primary);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.dp-rotulo--fuerte,
+.dp-rotulo--titulo { fill: var(--color-text-primary); }
+
+.dp-rotulo--fuerte { font-weight: var(--font-weight-medium); }
+
+.dp-valor,
+.dp-lectura {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.dp-lectura { font-size: 14px; }
+
+.dp-sub { font-size: .75em; }
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .dp-rotulo,
+  .dp-graf__unidad { font-size: 14px; }
+
+  .dp-graf__num,
+  .dp-marca__texto { font-size: 13px; }
+
+  .dp-valor,
+  .dp-rotulo--letra,
+  .dp-graf__nombre { font-size: 15px; }
+
+  .dp-lectura { font-size: 16px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-dp[data-quieta] * { transition: none !important; }
+
+/* ---------- La prensa hidráulica ---------- */
+.dp-prensa {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.dp-prensa__pared {
+  fill: none;
+  stroke: var(--dp-vidrio);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dp-prensa__embolo { fill: var(--dp-metal); stroke: var(--color-text-secondary); stroke-width: 1; }
+
+.dp-prensa-figura { margin-block: var(--space-6); }
+
+/* ---------- La tabla de densidades ---------- */
+/* Tres columnas cortas: caben en un celular sin desplazarse. */
+.reference-table.dp-tabla { min-width: 0; }
+
+/* Los encabezados llevan unidades (kg/m³, g/cm³): en mayúsculas cambiarían de significado. */
+.dp-tabla thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dp-tabla td { font-variant-numeric: tabular-nums; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.dp-bloque { margin-top: var(--space-7); }
+.dp-paso { margin-top: var(--space-5); }
+
+/* ---------- g/cm³ → kg/m³ y cm² → m² con paréntesis, igual que en Conversiones y Ley de Coulomb ----------
+   La unidad que se cancela lleva su raya en el acento, cada paréntesis es tan alto como su fracción y,
+   si va al cuadrado o al cubo, su exponente va arriba. También en los pasos de la práctica, que escribe
+   ejercicios-densidad-presion.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+.conv-exp {
+  align-self: flex-start;
+  margin-left: .05em;
+  font-size: .6em;
+  line-height: 1;
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-dp {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+/* La prensa va en una columna «compacta», que mide lo que ella: se le da su alto y el ancho sale del
+   viewBox. */
+html[data-proyeccion] .es-proyectada .dp-prensa {
+  width: auto;
+  max-width: none;
+  height: calc(var(--u) * 30);
+}
+
+html[data-proyeccion] .es-proyectada .dp-prensa-figura { margin: 0; }
+
+/* En la tele, los letreros de las escenas y de la prensa, la frase que las acompaña, los planteos de los
+   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y ρ de verdad.
+   Ninguna escena mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .dp-rotulo,
+html[data-proyeccion] .es-proyectada .dp-valor,
+html[data-proyeccion] .es-proyectada .dp-lectura,
+html[data-proyeccion] .es-proyectada .dp-graf__num,
+html[data-proyeccion] .es-proyectada .dp-graf__nombre,
+html[data-proyeccion] .es-proyectada .dp-graf__unidad,
+html[data-proyeccion] .es-proyectada .dp-marca__texto,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las conversiones usan cuatro
+   (rótulo · cuenta · = · resultado). La pantalla de las conversiones es el mismo contenedor que lleva
+   .dp-convierte, por eso va pegado. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .dp-convierte.es-proyectada .tele-formulas,
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* Los paréntesis de las conversiones son anchos: a 3.2 u caben también en una tele 4:3 (1024 × 768). La
+   de g/cm³ a kg/m³ lleva dos paréntesis (la masa y el volumen): va a 2.6 u. */
+html[data-proyeccion] .dp-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+html[data-proyeccion] .dp-convierte--dos.es-proyectada .tele-formulas { font-size: calc(var(--u) * 2.6); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
+   largas no se salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}
+
+/* leccion.js agranda una pantalla corta hasta que algo toca el borde de la tele, sin contar el
+   margen: las conversiones, que son anchas y bajitas, llegaban hasta la orilla en 4:3. Este hueco
+   invisible, del ancho del margen y pegado a la derecha de las fórmulas, hace que se detenga antes. */
+html[data-proyeccion] .dp-convierte.es-proyectada .tele-formulas { position: relative; }
+html[data-proyeccion] .dp-convierte.es-proyectada .tele-formulas::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: calc(var(--u) * 6);
+  height: 1px;
+}

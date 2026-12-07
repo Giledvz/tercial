@@ -1,0 +1,183 @@
+/* La parábola: la escena del punto que la recorre a la misma distancia del foco y de la directriz, la figura fija
+   de hacia dónde abre, la raíz con techo y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. Las clases llevan el prefijo par-.
+   El color del nivel marca sólo la parábola, el punto P y los resultados. El foco, el vértice, la directriz, los dos
+   segmentos, el lado recto y todo lo demás van en los neutros: arriba, abajo, a la derecha y a la izquierda se dicen
+   con texto. Los textos de la escena y de la figura van con la letra del texto (IBM Plex Sans), que trae cifras
+   claras, el ², el √ y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La raíz con su techo: abarca todo lo de adentro ---------- */
+.par-raiz { white-space: nowrap; }
+
+.par-raiz__dentro {
+  display: inline-block;
+  padding: .1em .08em 0 .06em;
+  border-top: .055em solid currentColor;
+  line-height: 1;
+}
+
+/* Con un exponente adentro, el techo queda más arriba que la punta del signo: el signo se estira hacia arriba,
+   desde su base, hasta tocarlo. */
+.par-raiz__signo { display: inline-block; }
+.par-raiz--alta > .par-raiz__signo {
+  transform: scaleY(1.17);
+  transform-origin: 50% 100%;
+}
+
+/* ---------- La escena: a la misma distancia del foco y de la directriz ---------- */
+.par-escena text,
+.par-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.par-escena .par-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.par-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.par-rejilla,
+.par-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.par-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.par-marca--letra { font-style: italic; font-size: 13px; }
+
+.par-traza {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.par-directriz,
+.par-fig__directriz {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-dasharray: 7 4;
+}
+
+.par-segmento {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.par-lado {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.8;
+  stroke-linecap: butt;
+}
+
+.par-angulo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.2;
+  stroke-linejoin: miter;
+}
+
+.par-foco,
+.par-vertice,
+.par-extremo {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.par-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.par-rotulo-fig { fill: var(--color-text-primary); font-size: 13px; font-style: italic; }
+.par-rotulo-fig--acento { fill: var(--color-accent); }
+.par-nombre { fill: var(--color-text-secondary); font-size: 12px; }
+.par-medida { fill: var(--color-text-primary); font-size: 12.5px; font-weight: var(--font-weight-medium); }
+
+.par-fila { fill: var(--color-text-primary); font-size: 14px; }
+.par-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+.par-escena-figura .par-escena { max-width: 100%; }
+
+/* ---------- La figura fija: hacia dónde abre ---------- */
+.par-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.par-fig--abre { max-width: 22rem; }
+
+.par-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.par-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.par-fig__foco {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.par-fig__ecuacion { fill: var(--color-text-primary); font-size: 14px; }
+.par-fig__lado { fill: var(--color-text-secondary); font-size: 12.5px; }
+.par-fig__letra { fill: var(--color-text-primary); font-size: 11.5px; font-style: italic; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas y los planteos van con la letra del texto (cifras sin adornos y el signo menos de verdad), como las
+   piezas de la tele en leccion.css. La escena y la figura ya la traen. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro { font-family: var(--tele-cuenta); }
+
+/* La figura mide lo que su pantalla, no los rem de la lectura. */
+html[data-proyeccion] .es-proyectada .par-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .par-fig--abre { width: calc(var(--u) * 40); }
+
+/* Dos fórmulas cortas, sin flecha: rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.par-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* Observa: la escena ocupa todo el ancho que le deja el tope de alto de leccion.css, a escala. */
+html[data-proyeccion] .es-proyectada .par-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-parabola] .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* En el reto, cuando las opciones son ecuaciones (la ordinaria o la general) con la letra grande de las cuentas,
+   dos por renglón se parten: van en una sola columna, del ancho de la pantalla. Si la pregunta es una frase
+   (es-texto), las opciones ya van chicas y caben en dos; las del foco, el vértice o hacia dónde abre, también. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.par-ecu) { grid-template-columns: minmax(0, 1fr); }

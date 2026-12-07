@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Densidad y presión · Física · Tercial</title>
+<meta name="description" content="Un litro de agua y un litro de aceite ocupan lo mismo, pero no pesan lo mismo. La densidad, ρ = m/V; la presión, P = F/A; la presión atmosférica; el principio de Pascal; la presión hidrostática, Pₕ = ρgh, y el principio de Arquímedes, E = ρgV. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-densidad-presion">
+<meta name="tercial:resource-title" content="Densidad y presión">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="densidad-presion">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./densidad-presion.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-densidad-presion.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-densidad-presion.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 18 · Física</p>
+    <h1 class="hero__title">Densidad y <em>presión</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Un litro de agua y un litro de aceite ocupan lo mismo, pero no pesan lo
+      mismo. Aquí ves la densidad, la presión, la presión atmosférica, el principio de Pascal, la presión hidrostática y el
+      principio de Arquímedes.</span><span data-solo-proyeccion>La densidad, la presión, la presión atmosférica, el principio de Pascal, la presión hidrostática y el principio de Arquímedes.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 7 del temario: fluidos</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/parabola.html">En matemáticas: la parábola</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaDensidad" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaDensidad">
+        <span class="lesson-section__kicker">Idea central</span> Cuánta masa cabe y cuánto aprieta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un litro de agua y uno de aceite no pesan lo mismo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Densidad</span><span>ρ = <span class="fr"><span class="fr__n">m</span><span class="fr__d">V</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada sustancia tiene su densidad.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Lo mismo de espacio, <em>no lo mismo de masa</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Llena una botella de un litro con agua y otra igual con aceite de cocina. Ocupan lo mismo, pero no pesan lo
+          mismo: el litro de agua tiene 1&nbsp;kg de masa y el de aceite, un poco menos. Por eso el aceite flota en el
+          agua. Cada sustancia tiene su <strong>densidad</strong>: cuánta masa cabe en cada unidad de volumen.</p>
+        <p>La otra idea es la <strong>presión</strong>: una misma fuerza aprieta más si se reparte en menos área. Un
+          cuchillo afilado corta porque toda tu fuerza cae en un filo delgadito; con el lado sin filo, no corta.</p>
+        <p>Con esas dos ideas se explica por qué flota un barco de acero y por qué te duelen los oídos en el fondo de una
+          alberca. Son el tema de los fluidos: los líquidos y los gases. La hoja de Física 11 los ve hasta el principio de
+          Arquímedes; la óptica, que también trae, queda para otra semana.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La misma fuerza aprieta más en menos área.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Presión</span><span>P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con las dos: por qué flota un barco de acero y por qué duelen los oídos al bucear.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Aquí P es la presión</strong>, como en la hoja de Física 11. En
+        <a href="./leyes-newton.html">Leyes de Newton</a>, P era el peso, y la semana pasada, la potencia. En esta lección
+        el peso se escribe como una fuerza: <span class="expresion">F = mg</span>, con
+        <span class="expresion">g = 10&nbsp;m/s²</span>, como en todas las lecciones de este curso. Uno de los problemas
+        de la hoja usa 9.8; aquí, siempre 10.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Aquí P es la presión; el peso es una fuerza.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Peso</span><span>F = mg</span></p>
+          <p><span class="tele-formulas__rotulo">Gravedad</span><span>g = 10&nbsp;m/s²</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En Leyes de Newton, P era el peso.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaPresion" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaPresion">
+        <span class="lesson-section__kicker">Observa</span> Más hondo, más presión
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un sensor de presión baja en un tanque de agua de 6&nbsp;m de hondo. Se
+      detiene a 1, 2, 3, 4 y 5&nbsp;m de la superficie, y cada lectura se apunta en una gráfica de la presión contra la
+      profundidad. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-dp" data-escena-fisica="hidrostatica" viewBox="0 0 480 300" role="img" aria-labelledby="hidrostaticaTitulo">
+        <title id="hidrostaticaTitulo">Un tanque de agua de 6 metros de hondo, en corte. Un sensor de presión cuelga de un
+          cable y baja desde la superficie. Se detiene a 1, 2, 3, 4 y 5 metros, y marca 10,000, 20,000, 30,000, 40,000 y
+          50,000 pascales. A la derecha, una gráfica de la presión contra la profundidad: cada lectura es un punto, y los
+          puntos quedan en una recta que pasa por el origen, con pendiente de 10,000 pascales por metro.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada metro de agua suma 10,000&nbsp;Pa: los puntos quedan en una recta que pasa por el
+        origen.</strong><span data-solo-lectura> A 3&nbsp;m, <span class="expresion">P<sub>h</sub> = ρgh =
+        1,000 × 10 × 3 = 30,000&nbsp;Pa</span>; al doble de profundidad, el doble de presión. Lo de arriba, el sensor
+        fuera del agua, es el origen: a 0&nbsp;m, 0&nbsp;Pa.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="dp-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, un cubo de aluminio de 10&nbsp;cm de lado cuelga de un
+        dinamómetro y baja poco a poco a un vaso con 2&nbsp;L de agua. A la derecha, las fuerzas sobre el cubo. Fíjate en
+        lo que marca el dinamómetro y en el nivel del agua.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-dp" data-escena-fisica="arquimedes" viewBox="0 0 480 300" role="img" aria-labelledby="arquimedesTitulo">
+          <title id="arquimedesTitulo">Un cubo de aluminio de 10 centímetros de lado cuelga de un dinamómetro, sujeto a un
+            soporte, y baja a un vaso de precipitados con 2 litros de agua. En el aire, el dinamómetro marca 27 newtons, su
+            peso. Mientras entra, el resorte se encoge, la lectura baja y el agua sube: a la mitad, el agua llega a la marca
+            de 2.5 litros, el empuje es de 5 newtons y la lectura, de 22. Ya sumergido, el agua llega a 3 litros, el empuje
+            es de 10 newtons y la lectura, de 17, y ya no cambia aunque el cubo baje más.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>El cubo desaloja 1&nbsp;L de agua, que pesa 10&nbsp;N: el dinamómetro marca 10&nbsp;N
+          menos.</strong><span data-solo-lectura> Pesa 27&nbsp;N en el aire y marca 17&nbsp;N adentro del agua. Mientras
+          entra, la lectura baja y el agua sube; a la mitad, desaloja medio litro y el empuje es de 5&nbsp;N. Ya sumergido
+          por completo, la lectura no cambia aunque baje más.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDensidad" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDensidad">
+        <span class="lesson-section__kicker">Reglas</span> La densidad
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La densidad es cuánta masa cabe en cada unidad de volumen.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Densidad</span><span>ρ = <span class="fr"><span class="fr__n">m</span><span class="fr__d">V</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Masa</span><span>m = ρV</span></p>
+        <p><span class="tele-formulas__rotulo">Volumen</span><span>V = <span class="fr"><span class="fr__n">m</span><span class="fr__d">ρ</span></span></span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 11 lo dice así: la <strong>densidad</strong> de una sustancia es una
+        propiedad característica, o intensiva, de la materia: la masa que hay en cada unidad de volumen. Se calcula con
+        <span class="expresion">ρ = <span class="fr"><span class="fr__n">m</span><span class="fr__d">V</span></span></span>,
+        donde ρ, la letra griega «ro», es la densidad; m, la masa, y V, el volumen. Para buscar la masa o el volumen,
+        despeja, como en <a href="./despejes.html">Despejes</a>: <span class="expresion">m = ρV</span> y
+        <span class="expresion">V = <span class="fr"><span class="fr__n">m</span><span class="fr__d">ρ</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Es de la sustancia</span><p>Un clavo y una viga del mismo acero tienen la
+          misma densidad, 7,850&nbsp;kg/m³, aunque la viga tenga miles de veces más masa. Si partes un bloque a la mitad,
+          cada mitad tiene la mitad de la masa y la mitad del volumen: su densidad no cambia.</p></li>
+        <li><span class="worked-steps__label">Sus unidades</span><p>kg/m³, g/cm³ o g/mL. Un cm³ y un mL son lo mismo,
+          así que <span class="expresion">1&nbsp;g/cm³ = 1&nbsp;g/mL</span>.</p></li>
+        <li><span class="worked-steps__label">El agua</span><p><span class="expresion">1,000&nbsp;kg/m³ = 1&nbsp;g/cm³ =
+          1&nbsp;g/mL</span>: cada mL de agua tiene 1&nbsp;g de masa, y un litro, 1&nbsp;kg.</p></li>
+        <li><span class="worked-steps__label">Con números</span><p>Un bloque de 270&nbsp;g ocupa 100&nbsp;cm³:
+          <span class="expresion">ρ = <span class="fr"><span class="fr__n">270</span><span class="fr__d">100</span></span> =
+          2.7&nbsp;g/cm³</span>. En la tabla de abajo, es aluminio.</p></li>
+      </ol>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Es la misma para un clavo que para una viga del mismo acero.</p>
+      </div>
+      <div class="reference-table-wrap" role="region" aria-label="Densidades" tabindex="0">
+        <table class="reference-table dp-tabla" data-filas-por-pantalla="5">
+          <caption class="visually-hidden">Densidades de algunas sustancias, en kilogramos por metro cúbico y en gramos por
+            centímetro cúbico, de la menos densa a la más densa</caption>
+          <thead>
+            <tr><th scope="col">Sustancia</th><th scope="col">ρ en kg/m³</th><th scope="col">ρ en g/cm³</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Alcohol</th><td>790</td><td>0.79</td></tr>
+            <tr><th scope="row">Hielo</th><td>920</td><td>0.92</td></tr>
+            <tr><th scope="row">Agua</th><td>1,000</td><td>1</td></tr>
+            <tr><th scope="row">Agua de mar</th><td>1,020</td><td>1.02</td></tr>
+            <tr><th scope="row">Aluminio</th><td>2,700</td><td>2.7</td></tr>
+            <tr><th scope="row">Acero</th><td>7,850</td><td>7.85</td></tr>
+            <tr><th scope="row">Cobre</th><td>8,900</td><td>8.9</td></tr>
+            <tr><th scope="row">Plomo</th><td>11,300</td><td>11.3</td></tr>
+            <tr><th scope="row">Mercurio</th><td>13,600</td><td>13.6</td></tr>
+            <tr><th scope="row">Oro</th><td>19,300</td><td>19.3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Valores de libro</strong>, a temperatura ambiente; el hielo, a
+        0&nbsp;°C. Los del agua, el agua de mar, el alcohol, el acero y el mercurio son los de la hoja. La tabla va de la
+        menos densa a la más densa. Un sólido flota en un líquido más denso que él: el hielo flota en el agua, y el plomo,
+        ¡en el mercurio!</p>
+    </div>
+    <div class="dp-paso dp-convierte dp-convierte--dos" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>De g/cm³ a kg/m³, por 1,000.</strong> Con un paréntesis para la
+        masa y otro para el volumen, como en <a href="./conversiones-unidades.html">Conversiones</a>:
+        <span class="expresion">2.7 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">g</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">cm</span>³</span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span><span class="fr__d">1&nbsp;m</span></span><span class="conv-par">)</span><span class="conv-exp">3</span></span> = 2,700&nbsp;kg/m³</span>.
+        El paréntesis de las longitudes va al cubo, porque es un volumen: cada metro cúbico tiene
+        <span class="expresion">100 × 100 × 100 = 1,000,000&nbsp;cm³</span>. Y
+        <span class="expresion">2.7 × 1,000,000 ÷ 1,000 = 2,700</span>: es multiplicar por 1,000. Al revés, de kg/m³ a
+        g/cm³, se divide entre 1,000: el mercurio, 13,600&nbsp;kg/m³, tiene 13.6&nbsp;g/cm³.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un paréntesis para la masa y otro para el volumen.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Aluminio</span><span>2.7 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">g</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">cm</span>³</span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span><span class="fr__d">1&nbsp;m</span></span><span class="conv-par">)</span><span class="conv-exp">3</span></span></span><span>=</span><span>2,700&nbsp;kg/m³</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es multiplicar por 1,000.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los volúmenes.</strong>
+        <span class="expresion">1&nbsp;m³ = 1,000&nbsp;L</span> y
+        <span class="expresion">1&nbsp;L = 1,000&nbsp;cm³ = 1,000&nbsp;mL</span>. Un garrafón de 20&nbsp;L tiene
+        <span class="expresion">20 ÷ 1,000 = 0.02&nbsp;m³</span> de agua, y su masa es
+        <span class="expresion">m = ρV = 1,000 × 0.02 = 20&nbsp;kg</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los volúmenes, en m³ o en litros.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Un metro cúbico</span><span>1&nbsp;m³ = 1,000&nbsp;L</span></p>
+          <p><span class="tele-formulas__rotulo">Un litro</span><span>1&nbsp;L = 1,000&nbsp;cm³ = 1,000&nbsp;mL</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un garrafón: 20&nbsp;L = 0.02&nbsp;m³.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPresion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPresion">
+        <span class="lesson-section__kicker">Reglas</span> La presión
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Menos área, más presión.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Presión</span><span>P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>1&nbsp;Pa = 1&nbsp;N/m²</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Un cuchillo afilado, un tacón, unos esquís en la nieve.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 11 lo dice así: la <strong>presión</strong> es la relación entre una
+        fuerza y el área sobre la que actúa:
+        <span class="expresion">P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span>,
+        con la fuerza en newtons y el área en metros cuadrados. Sale en <strong>pascales</strong>:
+        <span class="expresion">1&nbsp;Pa = 1&nbsp;N/m²</span>, un newton repartido en un metro cuadrado. Es
+        directamente proporcional a la fuerza e inversamente proporcional al área: con el doble de fuerza, el doble de
+        presión; con el doble de área, la mitad. Para la fuerza o el área, despeja: <span class="expresion">F = PA</span>
+        y <span class="expresion">A = <span class="fr"><span class="fr__n">F</span><span class="fr__d">P</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Menos área, más presión</span><p>Un cuchillo afilado corta porque tu fuerza
+          cae en un filo delgadito. Un tacón de aguja se hunde en el pasto, y un zapato plano no. Unos esquís reparten tu
+          peso en mucha área: por eso no te hundes en la nieve.</p></li>
+        <li><span class="worked-steps__label">El peso es la fuerza</span><p>Un cuerpo apoyado aprieta con su peso,
+          <span class="expresion">F = mg</span>, con <span class="expresion">g = 10&nbsp;m/s²</span>, como en
+          <a href="./leyes-newton.html">Leyes de Newton</a>.</p></li>
+        <li><span class="worked-steps__label">El área, en m²</span><p>Como <span class="expresion">1&nbsp;m = 100&nbsp;cm</span>,
+          en un área el factor va al cuadrado: <span class="expresion">1&nbsp;m² = 100&nbsp;cm × 100&nbsp;cm =
+          10,000&nbsp;cm²</span>. Para pasar de cm² a m² se divide entre 10,000.</p></li>
+      </ol>
+    </div>
+    <div class="dp-paso dp-convierte" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>De cm² a m², con un paréntesis</strong>, como en
+        <a href="./conversiones-unidades.html">Conversiones</a>:
+        <span class="expresion">200&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span> = <span class="fr"><span class="fr__n">200</span><span class="fr__d">10,000</span></span>&nbsp;m² = 0.02&nbsp;m²</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">De cm² a m², entre 10,000.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Un metro cuadrado</span><span>1&nbsp;m²</span><span>=</span><span>10,000&nbsp;cm²</span></p>
+          <p><span class="tele-formulas__rotulo">Área</span><span>200&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span></span><span>=</span><span>0.02&nbsp;m²</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El factor va al cuadrado.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Un ladrillo.</strong> Un ladrillo de 2&nbsp;kg mide 20&nbsp;cm ×
+        10&nbsp;cm × 5&nbsp;cm y pesa <span class="expresion">F = mg = 2 × 10 = 20&nbsp;N</span>. Acostado, se apoya en
+        <span class="expresion">20 × 10 = 200&nbsp;cm² = 0.02&nbsp;m²</span> y aprieta el piso con
+        <span class="expresion">P = <span class="fr"><span class="fr__n">20</span><span class="fr__d">0.02</span></span> =
+        1,000&nbsp;Pa</span>. Parado sobre su cara más chica, <span class="expresion">10 × 5 = 50&nbsp;cm² =
+        0.005&nbsp;m²</span>, aprieta con <span class="expresion">P = <span class="fr"><span class="fr__n">20</span><span class="fr__d">0.005</span></span> =
+        4,000&nbsp;Pa</span>: con la cuarta parte del área, cuatro veces la presión.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El mismo ladrillo aprieta más parado.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Acostado</p>
+            <p>F = 2 × 10 = 20&nbsp;N</p>
+            <p>A = 0.02&nbsp;m²</p>
+            <p>P = <span class="fr"><span class="fr__n">20</span><span class="fr__d">0.02</span></span> = 1,000&nbsp;Pa</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Parado</p>
+            <p>A = 0.005&nbsp;m²</p>
+            <p>P = <span class="fr"><span class="fr__n">20</span><span class="fr__d">0.005</span></span> = 4,000&nbsp;Pa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>La presión atmosférica.</strong> La hoja lo dice así: la Tierra está rodeada por
+          una capa de aire, la atmósfera, y el aire, por su peso, aprieta todo lo que toca: es la presión atmosférica.
+          Empuja en todas direcciones, no sólo hacia abajo: por eso no aplasta una hoja de papel, que la recibe por los dos
+          lados. Al nivel del mar vale <span class="expresion">1&nbsp;atm ≈ 101,300&nbsp;Pa</span>.</p>
+        <p class="editorial-note">Mientras más subes, menos aire tienes encima, y menos presión: a 1,500&nbsp;m, como en el
+          dibujo de la hoja, ≈&nbsp;0.83&nbsp;atm; en la Ciudad de México, a unos 2,240&nbsp;m, ≈&nbsp;0.76&nbsp;atm. Por
+          eso una bolsa de papas que se cerró en la costa llega inflada a la Ciudad de México.</p>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El aire pesa y empuja.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Nivel del mar</span><span>1&nbsp;atm ≈ 101,300&nbsp;Pa</span></p>
+          <p><span class="tele-formulas__rotulo">A 1,500 metros</span><span>≈ 0.83&nbsp;atm</span></p>
+          <p><span class="tele-formulas__rotulo">Ciudad de México</span><span>≈ 0.76&nbsp;atm</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Más arriba, menos aire encima.</p>
+      </div>
+    </div>
+    <div class="dp-paso dp-pascal" data-diapositiva="dos" data-figura="compacta">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>El principio de Pascal.</strong> La hoja lo dice así: toda presión que se ejerce
+          sobre un líquido encerrado se transmite con la misma intensidad a todos los puntos del líquido y a las paredes del
+          recipiente. En una <strong>prensa hidráulica</strong> hay dos émbolos, uno chico y uno grande, y la presión es la
+          misma en los dos:
+          <span class="expresion"><span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span> =
+          <span class="fr"><span class="fr__n">f</span><span class="fr__d">a</span></span></span>, con F y A la fuerza y el
+          área del émbolo mayor, y f y a las del menor. Con poca fuerza en el chico, el grande empuja con mucha: así
+          funcionan el gato hidráulico y el elevador de un taller.</p>
+        <ol class="worked-steps">
+          <li><span class="worked-steps__label">La fuerza grande, con el área grande</span><p>En el dibujo, el émbolo
+            grande tiene 4 veces el área del chico: su fuerza es 4 veces la del chico,
+            <span class="expresion">F = 4 × 50 = 200&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Las áreas, sin convertir</span><p>Si las dos áreas están en cm², no hace
+            falta pasarlas a m²: se dividen entre sí y las unidades se cancelan.
+            <span class="expresion">F = <span class="fr"><span class="fr__n">f × A</span><span class="fr__d">a</span></span> =
+            <span class="fr"><span class="fr__n">50 × 40</span><span class="fr__d">10</span></span> = 200&nbsp;N</span>.</p></li>
+        </ol>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Lo que aprietas en un líquido encerrado llega igual a todos sus puntos.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Prensa</span><span><span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span> = <span class="fr"><span class="fr__n">f</span><span class="fr__d">a</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La fuerza grande va con el área grande.</p>
+      </div>
+      <figure class="leccion-figura dp-prensa-figura" data-lado="figura">
+        <svg class="dp-prensa" viewBox="0 0 340 214" role="img" aria-labelledby="prensaTitulo"><title id="prensaTitulo">Una prensa hidráulica: dos cilindros unidos por abajo, llenos de líquido, cada uno con su émbolo. En el chico, de 10 centímetros cuadrados, una fuerza de 50 newtons empuja hacia abajo. En el grande, de 40 centímetros cuadrados, el líquido empuja hacia arriba con 200 newtons. La flecha de 200 newtons mide 4 veces la de 50. En los dos émbolos, la misma presión: 50,000 pascales.</title><path class="dp-agua" d="M70,100V172H250V100H210V150H90V100Z"/><path class="dp-prensa__pared" d="M70,30V172H250V30M90,30V150H210V30"/><rect class="dp-prensa__embolo" x="71.5" y="92" width="17" height="8" rx="1"/><rect class="dp-prensa__embolo" x="211.5" y="92" width="37" height="8" rx="1"/><path class="dp-flecha" d="M80,70V83"/><path class="dp-flecha__punta" d="M80,90L76,83L84,83Z"/><path class="dp-flecha" d="M230,90V17"/><path class="dp-flecha__punta" d="M230,10L226,17L234,17Z"/><text class="dp-rotulo dp-rotulo--fuerte" x="62" y="84" text-anchor="end">f = 50 N</text><text class="dp-rotulo" x="62" y="104" text-anchor="end">a = 10 cm²</text><text class="dp-rotulo dp-rotulo--fuerte" x="240" y="22">F = 200 N</text><text class="dp-rotulo" x="258" y="104">A = 40 cm²</text><text class="dp-rotulo" x="150" y="165" text-anchor="middle">la misma presión</text><text class="dp-rotulo" x="160" y="200" text-anchor="middle">en los dos émbolos, 50,000 Pa</text></svg>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLiquido" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLiquido">
+        <span class="lesson-section__kicker">Reglas</span> Dentro de un líquido
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Más hondo, más presión.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Hidrostática</span><span>P<sub>h</sub> = ρgh</span></p>
+        <p><span class="tele-formulas__rotulo">Profundidad</span><span>h = <span class="fr"><span class="fr__n">P<sub>h</sub></span><span class="fr__d">ρg</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">La profundidad, en metros y desde la superficie.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 11 lo dice así: la <strong>presión hidrostática</strong> es la que ejerce
+        un líquido en cualquier punto del recipiente, y depende únicamente de la densidad del líquido y de la profundidad:
+        <span class="expresion">P<sub>h</sub> = ρgh</span>, con ρ la densidad del líquido, en kg/m³;
+        <span class="expresion">g = 10&nbsp;m/s²</span>, y h la profundidad, en metros, medida desde la superficie. Para
+        buscar la profundidad, despeja:
+        <span class="expresion">h = <span class="fr"><span class="fr__n">P<sub>h</sub></span><span class="fr__d">ρg</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con agua</span><p><span class="expresion">ρg = 1,000 × 10 = 10,000</span>:
+          cada metro de agua suma 10,000&nbsp;Pa. A 10&nbsp;m, 100,000&nbsp;Pa, casi una atmósfera.</p></li>
+        <li><span class="worked-steps__label">Por qué duelen los oídos</span><p>En el fondo de una alberca, el agua aprieta
+          tus tímpanos más que en la superficie, y eso duele. Los buzos se destapan los oídos mientras bajan.</p></li>
+      </ol>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con agua, cada metro suma 10,000&nbsp;Pa.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Agua</span><span>ρg = 1,000 × 10 = 10,000</span></p>
+          <p><span class="tele-formulas__rotulo">A 10 metros</span><span>P<sub>h</sub> = 100,000&nbsp;Pa</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Casi una atmósfera.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Sólo el líquido y la profundidad.</strong> La presión
+        hidrostática no depende de la forma del recipiente ni de cuánta agua hay: una presa angosta y un lago, a la misma
+        profundidad, aprietan igual. Lo que crece con la profundidad es la presión: por eso la cortina de una presa es más
+        gruesa abajo que arriba.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sólo importan el líquido y la profundidad.</p>
+        <p class="tele-idea__apoyo">Una presa angosta y un lago, a la misma profundidad, aprietan igual.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Una recta por el origen.</strong> Con un mismo líquido, al doble
+        de profundidad, el doble de presión: la presión hidrostática es proporcional a la profundidad. Su gráfica es la de
+        la escena: una recta que pasa por el origen, y su pendiente es ρg, 10,000&nbsp;Pa por cada metro de agua. Es la
+        recta <span class="expresion">y = mx</span> de <a href="../matematicas/recta.html">La recta</a>, en matemáticas,
+        con pendiente <span class="expresion">m = ρg</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La presión contra la profundidad es una recta que pasa por el origen.</p>
+        <p class="tele-idea__apoyo">Su pendiente es ρg: lo viste en matemáticas, con la recta.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Una botella con agujeros.</strong> Haz tres agujeros, a distintas
+        alturas, en una botella llena de agua. Por el más hondo, el agua sale con más rapidez, porque ahí la presión es
+        mayor. Cada chorro dibuja una curva, una <strong>parábola</strong>, con su vértice en el agujero: la ves esta semana
+        en <a href="../matematicas/parabola.html">La parábola</a>, en matemáticas. Ojo: salir más rápido no quiere decir
+        llegar más lejos; eso depende también de qué tan alto está cada agujero sobre la mesa.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En una botella con agujeros, el agua sale más rápido por el más hondo.</p>
+        <p class="tele-idea__apoyo">Cada chorro dibuja una parábola: la ves en matemáticas.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>El principio de Arquímedes.</strong> La hoja lo dice así: todo cuerpo sumergido
+          en un fluido recibe un <strong>empuje</strong> hacia arriba igual al peso del fluido que desaloja.
+          <span class="expresion">E = ρgV</span>, con E el empuje, en newtons; ρ la densidad del <strong>fluido</strong>,
+          no la del cuerpo, en kg/m³, y V el volumen <strong>desalojado</strong>: el de la parte que está sumergida, en
+          m³.</p>
+        <p class="editorial-note">En la escena, el cubo de 10&nbsp;cm tiene
+          <span class="expresion">10 × 10 × 10 = 1,000&nbsp;cm³ = 0.001&nbsp;m³</span>, porque un m³ tiene
+          1,000,000&nbsp;cm³. Desaloja 1&nbsp;L de agua, que pesa 10&nbsp;N:
+          <span class="expresion">E = 1,000 × 10 × 0.001 = 10&nbsp;N</span>.</p>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Todo cuerpo sumergido recibe un empuje hacia arriba igual al peso del fluido que desaloja.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Empuje</span><span>E = ρgV</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La densidad del fluido; el volumen sumergido.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>¿Flota o se hunde?</strong> Si el cuerpo es más denso que el
+        fluido, se hunde; si es menos denso, flota. Lo que decide es la densidad, no lo pesado: un clavo de acero se hunde
+        en el agua, y un barco de acero de miles de toneladas flota, porque con su hueco lleno de aire desaloja muchísima
+        agua. El hielo, 920&nbsp;kg/m³, flota en el agua; el plomo, 11,300&nbsp;kg/m³, flota en el mercurio,
+        13,600&nbsp;kg/m³.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Lo que decide es la densidad, no lo pesado.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Más denso que el fluido</span><span>se hunde</span></p>
+          <p><span class="tele-formulas__rotulo">Menos denso</span><span>flota</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un barco de acero flota: con su hueco, desaloja mucha agua.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Si flota, el empuje es su peso.</strong> Un cuerpo que flota se
+        hunde sólo hasta que el empuje iguala su peso, y ahí se queda. Un balón de 400&nbsp;g que flota en una alberca
+        pesa <span class="expresion">0.4 × 10 = 4&nbsp;N</span> y recibe un empuje de 4&nbsp;N: desaloja 0.4&nbsp;L de
+        agua, que pesan lo mismo que él.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un cuerpo que flota se hunde hasta que el empuje iguala su peso.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Flota</span><span>E = mg</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un balón de 400&nbsp;g recibe 4&nbsp;N.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Adentro del agua «pesa» menos.</strong> El peso del cuerpo no
+        cambia, pero el empuje le ayuda a sostenerlo: el dinamómetro marca el peso menos el empuje. En la escena,
+        <span class="expresion">27 − 10 = 17&nbsp;N</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Adentro del agua, el dinamómetro marca el peso menos el empuje.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Lectura</span><span>mg − E</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En la escena: 27&nbsp;N − 10&nbsp;N = 17&nbsp;N.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoFluidos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFluidos">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">De cm² a m², entre 10,000, no entre 100.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">40&nbsp;cm² = 0.4&nbsp;m²</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">40&nbsp;cm² = 0.004&nbsp;m²</span></p>
+      </div>
+      <p class="tele-idea__apoyo">1&nbsp;m² = 100&nbsp;cm × 100&nbsp;cm</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">De cm² a m²</span><p>Se divide entre 10,000, no entre 100:
+        <span class="expresion">1&nbsp;m² = 100&nbsp;cm × 100&nbsp;cm = 10,000&nbsp;cm²</span>. Así,
+        40&nbsp;cm² son 0.004&nbsp;m², no 0.4&nbsp;m².</p></li>
+      <li><span class="worked-steps__label">De g/cm³ a kg/m³</span><p>Se multiplica por 1,000: el acero, de
+        7.85&nbsp;g/cm³, tiene 7,850&nbsp;kg/m³, no 7.85&nbsp;kg/m³.</p></li>
+      <li><span class="worked-steps__label">Entre, no por</span><p>La presión es la fuerza entre el área,
+        <span class="expresion">P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span>,
+        no la fuerza por el área. Con menos área, más presión.</p></li>
+      <li><span class="worked-steps__label">La prensa</span><p>La fuerza grande va con el área grande:
+        <span class="expresion"><span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span> =
+        <span class="fr"><span class="fr__n">f</span><span class="fr__d">a</span></span></span>, no
+        <span class="expresion"><span class="fr"><span class="fr__n">F</span><span class="fr__d">a</span></span> =
+        <span class="fr"><span class="fr__n">f</span><span class="fr__d">A</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">La profundidad</span><p>En metros, y medida desde la superficie del líquido.
+        A 80&nbsp;cm de agua, <span class="expresion">P<sub>h</sub> = 1,000 × 10 × 0.8 = 8,000&nbsp;Pa</span>, no
+        <span class="expresion">1,000 × 10 × 80 = 800,000&nbsp;Pa</span>.</p></li>
+      <li><span class="worked-steps__label">La forma no importa</span><p>La presión hidrostática sólo depende del líquido
+        y de la profundidad: una presa angosta y un lago, a 10&nbsp;m, aprietan con 100,000&nbsp;Pa los dos.</p></li>
+      <li><span class="worked-steps__label">La densidad del fluido</span><p>En <span class="expresion">E = ρgV</span> va
+        la densidad del fluido, no la del cuerpo, y el volumen sumergido. El cubo de aluminio de la escena, en agua:
+        <span class="expresion">E = 1,000 × 10 × 0.001 = 10&nbsp;N</span>, no
+        <span class="expresion">2,700 × 10 × 0.001 = 27&nbsp;N</span>, que es su peso.</p></li>
+      <li><span class="worked-steps__label">Densidad, no peso</span><p>Un cuerpo flota o se hunde por su densidad, no por
+        lo pesado: un clavo de acero se hunde, y un barco de acero flota.</p></li>
+    </ol>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De g/cm³ a kg/m³, por 1,000.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">7.85&nbsp;g/cm³ = 7.85&nbsp;kg/m³</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">7.85&nbsp;g/cm³ = 7,850&nbsp;kg/m³</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El acero</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La presión es la fuerza entre el área.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P = F · A</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Menos área, más presión.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la prensa, la fuerza grande va con el área grande.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">F</span><span class="fr__d">a</span></span> = <span class="fr"><span class="fr__n">f</span><span class="fr__d">A</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span> = <span class="fr"><span class="fr__n">f</span><span class="fr__d">a</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La profundidad, en metros y desde la superficie.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P<sub>h</sub> = 1,000 × 10 × 80</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P<sub>h</sub> = 1,000 × 10 × 0.8 = 8,000&nbsp;Pa</span></p>
+        </div>
+        <p class="tele-idea__apoyo">h = 80&nbsp;cm, en agua</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La forma del recipiente no importa.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">más agua, más presión</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">más hondo, más presión</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Presa angosta o lago: a 10&nbsp;m, 100,000&nbsp;Pa.</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el empuje va la densidad del fluido.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">E = 2,700 × 10 × 0.001 = 27&nbsp;N</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">E = 1,000 × 10 × 0.001 = 10&nbsp;N</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El cubo de aluminio, en agua</p>
+      </div>
+    </div>
+    <div class="dp-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Flota o se hunde por su densidad, no por lo pesado.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">pesa mucho: se hunde</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">es más denso: se hunde</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Un barco de acero flota.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFluidos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFluidos">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: m, V,
+        ρ, F, A, h… Marca el que te piden.</span><span data-solo-proyeccion>Nombra cada dato.</span></p></li>
+      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>Kilogramos, metros, m² y m³: los
+        gramos, los cm, los cm², los cm³ y los litros se convierten antes. En la prensa, si las dos áreas están en cm², se
+        quedan así.</span><span data-solo-proyeccion>cm² a m²; cm³ y L a m³.</span></p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>La fórmula o su despeje, con
+        g = 10&nbsp;m/s². El peso de una masa es F = mg.</span><span data-solo-proyeccion>Con g = 10; el peso, F = mg.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">El elevador de un taller sube un coche de 1,200&nbsp;kg. Su
+          émbolo grande mide 600&nbsp;cm² y el chico, 15&nbsp;cm². ¿Qué fuerza hay que hacer en el émbolo chico?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>F = 12,000&nbsp;N</p>
+          <p>f = 300&nbsp;N</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 1,200&nbsp;kg</span>,
+            <span class="expresion">A = 600&nbsp;cm²</span> y <span class="expresion">a = 15&nbsp;cm²</span>. Buscas f, la
+            fuerza en el émbolo chico.</p></li>
+          <li><span class="worked-steps__label">El peso</span><p>El émbolo grande sostiene el coche:
+            <span class="expresion">F = mg = 1,200 × 10 = 12,000&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>De
+            <span class="expresion"><span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span> =
+            <span class="fr"><span class="fr__n">f</span><span class="fr__d">a</span></span></span>, la del chico es
+            <span class="expresion">f = <span class="fr"><span class="fr__n">F × a</span><span class="fr__d">A</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Sustituye</span><p>
+            <span class="expresion">f = <span class="fr"><span class="fr__n">12,000 × 15</span><span class="fr__d">600</span></span></span>.
+            Las áreas se quedan en cm²: se dividen entre sí. Como <span class="expresion">600 ÷ 15 = 40</span>,
+            <span class="expresion">f = 12,000 ÷ 40 = 300&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">300 ÷ 15 = 20</span> y
+            <span class="expresion">12,000 ÷ 600 = 20</span>: la misma presión en los dos émbolos, 20&nbsp;N por cada cm²,
+            que son 200,000&nbsp;Pa. Sí. <strong>Hay que empujar con 300&nbsp;N, cuarenta veces menos que el peso del
+            coche.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una barra de acero de 2&nbsp;cm × 4&nbsp;cm × 25&nbsp;cm
+          cuelga de un dinamómetro, metida completa en agua. ¿Qué empuje recibe? ¿Flota o se hunde si la sueltas? ¿Cuánto
+          marca el dinamómetro?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>E = 2&nbsp;N</p>
+          <p>Se hunde</p>
+          <p>Marca 13.7&nbsp;N</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El volumen</span><p>
+            <span class="expresion">V = 2 × 4 × 25 = 200&nbsp;cm³</span>. Un m³ tiene 1,000,000&nbsp;cm³:
+            <span class="expresion">V = 200 ÷ 1,000,000 = 0.0002&nbsp;m³</span>.</p></li>
+          <li><span class="worked-steps__label">El peso</span><p>Con la densidad del acero,
+            <span class="expresion">m = ρV = 7,850 × 0.0002 = 1.57&nbsp;kg</span>, y su peso es
+            <span class="expresion">F = mg = 1.57 × 10 = 15.7&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">El empuje</span><p>Con la densidad del agua, no la del acero:
+            <span class="expresion">E = ρgV = 1,000 × 10 × 0.0002 = 2&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">¿Flota?</span><p>El acero, 7,850&nbsp;kg/m³, es más denso que el agua,
+            1,000&nbsp;kg/m³: se hunde.</p></li>
+          <li><span class="worked-steps__label">El dinamómetro</span><p>Marca el peso menos el empuje:
+            <span class="expresion">15.7 − 2 = 13.7&nbsp;N</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>La barra desaloja 200&nbsp;cm³ de agua, 200&nbsp;g, que
+            pesan <span class="expresion">0.2 × 10 = 2&nbsp;N</span>: es el empuje. Sí. <strong>Recibe un empuje de
+            2&nbsp;N, se hunde y el dinamómetro marca 13.7&nbsp;N.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fluidos-densidad", "fluidos-presion", "fluidos-hidrostatica", "fluidos-arquimedes"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-densidad-presion.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m3 0h3m1 0h3m1 0h1m2 0h3m2 0h1m1 0h7M4 5.5h1m5 0h1m1 0h2m2 0h5m1 0h6m1 0h1m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m5 0h2m1 0h1m2 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m3 0h5m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h3m1 0h1m2 0h2m1 0h3m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m5 0h5m2 0h1m1 0h1m2 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m2 0h1m3 0h2m4 0h1m2 0h2M4 12.5h1m1 0h2m1 0h3m1 0h1m1 0h2m2 0h2m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m1 0h2M4 13.5h3m2 0h1m2 0h4m2 0h4m4 0h2m4 0h1m2 0h1m2 0h2M4 14.5h2m2 0h1m1 0h1m3 0h6m2 0h1m2 0h5m5 0h4M4 15.5h1m1 0h2m3 0h6m1 0h2m2 0h2m3 0h4m2 0h2m1 0h3M4 16.5h5m1 0h1m2 0h1m2 0h2m2 0h2m4 0h9m1 0h1m1 0h3M4 17.5h2m1 0h3m1 0h2m1 0h1m4 0h2m1 0h2m2 0h1m1 0h10m1 0h2M5 18.5h10m6 0h4m1 0h1m2 0h2m1 0h2m2 0h1m1 0h1M5 19.5h5m1 0h2m3 0h3m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h3M6 20.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h4m1 0h3m2 0h1m7 0h2M4 21.5h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m2 0h2m1 0h3m1 0h2m2 0h2m1 0h4M4 22.5h1m3 0h3m2 0h4m2 0h2m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M5 23.5h5m2 0h1m1 0h1m1 0h1m1 0h1m2 0h3m3 0h1m8 0h2m1 0h1M4 24.5h1m5 0h3m2 0h2m3 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1M5 25.5h1m2 0h1m4 0h3m1 0h2m4 0h3m1 0h2m1 0h1m1 0h1m4 0h1M6 26.5h1m2 0h2m6 0h2m2 0h1m4 0h2m2 0h1m4 0h1M5 27.5h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m3 0h2m2 0h2m1 0h1m3 0h1m2 0h3M7 28.5h4m8 0h1m2 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3M6 29.5h1m1 0h1m2 0h3m1 0h1m4 0h3m1 0h1m3 0h1m2 0h6m2 0h2M5 30.5h1m2 0h1m1 0h2m1 0h2m4 0h2m1 0h3m3 0h3m2 0h2m2 0h3M4 31.5h1m2 0h3m2 0h1m2 0h1m4 0h1m1 0h1m2 0h4m5 0h2m3 0h1M8 32.5h4m1 0h2m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m2 0h7M12 33.5h1m3 0h2m1 0h1m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h1m3 0h2m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m2 0h4m1 0h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m3 0h4m4 0h2m2 0h1m1 0h1m1 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m1 0h4m1 0h2m1 0h3m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m3 0h1m1 0h2m2 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h6M4 40.5h7m1 0h1m4 0h5m1 0h1m2 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFluidos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFluidos">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Usa
+      <span class="expresion">g = 10&nbsp;m/s²</span> y las densidades de la tabla.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:densidad-presion" data-modos='[
+      {"id":"densidad","nombre":"Densidad","generadores":["fluidos-densidad"]},
+      {"id":"presion","nombre":"Presión y Pascal","generadores":["fluidos-presion"]},
+      {"id":"hidrostatica","nombre":"Presión hidrostática","generadores":["fluidos-hidrostatica"]},
+      {"id":"arquimedes","nombre":"Arquímedes","generadores":["fluidos-arquimedes"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fluidos-densidad","fluidos-presion","fluidos-hidrostatica","fluidos-arquimedes"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-densidad-presion.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/parabola.html">← En matemáticas: la parábola</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
