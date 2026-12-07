@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La recta · Matemáticas · Tercial</title>
+<meta name="description" content="La geometría con coordenadas: la distancia entre dos puntos, que es Pitágoras, el punto medio, la pendiente y el ángulo de inclinación, las ecuaciones de la recta (punto y pendiente, dos puntos, y = mx + b y la forma general) y las rectas paralelas y perpendiculares. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-recta">
+<meta name="tercial:resource-title" content="La recta">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="recta">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./recta.css?v=20261207">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-recta.js?v=20261207"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-recta.js?v=20261207"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 16 · Matemáticas</p>
+    <h1 class="hero__title">La <em>recta</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En Funciones leíste la pendiente de una recta y escribiste
+      y = mx + b. Ahora la geometría se vuelve álgebra: con las coordenadas de dos puntos sacas su distancia, su punto
+      medio, la pendiente y la ecuación de la recta que los une, y sabes cuándo dos rectas son paralelas o
+      perpendiculares.</span><span data-solo-proyeccion>La distancia entre dos puntos, el punto medio, la pendiente,
+      las ecuaciones de la recta, y las paralelas y perpendiculares.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 16</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/ley-coulomb.html">En física: la carga eléctrica y la ley de Coulomb</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaRct" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaRct">
+        <span class="lesson-section__kicker">Idea central</span> Geometría con cuentas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con coordenadas, la geometría se vuelve álgebra.</p>
+      <div class="tele-formulas rct-formulas-par">
+        <p><span class="tele-formulas__rotulo">Un punto</span><span>(x, y)</span></p>
+        <p><span class="tele-formulas__rotulo">Una recta</span><span>y = mx + b</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Distancias, puntos medios y rectas salen con cuentas, sin regla.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La geometría con <em>cuentas</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En el plano cartesiano, cada punto es una pareja de números, <span class="expresion">(x, y)</span>: x dice
+          cuánto avanzas a la derecha desde el origen (a la izquierda, si es negativa) y y, cuánto subes (o bajas, si
+          es negativa). Con esas dos cifras, lo que antes se medía con regla y transportador sale con cuentas.</p>
+        <p>Si conoces las coordenadas de dos puntos, sabes qué tan lejos están, qué punto queda justo a la mitad, qué
+          tan inclinada va la recta que los une y cuál es su ecuación. Y con las pendientes sabes si dos rectas son
+          paralelas o perpendiculares. A esto se le llama <strong>geometría analítica</strong>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaRct" data-diapositiva="una" data-recta>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaRct">
+        <span class="lesson-section__kicker">Observa</span> Pitágoras en el plano
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Dos puntos, A(2, 2) y B(10, 8), en una cuadrícula con la misma escala
+      en los dos ejes. De A a B se avanza 8 y se sube 6: ésos son los catetos de un triángulo rectángulo, y la
+      distancia de A a B es su hipotenusa. Luego aparecen el punto medio, la recta con su pendiente y la
+      perpendicular por el punto medio.</p>
+    <figure class="leccion-figura rct-escena-figura">
+      <svg class="escena-mate rct-escena" data-escena-rct="pitagoras" viewBox="0 0 640 330" role="img" aria-labelledby="pitagorasTitulo">
+        <title id="pitagorasTitulo">Unos ejes con la misma escala en x y en y, y los puntos A(2, 2) y B(10, 8). De A
+          sale un segmento horizontal que avanza 8, hasta (10, 2), y de ahí uno vertical que sube 6, hasta B: son los
+          catetos. Luego se traza la hipotenusa, de A a B, y a un lado se escribe d al cuadrado igual a 8 al cuadrado
+          más 6 al cuadrado, igual a 100, así que d es 10. Después se marca la mitad de cada cateto, x igual a 6 y y
+          igual a 5, y dos guías punteadas llegan al punto medio, M(6, 5), sobre la hipotenusa. Se van los catetos y
+          la hipotenusa se extiende a los dos lados: es la recta. Su triángulo de pendiente, de M a (10, 5) y de ahí a
+          B, avanza 4 y sube 3: su pendiente es tres cuartos. Al final, una recta vertical que pasa por M gira sobre
+          M hasta quedar perpendicular a la otra, y se marca el ángulo recto: su pendiente es menos cuatro tercios, la
+          inversa con el signo contrario.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Los catetos miden 8 y 6, así que la distancia es 10: es Pitágoras.</strong><span data-solo-lectura>
+        El punto medio, M(6, 5), queda a la mitad en x y a la mitad en y. La recta sube 3 por cada 4 que avanza: su
+        pendiente es <span class="expresion"><span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>. La perpendicular por M tiene pendiente
+        <span class="expresion">−<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>: la inversa, con el signo contrario.</span><span data-solo-proyeccion>
+        M queda a la mitad en x y a la mitad en y.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDistancia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDistancia">
+        <span class="lesson-section__kicker">Reglas</span> La distancia y el punto medio
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Es Pitágoras: los catetos son lo que avanza y lo que sube.</p>
+      <div class="tele-formulas rct-formulas-par">
+        <p><span class="tele-formulas__rotulo">Distancia</span><span>d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup></span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">El orden no importa.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si conoces las coordenadas de dos puntos, su distancia sale con
+      Pitágoras, como en <a href="./razones-trigonometricas.html">Razones trigonométricas</a>: lo que avanza en x y lo
+      que sube en y son los catetos, y la distancia es la hipotenusa.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La fórmula</span><p><span class="expresion">d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup></span></span></span>.
+        Las dos restas son los catetos: se elevan al cuadrado, se suman y se saca la raíz de todo.</p></li>
+      <li><span class="worked-steps__label">Con una terna</span><p>De (−2, 4) a (3, −8):
+        <span class="expresion">x<sub>2</sub> − x<sub>1</sub> = 3 − (−2) = 5</span> y
+        <span class="expresion">y<sub>2</sub> − y<sub>1</sub> = −8 − 4 = −12</span>. Así que
+        <span class="expresion">d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">5<sup>2</sup> + (−12)<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25 + 144</span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">169</span></span> = 13</span>.
+        Al cuadrado, el −12 da 144: el signo ya no importa.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Si restas al revés, de (3, −8) a (−2, 4), te da −5 y
+        12; al cuadrado, otra vez 25 y 144. Por eso el orden de los puntos no importa.</p></li>
+      <li><span class="worked-steps__label">Con raíz</span><p>De (−1, 3) a (4, −2):
+        <span class="expresion">d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">5<sup>2</sup> + (−5)<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">50</span></span></span>. Como
+        <span class="expresion">50 = 25 · 2</span> y <span class="expresion"><span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25</span></span> = 5</span>,
+        <span class="expresion">d = <span class="rct-raiz">5<span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">2</span></span></span>, como en <a href="./potencias-radicales.html">Potencias y
+        radicales</a>. Se deja así, sin decimales.</p></li>
+      <li><span class="worked-steps__label">El punto medio</span><p>
+        <span class="expresion">M = (<span class="fr"><span class="fr__n">x<sub>1</sub> + x<sub>2</sub></span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">y<sub>1</sub> + y<sub>2</sub></span><span class="fr__d">2</span></span>)</span>:
+        el promedio de las x y el promedio de las y. Entre (−4, 7) y (6, −1):
+        <span class="expresion"><span class="fr"><span class="fr__n">−4 + 6</span><span class="fr__d">2</span></span> = 1</span> y <span class="expresion"><span class="fr"><span class="fr__n">7 + (−1)</span><span class="fr__d">2</span></span> = 3</span>,
+        así que M = (1, 3).</p></li>
+      <li><span class="worked-steps__label">Al revés</span><p>Con un extremo, A(2, −3), y el punto medio, M(5, 1): de A
+        a M, x aumenta 3 y y aumenta 4. De M al otro extremo, lo mismo otra vez:
+        <span class="expresion">B = (5 + 3, 1 + 4) = (8, 5)</span>. Comprueba:
+        <span class="expresion"><span class="fr"><span class="fr__n">2 + 8</span><span class="fr__d">2</span></span> = 5</span> y <span class="expresion"><span class="fr"><span class="fr__n">−3 + 5</span><span class="fr__d">2</span></span> = 1</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De (−2, 4) a (3, −8):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Catetos</p>
+            <p>3 − (−2) = 5</p>
+            <p>−8 − 4 = −12</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Distancia</p>
+            <p>d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">5<sup>2</sup> + (−12)<sup>2</sup></span></span></p>
+            <p>d = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25 + 144</span></span></p>
+            <p>d = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">169</span></span></p>
+            <p>d = 13</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del punto (−1, 3) al punto (4, −2), la raíz se simplifica.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Con raíz</p>
+            <p>d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">5<sup>2</sup> + (−5)<sup>2</sup></span></span></p>
+            <p>d = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">50</span></span></p>
+            <p>d = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25 · 2</span></span></p>
+            <p>d = <span class="rct-raiz">5<span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">2</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El punto medio es el promedio de cada coordenada.</p>
+        <div class="tele-formulas rct-formulas-par">
+          <p><span class="tele-formulas__rotulo">Punto medio</span><span>M = (<span class="fr"><span class="fr__n">x<sub>1</sub> + x<sub>2</sub></span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">y<sub>1</sub> + y<sub>2</sub></span><span class="fr__d">2</span></span>)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Aquí las coordenadas se suman.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Entre (−4, 7) y (6, −1):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Primera coordenada</p>
+            <p>x = <span class="fr"><span class="fr__n">−4 + 6</span><span class="fr__d">2</span></span></p>
+            <p>x = 1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Segunda coordenada</p>
+            <p>y = <span class="fr"><span class="fr__n">7 + (−1)</span><span class="fr__d">2</span></span></p>
+            <p>y = 3</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">M = (1, 3)</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">A(2, −3) y M(5, 1): ¿dónde está B?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">De A a M</p>
+            <p>x aumenta 3</p>
+            <p>y aumenta 4</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">De M a B</p>
+            <p>B = (5 + 3, 1 + 4)</p>
+            <p>B = (8, 5)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> la fuerza entre dos cargas eléctricas
+      depende de la distancia que las separa, y al cuadrado: si la distancia se duplica, la fuerza baja a la cuarta
+      parte. Si sabes dónde está cada carga, esa distancia sale con esta misma fórmula: es Pitágoras. Lo ves en
+      <a href="../fisica/ley-coulomb.html">Carga eléctrica y ley de Coulomb</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, la fuerza entre dos cargas depende de la distancia que las separa.</p>
+        <p class="tele-idea__apoyo">Si sabes dónde está cada una, esa distancia sale con esta fórmula.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPendiente" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPendiente">
+        <span class="lesson-section__kicker">Reglas</span> La pendiente
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La pendiente es lo que sube entre lo que avanza.</p>
+      <div class="tele-formulas rct-formulas-par">
+        <p><span class="tele-formulas__rotulo">Pendiente</span><span>m = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Resta en el mismo orden arriba y abajo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La pendiente dice qué tan inclinada va una recta: cuánto sube por cada
+      unidad que avanza. Ya la usaste en <a href="./funciones.html">Funciones</a>; con dos puntos, sale de sus
+      coordenadas.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Con dos puntos</span><p>De (−1, 5) a (3, −3):
+        <span class="expresion">m = <span class="fr"><span class="fr__n">−3 − 5</span><span class="fr__d">3 − (−1)</span></span> = <span class="fr"><span class="fr__n">−8</span><span class="fr__d">4</span></span> = −2</span>. Por cada 1 que avanza, la recta
+        baja 2.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Si arriba empiezas con la y del segundo punto, abajo
+        empiezas con su x. Si empiezas con el primero, también sale, siempre que sea arriba y abajo:
+        <span class="expresion"><span class="fr"><span class="fr__n">5 − (−3)</span><span class="fr__d">−1 − 3</span></span> = <span class="fr"><span class="fr__n">8</span><span class="fr__d">−4</span></span> = −2</span>.</p></li>
+      <li><span class="worked-steps__label">El signo</span><p>Si m es positiva, la recta sube de izquierda a derecha;
+        si es negativa, baja.</p></li>
+      <li><span class="worked-steps__label">Horizontal</span><p>De (−2, 3) a (4, 3), y no cambia:
+        <span class="expresion">m = <span class="fr"><span class="fr__n">3 − 3</span><span class="fr__d">4 − (−2)</span></span> = <span class="fr"><span class="fr__n">0</span><span class="fr__d">6</span></span> = 0</span>. Una recta horizontal tiene
+        pendiente 0, y su ecuación es y = 3.</p></li>
+      <li><span class="worked-steps__label">Vertical</span><p>De (3, −2) a (3, 4), x no cambia:
+        <span class="expresion"><span class="fr"><span class="fr__n">4 − (−2)</span><span class="fr__d">3 − 3</span></span> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">0</span></span></span>, y no se puede dividir entre 0. Una recta
+        vertical <strong>no tiene pendiente</strong>; su ecuación es x = 3.</p></li>
+      <li><span class="worked-steps__label">El ángulo</span><p>El ángulo de inclinación, θ, se mide desde el eje x
+        positivo, y <span class="expresion">m = tan θ</span>, como en
+        <a href="./razones-trigonometricas.html">Razones trigonométricas</a>. A 45°, la recta sube lo mismo que avanza:
+        <span class="expresion">m = tan 45° = 1</span>. Con los otros notables,
+        <span class="expresion">tan 135° = −1</span> y <span class="expresion">tan 60° = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">3</span></span></span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De (−1, 5) a (3, −3):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pendiente</p>
+            <p>m = <span class="fr"><span class="fr__n">−3 − 5</span><span class="fr__d">3 − (−1)</span></span></p>
+            <p>m = <span class="fr"><span class="fr__n">−8</span><span class="fr__d">4</span></span></p>
+            <p>m = −2</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Negativa: la recta baja.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si y no cambia, la recta es horizontal: su pendiente es 0.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">(−2, 3) y (4, 3)</p>
+            <p>m = <span class="fr"><span class="fr__n">3 − 3</span><span class="fr__d">4 − (−2)</span></span></p>
+            <p>m = <span class="fr"><span class="fr__n">0</span><span class="fr__d">6</span></span></p>
+            <p>m = 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si x no cambia, es vertical: no tiene pendiente.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">(3, −2) y (3, 4)</p>
+            <p>m = <span class="fr"><span class="fr__n">4 − (−2)</span><span class="fr__d">3 − 3</span></span></p>
+            <p>m = <span class="fr"><span class="fr__n">6</span><span class="fr__d">0</span></span><span class="tele-veredicto tele-veredicto--no">no existe</span></p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Entre 0 no se divide.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La pendiente es la tangente del ángulo de inclinación.</p>
+        <div class="tele-formulas rct-formulas-par">
+          <p><span class="tele-formulas__rotulo">Inclinación</span><span>m = tan θ</span></p>
+          <p><span class="tele-formulas__rotulo">A 45°</span><span>m = 1</span></p>
+          <p><span class="tele-formulas__rotulo">A 135°</span><span>m = −1</span></p>
+          <p><span class="tele-formulas__rotulo">A 60°</span><span>m = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">3</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEcuaciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEcuaciones">
+        <span class="lesson-section__kicker">Reglas</span> Las ecuaciones de la recta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con un punto y la pendiente, ya tienes la recta.</p>
+      <div class="tele-formulas rct-formulas-par">
+        <p><span class="tele-formulas__rotulo">Punto y pendiente</span><span>y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con dos puntos, primero sacas la pendiente.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Una recta queda fija con uno de sus puntos y su pendiente. Su ecuación
+      se escribe de varias formas, y todas dicen lo mismo.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Punto y pendiente</span><p>
+        <span class="expresion">y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span>, donde
+        (x<sub>1</sub>, y<sub>1</sub>) es un punto de la recta. Por (2, −1) con m = 3:
+        <span class="expresion">y − (−1) = 3(x − 2)</span>, o sea <span class="expresion">y + 1 = 3x − 6</span>, y
+        <span class="expresion">y = 3x − 7</span>. Comprueba con x = 2: 3(2) − 7 = −1. Sí pasa por (2, −1).</p></li>
+      <li><span class="worked-steps__label">Con dos puntos</span><p>Primero la pendiente; luego, punto y pendiente con
+        cualquiera de los dos. Con (−1, 5) y (3, −3), m = −2:
+        <span class="expresion">y − 5 = −2(x − (−1))</span>, o sea <span class="expresion">y − 5 = −2x − 2</span>, y
+        <span class="expresion">y = −2x + 3</span>. Con el otro punto: −2(3) + 3 = −3. Sí.</p></li>
+      <li><span class="worked-steps__label">Pendiente y ordenada</span><p>Es la forma de <a href="./funciones.html">Funciones</a>:
+        m es la pendiente y b, la <strong>ordenada al origen</strong>, donde la recta cruza el eje y. En
+        <span class="expresion">y = −2x + 3</span>, m = −2 y la recta cruza el eje y en (0, 3).</p></li>
+      <li><span class="worked-steps__label">La general</span><p><span class="expresion">Ax + By + C = 0</span>: todo de
+        un lado, con A, B y C enteros, sin un factor común, y A positivo. De <span class="expresion">y = −2x + 3</span> se pasa todo a la
+        izquierda: <span class="expresion">2x + y − 3 = 0</span>. Si hay fracciones, primero se multiplica todo:
+        <span class="expresion">y = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>x + 3</span> por 2 da <span class="expresion">2y = x + 6</span>, y
+        <span class="expresion">x − 2y + 6 = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Al revés</span><p>De la general a y = mx + b se despeja y, como en
+        <a href="./ecuaciones-primer-grado.html">Ecuaciones</a>. En <span class="expresion">2x + 5y − 10 = 0</span>:
+        <span class="expresion">5y = −2x + 10</span>, y <span class="expresion">y = −<span class="fr"><span class="fr__n">2</span><span class="fr__d">5</span></span>x + 2</span>. Así se
+        leen <span class="expresion">m = −<span class="fr"><span class="fr__n">2</span><span class="fr__d">5</span></span></span> y b = 2. Siempre sale
+        <span class="expresion">m = −<span class="fr"><span class="fr__n">A</span><span class="fr__d">B</span></span></span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por (2, −1), con m = 3:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Punto y pendiente</p>
+            <p>y − (−1) = 3(x − 2)</p>
+            <p>y + 1 = 3x − 6</p>
+            <p>y = 3x − 7</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con (−1, 5) y (3, −3), primero la pendiente.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Dos puntos</p>
+            <p>m = −2</p>
+            <p>y − 5 = −2(x − (−1))</p>
+            <p>y − 5 = −2x − 2</p>
+            <p>y = −2x + 3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la forma general, todo va de un lado.</p>
+        <div class="tele-formulas rct-formulas-par">
+          <p><span class="tele-formulas__rotulo">General</span><span>Ax + By + C = 0</span></p>
+        </div>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Todo a la izquierda</p>
+            <p>y = −2x + 3</p>
+            <p>2x + y − 3 = 0</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Enteros, con A positivo.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si hay fracciones, primero multiplica todo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Todo por 2</p>
+            <p>y = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>x + 3</p>
+            <p>2y = x + 6</p>
+            <p>x − 2y + 6 = 0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para leer m y b, despeja y.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">De la general</p>
+            <p>2x + 5y − 10 = 0</p>
+            <p>5y = −2x + 10</p>
+            <p>y = −<span class="fr"><span class="fr__n">2</span><span class="fr__d">5</span></span>x + 2</p>
+          </div>
+        </div>
+        <div class="tele-formulas rct-formulas-par">
+          <p><span class="tele-formulas__rotulo">Pendiente</span><span>m = −<span class="fr"><span class="fr__n">2</span><span class="fr__d">5</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Ordenada</span><span>b = 2</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaRct" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaRct">
+        <span class="lesson-section__kicker">Compara</span> Paralelas y perpendiculares
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Se reconocen por sus pendientes.</p>
+      <div class="tele-formulas rct-formulas-par">
+        <p><span class="tele-formulas__rotulo">Paralelas</span><span>m<sub>1</sub> = m<sub>2</sub></span></p>
+        <p><span class="tele-formulas__rotulo">Perpendiculares</span><span>m<sub>1</sub> · m<sub>2</sub> = −1</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>En la figura, con la misma escala en los dos ejes: la recta
+      y = 2x − 4, en color; su paralela, y = 2x + 3, punteada, y su perpendicular por (4, 4), y = −½x + 6.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="rct-fig rct-fig--paralelas" viewBox="0 0 268 276" role="img" aria-labelledby="paralelasTitulo"><title id="paralelasTitulo">Una cuadrícula con la misma escala en x y en y. La recta y igual a 2x menos 4, en el color, sube 2 por cada 1 que avanza. Su paralela, y igual a 2x más 3, punteada, tiene la misma pendiente, 2, y nunca la toca. La perpendicular, y igual a menos un medio de x más 6, cruza a la primera en el punto (4, 4) y forma con ella un ángulo recto, marcado con una esquina. Sus pendientes, 2 y menos un medio, multiplicadas dan menos 1.</title><path class="rct-fig__rejilla" d="M62 252V12M86 252V12M110 252V12M134 252V12M158 252V12M182 252V12M206 252V12M230 252V12M26 216H242M26 192H242M26 168H242M26 144H242M26 120H242M26 96H242M26 72H242M26 48H242M26 24H242"/><path class="rct-fig__eje" d="M26 240H248M38 252V6"/><text x="86" y="257.28" class="rct-fig__marca" text-anchor="middle">2</text><text x="134" y="257.28" class="rct-fig__marca" text-anchor="middle">4</text><text x="182" y="257.28" class="rct-fig__marca" text-anchor="middle">6</text><text x="230" y="257.28" class="rct-fig__marca" text-anchor="middle">8</text><text x="30.8" y="196.08" class="rct-fig__marca" text-anchor="end">2</text><text x="30.8" y="148.08" class="rct-fig__marca" text-anchor="end">4</text><text x="30.8" y="100.08" class="rct-fig__marca" text-anchor="end">6</text><text x="30.8" y="52.08" class="rct-fig__marca" text-anchor="end">8</text><text x="252.8" y="243.6" class="rct-fig__marca rct-fig__marca--letra" text-anchor="start">x</text><text x="30.8" y="16.8" class="rct-fig__marca rct-fig__marca--letra" text-anchor="end">y</text><path class="rct-fig__recta" d="M90.8 230.4L197.6 16.8"/><path class="rct-fig__recta rct-fig__recta--paralela" d="M41.6 160.8L113.6 16.8"/><path class="rct-fig__recta rct-fig__recta--perpendicular" d="M41.6 97.8L237.2 195.6"/><path class="rct-fig__angulo" d="M138.83 134.34L129.17 129.51L124.34 139.17"/><circle class="rct-fig__punto" cx="134" cy="144" r="3.4"/><text x="119.6" y="195.6" class="rct-fig__nombre rct-fig__nombre--acento rct-fondo" text-anchor="start">m = 2</text><text x="94.4" y="39.6" class="rct-fig__nombre rct-fondo" text-anchor="end">m = 2</text><text x="210.8" y="163.2" class="rct-fig__nombre rct-fig__nombre--fuerte rct-fondo" text-anchor="middle">m = −½</text><text x="147.2" y="139.2" class="rct-fig__nombre rct-fig__nombre--fuerte rct-fondo" text-anchor="start">(4, 4)</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Paralelas</span><p>Dos rectas son paralelas si tienen la misma pendiente:
+        <span class="expresion">m<sub>1</sub> = m<sub>2</sub></span>. y = 2x − 4 y y = 2x + 3 suben igual y cruzan el
+        eje y en distinto lugar, así que nunca se tocan. Si también tuvieran la misma b, serían la misma recta.</p></li>
+      <li><span class="worked-steps__label">Perpendiculares</span><p>Dos rectas son perpendiculares, a 90°, si
+        <span class="expresion">m<sub>1</sub> · m<sub>2</sub> = −1</span>, o sea
+        <span class="expresion">m<sub>2</sub> = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">m<sub>1</sub></span></span></span>: la inversa, con el signo contrario.
+        De m = 2, la perpendicular tiene <span class="expresion">m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, porque
+        <span class="expresion">2 · (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>) = −1</span>. De <span class="expresion">m = −<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>, la
+        perpendicular tiene <span class="expresion">m = <span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Paralela por un punto</span><p>La paralela a y = 4x − 1 que pasa por
+        (−1, 2) tiene m = 4: <span class="expresion">y − 2 = 4(x − (−1))</span>, o sea
+        <span class="expresion">y − 2 = 4x + 4</span>, y <span class="expresion">y = 4x + 6</span>.</p></li>
+      <li><span class="worked-steps__label">Perpendicular por un punto</span><p>La perpendicular a y = 3x + 2 que pasa
+        por (6, −1) tiene <span class="expresion">m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></span>:
+        <span class="expresion">y − (−1) = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>(x − 6)</span>, o sea
+        <span class="expresion">y + 1 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>x + 2</span>, y
+        <span class="expresion">y = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>x + 1</span>.</p></li>
+      <li><span class="worked-steps__label">Horizontal y vertical</span><p>Una horizontal y una vertical también son
+        perpendiculares, aunque la vertical no tenga pendiente: con ellas, la regla del −1 no se usa.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La perpendicular: la inversa, con el signo contrario.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pendiente 2</p>
+            <p>m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+            <p>2 · (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>) = −1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pendiente −¾</p>
+            <p>m = <span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></p>
+            <p>(−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span>) · <span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span> = −1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La paralela a y = 4x − 1 por (−1, 2):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Paralela</p>
+            <p>m = 4</p>
+            <p>y − 2 = 4(x − (−1))</p>
+            <p>y − 2 = 4x + 4</p>
+            <p>y = 4x + 6</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La perpendicular a y = 3x + 2 por (6, −1):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Perpendicular</p>
+            <p>m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></p>
+            <p>y − (−1) = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>(x − 6)</p>
+            <p>y + 1 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>x + 2</p>
+            <p>y = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>x + 1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoRct" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoRct">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">De (1, 2) a (4, 8), resta en el mismo orden arriba y abajo.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">m = <span class="fr"><span class="fr__n">8 − 2</span><span class="fr__d">1 − 4</span></span> = −2</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">m = <span class="fr"><span class="fr__n">8 − 2</span><span class="fr__d">4 − 1</span></span> = 2</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El orden</span><p>De (1, 2) a (4, 8):
+        <span class="expresion">m = <span class="fr"><span class="fr__n">8 − 2</span><span class="fr__d">4 − 1</span></span> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">3</span></span> = 2</span>. Si abajo restas al revés,
+        <span class="expresion"><span class="fr"><span class="fr__n">8 − 2</span><span class="fr__d">1 − 4</span></span> = −2</span>: el signo sale mal.</p></li>
+      <li><span class="worked-steps__label">Al revés</span><p>La pendiente es lo que sube entre lo que avanza: la y
+        arriba y la x abajo. <span class="expresion"><span class="fr"><span class="fr__n">3</span><span class="fr__d">6</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> no es la pendiente de esa recta.</p></li>
+      <li><span class="worked-steps__label">Sumar o restar</span><p>En la distancia y en la pendiente se restan las
+        coordenadas; en el punto medio se suman.</p></li>
+      <li><span class="worked-steps__label">La raíz</span><p><span class="expresion"><span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25</span></span> = 5</span>,
+        no 3 + 4 = 7: la raíz no se reparte en una suma. Y no olvides la raíz: 25 es d<sup>2</sup>, no d.</p></li>
+      <li><span class="worked-steps__label">La perpendicular</span><p>La perpendicular de m = 2 tiene
+        <span class="expresion">m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>: no −2, que sólo cambia el signo, ni
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, que sólo voltea.</p></li>
+      <li><span class="worked-steps__label">La general</span><p>En <span class="expresion">4x + 2y − 7 = 0</span>, la
+        pendiente no es 4: es <span class="expresion">−<span class="fr"><span class="fr__n">A</span><span class="fr__d">B</span></span> = −<span class="fr"><span class="fr__n">4</span><span class="fr__d">2</span></span> = −2</span>. Despeja y para verlo:
+        <span class="expresion">2y = −4x + 7</span>.</p></li>
+      <li><span class="worked-steps__label">Horizontal y vertical</span><p>Una horizontal tiene pendiente 0; una
+        vertical no tiene pendiente. No es lo mismo.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Lo que sube entre lo que avanza: la y va arriba.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">m = <span class="fr"><span class="fr__n">4 − 1</span><span class="fr__d">8 − 2</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">m = <span class="fr"><span class="fr__n">8 − 2</span><span class="fr__d">4 − 1</span></span> = 2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la distancia y la pendiente se resta; en el punto medio, se suma.</p>
+        <div class="tele-formulas rct-formulas-par">
+          <p><span class="tele-formulas__rotulo">Distancia</span><span>x<sub>2</sub> − x<sub>1</sub></span></p>
+          <p><span class="tele-formulas__rotulo">Punto medio</span><span>x<sub>1</sub> + x<sub>2</sub></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La raíz no se reparte en una suma.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span> = 3 + 4 = 7</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">25</span></span> = 5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La perpendicular voltea y cambia el signo, las dos cosas.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">De m = 2: −2, o bien <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">De m = 2: −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la forma general, la pendiente no es A.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">4x + 2y − 7 = 0: m = 4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">4x + 2y − 7 = 0: m = −2</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Usa m = −A entre B.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosRct" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosRct">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: con las fórmulas, una cuenta por renglón y la comprobación.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>A(−2, −3) y B(4, 1): encuentra su
+          distancia, su punto medio, su pendiente y la ecuación de la recta que pasa por ellos, en la forma y = mx + b y
+          en la general.</span><span data-solo-proyeccion>A(−2, −3) y B(4, 1): su distancia, su punto medio, su
+          pendiente y su recta, en y&nbsp;=&nbsp;mx&nbsp;+&nbsp;b y en la general.</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>d = <span class="rct-raiz">2<span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">13</span></span></p>
+          <p>M = (1, −1)</p>
+          <p>m = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></p>
+          <p>y = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x − <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span></p>
+          <p>2x − 3y − 5 = 0</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La distancia</span><p>
+            <span class="expresion">x<sub>2</sub> − x<sub>1</sub> = 4 − (−2) = 6</span> y
+            <span class="expresion">y<sub>2</sub> − y<sub>1</sub> = 1 − (−3) = 4</span>. Así que
+            <span class="expresion">d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">6<sup>2</sup> + 4<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">36 + 16</span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">52</span></span></span>,
+            y como <span class="expresion">52 = 4 · 13</span>, <span class="expresion">d = <span class="rct-raiz">2<span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">13</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">El punto medio</span><p>
+            <span class="expresion">M = (<span class="fr"><span class="fr__n">−2 + 4</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">−3 + 1</span><span class="fr__d">2</span></span>) = (<span class="fr"><span class="fr__n">2</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">−2</span><span class="fr__d">2</span></span>) = (1, −1)</span>.</p></li>
+          <li><span class="worked-steps__label">La pendiente</span><p>
+            <span class="expresion">m = <span class="fr"><span class="fr__n">1 − (−3)</span><span class="fr__d">4 − (−2)</span></span> = <span class="fr"><span class="fr__n">4</span><span class="fr__d">6</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></span>: sube 2 por cada 3
+            que avanza.</p></li>
+          <li><span class="worked-steps__label">La recta</span><p>Con A:
+            <span class="expresion">y − (−3) = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>(x − (−2))</span>, o sea
+            <span class="expresion">y + 3 = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x + <span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>. Despeja y:
+            <span class="expresion">y = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x + <span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span> − 3 = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x − <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">La general</span><p>Multiplica todo por 3:
+            <span class="expresion">3y = 2x − 5</span>. Pasa todo a la derecha:
+            <span class="expresion">0 = 2x − 3y − 5</span>, o sea <span class="expresion">2x − 3y − 5 = 0</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con B:
+            <span class="expresion">2(4) − 3(1) − 5 = 8 − 3 − 5 = 0</span>. Sí. Y M también está en la recta:
+            <span class="expresion">2(1) − 3(−1) − 5 = 0</span>. <strong>d = <span class="rct-raiz">2<span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">13</span></span>, M = (1, −1),
+            m = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>, y = <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x − <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span> y 2x − 3y − 5 = 0.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>En el mapa de una colonia con calles
+          en cuadrícula, cada cuadra mide 100&nbsp;m. Con la plaza en el origen, x hacia el este y y hacia el norte, la
+          casa de Ana está en (−4, −7) y la de Beto, en (8, 9), contadas en cuadras. ¿Qué tan lejos están en línea
+          recta? ¿En qué esquina les conviene verse, a la mitad?</span><span data-solo-proyeccion>Cada cuadra mide
+          100&nbsp;m. Ana vive en (−4, −7) y Beto, en (8, 9), en cuadras. ¿Qué tan lejos están en línea recta? ¿Qué
+          esquina queda a la mitad?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>d = 20 cuadras = 2,000&nbsp;m</p>
+          <p>M = (2, 1)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los catetos</span><p>
+            <span class="expresion">x<sub>2</sub> − x<sub>1</sub> = 8 − (−4) = 12</span> cuadras al este y
+            <span class="expresion">y<sub>2</sub> − y<sub>1</sub> = 9 − (−7) = 16</span> cuadras al norte.</p></li>
+          <li><span class="worked-steps__label">La distancia</span><p>
+            <span class="expresion">d = <span class="rct-raiz rct-raiz--alta"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">12<sup>2</sup> + 16<sup>2</sup></span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">144 + 256</span></span> = <span class="rct-raiz"><span class="rct-raiz__signo">√</span><span class="rct-raiz__dentro">400</span></span> = 20</span>
+            cuadras. Comprueba: 12 y 16 son 4 veces 3 y 4, así que d es 4 veces 5. En metros,
+            <span class="expresion">20 · 100 = 2,000&nbsp;m</span>: 2&nbsp;km.</p></li>
+          <li><span class="worked-steps__label">La mitad</span><p>
+            <span class="expresion">M = (<span class="fr"><span class="fr__n">−4 + 8</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">−7 + 9</span><span class="fr__d">2</span></span>) = (<span class="fr"><span class="fr__n">4</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">2</span><span class="fr__d">2</span></span>) = (2, 1)</span>:
+            la esquina a 2 cuadras al este y 1 al norte de la plaza.</p></li>
+          <li><span class="worked-steps__label">Por las calles</span><p>Caminando por las calles, cada uno llega a esa
+            esquina en 6 + 8 = 14 cuadras: lo mismo. En total serían 28 cuadras, 2.8&nbsp;km; la línea recta es más
+            corta. <strong>Están a 2&nbsp;km en línea recta, y la mitad es la esquina (2, 1).</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["rct-distancia", "rct-pendiente", "rct-ecuaciones", "rct-paralelas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>recta.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h1m1 0h2m2 0h1m1 0h3m1 0h2m2 0h7M4 5.5h1m5 0h1m2 0h2m2 0h3m4 0h1m1 0h1m1 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m2 0h2m6 0h3m3 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m4 0h2m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h7m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1M4 12.5h1m1 0h5m3 0h1m1 0h7m1 0h1m1 0h1m1 0h1m1 0h5M4 13.5h1m1 0h1m7 0h1m1 0h1m3 0h1m1 0h6m2 0h2m1 0h2m1 0h1M4 14.5h3m2 0h2m1 0h1m2 0h2m2 0h4m2 0h2m2 0h1m2 0h1m1 0h1M6 15.5h1m4 0h2m2 0h1m2 0h3m4 0h1m3 0h1m2 0h3M4 16.5h1m1 0h2m2 0h5m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h2M4 17.5h1m4 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h2m2 0h1m1 0h2m2 0h1m1 0h2M10 18.5h1m2 0h1m2 0h1m1 0h2m1 0h1m2 0h1m3 0h4m1 0h1m1 0h1M4 19.5h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h5m1 0h1m1 0h2m3 0h3m1 0h2M8 20.5h4m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m4 0h2m1 0h2m3 0h1M5 21.5h1m1 0h1m4 0h1m4 0h1m2 0h1m1 0h4m1 0h1m2 0h2m1 0h2m1 0h1M4 22.5h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1m2 0h2m1 0h2m1 0h2M5 23.5h2m1 0h2m2 0h1m4 0h1m1 0h2m1 0h1m1 0h3m4 0h5M9 24.5h8m1 0h2m1 0h1m4 0h3m3 0h2M4 25.5h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m2 0h2m2 0h1m2 0h1m2 0h1M4 26.5h1m1 0h1m3 0h2m3 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1M4 27.5h1m2 0h2m5 0h2m3 0h1m5 0h1m2 0h3m2 0h2M4 28.5h1m1 0h1m1 0h1m1 0h1m2 0h3m2 0h4m2 0h1m1 0h1m1 0h6m1 0h2M12 29.5h1m1 0h1m3 0h1m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h1M4 30.5h7m4 0h1m2 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2M4 31.5h1m5 0h1m1 0h1m1 0h1m1 0h3m1 0h1m4 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m1 0h1m4 0h2m1 0h4m2 0h1m1 0h6m2 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m1 0h6m1 0h3m2 0h5M4 34.5h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h4m1 0h1m1 0h1m3 0h4m1 0h2m1 0h3M4 36.5h7m1 0h1m4 0h2m2 0h2m3 0h6m1 0h1m1 0h1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaRct">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaRct">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:recta" data-modos='[
+      {"id":"distancia","nombre":"Distancia y punto medio","generadores":["rct-distancia"]},
+      {"id":"pendiente","nombre":"Pendiente","generadores":["rct-pendiente"]},
+      {"id":"ecuaciones","nombre":"Ecuaciones","generadores":["rct-ecuaciones"]},
+      {"id":"paralelas","nombre":"Paralelas y perpendiculares","generadores":["rct-paralelas"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["rct-distancia","rct-pendiente","rct-ecuaciones","rct-paralelas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-recta.pdf?v=20261207" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/ley-coulomb.html">En física: la carga eléctrica y la ley de Coulomb →</a>
+  </nav>
+</footer>
+</body>
+</html>

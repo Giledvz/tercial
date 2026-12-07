@@ -1,0 +1,176 @@
+/* Carga eléctrica y ley de Coulomb · estilos propios de la lección: la escena de las dos esferas, las
+   conversiones con paréntesis y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se
+   mide, las dos flechas de la fuerza. Las esferas, los soportes, la mesa y la cota de la distancia son
+   neutros. */
+
+/* ---------- La escena ---------- */
+.escena-coulomb {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* Las esferas de metal: un gris con un brillo, y su signo en el color del fondo. */
+.coulomb-esfera {
+  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke-width: 1;
+}
+
+.coulomb-brillo {
+  fill: var(--color-bg-page);
+  fill-opacity: .32;
+  stroke: none;
+}
+
+.coulomb-signo {
+  fill: none;
+  stroke: var(--color-bg-page);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+/* Los soportes aislantes y la mesa. */
+.coulomb-soporte {
+  fill: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg-page));
+  stroke: none;
+}
+
+.coulomb-mesa {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* La cota de la distancia, de centro a centro. */
+.coulomb-cota {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.coulomb-cota__punta { fill: var(--color-text-meta); stroke: none; }
+
+/* Las flechas de la fuerza: lo único en el acento. */
+.coulomb-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.coulomb-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* Los rótulos van en la letra del texto, que trae µ (Fraunces no la tiene). */
+.coulomb-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.coulomb-carga {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  stroke: none;
+}
+
+.coulomb-lectura {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 13px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 11 px. */
+@media (max-width: 36rem) {
+  .coulomb-rotulo { font-size: 15px; }
+  .coulomb-carga,
+  .coulomb-lectura { font-size: 16px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-coulomb[data-quieta] * { transition: none !important; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.coulomb-paso { margin-top: var(--space-5); }
+
+/* ---------- µC → C y cm → m con paréntesis, igual que en Conversiones y Ondas y sonido ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
+   También en los pasos de la práctica, que escribe ejercicios-ley-coulomb.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tele ---------- */
+/* La escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-coulomb {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+/* En la tele, los letreros de la escena (cargas, distancia y fuerza), la frase que la acompaña, los
+   planteos de los ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y
+   µ de verdad. La escena no mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .coulomb-rotulo,
+html[data-proyeccion] .es-proyectada .coulomb-carga,
+html[data-proyeccion] .es-proyectada .coulomb-lectura,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Con las dos columnas vacías de
+   leccion.css, sus huecos alargaban la caja más allá del borde derecho en una tele 4:3. Las conversiones
+   usan cuatro (rótulo · cuenta · = · resultado) y «Al cuadrado», las suyas con la flecha. La pantalla de
+   las conversiones es el mismo contenedor que lleva .coulomb-convierte, por eso va pegado. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .coulomb-convierte.es-proyectada .tele-formulas,
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* Los paréntesis de las conversiones son anchos: a 3.2 u caben también en una tele 4:3 (1024 × 768). */
+html[data-proyeccion] .coulomb-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: «1 C = 6.24 × 10¹⁸
+   electrones» y la lista de los conductores se salían por la derecha. A 3.2 u caben. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+}
