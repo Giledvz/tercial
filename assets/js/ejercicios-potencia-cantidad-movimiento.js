@@ -1264,7 +1264,7 @@
         falsa(exacto(sinMB), txt(sinMB), 'Faltó multiplicar por la masa del otro: lleva ' + por(mB, vB) + ' = ' + con(r6(mB * vB), KMS) + '.'),
         falsa(exacto(sinDiv) && sinDiv !== vA, txt(sinDiv), 'Ésa es su cantidad de movimiento: falta dividirla entre su masa.'),
         falsa(exacto(resta), txt(resta), 'No se conservan las rapideces: se conserva la cantidad de movimiento.'),
-        falsa(true, txt(r6(C / (mA + mB))), 'Ésa sería si quedaran pegados; aquí el otro sale a ' + con(vB, 'm/s') + '.')
+        falsa(exacto(C / (mA + mB)), txt(r6(C / (mA + mB))), 'Ésa sería si quedaran pegados; aquí el otro sale a ' + con(vB, 'm/s') + '.')
       ],
       pasos: [anteDespues(mA, uA, mB, 0), 'Después: ' + fmt(mA) + 'v + ' + por(mB, vB) + ' = ' + fmt(C) + ', v = ' + fr(fmt(C) + ' − ' + fmt(r6(mB * vB)), fmt(mA)) + ' = ' + con(vA, 'm/s') + ': ' + b(dice.toLowerCase()) + '.'],
       datos: { tipo: 'sale', m1: mA, u1: uA, m2: mB, u2: 0, v1: vA, v2: vB, resp: vA },
