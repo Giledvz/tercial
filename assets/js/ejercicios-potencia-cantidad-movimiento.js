@@ -169,7 +169,7 @@
   // Física 8, la hoja de Gil: los problemas de potencia y de cantidad de movimiento, con sus números.
   var DE_LA_HOJA = [
     'P:6.666667|T:400|t:60',                               // 400 J en 1 min
-    'P:11190|T:40|hp:15|t:0.003575',                       // un motor de 15 hp hace 40 J
+    'P:11190|T:40000|hp:15|t:3.57462',                    // un motor de 15 hp hace 40 kJ
     'F:15000|P:75000|T:150000|h:10|m:1500|t:2',            // 30 bultos de 50 kg a 10 m en 2 s
     'F:10000|P:45000|T:400000|h:40|m:1000|t:8.888889',     // un elevador de 45,000 W sube 1,000 kg a 40 m
     'F:30000|P:37500|T:150000|h:5|m:3000|t:4',             // 60 bultos de 50 kg a 5 m en 4 s
