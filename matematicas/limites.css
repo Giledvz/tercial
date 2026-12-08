@@ -1,0 +1,206 @@
+/* Los límites: la notación «lím» con «x → a» abajo, las dos escenas (el hoyo, con la cámara que se acerca, y al
+   infinito), las figuras fijas (el salto, ε y δ, y un número entre 0) y su letra en la tele. El molde de la lección
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. Las clases llevan el prefijo lim-.
+   El color del nivel marca sólo la gráfica de la función, sus puntos, el hoyo y el límite. La cuadrícula, el marco, la
+   asíntota, las franjas de ε y δ y todo lo demás van en los neutros: izquierda, derecha y lo que mide cada cosa se
+   dicen con texto. Los textos de las escenas y de las figuras van con la letra del texto (IBM Plex Sans), que trae
+   cifras claras, ε y δ, el ² y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La notación: «lím» y, abajo, «x → a» ---------- */
+/* Un inline-flex en columna toma la línea base de su primer renglón: «lím» va en el renglón del texto y lo de abajo
+   cuelga, más chico, como en el pizarrón. */
+.lim {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: .2em;
+  line-height: 1;
+}
+
+.lim__x {
+  margin-top: .16em;
+  font-family: var(--font-family-body);
+  font-size: .58em;
+  white-space: nowrap;
+}
+
+.lim-griega { font-family: var(--font-family-body); }
+
+/* En la práctica y el reto: la última fracción y lo que sigue no se parten. */
+.lim-junto { white-space: nowrap; }
+
+/* ---------- Las escenas ---------- */
+.lim-escena text,
+.lim-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.lim-escena-figura .lim-escena { max-width: 100%; }
+
+.lim-rejilla,
+.lim-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.lim-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.lim-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.lim-marca--letra { font-style: italic; font-size: 13px; }
+
+.lim-escena .lim-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.lim-fondo { fill: var(--color-bg-page); stroke: none; }
+
+.lim-traza {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lim-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+/* El hoyo: un círculo abierto, con el fondo de la página adentro, que tapa la recta en ese punto. */
+.lim-hoyo {
+  fill: var(--color-bg-page);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.lim-asintota {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+/* Lo que le falta a f(x) para llegar a la recta: un trazo fino y continuo. */
+.lim-falta {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+}
+
+.lim-medida { fill: var(--color-text-primary); font-size: 12px; }
+
+.lim-fila { fill: var(--color-text-primary); font-size: 14px; }
+.lim-fila--meta { fill: var(--color-text-secondary); }
+.lim-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.lim-fila--chica { font-size: 10.5px; }
+
+/* ---------- Las figuras fijas ---------- */
+.lim-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.lim-fig--salto { max-width: 15rem; }
+.lim-fig--epsilon { max-width: 12rem; }
+.lim-fig--divide { max-width: 15rem; }
+
+.lim-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.lim-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lim-fig__curva--fina { stroke: var(--color-text-secondary); stroke-width: 1.2; }
+
+.lim-fig__hoyo {
+  fill: var(--color-bg-page);
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+.lim-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.lim-fig__guia {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.lim-fig__asintota {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+/* Las franjas de δ y de ε: un gris muy tenue; donde se cruzan, un poco más oscuro. */
+.lim-fig__franja { fill: var(--color-text-meta); fill-opacity: .13; stroke: none; }
+
+.lim-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.lim-fig__letra { fill: var(--color-text-primary); font-size: 12px; font-style: italic; }
+.lim-fig__letra--recta { font-style: normal; font-size: 11px; }
+.lim-fig__texto { fill: var(--color-text-primary); font-size: 12px; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas y los planteos van con la letra del texto (cifras sin adornos, ε y δ de verdad y el signo menos), como
+   las piezas de la tele en leccion.css. Las escenas y las figuras ya la traen. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro { font-family: var(--tele-cuenta); }
+
+/* Las figuras miden lo que su pantalla, no los rem de la lectura (leccion.css les pone un tope de alto). */
+html[data-proyeccion] .es-proyectada .lim-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .lim-fig--salto { width: calc(var(--u) * 29); }
+html[data-proyeccion] .es-proyectada .lim-fig--epsilon { width: calc(var(--u) * 17); }
+html[data-proyeccion] .es-proyectada .lim-fig--divide { width: calc(var(--u) * 23); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de leccion.css, a escala. */
+html[data-proyeccion] .es-proyectada .lim-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-limites] .leccion-texto p,
+html[data-proyeccion] .es-proyectada.lim-infinito .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Dos fórmulas, sin flecha: rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.lim-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Un límite con una fracción apilada mide casi dos renglones: en el enunciado del reto y en sus opciones va un poco
+   más chico que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }

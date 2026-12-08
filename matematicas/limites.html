@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los límites · Matemáticas · Tercial</title>
+<meta name="description" content="Los límites: a qué número se acerca una función cuando x se acerca a un valor, sin llegar. Con tablas y gráficas, por la izquierda y por la derecha; la definición formal con épsilon y delta; los teoremas; cómo se obtienen sustituyendo, factorizando o con el conjugado cuando sale 0/0, qué pasa con un número entre 0, y los límites al infinito. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-limites">
+<meta name="tercial:resource-title" content="Los límites">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="limites">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./limites.css?v=20261209">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-limites.js?v=20261209"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-limites.js?v=20261209"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 21 · Matemáticas</p>
+    <h1 class="hero__title">Los <em>límites</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Empieza el cálculo. Un límite dice a qué número se acerca una función
+      cuando x se acerca a un valor, aunque nunca llegue a él. Aquí lo lees con tablas y gráficas, por la izquierda y por
+      la derecha; ves su definición formal y sus teoremas, y lo calculas: sustituyendo, factorizando o con el conjugado
+      cuando sale 0/0, cuando sale un número entre 0 y cuando x crece sin fin.</span><span data-solo-proyeccion>Los
+      límites: el límite de una función, los laterales, la definición formal, los teoremas, los indeterminados y los
+      límites al infinito.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 21</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/atomo-radiactividad.html">En física: el átomo y la radiactividad</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaLim" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaLim">
+        <span class="lesson-section__kicker">Idea central</span> Acercarse sin llegar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El límite: el número al que se acerca f(x) cuando x se acerca a a.</p>
+      <div class="tele-formulas">
+        <p><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x) = L</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se lee «límite de f(x) cuando x tiende a a».</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">A dónde <em>se acerca</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Toma la función <span class="expresion">f(x) = <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></span>. En x = 3 no existe: arriba
+          sale <span class="expresion">9 − 9 = 0</span> y abajo <span class="expresion">3 − 3 = 0</span>, y 0/0 no es
+          ningún número. El 3 queda fuera de su dominio, como en <a href="./funciones.html">Funciones</a>. Pero sí puedes
+          ver qué pasa cerca de 3. Por la izquierda, con x = 2.9, 2.99 y 2.999, f(x) da 5.9, 5.99 y 5.999. Por la derecha,
+          con 3.1, 3.01 y 3.001, da 6.1, 6.01 y 6.001. Por los dos lados, f(x) se acerca a 6.</p>
+        <p>Ese 6 es el <strong>límite</strong>. Se escribe
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span> = 6</span> y se lee «el límite de f(x), cuando
+          x tiende a 3, es 6». En general, <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x) = L</span> dice que cuando x se acerca a
+          a, sin llegar, f(x) se acerca a L.</p>
+        <p><strong>El límite no depende de lo que pasa justo en a.</strong> La función puede no existir ahí, como ésta, y
+          el límite sí existe. Y si existe, tampoco importa cuánto vale f(a): lo que cuenta es a qué se acerca.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaLim" data-diapositiva="una" data-limites>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaLim">
+        <span class="lesson-section__kicker">Observa</span> Cerca del hoyo
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La gráfica de <span class="expresion">f(x) = <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></span>
+      es la recta y = x + 3 con un hoyo en (3, 6), en una cuadrícula con la misma escala en los dos ejes. Dos puntos se
+      acercan a x = 3, uno por cada lado. Luego la cámara se acerca diez veces, otras diez y otras diez, y los puntos se
+      acercan más: la tabla se llena.</p>
+    <figure class="leccion-figura lim-escena-figura">
+      <svg class="escena-mate lim-escena" data-escena-lim="hoyo" viewBox="0 0 640 340" role="img" aria-labelledby="limHoyoTitulo">
+        <title id="limHoyoTitulo">Una cuadrícula con la misma escala en x y en y, y la gráfica de f de x igual a x cuadrada
+          menos 9, entre x menos 3: la recta y igual a x más 3, con un hoyo, un círculo abierto, en (3, 6), porque en x igual
+          a 3 sale 0 entre 0. Dos puntos se acercan a 3 sobre la recta, uno por la izquierda y otro por la derecha, y se
+          detienen en 2 y en 4, donde f vale 5 y 7. La cámara se acerca diez veces y los puntos se detienen en 2.9 y 3.1:
+          5.9 y 6.1. Otras diez veces: 2.99 y 3.01, con 5.99 y 6.01. Y otras diez: 2.999 y 3.001, con 5.999 y 6.001. En cada
+          acercamiento la gráfica se ve igual, una recta con su hoyo, y ningún punto lo pisa. Al final la cámara regresa y
+          aparece el límite: cuando x tiende a 3, f de x tiende a 6.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Por los dos lados, f(x) se acerca a 6.</strong><span data-solo-lectura> Y ningún punto pisa el hoyo: en
+        x = 3 la función no existe. Aunque te acerques mil veces, la gráfica se ve igual, una recta con su hoyo. El límite
+        existe y es 6: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span> = 6</span>.</span><span data-solo-proyeccion> Y
+        ninguno pisa el hoyo.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="hoyo">Repetir la animación</button>
+    </div>
+
+    <div class="lim-infinito" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora x crece sin fin. La gráfica de
+        <span class="expresion">f(x) = <span class="fr"><span class="fr__n">2x + 3</span><span class="fr__d">x + 1</span></span></span> se acerca a la recta y = 2. En esta cuadrícula las
+        escalas no son iguales: cada unidad de y mide casi diez veces lo que una de x. Con la misma escala, lo que le falta a
+        la curva para llegar a la recta se vería más chico que el punto.</p>
+      <figure class="leccion-figura lim-escena-figura">
+        <svg class="escena-mate lim-escena" data-escena-lim="infinito" viewBox="0 0 640 340" role="img" aria-labelledby="limInfTitulo">
+          <title id="limInfTitulo">Una cuadrícula con x de 0 a 20 y y de 1.6 a 3.4, con la escala de y estirada casi diez
+            veces, y la recta punteada y igual a 2. La gráfica de f de x igual a 2x más 3, entre x más 1, baja desde (0, 3) y
+            se acerca a la recta sin tocarla. Un punto la recorre y se detiene en x igual a 1, donde f vale 2.5, a 0.5 de la
+            recta, y en x igual a 9, donde vale 2.1, a 0.1. Luego se va por la orilla. La tabla sigue: en 99, 2.01; en 999,
+            2.001. El límite cuando x tiende a infinito es 2, y la recta y igual a 2 es su asíntota.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Mientras más crece x, más se acerca f(x) a 2.</strong><span data-solo-lectura> En x = 9 le falta una
+          décima; en x = 99, una centésima; en x = 999, una milésima. Nunca llega. Es un límite al infinito:
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">2x + 3</span><span class="fr__d">x + 1</span></span> = 2</span>.</span><span data-solo-proyeccion> Y nunca
+          llega.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="infinito">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLados" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLados">
+        <span class="lesson-section__kicker">Reglas</span> Por la izquierda y por la derecha
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El límite existe si por los dos lados llega al mismo número.</p>
+      <div class="tele-formulas lim-formulas-par">
+        <p><span class="tele-formulas__rotulo">Por la izquierda</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>−</sup></span></span> f(x)</span></p>
+        <p><span class="tele-formulas__rotulo">Por la derecha</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>+</sup></span></span> f(x)</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Un límite también se puede ver de un solo lado. Por la izquierda, con x menor
+      que a, se escribe <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>−</sup></span></span> f(x)</span>; por la derecha, con x mayor que a,
+      <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>+</sup></span></span> f(x)</span>. Son los <strong>límites laterales</strong>.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="lim-fig lim-fig--salto" viewBox="0 0 188 222" role="img" aria-labelledby="fig-salto"><title id="fig-salto">Unos ejes con la misma escala en x y en y. La gráfica de f, que da un salto en x igual a 2: a la izquierda, la recta y igual a x más 2, que llega a (2, 4) con un círculo abierto; a la derecha, la recta y igual a x menos 1, que empieza en (2, 1) con un punto lleno, porque f de 2 vale 1. Por la izquierda, f de x se acerca a 4; por la derecha, a 1. Como no coinciden, el límite cuando x tiende a 2 no existe.</title><path class="lim-fig__rejilla" d="M18 166V10M70 166V10M96 166V10M122 166V10M148 166V10M174 166V10M18 166H174M18 114H174M18 88H174M18 62H174M18 36H174M18 10H174"/><path class="lim-fig__eje" d="M18 140H174M44 166V10"/><text x="96" y="155" class="lim-fig__marca" text-anchor="middle">2</text><text x="38" y="118" class="lim-fig__marca" text-anchor="end">1</text><text x="38" y="40" class="lim-fig__marca" text-anchor="end">4</text><path class="lim-fig__guia" d="M44 36L90.8 36"/><path class="lim-fig__guia" d="M44 114L91.32 114"/><path class="lim-fig__guia" d="M96 140L96 118.68"/><path class="lim-fig__curva" d="M18 114L18.25 113.75L18.5 113.5L18.74 113.26L18.99 113.01L19.24 112.76L19.49 112.51L19.73 112.27L19.98 112.02L20.23 111.77L20.48 111.52L20.73 111.27L20.97 111.03L21.22 110.78L21.47 110.53L21.72 110.28L21.96 110.04L22.21 109.79L22.46 109.54L22.71 109.29L22.95 109.05L23.2 108.8L23.45 108.55L23.7 108.3L23.95 108.05L24.19 107.81L24.44 107.56L24.69 107.31L24.94 107.06L25.18 106.82L25.43 106.57L25.68 106.32L25.93 106.07L26.18 105.82L26.42 105.58L26.67 105.33L26.92 105.08L27.17 104.83L27.41 104.59L27.66 104.34L27.91 104.09L28.16 103.84L28.41 103.59L28.65 103.35L28.9 103.1L29.15 102.85L29.4 102.6L29.64 102.36L29.89 102.11L30.14 101.86L30.39 101.61L30.63 101.37L30.88 101.12L31.13 100.87L31.38 100.62L31.63 100.37L31.87 100.13L32.12 99.88L32.37 99.63L32.62 99.38L32.86 99.14L33.11 98.89L33.36 98.64L33.61 98.39L33.86 98.14L34.1 97.9L34.35 97.65L34.6 97.4L34.85 97.15L35.09 96.91L35.34 96.66L35.59 96.41L35.84 96.16L36.09 95.91L36.33 95.67L36.58 95.42L36.83 95.17L37.08 94.92L37.32 94.68L37.57 94.43L37.82 94.18L38.07 93.93L38.31 93.69L38.56 93.44L38.81 93.19L39.06 92.94L39.31 92.69L39.55 92.45L39.8 92.2L40.05 91.95L40.3 91.7L40.54 91.46L40.79 91.21L41.04 90.96L41.29 90.71L41.54 90.46L41.78 90.22L42.03 89.97L42.28 89.72L42.53 89.47L42.77 89.23L43.02 88.98L43.27 88.73L43.52 88.48L43.77 88.23L44.01 87.99L44.26 87.74L44.51 87.49L44.76 87.24L45 87L45.25 86.75L45.5 86.5L45.75 86.25L46 86L46.24 85.76L46.49 85.51L46.74 85.26L46.99 85.01L47.23 84.77L47.48 84.52L47.73 84.27L47.98 84.02L48.22 83.78L48.47 83.53L48.72 83.28L48.97 83.03L49.22 82.78L49.46 82.54L49.71 82.29L49.96 82.04L50.21 81.79L50.45 81.55L50.7 81.3L50.95 81.05L51.2 80.8L51.45 80.55L51.69 80.31L51.94 80.06L52.19 79.81L52.44 79.56L52.68 79.32L52.93 79.07L53.18 78.82L53.43 78.57L53.68 78.32L53.92 78.08L54.17 77.83L54.42 77.58L54.67 77.33L54.91 77.09L55.16 76.84L55.41 76.59L55.66 76.34L55.9 76.1L56.15 75.85L56.4 75.6L56.65 75.35L56.9 75.1L57.14 74.86L57.39 74.61L57.64 74.36L57.89 74.11L58.13 73.87L58.38 73.62L58.63 73.37L58.88 73.12L59.13 72.87L59.37 72.63L59.62 72.38L59.87 72.13L60.12 71.88L60.36 71.64L60.61 71.39L60.86 71.14L61.11 70.89L61.36 70.64L61.6 70.4L61.85 70.15L62.1 69.9L62.35 69.65L62.59 69.41L62.84 69.16L63.09 68.91L63.34 68.66L63.58 68.42L63.83 68.17L64.08 67.92L64.33 67.67L64.58 67.42L64.82 67.18L65.07 66.93L65.32 66.68L65.57 66.43L65.81 66.19L66.06 65.94L66.31 65.69L66.56 65.44L66.81 65.19L67.05 64.95L67.3 64.7L67.55 64.45L67.8 64.2L68.04 63.96L68.29 63.71L68.54 63.46L68.79 63.21L69.04 62.96L69.28 62.72L69.53 62.47L69.78 62.22L70.03 61.97L70.27 61.73L70.52 61.48L70.77 61.23L71.02 60.98L71.26 60.74L71.51 60.49L71.76 60.24L72.01 59.99L72.26 59.74L72.5 59.5L72.75 59.25L73 59L73.25 58.75L73.49 58.51L73.74 58.26L73.99 58.01L74.24 57.76L74.49 57.51L74.73 57.27L74.98 57.02L75.23 56.77L75.48 56.52L75.72 56.28L75.97 56.03L76.22 55.78L76.47 55.53L76.72 55.28L76.96 55.04L77.21 54.79L77.46 54.54L77.71 54.29L77.95 54.05L78.2 53.8L78.45 53.55L78.7 53.3L78.94 53.06L79.19 52.81L79.44 52.56L79.69 52.31L79.94 52.06L80.18 51.82L80.43 51.57L80.68 51.32L80.93 51.07L81.17 50.83L81.42 50.58L81.67 50.33L81.92 50.08L82.17 49.83L82.41 49.59L82.66 49.34L82.91 49.09L83.16 48.84L83.4 48.6L83.65 48.35L83.9 48.1L84.15 47.85L84.4 47.6L84.64 47.36L84.89 47.11L85.14 46.86L85.39 46.61L85.63 46.37L85.88 46.12L86.13 45.87L86.38 45.62L86.62 45.38L86.87 45.13L87.12 44.88L87.37 44.63L87.62 44.38L87.86 44.14L88.11 43.89L88.36 43.64L88.61 43.39L88.85 43.15L89.1 42.9L89.35 42.65L89.6 42.4L89.85 42.15L90.09 41.91L90.34 41.66L90.59 41.41L90.84 41.16L91.08 40.92L91.33 40.67L91.58 40.42L91.83 40.17L92.08 39.92L92.32 39.68"/><path class="lim-fig__curva" d="M96 114L96.26 113.74L96.52 113.48L96.78 113.22L97.04 112.96L97.3 112.7L97.56 112.44L97.82 112.18L98.08 111.92L98.34 111.66L98.6 111.4L98.86 111.14L99.12 110.88L99.38 110.62L99.64 110.36L99.9 110.1L100.16 109.84L100.42 109.58L100.68 109.32L100.94 109.06L101.2 108.8L101.46 108.54L101.72 108.28L101.98 108.02L102.24 107.76L102.5 107.5L102.76 107.24L103.02 106.98L103.28 106.72L103.54 106.46L103.8 106.2L104.06 105.94L104.32 105.68L104.58 105.42L104.84 105.16L105.1 104.9L105.36 104.64L105.62 104.38L105.88 104.12L106.14 103.86L106.4 103.6L106.66 103.34L106.92 103.08L107.18 102.82L107.44 102.56L107.7 102.3L107.96 102.04L108.22 101.78L108.48 101.52L108.74 101.26L109 101L109.26 100.74L109.52 100.48L109.78 100.22L110.04 99.96L110.3 99.7L110.56 99.44L110.82 99.18L111.08 98.92L111.34 98.66L111.6 98.4L111.86 98.14L112.12 97.88L112.38 97.62L112.64 97.36L112.9 97.1L113.16 96.84L113.42 96.58L113.68 96.32L113.94 96.06L114.2 95.8L114.46 95.54L114.72 95.28L114.98 95.02L115.24 94.76L115.5 94.5L115.76 94.24L116.02 93.98L116.28 93.72L116.54 93.46L116.8 93.2L117.06 92.94L117.32 92.68L117.58 92.42L117.84 92.16L118.1 91.9L118.36 91.64L118.62 91.38L118.88 91.12L119.14 90.86L119.4 90.6L119.66 90.34L119.92 90.08L120.18 89.82L120.44 89.56L120.7 89.3L120.96 89.04L121.22 88.78L121.48 88.52L121.74 88.26L122 88L122.26 87.74L122.52 87.48L122.78 87.22L123.04 86.96L123.3 86.7L123.56 86.44L123.82 86.18L124.08 85.92L124.34 85.66L124.6 85.4L124.86 85.14L125.12 84.88L125.38 84.62L125.64 84.36L125.9 84.1L126.16 83.84L126.42 83.58L126.68 83.32L126.94 83.06L127.2 82.8L127.46 82.54L127.72 82.28L127.98 82.02L128.24 81.76L128.5 81.5L128.76 81.24L129.02 80.98L129.28 80.72L129.54 80.46L129.8 80.2L130.06 79.94L130.32 79.68L130.58 79.42L130.84 79.16L131.1 78.9L131.36 78.64L131.62 78.38L131.88 78.12L132.14 77.86L132.4 77.6L132.66 77.34L132.92 77.08L133.18 76.82L133.44 76.56L133.7 76.3L133.96 76.04L134.22 75.78L134.48 75.52L134.74 75.26L135 75L135.26 74.74L135.52 74.48L135.78 74.22L136.04 73.96L136.3 73.7L136.56 73.44L136.82 73.18L137.08 72.92L137.34 72.66L137.6 72.4L137.86 72.14L138.12 71.88L138.38 71.62L138.64 71.36L138.9 71.1L139.16 70.84L139.42 70.58L139.68 70.32L139.94 70.06L140.2 69.8L140.46 69.54L140.72 69.28L140.98 69.02L141.24 68.76L141.5 68.5L141.76 68.24L142.02 67.98L142.28 67.72L142.54 67.46L142.8 67.2L143.06 66.94L143.32 66.68L143.58 66.42L143.84 66.16L144.1 65.9L144.36 65.64L144.62 65.38L144.88 65.12L145.14 64.86L145.4 64.6L145.66 64.34L145.92 64.08L146.18 63.82L146.44 63.56L146.7 63.3L146.96 63.04L147.22 62.78L147.48 62.52L147.74 62.26L148 62L148.26 61.74L148.52 61.48L148.78 61.22L149.04 60.96L149.3 60.7L149.56 60.44L149.82 60.18L150.08 59.92L150.34 59.66L150.6 59.4L150.86 59.14L151.12 58.88L151.38 58.62L151.64 58.36L151.9 58.1L152.16 57.84L152.42 57.58L152.68 57.32L152.94 57.06L153.2 56.8L153.46 56.54L153.72 56.28L153.98 56.02L154.24 55.76L154.5 55.5L154.76 55.24L155.02 54.98L155.28 54.72L155.54 54.46L155.8 54.2L156.06 53.94L156.32 53.68L156.58 53.42L156.84 53.16L157.1 52.9L157.36 52.64L157.62 52.38L157.88 52.12L158.14 51.86L158.4 51.6L158.66 51.34L158.92 51.08L159.18 50.82L159.44 50.56L159.7 50.3L159.96 50.04L160.22 49.78L160.48 49.52L160.74 49.26L161 49L161.26 48.74L161.52 48.48L161.78 48.22L162.04 47.96L162.3 47.7L162.56 47.44L162.82 47.18L163.08 46.92L163.34 46.66L163.6 46.4L163.86 46.14L164.12 45.88L164.38 45.62L164.64 45.36L164.9 45.1L165.16 44.84L165.42 44.58L165.68 44.32L165.94 44.06L166.2 43.8L166.46 43.54L166.72 43.28L166.98 43.02L167.24 42.76L167.5 42.5L167.76 42.24L168.02 41.98L168.28 41.72L168.54 41.46L168.8 41.2L169.06 40.94L169.32 40.68L169.58 40.42L169.84 40.16L170.1 39.9L170.36 39.64L170.62 39.38L170.88 39.12L171.14 38.86L171.4 38.6L171.66 38.34L171.92 38.08L172.18 37.82L172.44 37.56L172.7 37.3L172.96 37.04L173.22 36.78L173.48 36.52L173.74 36.26L174 36"/><circle class="lim-fig__hoyo" cx="96" cy="36" r="4.6"/><circle class="lim-fig__punto" cx="96" cy="114" r="4.2"/><text x="94" y="192" class="lim-fig__texto" text-anchor="middle">Por la izquierda: 4.</text><text x="94" y="209" class="lim-fig__texto" text-anchor="middle">Por la derecha: 1.</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cuándo existe</span><p>El límite existe si los dos laterales llegan al mismo
+        número, y ése es el límite. Si no coinciden, no existe. En la escena, por los dos lados f(x) se acercaba a 6: el
+        límite era 6.</p></li>
+      <li><span class="worked-steps__label">Un salto</span><p>En la figura,
+        <span class="expresion">f(x) = x + 2</span> si x &lt; 2, y <span class="expresion">f(x) = x − 1</span> si
+        x ≥ 2. Por la izquierda va la primera fórmula:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2<sup>−</sup></span></span> f(x) = 2 + 2 = 4</span>. Por la derecha, la segunda:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2<sup>+</sup></span></span> f(x) = 2 − 1 = 1</span>. No coinciden: el límite cuando x tiende a 2
+        no existe, aunque f(2) = 1 sí exista.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el salto:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Por la izquierda</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2<sup>−</sup></span></span> f(x) = 2 + 2 = 4</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Por la derecha</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2<sup>+</sup></span></span> f(x) = 2 − 1 = 1</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">No coinciden: el límite no existe.</p>
+      </div>
+    </div>
+
+    <div class="lim-formal" data-diapositiva="dos" data-figura="compacta">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Para cada distancia ε que pidas alrededor de L, hay una δ alrededor de a:</p>
+        <div class="tele-formulas lim-formulas-par">
+          <p><span class="tele-formulas__rotulo">Si</span><span>0 &lt; |x − a| &lt; δ</span></p>
+          <p><span class="tele-formulas__rotulo">Entonces</span><span>|f(x) − L| &lt; ε</span></p>
+        </div>
+      </div>
+      <p class="section-intro" data-solo-lectura><strong>La definición formal.</strong> «Se acerca» también se dice con
+        números. Que el límite sea L quiere decir esto: para cualquier distancia <span class="lim-griega">ε</span> (épsilon) que pidas alrededor de L, por
+        chica que sea, hay una distancia <span class="lim-griega">δ</span> (delta) alrededor de a que lo garantiza.</p>
+      <figure class="leccion-figura" data-lado="figura"><svg class="lim-fig lim-fig--epsilon" viewBox="0 0 151 300" role="img" aria-labelledby="fig-epsilon"><title id="fig-epsilon">Unos ejes con la misma escala en x y en y, y la recta y igual a 2x más 1. Una franja vertical va de 2 a 4, a delta igual a 1 de cada lado de 3, y una horizontal de 5 a 9, a épsilon igual a 2 de cada lado de 7. El tramo de la recta que cae en la franja vertical va de (2, 5) a (4, 9), de esquina a esquina del cruce de las dos: si x está a menos de delta de 3, f de x está a menos de épsilon de 7.</title><rect class="lim-fig__franja" x="62" y="8" width="44" height="253"/><rect class="lim-fig__franja" x="18" y="63" width="121" height="88"/><path class="lim-fig__rejilla" d="M40 261V8M62 261V8M84 261V8M106 261V8M128 261V8M18 239H139M18 217H139M18 195H139M18 173H139M18 151H139M18 129H139M18 107H139M18 85H139M18 63H139M18 41H139M18 19H139"/><path class="lim-fig__eje" d="M18 261H139M18 261V8"/><path class="lim-fig__eje" d="M62 257V265M84 257V265M106 257V265M14 151H22M14 107H22M14 63H22"/><text x="84" y="276" class="lim-fig__marca" text-anchor="middle">3</text><text x="12" y="111" class="lim-fig__marca" text-anchor="end">7</text><text x="73" y="254.84" class="lim-fig__letra" text-anchor="middle">δ</text><text x="95" y="254.84" class="lim-fig__letra" text-anchor="middle">δ</text><text x="25.92" y="133.4" class="lim-fig__letra" text-anchor="start">ε</text><text x="25.92" y="89.4" class="lim-fig__letra" text-anchor="start">ε</text><path class="lim-fig__guia" d="M84 241.2L84 112.5"/><path class="lim-fig__guia" d="M44.4 107L78.5 107"/><path class="lim-fig__curva lim-fig__curva--fina" d="M18 239L18.39 238.23L18.77 237.46L19.16 236.69L19.54 235.92L19.93 235.15L20.31 234.38L20.7 233.61L21.08 232.84L21.47 232.07L21.85 231.3L22.24 230.53L22.62 229.76L23.01 228.99L23.39 228.22L23.78 227.45L24.16 226.68L24.55 225.91L24.93 225.14L25.32 224.37L25.7 223.6L26.09 222.83L26.47 222.06L26.86 221.29L27.24 220.52L27.63 219.75L28.01 218.98L28.4 218.21L28.78 217.44L29.17 216.67L29.55 215.9L29.94 215.13L30.32 214.36L30.71 213.59L31.09 212.82L31.48 212.05L31.86 211.28L32.24 210.51L32.63 209.74L33.02 208.97L33.4 208.2L33.78 207.43L34.17 206.66L34.56 205.89L34.94 205.12L35.33 204.35L35.71 203.58L36.1 202.81L36.48 202.04L36.87 201.27L37.25 200.5L37.64 199.73L38.02 198.96L38.41 198.19L38.79 197.42L39.17 196.65L39.56 195.88L39.95 195.11L40.33 194.34L40.72 193.57L41.1 192.8L41.49 192.03L41.87 191.26L42.26 190.49L42.64 189.72L43.03 188.95L43.41 188.18L43.8 187.41L44.18 186.64L44.57 185.87L44.95 185.1L45.33 184.33L45.72 183.56L46.11 182.79L46.49 182.02L46.88 181.25L47.26 180.48L47.65 179.71L48.03 178.94L48.42 178.17L48.8 177.4L49.19 176.63L49.57 175.86L49.96 175.09L50.34 174.32L50.73 173.55L51.11 172.78L51.5 172.01L51.88 171.24L52.27 170.47L52.65 169.7L53.04 168.93L53.42 168.16L53.81 167.39L54.19 166.62L54.58 165.85L54.96 165.08L55.35 164.31L55.73 163.54L56.11 162.77L56.5 162L56.89 161.23L57.27 160.46L57.66 159.69L58.04 158.92L58.43 158.15L58.81 157.38L59.2 156.61L59.58 155.84L59.97 155.07L60.35 154.3L60.74 153.53L61.12 152.76L61.51 151.99L61.89 151.22L62.28 150.45L62.66 149.68L63.04 148.91L63.43 148.14L63.82 147.37L64.2 146.6L64.59 145.83L64.97 145.06L65.35 144.29L65.74 143.52L66.13 142.75L66.51 141.98L66.9 141.21L67.28 140.44L67.66 139.67L68.05 138.9L68.44 138.13L68.82 137.36L69.21 136.59L69.59 135.82L69.97 135.05L70.36 134.28L70.75 133.51L71.13 132.74L71.52 131.97L71.9 131.2L72.29 130.43L72.67 129.66L73.06 128.89L73.44 128.12L73.83 127.35L74.21 126.58L74.6 125.81L74.98 125.04L75.36 124.27L75.75 123.5L76.14 122.73L76.52 121.96L76.91 121.19L77.29 120.42L77.68 119.65L78.06 118.88L78.44 118.11L78.83 117.34L79.22 116.57L79.6 115.8L79.99 115.03L80.37 114.26L80.76 113.49L81.14 112.72L81.53 111.95L81.91 111.18L82.3 110.41L82.68 109.64L83.07 108.87L83.45 108.1L83.84 107.33L84.22 106.56L84.6 105.79L84.99 105.02L85.38 104.25L85.76 103.48L86.15 102.71L86.53 101.94L86.92 101.17L87.3 100.4L87.69 99.63L88.07 98.86L88.46 98.09L88.84 97.32L89.23 96.55L89.61 95.78L90 95.01L90.38 94.24L90.77 93.47L91.15 92.7L91.54 91.93L91.92 91.16L92.31 90.39L92.69 89.62L93.08 88.85L93.46 88.08L93.85 87.31L94.23 86.54L94.62 85.77L95 85L95.39 84.23L95.77 83.46L96.16 82.69L96.54 81.92L96.93 81.15L97.31 80.38L97.7 79.61L98.08 78.84L98.47 78.07L98.85 77.3L99.24 76.53L99.62 75.76L100.01 74.99L100.39 74.22L100.78 73.45L101.16 72.68L101.55 71.91L101.93 71.14L102.32 70.37L102.7 69.6L103.09 68.83L103.47 68.06L103.85 67.29L104.24 66.52L104.63 65.75L105.01 64.98L105.4 64.21L105.78 63.44L106.17 62.67L106.55 61.9L106.94 61.13L107.32 60.36L107.71 59.59L108.09 58.82L108.48 58.05L108.86 57.28L109.25 56.51L109.63 55.74L110.02 54.97L110.4 54.2L110.79 53.43L111.17 52.66L111.56 51.89L111.94 51.12L112.32 50.35L112.71 49.58L113.1 48.81L113.48 48.04L113.87 47.27L114.25 46.5L114.64 45.73L115.02 44.96L115.41 44.19L115.79 43.42L116.18 42.65L116.56 41.88L116.95 41.11L117.33 40.34L117.71 39.57L118.1 38.8L118.49 38.03L118.87 37.26L119.26 36.49L119.64 35.72L120.03 34.95L120.41 34.18L120.8 33.41L121.18 32.64L121.57 31.87L121.95 31.1L122.34 30.33L122.72 29.56L123.1 28.79L123.49 28.02L123.88 27.25L124.26 26.48L124.65 25.71L125.03 24.94L125.42 24.17L125.8 23.4L126.19 22.63L126.57 21.86L126.96 21.09L127.34 20.32L127.73 19.55L128.11 18.78L128.5 18.01L128.88 17.24L129.26 16.47L129.65 15.7L130.04 14.93L130.42 14.16L130.81 13.39L131.19 12.62L131.57 11.85L131.96 11.08L132.35 10.31L132.73 9.54L133.12 8.77L133.5 8"/><path class="lim-fig__curva" d="M62 151L62.73 149.53L63.47 148.07L64.2 146.6L64.93 145.13L65.67 143.67L66.4 142.2L67.13 140.73L67.87 139.27L68.6 137.8L69.33 136.33L70.07 134.87L70.8 133.4L71.53 131.93L72.27 130.47L73 129L73.73 127.53L74.47 126.07L75.2 124.6L75.93 123.13L76.67 121.67L77.4 120.2L78.13 118.73L78.87 117.27L79.6 115.8L80.33 114.33L81.07 112.87L81.8 111.4L82.53 109.93L83.27 108.47L84 107L84.73 105.53L85.47 104.07L86.2 102.6L86.93 101.13L87.67 99.67L88.4 98.2L89.13 96.73L89.87 95.27L90.6 93.8L91.33 92.33L92.07 90.87L92.8 89.4L93.53 87.93L94.27 86.47L95 85L95.73 83.53L96.47 82.07L97.2 80.6L97.93 79.13L98.67 77.67L99.4 76.2L100.13 74.73L100.87 73.27L101.6 71.8L102.33 70.33L103.07 68.87L103.8 67.4L104.53 65.93L105.27 64.47L106 63"/><circle class="lim-fig__punto" cx="84" cy="107" r="3.4"/><text x="75.5" y="287" class="lim-fig__texto" text-anchor="middle">Aquí ε = 2 y δ = 1.</text></svg></figure>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">La definición</span><p>Si x está a menos de δ de a, sin ser a, entonces f(x)
+          está a menos de ε de L. Con el valor absoluto, que mide distancias: si
+          <span class="expresion">0 &lt; |x − a| &lt; δ</span>, entonces <span class="expresion">|f(x) − L| &lt; ε</span>.
+          El <span class="expresion">0 &lt; |x − a|</span> dice que x no es a: otra vez, lo que pasa justo en a no
+          cuenta.</p></li>
+        <li><span class="worked-steps__label">En una recta</span><p>Para
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> (2x + 1) = 7</span>, mide lo que hay de f(x) a 7:
+          <span class="expresion">|2x + 1 − 7| = |2x − 6| = 2|x − 3|</span>. Para que eso sea menor que ε, basta que
+          <span class="expresion">|x − 3| &lt; <span class="fr"><span class="fr__n">ε</span><span class="fr__d">2</span></span></span>. Así que <span class="expresion">δ = <span class="fr"><span class="fr__n">ε</span><span class="fr__d">2</span></span></span>: si
+          pides ε = 0.1, basta δ = 0.05. Comprueba en las orillas: f(2.95) = 6.9 y f(3.05) = 7.1.</p></li>
+        <li><span class="worked-steps__label">La regla</span><p>En una recta <span class="expresion">f(x) = mx + b</span>,
+          la pendiente estira las distancias: si x se mueve δ, f(x) se mueve |m| por δ. Por eso
+          <span class="expresion">δ = <span class="fr"><span class="fr__n">ε</span><span class="fr__d"><span class="lim-abs">|m|</span></span></span></span>. En el dibujo, ε = 2 y δ = 1: el tramo
+          de la recta sobre la franja de 2 a 4 cae justo en la de 5 a 9.</p></li>
+      </ol>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con 2x + 1, que en 3 da 7, despeja δ:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lo que hay a 7</p>
+            <p>|f(x) − 7| = |2x − 6|</p>
+            <p>= 2|x − 3| &lt; ε</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Despeja</p>
+            <p>|x − 3| &lt; <span class="fr"><span class="fr__n">ε</span><span class="fr__d">2</span></span></p>
+            <p>δ = <span class="fr"><span class="fr__n">ε</span><span class="fr__d">2</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSustituye" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSustituye">
+        <span class="lesson-section__kicker">Reglas</span> Sustituye primero
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Los teoremas: el límite se saca parte por parte.</p>
+      <div class="tele-formulas lim-formulas-par">
+        <p><span class="tele-formulas__rotulo">Constante</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → −2</span></span> 4 = 4</span></p>
+        <p><span class="tele-formulas__rotulo">La x</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> x = 5</span></p>
+        <p><span class="tele-formulas__rotulo">Suma</span><span>lím (f + g) = lím f + lím g</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Los <strong>teoremas sobre límites</strong> dicen cómo sacar un límite parte
+      por parte. Con ellos, casi siempre basta sustituir. Si al sustituir sale 0/0, falta trabajo: se factoriza o se usa el
+      conjugado.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Una constante</span><p>El límite de una constante es la constante, tienda x a
+        donde tienda: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → −2</span></span> 4 = 4</span>. Y el de x es el número al que tiende:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> x = 5</span>.</p></li>
+      <li><span class="worked-steps__label">Parte por parte</span><p>El límite de una suma, de una resta o de un producto es
+        la suma, la resta o el producto de los límites. El de un cociente es el cociente de los límites, si el de abajo no
+        da 0. Si <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 1</span></span> f(x) = 4</span> y <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 1</span></span> g(x) = −2</span>, el
+        de f(x) + g(x) es <span class="expresion">4 + (−2) = 2</span>; el de f(x) · g(x),
+        <span class="expresion">4 · (−2) = −8</span>; y el de f(x)/g(x), <span class="expresion">4/(−2) = −2</span>.</p></li>
+      <li><span class="worked-steps__label">Potencia y raíz</span><p>El de una potencia es la potencia del límite, y el de
+        una raíz, la raíz del límite: con esa misma f, el de f(x)<sup>3</sup> es <span class="expresion">4<sup>3</sup> = 64</span>,
+        y el de √f(x), <span class="expresion">√4 = 2</span>.</p></li>
+      <li><span class="worked-steps__label">Sustituye</span><p>Juntos, dicen que en un polinomio basta sustituir:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> (3x<sup>2</sup> − 5x + 1)</span> es
+        <span class="expresion">3 · 4 − 10 + 1 = 3</span>. En una fracción también, si abajo no sale 0, porque entre 0
+        no se divide, como en <a href="./fracciones.html">Fracciones</a>:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → −1</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> + 4</span><span class="fr__d">x + 3</span></span> = <span class="fr"><span class="fr__n">1 + 4</span><span class="fr__d">−1 + 3</span></span> = <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></span>. Y en una
+        raíz: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 4</span></span> √(x<sup>2</sup> + 9) = √25 = 5</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Basta sustituir:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Un polinomio</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> (3x<sup>2</sup> − 5x + 1)</p>
+            <p>= 3 · 4 − 10 + 1</p>
+            <p>= 3</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Una fracción</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → −1</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> + 4</span><span class="fr__d">x + 3</span></span></p>
+            <p>= <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lim-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura><strong>Cuando sale 0/0.</strong> 0/0 es
+        <strong>indeterminado</strong>: no dice cuánto vale el límite, dice que falta trabajo. Algún factor da 0 arriba y
+        abajo. Se factoriza, como en <a href="./factorizacion.html">Factorización</a>, se cancela ese factor y se vuelve a
+        sustituir. Cancelarlo se vale porque x se acerca a a sin ser a: el factor no es 0.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">0/0 es indeterminado: factoriza y cancela.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Sustituye</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></p>
+            <p>= <span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Factoriza</p>
+            <p><span class="fr"><span class="fr__n">(x + 3)(x − 3)</span><span class="fr__d">x − 3</span></span></p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> (x + 3) = 6</p>
+          </div>
+        </div>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Diferencia de cuadrados</span><p>En
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></span> sale 0/0. Arriba hay una diferencia de
+          cuadrados: <span class="expresion">x<sup>2</sup> − 9 = (x + 3)(x − 3)</span>. Cancela el x − 3 y sustituye:
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> (x + 3) = 6</span>. Es el 6 de la escena.</p></li>
+        <li><span class="worked-steps__label">Factor común</span><p>En
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 0</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> + 5x</span><span class="fr__d">x</span></span></span> sale 0/0. Saca la x de arriba:
+          <span class="expresion"><span class="fr"><span class="fr__n">x(x + 5)</span><span class="fr__d">x</span></span> = x + 5</span>, y el límite es 5.</p></li>
+        <li><span class="worked-steps__label">Diferencia de cubos</span><p>En
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> <span class="fr"><span class="fr__n">x<sup>3</sup> − 8</span><span class="fr__d">x − 2</span></span></span> sale 0/0. Como
+          <span class="expresion">x<sup>3</sup> − 8 = (x − 2)(x<sup>2</sup> + 2x + 4)</span>, queda
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> (x<sup>2</sup> + 2x + 4) = 4 + 4 + 4 = 12</span>. Con una suma de cubos es
+          igual: <span class="expresion">x<sup>3</sup> + 8 = (x + 2)(x<sup>2</sup> − 2x + 4)</span>.</p></li>
+        <li><span class="worked-steps__label">Un trinomio</span><p>Si arriba o abajo hay un trinomio, búscale dos números,
+          como en <a href="./factorizacion.html">Factorización</a>; uno de sus factores es el que da 0. Lo ves en el primer
+          ejemplo resuelto.</p></li>
+      </ol>
+    </div>
+
+    <div class="lim-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura><strong>Con una raíz.</strong> Si el 0/0 viene de una raíz, multiplica
+        arriba y abajo por el <strong>conjugado</strong>: la misma resta con el signo de en medio cambiado. Así se forma
+        una diferencia de cuadrados, como en <a href="./productos-notables.html">Productos notables</a>, y la raíz se va,
+        como al racionalizar en <a href="./potencias-radicales.html">Potencias y radicales</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con una raíz, usa el conjugado:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El conjugado</p>
+            <p><span class="fr"><span class="fr__n">√x − 2</span><span class="fr__d">x − 4</span></span> · <span class="fr"><span class="fr__n">√x + 2</span><span class="fr__d">√x + 2</span></span></p>
+            <p>= <span class="fr"><span class="fr__n">x − 4</span><span class="fr__d">(x − 4)(√x + 2)</span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Cancela</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 4</span></span> <span class="fr"><span class="fr__n">1</span><span class="fr__d">√x + 2</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span></p>
+          </div>
+        </div>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">El conjugado</span><p>En
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 4</span></span> <span class="fr"><span class="fr__n">√x − 2</span><span class="fr__d">x − 4</span></span></span>, al sustituir sale
+          <span class="expresion"><span class="fr"><span class="fr__n">2 − 2</span><span class="fr__d">4 − 4</span></span> = <span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span></span>. El conjugado de √x − 2 es √x + 2.</p></li>
+        <li><span class="worked-steps__label">Multiplica</span><p>Arriba,
+          <span class="expresion">(√x − 2)(√x + 2) = x − 4</span>; abajo, deja
+          <span class="expresion">(x − 4)(√x + 2)</span> sin desarrollar. Queda
+          <span class="expresion"><span class="fr"><span class="fr__n">x − 4</span><span class="fr__d">(x − 4)(√x + 2)</span></span></span>.</p></li>
+        <li><span class="worked-steps__label">Cancela</span><p>Se va el x − 4:
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 4</span></span> <span class="fr"><span class="fr__n">1</span><span class="fr__d">√x + 2</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2 + 2</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span></span>. Comprueba: con x = 4.41,
+          √x = 2.1, y <span class="expresion"><span class="fr"><span class="fr__n">0.1</span><span class="fr__d">0.41</span></span> ≈ 0.244</span>, cerca de 0.25.</p></li>
+      </ol>
+    </div>
+
+    <div class="lim-bloque" data-diapositiva="dos" data-figura="compacta">
+      <p class="section-intro" data-solo-lectura><strong>Un número entre 0.</strong> Si al sustituir sale un número entre
+        0, como 5/0, no es 0/0: no hay nada que cancelar. El límite no existe: cerca de a, la función crece sin fin.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un número entre 0 no es 0/0: el límite no existe.</p>
+        <div class="tele-formulas">
+          <p><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> <span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 2</span></span></span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">5</span><span class="fr__d">0</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Cerca de 2, la función crece sin fin.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="lim-fig lim-fig--divide" viewBox="0 0 212 318" role="img" aria-labelledby="fig-divide"><title id="fig-divide">Unos ejes con la misma escala en x y en y, y la gráfica de f de x igual a x más 3 entre x menos 2. Tiene dos ramas, separadas por la recta punteada x igual a 2, que no tocan nunca. Cerca de 2, por la derecha, la rama sube sin fin; por la izquierda, baja sin fin. En x igual a 2, al sustituir sale 5 entre 0: el límite no existe.</title><path class="lim-fig__rejilla" d="M18 262V10M36 262V10M54 262V10M90 262V10M108 262V10M126 262V10M144 262V10M162 262V10M180 262V10M198 262V10M18 262H198M18 244H198M18 226H198M18 208H198M18 190H198M18 172H198M18 136H198M18 118H198M18 100H198M18 82H198M18 64H198M18 46H198M18 28H198M18 10H198"/><path class="lim-fig__eje" d="M18 154H198M72 262V10"/><text x="108" y="169" class="lim-fig__marca" text-anchor="middle">2</text><text x="66" y="230" class="lim-fig__marca" text-anchor="end">−4</text><text x="66" y="86" class="lim-fig__marca" text-anchor="end">4</text><path class="lim-fig__asintota" d="M108 262L108 10"/><path class="lim-fig__curva" d="M120.86 10L121.05 11.86L121.24 13.67L121.44 15.43L121.63 17.13L121.82 18.79L122.01 20.4L122.21 21.97L122.4 23.5L122.59 24.99L122.79 26.43L122.98 27.85L123.17 29.22L123.36 30.56L123.56 31.87L123.75 33.14L123.94 34.39L124.14 35.6L124.33 36.79L124.52 37.95L124.71 39.08L124.91 40.18L125.1 41.26L125.29 42.32L125.49 43.35L125.68 44.36L125.87 45.35L126.06 46.32L126.26 47.27L126.45 48.2L126.64 49.1L126.84 49.99L127.03 50.86L127.22 51.72L127.41 52.56L127.61 53.38L127.8 54.18L127.99 54.97L128.19 55.75L128.38 56.5L128.57 57.25L128.76 57.98L128.96 58.7L129.15 59.4L129.34 60.1L129.54 60.78L129.73 61.44L129.92 62.1L130.11 62.74L130.31 63.38L130.5 64L130.69 64.61L130.89 65.21L131.08 65.81L131.27 66.39L131.46 66.96L131.66 67.52L131.85 68.08L132.04 68.62L132.24 69.16L132.43 69.68L132.62 70.2L132.81 70.72L133.01 71.22L133.2 71.71L133.39 72.2L133.59 72.68L133.78 73.16L133.97 73.62L134.16 74.08L134.36 74.54L134.55 74.98L134.74 75.42L134.94 75.86L135.13 76.28L135.32 76.71L135.51 77.12L135.71 77.53L135.9 77.94L136.09 78.33L136.29 78.73L136.48 79.12L136.67 79.5L136.86 79.88L137.06 80.25L137.25 80.62L137.44 80.98L137.64 81.34L137.83 81.69L138.02 82.04L138.21 82.38L138.41 82.72L138.6 83.06L138.79 83.39L138.99 83.72L139.18 84.04L139.37 84.36L139.56 84.68L139.76 84.99L139.95 85.3L140.14 85.6L140.34 85.9L140.53 86.2L140.72 86.49L140.91 86.78L141.11 87.07L141.3 87.35L141.49 87.63L141.69 87.91L141.88 88.18L142.07 88.45L142.26 88.72L142.46 88.99L142.65 89.25L142.84 89.51L143.04 89.76L143.23 90.01L143.42 90.26L143.61 90.51L143.81 90.76L144 91L144.19 91.24L144.39 91.48L144.58 91.71L144.77 91.94L144.96 92.17L145.16 92.4L145.35 92.63L145.54 92.85L145.74 93.07L145.93 93.29L146.12 93.5L146.31 93.72L146.51 93.93L146.7 94.14L146.89 94.35L147.09 94.55L147.28 94.76L147.47 94.96L147.66 95.16L147.86 95.35L148.05 95.55L148.24 95.74L148.44 95.94L148.63 96.13L148.82 96.31L149.01 96.5L149.21 96.69L149.4 96.87L149.59 97.05L149.79 97.23L149.98 97.41L150.17 97.59L150.36 97.76L150.56 97.93L150.75 98.11L150.94 98.28L151.14 98.44L151.33 98.61L151.52 98.78L151.71 98.94L151.91 99.1L152.1 99.27L152.29 99.43L152.49 99.58L152.68 99.74L152.87 99.9L153.06 100.05L153.26 100.2L153.45 100.36L153.64 100.51L153.84 100.66L154.03 100.8L154.22 100.95L154.41 101.1L154.61 101.24L154.8 101.38L154.99 101.53L155.19 101.67L155.38 101.81L155.57 101.95L155.76 102.08L155.96 102.22L156.15 102.36L156.34 102.49L156.54 102.62L156.73 102.75L156.92 102.89L157.11 103.02L157.31 103.14L157.5 103.27L157.69 103.4L157.89 103.53L158.08 103.65L158.27 103.77L158.46 103.9L158.66 104.02L158.85 104.14L159.04 104.26L159.24 104.38L159.43 104.5L159.62 104.62L159.81 104.73L160.01 104.85L160.2 104.97L160.39 105.08L160.59 105.19L160.78 105.31L160.97 105.42L161.16 105.53L161.36 105.64L161.55 105.75L161.74 105.86L161.94 105.96L162.13 106.07L162.32 106.18L162.51 106.28L162.71 106.39L162.9 106.49L163.09 106.6L163.29 106.7L163.48 106.8L163.67 106.9L163.86 107L164.06 107.1L164.25 107.2L164.44 107.3L164.64 107.4L164.83 107.49L165.02 107.59L165.21 107.69L165.41 107.78L165.6 107.88L165.79 107.97L165.99 108.06L166.18 108.15L166.37 108.25L166.56 108.34L166.76 108.43L166.95 108.52L167.14 108.61L167.34 108.7L167.53 108.79L167.72 108.87L167.91 108.96L168.11 109.05L168.3 109.13L168.49 109.22L168.69 109.31L168.88 109.39L169.07 109.47L169.26 109.56L169.46 109.64L169.65 109.72L169.84 109.8L170.04 109.89L170.23 109.97L170.42 110.05L170.61 110.13L170.81 110.21L171 110.29L171.19 110.36L171.39 110.44L171.58 110.52L171.77 110.6L171.96 110.67L172.16 110.75L172.35 110.83L172.54 110.9L172.74 110.98L172.93 111.05L173.12 111.12L173.31 111.2L173.51 111.27L173.7 111.34L173.89 111.41L174.09 111.49L174.28 111.56L174.47 111.63L174.66 111.7L174.86 111.77L175.05 111.84L175.24 111.91L175.44 111.98L175.63 112.05L175.82 112.11L176.01 112.18L176.21 112.25L176.4 112.32L176.59 112.38L176.79 112.45L176.98 112.51L177.17 112.58L177.36 112.65L177.56 112.71L177.75 112.77L177.94 112.84L178.14 112.9L178.33 112.97L178.52 113.03L178.71 113.09L178.91 113.15L179.1 113.22L179.29 113.28L179.49 113.34L179.68 113.4L179.87 113.46L180.06 113.52L180.26 113.58L180.45 113.64L180.64 113.7L180.84 113.76L181.03 113.82L181.22 113.88L181.41 113.93L181.61 113.99L181.8 114.05L181.99 114.11L182.19 114.16L182.38 114.22L182.57 114.28L182.76 114.33L182.96 114.39L183.15 114.44L183.34 114.5L183.54 114.55L183.73 114.61L183.92 114.66L184.11 114.72L184.31 114.77L184.5 114.82L184.69 114.88L184.89 114.93L185.08 114.98L185.27 115.03L185.46 115.09L185.66 115.14L185.85 115.19L186.04 115.24L186.24 115.29L186.43 115.34L186.62 115.39L186.81 115.45L187.01 115.5L187.2 115.55L187.39 115.6L187.59 115.64L187.78 115.69L187.97 115.74L188.16 115.79L188.36 115.84L188.55 115.89L188.74 115.94L188.94 115.98L189.13 116.03L189.32 116.08L189.51 116.13L189.71 116.17L189.9 116.22L190.09 116.27L190.29 116.31L190.48 116.36L190.67 116.4L190.86 116.45L191.06 116.5L191.25 116.54L191.44 116.59L191.64 116.63L191.83 116.67L192.02 116.72L192.21 116.76L192.41 116.81L192.6 116.85L192.79 116.89L192.99 116.94L193.18 116.98L193.37 117.02L193.56 117.07L193.76 117.11L193.95 117.15L194.14 117.19L194.34 117.24L194.53 117.28L194.72 117.32L194.91 117.36L195.11 117.4L195.3 117.44L195.49 117.48L195.69 117.52L195.88 117.57L196.07 117.61L196.26 117.65L196.46 117.69L196.65 117.73L196.84 117.77L197.04 117.81L197.23 117.84L197.42 117.88L197.61 117.92L197.81 117.96L198 118"/><path class="lim-fig__curva" d="M18 154L18.19 154.04L18.39 154.08L18.58 154.12L18.77 154.16L18.96 154.19L19.16 154.23L19.35 154.27L19.54 154.31L19.74 154.35L19.93 154.39L20.12 154.43L20.31 154.48L20.51 154.52L20.7 154.56L20.89 154.6L21.09 154.64L21.28 154.68L21.47 154.72L21.66 154.76L21.86 154.81L22.05 154.85L22.24 154.89L22.44 154.93L22.63 154.98L22.82 155.02L23.01 155.06L23.21 155.11L23.4 155.15L23.59 155.19L23.79 155.24L23.98 155.28L24.17 155.33L24.36 155.37L24.56 155.41L24.75 155.46L24.94 155.5L25.14 155.55L25.33 155.6L25.52 155.64L25.71 155.69L25.91 155.73L26.1 155.78L26.29 155.83L26.49 155.87L26.68 155.92L26.87 155.97L27.06 156.02L27.26 156.06L27.45 156.11L27.64 156.16L27.84 156.21L28.03 156.26L28.22 156.31L28.41 156.36L28.61 156.4L28.8 156.45L28.99 156.5L29.19 156.55L29.38 156.61L29.57 156.66L29.76 156.71L29.96 156.76L30.15 156.81L30.34 156.86L30.54 156.91L30.73 156.97L30.92 157.02L31.11 157.07L31.31 157.12L31.5 157.18L31.69 157.23L31.89 157.28L32.08 157.34L32.27 157.39L32.46 157.45L32.66 157.5L32.85 157.56L33.04 157.61L33.24 157.67L33.43 157.72L33.62 157.78L33.81 157.84L34.01 157.89L34.2 157.95L34.39 158.01L34.59 158.07L34.78 158.12L34.97 158.18L35.16 158.24L35.36 158.3L35.55 158.36L35.74 158.42L35.94 158.48L36.13 158.54L36.32 158.6L36.51 158.66L36.71 158.72L36.9 158.78L37.09 158.85L37.29 158.91L37.48 158.97L37.67 159.03L37.86 159.1L38.06 159.16L38.25 159.23L38.44 159.29L38.64 159.35L38.83 159.42L39.02 159.49L39.21 159.55L39.41 159.62L39.6 159.68L39.79 159.75L39.99 159.82L40.18 159.89L40.37 159.95L40.56 160.02L40.76 160.09L40.95 160.16L41.14 160.23L41.34 160.3L41.53 160.37L41.72 160.44L41.91 160.51L42.11 160.59L42.3 160.66L42.49 160.73L42.69 160.8L42.88 160.88L43.07 160.95L43.26 161.02L43.46 161.1L43.65 161.17L43.84 161.25L44.04 161.33L44.23 161.4L44.42 161.48L44.61 161.56L44.81 161.64L45 161.71L45.19 161.79L45.39 161.87L45.58 161.95L45.77 162.03L45.96 162.11L46.16 162.2L46.35 162.28L46.54 162.36L46.74 162.44L46.93 162.53L47.12 162.61L47.31 162.69L47.51 162.78L47.7 162.87L47.89 162.95L48.09 163.04L48.28 163.13L48.47 163.21L48.66 163.3L48.86 163.39L49.05 163.48L49.24 163.57L49.44 163.66L49.63 163.75L49.82 163.85L50.01 163.94L50.21 164.03L50.4 164.13L50.59 164.22L50.79 164.31L50.98 164.41L51.17 164.51L51.36 164.6L51.56 164.7L51.75 164.8L51.94 164.9L52.14 165L52.33 165.1L52.52 165.2L52.71 165.3L52.91 165.4L53.1 165.51L53.29 165.61L53.49 165.72L53.68 165.82L53.87 165.93L54.06 166.04L54.26 166.14L54.45 166.25L54.64 166.36L54.84 166.47L55.03 166.58L55.22 166.69L55.41 166.81L55.61 166.92L55.8 167.03L55.99 167.15L56.19 167.27L56.38 167.38L56.57 167.5L56.76 167.62L56.96 167.74L57.15 167.86L57.34 167.98L57.54 168.1L57.73 168.23L57.92 168.35L58.11 168.47L58.31 168.6L58.5 168.73L58.69 168.86L58.89 168.98L59.08 169.11L59.27 169.25L59.46 169.38L59.66 169.51L59.85 169.64L60.04 169.78L60.24 169.92L60.43 170.05L60.62 170.19L60.81 170.33L61.01 170.47L61.2 170.62L61.39 170.76L61.59 170.9L61.78 171.05L61.97 171.2L62.16 171.34L62.36 171.49L62.55 171.64L62.74 171.8L62.94 171.95L63.13 172.1L63.32 172.26L63.51 172.42L63.71 172.57L63.9 172.73L64.09 172.9L64.29 173.06L64.48 173.22L64.67 173.39L64.86 173.56L65.06 173.72L65.25 173.89L65.44 174.07L65.64 174.24L65.83 174.41L66.02 174.59L66.21 174.77L66.41 174.95L66.6 175.13L66.79 175.31L66.99 175.5L67.18 175.69L67.37 175.87L67.56 176.06L67.76 176.26L67.95 176.45L68.14 176.65L68.34 176.84L68.53 177.04L68.72 177.24L68.91 177.45L69.11 177.65L69.3 177.86L69.49 178.07L69.69 178.28L69.88 178.5L70.07 178.71L70.26 178.93L70.46 179.15L70.65 179.37L70.84 179.6L71.04 179.83L71.23 180.06L71.42 180.29L71.61 180.52L71.81 180.76L72 181L72.19 181.24L72.39 181.49L72.58 181.74L72.77 181.99L72.96 182.24L73.16 182.49L73.35 182.75L73.54 183.01L73.74 183.28L73.93 183.55L74.12 183.82L74.31 184.09L74.51 184.37L74.7 184.65L74.89 184.93L75.09 185.22L75.28 185.51L75.47 185.8L75.66 186.1L75.86 186.4L76.05 186.7L76.24 187.01L76.44 187.32L76.63 187.64L76.82 187.96L77.01 188.28L77.21 188.61L77.4 188.94L77.59 189.28L77.79 189.62L77.98 189.96L78.17 190.31L78.36 190.66L78.56 191.02L78.75 191.38L78.94 191.75L79.14 192.12L79.33 192.5L79.52 192.88L79.71 193.27L79.91 193.67L80.1 194.06L80.29 194.47L80.49 194.88L80.68 195.29L80.87 195.72L81.06 196.14L81.26 196.58L81.45 197.02L81.64 197.46L81.84 197.92L82.03 198.38L82.22 198.84L82.41 199.32L82.61 199.8L82.8 200.29L82.99 200.78L83.19 201.28L83.38 201.8L83.57 202.32L83.76 202.84L83.96 203.38L84.15 203.92L84.34 204.48L84.54 205.04L84.73 205.61L84.92 206.19L85.11 206.79L85.31 207.39L85.5 208L85.69 208.62L85.89 209.26L86.08 209.9L86.27 210.56L86.46 211.22L86.66 211.9L86.85 212.6L87.04 213.3L87.24 214.02L87.43 214.75L87.62 215.5L87.81 216.25L88.01 217.03L88.2 217.82L88.39 218.62L88.59 219.44L88.78 220.28L88.97 221.14L89.16 222.01L89.36 222.9L89.55 223.8L89.74 224.73L89.94 225.68L90.13 226.65L90.32 227.64L90.51 228.65L90.71 229.68L90.9 230.74L91.09 231.82L91.29 232.92L91.48 234.05L91.67 235.21L91.86 236.4L92.06 237.61L92.25 238.86L92.44 240.13L92.64 241.44L92.83 242.78L93.02 244.15L93.21 245.57L93.41 247.01L93.6 248.5L93.79 250.03L93.99 251.6L94.18 253.21L94.37 254.87L94.56 256.57L94.76 258.33L94.95 260.14L95.14 262"/><text x="112.5" y="254.8" class="lim-fig__letra lim-fig__letra--recta" text-anchor="start">x = 2</text><text x="106" y="288" class="lim-fig__texto" text-anchor="middle">Cerca de 2, crece sin fin:</text><text x="106" y="305" class="lim-fig__texto" text-anchor="middle">no se acerca a un número.</text></svg></figure>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Sin límite</span><p>En
+          <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> <span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 2</span></span></span>, arriba sale 5 y abajo 0. Con x = 2.1, abajo queda
+          0.1 y la fracción vale 51; con 2.01, 501; con 1.99, −499. Cerca de 2 se dispara, hacia arriba por un lado y hacia
+          abajo por el otro: no se acerca a ningún número.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasInfinito" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasInfinito">
+        <span class="lesson-section__kicker">Reglas</span> Al infinito
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Mientras más crece x, más se acerca 1/x a 0.</p>
+      <div class="tele-formulas">
+        <p><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con x = 1,000 da 0.001.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura><span class="expresion lim-griega">x → ∞</span> se lee «x tiende a infinito»: x crece
+      sin fin. Infinito no es un número; no se sustituye. Lo que se mira es a qué se acerca la función.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Uno entre x</span><p>Con x = 10, 1/x vale 0.1; con 100, 0.01; con 1,000, 0.001.
+        Se acerca a 0 sin llegar: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> = 0</span>. Pasa igual con un número
+        cualquiera entre x, o entre x<sup>2</sup>: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">5</span><span class="fr__d">x<sup>2</sup></span></span> = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Divide</span><p>En un cociente de polinomios, divide arriba y abajo entre la x
+        de mayor potencia. En <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span></span>, entre
+        x<sup>2</sup>: <span class="expresion"><span class="fr"><span class="fr__n">6 − 1/x</span><span class="fr__d">2 + 5/x<sup>2</sup></span></span></span>. Al infinito, 1/x y
+        5/x<sup>2</sup> se van a 0, y queda <span class="expresion"><span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3</span>.</p></li>
+      <li><span class="worked-steps__label">Los grados</span><p>O compara los grados. Si son iguales, el límite es el
+        cociente de los coeficientes principales, los de la x de mayor potencia: en la de arriba, <span class="expresion">6/2 = 3</span>. Si el de arriba
+        es menor, es 0: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">4x + 1</span><span class="fr__d">x<sup>2</sup> − 3</span></span> = 0</span>. Si el de arriba es
+        mayor, no existe, porque crece sin fin: como <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> + 1</span><span class="fr__d">x − 5</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">La asíntota</span><p>La recta a la que se acerca una función cuando x crece sin
+        fin es su <strong>asíntota</strong>. En la escena, y = 2: los grados son iguales y
+        <span class="expresion"><span class="fr"><span class="fr__n">2</span><span class="fr__d">1</span></span> = 2</span>. Ya las habías visto sin este nombre: la de
+        <a href="./funciones-exponenciales.html">Funciones exponenciales</a>, que se pega al eje x, y las dos de
+        <a href="./hiperbola.html">La hipérbola</a>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Divide entre x<sup>2</sup>:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Arriba y abajo</p>
+            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span></p>
+            <p>= <span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">6 − 1/x</span><span class="fr__d">2 + 5/x<sup>2</sup></span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Se van a 0</p>
+            <p>= <span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Compara los grados:</p>
+        <div class="tele-formulas lim-formulas-tres">
+          <p><span class="tele-formulas__rotulo">Iguales</span><span><span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span></span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3</span></p>
+          <p><span class="tele-formulas__rotulo">Arriba menor</span><span><span class="fr"><span class="fr__n">4x + 1</span><span class="fr__d">x<sup>2</sup> − 3</span></span></span><span class="tele-formulas__flecha">→</span><span>0</span></p>
+          <p><span class="tele-formulas__rotulo">Arriba mayor</span><span><span class="fr"><span class="fr__n">x<sup>2</sup> + 1</span><span class="fr__d">x − 5</span></span></span><span class="tele-formulas__flecha">→</span><span>no existe</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La recta a la que se acerca la función al infinito es su asíntota.</p>
+        <p class="tele-idea__apoyo">En la escena, y = 2. Ya las viste en las exponenciales y en la hipérbola.</p>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> en el átomo de hidrógeno, la energía de los
+      niveles se acerca a 0 conforme el nivel crece, sin pasarlo nunca: ése es su límite. Lo ves en
+      <a href="../fisica/atomo-radiactividad.html">El átomo y la radiactividad</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física: la energía de los niveles del átomo de hidrógeno se acerca a 0 conforme el
+          nivel crece, sin pasarlo.</p>
+        <p class="tele-idea__apoyo">Ése es su límite.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoLim" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoLim">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con f(x) = x + 1 si x ≠ 2, y f(2) = 5:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> f(x) = 5</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> f(x) = 3</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">No es lo que vale</span><p>El límite es a lo que se acerca la función, no lo
+        que vale en el punto. Si <span class="expresion">f(x) = x + 1</span> para x ≠ 2, pero f(2) = 5, el límite cuando x
+        tiende a 2 es <span class="expresion">2 + 1 = 3</span>, no 5.</p></li>
+      <li><span class="worked-steps__label">0/0 no es la respuesta</span><p>0/0 no es 0, ni 1, ni «no existe»: es
+        indeterminado. En <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 3</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></span> sale 0/0 y el límite es
+        6.</p></li>
+      <li><span class="worked-steps__label">Factores, no términos</span><p>Se cancelan factores, no términos. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span></span> no se tacha la x de abajo con una de x<sup>2</sup>:
+        eso daría <span class="expresion"><span class="fr"><span class="fr__n">x − 9</span><span class="fr__d">−3</span></span></span>, que en 3 vale 2. Primero se factoriza,
+        <span class="expresion"><span class="fr"><span class="fr__n">(x + 3)(x − 3)</span><span class="fr__d">x − 3</span></span></span>, y se cancela el factor completo.</p></li>
+      <li><span class="worked-steps__label">El conjugado</span><p>El conjugado cambia sólo el signo de en medio: el de
+        √x − 2 es √x + 2, no −√x − 2 ni −√x + 2.</p></li>
+      <li><span class="worked-steps__label">Un número entre 0</span><p>Un número entre 0 no es 0. En
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 2</span></span> <span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 2</span></span></span> sale 5/0: el límite no existe.</p></li>
+      <li><span class="worked-steps__label">El mismo grado</span><p>Al infinito, con el mismo grado arriba y abajo, el
+        límite no es 1: es el cociente de los coeficientes principales. En
+        <span class="expresion"><span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span></span>, es 6/2 = 3.</p></li>
+      <li><span class="worked-steps__label">El grado, no los términos</span><p>Lo que cuenta es el grado, no cuántos
+        términos hay. En <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> + 3x + 2</span><span class="fr__d">2x<sup>3</sup></span></span></span>, arriba hay tres
+        términos y abajo uno, pero el grado de abajo es mayor: el límite al infinito es 0.</p></li>
+      <li><span class="worked-steps__label">Una constante</span><p>El límite de una constante es la constante, sin importar
+        a qué tienda x: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> 8 = 8</span>, no 5 ni 40.</p></li>
+      <li><span class="worked-steps__label">Los laterales</span><p>Si los laterales no coinciden, el límite no existe. En el
+        salto, por la izquierda 4 y por la derecha 1: no es 4, ni 1, ni su promedio.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">0/0 no es 0, ni 1, ni «no existe»: es indeterminado.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span> = 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span>: factoriza</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se cancelan factores, no términos:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span> = <span class="fr"><span class="fr__n">x − 9</span><span class="fr__d">−3</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">(x + 3)(x − 3)</span><span class="fr__d">x − 3</span></span> = x + 3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El conjugado de √x − 2 cambia sólo el signo de en medio:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−√x − 2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">√x + 2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un número entre 0 no es 0:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">5</span><span class="fr__d">0</span></span> = 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">5</span><span class="fr__d">0</span></span>: no existe</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con el mismo grado, el límite no es 1:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span> → 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">6x<sup>2</sup> − x</span><span class="fr__d">2x<sup>2</sup> + 5</span></span> → <span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span> = 3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cuenta el grado, no cuántos términos hay:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">x<sup>2</sup> + 3x + 2</span><span class="fr__d">2x<sup>3</sup></span></span> → no existe</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">x<sup>2</sup> + 3x + 2</span><span class="fr__d">2x<sup>3</sup></span></span> → 0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El límite de una constante es la constante:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> 8 = 5</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> 8 = 8</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por la izquierda 4 y por la derecha 1:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el límite es 4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">el límite no existe</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosLim" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosLim">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: sustituye primero; si sale 0/0, factoriza y cancela.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> <span class="fr"><span class="fr__n">x<sup>2</sup> − 3x − 10</span><span class="fr__d">x<sup>2</sup> − 25</span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → 5</span></span> <span class="fr"><span class="fr__n">x + 2</span><span class="fr__d">x + 5</span></span> = <span class="fr"><span class="fr__n">7</span><span class="fr__d">10</span></span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Sustituye</span><p>Arriba,
+            <span class="expresion">25 − 15 − 10 = 0</span>; abajo, <span class="expresion">25 − 25 = 0</span>. Sale 0/0:
+            falta trabajo.</p></li>
+          <li><span class="worked-steps__label">Factoriza</span><p>Arriba, dos números que multiplicados den −10 y sumados
+            −3: −5 y 2. Así que <span class="expresion">x<sup>2</sup> − 3x − 10 = (x − 5)(x + 2)</span>. Abajo, una
+            diferencia de cuadrados: <span class="expresion">x<sup>2</sup> − 25 = (x − 5)(x + 5)</span>.</p></li>
+          <li><span class="worked-steps__label">Cancela</span><p>El factor que daba 0 es x − 5:
+            <span class="expresion"><span class="fr"><span class="fr__n">(x − 5)(x + 2)</span><span class="fr__d">(x − 5)(x + 5)</span></span> = <span class="fr"><span class="fr__n">x + 2</span><span class="fr__d">x + 5</span></span></span>. Se vale, porque x se
+            acerca a 5 sin ser 5.</p></li>
+          <li><span class="worked-steps__label">Sustituye otra vez</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">5 + 2</span><span class="fr__d">5 + 5</span></span> = <span class="fr"><span class="fr__n">7</span><span class="fr__d">10</span></span></span>. Comprueba: con x = 4.99, la fracción de
+            arriba da ≈ 0.6997, y con 5.01, ≈ 0.7003; las dos se acercan a 0.7.
+            <strong>El límite es 7/10.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>Mandar a hacer x playeras cuesta
+          1,500 + 50x pesos: 1,500 del diseño y 50 por cada una. ¿Cuánto sale cada playera si haces 100? ¿A qué se acerca
+          lo que sale cada una si haces muchísimas?</span><span data-solo-proyeccion>x playeras cuestan 1,500 + 50x pesos.
+          ¿Cuánto sale cada una con 100? ¿Y con muchísimas?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Con 100: 65 pesos cada una</p>
+          <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">1,500 + 50x</span><span class="fr__d">x</span></span> = 50 pesos</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Cada una</span><p>Lo que sale cada playera es el costo entre cuántas son:
+            <span class="expresion">C(x) = <span class="fr"><span class="fr__n">1,500 + 50x</span><span class="fr__d">x</span></span></span>. Con 100,
+            <span class="expresion"><span class="fr"><span class="fr__n">1,500 + 5,000</span><span class="fr__d">100</span></span> = <span class="fr"><span class="fr__n">6,500</span><span class="fr__d">100</span></span> = 65</span> pesos.</p></li>
+          <li><span class="worked-steps__label">Divide</span><p>Entre x:
+            <span class="expresion"><span class="fr"><span class="fr__n">1,500</span><span class="fr__d">x</span></span> + 50</span>. Con 1,000 playeras, <span class="expresion">1.5 + 50 = 51.5</span>; con 10,000,
+            <span class="expresion">0.15 + 50 = 50.15</span>.</p></li>
+          <li><span class="worked-steps__label">Al infinito</span><p>1,500/x se va a 0, así que
+            <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → ∞</span></span> <span class="fr"><span class="fr__n">1,500 + 50x</span><span class="fr__d">x</span></span> = 50</span>. Por los grados sale lo mismo: los dos son de
+            grado 1 y <span class="expresion"><span class="fr"><span class="fr__n">50</span><span class="fr__d">1</span></span> = 50</span>.</p></li>
+          <li><span class="worked-steps__label">Qué quiere decir</span><p>Con muchísimas playeras, el diseño casi no pesa:
+            cada una sale en casi 50 pesos, y nunca en menos. <strong>Con 100, 65 pesos cada una; con muchísimas, se acerca
+            a 50.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["lim-sustituir", "lim-indeterminados", "lim-infinito", "lim-formal"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>limites.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h4m4 0h5m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m1 0h3m4 0h1m3 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m6 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h2m3 0h4m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m5 0h1m3 0h2m1 0h1m1 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m1 0h1m4 0h1m6 0h1M4 12.5h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m4 0h1m2 0h1m1 0h2M6 13.5h4m1 0h2m7 0h8m2 0h2m1 0h2m1 0h1M5 14.5h1m3 0h2m2 0h2m1 0h2m2 0h3m1 0h1m1 0h8m2 0h1M4 15.5h1m1 0h4m1 0h2m1 0h4m4 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M5 16.5h1m4 0h1m1 0h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2M5 17.5h3m1 0h1m6 0h5m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2M7 18.5h1m1 0h3m2 0h1m1 0h2m2 0h7m3 0h1m1 0h3M5 19.5h4m4 0h1m3 0h1m2 0h1m1 0h1m1 0h2m3 0h3m1 0h2M4 20.5h3m3 0h1m1 0h1m2 0h2m2 0h1m2 0h4m1 0h1m1 0h2m1 0h3M6 21.5h4m1 0h1m5 0h3m1 0h1m2 0h1m1 0h5m1 0h2m1 0h2M7 22.5h1m2 0h4m1 0h2m1 0h2m2 0h1m2 0h1m2 0h2m1 0h2m1 0h2M4 23.5h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h3m3 0h3m1 0h1m1 0h1m2 0h2M4 24.5h1m1 0h1m1 0h4m2 0h2m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h3m1 0h2m1 0h2m1 0h1m6 0h1m1 0h1m2 0h2m2 0h1m2 0h1m2 0h1M6 26.5h1m2 0h2m1 0h2m1 0h1m4 0h2m3 0h3m1 0h2m3 0h3M5 27.5h1m1 0h2m2 0h1m1 0h1m3 0h4m1 0h2m2 0h1m3 0h4m1 0h2M4 28.5h1m1 0h2m2 0h1m1 0h1m3 0h6m2 0h1m1 0h1m1 0h6m1 0h2M12 29.5h3m2 0h1m1 0h3m1 0h1m3 0h2m3 0h2M4 30.5h7m1 0h1m1 0h3m5 0h7m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h5m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m3 0h3m1 0h3m1 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h3m2 0h1m1 0h3m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaLim">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaLim">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:limites" data-modos='[
+      {"id":"sustituir","nombre":"Sustituir","generadores":["lim-sustituir"]},
+      {"id":"indeterminados","nombre":"Indeterminados","generadores":["lim-indeterminados"]},
+      {"id":"infinito","nombre":"Al infinito","generadores":["lim-infinito"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["lim-sustituir","lim-indeterminados","lim-infinito","lim-formal"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-limites.pdf?v=20261209" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/atomo-radiactividad.html">En física: el átomo y la radiactividad →</a>
+  </nav>
+</footer>
+</body>
+</html>

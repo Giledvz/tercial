@@ -1,0 +1,226 @@
+/* El átomo y la radiactividad · estilos propios de la lección: las dos escenas (los niveles del hidrógeno con
+   sus fotones y la curva de la vida media), el espectro del hidrógeno, la notación de un núcleo (A arriba y Z
+   abajo, antes del símbolo), la tabla de las tres radiaciones y su letra en la tele. El molde vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. Un solo acento: el electrón con sus saltos y la curva de la vida media con sus marcas. Los únicos
+   otros colores son los de la luz, porque dicen cuál es: el fotón rojo y las cuatro líneas del espectro. El
+   fotón ultravioleta, que no se ve, va en gris. */
+
+.escena-ar,
+.ar-espectro {
+  --ar-gris: var(--color-text-meta);
+  /* Las líneas visibles del hidrógeno, del color de su luz: 656, 486, 434 y 410 nm. */
+  --ar-l656: #c8281e;
+  --ar-l486: #138a9c;
+  --ar-l434: #3d43c9;
+  --ar-l410: #7b34b8;
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .escena-ar,
+[data-theme="dark"] .ar-espectro {
+  --ar-l656: #ff6a5c;
+  --ar-l486: #4fd0e2;
+  --ar-l434: #8c90ff;
+  --ar-l410: #c08bff;
+}
+
+/* ---------- Los niveles ---------- */
+.ar-nivel {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ar-nivel--alto { stroke: var(--ar-gris); stroke-width: 1; }
+
+/* La energía 0: arriba de ella, el electrón ya está libre. */
+.ar-cero {
+  fill: none;
+  stroke: var(--ar-gris);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.ar-electron { fill: var(--color-accent); stroke: none; }
+
+.ar-salto {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.ar-salto__punta { fill: var(--color-accent); stroke: none; }
+
+/* El fotón: el rojo, de su color; el ultravioleta, gris, porque no se ve. */
+.ar-foton {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ar-foton--rojo { stroke: var(--ar-l656); }
+.ar-foton--uv { stroke: var(--ar-gris); stroke-width: 1.2; }
+.ar-foton__punta { stroke: none; }
+.ar-foton__punta--rojo { fill: var(--ar-l656); }
+.ar-foton__punta--uv { fill: var(--ar-gris); }
+
+/* La barra de 1 eV: dice a qué escala va el dibujo. */
+.ar-barra {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+/* ---------- La vida media ---------- */
+.ar-eje {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+.ar-guia {
+  fill: none;
+  stroke: var(--ar-gris);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.ar-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ar-marca { fill: var(--color-accent); stroke: none; }
+
+/* ---------- El espectro del hidrógeno ---------- */
+.ar-espectro__fondo {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.ar-espectro__linea { fill: none; stroke-width: 3; }
+.ar-espectro__linea--656 { stroke: var(--ar-l656); }
+.ar-espectro__linea--486 { stroke: var(--ar-l486); }
+.ar-espectro__linea--434 { stroke: var(--ar-l434); }
+.ar-espectro__linea--410 { stroke: var(--ar-l410); }
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.ar-rotulo {
+  fill: var(--ar-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.ar-valor {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .ar-rotulo { font-size: 13px; }
+  .ar-valor { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-ar[data-quieta] * { transition: none !important; }
+
+/* ---------- Un núcleo: ¹⁴₆C, con A arriba y Z abajo, alineados a la derecha, antes del símbolo ---------- */
+/* El núcleo va en línea con el texto: el símbolo, en la línea base; la columna de A y Z sube hasta que A
+   queda donde iría un exponente (0.38 em) y Z, donde iría un subíndice. Así «+» y «→» no se mueven. */
+.ar-nuclido { white-space: nowrap; }
+
+.ar-nuclido__az {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-right: .08em;
+  font-size: .62em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  vertical-align: .6em;
+}
+
+/* ---------- La tabla de las tres radiaciones ---------- */
+.reference-table.ar-tabla { min-width: 0; }
+.ar-tabla thead th { letter-spacing: normal; text-transform: none; }
+
+.ar-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* En el celular la tabla se lee fila por fila (reference-table--apilada, sin encabezados): lo que la detiene
+   lleva su rótulo, porque «una hoja de papel» sola no dice qué es. */
+@media (max-width: 36rem) {
+  .ar-tabla td:last-child::before {
+    content: "La detiene: ";
+    color: var(--color-text-meta);
+  }
+}
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.ar-bloque { margin-top: var(--space-7); }
+.ar-paso { margin-top: var(--space-5); }
+.ar-paso .ar-espectro { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-ar {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+html[data-proyeccion] .es-proyectada .ar-espectro { max-height: calc(var(--u) * 14); }
+
+/* En la tele, los letreros de las escenas y del espectro, la frase que acompaña a las escenas, los planteos
+   de los ejemplos, las preguntas del reto, los núcleos y la tabla van con la letra de las cuentas: cifras y
+   griegas sin adornos. Ninguna escena mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .ar-rotulo,
+html[data-proyeccion] .es-proyectada .ar-valor,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .ar-nuclido,
+html[data-proyeccion] .es-proyectada .ar-tabla { font-family: var(--tele-cuenta); }
+
+/* La tabla de las tres radiaciones: que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ar-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .ar-tabla tbody th,
+html[data-proyeccion] .es-proyectada .ar-tabla td { font-size: calc(var(--u) * 2.5); }
+
+/* Las fórmulas van en dos columnas: el rótulo y lo que dice. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+
+/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
+   largas no se salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>El átomo y la radiactividad · Física · Tercial</title>
+<meta name="description" content="Los modelos del átomo, de Dalton a Bohr; el experimento de Rutherford; Z, A e isótopos; los niveles del hidrógeno y los espectros; la radiactividad alfa, beta y gamma; la vida media; la fisión, la fusión y E = mc². Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-atomo-radiactividad">
+<meta name="tercial:resource-title" content="El átomo y la radiactividad">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="atomo-radiactividad">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./atomo-radiactividad.css?v=20261209">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-atomo-radiactividad.js?v=20261209"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-atomo-radiactividad.js?v=20261209"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 21 · Física</p>
+    <h1 class="hero__title">El átomo y la <em>radiactividad</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Todo lo que tocas está hecho de átomos, y algunos núcleos se transforman
+      solos. Aquí ves cómo cambió la idea del átomo, el experimento de Rutherford, el modelo de Bohr y los espectros, la
+      radiactividad alfa, beta y gamma, la vida media, la fisión y la fusión, y para qué sirve todo eso.</span><span data-solo-proyeccion>Los modelos del átomo, Bohr y los espectros, la radiactividad alfa, beta y gamma, la vida media, la fisión y la fusión.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 9 del temario: física contemporánea</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/limites.html">En matemáticas: los límites</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaAR" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaAR">
+        <span class="lesson-section__kicker">Idea central</span> Un núcleo diminuto y electrones alrededor
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Todo está hecho de átomos: un núcleo diminuto con electrones alrededor.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">En el núcleo</span><span>protones y neutrones</span></p>
+        <p><span class="tele-formulas__rotulo">Alrededor</span><span>electrones</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si el átomo fuera un estadio, el núcleo sería una canica.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Casi todo <em>vacío</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Todo lo que tocas está hecho de <strong>átomos</strong>. Cada átomo tiene en el centro un <strong>núcleo</strong>,
+          con <strong>protones</strong> y <strong>neutrones</strong>, y alrededor, <strong>electrones</strong>. El núcleo es
+          decenas de miles de veces más chico que el átomo: si el átomo fuera del tamaño de un estadio, el núcleo sería como
+          una canica en el centro. Aun así, ahí está casi toda su masa.</p>
+        <p>Nadie ha visto un átomo a simple vista. Lo que sabemos salió de experimentos, y cada experimento nuevo cambió la
+          idea que se tenía del átomo. Esa historia es la primera parte de la lección.</p>
+        <p>La segunda es la del núcleo. Casi todos los núcleos que te rodean son estables, pero algunos no: se transforman
+          solos y sueltan radiación. Eso es la <strong>radiactividad</strong>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Algunos núcleos son inestables: se transforman solos y sueltan radiación.</p>
+        <p class="tele-idea__apoyo">Eso es la radiactividad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaAR" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaAR">
+        <span class="lesson-section__kicker">Observa</span> Los niveles y la vida media
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El electrón de un átomo de hidrógeno sólo puede estar en ciertos niveles de
+      energía. Aquí están los seis primeros, a escala: la altura mide la energía, y el 0 está arriba. El electrón está en
+      el nivel 3. Fíjate qué pasa cuando salta a uno más bajo. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-ar" data-escena-fisica="niveles" viewBox="0 0 480 300" role="img" aria-labelledby="nivelesTitulo">
+        <title id="nivelesTitulo">Los niveles de energía del hidrógeno, del 1 al 6, como rayas horizontales a escala: el
+          nivel 1, en −13.6 electronvolts, abajo; el 2, en −3.4; el 3, en −1.51, y los demás cada vez más juntos, cerca de 0,
+          que está arriba. El electrón salta del nivel 3 al 2 y sale un fotón de luz roja, de 1.89 electronvolts y 656
+          nanómetros. Luego salta del 2 al 1 y sale un fotón ultravioleta, de 10.2 electronvolts, que no se ve. Después el
+          dibujo se acerca a la parte de arriba: aparecen los niveles 7, 8, 9 y más, cada vez más juntos, cerca de 0, sin
+          pasarlo. En 0, el electrón queda libre.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Al bajar de nivel, el electrón suelta un fotón con la energía de la diferencia.</strong><span data-solo-lectura>
+        Del 3 al 2 son <span class="expresion">−1.51 − (−3.4) ≈ 1.89&nbsp;eV</span>: luz roja, de unos 656&nbsp;nm. Del 2 al 1 son
+        <span class="expresion">−3.4 − (−13.6) = 10.2&nbsp;eV</span>: ultravioleta, que no se ve. El electrón no se desliza de
+        un nivel a otro: salta. Al final, el dibujo se acerca a la parte de arriba y se ve que los niveles se amontonan
+        cerca de 0, sin pasarlo.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="ar-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, 80&nbsp;g de yodo-131, un núcleo radiactivo que se usa en medicina. Su
+        vida media es de 8&nbsp;días. La curva dice cuánto yodo-131 queda conforme pasan los días.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-ar" data-escena-fisica="vida" viewBox="0 0 480 300" role="img" aria-labelledby="vidaTitulo">
+          <title id="vidaTitulo">Una gráfica de la masa de yodo-131, en gramos, contra el tiempo, en días. La curva empieza en
+            80 gramos y baja: a los 8 días quedan 40 gramos; a los 16, 20; a los 24, 10, y a los 32, 5. Cada 8 días queda la
+            mitad. La curva baja cada vez más despacio y nunca toca el eje: a los 40 días quedan 2.5 gramos.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Cada 8&nbsp;días queda la mitad: 80, 40, 20, 10 y 5&nbsp;g. La curva baja cada vez más despacio y nunca llega a
+          0.</strong><span data-solo-lectura> Lo que falta no desaparece: esos núcleos de yodo-131 sueltan una beta y se
+          vuelven xenón-131, que es estable. Es la misma curva de las
+          <a href="../matematicas/funciones-exponenciales.html">funciones exponenciales</a>: se acerca al eje sin tocarlo.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasAtomo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasAtomo">
+        <span class="lesson-section__kicker">Reglas</span> El átomo y sus modelos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cada experimento cambió la idea del átomo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Dalton, 1808</span><span>esferas que no se parten</span></p>
+        <p><span class="tele-formulas__rotulo">Thomson, 1904</span><span>pastel con pasas</span></p>
+        <p><span class="tele-formulas__rotulo">Rutherford, 1911</span><span>un núcleo diminuto</span></p>
+        <p><span class="tele-formulas__rotulo">Bohr, 1913</span><span>niveles de energía</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Un <strong>modelo atómico</strong> es la idea que se tiene de cómo es el átomo por dentro.
+        Cada uno explicaba lo que se sabía en su tiempo, hasta que un experimento nuevo lo dejó corto.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Dalton</span><p>En 1808, John Dalton publicó su teoría: la materia está
+          hecha de átomos, esferas macizas que no se pueden partir, y los de un mismo elemento son iguales.</p></li>
+        <li><span class="worked-steps__label">Thomson</span><p>En 1897, J. J. Thomson descubrió el <strong>electrón</strong>,
+          con carga negativa: el átomo sí tiene partes. En 1904 lo imaginó como una esfera positiva con electrones
+          encajados, como un <strong>pastel con pasas</strong>.</p></li>
+        <li><span class="worked-steps__label">Rutherford</span><p>Entre 1909 y 1911, Ernest Rutherford y sus ayudantes
+          lanzaron partículas alfa contra una lámina de oro muy delgada. Concluyó que el átomo tiene un
+          <strong>núcleo</strong> diminuto, positivo y con casi toda la masa, y que lo demás es casi vacío.</p></li>
+        <li><span class="worked-steps__label">Bohr</span><p>En 1913, Niels Bohr propuso que los electrones sólo pueden
+          estar en ciertos <strong>niveles de energía</strong>. Es el modelo de la escena.</p></li>
+      </ol>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La lámina de oro.</strong> Si el átomo fuera un pastel con pasas,
+        las partículas alfa, que son positivas y pesadas, atravesarían la lámina casi sin desviarse. Casi todas pasaron
+        derecho, sí, pero unas pocas se desviaron mucho y algunas hasta rebotaron hacia atrás. Sólo un núcleo pequeñísimo,
+        positivo y pesado podía empujarlas así: se repelen, como las cargas del mismo signo de
+        <a href="./ley-coulomb.html">Carga eléctrica y ley de Coulomb</a>. La alfa que el núcleo desvía no se mueve en línea
+        recta: sigue una rama de hipérbola, la curva de <a href="../matematicas/hiperbola.html">La hipérbola</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En la lámina de oro, casi todas las alfa pasaron derecho; unas pocas rebotaron.</p>
+        <p class="tele-idea__apoyo">La que el núcleo desvía sigue una rama de hipérbola.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las partes del átomo.</strong> En el núcleo están los
+        <strong>protones</strong>, con carga positiva, y los <strong>neutrones</strong>, sin carga. Alrededor están los
+        <strong>electrones</strong>, con carga negativa, unas 1,836 veces más ligeros que un protón. Los protones y los
+        electrones se atraen, como viste en <a href="./ley-coulomb.html">Carga eléctrica y ley de Coulomb</a>: eso mantiene
+        a los electrones cerca del núcleo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Protones y neutrones en el núcleo; electrones alrededor.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Protón</span><span>carga +</span></p>
+          <p><span class="tele-formulas__rotulo">Neutrón</span><span>sin carga</span></p>
+          <p><span class="tele-formulas__rotulo">Electrón</span><span>carga −, 1,836 veces más ligero</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Z y A.</strong> El <strong>número atómico</strong>, Z, cuenta los
+        protones y dice qué elemento es: todo átomo con 6 protones es carbono. El <strong>número de masa</strong>, A, cuenta
+        los protones y los neutrones juntos. Así, los neutrones son <span class="expresion">A − Z</span>. Un átomo
+        <strong>neutro</strong> tiene tantos electrones como protones. Un núcleo se escribe con A arriba y Z abajo, antes del
+        símbolo: <span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span> es el carbono-14, con 6 protones y <span class="expresion">14 − 6 = 8</span> neutrones.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Dos números describen cada núcleo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Número atómico</span><span>Z = protones</span></p>
+          <p><span class="tele-formulas__rotulo">Número de masa</span><span>A = protones + neutrones</span></p>
+          <p><span class="tele-formulas__rotulo">Neutrones</span><span>A − Z</span></p>
+          <p><span class="tele-formulas__rotulo">Átomo neutro</span><span>electrones = protones</span></p>
+        </div>
+        <p class="tele-idea__apoyo"><span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span>: <span class="expresion">14 − 6 = 8</span> neutrones.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Isótopos.</strong> Los átomos de un mismo elemento siempre tienen
+        los mismos protones, pero no siempre los mismos neutrones. Los que tienen distinto número de neutrones son
+        <strong>isótopos</strong>: el carbono-12, <span class="ar-nuclido"><span class="ar-nuclido__az"><span>12</span><span>6</span></span>C</span>, tiene 6 neutrones, y el carbono-14, <span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span>, tiene 8.
+        Los dos son carbono. El número del nombre es A.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los isótopos son el mismo elemento con distinto número de neutrones.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Carbono-12</span><span>6 protones, 6 neutrones</span></p>
+          <p><span class="tele-formulas__rotulo">Carbono-14</span><span>6 protones, 8 neutrones</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasBohr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasBohr">
+        <span class="lesson-section__kicker">Reglas</span> Bohr y los espectros
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El electrón sólo puede estar en ciertos niveles, y ahí no pierde energía.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Baja</span><span>emite un fotón</span></p>
+        <p><span class="tele-formulas__rotulo">Sube</span><span>absorbe un fotón</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El fotón lleva justo la diferencia de energía.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Bohr explicó el átomo de hidrógeno con cuatro ideas, sus <strong>postulados</strong>:</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Niveles</span><p>El electrón sólo puede estar en ciertos niveles de energía,
+          que se numeran <span class="expresion">n = 1, 2, 3…</span> El 1 es el de menos energía.</p></li>
+        <li><span class="worked-steps__label">Sin pérdida</span><p>En un nivel, el electrón no pierde energía: son
+          <strong>estados estacionarios</strong>.</p></li>
+        <li><span class="worked-steps__label">Baja y emite</span><p>Cuando salta a un nivel más bajo, suelta un
+          <strong>fotón</strong> con la energía de la diferencia entre los dos niveles.</p></li>
+        <li><span class="worked-steps__label">Sube y absorbe</span><p>Para subir, absorbe un fotón que traiga exactamente
+          esa diferencia. Si trae otra energía, no lo absorbe.</p></li>
+      </ol>
+      <p class="section-intro">Un <strong>fotón</strong> es un paquetito de energía de luz. Como viste en
+        <a href="./luz.html">La luz</a>, la luz se porta como onda y también como partícula: esos paquetitos son los fotones.
+        Entre más energía lleva un fotón, más corta es su longitud de onda.</p>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los espectros.</strong> Si separas con un prisma la luz de un gas
+        caliente, no sale un arcoíris completo: salen unas cuantas líneas de colores. Son los fotones de los saltos entre
+        sus niveles. Cada elemento tiene sus propios niveles, así que tiene sus propias líneas: son su
+        <strong>huella digital</strong>. Así se sabe de qué están hechas las estrellas, sin ir hasta ellas: es la
+        <strong>espectroscopía</strong>. En el hidrógeno, los saltos que llegan al nivel 2 dan las líneas que se ven: roja
+        (656&nbsp;nm), azul verdosa (486&nbsp;nm), azul violeta (434&nbsp;nm) y violeta (410&nbsp;nm). Los que llegan al 1 son
+        ultravioleta, y los que llegan al 3 o al 4, infrarrojos: ésos no se ven.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada elemento tiene sus propias líneas: son su huella digital.</p>
+      </div>
+      <figure class="leccion-figura">
+        <svg class="ar-espectro" viewBox="0 0 480 76" role="img" aria-labelledby="espectroTitulo">
+          <title id="espectroTitulo">Las cuatro líneas visibles del hidrógeno sobre una regla de longitudes de onda de 400 a
+            750 nanómetros: violeta en 410, azul violeta en 434, azul verdosa en 486 y roja en 656.</title>
+          <path class="ar-espectro__fondo" d="M20,50H460M20,46V54M145.7,46V54M271.4,46V54M397.1,46V54"/>
+          <path class="ar-espectro__linea ar-espectro__linea--410" d="M32.8,8V50"/>
+          <path class="ar-espectro__linea ar-espectro__linea--434" d="M62.7,8V50"/>
+          <path class="ar-espectro__linea ar-espectro__linea--486" d="M128.1,8V50"/>
+          <path class="ar-espectro__linea ar-espectro__linea--656" d="M342.6,8V50"/>
+          <text class="ar-rotulo" x="20" y="70" text-anchor="middle">400</text>
+          <text class="ar-rotulo" x="145.7" y="70" text-anchor="middle">500</text>
+          <text class="ar-rotulo" x="271.4" y="70" text-anchor="middle">600</text>
+          <text class="ar-rotulo" x="397.1" y="70" text-anchor="middle">700</text>
+          <text class="ar-rotulo" x="460" y="70" text-anchor="end">nm</text>
+        </svg>
+      </figure>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__apoyo">Así se sabe de qué están hechas las estrellas.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La energía de cada nivel.</strong> En el hidrógeno,
+        <span class="expresion">E<sub>n</sub> = −<span class="fr"><span class="fr__n">13.6&nbsp;eV</span><span class="fr__d">n²</span></span></span>. El <strong>electronvolt</strong>, eV, es una unidad de
+        energía muy chica: <span class="expresion">1&nbsp;eV ≈ 1.6 × 10<sup>−19</sup>&nbsp;J</span>. Con la fórmula sale la
+        tabla: −13.6&nbsp;eV en el nivel 1, −3.4 en el 2, ≈ −1.51 en el 3 y −0.85 en el 4. Las energías son negativas porque
+        el electrón está amarrado al núcleo: hay que darle energía para soltarlo. Y el fotón de un salto lleva la diferencia:
+        del 3 al 2, <span class="expresion">−1.51 − (−3.4) ≈ 1.89&nbsp;eV</span>, luz roja; del 2 al 1,
+        <span class="expresion">−3.4 − (−13.6) = 10.2&nbsp;eV</span>, ultravioleta.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los niveles del hidrógeno:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La fórmula</p>
+            <p>E<sub>n</sub> = −<span class="fr"><span class="fr__n">13.6&nbsp;eV</span><span class="fr__d">n²</span></span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Los niveles</p>
+            <p>E<sub>1</sub> = −13.6&nbsp;eV</p>
+            <p>E<sub>2</sub> = −3.4&nbsp;eV</p>
+            <p>E<sub>3</sub> ≈ −1.51&nbsp;eV</p>
+            <p>E<sub>4</sub> = −0.85&nbsp;eV</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Negativa: el electrón está amarrado.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El fotón lleva la diferencia.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Del 3 al 2</p>
+            <p>E = −1.51 − (−3.4)</p>
+            <p>E ≈ 1.89&nbsp;eV</p>
+            <p>luz roja</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Del 2 al 1</p>
+            <p>E = −3.4 − (−13.6)</p>
+            <p>E = 10.2&nbsp;eV</p>
+            <p>ultravioleta</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Cerca de 0.</strong> Conforme n crece, los niveles se acercan a 0:
+        −13.6, −3.4, ≈ −1.51, −0.85, ≈ −0.54… pero ninguno llega a 0 ni lo pasa. Ése es su <strong>límite</strong>, la idea
+        que ves esta semana en <a href="../matematicas/limites.html">Los límites</a>, en matemáticas. En 0, el electrón ya no
+        está amarrado: queda libre y el átomo se <strong>ionizó</strong>. Desde el nivel 1, hacen falta 13.6&nbsp;eV.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Conforme n crece, los niveles se acercan a 0 sin pasarlo: ése es su límite.</p>
+        <p class="tele-idea__apoyo">En 0, el electrón queda libre: el átomo se ionizó.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasNucleo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasNucleo">
+        <span class="lesson-section__kicker">Reglas</span> Los núcleos que se transforman
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Algunos núcleos se transforman solos y sueltan radiación.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Becquerel, 1896</span><span>la descubre con uranio</span></p>
+        <p><span class="tele-formulas__rotulo">Los Curie, 1898</span><span>el polonio y el radio</span></p>
+        <p><span class="tele-formulas__rotulo">Marie Curie</span><span>Nobel de Física y de Química</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">En 1896, Henri Becquerel guardó unas sales de uranio junto a unas placas fotográficas
+        envueltas, a oscuras. Las placas salieron veladas: el uranio soltaba algo que atravesaba el papel. En 1898, Marie y
+        Pierre Curie descubrieron dos elementos que lo hacían con mucha más fuerza, el <strong>polonio</strong> y el
+        <strong>radio</strong>, y Marie Curie le puso nombre: <strong>radiactividad</strong>. Recibió dos premios Nobel: el de
+        Física en 1903, con Pierre Curie y Becquerel, y el de Química en 1911.</p>
+      <p class="section-intro">Un núcleo radiactivo se transforma solo y suelta una de tres radiaciones:</p>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Hay tres radiaciones.</p>
+      </div>
+      <div class="reference-table-wrap" role="region" aria-label="Las tres radiaciones" tabindex="0">
+        <table class="reference-table reference-table--apilada ar-tabla">
+          <caption class="visually-hidden">Qué es cada radiación, cómo cambian Z y A del núcleo que la suelta y qué la detiene</caption>
+          <thead>
+            <tr><th scope="col">Radiación</th><th scope="col" data-solo-lectura>Qué es</th><th scope="col">Z y A</th><th scope="col">La detiene</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Alfa (α)</th><td data-solo-lectura>un núcleo de helio: 2 protones y 2 neutrones</td><td><span class="expresion">Z − 2</span>, <span class="expresion">A − 4</span></td><td>una hoja de papel</td></tr>
+            <tr><th scope="row">Beta (β)</th><td data-solo-lectura>un electrón: un neutrón se vuelve protón</td><td><span class="expresion">Z + 1</span>, A igual</td><td>unos milímetros de aluminio</td></tr>
+            <tr><th scope="row">Gamma (γ)</th><td data-solo-lectura>una onda electromagnética, como la luz, pero de muchísima energía</td><td>Z y A iguales</td><td>plomo grueso o concreto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Beta es beta menos.</strong> En esta lección, «beta» es la que
+        suelta un electrón: dentro del núcleo, un neutrón se vuelve protón. Hay otra, la beta más, que aquí no se ve. La
+        gamma es de la misma familia que la luz de <a href="./luz.html">La luz</a>, en el extremo del espectro de más
+        energía: el núcleo sólo suelta energía de más.</p>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Arriba y abajo cuadran.</strong> El uranio-238,
+        <span class="ar-nuclido"><span class="ar-nuclido__az"><span>238</span><span>92</span></span>U</span>, suelta una alfa, <span class="ar-nuclido"><span class="ar-nuclido__az"><span>4</span><span>2</span></span>He</span>: queda <span class="expresion">Z = 92 − 2 = 90</span>, el torio, con
+        <span class="expresion">A = 238 − 4 = 234</span>: <span class="ar-nuclido"><span class="ar-nuclido__az"><span>238</span><span>92</span></span>U</span> → <span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>90</span></span>Th</span> + <span class="ar-nuclido"><span class="ar-nuclido__az"><span>4</span><span>2</span></span>He</span>. El torio-234
+        suelta una beta, <span class="ar-nuclido"><span class="ar-nuclido__az"><span>0</span><span>−1</span></span>e</span>: queda <span class="expresion">Z = 90 + 1 = 91</span>, el protactinio, con el mismo A:
+        <span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>90</span></span>Th</span> → <span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>91</span></span>Pa</span> + <span class="ar-nuclido"><span class="ar-nuclido__az"><span>0</span><span>−1</span></span>e</span>. En cada ecuación, los números de arriba suman lo mismo de los dos
+        lados, y los de abajo también.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Arriba y abajo, todo cuadra.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Alfa</p>
+            <p><span class="ar-nuclido"><span class="ar-nuclido__az"><span>238</span><span>92</span></span>U</span> → <span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>90</span></span>Th</span> + <span class="ar-nuclido"><span class="ar-nuclido__az"><span>4</span><span>2</span></span>He</span></p>
+            <p>Z = 92 − 2 = 90</p>
+            <p>A = 238 − 4 = 234</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Beta</p>
+            <p><span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>90</span></span>Th</span> → <span class="ar-nuclido"><span class="ar-nuclido__az"><span>234</span><span>91</span></span>Pa</span> + <span class="ar-nuclido"><span class="ar-nuclido__az"><span>0</span><span>−1</span></span>e</span></p>
+            <p>Z = 90 + 1 = 91</p>
+            <p>A = 234</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La vida media.</strong> Nadie puede saber cuándo se va a
+        transformar un núcleo en particular: es azar. Pero con muchísimos núcleos, el tiempo en que se transforma la mitad
+        siempre es el mismo: es la <strong>vida media</strong>. También se le llama periodo de semidesintegración. En cada
+        vida media queda la mitad de lo que había: 80&nbsp;g → 40 → 20 → 10. Tras n vidas medias queda
+        <span class="expresion">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>n</sup></span> de la muestra: la curva de las
+        <a href="../matematicas/funciones-exponenciales.html">funciones exponenciales</a>, que se acerca a 0 sin llegar.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada vida media, la mitad de los núcleos se transforma.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Una vida media</span><span>queda la mitad</span></p>
+          <p><span class="tele-formulas__rotulo">Dos</span><span>la cuarta parte</span></p>
+        </div>
+        <p class="tele-idea__apoyo">80 → 40 → 20 → 10&nbsp;g. Nunca llega a 0.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Cada núcleo tiene la suya.</strong> La del yodo-131 es de
+        8&nbsp;días; la del radón-222, de unos 3.8&nbsp;días; la del carbono-14, de 5,730&nbsp;años, y la del uranio-238, de unos
+        4,500 millones de años, casi la edad de la Tierra.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada núcleo tiene la suya.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Yodo-131</span><span>8&nbsp;días</span></p>
+          <p><span class="tele-formulas__rotulo">Carbono-14</span><span>5,730&nbsp;años</span></p>
+          <p><span class="tele-formulas__rotulo">Uranio-238</span><span>unos 4,500 millones de años</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Cómo se detecta.</strong> La radiación no se ve, pero se
+        detecta. El <strong>contador Geiger</strong> hace clic con cada partícula que le llega. En una <strong>cámara de
+        niebla</strong>, cada partícula deja una estela, como la de un avión en el cielo. El <strong>dosímetro</strong>, que
+        llevan puesto quienes trabajan con radiación, mide cuánta recibieron. Y una <strong>placa fotográfica</strong> se
+        vela, como las de Becquerel.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La radiación no se ve, pero se detecta.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Contador Geiger</span><span>hace clic</span></p>
+          <p><span class="tele-formulas__rotulo">Cámara de niebla</span><span>deja estelas</span></p>
+          <p><span class="tele-formulas__rotulo">Dosímetro</span><span>mide cuánta recibiste</span></p>
+          <p><span class="tele-formulas__rotulo">Placa fotográfica</span><span>se vela</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La fisión.</strong> Un núcleo pesado, como el
+        <strong>uranio-235</strong>, recibe un neutrón y se parte en dos núcleos más chicos. Suelta mucha energía y 2 o 3
+        neutrones, que pueden partir otros núcleos, y ésos a otros: es la <strong>reacción en cadena</strong>. Controlada, es
+        la de las centrales nucleares, como la de Laguna Verde, en Veracruz.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Fisión: un núcleo pesado se parte.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Entra</span><span>un neutrón</span></p>
+          <p><span class="tele-formulas__rotulo">Salen</span><span>dos núcleos, energía y 2 o 3 neutrones</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Esos neutrones parten otros: reacción en cadena, como en Laguna Verde.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La fusión.</strong> Al revés: núcleos ligeros se unen en uno más
+        pesado. Así brilla el <strong>Sol</strong>: en su centro, el hidrógeno se vuelve helio. También suelta muchísima
+        energía.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En la fusión, núcleos ligeros se unen en uno.</p>
+        <p class="tele-idea__apoyo">Así brilla el Sol: hidrógeno que se vuelve helio.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>De dónde sale tanta energía.</strong> Al final de una fisión o
+        de una fusión hay un poquito menos de masa que al principio. Esa masa se volvió energía, y Einstein dijo cuánta:
+        <span class="expresion">E = mc<sup>2</sup></span>, con c la velocidad de la luz,
+        <span class="expresion">c = 3 × 10<sup>8</sup>&nbsp;m/s</span>. Un solo gramo,
+        <span class="expresion">m = 10<sup>−3</sup>&nbsp;kg</span>, da
+        <span class="expresion">E = 10<sup>−3</sup> × 9 × 10<sup>16</sup> = 9 × 10<sup>13</sup>&nbsp;J</span>: más que quemar dos
+        millones de litros de gasolina. Las potencias se multiplican como en
+        <a href="./notacion-cientifica.html">Notación científica</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Poca masa, muchísima energía.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>m = 1&nbsp;g = 10<sup>−3</sup>&nbsp;kg</p>
+            <p>c = 3 × 10<sup>8</sup>&nbsp;m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Cuenta</p>
+            <p>E = mc<sup>2</sup></p>
+            <p>E = 10<sup>−3</sup> × (3 × 10<sup>8</sup>)<sup>2</sup></p>
+            <p>E = 10<sup>−3</sup> × 9 × 10<sup>16</sup></p>
+            <p>E = 9 × 10<sup>13</sup>&nbsp;J</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Para qué sirve.</strong> El <strong>cobalto-60</strong> se usa en
+        la radioterapia contra el cáncer. El <strong>yodo-131</strong> trata la tiroides, que junta el yodo. El
+        <strong>carbono-14</strong> dice la edad de huesos, maderas y telas antiguas. El <strong>americio-241</strong> va,
+        en una cantidad diminuta, en los detectores de humo. Los rayos gamma esterilizan alimentos e instrumental médico. Y
+        las centrales nucleares producen electricidad.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La radiación también cura y sirve.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cobalto-60</span><span>radioterapia</span></p>
+          <p><span class="tele-formulas__rotulo">Yodo-131</span><span>la tiroides</span></p>
+          <p><span class="tele-formulas__rotulo">Carbono-14</span><span>fechar restos antiguos</span></p>
+          <p><span class="tele-formulas__rotulo">Americio-241</span><span>detectores de humo</span></p>
+          <p><span class="tele-formulas__rotulo">Rayos gamma</span><span>esterilizar</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Cómo protegerte.</strong> La radiación también daña las
+        células. Quien trabaja con ella se cuida de tres maneras: está cerca de la fuente el <strong>menor tiempo</strong>
+        posible, a la <strong>mayor distancia</strong> posible y detrás de un <strong>blindaje</strong>, como plomo, concreto
+        o agua.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Para protegerte: poco tiempo, mucha distancia y un blindaje.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Tiempo</span><span>el menor posible</span></p>
+          <p><span class="tele-formulas__rotulo">Distancia</span><span>la mayor posible</span></p>
+          <p><span class="tele-formulas__rotulo">Blindaje</span><span>plomo, concreto o agua</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoAR" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoAR">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Z cuenta los protones; los neutrones son <span class="expresion">A − Z</span>.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span>: 14 neutrones</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span>: <span class="expresion">14 − 6 = 8</span> neutrones</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Neutrones</span><p>Z cuenta los protones, no los neutrones; A cuenta protones y
+        neutrones juntos. Los neutrones son <span class="expresion">A − Z</span>: en <span class="ar-nuclido"><span class="ar-nuclido__az"><span>14</span><span>6</span></span>C</span>, 8, no 14 ni 6.</p></li>
+      <li><span class="worked-steps__label">Isótopos</span><p>Los isótopos son el mismo elemento: el carbono-14 es
+        carbono, con dos neutrones más que el carbono-12. Mismo Z, distinto A.</p></li>
+      <li><span class="worked-steps__label">Alfa</span><p>La alfa le quita 2 a Z y 4 a A, no al revés: se lleva 2
+        protones y 2 neutrones.</p></li>
+      <li><span class="worked-steps__label">Beta y gamma</span><p>La beta le suma 1 a Z y deja A igual, porque el neutrón
+        que se volvió protón sigue en el núcleo. La gamma no cambia ni Z ni A.</p></li>
+      <li><span class="worked-steps__label">Dos vidas medias</span><p>Tras una vida media queda la mitad; tras dos, la
+        cuarta parte, no nada. Cada vida media se va la mitad de lo que queda, no la mitad de lo que había.</p></li>
+      <li><span class="worked-steps__label">Emite o absorbe</span><p>Al bajar de nivel, el electrón emite un fotón; para
+        subir, lo absorbe.</p></li>
+      <li><span class="worked-steps__label">Fisión o fusión</span><p>La fisión parte núcleos pesados; la fusión une núcleos
+        ligeros. El Sol brilla por fusión; las centrales nucleares funcionan por fisión.</p></li>
+      <li><span class="worked-steps__label">Rutherford</span><p>En la lámina de oro, casi todas las alfa pasaron derecho;
+        rebotaron muy pocas. Por eso el núcleo es diminuto.</p></li>
+    </ol>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los isótopos son el mismo elemento.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">carbono-14: otro elemento</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">carbono con 2 neutrones más</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La alfa le quita 2 a Z y 4 a A.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="expresion">Z − 4</span>, <span class="expresion">A − 2</span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="expresion">Z − 2</span>, <span class="expresion">A − 4</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La beta le suma 1 a Z; A no cambia.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="expresion">Z − 1</span>, <span class="expresion">A − 1</span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="expresion">Z + 1</span>, A igual</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La gamma no cambia ni Z ni A.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Tras dos vidas medias queda la cuarta parte, no nada.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">80&nbsp;g → 40 → 0&nbsp;g</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">80&nbsp;g → 40 → 20&nbsp;g</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al bajar, emite; al subir, absorbe.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">sube y emite un fotón</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">sube y absorbe un fotón</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La fisión parte núcleos pesados; la fusión une ligeros.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el Sol brilla por fisión</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">el Sol, por fusión</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Las centrales nucleares funcionan por fisión.</p>
+      </div>
+    </div>
+    <div class="ar-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la lámina de oro, rebotaron muy pocas.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">casi todas rebotaron</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">casi todas pasaron derecho</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosAR" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosAR">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: Z, A, la
+        vida media, el tiempo… Marca lo que te piden.</span><span data-solo-proyeccion>Nombra cada dato.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>Alfa: <span class="expresion">Z − 2</span> y <span class="expresion">A − 4</span>. Beta: <span class="expresion">Z + 1</span>. En
+        cada vida media, la mitad.</span><span data-solo-proyeccion>Alfa, beta o vida media.</span></p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p><span data-solo-lectura>Que arriba y abajo cuadren, o que
+        al duplicar llegues a lo que había.</span><span data-solo-proyeccion>Que todo cuadre.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">El radio-226 (Z = 88) suelta una partícula alfa. ¿Qué núcleo
+          queda? ¿Cuántos protones y neutrones tiene, antes y después?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Queda radón-222: <span class="ar-nuclido"><span class="ar-nuclido__az"><span>222</span><span>86</span></span>Rn</span></p>
+          <p>Antes: 88 protones y 138 neutrones</p>
+          <p>Después: 86 protones y 136 neutrones</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>El radio-226: <span class="expresion">Z = 88</span> y
+            <span class="expresion">A = 226</span>, <span class="ar-nuclido"><span class="ar-nuclido__az"><span>226</span><span>88</span></span>Ra</span>. Suelta una alfa. Buscas el núcleo que queda y sus
+            protones y neutrones.</p></li>
+          <li><span class="worked-steps__label">La regla</span><p>La alfa le quita 2 a Z y 4 a A:
+            <span class="expresion">Z = 88 − 2 = 86</span> y <span class="expresion">A = 226 − 4 = 222</span>. En la tabla
+            periódica, el elemento con <span class="expresion">Z = 86</span> es el radón: queda <span class="ar-nuclido"><span class="ar-nuclido__az"><span>222</span><span>86</span></span>Rn</span>, el
+            radón-222.</p></li>
+          <li><span class="worked-steps__label">Neutrones</span><p>Antes, <span class="expresion">226 − 88 = 138</span>.
+            Después, <span class="expresion">222 − 86 = 136</span>: la alfa se llevó 2.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="ar-nuclido"><span class="ar-nuclido__az"><span>226</span><span>88</span></span>Ra</span> → <span class="ar-nuclido"><span class="ar-nuclido__az"><span>222</span><span>86</span></span>Rn</span> + <span class="ar-nuclido"><span class="ar-nuclido__az"><span>4</span><span>2</span></span>He</span>.
+            Arriba, <span class="expresion">222 + 4 = 226</span>; abajo, <span class="expresion">86 + 2 = 88</span>. Sí.
+            <strong>Queda radón-222: antes había 88 protones y 138 neutrones; después, 86 protones y 136 neutrones.</strong>
+            El radón es un gas, y por eso puede juntarse en sótanos cerrados.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Para un estudio médico, a un paciente le inyectan tecnecio-99m,
+          con una vida media de 6&nbsp;horas. ¿Cuántas vidas medias pasan en un día? ¿Qué fracción de la dosis queda?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>24 ÷ 6 = 4 vidas medias</p>
+          <p>Queda <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span> de la dosis</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>La vida media es de 6&nbsp;horas y un día tiene 24&nbsp;horas.
+            Buscas cuántas vidas medias caben y qué fracción queda.</p></li>
+          <li><span class="worked-steps__label">Vidas medias</span><p><span class="expresion">24 ÷ 6 = 4</span>: en un día pasan
+            4 vidas medias.</p></li>
+          <li><span class="worked-steps__label">La regla</span><p>En cada una queda la mitad: 1 → <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> → <span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span> →
+            <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span> → <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span>. Es <span class="expresion">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)<sup>4</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Al duplicar cuatro veces, <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span> → <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span> →
+            <span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span> → <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> → 1: lo que había. Sí. <strong>En un día pasan 4 vidas medias y queda <span class="fr"><span class="fr__n">1</span><span class="fr__d">16</span></span> de la dosis,
+            un poco más de 6&nbsp;%.</strong> La «m» quiere decir que el núcleo tiene energía de más: la suelta como un rayo gamma,
+            que una cámara ve desde fuera del cuerpo. Y en un día ya casi no queda. El cuerpo, además, elimina una parte.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["ar-ideas", "ar-bohr", "ar-decae", "ar-vida"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-atomo-radiactividad.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h1m1 0h4m1 0h1m5 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h2m3 0h1m1 0h2m2 0h1m1 0h1m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h5m3 0h1m4 0h2m1 0h1m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m5 0h5m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h3m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m2 0h2m2 0h2m3 0h2m4 0h1m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h1m3 0h1m1 0h2m1 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h2m2 0h1m1 0h2m2 0h1m2 0h5m1 0h1m1 0h5M4 13.5h2m1 0h1m6 0h3m2 0h1m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h1m2 0h2m1 0h2m3 0h2m2 0h3m1 0h1m2 0h1m1 0h8m2 0h3M4 15.5h1m1 0h3m4 0h1m3 0h3m3 0h5m2 0h4m1 0h2m3 0h1M4 16.5h1m4 0h2m1 0h1m3 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M7 17.5h1m6 0h1m5 0h1m2 0h5m4 0h1m2 0h1M4 18.5h2m1 0h1m2 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m2 0h1M4 19.5h1m2 0h1m3 0h2m2 0h1m2 0h1m1 0h1m4 0h3m4 0h5M7 20.5h2m1 0h2m1 0h1m1 0h1m6 0h1m3 0h2m1 0h3m1 0h2m1 0h1m1 0h3M5 21.5h2m5 0h3m2 0h4m4 0h1m1 0h1m1 0h1m3 0h1m5 0h1M4 22.5h1m1 0h1m1 0h3m1 0h1m1 0h3m8 0h2m4 0h2m2 0h1m1 0h1m1 0h2M5 23.5h3m4 0h1m2 0h2m3 0h1m2 0h3m2 0h1m1 0h1m1 0h3m5 0h1M5 24.5h1m4 0h2m1 0h1m1 0h1m1 0h1m3 0h1m4 0h5m1 0h3m1 0h3M4 25.5h2m5 0h3m3 0h2m2 0h1m1 0h3m1 0h4m1 0h1m4 0h1M4 26.5h4m2 0h1m2 0h2m2 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h5m1 0h2M4 27.5h2m1 0h2m2 0h1m1 0h4m2 0h4m2 0h1m1 0h2m1 0h3m1 0h3m3 0h1M4 28.5h1m2 0h1m2 0h2m5 0h4m2 0h1m4 0h4m1 0h2m1 0h1m1 0h3M4 29.5h2m7 0h1m4 0h2m2 0h4m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m1 0h15m4 0h2m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m1 0h3m3 0h2m2 0h1m2 0h1m2 0h1m1 0h3m4 0h2m1 0h2M4 32.5h1m1 0h1m3 0h5m2 0h1m1 0h3m4 0h1m1 0h3m1 0h5m1 0h1M12 33.5h1m1 0h1m2 0h1m2 0h1m2 0h2m1 0h2m3 0h2m3 0h2M4 34.5h7m3 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m2 0h1m1 0h2m2 0h1m1 0h1m4 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m3 0h1m2 0h8m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h2m3 0h2m2 0h5m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m8 0h1m14 0h4M4 39.5h1m5 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m2 0h3m2 0h1m3 0h1M4 40.5h7m1 0h1m1 0h1m1 0h1m3 0h2m4 0h1m2 0h2m2 0h1m2 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaAR">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaAR">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Neutrones:
+      <span class="expresion">A − Z</span>. Alfa: <span class="expresion">Z − 2</span> y <span class="expresion">A − 4</span>; beta: <span class="expresion">Z + 1</span>. En el hidrógeno,
+      <span class="expresion">E<sub>n</sub> = −<span class="fr"><span class="fr__n">13.6&nbsp;eV</span><span class="fr__d">n²</span></span></span>. En cada vida media queda la mitad.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:atomo-radiactividad" data-modos='[
+      {"id":"atomo","nombre":"El átomo","generadores":["ar-atomo","ar-atomo","ar-ideas-atomo"]},
+      {"id":"bohr","nombre":"Bohr","generadores":["ar-bohr","ar-bohr","ar-ideas-bohr"]},
+      {"id":"radiactividad","nombre":"Radiactividad","generadores":["ar-decae","ar-vida","ar-ideas-radiactividad"]},
+      {"id":"nuclear","nombre":"Fisión y fusión","generadores":["ar-energia","ar-energia","ar-ideas-nuclear"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["ar-atomo","ar-bohr","ar-decae","ar-vida","ar-energia","ar-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-atomo-radiactividad.pdf?v=20261209" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/limites.html">← En matemáticas: los límites</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
