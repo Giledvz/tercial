@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Potencia y cantidad de movimiento · Física · Tercial</title>
+<meta name="description" content="La potencia, P = T/t y P = Fv; los watts y los caballos de fuerza; la cantidad de movimiento, C = mv; el impulso; su conservación; los choques en una recta y la energía que se pierde en ellos. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-potencia-cantidad-movimiento">
+<meta name="tercial:resource-title" content="Potencia y cantidad de movimiento">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="potencia-cantidad-movimiento">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./potencia-cantidad-movimiento.css?v=20261210">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-potencia-cantidad-movimiento.js?v=20261210"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-potencia-cantidad-movimiento.js?v=20261210"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 22 · Física</p>
+    <h1 class="hero__title">Potencia y cantidad de <em>movimiento</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una grúa rápida y una lenta pueden hacer el mismo trabajo: lo que cambia
+      es su potencia. Y todo lo que se mueve lleva una cantidad de movimiento que, en un choque, no se pierde. Aquí ves la
+      potencia, los watts y los caballos de fuerza, la cantidad de movimiento, el impulso, su conservación, los choques y la
+      energía que se pierde en ellos.</span><span data-solo-proyeccion>La potencia, los watts y los caballos de fuerza, la
+      cantidad de movimiento, el impulso, su conservación, los choques y la energía que se pierde en ellos.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 3 del temario: trabajo y leyes de la conservación</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/derivada.html">En matemáticas: la derivada</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaPCM">
+        <span class="lesson-section__kicker">Idea central</span> El mismo trabajo, en menos tiempo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Dos grúas suben lo mismo a la misma altura: hacen el mismo trabajo. La más rápida tiene más
+        potencia.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Potencia</span><span>P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">El trabajo entre el tiempo.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Lo rápido también <em>cuenta</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Dos grúas suben la misma carga a la misma altura: las dos hacen el mismo trabajo, como viste en
+          <a href="./trabajo-mecanico.html">Trabajo mecánico</a>. Pero si una tarda la mitad que la otra, tiene el doble de
+          <strong>potencia</strong>. La potencia dice qué tan rápido se hace un trabajo.</p>
+        <p>Todo lo que se mueve lleva una <strong>cantidad de movimiento</strong>: su masa por su velocidad. Por eso cuesta
+          lo mismo detener un carrito del súper que va despacio que una bala que va rapidísimo, si llevan la misma.</p>
+        <p>Y en un choque pasa algo notable: lo que pierde uno lo gana el otro. La suma de las cantidades de movimiento no
+          cambia. Eso es la <strong>conservación de la cantidad de movimiento</strong>, y con ella se resuelven los choques.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Todo lo que se mueve lleva una cantidad de movimiento: su masa por su velocidad.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cantidad de movimiento</span><span>C = mv</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En un choque, la suma no cambia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaPCM" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaPCM">
+        <span class="lesson-section__kicker">Observa</span> Dos grúas y dos choques
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Dos motores suben cada uno una caja de 50&nbsp;kg hasta 6&nbsp;m de altura, con
+      rapidez constante. El motor 1 la sube a 2&nbsp;m/s y el motor 2, a 1&nbsp;m/s. Abajo, una barra cuenta el trabajo de
+      cada uno, en joules, y un reloj cuenta su tiempo.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-pcm" data-escena-fisica="gruas" viewBox="0 0 480 300" role="img" aria-labelledby="gruasTitulo">
+        <title id="gruasTitulo">Dos motores cuelgan de una misma viga, cada uno con su tambor y su cuerda. Cada uno sube una
+          caja de 50 kilogramos desde el suelo hasta 6 metros, con rapidez constante: el motor 1 a 2 metros por segundo, en
+          3 segundos, y el motor 2 a 1 metro por segundo, en 6 segundos. Una regla marca los metros. Abajo, la barra de cada
+          motor se llena con su trabajo, en joules, al ritmo de la subida, y un reloj cuenta su tiempo. Al final, las dos
+          barras marcan 3,000 joules: el motor 1 desarrolló 1,000 watts y el motor 2, 500 watts.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Los dos hacen el mismo trabajo, 3,000&nbsp;J, pero el motor 1 tarda la mitad: tiene el doble de
+        potencia.</strong><span data-solo-lectura> Para subir la caja sin acelerar, cada motor jala con una fuerza igual a su
+        peso, <span class="expresion">F = mg = 50 × 10 = 500&nbsp;N</span>, y la sube 6&nbsp;m:
+        <span class="expresion">T = 500 × 6 = 3,000&nbsp;J</span>. El motor 1 tarda 3&nbsp;s:
+        <span class="expresion">P = 3,000 ÷ 3 = 1,000&nbsp;W</span>. El motor 2 tarda 6&nbsp;s:
+        <span class="expresion">P = 3,000 ÷ 6 = 500&nbsp;W</span>. Las barras crecen parejas con el tiempo, porque la caja
+        sube con rapidez constante.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="pcm-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, un choque sobre un riel sin fricción. Un carrito de 2&nbsp;kg llega a
+        3&nbsp;m/s a otro de 1&nbsp;kg que está quieto y que lleva plastilina al frente: quedan pegados. Las flechas miden las
+        velocidades y las barras comparan antes y después. Va en cámara lenta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-pcm" data-escena-fisica="pegados" viewBox="0 0 480 300" role="img" aria-labelledby="pegadosTitulo">
+          <title id="pegadosTitulo">Un riel sin fricción, visto de lado. Un carrito de 2 kilogramos llega a 3 metros por segundo
+            a otro de 1 kilogramo, quieto, que lleva plastilina al frente. Al tocarse, la plastilina se aplasta y los dos siguen
+            juntos a 2 metros por segundo. Las flechas miden las velocidades. Abajo, unas barras comparan antes y después: la
+            cantidad de movimiento es la misma, 6 kilogramos metro por segundo; la energía cinética baja de 9 joules a 6, y los
+            3 joules que faltan se volvieron calor y sonido.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La cantidad de movimiento total no cambia: 6&nbsp;kg·m/s antes y después. La energía cinética baja de
+          9&nbsp;J a 6&nbsp;J.</strong><span data-solo-lectura> Antes,
+          <span class="expresion">C = 2 × 3 + 1 × 0 = 6&nbsp;kg·m/s</span>. Después van juntos, con 3&nbsp;kg:
+          <span class="expresion">3v = 6</span>, así que <span class="expresion">v = 2&nbsp;m/s</span>. La energía cinética era
+          <span class="expresion">2 × 3² ÷ 2 = 9&nbsp;J</span> y queda en <span class="expresion">3 × 2² ÷ 2 = 6&nbsp;J</span>:
+          los 3&nbsp;J que faltan se volvieron calor, sonido y la abolladura de la plastilina.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+    <div class="pcm-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Otro choque en el mismo riel. Ahora los dos carritos tienen 2&nbsp;kg, y el que
+        llega trae un resorte. También va en cámara lenta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-pcm" data-escena-fisica="rebote" viewBox="0 0 480 300" role="img" aria-labelledby="reboteTitulo">
+          <title id="reboteTitulo">El mismo riel. Ahora los dos carritos tienen 2 kilogramos, y el que llega, a 3 metros por
+            segundo, trae un resorte al frente. El resorte se encoge y vuelve a estirarse: el que llegó se queda quieto y el
+            otro sale a 3 metros por segundo. Las barras de abajo dicen que la cantidad de movimiento, 6 kilogramos metro por
+            segundo, y la energía cinética, 9 joules, son las mismas antes y después.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con masas iguales y un resorte, el que llega se detiene y el otro sale a 3&nbsp;m/s: la energía cinética no
+          baja.</strong><span data-solo-lectura> Antes y después, <span class="expresion">C = 2 × 3 = 6&nbsp;kg·m/s</span> y
+          <span class="expresion">E<sub>c</sub> = 9&nbsp;J</span>. Es un choque elástico, como el del péndulo de Newton: la bola
+          que llega se detiene y sale la de la otra punta.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPotenciaPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPotenciaPCM">
+        <span class="lesson-section__kicker">Reglas</span> La potencia
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La potencia es el trabajo entre el tiempo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Potencia</span><span>P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Watt</span><span>1&nbsp;W = 1&nbsp;J/s</span></p>
+        <p><span class="tele-formulas__rotulo">Kilowatt</span><span>1&nbsp;kW = 1,000&nbsp;W</span></p>
+        <p><span class="tele-formulas__rotulo">Caballo de fuerza</span><span>1&nbsp;hp = 746&nbsp;W</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>potencia</strong> dice qué tan rápido se hace un trabajo: es el trabajo entre el
+        tiempo, <span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span></span>, como en la hoja. Se mide en <strong>watts</strong>, W.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Watts</span><p>Un watt es un joule cada segundo:
+          <span class="expresion">1&nbsp;W = 1&nbsp;J/s</span>. Para potencias grandes se usa el kilowatt:
+          <span class="expresion">1&nbsp;kW = 1,000&nbsp;W</span>. Una persona que sube una escalera desarrolla unos 300&nbsp;W.</p></li>
+        <li><span class="worked-steps__label">Caballos de fuerza</span><p>Los motores de autos, bombas y lanchas suelen venir
+          en caballos de fuerza, hp: <span class="expresion">1&nbsp;hp = 746&nbsp;W</span>. De hp a W, por 746; de W a hp, entre 746:
+          1,492&nbsp;W son <span class="expresion">1,492 ÷ 746 = 2&nbsp;hp</span>.</p></li>
+        <li><span class="worked-steps__label">El tiempo</span><p>Va en segundos. Si te lo dan en minutos, pásalo con un
+          paréntesis, como en <a href="./conversiones-unidades.html">Conversiones de unidades</a>.</p></li>
+      </ol>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>En minutos.</strong> Un motor hace 9,000&nbsp;J de trabajo en 3&nbsp;min.
+        Primero, el tiempo en segundos: <span class="expresion">t = 3&nbsp;<span class="conv-u conv-u--tachada">min</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">60&nbsp;s</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">min</span></span></span><span class="conv-par">)</span></span> = 180&nbsp;s</span>. Luego,
+        <span class="expresion">P = <span class="fr"><span class="fr__n">9,000</span><span class="fr__d">180</span></span> = 50&nbsp;W</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Un motor hace 9,000&nbsp;J en 3&nbsp;min. ¿Cuál es su potencia?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Tiempo</p>
+            <p>t = 3&nbsp;<span class="conv-u conv-u--tachada">min</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">60&nbsp;s</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">min</span></span></span><span class="conv-par">)</span></span></p>
+            <p>t = 180&nbsp;s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Potencia</p>
+            <p>P = <span class="fr"><span class="fr__n">9,000</span><span class="fr__d">180</span></span></p>
+            <p>P = 50&nbsp;W</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>P = Fv.</strong> Si una fuerza mueve algo con rapidez constante, en
+        un tiempo t lo lleva una distancia <span class="expresion">d = vt</span>, y
+        <span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span> = <span class="fr"><span class="fr__n">Fd</span><span class="fr__d">t</span></span> = Fv</span>: la fuerza por la rapidez, como en la hoja. Un auto va
+        por la carretera a 20&nbsp;m/s, sin acelerar, y su motor lo empuja con 1,500&nbsp;N: desarrolla
+        <span class="expresion">P = 1,500 × 20 = 30,000&nbsp;W</span>, que son 30&nbsp;kW.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con rapidez constante, la potencia es la fuerza por la rapidez.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">De la hoja</span><span>P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span> = <span class="fr"><span class="fr__n">Fd</span><span class="fr__d">t</span></span> = Fv</span></p>
+          <p><span class="tele-formulas__rotulo">Un auto</span><span>P = 1,500&nbsp;N × 20&nbsp;m/s = 30,000&nbsp;W</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Para subir algo.</strong> Para subir algo con rapidez constante, sin
+        acelerar, el motor jala con una fuerza igual a su peso. <strong>Aquí P es la potencia</strong>, como en la hoja de
+        Física 8. En <a href="./trabajo-mecanico.html">Trabajo mecánico</a> y en
+        <a href="./energia-mecanica.html">Energía mecánica</a>, P era el peso
+        (<span class="expresion">T = Ph</span>, <span class="expresion">E<sub>p</sub> = Ph</span>); aquí el peso se escribe
+        como una fuerza, <span class="expresion">F = mg</span>, con <span class="expresion">g = 10&nbsp;m/s²</span>, como en
+        <a href="./corriente-magnetismo.html#reglasPotencia">Corriente eléctrica</a> y en
+        <a href="./densidad-presion.html">Densidad y presión</a>. Una grúa que sube 400&nbsp;kg a 0.5&nbsp;m/s jala con
+        <span class="expresion">F = 400 × 10 = 4,000&nbsp;N</span> y desarrolla
+        <span class="expresion">P = 4,000 × 0.5 = 2,000&nbsp;W</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Aquí P es la potencia; el peso es una fuerza.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Peso</span><span>F = mg</span></p>
+          <p><span class="tele-formulas__rotulo">Gravedad</span><span>g = 10&nbsp;m/s²</span></p>
+          <p><span class="tele-formulas__rotulo">Para subirlo</span><span>P = Fv = mgv</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En Trabajo mecánico, P era el peso.</p>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La palabra.</strong> En matemáticas, una potencia es un número elevado
+        a otro, como 2³ o x<sup>n</sup>, en <a href="../matematicas/potencias-radicales.html">Potencias y radicales</a>. En física
+        es otra cosa: la rapidez con que se hace un trabajo.</p>
+      <p class="editorial-note" data-solo-lectura><strong>Hacia la derivada.</strong> La potencia es qué tan rápido se hace el
+        trabajo. Si ese ritmo cambia de un instante a otro, la potencia en un instante es una <strong>derivada</strong>, el
+        tema de matemáticas de esta semana: <a href="../matematicas/derivada.html">La derivada</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En mate, una potencia es x<sup>n</sup>; en física, qué tan rápido se hace un trabajo.</p>
+        <p class="tele-idea__apoyo">La potencia en un instante es una derivada: el tema de mate.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCantidadPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCantidadPCM">
+        <span class="lesson-section__kicker">Reglas</span> La cantidad de movimiento y el impulso
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La cantidad de movimiento es la masa por la velocidad.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Cantidad de movimiento</span><span>C = mv</span></p>
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>kg·m/s</span></p>
+        <p><span class="tele-formulas__rotulo">Sentido</span><span>derecha +, izquierda −</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Todo lo que se mueve lleva una <strong>cantidad de movimiento</strong>: su masa por su
+        velocidad, <span class="expresion">C = mv</span>, como en la hoja. Se mide en kg·m/s.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Cuentan las dos</span><p>Una bala de 10&nbsp;g a 400&nbsp;m/s lleva
+          <span class="expresion">C = 0.01 × 400 = 4&nbsp;kg·m/s</span>. Un carrito del súper de 20&nbsp;kg, empujado despacio a
+          0.2&nbsp;m/s, lleva lo mismo: <span class="expresion">C = 20 × 0.2 = 4&nbsp;kg·m/s</span>. Cuentan la masa y la velocidad.</p></li>
+        <li><span class="worked-steps__label">Con signo</span><p>Es vectorial: lleva el sentido de la velocidad. En una recta,
+          a la derecha es positiva y a la izquierda, negativa, como el signo de la velocidad en el
+          <a href="./mrua.html#reglasCaida">tiro vertical</a>. Una pelota de 0.5&nbsp;kg que va a la izquierda a 8&nbsp;m/s lleva
+          <span class="expresion">C = 0.5 × (−8) = −4&nbsp;kg·m/s</span>.</p></li>
+      </ol>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un carrito lento y una bala rápida pueden llevar la misma.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La bala</p>
+            <p>C = 0.01 × 400</p>
+            <p>C = 4&nbsp;kg·m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El carrito</p>
+            <p>C = 20 × 0.2</p>
+            <p>C = 4&nbsp;kg·m/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El impulso.</strong> Una fuerza que actúa durante un tiempo cambia la
+        cantidad de movimiento. La fuerza por el tiempo es el <strong>impulso</strong>, <span class="expresion">I = Ft</span>,
+        en N·s, y es justo ese cambio: <span class="expresion">Ft = C<sub>f</sub> − C<sub>i</sub></span>. Es la segunda ley
+        de <a href="./leyes-newton.html#reglasLeyes">Leyes de Newton</a> con otras letras: con
+        <span class="expresion">a = <span class="fr"><span class="fr__n">v<sub>f</sub> − v<sub>0</sub></span><span class="fr__d">t</span></span></span>, de <a href="./mrua.html">MRUA</a>,
+        <span class="expresion">F = ma</span> se vuelve <span class="expresion">Ft = mv<sub>f</sub> − mv<sub>0</sub></span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una fuerza que actúa un tiempo cambia la cantidad de movimiento.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Impulso</span><span>I = Ft</span></p>
+          <p><span class="tele-formulas__rotulo">El cambio</span><span>Ft = C<sub>f</sub> − C<sub>i</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es F = ma con otras letras.</p>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las bolsas de aire.</strong> Una persona de 60&nbsp;kg va en un auto a
+        10&nbsp;m/s: lleva <span class="expresion">C = 60 × 10 = 600&nbsp;kg·m/s</span>. En un choque, algo tiene que quitárselos
+        todos. Si la detiene el tablero, en unos 0.01&nbsp;s, la fuerza mide
+        <span class="expresion">600 ÷ 0.01 = 60,000&nbsp;N</span>. Si la detiene la bolsa de aire, en unos 0.1&nbsp;s, mide
+        <span class="expresion">600 ÷ 0.1 = 6,000&nbsp;N</span>: diez veces menos. El mismo cambio de cantidad de movimiento en más
+        tiempo da una fuerza más chica. Por eso los cascos llevan relleno y por eso doblas las rodillas al caer de un
+        salto.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una persona de 60&nbsp;kg va a 10&nbsp;m/s: lleva 600&nbsp;kg·m/s.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Tablero</p>
+            <p>F = <span class="fr"><span class="fr__n">600</span><span class="fr__d">0.01</span></span></p>
+            <p>F = 60,000&nbsp;N</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Bolsa de aire</p>
+            <p>F = <span class="fr"><span class="fr__n">600</span><span class="fr__d">0.1</span></span></p>
+            <p>F = 6,000&nbsp;N</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Otra vez la derivada.</strong> Despejada, la fuerza dice qué tan
+        rápido cambia la cantidad de movimiento: <span class="expresion">F = <span class="fr"><span class="fr__n">C<sub>f</sub> − C<sub>i</sub></span><span class="fr__d">t</span></span></span>.
+        Si ese cambio no es parejo, la fuerza en un instante es otra <a href="../matematicas/derivada.html">derivada</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La fuerza dice qué tan rápido cambia la cantidad de movimiento.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Fuerza</span><span>F = <span class="fr"><span class="fr__n">C<sub>f</sub> − C<sub>i</sub></span><span class="fr__d">t</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">El mismo cambio en más tiempo pide menos fuerza.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasChoquesPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasChoquesPCM">
+        <span class="lesson-section__kicker">Reglas</span> La conservación y los choques
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin fuerzas de fuera, la cantidad de movimiento total no cambia: lo que gana uno lo pierde
+        el otro.</p>
+      <p class="tele-idea__apoyo">Tercera ley: fuerzas iguales y contrarias, durante el mismo tiempo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si las fuerzas de fuera no actúan, o se equilibran, la cantidad de movimiento
+      total no cambia: se <strong>conserva</strong>. En un empujón o en un choque, por la tercera ley de
+      <a href="./leyes-newton.html#reglasLeyes">Leyes de Newton</a>, las fuerzas entre los dos son iguales y contrarias y
+      duran lo mismo: sus impulsos son iguales y contrarios, y lo que gana uno lo pierde el otro.</p>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El retroceso.</strong> Dos patinadores, quietos sobre el hielo, se
+        empujan. Antes, la suma es 0; después, sigue siendo 0: sus cantidades de movimiento miden lo mismo y tienen signos
+        contrarios. Si él, de 60&nbsp;kg, sale a la derecha a 2&nbsp;m/s, lleva <span class="expresion">60 × 2 = 120&nbsp;kg·m/s</span>, y
+        ella, de 40&nbsp;kg, lleva −120: <span class="expresion">v = −120 ÷ 40 = −3&nbsp;m/s</span>, 3&nbsp;m/s a la izquierda. El más ligero
+        sale más rápido. Lo mismo pasa con un rifle de 4&nbsp;kg que dispara una bala de 10&nbsp;g a 400&nbsp;m/s: la bala lleva
+        <span class="expresion">0.01 × 400 = 4&nbsp;kg·m/s</span> y el rifle, −4: retrocede a
+        <span class="expresion">v = −4 ÷ 4 = −1&nbsp;m/s</span>. Aquí la energía cinética sí aumenta: antes no había y
+        después sí. La pone el empujón, o la pólvora del rifle. Lo que no cambia es la cantidad de movimiento.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Dos patinadores se empujan: él, de 60&nbsp;kg, sale a 2&nbsp;m/s.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Antes</p>
+            <p>C = 0</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Después</p>
+            <p>60 × 2 + 40v = 0</p>
+            <p>v = −3&nbsp;m/s</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Ella, de 40&nbsp;kg, sale al revés.</p>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los choques.</strong> En todo choque se conserva la cantidad de
+        movimiento total: la suma de antes es igual a la de después. En los libros viene así:
+        <span class="expresion">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub> = m<sub>1</sub>v<sub>1</sub> +
+        m<sub>2</sub>v<sub>2</sub></span>, con u las velocidades de antes y v las de después. Dicho con palabras: lo que suman
+        las dos cantidades de movimiento antes, lo suman después. En el pizarrón va cada momento en su renglón. Un carrito
+        de 2&nbsp;kg a 6&nbsp;m/s choca con uno de 1&nbsp;kg quieto y quedan pegados. Antes:
+        <span class="expresion">C = 2 × 6 + 1 × 0 = 12&nbsp;kg·m/s</span>. Después: <span class="expresion">C = (2 + 1)v = 3v</span>.
+        Como <span class="expresion">3v = 12</span>, <span class="expresion">v = 4&nbsp;m/s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Chocan y quedan pegados: 2&nbsp;kg a 6&nbsp;m/s y 1&nbsp;kg quieto.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Antes</p>
+            <p>C = 2 × 6 + 1 × 0</p>
+            <p>C = 12&nbsp;kg·m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Después</p>
+            <p>(2 + 1)v = 12</p>
+            <p>v = 4&nbsp;m/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Elástico</span><p>Además de la cantidad de movimiento, se conserva la energía
+          cinética: rebotan sin perder nada, como las bolas de billar (casi). Con dos masas iguales y una quieta, la que
+          llega se detiene y la otra sale con su velocidad: es el péndulo de Newton y el segundo choque de la escena.</p></li>
+        <li><span class="worked-steps__label">Inelástico</span><p>Se conserva la cantidad de movimiento, pero no la energía
+          cinética: una parte se vuelve calor, sonido y deformación.</p></li>
+        <li><span class="worked-steps__label">Totalmente inelástico</span><p>Quedan pegados y se mueven juntos, con
+          <span class="expresion">v = <span class="fr"><span class="fr__n">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub></span><span class="fr__d">m<sub>1</sub> + m<sub>2</sub></span></span></span>:
+          la suma de antes entre la suma de las masas. Es el primer choque de la escena.</p></li>
+      </ol>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En todo choque se conserva la cantidad de movimiento.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Elástico</span><span>también la energía cinética</span></p>
+          <p><span class="tele-formulas__rotulo">Pegados</span><span>v = <span class="fr"><span class="fr__n">m<sub>1</sub>u<sub>1</sub> + m<sub>2</sub>u<sub>2</sub></span><span class="fr__d">m<sub>1</sub> + m<sub>2</sub></span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>A dónde va la energía.</strong> La fricción y los choques inelásticos
+        convierten energía mecánica en calor, sonido y deformación. La energía no se pierde: deja de ser mecánica, como
+        viste en <a href="./energia-mecanica.html#reglasConservacion">Energía mecánica</a>, con fricción, y en
+        <a href="./calor-temperatura.html">Calor y temperatura</a>. En el choque de los carritos que quedan pegados, antes:
+        <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">2 × 6²</span><span class="fr__d">2</span></span> = 36&nbsp;J</span>; después:
+        <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">3 × 4²</span><span class="fr__d">2</span></span> = 24&nbsp;J</span>. Los
+        <span class="expresion">36 − 24 = 12&nbsp;J</span> que faltan se volvieron calor, sonido y abolladura.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">¿Y la energía cinética?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Antes</p>
+            <p>E<sub>c</sub> = <span class="fr"><span class="fr__n">2 × 6²</span><span class="fr__d">2</span></span> = 36&nbsp;J</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Después</p>
+            <p>E<sub>c</sub> = <span class="fr"><span class="fr__n">3 × 4²</span><span class="fr__d">2</span></span> = 24&nbsp;J</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Faltan 12&nbsp;J: se volvieron calor y sonido.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoPCM">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Más potencia no es más trabajo: es el mismo trabajo en menos tiempo.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el 1 hace más trabajo</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">los dos hacen 3,000&nbsp;J</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Más potencia</span><p>Más potencia no es más trabajo: es el mismo trabajo en menos
+        tiempo. En la escena, los dos motores hacen 3,000&nbsp;J; el 1 los hace en la mitad del tiempo. Y el tiempo, en
+        segundos.</p></li>
+      <li><span class="worked-steps__label">hp y W</span><p>De hp a W, por 746; de W a hp, entre 746. Un motor de 3&nbsp;hp da
+        <span class="expresion">3 × 746 = 2,238&nbsp;W</span>, no <span class="expresion">3 ÷ 746</span>.</p></li>
+      <li><span class="worked-steps__label">El peso</span><p>Para subir algo, la fuerza es su peso, mg, no su masa. Subir
+        80&nbsp;kg a 2&nbsp;m/s pide <span class="expresion">P = 800 × 2 = 1,600&nbsp;W</span>, no
+        <span class="expresion">80 × 2 = 160&nbsp;W</span>.</p></li>
+      <li><span class="worked-steps__label">El signo</span><p>La cantidad de movimiento lleva signo: si van en sentidos
+        contrarios, uno es negativo. Un carrito de 3&nbsp;kg a 2&nbsp;m/s hacia la derecha y uno de 1&nbsp;kg a 4&nbsp;m/s hacia la izquierda
+        llevan <span class="expresion">C = 3 × 2 + 1 × (−4) = 2&nbsp;kg·m/s</span>, no 10.</p></li>
+      <li><span class="worked-steps__label">Lo que se conserva</span><p>En un choque se conserva la cantidad de movimiento, no
+        la rapidez: en la escena, el carrito llega a 3&nbsp;m/s y los dos siguen a 2&nbsp;m/s. En los inelásticos, tampoco se conserva
+        la energía cinética.</p></li>
+      <li><span class="worked-steps__label">Pegados</span><p>Se divide entre la suma de las masas. Un carrito de 4&nbsp;kg a
+        5&nbsp;m/s que se pega a uno de 1&nbsp;kg quieto: <span class="expresion">v = <span class="fr"><span class="fr__n">20</span><span class="fr__d">5</span></span> = 4&nbsp;m/s</span>, no
+        <span class="expresion"><span class="fr"><span class="fr__n">20</span><span class="fr__d">4</span></span> = 5&nbsp;m/s</span>.</p></li>
+      <li><span class="worked-steps__label">Unidades</span><p>La masa, en kg: no en g, ni el peso en N.
+        <span class="expresion">500&nbsp;<span class="conv-u conv-u--tachada">g</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;kg</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">g</span></span></span><span class="conv-par">)</span></span> = 0.5&nbsp;kg</span>. La rapidez, en m/s, con dos paréntesis:
+        <span class="expresion">36 <span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">km</span></span><span class="fr__d"><span class="conv-u conv-u--tachada">h</span></span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;m</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">km</span></span></span><span class="conv-par">)</span></span><span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="conv-u conv-u--tachada">h</span></span><span class="fr__d">3,600&nbsp;s</span></span><span class="conv-par">)</span></span> = 10&nbsp;m/s</span>.</p></li>
+      <li><span class="worked-steps__label">El impulso</span><p>Es fuerza por tiempo, no fuerza por distancia: ése es el
+        trabajo. Una fuerza de 20&nbsp;N durante 3&nbsp;s da <span class="expresion">I = 20 × 3 = 60&nbsp;N·s</span>.</p></li>
+    </ol>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De hp a W, por 746; de W a hp, entre 746.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">3&nbsp;hp = 3 ÷ 746&nbsp;W</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">3&nbsp;hp = 3 × 746 = 2,238&nbsp;W</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para subir 80&nbsp;kg a 2&nbsp;m/s, la fuerza es su peso, no su masa.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P = 80 × 2 = 160&nbsp;W</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P = 800 × 2 = 1,600&nbsp;W</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De frente: 3&nbsp;kg a 2&nbsp;m/s contra 1&nbsp;kg a 4&nbsp;m/s.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">C = 3 × 2 + 1 × 4 = 10</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">C = 3 × 2 + 1 × (−4) = 2&nbsp;kg·m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se conserva la cantidad de movimiento, no la rapidez.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">llega a 3&nbsp;m/s y siguen a 3&nbsp;m/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">C = 6&nbsp;kg·m/s: siguen a 2&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se divide entre la masa total: 4&nbsp;kg a 5&nbsp;m/s y 1&nbsp;kg quieto.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">v = <span class="fr"><span class="fr__n">20</span><span class="fr__d">4</span></span> = 5&nbsp;m/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">v = <span class="fr"><span class="fr__n">20</span><span class="fr__d">5</span></span> = 4&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">500&nbsp;g y 36&nbsp;km/h: la masa en kg y la rapidez en m/s.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">m = 500, v = 36</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">m = 0.5&nbsp;kg, v = 10&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El impulso es fuerza por tiempo; fuerza por distancia es el trabajo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">I = 20&nbsp;N × 3&nbsp;m</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">I = 20&nbsp;N × 3&nbsp;s = 60&nbsp;N·s</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosPCM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosPCM">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre, ya en kg, m,
+        s y m/s. Marca lo que te piden.</span><span data-solo-proyeccion>Nombra cada dato, en kg, m, s y m/s.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>Potencia:
+        <span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span></span> o <span class="expresion">P = Fv</span>. Choque: la suma de antes es la
+        de después.</span><span data-solo-proyeccion>Potencia, o antes y después.</span></p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p><span data-solo-lectura>Con la otra fórmula, o que la suma de
+        después sea la de antes.</span><span data-solo-proyeccion>Que todo cuadre.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una bomba sube 300&nbsp;kg de agua a un tinaco que está a 12&nbsp;m de
+          altura, en 2&nbsp;min. ¿Qué potencia desarrolla, en watts y en caballos de fuerza?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>T = 36,000&nbsp;J</p>
+          <p>t = 120&nbsp;s</p>
+          <p>P = 300&nbsp;W ≈ 0.4&nbsp;hp</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 300&nbsp;kg</span>,
+            <span class="expresion">h = 12&nbsp;m</span> y <span class="expresion">t = 2&nbsp;min</span>. Buscas P.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p>El tiempo, en segundos:
+            <span class="expresion">t = 2&nbsp;<span class="conv-u conv-u--tachada">min</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">60&nbsp;s</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">min</span></span></span><span class="conv-par">)</span></span> = 120&nbsp;s</span>.</p></li>
+          <li><span class="worked-steps__label">El trabajo</span><p>Para subir el agua, la fuerza es su peso:
+            <span class="expresion">F = mg = 300 × 10 = 3,000&nbsp;N</span>. Y
+            <span class="expresion">T = Fd = 3,000 × 12 = 36,000&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">La potencia</span><p><span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span> = <span class="fr"><span class="fr__n">36,000</span><span class="fr__d">120</span></span> = 300&nbsp;W</span>.
+            En caballos de fuerza: <span class="expresion">300 ÷ 746 ≈ 0.4&nbsp;hp</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con <span class="expresion">P = Fv</span>: el agua sube 12&nbsp;m en
+            120&nbsp;s, a <span class="expresion">v = 12 ÷ 120 = 0.1&nbsp;m/s</span>, y
+            <span class="expresion">P = 3,000 × 0.1 = 300&nbsp;W</span>. Sí. <strong>La bomba desarrolla 300&nbsp;W, unos 0.4&nbsp;hp.</strong>
+            Muchas bombas de las casas son de medio caballo.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un vagón de 6,000&nbsp;kg rueda a 4&nbsp;m/s y se engancha con otro de
+          2,000&nbsp;kg que estaba quieto. ¿A qué velocidad siguen juntos? ¿Cuánta energía cinética se volvió calor y sonido?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>v = 3&nbsp;m/s</p>
+          <p>E<sub>c</sub>: 48,000&nbsp;J → 36,000&nbsp;J</p>
+          <p>12,000&nbsp;J, en calor y sonido</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m<sub>1</sub> = 6,000&nbsp;kg</span> a
+            <span class="expresion">u<sub>1</sub> = 4&nbsp;m/s</span>; <span class="expresion">m<sub>2</sub> = 2,000&nbsp;kg</span>,
+            quieto. Quedan enganchados: siguen juntos. Buscas v y la energía cinética que falta.</p></li>
+          <li><span class="worked-steps__label">Antes</span><p><span class="expresion">C = 6,000 × 4 + 2,000 × 0 = 24,000&nbsp;kg·m/s</span>.</p></li>
+          <li><span class="worked-steps__label">Después</span><p><span class="expresion">C = (6,000 + 2,000)v = 8,000v</span>. Como
+            <span class="expresion">8,000v = 24,000</span>, <span class="expresion">v = <span class="fr"><span class="fr__n">24,000</span><span class="fr__d">8,000</span></span> = 3&nbsp;m/s</span>.</p></li>
+          <li><span class="worked-steps__label">La energía</span><p>Antes:
+            <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">6,000 × 4²</span><span class="fr__d">2</span></span> = 48,000&nbsp;J</span>. Después:
+            <span class="expresion">E<sub>c</sub> = <span class="fr"><span class="fr__n">8,000 × 3²</span><span class="fr__d">2</span></span> = 36,000&nbsp;J</span>. Faltan
+            <span class="expresion">48,000 − 36,000 = 12,000&nbsp;J</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Después, <span class="expresion">C = 8,000 × 3 = 24,000&nbsp;kg·m/s</span>,
+            la misma de antes. Sí. <strong>Siguen juntos a 3&nbsp;m/s, y 12,000&nbsp;J de energía cinética se volvieron calor, sonido y
+            la deformación del enganche.</strong> La energía cinética bajó, como en todo choque en el que quedan pegados.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["pcm-ideas", "pcm-potencia", "pcm-cantidad", "pcm-choques"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-potencia-cantidad-movimiento.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h4m3 0h6m2 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m2 0h5m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h3m2 0h1m3 0h3m4 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m7 0h2m6 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m5 0h2m3 0h1m1 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h3m1 0h1m2 0h3m4 0h2m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h1m3 0h3m5 0h1m3 0h1M4 12.5h1m1 0h2m1 0h3m3 0h1m2 0h5m2 0h3m3 0h2m1 0h1m2 0h1m1 0h2M4 13.5h1m1 0h2m1 0h1m3 0h1m2 0h2m1 0h3m1 0h2m2 0h1m4 0h2m1 0h1m2 0h2M5 14.5h2m1 0h3m1 0h3m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m2 0h1m2 0h4M5 15.5h1m1 0h2m7 0h2m1 0h1m2 0h2m4 0h7m1 0h3M4 16.5h1m5 0h2m1 0h1m1 0h4m1 0h2m1 0h1m2 0h1m1 0h7m1 0h1m1 0h3M4 17.5h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h7m1 0h2m1 0h10m1 0h2M6 18.5h1m3 0h2m1 0h1m8 0h3m4 0h2m1 0h1m3 0h1m1 0h1M4 19.5h2m2 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m2 0h3m2 0h1m1 0h1m1 0h3M6 20.5h1m1 0h1m1 0h5m1 0h1m1 0h2m2 0h1m1 0h3m2 0h1m7 0h2M9 21.5h1m1 0h1m1 0h1m4 0h1m1 0h1m3 0h1m1 0h3m2 0h1m2 0h2m1 0h4M6 22.5h1m3 0h1m2 0h1m1 0h1m3 0h1m4 0h3m4 0h1m3 0h1m1 0h1m1 0h2M4 23.5h2m1 0h3m2 0h1m2 0h8m4 0h1m3 0h2m3 0h2m1 0h1M5 24.5h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m3 0h1M5 25.5h1m1 0h3m1 0h4m2 0h1m3 0h1m1 0h2m2 0h2m1 0h1m1 0h1m4 0h1M6 26.5h1m3 0h3m1 0h1m3 0h1m3 0h1m3 0h2m1 0h2m3 0h2M4 27.5h1m1 0h1m1 0h1m4 0h1m1 0h4m3 0h2m3 0h1m1 0h2m2 0h2m1 0h3M6 28.5h3m1 0h10m1 0h3m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M5 29.5h1m1 0h1m4 0h2m5 0h3m1 0h1m4 0h1m1 0h3m1 0h3m2 0h2M5 30.5h1m1 0h1m2 0h3m1 0h5m1 0h1m1 0h3m4 0h2m2 0h2m2 0h3M4 31.5h1m4 0h1m2 0h1m1 0h4m1 0h2m1 0h1m2 0h2m4 0h2m1 0h2m3 0h1M6 32.5h6m1 0h2m5 0h1m1 0h6m1 0h1m2 0h8M12 33.5h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h1m3 0h1m2 0h3m2 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m3 0h1m1 0h2m1 0h2m1 0h3m2 0h2m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m2 0h4m3 0h4m1 0h1m2 0h1m1 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h5m1 0h1m3 0h2m1 0h2m1 0h2M4 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m9 0h1m3 0h1m1 0h4m3 0h1m1 0h4M4 40.5h7m1 0h2m1 0h1m1 0h5m4 0h2m1 0h2m3 0h1m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaPCM">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaPCM">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Potencia:
+      <span class="expresion">P = <span class="fr"><span class="fr__n">T</span><span class="fr__d">t</span></span> = Fv</span> y <span class="expresion">1&nbsp;hp = 746&nbsp;W</span>. Cantidad de
+      movimiento: <span class="expresion">C = mv</span>; impulso: <span class="expresion">Ft = C<sub>f</sub> − C<sub>i</sub></span>.
+      En un choque, la suma de antes es la de después.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:potencia-cantidad-movimiento" data-modos='[
+      {"id":"potencia","nombre":"Potencia","generadores":["pcm-potencia","pcm-potencia","pcm-ideas-potencia"]},
+      {"id":"cantidad","nombre":"Cantidad de movimiento","generadores":["pcm-cantidad","pcm-cantidad","pcm-ideas-cantidad"]},
+      {"id":"choques","nombre":"Choques","generadores":["pcm-choques","pcm-choques","pcm-ideas-choques"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["pcm-potencia","pcm-cantidad","pcm-choques","pcm-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-potencia-cantidad-movimiento.pdf?v=20261210" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/derivada.html">← En matemáticas: la derivada</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

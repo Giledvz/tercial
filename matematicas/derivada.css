@@ -1,0 +1,187 @@
+/* La derivada: la notación «lím» con «h → 0» abajo, las dos escenas (de la secante a la tangente, y la pendiente en
+   cada punto), la figura fija de la tangente y la normal, y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Las clases llevan el prefijo der-.
+   El color del nivel marca sólo la curva, sus puntos y el rastro de la derivada. La cuadrícula, el marco, la secante,
+   la tangente, la normal y todo lo demás van en los neutros: cuál recta es cuál se dice con texto. Los textos de las
+   escenas y de la figura van con la letra del texto (IBM Plex Sans), que trae cifras claras, el ² y el signo menos:
+   se leen igual al leer y en la tele. */
+
+/* ---------- La notación: «lím» y, abajo, «h → 0» (la misma de Los límites) ---------- */
+/* Un inline-flex en columna toma la línea base de su primer renglón: «lím» va en el renglón del texto y lo de abajo
+   cuelga, más chico, como en el pizarrón. */
+.lim {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: .2em;
+  line-height: 1;
+}
+
+.lim__x {
+  margin-top: .16em;
+  font-family: var(--font-family-body);
+  font-size: .58em;
+  white-space: nowrap;
+}
+
+/* ---------- Las escenas ---------- */
+.der-escena text,
+.der-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.der-escena-figura .der-escena { max-width: 100%; }
+
+.der-rejilla,
+.der-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.der-eje,
+.der-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.der-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.der-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.der-marca--letra { font-style: italic; font-size: 13px; }
+
+.der-escena .der-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.der-fondo { fill: var(--color-bg-page); stroke: none; }
+
+.der-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La secante, fina y gris; la tangente, en el color del texto y un poco más gruesa: se distinguen sin otro color. */
+.der-secante {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.der-tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.der-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.der-punto--chico { stroke-width: 1; }
+
+.der-letra { fill: var(--color-text-primary); font-size: 14px; font-style: italic; }
+
+.der-fila { fill: var(--color-text-primary); font-size: 14px; }
+.der-fila--meta { fill: var(--color-text-secondary); }
+.der-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* ---------- La figura fija: la tangente y la normal ---------- */
+.der-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.der-fig--tn { max-width: 14rem; }
+
+.der-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.der-fig__tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.der-fig__normal {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.der-fig__angulo {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.der-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.der-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.der-fig__texto { fill: var(--color-text-primary); font-size: 12px; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .der-escena text,
+html[data-proyeccion] .es-proyectada .der-fig text { font-family: var(--tele-cuenta); }
+
+/* La figura mide lo que su pantalla, no los rem de la lectura (leccion.css le pone un tope de alto). */
+html[data-proyeccion] .es-proyectada .der-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .der-fig--tn { width: calc(var(--u) * 28); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de leccion.css, a escala. */
+html[data-proyeccion] .es-proyectada .der-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-derivada] .leccion-texto p,
+html[data-proyeccion] .es-proyectada.der-pendientes .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Dos fórmulas, sin flecha: rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.der-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Una derivada con una fracción apilada mide casi dos renglones: en el enunciado del reto y en sus opciones va un poco
+   más chica que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
