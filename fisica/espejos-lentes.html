@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Espejos y lentes · Física · Tercial</title>
+<meta name="description" content="Los espejos cóncavos y convexos y las lentes convergentes y divergentes juntan o separan la luz. El foco, f = R/2, los tres rayos, las imágenes reales y virtuales, la ecuación 1/f = 1/do + 1/di y el aumento. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-espejos-lentes">
+<meta name="tercial:resource-title" content="Espejos y lentes">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="espejos-lentes">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./espejos-lentes.css?v=20261208">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-espejos-lentes.js?v=20261208"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-espejos-lentes.js?v=20261208"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 20 · Física</p>
+    <h1 class="hero__title">Espejos y <em>lentes</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Por dentro, una cuchara te devuelve tu cara de cabeza, y una lupa agranda las
+      letras. Aquí ves los espejos cóncavos y convexos, las lentes convergentes y divergentes, el foco, las imágenes
+      reales y virtuales, y la ecuación de los espejos y las lentes.</span><span data-solo-proyeccion>Los espejos cóncavos y convexos, las lentes convergentes y divergentes, el foco, las imágenes reales y virtuales, y su ecuación.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 8 del temario: óptica</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/hiperbola.html">En matemáticas: la hipérbola</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaEL" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaEL">
+        <span class="lesson-section__kicker">Idea central</span> Juntan o separan la luz
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Espejos y lentes desvían la luz y forman imágenes.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Un espejo</span><span>al reflejarla</span></p>
+        <p><span class="tele-formulas__rotulo">Una lente</span><span>al refractarla</span></p>
+      </div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Al reflejarla <em>o al refractarla</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./luz.html">La luz</a> viste que un espejo plano te devuelve tu imagen tal cual: del mismo tamaño,
+          derecha y tan atrás del espejo como tú estás adelante. Si el espejo es curvo, cada rayo rebota con la misma ley
+          de la reflexión, pero la normal cambia de un punto a otro, y los rayos se juntan o se separan.</p>
+        <p>Una <strong>lente</strong> es un vidrio pulido con caras curvas. La luz se desvía al entrar al vidrio y al
+          salir, por <strong>refracción</strong>, y también se junta o se separa. Los espejos curvos y las lentes forman
+          <strong>imágenes</strong>: tu cara en una cuchara, las letras en una lupa, la foto en una cámara.</p>
+        <p>El <strong>eje</strong> es la recta que pasa por el centro del espejo o de la lente, perpendicular a él. Los
+          rayos que llegan paralelos al eje dicen cómo es cada uno.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Juntan o separan.</strong> Los espejos <strong>cóncavos</strong>,
+        hundidos como el interior de una cuchara, y las lentes <strong>convergentes</strong>, más gruesas en el centro que
+        en la orilla, juntan en un punto, el <strong>foco</strong>, los rayos que les llegan paralelos a su eje. Los
+        espejos <strong>convexos</strong>, abombados como el dorso de la cuchara, y las lentes <strong>divergentes</strong>,
+        más delgadas en el centro, los separan: salen como si vinieran de un foco que está detrás.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los cóncavos y las convergentes juntan los rayos en el foco; los convexos y las divergentes los separan.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cóncavo</span><span>hundido, como una cuchara</span></p>
+          <p><span class="tele-formulas__rotulo">Convergente</span><span>más gruesa en el centro</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaEL" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaEL">
+        <span class="lesson-section__kicker">Observa</span> Dónde se juntan los rayos
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Seis rayos paralelos al eje llegan a un espejo cóncavo. Cada uno rebota con
+      la ley de la reflexión: en el punto donde pega, la normal apunta al centro C de la esfera de la que el espejo es un
+      pedazo. Fíjate dónde se juntan. Luego llega un espejo convexo. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-el" data-escena-fisica="espejos" viewBox="0 0 480 300" role="img" aria-labelledby="espejosTitulo">
+        <title id="espejosTitulo">Un espejo cóncavo, un pedazo de esfera, con su eje horizontal. Llegan seis rayos de luz
+          paralelos al eje, rebotan en el espejo y todos pasan por el foco F, que está a la mitad entre el espejo y el centro
+          C de la esfera. Aparecen C, la esfera punteada y las distancias f, del espejo al foco, y R, del espejo a C: f es la
+          mitad de R. Luego el espejo cambia por uno convexo: los rayos rebotan separándose, y sus prolongaciones punteadas
+          se juntan detrás del espejo, en su foco F, a la mitad entre el espejo y su centro C.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El cóncavo junta los rayos en el foco F, a la mitad entre el espejo y C; el convexo los separa.</strong><span data-solo-lectura>
+        Las prolongaciones de los rayos del convexo, punteadas, se juntan detrás del espejo, en su foco. El espejo de la
+        escena es poco hundido a propósito: un pedazo de esfera sólo junta en F los rayos que le llegan cerca del
+        eje.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="el-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, una lente convergente con
+        <span class="expresion">f = 10&nbsp;cm</span>. La flecha es el objeto, de 4&nbsp;cm, y se acerca a la lente: a 30, 20, 15,
+        10 y 5&nbsp;cm. De su punta salen tres rayos: uno paralelo al eje, uno por el centro de la lente y uno por el foco.
+        Donde se cruzan, está la punta de la imagen.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-el" data-escena-fisica="lente" viewBox="0 0 480 300" role="img" aria-labelledby="lenteTitulo">
+          <title id="lenteTitulo">Una lente convergente con distancia focal de 10 centímetros, sus dos focos F y las marcas
+            2F a cada lado. Una flecha de 4 centímetros, el objeto, se acerca a la lente. De su punta salen tres rayos: el
+            paralelo al eje sale por el foco del otro lado, el que pasa por el centro sigue derecho y el que pasa por el foco
+            sale paralelo. Con el objeto a 30 centímetros, la imagen queda a 15, de cabeza y de la mitad de alto; a 20, queda
+            a 20, de cabeza y del mismo tamaño; a 15, queda a 30, de cabeza y del doble. A 10, en el foco, los rayos salen
+            paralelos y no se forma imagen. A 5, los rayos se separan y sus prolongaciones punteadas se juntan del mismo
+            lado del objeto, a 10 centímetros de la lente: la imagen es virtual, derecha y del doble.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Lejos de la lente, la imagen es real y de cabeza; en el foco, no hay imagen; más cerca, es virtual y
+          derecha.</strong><span data-solo-lectura> Con <span class="expresion">f = 10&nbsp;cm</span>: el objeto a 30&nbsp;cm da la
+          imagen a 15&nbsp;cm, de la mitad de alto (<span class="expresion">M = −0.5</span>); a 20&nbsp;cm, a 20&nbsp;cm y del mismo
+          tamaño (<span class="expresion">M = −1</span>); a 15&nbsp;cm, a 30&nbsp;cm y del doble
+          (<span class="expresion">M = −2</span>); a 10&nbsp;cm, en el foco, los rayos salen paralelos; a 5&nbsp;cm, la imagen es
+          virtual, a 10&nbsp;cm del mismo lado, y del doble (<span class="expresion">M = 2</span>). Como en los libros, la
+          lente es delgada: los rayos se doblan en su plano central.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEspejos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEspejos">
+        <span class="lesson-section__kicker">Reglas</span> Los espejos curvos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Su foco está a la mitad del radio.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Distancia focal</span><span>f = <span class="fr"><span class="fr__n">R</span><span class="fr__d">2</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Son pedazos de esfera: C, su centro; R, su radio.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Un espejo curvo es un pedazo de una esfera, pulido por dentro o por fuera. El centro de la
+        esfera es el <strong>centro de curvatura</strong>, C, y su radio es el <strong>radio de curvatura</strong>, R.
+        El foco F queda a la mitad, entre el espejo y C: la <strong>distancia focal</strong>, del espejo al foco, es
+        <span class="expresion">f = <span class="fr"><span class="fr__n">R</span><span class="fr__d">2</span></span></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Cóncavo</span><p>Pulido por dentro, hundido. Su foco queda enfrente del
+          espejo, y f es positiva. Lo usan el espejo de maquillaje, que agranda tu cara, y los faros de los coches, con la
+          lámpara en el foco.</p></li>
+        <li><span class="worked-steps__label">Convexo</span><p>Pulido por fuera, abombado. Su foco queda detrás del
+          espejo, y f es negativa. Lo usan los retrovisores de los coches y los espejos de las esquinas de las tiendas:
+          dejan ver más espacio, con todo más chico.</p></li>
+      </ol>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El cóncavo tiene el foco enfrente; el convexo, detrás.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cóncavo</span><span>maquillaje, faros</span></p>
+          <p><span class="tele-formulas__rotulo">Convexo</span><span>retrovisores, tiendas</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El convexo deja ver más espacio, con todo más chico.</p>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Esfera o parábola.</strong> Cerca de su eje, un espejo de
+        esfera se porta casi como uno de parábola, que junta en su foco todos los rayos que le llegan paralelos, como
+        viste en <a href="../matematicas/parabola.html">La parábola</a>, en matemáticas.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cerca del eje, la esfera se porta como una parábola.</p>
+        <p class="tele-idea__apoyo">La parábola junta en su foco todos los rayos paralelos.</p>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El telescopio de Cassegrain.</strong> Su espejo grande es
+        cóncavo, con forma de parábola, y junta la luz de una estrella. Antes de que esa luz llegue al foco, un espejito
+        convexo con forma de hipérbola la recibe y la manda hacia su otro foco, detrás del espejo grande: sale por un hoyo
+        en su centro, donde está el ojo o la cámara. Así el telescopio es mucho más corto. La hipérbola la ves esta semana
+        en <a href="../matematicas/hiperbola.html">La hipérbola</a>, en matemáticas.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En un telescopio, un espejo de parábola junta la luz y uno de hipérbola la manda detrás.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Espejo grande</span><span>cóncavo, de parábola</span></p>
+          <p><span class="tele-formulas__rotulo">Espejito</span><span>convexo, de hipérbola</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRayos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRayos">
+        <span class="lesson-section__kicker">Reglas</span> Tres rayos y la imagen
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En un espejo cóncavo, tres rayos bastan.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Llega paralelo</span><span>sale por F</span></p>
+        <p><span class="tele-formulas__rotulo">Pasa por el foco</span><span>sale paralelo</span></p>
+        <p><span class="tele-formulas__rotulo">Pasa por C</span><span>regresa por donde vino</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Para hallar la imagen de la punta de un objeto, basta seguir dos de los rayos que salen de
+        ella: donde se cruzan, está la punta de la imagen. El tercero sirve para comprobar. Una lente tiene un foco de cada
+        lado, los dos a la misma distancia f.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Espejo cóncavo</span><p>El que llega paralelo al eje sale por el foco F; el
+          que pasa por F sale paralelo; el que pasa por el centro C regresa por donde vino, porque llega por la
+          normal.</p></li>
+        <li><span class="worked-steps__label">Lente convergente</span><p>El que llega paralelo al eje sale por el foco del
+          otro lado; el que pasa por el centro de la lente sigue derecho; el que pasa por el foco de este lado sale
+          paralelo. Son los tres de la escena.</p></li>
+      </ol>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En una lente convergente, los mismos tres.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Llega paralelo</span><span>sale por F, del otro lado</span></p>
+          <p><span class="tele-formulas__rotulo">Pasa por el centro</span><span>sigue derecho</span></p>
+          <p><span class="tele-formulas__rotulo">Pasa por el foco</span><span>sale paralelo</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Real o virtual.</strong> Si los rayos de verdad se juntan, la
+        imagen es <strong>real</strong>: se puede proyectar en una pantalla, como la de un proyector en la pared, y queda
+        de cabeza. Si los rayos sólo parecen venir de ella, porque lo que se junta son sus prolongaciones, la imagen es
+        <strong>virtual</strong>: no se puede proyectar y queda derecha, como la del espejo plano de
+        <a href="./luz.html">La luz</a> o la de una lupa.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si los rayos se juntan, la imagen es real; si sólo parecen venir de ella, virtual.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Real</span><span>se proyecta, de cabeza</span></p>
+          <p><span class="tele-formulas__rotulo">Virtual</span><span>no se proyecta, derecha</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Dónde queda la imagen</strong> en un espejo cóncavo o en una
+        lente convergente depende de dónde está el objeto. Las marcas son f y 2f; en el espejo, 2f es C, porque
+        <span class="expresion">R = 2f</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La imagen depende de dónde está el objeto.</p>
+      </div>
+      <div class="reference-table-wrap" role="region" aria-label="Dónde queda la imagen" tabindex="0">
+        <table class="reference-table el-tabla">
+          <caption class="visually-hidden">Cómo es la imagen de un espejo cóncavo o de una lente convergente según dónde
+            está el objeto, y para qué se usa</caption>
+          <thead>
+            <tr><th scope="col">El objeto</th><th scope="col">La imagen</th><th scope="col">Para qué</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Más allá de 2f</th><td>real, de cabeza, más chica</td><td>la cámara, el ojo</td></tr>
+            <tr><th scope="row">En 2f</th><td>real, de cabeza, del mismo tamaño</td><td>la fotocopiadora, al 100&nbsp;%</td></tr>
+            <tr><th scope="row">Entre 2f y f</th><td>real, de cabeza, más grande</td><td>el proyector</td></tr>
+            <tr><th scope="row">En f</th><td>no se forma: salen paralelos</td><td>la linterna, el faro</td></tr>
+            <tr><th scope="row">Entre f y el espejo o la lente</th><td>virtual, derecha, más grande</td><td>el maquillaje, la lupa</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Los convexos y las divergentes</strong> siempre dan una imagen
+        virtual, derecha y más chica, esté donde esté el objeto: por eso en el retrovisor todo se ve más chico.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__apoyo">Convexos y divergentes: siempre virtual, derecha y más chica.</p>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El ojo y los lentes.</strong> El ojo es una lente convergente
+        que forma en la retina una imagen real y de cabeza. La miopía, que no deja ver bien de lejos, se corrige con
+        lentes divergentes, y la hipermetropía, que no deja ver bien de cerca, con lentes convergentes. Su graduación va
+        en <strong>dioptrías</strong>: 1 entre la distancia focal en metros, así que una lente de
+        <span class="expresion">f = 0.5&nbsp;m</span> es de 2 dioptrías.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En la retina se forma una imagen real y de cabeza.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">El ojo</span><span>lente convergente</span></p>
+          <p><span class="tele-formulas__rotulo">Miopía</span><span>lentes divergentes</span></p>
+          <p><span class="tele-formulas__rotulo">Hipermetropía</span><span>lentes convergentes</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Graduación en dioptrías: 1 entre f, en metros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEcuacion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEcuacion">
+        <span class="lesson-section__kicker">Reglas</span> La ecuación
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sirve para espejos y lentes.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Ecuación</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Aumento</span><span>M = <span class="fr"><span class="fr__n">h<sub>i</sub></span><span class="fr__d">h<sub>o</sub></span></span> = −<span class="fr"><span class="fr__n">d<sub>i</sub></span><span class="fr__d">d<sub>o</sub></span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">d<sub>o</sub>: objeto; d<sub>i</sub>: imagen.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Con números, dónde queda la imagen sale de una sola ecuación, la misma para los espejos y
+        para las lentes delgadas: <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span></span>. Aquí d<sub>o</sub>
+        es la distancia del objeto al espejo o a la lente, y d<sub>i</sub>, la de la imagen. Muchos libros de México usan otras
+        letras, p y q: <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">p</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">q</span></span></span>. Es la misma ecuación.</p>
+      <p class="section-intro">El <strong>aumento</strong> dice cuántas veces más grande es la imagen que el objeto:
+        <span class="expresion">M = <span class="fr"><span class="fr__n">h<sub>i</sub></span><span class="fr__d">h<sub>o</sub></span></span> = −<span class="fr"><span class="fr__n">d<sub>i</sub></span><span class="fr__d">d<sub>o</sub></span></span></span>, con h<sub>o</sub> la altura del objeto y
+        h<sub>i</sub>, la de la imagen. No tiene unidades. Los signos dicen cómo es la imagen:</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">El foco</span><p>f es positiva en los espejos cóncavos y en las lentes
+          convergentes; negativa en los convexos y en las divergentes, que tienen el foco detrás.</p></li>
+        <li><span class="worked-steps__label">El objeto</span><p>d<sub>o</sub> siempre es positiva.</p></li>
+        <li><span class="worked-steps__label">La imagen</span><p>Si d<sub>i</sub> es positiva, la imagen es real: enfrente del
+          espejo, o del otro lado de la lente. Si es negativa, es virtual: detrás del espejo, o del mismo lado que el
+          objeto.</p></li>
+        <li><span class="worked-steps__label">El aumento</span><p>Si M es negativo, la imagen está de cabeza; si es
+          positivo, derecha. Sin el signo, M dice el tamaño: si es mayor que 1, la imagen es más grande que el objeto; si
+          es menor, más chica.</p></li>
+      </ol>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada signo dice algo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cóncavo o convergente</span><span>f positiva</span></p>
+          <p><span class="tele-formulas__rotulo">Convexo o divergente</span><span>f negativa</span></p>
+          <p><span class="tele-formulas__rotulo">Imagen real</span><span>d<sub>i</sub> positiva</span></p>
+          <p><span class="tele-formulas__rotulo">Imagen virtual</span><span>d<sub>i</sub> negativa</span></p>
+          <p><span class="tele-formulas__rotulo">De cabeza</span><span>M negativo</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El despeje de pizarrón.</strong> Para hallar d<sub>i</sub>, pasa
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span></span> restando:
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span></span>. Es una resta de fracciones, con
+        común denominador, como en <a href="../matematicas/fracciones.html">Fracciones</a>, y al final <strong>se
+        voltea la fracción</strong>, como en <a href="./despejes.html">Despejes</a>. Con la lente de la escena,
+        <span class="expresion">f = 10&nbsp;cm</span> y <span class="expresion">d<sub>o</sub> = 30&nbsp;cm</span>:
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">30</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span></span>,
+        así que <span class="expresion">d<sub>i</sub> = 15&nbsp;cm</span>. Y <span class="expresion">M = −<span class="fr"><span class="fr__n">15</span><span class="fr__d">30</span></span> = −0.5</span>:
+        de cabeza y de la mitad de alto.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Resta las fracciones y voltea.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Datos</p>
+            <p>f = 10&nbsp;cm</p>
+            <p>d<sub>o</sub> = 30&nbsp;cm</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Despeja</p>
+            <p><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">30</span></span></p>
+            <p>d<sub>i</sub> = <span class="fr"><span class="fr__n">30</span><span class="fr__d">2</span></span> = 15&nbsp;cm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoEL" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoEL">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La distancia focal es la mitad del radio.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f = R = 30&nbsp;cm</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f = <span class="fr"><span class="fr__n">30</span><span class="fr__d">2</span></span> = 15&nbsp;cm</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El espejo tiene R = 30&nbsp;cm.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La mitad</span><p>El foco está a la mitad del radio:
+        <span class="expresion">f = <span class="fr"><span class="fr__n">R</span><span class="fr__d">2</span></span></span>. Un espejo con <span class="expresion">R = 30&nbsp;cm</span> tiene
+        <span class="expresion">f = 15&nbsp;cm</span>, no 30&nbsp;cm.</p></li>
+      <li><span class="worked-steps__label">Fracciones, no distancias</span><p>Para despejar d<sub>i</sub> se restan las
+        fracciones, <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span></span>, y al final se voltea. Restar las
+        distancias da otra cosa: con <span class="expresion">f = 10&nbsp;cm</span> y
+        <span class="expresion">d<sub>o</sub> = 30&nbsp;cm</span>, <span class="expresion">10 − 30 = −20&nbsp;cm</span>, y la imagen está
+        a 15&nbsp;cm.</p></li>
+      <li><span class="worked-steps__label">Negativa no es error</span><p>Si d<sub>i</sub> sale negativa, la imagen es virtual:
+        detrás del espejo, o del mismo lado que el objeto en una lente. En la escena, con el objeto a 5&nbsp;cm,
+        <span class="expresion">d<sub>i</sub> = −10&nbsp;cm</span>.</p></li>
+      <li><span class="worked-steps__label">El signo no es el tamaño</span><p>El signo de M dice si la imagen está de
+        cabeza o derecha; el tamaño lo dice M sin su signo. <span class="expresion">M = −2</span> es de cabeza y del
+        doble, no más chica.</p></li>
+      <li><span class="worked-steps__label">En el foco, nada</span><p>Con el objeto en el foco,
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> = 0</span>, y no hay número que dé 1 entre él
+        igual a 0: no hay imagen. Los rayos salen paralelos y nunca se juntan.</p></li>
+      <li><span class="worked-steps__label">Convexos y divergentes</span><p>Siempre dan una imagen virtual, derecha y más
+        chica. Si con f negativa te sale d<sub>i</sub> positiva, revisa los signos.</p></li>
+      <li><span class="worked-steps__label">Real o virtual</span><p>La imagen real se puede proyectar en una pantalla; la
+        virtual, no: la de una lupa no aparece en la pared.</p></li>
+    </ol>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se restan las fracciones, no las distancias.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d<sub>i</sub> = 10 − 30 = −20&nbsp;cm</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se voltea: 15&nbsp;cm.</p>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una distancia de imagen negativa no es un error.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d<sub>i</sub> = −10&nbsp;cm: me equivoqué</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">d<sub>i</sub> = −10&nbsp;cm: es virtual</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El signo de M dice de cabeza o derecha; el tamaño, sin el signo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">M = −2: más chica</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">M = −2: de cabeza y del doble</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el foco, no hay imagen.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = 0, así que d<sub>i</sub> = 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = 0: no hay imagen</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Los rayos salen paralelos.</p>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Convexos y divergentes siempre dan imagen virtual.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">convexo: real y de cabeza</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">virtual, derecha y más chica</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="el-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La real se proyecta en una pantalla; la virtual, no.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">la de la lupa, en la pared</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">la del proyector, en la pared</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosEL" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosEL">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: f o R,
+        d<sub>o</sub>, h<sub>o</sub>… Marca el que te piden.</span><span data-solo-proyeccion>Nombra cada dato.</span></p></li>
+      <li><span class="worked-steps__label">Signos</span><p><span data-solo-lectura>f es positiva en un cóncavo o una
+        convergente, y negativa en un convexo o una divergente. d<sub>o</sub>, siempre positiva.</span><span data-solo-proyeccion>f negativa en convexos y divergentes.</span></p></li>
+      <li><span class="worked-steps__label">Despeja</span><p><span data-solo-lectura>Resta las fracciones con común
+        denominador y voltea. Luego, el aumento.</span><span data-solo-proyeccion>Resta las fracciones y voltea.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una vela de 4&nbsp;cm está a 30&nbsp;cm de un espejo cóncavo con
+          R = 40&nbsp;cm. ¿Dónde queda su imagen, cómo es y cuánto mide?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>f = 20&nbsp;cm</p>
+          <p>d<sub>i</sub> = 60&nbsp;cm</p>
+          <p>M = −2</p>
+          <p>h<sub>i</sub> = −8&nbsp;cm: real, de cabeza y del doble</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">R = 40&nbsp;cm</span>,
+            <span class="expresion">d<sub>o</sub> = 30&nbsp;cm</span> y <span class="expresion">h<sub>o</sub> = 4&nbsp;cm</span>. Buscas d<sub>i</sub>, M
+            y h<sub>i</sub>.</p></li>
+          <li><span class="worked-steps__label">El foco</span><p>
+            <span class="expresion">f = <span class="fr"><span class="fr__n">R</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">40</span><span class="fr__d">2</span></span> = 20&nbsp;cm</span>, positiva: el espejo es cóncavo.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">60</span></span> − <span class="fr"><span class="fr__n">2</span><span class="fr__d">60</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">60</span></span></span>,
+            así que <span class="expresion">d<sub>i</sub> = 60&nbsp;cm</span>.</p></li>
+          <li><span class="worked-steps__label">El aumento</span><p>
+            <span class="expresion">M = −<span class="fr"><span class="fr__n">60</span><span class="fr__d">30</span></span> = −2</span> y
+            <span class="expresion">h<sub>i</sub> = M × h<sub>o</sub> = −2 × 4 = −8&nbsp;cm</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">60</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">60</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">60</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">60</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span></span>. Sí.
+            <strong>La imagen queda a 60&nbsp;cm, enfrente del espejo: es real, está de cabeza y mide 8&nbsp;cm, el doble.</strong>
+            Si pones una hoja ahí, la ves. Cuadra con la tabla: la vela está entre f y 2f.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Lees con una lupa de f = 12&nbsp;cm, a 8&nbsp;cm de la página. ¿Dónde
+          queda la imagen de las letras y cuántas veces más grande se ve?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>d<sub>i</sub> = −24&nbsp;cm</p>
+          <p>M = 3</p>
+          <p>Virtual, derecha y del triple</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">f = 12&nbsp;cm</span>, positiva: una lupa
+            es una lente convergente. <span class="expresion">d<sub>o</sub> = 8&nbsp;cm</span>. Buscas d<sub>i</sub> y M.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">12</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">24</span></span> − <span class="fr"><span class="fr__n">3</span><span class="fr__d">24</span></span> = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">24</span></span></span>,
+            así que <span class="expresion">d<sub>i</sub> = −24&nbsp;cm</span>.</p></li>
+          <li><span class="worked-steps__label">El aumento</span><p>
+            <span class="expresion">M = −<span class="fr"><span class="fr__n">(−24)</span><span class="fr__d">8</span></span> = <span class="fr"><span class="fr__n">24</span><span class="fr__d">8</span></span> = 3</span>.</p></li>
+          <li><span class="worked-steps__label">Cómo es</span><p>d<sub>i</sub> negativa: virtual, del mismo lado que la página, a
+            24&nbsp;cm de la lupa. M positivo: derecha. Y del triple de tamaño.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">8</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">24</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">24</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">24</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">24</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">12</span></span></span>. Sí.
+            <strong>Ves las letras derechas y del triple de tamaño;</strong> esa imagen no se puede proyectar en una
+            pantalla.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["el-espejos", "el-lentes", "el-imagen", "el-imagen"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-espejos-lentes.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h7M4 5.5h1m5 0h1m2 0h1m3 0h2m1 0h2m1 0h1m2 0h1m1 0h5m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m4 0h4m2 0h4m1 0h1m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m7 0h1m1 0h1m2 0h2m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m1 0h1m3 0h1m3 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m4 0h1m1 0h1m4 0h3m1 0h2m1 0h2m1 0h1m1 0h5M9 13.5h1m1 0h1m2 0h3m1 0h4m5 0h1m4 0h1m2 0h1m2 0h2M5 14.5h1m1 0h5m4 0h1m4 0h1m2 0h1m1 0h1m1 0h8m2 0h3M5 15.5h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m4 0h3m2 0h1m1 0h2m1 0h2m3 0h1M4 16.5h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m4 0h5m1 0h3m1 0h1m1 0h3M4 17.5h3m5 0h2m6 0h2m1 0h5m1 0h1m2 0h1m2 0h1M6 18.5h1m3 0h2m1 0h1m1 0h1m2 0h4m2 0h1m1 0h1m1 0h1m1 0h2m1 0h5m2 0h1M4 19.5h2m1 0h1m1 0h1m2 0h2m6 0h3m2 0h1m1 0h1m4 0h5M4 20.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M6 21.5h1m6 0h1m2 0h1m1 0h2m2 0h1m1 0h2m1 0h3m2 0h2m5 0h1M5 22.5h1m2 0h3m3 0h2m1 0h4m2 0h1m1 0h2m4 0h1m3 0h1m1 0h1m1 0h2M4 23.5h1m1 0h1m1 0h2m2 0h2m4 0h2m3 0h3m1 0h2m1 0h1m2 0h2m5 0h1M4 24.5h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3M5 25.5h1m1 0h3m1 0h1m1 0h1m9 0h2m2 0h2m1 0h1m1 0h1m4 0h1M5 26.5h4m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h4m1 0h2M4 27.5h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h2m6 0h2m1 0h4m1 0h2m3 0h1M4 28.5h3m1 0h1m1 0h2m1 0h7m2 0h5m2 0h3m1 0h2m1 0h1m1 0h3M4 29.5h6m1 0h3m1 0h3m1 0h2m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m1 0h1m1 0h1m1 0h8m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m4 0h2m1 0h2m3 0h2M4 32.5h1m2 0h1m1 0h2m3 0h2m4 0h2m4 0h1m1 0h9m1 0h3M12 33.5h1m7 0h2m1 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m3 0h3m1 0h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m1 0h8m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h4m1 0h4m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m3 0h3m2 0h1m1 0h4m1 0h2m2 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h1m8 0h4M4 39.5h1m5 0h1m3 0h3m1 0h2m2 0h4m5 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h2m5 0h3m1 0h1m2 0h1m2 0h2m3 0h1m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaEL">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaEL">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Usa
+      <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>o</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">d<sub>i</sub></span></span></span>, con f negativa en los convexos y en
+      las divergentes, y <span class="expresion">M = −<span class="fr"><span class="fr__n">d<sub>i</sub></span><span class="fr__d">d<sub>o</sub></span></span></span>.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:espejos-lentes" data-modos='[
+      {"id":"espejos","nombre":"Espejos","generadores":["el-espejos"]},
+      {"id":"lentes","nombre":"Lentes","generadores":["el-lentes"]},
+      {"id":"imagen","nombre":"La imagen","generadores":["el-imagen"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["el-espejos","el-lentes","el-imagen"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-espejos-lentes.pdf?v=20261208" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/hiperbola.html">← En matemáticas: la hipérbola</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

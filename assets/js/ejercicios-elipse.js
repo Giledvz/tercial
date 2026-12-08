@@ -84,11 +84,14 @@
   // (x − 3)², (x + 3)² o x².
   function binomio(v, h) { return h === 0 ? cuad(v) : cuad('(' + menos(v, h) + ')'); }
   // La ordinaria: (x − h)²/dx + (y − k)²/dy = r.
-  // Entre la última fracción, el «=» y lo de la derecha van espacios que no se parten (U+00A0): en una pantalla
-  // angosta, la ecuación se corta en el «+», nunca deja el «= 1» solo en otro renglón.
+  // Entre la última fracción, el «=» y lo de la derecha van espacios que no se parten (U+00A0). Junto a una
+  // fracción apilada (un inline-block) el navegador parte de todos modos, así que la última fracción y su «= 1» van
+  // además en un eli-junto (white-space: nowrap, en elipse.css): en una pantalla angosta, la ecuación se corta en
+  // el «+», nunca deja el «= 1» solo en otro renglón.
   var IGUAL = '\u00A0=\u00A0';
+  function junto(s) { return '<span class="eli-junto">' + s + '</span>'; }
   function ordinaria(h, k, dx, dy, r) {
-    return fr(binomio('x', h), dx) + ' + ' + fr(binomio('y', k), dy) + IGUAL + num(r === undefined ? 1 : r);
+    return fr(binomio('x', h), dx) + ' + ' + junto(fr(binomio('y', k), dy) + IGUAL + num(r === undefined ? 1 : r));
   }
   // En la prosa (los pasos, los errores y un enunciado que es una frase), las fracciones van en línea, como en las
   // frases de la tele: «(x − 3)²/25 + (y + 1)²/16 = 1», «e = 3/5». Las apiladas quedan para las ecuaciones solas.
