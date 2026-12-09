@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fluidos en movimiento · Física · Tercial</title>
+<meta name="description" content="El gasto, G = V/t = Av; la ecuación de continuidad, A₁v₁ = A₂v₂; el principio de Bernoulli; el teorema de Torricelli, v² = 2gh; la botella con agujeros, terminada; la viscosidad, la tensión superficial y la capilaridad. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-fluidos-movimiento">
+<meta name="tercial:resource-title" content="Fluidos en movimiento">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="fluidos-movimiento">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./fluidos-movimiento.css?v=20261211">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fluidos-movimiento.js?v=20261211"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-fluidos-movimiento.js?v=20261211"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 23 · Física</p>
+    <h1 class="hero__title">Fluidos en <em>movimiento</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuando aprietas la punta de una manguera, el agua sale más rápido. Y donde un
+      fluido va más rápido, su presión baja. Aquí ves el gasto, la ecuación de continuidad, el principio de Bernoulli, el
+      teorema de Torricelli, la viscosidad, la tensión superficial y la capilaridad.</span><span data-solo-proyeccion>El
+      gasto, la ecuación de continuidad, el principio de Bernoulli, el teorema de Torricelli, la viscosidad, la tensión
+      superficial y la capilaridad.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 7 del temario: fluidos</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/maximos-minimos.html">En matemáticas: máximos y mínimos</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFM">
+        <span class="lesson-section__kicker">Idea central</span> Lo que entra tiene que salir
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Si aprietas la punta de la manguera, el agua sale más rápido: lo que entra tiene que
+        salir.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Gasto</span><span>G = <span class="fr"><span class="fr__n">V</span><span class="fr__d">t</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">El volumen que pasa cada segundo.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Lo que entra tiene que <em>salir</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Cuando aprietas la punta de una manguera, el agua sale más rápido y llega más lejos. ¿Por qué? El agua no se
+          acumula dentro de la manguera: lo que entra por la llave tiene que salir por la punta en el mismo tiempo. Si la
+          salida es más angosta, el agua tiene que pasar más rápido. El volumen que pasa cada segundo es el
+          <strong>gasto</strong>.</p>
+        <p>La segunda idea sorprende más: donde un fluido va más rápido, su <strong>presión</strong> baja. Es el
+          <strong>principio de Bernoulli</strong>. Por eso el atomizador de un perfume sube el líquido y dos hojas de papel
+          se juntan cuando soplas entre ellas.</p>
+        <p>Con esas dos ideas y la caída libre de <a href="./mrua.html#reglasCaida">MRUA</a> terminas la botella con
+          agujeros de <a href="./densidad-presion.html#reglasLiquido">Densidad y presión</a>: con qué rapidez sale el agua
+          por cada agujero y hasta dónde llega. Al final, la <strong>viscosidad</strong>, que es la fricción dentro de un
+          fluido, y la <strong>tensión superficial</strong> y la <strong>capilaridad</strong>, que explican por qué un clip
+          se sostiene sobre el agua y por qué el agua sube por una servilleta.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Y donde un fluido va más rápido, su presión baja.</p>
+        <p class="tele-idea__apoyo">Con esas dos ideas: la manguera, el atomizador y la botella con agujeros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaFM" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaFM">
+        <span class="lesson-section__kicker">Observa</span> Un tubo que se angosta y una botella con agujeros
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un tubo horizontal se angosta: en lo ancho, su sección mide 300&nbsp;cm²; en lo
+      angosto, 100&nbsp;cm². El agua entra a 1&nbsp;m/s, y los puntos viajan con ella. Arriba, dos tubitos verticales, los
+      <strong>piezómetros</strong>, miden la presión: el agua sube en cada uno hasta que el peso de su columna equilibra la
+      presión de abajo. Va en cámara lenta, 10 veces más despacio.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-fm" data-escena-fisica="tubo" viewBox="0 0 480 300" role="img" aria-labelledby="tuboTitulo">
+        <title id="tuboTitulo">Un tubo horizontal, visto de lado, que se angosta: de 300 centímetros cuadrados de sección a
+          100. Unos puntos viajan con el agua: avanzan a 1 metro por segundo en lo ancho y a 3 en lo angosto, donde quedan
+          tres veces más separados; por los dos tramos pasan 30 litros cada segundo. Arriba, dos tubitos verticales miden
+          la presión: en el de lo ancho, el agua sube 0.6 metros, 6,000 pascales; en el de lo angosto, 0.2 metros, 2,000
+          pascales. Donde el agua va más rápido, la presión baja 4,000 pascales.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>En lo angosto, el agua va 3 veces más rápido y su presión baja 4,000&nbsp;Pa.</strong><span data-solo-lectura>
+        Por los dos tramos pasa el mismo gasto: 300&nbsp;cm² son 0.03&nbsp;m², y
+        <span class="expresion">G = Av = 0.03 × 1 = 0.03&nbsp;m³/s</span>, que son 30&nbsp;L/s. En lo angosto, de 0.01&nbsp;m²,
+        <span class="expresion">v = <span class="fr"><span class="fr__n">0.03</span><span class="fr__d">0.01</span></span> = 3&nbsp;m/s</span>: por eso los puntos quedan tres veces más separados.
+        La presión baja <span class="expresion">500 × (3² − 1²) = 4,000&nbsp;Pa</span>, de 6,000&nbsp;Pa a 2,000&nbsp;Pa. Los
+        piezómetros lo muestran: con <span class="expresion">P<sub>h</sub> = ρgh</span>, 6,000&nbsp;Pa sostienen una columna de
+        agua de <span class="expresion">h = <span class="fr"><span class="fr__n">6,000</span><span class="fr__d">1,000 × 10</span></span> = 0.6&nbsp;m</span> sobre el centro del tubo, y 2,000&nbsp;Pa,
+        una de 0.2&nbsp;m. Son presiones del agua, sin contar la del aire, que empuja igual en todas partes.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="fm-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, la botella con agujeros de
+        <a href="./densidad-presion.html#reglasLiquido">Densidad y presión</a>, terminada. Un bote en el piso tiene el agua
+        a 1&nbsp;m, y una llave lo sigue llenando: el nivel no baja. En su pared hay tres agujeros, a 0.2, 0.5 y 0.8&nbsp;m del piso,
+        un poco corridos uno junto al otro, para que el chorro de arriba pase detrás del de en medio sin chocar con él.
+        También va en cámara lenta, 8 veces más despacio.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-fm" data-escena-fisica="bote" viewBox="0 0 480 300" role="img" aria-labelledby="boteTitulo">
+          <title id="boteTitulo">Un bote en el piso, con el agua a 1 metro de altura; una llave lo sigue llenando y el nivel
+            no baja. Una regla marca los metros. En la pared derecha tiene tres agujeros, a 0.8, 0.5 y 0.2 metros del piso.
+            Se quitan los tapones y salen tres chorros horizontales que caen como parábolas: el de arriba sale a 2 metros por
+            segundo, el de en medio a unos 3.2 y el de abajo a 4. El de arriba y el de abajo caen a 0.8 metros de la pared;
+            el de en medio, a 1 metro: llega más lejos. El chorro de arriba pasa detrás del de en medio.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>El chorro de abajo sale más rápido, pero el de en medio llega más lejos: a 1&nbsp;m, y los otros dos, a
+          0.8&nbsp;m.</strong><span data-solo-lectura> Por el agujero de abajo, 0.8&nbsp;m bajo la superficie, el agua sale a 4&nbsp;m/s;
+          por el de en medio, a <span class="expresion">√10 ≈ 3.2&nbsp;m/s</span>, y por el de arriba, a 2&nbsp;m/s. Pero el de abajo
+          cae desde sólo 0.2&nbsp;m y toca el piso en 0.2&nbsp;s, mientras que el de arriba tarda 0.4&nbsp;s en caer. Cada chorro es una
+          parábola con el vértice en su agujero. Las cuentas, en las reglas.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasGastoFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasGastoFM">
+        <span class="lesson-section__kicker">Reglas</span> El gasto y la continuidad
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El gasto es el volumen que pasa cada segundo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Gasto</span><span>G = <span class="fr"><span class="fr__n">V</span><span class="fr__d">t</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">En un tubo</span><span>G = Av</span></p>
+        <p><span class="tele-formulas__rotulo">Litros</span><span>1&nbsp;m³ = 1,000&nbsp;L</span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">El <strong>gasto</strong> es el volumen de fluido que pasa cada segundo por un tubo, una llave o
+        un río: <span class="expresion">G = <span class="fr"><span class="fr__n">V</span><span class="fr__d">t</span></span></span>. Se mide en m³/s y, para cantidades chicas, en L/s.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Litros</span><p><span class="expresion">1&nbsp;m³ = 1,000&nbsp;L</span>. Para pasar de L/s
+          a m³/s se usa un paréntesis, como en <a href="./conversiones-unidades.html#reglasFactor">Conversiones de
+          unidades</a>: los litros se cancelan y quedan metros cúbicos. Los minutos, igual, pasan a segundos.</p></li>
+        <li><span class="worked-steps__label">En un tubo</span><p>Si el agua llena un tubo de sección A y avanza con rapidez
+          v, en cada segundo recorre v metros: pasa un cilindro de agua de base A y largo v. Por eso
+          <span class="expresion">G = Av</span>, el área por la rapidez. El área va en m²; de cm² a m², con el paréntesis al
+          cuadrado, como en <a href="./conversiones-unidades.html#cuidadoAreas">Conversiones de unidades</a>.</p></li>
+      </ol>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Una cubeta.</strong> Una cubeta de 20&nbsp;L se llena en 10&nbsp;s: el gasto
+        de la llave es <span class="expresion">G = <span class="fr"><span class="fr__n">20&nbsp;L</span><span class="fr__d">10&nbsp;s</span></span> = 2&nbsp;L/s</span>. En metros cúbicos por segundo,
+        <span class="expresion">G = 2&nbsp;<span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">L</span></span><span class="fr__d">s</span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m³</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">L</span></span></span><span class="conv-par">)</span></span> = 0.002&nbsp;m³/s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cubeta de 20&nbsp;L, llena en 10&nbsp;s.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Gasto</p>
+            <p>G = <span class="fr"><span class="fr__n">20&nbsp;L</span><span class="fr__d">10&nbsp;s</span></span></p>
+            <p>G = 2&nbsp;L/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Metros cúbicos</p>
+            <p>G = 2&nbsp;<span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">L</span></span><span class="fr__d">s</span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m³</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">L</span></span></span><span class="conv-par">)</span></span></p>
+            <p>G = 0.002&nbsp;m³/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La continuidad.</strong> En un tubo sin fugas, el agua no se
+        acumula ni se pierde: el gasto es el mismo en todas partes,
+        <span class="expresion">A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub></span>. Es la <strong>ecuación de
+        continuidad</strong>. Donde el tubo se angosta, el agua va más rápido: a la mitad del área, el doble de rapidez. En la
+        escena, <span class="expresion">300 × 1 = 100 × 3</span>: a la tercera parte del área, el triple. Para comparar dos
+        tramos, las áreas pueden quedarse en cm², las dos en la misma unidad.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sin fugas, el gasto es el mismo en todo el tubo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Continuidad</span><span>A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub></span></p>
+          <p><span class="tele-formulas__rotulo">En la escena</span><span>300 × 1 = 100 × 3</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con el diámetro, ojo.</strong> El área de un círculo es
+        <span class="expresion">A = πr²</span>: va con el cuadrado. A la mitad del diámetro, el área es la cuarta parte,
+        porque <span class="expresion">2² = 4</span>, y la rapidez se cuadruplica. A un tercio del diámetro, el área es la
+        novena parte y la rapidez, 9 veces. No hace falta π: basta la razón de los diámetros, al cuadrado.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con el diámetro, el área va al cuadrado: A = πr².</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Diámetro</span><span>d</span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">d</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Área</span><span>A</span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">A</span><span class="fr__d">4</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Rapidez</span><span>v</span><span class="tele-formulas__flecha">→</span><span>4v</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasBernoulliFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasBernoulliFM">
+        <span class="lesson-section__kicker">Reglas</span> Bernoulli y Torricelli
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Bernoulli: se conserva la energía de cada metro cúbico.</p>
+      <div class="tele-formulas fm-larga">
+        <p><span class="tele-formulas__rotulo">Bernoulli</span><span>P<sub>1</sub> + <span class="fr"><span class="fr__n">ρv<sub>1</sub>²</span><span class="fr__d">2</span></span> + ρgh<sub>1</sub> = P<sub>2</sub> + <span class="fr"><span class="fr__n">ρv<sub>2</sub>²</span><span class="fr__d">2</span></span> + ρgh<sub>2</sub></span></p>
+      </div>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">El <strong>principio de Bernoulli</strong>: en un fluido que corre sin fricción, a la misma
+        altura, donde la rapidez sube, la presión baja. Su ecuación es la conservación de la energía de
+        <a href="./energia-mecanica.html#reglasConservacion">Energía mecánica</a>, por cada metro cúbico de fluido:
+        <span class="expresion">P<sub>1</sub> + <span class="fr"><span class="fr__n">ρv<sub>1</sub>²</span><span class="fr__d">2</span></span> + ρgh<sub>1</sub> = P<sub>2</sub> + <span class="fr"><span class="fr__n">ρv<sub>2</sub>²</span><span class="fr__d">2</span></span> + ρgh<sub>2</sub></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Las piezas</span><p><span class="expresion"><span class="fr"><span class="fr__n">ρv²</span><span class="fr__d">2</span></span></span> es como la
+          <a href="./energia-mecanica.html#reglasCinetica">energía cinética</a>, <span class="expresion"><span class="fr"><span class="fr__n">mv²</span><span class="fr__d">2</span></span></span>,
+          y <span class="expresion">ρgh</span> es como la <a href="./energia-mecanica.html#reglasPotencial">potencial</a>,
+          <span class="expresion">mgh</span>: en lugar de la masa va la densidad, que es la masa de cada metro
+          cúbico. La presión también cuenta como energía por metro cúbico:
+          <span class="expresion">1&nbsp;Pa = 1 N/m² = 1 J/m³</span>.</p></li>
+        <li><span class="worked-steps__label">Las letras</span><p>Aquí <strong>P es la presión</strong>, en pascales, como en
+          <a href="./densidad-presion.html#reglasPresion">Densidad y presión</a>; en
+          <a href="./potencia-cantidad-movimiento.html#reglasPotenciaPCM">Potencia y cantidad de movimiento</a>, P era la
+          potencia. ρ es la densidad: la del agua es <span class="expresion">ρ = 1,000&nbsp;kg/m³</span>. G es el gasto, el peso
+          es una fuerza, <span class="expresion">F = mg</span>, y <span class="expresion">g = 10&nbsp;m/s²</span>.</p></li>
+      </ol>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>En un tubo horizontal.</strong> Las dos alturas son iguales,
+        <span class="expresion">h<sub>1</sub> = h<sub>2</sub></span>, y los términos ρgh se cancelan:
+        <span class="expresion">P<sub>1</sub> − P<sub>2</sub> = <span class="fr"><span class="fr__n">ρ(v<sub>2</sub>² − v<sub>1</sub>²)</span><span class="fr__d">2</span></span></span>. Con
+        agua, <span class="expresion"><span class="fr"><span class="fr__n">ρ</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">1,000</span><span class="fr__d">2</span></span> = 500</span>, así que
+        <span class="expresion">P<sub>1</sub> − P<sub>2</sub> = 500 × (v<sub>2</sub>² − v<sub>1</sub>²)</span>. En la
+        escena, el agua pasa de 1&nbsp;a&nbsp;3&nbsp;m/s: la presión baja
+        <span class="expresion">500 × (3² − 1²) = 500 × 8 = 4,000&nbsp;Pa</span>, de 6,000&nbsp;Pa a
+        <span class="expresion">6,000 − 4,000 = 2,000&nbsp;Pa</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En un tubo horizontal, las alturas se cancelan.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Tubo horizontal</span><span>P<sub>1</sub> − P<sub>2</sub> = <span class="fr"><span class="fr__n">ρ(v<sub>2</sub>² − v<sub>1</sub>²)</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Con agua</span><span><span class="fr"><span class="fr__n">ρ</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">1,000</span><span class="fr__d">2</span></span> = 500</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Lo que baja</p>
+            <p>P<sub>1</sub> − P<sub>2</sub> = 500 × (3² − 1²)</p>
+            <p>P<sub>1</sub> − P<sub>2</sub> = 4,000&nbsp;Pa</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En lo angosto</p>
+            <p>P<sub>2</sub> = 6,000 − 4,000</p>
+            <p>P<sub>2</sub> = 2,000&nbsp;Pa</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">En la escena.</p>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <div data-solo-lectura>
+        <p class="editorial-note"><strong>En la vida diaria.</strong> El atomizador de un perfume sopla aire rápido por
+          arriba de un tubito metido en el líquido: ahí la presión baja, y la del aire sobre el líquido, que es mayor, lo
+          empuja hacia arriba. Dos hojas de papel colgadas se juntan cuando soplas entre ellas. La cortina de la regadera se
+          mete hacia el agua. Un ventarrón puede levantar un techo de lámina: el viento rápido de arriba baja la presión, y
+          el aire quieto de adentro empuja hacia arriba. Y el tubo de Venturi, que se angosta como el de la escena, mide la
+          rapidez de un fluido por lo que baja su presión.</p>
+        <p class="editorial-note"><strong>El ala de un avión.</strong> El aire pasa más rápido por arriba del ala que por
+          abajo, y la presión arriba es menor: la diferencia empuja el ala hacia arriba.</p>
+      </div>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Donde el aire va rápido, la presión baja.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Atomizador</span><span>el líquido sube</span></p>
+          <p><span class="tele-formulas__rotulo">Dos hojas</span><span>se juntan al soplar</span></p>
+          <p><span class="tele-formulas__rotulo">Regadera</span><span>la cortina se mete</span></p>
+          <p><span class="tele-formulas__rotulo">Ventarrón</span><span>levanta el techo</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El teorema de Torricelli.</strong> El agua sale por un agujero con
+        la rapidez que tendría si cayera libre desde la superficie hasta el agujero:
+        <span class="expresion">v² = 2gh</span>, con h la profundidad del agujero bajo la superficie, y luego la raíz, como
+        en la caída libre de <a href="./mrua.html#reglasCaida">MRUA</a>, <span class="expresion">v<sub>f</sub>² = 2gh</span>.
+        Con <span class="expresion">g = 10&nbsp;m/s²</span>, <span class="expresion">v² = 20h</span>: 0.2&nbsp;m de profundidad dan
+        <span class="expresion">v² = 4</span> y <span class="expresion">v = 2&nbsp;m/s</span>; 0.45&nbsp;m dan
+        <span class="expresion">v² = 9</span> y 3&nbsp;m/s; 0.8&nbsp;m, 4&nbsp;m/s; 1.25&nbsp;m, 5&nbsp;m/s, y 1.8&nbsp;m, 6&nbsp;m/s. Sale de Bernoulli:
+        arriba y en el agujero, la presión es la del aire, y el agua de la superficie casi no se mueve.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El agua sale como si cayera libre desde la superficie.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Torricelli</span><span>v² = 2gh</span></p>
+        </div>
+        <p class="tele-idea__apoyo">h es la profundidad del agujero bajo la superficie. Luego, la raíz.</p>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con g = 10:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Un agujero</p>
+            <p>h = 0.45&nbsp;m</p>
+            <p>v² = 20 × 0.45 = 9</p>
+            <p>v = 3&nbsp;m/s</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Más hondo</p>
+            <p>h = 1.25&nbsp;m</p>
+            <p>v² = 20 × 1.25 = 25</p>
+            <p>v = 5&nbsp;m/s</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La botella, terminada.</strong> El bote de la escena tiene el agua a
+        1&nbsp;m del piso, y no baja porque una llave lo sigue llenando. Sus agujeros están a 0.2, 0.5 y 0.8&nbsp;m del piso: a
+        <span class="expresion">1 − 0.2 = 0.8&nbsp;m</span>, 0.5&nbsp;m y 0.2&nbsp;m bajo la superficie. Por Torricelli, el de abajo da
+        <span class="expresion">v² = 20 × 0.8 = 16</span> y <span class="expresion">v = 4&nbsp;m/s</span>; el de en medio,
+        <span class="expresion">v² = 20 × 0.5 = 10</span> y <span class="expresion">v = √10 ≈ 3.2&nbsp;m/s</span>, y el de arriba,
+        <span class="expresion">v² = 20 × 0.2 = 4</span> y <span class="expresion">v = 2&nbsp;m/s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada chorro, con v² = 20h:</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>h = 0.2&nbsp;m</span><span class="tele-formulas__flecha">→</span><span>v = 2&nbsp;m/s</span></p>
+          <p><span class="tele-formulas__rotulo">En medio</span><span>h = 0.5&nbsp;m</span><span class="tele-formulas__flecha">→</span><span>v = √10 ≈ 3.2&nbsp;m/s</span></p>
+          <p><span class="tele-formulas__rotulo">Abajo</span><span>h = 0.8&nbsp;m</span><span class="tele-formulas__flecha">→</span><span>v = 4&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La caída.</strong> Cada chorro sale horizontal: hacia abajo arranca
+        sin rapidez y cae como en la caída libre de <a href="./mrua.html#reglasCaida">MRUA</a>,
+        <span class="expresion">d = 5t²</span>. El de abajo cae 0.2&nbsp;m: <span class="expresion">t² = <span class="fr"><span class="fr__n">0.2</span><span class="fr__d">5</span></span> = 0.04</span>
+        y <span class="expresion">t = 0.2&nbsp;s</span>. El de en medio cae 0.5&nbsp;m: <span class="expresion">t² = <span class="fr"><span class="fr__n">0.5</span><span class="fr__d">5</span></span> = 0.1</span>
+        y <span class="expresion">t = √0.1 ≈ 0.32&nbsp;s</span>. El de arriba cae 0.8&nbsp;m:
+        <span class="expresion">t² = <span class="fr"><span class="fr__n">0.8</span><span class="fr__d">5</span></span> = 0.16</span> y <span class="expresion">t = 0.4&nbsp;s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada chorro cae como en MRUA: d = 5t².</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>0.8 = 5t²</span><span class="tele-formulas__flecha">→</span><span>t = 0.4&nbsp;s</span></p>
+          <p><span class="tele-formulas__rotulo">En medio</span><span>0.5 = 5t²</span><span class="tele-formulas__flecha">→</span><span>t = √0.1 ≈ 0.32&nbsp;s</span></p>
+          <p><span class="tele-formulas__rotulo">Abajo</span><span>0.2 = 5t²</span><span class="tele-formulas__flecha">→</span><span>t = 0.2&nbsp;s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Hasta dónde llega.</strong> Mientras cae, el agua avanza con su
+        rapidez de salida, como en <a href="./mru.html#reglasDespejes">MRU</a>: <span class="expresion">d = vt</span>. El de
+        abajo llega a <span class="expresion">d = 4 × 0.2 = 0.8&nbsp;m</span>; el de arriba, a
+        <span class="expresion">d = 2 × 0.4 = 0.8&nbsp;m</span>, y el de en medio, a
+        <span class="expresion">d = √10 × √0.1 = √1 = 1&nbsp;m</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Y avanza como en MRU: d = vt.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Arriba</span><span>d = 2 × 0.4</span><span class="tele-formulas__flecha">→</span><span>d = 0.8&nbsp;m</span></p>
+          <p><span class="tele-formulas__rotulo">En medio</span><span>d = √10 × √0.1</span><span class="tele-formulas__flecha">→</span><span>d = 1&nbsp;m</span></p>
+          <p><span class="tele-formulas__rotulo">Abajo</span><span>d = 4 × 0.2</span><span class="tele-formulas__flecha">→</span><span>d = 0.8&nbsp;m</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El de en medio.</strong> El de abajo sale más rápido, pero cae
+        desde muy poca altura y toca el piso pronto. El de arriba tiene más tiempo para caer, pero sale despacio. Por eso
+        <strong>el de en medio llega más lejos: en matemáticas, eso es un máximo</strong>. Lo ves en
+        <a href="../matematicas/maximos-minimos.html">Máximos y mínimos</a>, el tema de matemáticas de esta semana.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El de en medio llega más lejos: en matemáticas, eso es un máximo.</p>
+        <p class="tele-idea__apoyo">El más rápido no es el que llega más lejos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSuperficieFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSuperficieFM">
+        <span class="lesson-section__kicker">Reglas</span> La viscosidad y la superficie
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La viscosidad es la fricción entre las capas de un fluido.</p>
+      <p class="tele-idea__apoyo">La miel es más viscosa que el agua; caliente, fluye más fácil.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>viscosidad</strong> es la fricción entre las capas de un fluido, que se deslizan
+        unas sobre otras. Es lo que hace que la miel corra despacio y el agua no.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Más viscoso</span><p>La miel es mucho más viscosa que el agua: una canica cae
+          despacio en ella. Al calentarla, fluye más fácil. Con el aceite del motor pasa lo mismo: en una mañana fría está
+          espeso, y caliente corre.</p></li>
+        <li><span class="worked-steps__label">Y Bernoulli</span><p>Las cuentas de Bernoulli son para fluidos de poca
+          viscosidad, como el agua o el aire. En un fluido muy viscoso, como la miel, buena parte de la energía se pierde
+          en la fricción.</p></li>
+      </ol>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La tensión superficial.</strong> La superficie del agua se porta
+        como una piel elástica. Por eso un clip de acero, puesto con cuidado, se sostiene encima, y un insecto, el zapatero,
+        camina sobre un estanque. Por eso también las gotas salen redondas. Las moléculas del agua se jalan unas a otras;
+        las de la superficie no tienen vecinas arriba, y quedan jaladas hacia los lados y hacia adentro, como una piel
+        estirada. El jabón baja la tensión superficial: con una gota de jabón, el clip se hunde.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La superficie del agua se porta como una piel elástica.</p>
+        <p class="tele-idea__apoyo">Sostiene un clip y al zapatero, y redondea las gotas. El jabón la baja.</p>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La capilaridad.</strong> En un tubo delgado de vidrio, el agua sube
+        sola, y entre más delgado es el tubo, más sube. Sube porque el agua se pega al vidrio más de lo que se pegan sus
+        moléculas entre sí. Así sube el agua por una servilleta, la cera derretida por la mecha de una vela y, en parte, el
+        agua por los tubitos de los tallos de las plantas. El mercurio hace al revés: se pega más a sí mismo que al vidrio,
+        y en un tubo delgado baja.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En un tubo delgado, el agua sube sola: entre más delgado, más sube.</p>
+        <p class="tele-idea__apoyo">Se pega al vidrio más que a sí misma. El mercurio, al revés: baja.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFM">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En lo angosto, el agua va más rápido y su presión baja.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">más lento y con más presión</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">1 → 3&nbsp;m/s y 6,000 → 2,000&nbsp;Pa</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">En lo angosto</span><p>La rapidez sube, no baja, y la presión baja, no sube. En la
+        escena, el agua pasa de 1&nbsp;a&nbsp;3&nbsp;m/s y la presión, de 6,000&nbsp;Pa a 2,000&nbsp;Pa.</p></li>
+      <li><span class="worked-steps__label">El diámetro</span><p>El área va con el cuadrado del diámetro. A un tercio del
+        diámetro, el área es la novena parte: el agua que entraba a 2&nbsp;m/s sale a
+        <span class="expresion">9 × 2 = 18&nbsp;m/s</span>, no a 6&nbsp;m/s.</p></li>
+      <li><span class="worked-steps__label">Volumen, no masa</span><p>El gasto es volumen entre tiempo. Si pasan 300&nbsp;kg de
+        agua en 10&nbsp;s, primero el volumen: <span class="expresion">V = <span class="fr"><span class="fr__n">m</span><span class="fr__d">ρ</span></span> = <span class="fr"><span class="fr__n">300</span><span class="fr__d">1,000</span></span> = 0.3&nbsp;m³</span>, porque cada
+        metro cúbico de agua tiene 1,000&nbsp;kg. El gasto es <span class="expresion">G = <span class="fr"><span class="fr__n">0.3</span><span class="fr__d">10</span></span> = 0.03&nbsp;m³/s</span>, que son
+        30&nbsp;L/s; no 30 kg/s.</p></li>
+      <li><span class="worked-steps__label">La profundidad</span><p>En Torricelli, h es lo hondo del agujero bajo la
+        superficie, no su altura sobre el piso. Con el agua a 1&nbsp;m, el agujero a 0.2&nbsp;m del piso tiene
+        <span class="expresion">h = 1 − 0.2 = 0.8&nbsp;m</span>: el agua sale a 4&nbsp;m/s, no a 2&nbsp;m/s.</p></li>
+      <li><span class="worked-steps__label">Más rápido no es más lejos</span><p>El chorro de abajo sale más rápido, pero
+        cae desde menos altura: el que llega más lejos es el de en medio.</p></li>
+      <li><span class="worked-steps__label">Las unidades</span><p>Los litros, a m³; los cm², a m², y los minutos, a
+        segundos. 1,200&nbsp;L en 5&nbsp;min son <span class="expresion">V = 1,200&nbsp;<span class="conv-u conv-u--tachada">L</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m³</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">L</span></span></span><span class="conv-par">)</span></span> = 1.2&nbsp;m³</span> en
+        <span class="expresion">t = 5&nbsp;<span class="conv-u conv-u--tachada">min</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">60&nbsp;s</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">min</span></span></span><span class="conv-par">)</span></span> = 300&nbsp;s</span>: <span class="expresion">G = <span class="fr"><span class="fr__n">1.2</span><span class="fr__d">300</span></span> = 0.004&nbsp;m³/s</span>,
+        que son 4&nbsp;L/s, y no <span class="expresion">1,200 ÷ 5 = 240</span>.</p></li>
+      <li><span class="worked-steps__label">Viscosidad no es densidad</span><p>El aceite es menos denso que el agua, por eso
+        flota en ella, pero es más viscoso: corre más despacio.</p></li>
+      <li><span class="worked-steps__label">No es empuje</span><p>Un clip de acero es mucho más denso que el agua: el empuje
+        de Arquímedes no alcanza a sostenerlo. Lo sostiene la tensión superficial, y por eso se hunde con una gota de
+        jabón.</p></li>
+    </ol>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El diámetro baja a un tercio; el agua entraba a 2&nbsp;m/s.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">v = 3 × 2 = 6&nbsp;m/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">v = 3² × 2 = 18&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Pasan 300&nbsp;kg de agua en 10&nbsp;s.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">G = <span class="fr"><span class="fr__n">300</span><span class="fr__d">10</span></span> = 30 kg/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">G = <span class="fr"><span class="fr__n">0.3&nbsp;m³</span><span class="fr__d">10&nbsp;s</span></span> = 0.03&nbsp;m³/s</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El gasto es volumen, no masa.</p>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El agua, a 1&nbsp;m; el agujero, a 0.2&nbsp;m del piso.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">h = 0.2&nbsp;m, v = 2&nbsp;m/s</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">h = 1 − 0.2 = 0.8&nbsp;m, v = 4&nbsp;m/s</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">1,200&nbsp;L en 5&nbsp;min: primero, metros cúbicos y segundos.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">G = <span class="fr"><span class="fr__n">1,200</span><span class="fr__d">5</span></span> = 240</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">G = <span class="fr"><span class="fr__n">1.2&nbsp;m³</span><span class="fr__d">300&nbsp;s</span></span> = 0.004&nbsp;m³/s</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Son 4&nbsp;L/s.</p>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El aceite flota en el agua, pero corre más despacio.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">más viscoso, más denso</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">menos denso y más viscoso</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fm-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un clip de acero se sostiene sobre el agua.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">flota por Arquímedes</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">lo sostiene la tensión superficial</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFM" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFM">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre, ya en m²,
+        m/s, m³ y Pa. Marca lo que te piden.</span><span data-solo-proyeccion>Nombra cada dato, en m², m/s y Pa.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>Gasto:
+        <span class="expresion">G = Av</span>; continuidad: <span class="expresion">A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub></span>;
+        Bernoulli en un tubo horizontal: <span class="expresion">P<sub>1</sub> − P<sub>2</sub> = 500 × (v<sub>2</sub>² − v<sub>1</sub>²)</span>;
+        Torricelli: <span class="expresion">v² = 2gh</span>.</span><span data-solo-proyeccion>Continuidad, Bernoulli o
+        Torricelli.</span></p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p><span data-solo-lectura>Que el gasto sea el mismo en los dos
+        tramos, o que <span class="expresion">P + 500v²</span> dé lo mismo en los dos.</span><span data-solo-proyeccion>Que
+        el gasto o la energía cuadren.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una manguera de 2&nbsp;cm² de sección lleva agua a 1.5&nbsp;m/s y termina
+          en una boquilla de 0.5&nbsp;cm². ¿Cuál es el gasto, en L/s? ¿Con qué rapidez sale el agua? ¿En cuánto tiempo llena una
+          cubeta de 15&nbsp;L?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>G = 0.3&nbsp;L/s</p>
+          <p>v<sub>2</sub> = 6&nbsp;m/s</p>
+          <p>t = 50&nbsp;s</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">A<sub>1</sub> = 2&nbsp;cm²</span> y
+            <span class="expresion">v<sub>1</sub> = 1.5&nbsp;m/s</span>; en la boquilla, <span class="expresion">A<sub>2</sub> = 0.5&nbsp;cm²</span>.
+            La cubeta: <span class="expresion">V = 15&nbsp;L</span>. Buscas G, v<sub>2</sub> y t.</p></li>
+          <li><span class="worked-steps__label">Unidades</span><p>El área, en m²:
+            <span class="expresion">A<sub>1</sub> = 2&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">10,000</span></span>&nbsp;m² = 0.0002&nbsp;m²</span>.</p></li>
+          <li><span class="worked-steps__label">El gasto</span><p><span class="expresion">G = A<sub>1</sub>v<sub>1</sub> = 0.0002 × 1.5 = 0.0003&nbsp;m³/s</span>.
+            En litros por segundo, <span class="expresion">G = 0.0003&nbsp;<span class="fr"><span class="fr__n"><span class="conv-u conv-u--tachada">m³</span></span><span class="fr__d">s</span></span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;L</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">m³</span></span></span><span class="conv-par">)</span></span> = 0.3&nbsp;L/s</span>.</p></li>
+          <li><span class="worked-steps__label">La boquilla</span><p>Por la continuidad,
+            <span class="expresion">A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub></span>, y las dos áreas pueden
+            quedarse en cm²: <span class="expresion">2 × 1.5 = 0.5 × v<sub>2</sub></span>, así que
+            <span class="expresion">v<sub>2</sub> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">0.5</span></span> = 6&nbsp;m/s</span>. A la cuarta parte del área, 4 veces la
+            rapidez.</p></li>
+          <li><span class="worked-steps__label">La cubeta</span><p><span class="expresion">t = <span class="fr"><span class="fr__n">V</span><span class="fr__d">G</span></span> = <span class="fr"><span class="fr__n">15&nbsp;L</span><span class="fr__d">0.3&nbsp;L/s</span></span> = 50&nbsp;s</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>En 50&nbsp;s pasan <span class="expresion">0.3 × 50 = 15&nbsp;L</span>.
+            Y por la boquilla pasa el mismo gasto: 0.5&nbsp;cm² son 0.00005&nbsp;m², y
+            <span class="expresion">0.00005 × 6 = 0.0003&nbsp;m³/s</span>. Sí. <strong>El gasto es 0.3&nbsp;L/s, el agua sale a 6&nbsp;m/s
+            y la cubeta se llena en 50&nbsp;s.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Por un tubo horizontal corre agua a 2&nbsp;m/s, con una presión de
+          50,000&nbsp;Pa. Más adelante, el tubo se angosta a la mitad de su diámetro. ¿Con qué rapidez corre el agua en lo
+          angosto? ¿Qué presión tiene ahí?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>v<sub>2</sub> = 8&nbsp;m/s</p>
+          <p>P<sub>1</sub> − P<sub>2</sub> = 30,000&nbsp;Pa</p>
+          <p>P<sub>2</sub> = 20,000&nbsp;Pa</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">v<sub>1</sub> = 2&nbsp;m/s</span> y
+            <span class="expresion">P<sub>1</sub> = 50,000&nbsp;Pa</span>; el diámetro baja a la mitad. Es agua:
+            <span class="expresion">ρ = 1,000&nbsp;kg/m³</span>. Buscas v<sub>2</sub> y P<sub>2</sub>.</p></li>
+          <li><span class="worked-steps__label">La rapidez</span><p>A la mitad del diámetro, el área es la cuarta parte,
+            porque <span class="expresion">2² = 4</span>. Por la continuidad, la rapidez se cuadruplica:
+            <span class="expresion">v<sub>2</sub> = 4 × 2 = 8&nbsp;m/s</span>.</p></li>
+          <li><span class="worked-steps__label">Bernoulli</span><p>El tubo es horizontal:
+            <span class="expresion">P<sub>1</sub> − P<sub>2</sub> = 500 × (v<sub>2</sub>² − v<sub>1</sub>²)</span>. Con los
+            números, <span class="expresion">500 × (8² − 2²) = 500 × (64 − 4)</span>, que da
+            <span class="expresion">500 × 60 = 30,000&nbsp;Pa</span>.</p></li>
+          <li><span class="worked-steps__label">La presión</span><p><span class="expresion">P<sub>2</sub> = 50,000 − 30,000 = 20,000&nbsp;Pa</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">P + 500v²</span> tiene que dar lo
+            mismo en los dos tramos: <span class="expresion">50,000 + 500 × 2² = 52,000</span> y
+            <span class="expresion">20,000 + 500 × 8² = 52,000</span>. Sí. <strong>En lo angosto, el agua corre a 8&nbsp;m/s y su
+            presión baja a 20,000&nbsp;Pa.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fm-ideas", "fm-continuidad", "fm-bernoulli", "fm-torricelli"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-fluidos-movimiento.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m8 0h2m1 0h1m1 0h2m1 0h1m4 0h7M4 5.5h1m5 0h1m1 0h2m3 0h4m1 0h6m1 0h1m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m3 0h5m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h2m3 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m5 0h4m3 0h1m4 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h7m1 0h3m4 0h1m3 0h1M4 12.5h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h3m3 0h2m1 0h1m2 0h2m2 0h1m2 0h1m1 0h2M7 13.5h1m1 0h1m1 0h1m4 0h2m1 0h3m5 0h1m4 0h1m2 0h1m2 0h2M5 14.5h6m2 0h1m2 0h4m2 0h1m2 0h5m2 0h1m2 0h4M5 15.5h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h2m2 0h2m4 0h4m1 0h2m1 0h3M5 16.5h7m1 0h6m1 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h1m2 0h1m1 0h1m2 0h1m5 0h3m1 0h2m1 0h2m1 0h10m1 0h2M4 18.5h1m1 0h2m1 0h2m2 0h2m6 0h5m3 0h2m1 0h2m2 0h1m1 0h1M4 19.5h1m1 0h1m5 0h2m2 0h2m2 0h3m2 0h3m2 0h1m1 0h1m2 0h2M4 20.5h3m1 0h5m1 0h3m2 0h4m1 0h2m3 0h1m7 0h2M4 21.5h5m2 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h3m2 0h1m2 0h2m1 0h4M4 22.5h3m1 0h1m1 0h2m1 0h4m1 0h3m2 0h1m1 0h2m4 0h1m3 0h1m1 0h1m1 0h2M5 23.5h3m3 0h1m1 0h1m1 0h2m1 0h1m2 0h3m3 0h1m4 0h1m3 0h2m1 0h1M7 24.5h4m1 0h1m3 0h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h1M6 25.5h1m1 0h1m3 0h1m3 0h3m4 0h2m2 0h4m1 0h1m4 0h1M5 26.5h2m1 0h1m1 0h1m1 0h6m3 0h1m3 0h3m1 0h1m4 0h2M4 27.5h2m1 0h1m3 0h1m4 0h1m1 0h1m3 0h2m2 0h2m1 0h2m5 0h3M4 28.5h7m3 0h1m4 0h1m2 0h2m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M7 29.5h1m3 0h2m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h3m2 0h2M5 30.5h2m1 0h4m3 0h2m2 0h2m1 0h2m4 0h3m2 0h2m2 0h3M4 31.5h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h5m4 0h1m2 0h2m3 0h2M9 32.5h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h3m2 0h1m1 0h10M12 33.5h1m1 0h6m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h3m1 0h1m1 0h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h2m6 0h1m2 0h2m2 0h2m1 0h3m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m3 0h1m7 0h2m1 0h1m4 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m2 0h1m3 0h1m1 0h4M4 40.5h7m1 0h1m1 0h2m2 0h4m4 0h2m1 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFM">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFM">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Gasto:
+      <span class="expresion">G = <span class="fr"><span class="fr__n">V</span><span class="fr__d">t</span></span> = Av</span>; continuidad:
+      <span class="expresion">A<sub>1</sub>v<sub>1</sub> = A<sub>2</sub>v<sub>2</sub></span>. Bernoulli en un tubo
+      horizontal, con agua: <span class="expresion">P<sub>1</sub> − P<sub>2</sub> = 500 × (v<sub>2</sub>² − v<sub>1</sub>²)</span>.
+      Torricelli: <span class="expresion">v² = 2gh</span>, con <span class="expresion">g = 10&nbsp;m/s²</span>.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:fluidos-movimiento" data-modos='[
+      {"id":"gasto","nombre":"Gasto y continuidad","generadores":["fm-gasto","fm-continuidad"]},
+      {"id":"bernoulli","nombre":"Bernoulli y Torricelli","generadores":["fm-bernoulli","fm-torricelli"]},
+      {"id":"superficie","nombre":"Viscosidad y superficie","generadores":["fm-ideas"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fm-gasto","fm-continuidad","fm-bernoulli","fm-torricelli","fm-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-fluidos-movimiento.pdf?v=20261211" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/maximos-minimos.html">← En matemáticas: máximos y mínimos</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

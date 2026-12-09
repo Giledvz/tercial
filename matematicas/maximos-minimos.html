@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Máximos y mínimos · Matemáticas · Tercial</title>
+<meta name="description" content="Máximos y mínimos con la derivada: las derivadas sucesivas, dónde crece y dónde decrece una función, los máximos y mínimos relativos con el criterio de la primera y el de la segunda derivada, los absolutos en un intervalo cerrado, la concavidad y los puntos de inflexión, la velocidad y la aceleración, y los problemas de optimización. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-maximos-minimos">
+<meta name="tercial:resource-title" content="Máximos y mínimos">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="maximos-minimos">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./maximos-minimos.css?v=20261211">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-maximos-minimos.js?v=20261211"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-maximos-minimos.js?v=20261211"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 23 · Matemáticas</p>
+    <h1 class="hero__title">Máximos y <em>mínimos</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Con la derivada se sabe dónde sube y dónde baja una función, y dónde
+      llega a lo más alto o a lo más hondo. Aquí ves las derivadas sucesivas, dónde crece y dónde decrece una función,
+      los máximos y mínimos, la concavidad, los puntos de inflexión y los problemas de optimización.</span><span data-solo-proyeccion>Las
+      derivadas sucesivas, dónde crece y dónde decrece una función, los máximos y mínimos, la concavidad, los puntos
+      de inflexión y los problemas de optimización.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 23</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/fluidos-movimiento.html">En física: los fluidos en movimiento</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaMm" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMm">
+        <span class="lesson-section__kicker">Idea central</span> Lo más alto y lo más hondo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En lo más alto y en lo más hondo, la tangente es horizontal:</p>
+      <div class="tele-formulas">
+        <p><span>f'(x) = 0</span></p>
+      </div>
+      <p class="tele-idea__apoyo">f' dice si sube o baja; f'', hacia dónde se dobla.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La pendiente <em>se vuelve 0</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./derivada.html">La derivada</a> viste que f'(x) es la pendiente de la tangente en cada punto.
+          Donde la pendiente es positiva, la curva sube; donde es negativa, baja. En lo más alto de una colina, la curva
+          deja de subir y empieza a bajar: justo ahí la tangente es horizontal y su pendiente es 0. Lo mismo pasa en lo
+          más hondo de un valle.</p>
+        <p>Por eso los máximos y los mínimos se buscan donde <span class="expresion">f'(x) = 0</span>. La derivada de la
+          derivada, la <strong>segunda derivada</strong>, dice además hacia dónde se dobla la curva: hacia arriba, como
+          una taza, o hacia abajo, como una montaña.</p>
+        <p>Con eso se resuelven problemas de la vida diaria: la caja en la que cabe más, el corral más grande que se
+          puede cercar con cierta malla, el precio que deja más dinero. Lo más grande o lo más chico que puede valer algo
+          es un máximo o un mínimo.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaMm" data-diapositiva="una" data-maximos>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMm">
+        <span class="lesson-section__kicker">Observa</span> Una curva con su tangente y una caja de lámina
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La gráfica de
+      <span class="expresion">f(x) = x<sup>3</sup> − 6x<sup>2</sup> + 9x</span>, en una cuadrícula con la misma escala
+      en los dos ejes. Su derivada es <span class="expresion">f'(x) = 3x<sup>2</sup> − 12x + 9 =</span>
+      <span class="expresion">3(x − 1)(x − 3)</span>, que vale 0 en x = 1 y en x = 3. La tangente recorre la curva, se
+      detiene en cada entero de x = 0 a x = 4, y la tabla anota su pendiente.</p>
+    <figure class="leccion-figura mm-escena-figura">
+      <svg class="escena-mate mm-escena" data-escena-mm="tangente" viewBox="0 0 640 340" role="img" aria-labelledby="mmTangenteTitulo">
+        <title id="mmTangenteTitulo">Una cuadrícula con la misma escala en x y en y, y la gráfica de f de x igual a x al
+          cubo menos 6 x cuadrada más 9 x. Una recta tangente recorre la curva de x igual a 0 a x igual a 4 y se detiene
+          en cada entero; una tabla anota su pendiente: 9, 0, menos 3, 0 y 9, y si la curva sube o baja. En x igual a 1 y
+          en x igual a 3 la tangente es horizontal. Al final se marcan el máximo (1, 4), el mínimo (3, 0) y el punto de
+          inflexión (2, 2), donde la curva pasa de montaña a taza; la segunda derivada es 6x menos 12.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Donde la tangente es horizontal, hay un máximo o un mínimo.</strong><span data-solo-lectura> En
+        x = 1, la pendiente pasa de positiva a negativa: la curva deja de subir, y (1, 4) es un máximo. En x = 3 pasa de
+        negativa a positiva: (3, 0) es un mínimo. Entre los dos, en (2, 2), la curva deja de ser montaña y se vuelve
+        taza: es su punto de inflexión, donde <span class="expresion">f''(x) = 6x − 12</span> cambia de signo. Cerca de
+        ahí, la tangente cruza la curva.</span><span data-solo-proyeccion> En x = 1 y en x = 3, la pendiente es
+        0.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="tangente">Repetir la animación</button>
+    </div>
+
+    <div class="mm-caja-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, un problema. De una lámina cuadrada de 12 cm se cortan cuadros
+        de lado x en las esquinas y se doblan las pestañas. La caja tiene base de (12 − 2x) por (12 − 2x) y alto x: su
+        volumen es <span class="expresion">V(x) = x(12 − 2x)<sup>2</sup></span>. A la derecha está su gráfica; sus ejes no
+        tienen la misma escala, porque uno mide centímetros y el otro, centímetros cúbicos.</p>
+      <figure class="leccion-figura mm-escena-figura">
+        <svg class="escena-mate mm-escena" data-escena-mm="caja" viewBox="0 0 640 340" role="img" aria-labelledby="mmCajaTitulo">
+          <title id="mmCajaTitulo">Una lámina cuadrada de 12 centímetros. Se marcan y se quitan cuadros de 1 centímetro
+            en las esquinas, y las cuatro pestañas se doblan hasta formar una caja sin tapa. A la derecha, la gráfica del
+            volumen, V de x igual a x por 12 menos 2x, al cuadrado. El lado de los cuadros crece de 1 a 5 centímetros y se
+            detiene en cada entero; la caja cambia, y sus volúmenes, 100, 128, 108, 64 y 20 centímetros cúbicos, se
+            marcan en la gráfica. Al final, el lado regresa a 2 centímetros: ahí la tangente de la gráfica es horizontal,
+            y 128 centímetros cúbicos es el volumen más grande.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La caja más grande sale con x = 2 cm.</strong><span data-solo-lectura> Con cuadros chicos, la caja es
+          baja; con cuadros grandes, es angosta. En medio está la mejor:
+          <span class="expresion">V'(x) = (12 − 2x)(12 − 6x)</span> vale 0 en x = 2, y
+          <span class="expresion">V(2) = 2 · 8 · 8 = 128 cm<sup>3</sup></span>. Con x = 0 o x = 6 no hay caja: el volumen
+          es 0. Con cada x se recortaría otra lámina; en la escena, la caja cambia sin desarmarse.</span><span data-solo-proyeccion> Ahí
+          V'(x) = 0 y V = 128 cm<sup>3</sup>.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="caja">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCrece" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCrece">
+        <span class="lesson-section__kicker">Reglas</span> Crece y decrece
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El signo de la derivada dice si la función sube o baja:</p>
+      <div class="tele-formulas mm-formulas-par">
+        <p><span class="tele-formulas__rotulo">Crece</span><span>f'(x) &gt; 0</span></p>
+        <p><span class="tele-formulas__rotulo">Decrece</span><span>f'(x) &lt; 0</span></p>
+        <p><span class="tele-formulas__rotulo">Punto crítico</span><span>f'(x) = 0</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Si <span class="expresion">f'(x) &gt; 0</span> en un intervalo, sus
+      tangentes suben y la función <strong>crece</strong> ahí; si <span class="expresion">f'(x) &lt; 0</span>,
+      <strong>decrece</strong>. Los puntos donde <span class="expresion">f'(x) = 0</span> son los <strong>puntos
+      críticos</strong>: ahí la función puede pasar de subir a bajar. La figura es la gráfica de
+      <span class="expresion">f(x) = x<sup>3</sup>/3 − x<sup>2</sup>/2 − 2x + 1</span>; abajo va su tabla de
+      signos.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="mm-fig mm-fig--crece" viewBox="0 0 234 226" role="img" aria-labelledby="fig-crece"><title id="fig-crece">Unos ejes con la misma escala en x y en y, y la gráfica de una función que sube hasta un máximo en x igual a menos 1, baja hasta un mínimo en x igual a 2 y vuelve a subir. Dos líneas punteadas bajan de esos puntos al eje. Abajo, la tabla de signos de la derivada: positiva antes de menos 1, cero en menos 1, negativa entre menos 1 y 2, cero en 2 y positiva después; la función sube, baja y sube. La derivada es negativa en el intervalo de menos 1 a 2, donde la curva baja.</title><path class="mm-fig__rejilla" d="M70 164V8M96 164V8M122 164V8M148 164V8M174 164V8M200 164V8M44 138H226M44 112H226M44 86H226M44 60H226M44 34H226"/><rect class="mm-fig__marco" x="44" y="8" width="182" height="156"/><path class="mm-fig__eje" d="M44 86H226M122 164V8"/><text x="70" y="179" class="mm-fig__marca" text-anchor="middle">−2</text><text x="96" y="179" class="mm-fig__marca" text-anchor="middle">−1</text><text x="122" y="179" class="mm-fig__marca" text-anchor="middle">0</text><text x="148" y="179" class="mm-fig__marca" text-anchor="middle">1</text><text x="174" y="179" class="mm-fig__marca" text-anchor="middle">2</text><text x="200" y="179" class="mm-fig__marca" text-anchor="middle">3</text><text x="38" y="142" class="mm-fig__marca" text-anchor="end">−2</text><text x="38" y="116" class="mm-fig__marca" text-anchor="end">−1</text><text x="38" y="90" class="mm-fig__marca" text-anchor="end">0</text><text x="38" y="64" class="mm-fig__marca" text-anchor="end">1</text><text x="38" y="38" class="mm-fig__marca" text-anchor="end">2</text><path class="mm-fig__curva" d="M54.54 164L54.99 160.74L55.43 157.52L55.88 154.35L56.33 151.23L56.78 148.16L57.23 145.13L57.68 142.15L58.13 139.21L58.57 136.32L59.02 133.48L59.47 130.68L59.92 127.92L60.37 125.22L60.82 122.55L61.27 119.93L61.72 117.35L62.16 114.82L62.61 112.33L63.06 109.88L63.51 107.48L63.96 105.12L64.41 102.8L64.86 100.52L65.3 98.29L65.75 96.09L66.2 93.94L66.65 91.83L67.1 89.76L67.55 87.73L68 85.74L68.44 83.79L68.89 81.88L69.34 80.01L69.79 78.17L70.24 76.38L70.69 74.63L71.14 72.91L71.59 71.23L72.03 69.59L72.48 67.99L72.93 66.42L73.38 64.89L73.83 63.4L74.28 61.94L74.73 60.53L75.17 59.14L75.62 57.79L76.07 56.48L76.52 55.2L76.97 53.96L77.42 52.75L77.87 51.58L78.32 50.44L78.76 49.33L79.21 48.26L79.66 47.22L80.11 46.21L80.56 45.24L81.01 44.3L81.46 43.39L81.9 42.51L82.35 41.66L82.8 40.85L83.25 40.07L83.7 39.31L84.15 38.59L84.6 37.9L85.04 37.24L85.49 36.61L85.94 36L86.39 35.43L86.84 34.89L87.29 34.37L87.74 33.88L88.19 33.43L88.63 32.99L89.08 32.59L89.53 32.21L89.98 31.87L90.43 31.54L90.88 31.25L91.33 30.98L91.77 30.73L92.22 30.52L92.67 30.32L93.12 30.16L93.57 30.01L94.02 29.9L94.47 29.8L94.91 29.74L95.36 29.69L95.81 29.67L96.26 29.67L96.71 29.7L97.16 29.74L97.61 29.81L98.06 29.91L98.5 30.02L98.95 30.16L99.4 30.31L99.85 30.49L100.3 30.69L100.75 30.91L101.2 31.16L101.64 31.42L102.09 31.7L102.54 32L102.99 32.32L103.44 32.66L103.89 33.01L104.34 33.39L104.79 33.78L105.23 34.2L105.68 34.63L106.13 35.08L106.58 35.54L107.03 36.02L107.48 36.52L107.93 37.04L108.37 37.57L108.82 38.11L109.27 38.68L109.72 39.25L110.17 39.85L110.62 40.45L111.07 41.08L111.51 41.71L111.96 42.36L112.41 43.03L112.86 43.7L113.31 44.39L113.76 45.1L114.21 45.81L114.66 46.54L115.1 47.28L115.55 48.04L116 48.8L116.45 49.58L116.9 50.36L117.35 51.16L117.8 51.97L118.24 52.79L118.69 53.61L119.14 54.45L119.59 55.3L120.04 56.16L120.49 57.02L120.94 57.89L121.38 58.78L121.83 59.67L122.28 60.57L122.73 61.47L123.18 62.38L123.63 63.31L124.08 64.23L124.53 65.17L124.97 66.11L125.42 67.05L125.87 68L126.32 68.96L126.77 69.92L127.22 70.89L127.67 71.86L128.11 72.84L128.56 73.82L129.01 74.8L129.46 75.79L129.91 76.78L130.36 77.77L130.81 78.77L131.26 79.77L131.7 80.77L132.15 81.77L132.6 82.78L133.05 83.78L133.5 84.79L133.95 85.8L134.4 86.81L134.84 87.82L135.29 88.83L135.74 89.83L136.19 90.84L136.64 91.85L137.09 92.86L137.54 93.86L137.98 94.87L138.43 95.87L138.88 96.87L139.33 97.87L139.78 98.87L140.23 99.86L140.68 100.85L141.13 101.84L141.57 102.82L142.02 103.8L142.47 104.77L142.92 105.74L143.37 106.71L143.82 107.67L144.27 108.62L144.71 109.57L145.16 110.52L145.61 111.45L146.06 112.39L146.51 113.31L146.96 114.23L147.41 115.14L147.85 116.04L148.3 116.94L148.75 117.83L149.2 118.71L149.65 119.58L150.1 120.44L150.55 121.29L151 122.14L151.44 122.97L151.89 123.8L152.34 124.61L152.79 125.42L153.24 126.21L153.69 127L154.14 127.77L154.58 128.53L155.03 129.28L155.48 130.01L155.93 130.74L156.38 131.45L156.83 132.15L157.28 132.84L157.73 133.51L158.17 134.17L158.62 134.82L159.07 135.45L159.52 136.07L159.97 136.67L160.42 137.26L160.87 137.83L161.31 138.39L161.76 138.93L162.21 139.46L162.66 139.97L163.11 140.46L163.56 140.94L164.01 141.4L164.45 141.84L164.9 142.26L165.35 142.67L165.8 143.06L166.25 143.43L166.7 143.78L167.15 144.12L167.6 144.43L168.04 144.72L168.49 145L168.94 145.25L169.39 145.49L169.84 145.7L170.29 145.9L170.74 146.07L171.18 146.22L171.63 146.35L172.08 146.46L172.53 146.54L172.98 146.61L173.43 146.65L173.88 146.67L174.32 146.66L174.77 146.63L175.22 146.58L175.67 146.5L176.12 146.4L176.57 146.28L177.02 146.13L177.47 145.95L177.91 145.75L178.36 145.53L178.81 145.28L179.26 145L179.71 144.69L180.16 144.36L180.61 144.01L181.05 143.62L181.5 143.21L181.95 142.77L182.4 142.3L182.85 141.81L183.3 141.28L183.75 140.73L184.2 140.15L184.64 139.54L185.09 138.9L185.54 138.22L185.99 137.52L186.44 136.79L186.89 136.03L187.34 135.24L187.78 134.41L188.23 133.56L188.68 132.67L189.13 131.75L189.58 130.8L190.03 129.82L190.48 128.8L190.92 127.75L191.37 126.67L191.82 125.55L192.27 124.4L192.72 123.22L193.17 122L193.62 120.74L194.07 119.46L194.51 118.13L194.96 116.77L195.41 115.38L195.86 113.95L196.31 112.48L196.76 110.98L197.21 109.44L197.65 107.86L198.1 106.24L198.55 104.59L199 102.9L199.45 101.17L199.9 99.41L200.35 97.6L200.79 95.76L201.24 93.88L201.69 91.95L202.14 89.99L202.59 87.99L203.04 85.95L203.49 83.86L203.94 81.74L204.38 79.57L204.83 77.37L205.28 75.12L205.73 72.83L206.18 70.5L206.63 68.12L207.08 65.71L207.52 63.25L207.97 60.74L208.42 58.2L208.87 55.61L209.32 52.97L209.77 50.29L210.22 47.57L210.67 44.8L211.11 41.99L211.56 39.13L212.01 36.23L212.46 33.28L212.91 30.28L213.36 27.24L213.81 24.15L214.25 21.02L214.7 17.83L215.15 14.6L215.6 11.33L216.05 8"/><path class="mm-fig__guia" d="M96 29.67V164M174 146.67V164"/><circle class="mm-fig__punto" cx="96" cy="29.67" r="3.6"/><circle class="mm-fig__punto" cx="174" cy="146.67" r="3.6"/><text x="92.1" y="20.31" class="mm-fig__texto" text-anchor="middle">máximo</text><text x="179.72" y="157.59" class="mm-fig__texto" text-anchor="start">mínimo</text><text x="38" y="200" class="mm-fig__texto" text-anchor="end">f'(x)</text><text x="38" y="218" class="mm-fig__texto" text-anchor="end">f(x)</text><text x="70" y="200" class="mm-fig__texto" text-anchor="middle">+</text><text x="70" y="218" class="mm-fig__texto" text-anchor="middle">sube</text><text x="135" y="200" class="mm-fig__texto" text-anchor="middle">−</text><text x="135" y="218" class="mm-fig__texto" text-anchor="middle">baja</text><text x="200" y="200" class="mm-fig__texto" text-anchor="middle">+</text><text x="200" y="218" class="mm-fig__texto" text-anchor="middle">sube</text><text x="96" y="200" class="mm-fig__texto" text-anchor="middle">0</text><text x="174" y="200" class="mm-fig__texto" text-anchor="middle">0</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Deriva y factoriza</span><p>
+        <span class="expresion">f'(x) = x<sup>2</sup> − x − 2 =</span> <span class="expresion">(x + 1)(x − 2)</span>,
+        como en <a href="./factorizacion.html">Factorización</a>. Los puntos críticos salen de
+        <span class="expresion">(x + 1)(x − 2) = 0</span>: x = −1 y x = 2, como en
+        <a href="./cuadraticas-sistemas.html">Ecuaciones de segundo grado</a>.</p></li>
+      <li><span class="worked-steps__label">El signo en cada tramo</span><p>Prueba un número de cada tramo. En x = −2:
+        <span class="expresion">(−1)(−4) = 4</span>, positiva. En x = 0: <span class="expresion">(1)(−2) = −2</span>,
+        negativa. En x = 3: <span class="expresion">(4)(1) = 4</span>, positiva. Así, f crece en (−∞, −1), decrece en
+        (−1, 2) y vuelve a crecer en (2, ∞).</p></li>
+      <li><span class="worked-steps__label">En una gráfica</span><p>La guía lo pregunta con una gráfica: ¿en qué
+        intervalo la derivada de f es negativa? Donde la curva baja al ir de izquierda a derecha. En la figura, entre
+        x = −1 y x = 2: en (−1, 2). No hace falta la fórmula.</p></li>
+      <li><span class="worked-steps__label">Con una parábola</span><p>Con
+        <span class="expresion">f(x) = x<sup>2</sup> − 6x + 1</span>, <span class="expresion">f'(x) = 2x − 6</span>, que
+        es negativa si x &lt; 3 y positiva si x &gt; 3. Decrece en (−∞, 3) y crece en (3, ∞). En x = 3 está su
+        vértice: <span class="expresion">f(3) = 9 − 18 + 1 = −8</span>, el punto (3, −8). Es el mismo vértice de
+        <a href="./funcion-cuadratica.html">Función cuadrática</a>, ahora con la derivada.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La curva de la figura tiene f'(x) = (x + 1)(x − 2):</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Los críticos</p>
+            <p>x = −1 y x = 2</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El signo</p>
+            <p>f'(−2) = 4</p>
+            <p>f'(0) = −2</p>
+            <p>f'(3) = 4</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Decrece en (−1, 2).</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con una parábola, f(x) = x<sup>2</sup> − 6x + 1:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La derivada</p>
+            <p>f'(x) = 2x − 6</p>
+            <p>x = 3</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El vértice</p>
+            <p>f(3) = −8</p>
+            <p>(3, −8)</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Decrece en (−∞, 3) y crece en (3, ∞).</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasExtremos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasExtremos">
+        <span class="lesson-section__kicker">Reglas</span> Máximos y mínimos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En un punto crítico, decide el signo de f' antes y después:</p>
+      <div class="tele-formulas mm-formulas-par">
+        <p><span class="tele-formulas__rotulo">Máximo</span><span>+ → −</span></p>
+        <p><span class="tele-formulas__rotulo">Mínimo</span><span>− → +</span></p>
+        <p><span class="tele-formulas__rotulo">Ninguno</span><span>no cambia</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Un <strong>máximo relativo</strong> es un punto más alto que los que
+      tiene cerca, y un <strong>mínimo relativo</strong>, uno más bajo. Se buscan entre los puntos críticos y, en cada
+      uno, se decide con uno de dos criterios.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La primera derivada</span><p>Si f' pasa de + a −, la función deja de subir
+        y empieza a bajar: hay un máximo. Si pasa de − a +, hay un mínimo. Si no cambia de signo, no hay ninguno: con
+        <span class="expresion">f(x) = x<sup>3</sup></span>, <span class="expresion">f'(x) = 3x<sup>2</sup></span> vale
+        0 en x = 0, pero es positiva de los dos lados. La curva sube, se aplana y sigue subiendo.</p></li>
+      <li><span class="worked-steps__label">El punto</span><p>Un máximo o un mínimo es un punto: se da con sus dos
+        coordenadas, (x, f(x)). La y sale de evaluar f con paréntesis, como en <a href="./funciones.html">Funciones</a>.
+        En la escena, <span class="expresion">f(1) = 1 − 6 + 9 = 4</span>: el máximo es (1, 4), no sólo «x = 1».</p></li>
+      <li><span class="worked-steps__label">Las derivadas sucesivas</span><p>La derivada de f' es la <strong>segunda
+        derivada</strong>: f''(x), y'' o <span class="expresion"><span class="fr"><span class="fr__n">d<sup>2</sup>y</span><span class="fr__d">dx<sup>2</sup></span></span></span>. Luego vienen
+        la tercera, f'''(x), y las demás. Con
+        <span class="expresion">f(x) = 2x<sup>3</sup> − 5x<sup>2</sup> + 4x − 7</span>:
+        <span class="expresion">f'(x) = 6x<sup>2</sup> − 10x + 4</span>, <span class="expresion">f''(x) = 12x − 10</span>,
+        <span class="expresion">f'''(x) = 12</span> y <span class="expresion">f<sup>(4)</sup>(x) = 0</span>. Cada
+        derivada baja un grado: un polinomio de grado n se vuelve 0 después de n + 1 derivadas.</p></li>
+      <li><span class="worked-steps__label">La segunda derivada</span><p>En un punto crítico, si f'' &lt; 0, la curva
+        se dobla hacia abajo, como una montaña: es un máximo. Si f'' &gt; 0, se dobla hacia arriba, como una taza: es un
+        mínimo. Si f'' = 0, este criterio no decide y se usa el de la primera. En la escena,
+        <span class="expresion">f''(x) = 6x − 12</span>: <span class="expresion">f''(1) = −6</span>, máximo en (1, 4), y
+        <span class="expresion">f''(3) = 6</span>, mínimo en (3, 0).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Ojo: f'(x) = 0 no siempre da máximo o mínimo.</p>
+        <div class="tele-formulas mm-formulas-par">
+          <p><span class="tele-formulas__rotulo">La función</span><span>f(x) = x<sup>3</sup></span></p>
+          <p><span class="tele-formulas__rotulo">Su derivada</span><span>f'(x) = 3x<sup>2</sup></span></p>
+        </div>
+        <p class="tele-idea__apoyo">f'(0) = 0, pero f' es positiva a los dos lados.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las derivadas sucesivas de f(x) = 2x<sup>3</sup> − 5x<sup>2</sup> + 4x − 7:</p>
+        <div class="tele-formulas mm-formulas-par">
+          <p><span class="tele-formulas__rotulo">Primera</span><span>f'(x) = 6x<sup>2</sup> − 10x + 4</span></p>
+          <p><span class="tele-formulas__rotulo">Segunda</span><span>f''(x) = 12x − 10</span></p>
+          <p><span class="tele-formulas__rotulo">Tercera</span><span>f'''(x) = 12</span></p>
+          <p><span class="tele-formulas__rotulo">Cuarta</span><span>f<sup>(4)</sup>(x) = 0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un punto crítico también decide el signo de f'':</p>
+        <div class="tele-formulas mm-formulas-par">
+          <p><span class="tele-formulas__rotulo">Montaña</span><span>f'' &lt; 0: máximo</span></p>
+          <p><span class="tele-formulas__rotulo">Taza</span><span>f'' &gt; 0: mínimo</span></p>
+          <p><span class="tele-formulas__rotulo">No decide</span><span>f'' = 0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la escena, f''(x) = 6x − 12:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En uno</p>
+            <p>f''(1) = 6 − 12 = −6</p>
+            <p>máximo: (1, 4)</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En tres</p>
+            <p>f''(3) = 18 − 12 = 6</p>
+            <p>mínimo: (3, 0)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mm-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura><strong>La concavidad y la inflexión.</strong> Donde
+        <span class="expresion">f''(x) &gt; 0</span>, la curva es <strong>cóncava hacia arriba</strong>, como una taza;
+        donde <span class="expresion">f''(x) &lt; 0</span>, es <strong>cóncava hacia abajo</strong>, como una montaña. Un
+        <strong>punto de inflexión</strong> es donde la concavidad cambia: ahí f'' cambia de signo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El signo de f'' dice hacia dónde se dobla la curva:</p>
+        <div class="tele-formulas mm-formulas-par">
+          <p><span class="tele-formulas__rotulo">Taza</span><span>f''(x) &gt; 0</span></p>
+          <p><span class="tele-formulas__rotulo">Montaña</span><span>f''(x) &lt; 0</span></p>
+          <p><span class="tele-formulas__rotulo">Inflexión</span><span>f'' cambia de signo</span></p>
+        </div>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Los intervalos</span><p>En la escena,
+          <span class="expresion">f''(x) = 6x − 12</span> es negativa si x &lt; 2 y positiva si x &gt; 2: la curva es
+          cóncava hacia abajo en (−∞, 2) y hacia arriba en (2, ∞). La inflexión está en <span class="expresion">x = 2</span>, y el punto es
+          <span class="expresion">(2, f(2)) = (2, 2)</span>.</p></li>
+        <li><span class="worked-steps__label">No basta f'' = 0</span><p>Con
+          <span class="expresion">f(x) = x<sup>4</sup></span>, <span class="expresion">f''(x) = 12x<sup>2</sup></span>
+          vale 0 en x = 0, pero es positiva de los dos lados: la curva es taza en todas partes y no tiene inflexión. Hay
+          que ver que f'' cambie de signo.</p></li>
+      </ol>
+      <div data-diapositiva="una" data-solo-proyeccion>
+        <div class="tele-idea">
+          <p class="tele-idea__frase">No basta f'' = 0. Con f(x) = x<sup>4</sup>:</p>
+          <div class="tele-formulas">
+            <p><span>f''(x) = 12x<sup>2</sup></span></p>
+          </div>
+          <p class="tele-idea__apoyo">f''(0) = 0, pero no cambia de signo: no hay inflexión.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mm-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura><strong>La velocidad y la aceleración.</strong> Si s(t) es la posición
+        de un móvil en el instante t, su velocidad es la derivada, <span class="expresion">v = s'(t)</span>, y su
+        aceleración es la segunda derivada, <span class="expresion">a = s''(t)</span>. Con
+        <span class="expresion">s = 5t<sup>2</sup></span>, en metros y segundos: <span class="expresion">v = 10t</span>
+        y <span class="expresion">a = 10</span>. Es la caída libre con g = 10 m/s<sup>2</sup> de
+        <a href="../fisica/mrua.html">MRUA</a>: a los 3 s, el objeto va a
+        <span class="expresion">v = 10 · 3 = 30 m/s</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si s(t) es la posición de un móvil:</p>
+        <div class="tele-formulas mm-formulas-par">
+          <p><span class="tele-formulas__rotulo">La velocidad</span><span>v = s'(t)</span></p>
+          <p><span class="tele-formulas__rotulo">La aceleración</span><span>a = s''(t)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con s = 5t<sup>2</sup>: v = 10t y a = 10, la caída libre de MRUA.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasProblemas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasProblemas">
+        <span class="lesson-section__kicker">Reglas</span> En un intervalo y en problemas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En un intervalo cerrado [a, b], compara los valores de f:</p>
+      <div class="tele-formulas mm-formulas-par">
+        <p><span class="tele-formulas__rotulo">Adentro</span><span>los críticos</span></p>
+        <p><span class="tele-formulas__rotulo">Las orillas</span><span>f(a) y f(b)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El mayor es el máximo absoluto; el menor, el mínimo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>En un intervalo cerrado [a, b], la función tiene un valor más grande que
+      todos, el <strong>máximo absoluto</strong>, y uno más chico, el <strong>mínimo absoluto</strong>. Se evalúa la
+      función en los puntos críticos que caen adentro y en las dos orillas, a y b, y se comparan los valores. Pueden
+      caer en una orilla.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">En [0, 4]</span><p>Con
+        <span class="expresion">f(x) = x<sup>2</sup> − 6x + 1</span> en [0, 4]: el crítico es x = 3, y cae adentro.
+        <span class="expresion">f(0) = 1</span>, <span class="expresion">f(3) = −8</span> y
+        <span class="expresion">f(4) = 16 − 24 + 1 = −7</span>. El más grande es 1 y el más chico, −8: el máximo absoluto
+        es (0, 1) y el mínimo absoluto, (3, −8). El máximo cae en una orilla, que no es punto crítico.</p></li>
+      <li><span class="worked-steps__label">Los problemas</span><p>Para un problema de máximos y mínimos: haz un dibujo y
+        ponle letra a lo que puedes escoger; escribe la función de lo que quieres hacer más grande o más chico, en
+        <strong>una sola</strong> variable (con la condición del problema); deriva e iguala a 0; comprueba que es máximo
+        o mínimo, y contesta lo que se pregunta, con unidades.</p></li>
+      <li><span class="worked-steps__label">Dos números</span><p>Dos números suman 20. ¿Cuáles dan el producto más
+        grande? Si uno es x, el otro es 20 − x, y el producto es
+        <span class="expresion">P(x) = x(20 − x) =</span> <span class="expresion">20x − x<sup>2</sup></span>.
+        <span class="expresion">P'(x) = 20 − 2x = 0</span> da x = 10, y <span class="expresion">P''(x) = −2</span> es
+        negativa: es máximo. Los números son 10 y 10, y su producto, 100. Es lo mismo que el rectángulo de 40 cm de
+        perímetro con más área: un cuadrado de 10 cm por lado, con 100 cm<sup>2</sup>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">f(x) = x<sup>2</sup> − 6x + 1 en [0, 4]:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El crítico</p>
+            <p>x = 3, adentro</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Compara</p>
+            <p>f(0) = 1</p>
+            <p>f(3) = −8</p>
+            <p>f(4) = −7</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Máximo absoluto (0, 1); mínimo absoluto (3, −8).</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un problema, en cinco pasos:</p>
+        <div class="tele-formulas mm-formulas-par mm-pasos">
+          <p><span class="tele-formulas__rotulo">Dibuja</span><span>la letra de lo que escoges</span></p>
+          <p><span class="tele-formulas__rotulo">Una variable</span><span>la función que quieres</span></p>
+          <p><span class="tele-formulas__rotulo">Deriva</span><span>e iguala a 0</span></p>
+          <p><span class="tele-formulas__rotulo">Comprueba</span><span>¿máximo o mínimo?</span></p>
+          <p><span class="tele-formulas__rotulo">Contesta</span><span>con unidades</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos números suman 20. ¿Cuáles dan el producto más grande?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La función</p>
+            <p>P(x) = x(20 − x)</p>
+            <p>P'(x) = 20 − 2x</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El máximo</p>
+            <p>x = 10</p>
+            <p>P''(x) = −2 &lt; 0</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Son 10 y 10.</p>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> en
+      <a href="../fisica/fluidos-movimiento.html">Fluidos en movimiento</a>, una botella llena de agua tiene agujeros a
+      distintas alturas, y el agujero a media altura lanza el chorro más lejos: ése es un máximo.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, el agujero a media altura de una botella lanza el chorro más lejos.</p>
+        <p class="tele-idea__apoyo">Ése es un máximo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoMm" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoMm">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">f'(x) = 0 no basta: mira el signo antes y después.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x<sup>3</sup>: mínimo en 0</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">+ → +: ninguno</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">No basta f' = 0</span><p><span class="expresion">f'(x) = 0</span> no siempre
+        da un máximo o un mínimo: hay que ver el signo antes y después. Con x<sup>3</sup>,
+        <span class="expresion">f'(0) = 0</span> y no hay ninguno.</p></li>
+      <li><span class="worked-steps__label">Las dos coordenadas</span><p>El punto es (x, f(x)), no sólo la x. Con
+        <span class="expresion">x<sup>2</sup> − 6x + 1</span>, el mínimo no es «3»: es (3, −8).</p></li>
+      <li><span class="worked-steps__label">Las orillas</span><p>En [a, b] faltan las orillas. Con
+        <span class="expresion">x<sup>2</sup> − 6x + 1</span> en [0, 4], el máximo absoluto está en x = 0, que no es
+        punto crítico.</p></li>
+      <li><span class="worked-steps__label">Montaña es máximo</span><p>Si f'' &lt; 0, la curva se dobla hacia abajo:
+        es un máximo, no un mínimo. En la escena, <span class="expresion">f''(1) = −6</span> y (1, 4) es el
+        máximo.</p></li>
+      <li><span class="worked-steps__label">La inflexión</span><p>Una inflexión no es lo mismo que
+        <span class="expresion">f'' = 0</span>: f'' tiene que cambiar de signo. Con x<sup>4</sup>,
+        <span class="expresion">f''(0) = 0</span> y no hay inflexión.</p></li>
+      <li><span class="worked-steps__label">Una sola variable</span><p>En un problema, la función tiene que quedar en
+        una sola variable antes de derivar. Si x + y = 20, el producto <span class="expresion">P = xy</span> se escribe
+        <span class="expresion">P = x(20 − x)</span>.</p></li>
+      <li><span class="worked-steps__label">Lo que se pregunta</span><p>La respuesta es lo que se pregunta, con
+        unidades. Si piden el volumen de la caja, no basta «x = 2»: es 128 cm<sup>3</sup>.</p></li>
+      <li><span class="worked-steps__label">Lo que no tiene sentido</span><p>Se descartan las soluciones sin sentido: un
+        lado negativo o un corte que no cabe en la lámina. En la caja,
+        <span class="expresion">V'(x) = 0</span> también da x = 6, pero con cuadros de 6 cm no queda base.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El punto lleva sus dos coordenadas:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">mínimo: x = 3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">mínimo: (3, −8)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En [0, 4], también cuentan las orillas:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">sólo f(3) = −8</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f(0) = 1, f(3) = −8, f(4) = −7</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Montaña es máximo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f''(1) = −6: mínimo</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f''(1) = −6: máximo</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La inflexión pide que f'' cambie de signo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x<sup>4</sup>: inflexión en 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">12x<sup>2</sup> no cambia: no hay</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Antes de derivar, una sola variable:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P = xy</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P = x(20 − x)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Contesta lo que se pregunta, con unidades:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el volumen: x = 2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">el volumen: 128 cm<sup>3</sup></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Descarta lo que no tiene sentido:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">cuadros de 6 cm</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x = 2 cm: con 6 no hay base</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosMm" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosMm">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: deriva, factoriza, decide y contesta.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Los máximos y mínimos de
+          <span class="expresion">f(x) = x<sup>3</sup> − 3x<sup>2</sup> − 9x + 5</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Máximo: (−1, 10)</p>
+          <p>Mínimo: (3, −22)</p>
+          <p>Inflexión: (1, −6)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Deriva</span><p>
+            <span class="expresion">f'(x) = 3x<sup>2</sup> − 6x − 9 =</span>
+            <span class="expresion">3(x<sup>2</sup> − 2x − 3) =</span> <span class="expresion">3(x − 3)(x + 1)</span>.</p></li>
+          <li><span class="worked-steps__label">Los críticos</span><p>
+            <span class="expresion">3(x − 3)(x + 1) = 0</span> da x = 3 y x = −1.</p></li>
+          <li><span class="worked-steps__label">El criterio</span><p>
+            <span class="expresion">f''(x) = 6x − 6</span>. En x = −1,
+            <span class="expresion">f''(−1) = −12</span>, negativa: máximo. En x = 3,
+            <span class="expresion">f''(3) = 12</span>, positiva: mínimo.</p></li>
+          <li><span class="worked-steps__label">Los puntos</span><p>Con paréntesis:
+            <span class="expresion">f(−1) = (−1)<sup>3</sup> − 3(−1)<sup>2</sup> − 9(−1) + 5 =</span>
+            <span class="expresion">−1 − 3 + 9 + 5 = 10</span>, y
+            <span class="expresion">f(3) = 27 − 27 − 27 + 5 = −22</span>. <strong>Máximo en (−1, 10) y mínimo en
+            (3, −22).</strong></p></li>
+          <li><span class="worked-steps__label">La inflexión</span><p>
+            <span class="expresion">6x − 6 = 0</span> en x = 1, y f'' cambia de signo ahí: negativa antes y positiva
+            después. <span class="expresion">f(1) = 1 − 3 − 9 + 5 = −6</span>: <strong>inflexión en (1, −6)</strong>,
+            justo a la mitad del máximo y el mínimo.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>De una lámina de 21 cm por 16 cm se
+          cortan cuadros iguales en las esquinas para armar una caja sin tapa. ¿De qué lado deben ser los cuadros para que
+          la caja tenga el volumen más grande? ¿Cuánto es ese volumen?</span><span data-solo-proyeccion>De una lámina de
+          21 cm por 16 cm se cortan cuadros en las esquinas. ¿Qué lado da la caja más grande, y cuál es su
+          volumen?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x = 3 cm</p>
+          <p>V = 450 cm<sup>3</sup></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El dibujo</span><p>Si el lado del cuadro es x, la base queda de
+            (21 − 2x) por (16 − 2x), y el alto es x. Para que haya caja, x va de 0 a 8.</p></li>
+          <li><span class="worked-steps__label">La función</span><p>
+            <span class="expresion">V(x) = x(21 − 2x)(16 − 2x)</span>. Al multiplicar,
+            <span class="expresion">(21 − 2x)(16 − 2x) =</span> <span class="expresion">336 − 74x + 4x<sup>2</sup></span>,
+            así que <span class="expresion">V(x) = 4x<sup>3</sup> − 74x<sup>2</sup> + 336x</span>.</p></li>
+          <li><span class="worked-steps__label">Deriva</span><p>
+            <span class="expresion">V'(x) = 12x<sup>2</sup> − 148x + 336 =</span>
+            <span class="expresion">4(3x<sup>2</sup> − 37x + 84)</span>. Con la fórmula general de
+            <a href="./cuadraticas-sistemas.html">Ecuaciones de segundo grado</a>:
+            <span class="expresion">x = <span class="fr"><span class="fr__n">37 ± 19</span><span class="fr__d">6</span></span></span>, o sea x = 3 o
+            <span class="expresion">x = <span class="fr"><span class="fr__n">28</span><span class="fr__d">3</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Descarta</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">28</span><span class="fr__d">3</span></span> ≈ 9.3</span> cm no cabe: 16 − 2x saldría negativo. Queda x = 3.
+            <span class="expresion">V''(x) = 24x − 148</span>, y
+            <span class="expresion">V''(3) = 72 − 148 = −76</span>, negativa: es máximo.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p>Con x = 3 cm, la base es de 15 cm por 10 cm y el alto,
+            3 cm: <span class="expresion">V = 3 · 15 · 10 = 450 cm<sup>3</sup></span>. <strong>Los cuadros deben ser de
+            3 cm, y el volumen más grande es 450 cm<sup>3</sup>.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mm-crece", "mm-extremos", "mm-concavidad", "mm-problemas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>maximos-<wbr>minimos.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h3m2 0h1m1 0h1m3 0h2m5 0h1m1 0h1m1 0h7M4 5.5h1m5 0h1m1 0h3m1 0h6m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h6m5 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m4 0h1m5 0h1m2 0h6m2 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h5m1 0h2m2 0h4m3 0h2m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h2m2 0h1m6 0h2m2 0h1m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M15 11.5h2m2 0h1m1 0h3m4 0h2m1 0h1M4 12.5h1m2 0h6m1 0h3m1 0h2m7 0h2m1 0h1m2 0h1m2 0h1m1 0h3M4 13.5h2m2 0h2m1 0h4m2 0h1m2 0h3m2 0h4m1 0h2m3 0h3m1 0h1M6 14.5h1m1 0h1m1 0h1m1 0h1m3 0h5m2 0h2m1 0h2m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1M5 15.5h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m1 0h2m3 0h6M7 16.5h2m1 0h1m4 0h1m3 0h1m4 0h1m2 0h2m5 0h2m4 0h1M4 17.5h1m1 0h1m1 0h1m2 0h1m2 0h7m5 0h2m2 0h3m3 0h2M4 18.5h1m2 0h1m2 0h1m3 0h1m1 0h1m2 0h1m2 0h4m2 0h6m2 0h3m1 0h1M7 19.5h1m1 0h1m1 0h1m3 0h3m1 0h1m4 0h1m1 0h2m3 0h1m1 0h3m1 0h2M9 20.5h2m1 0h5m1 0h1m2 0h2m3 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1M5 21.5h2m1 0h1m4 0h1m2 0h3m2 0h1m4 0h1m2 0h1m1 0h1m1 0h1m3 0h2M5 22.5h2m2 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1M5 23.5h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2m2 0h2m2 0h1m1 0h1m2 0h6m2 0h1M7 24.5h4m3 0h5m1 0h2m1 0h1m3 0h2m1 0h1m2 0h5M8 25.5h2m2 0h3m1 0h1m1 0h4m1 0h1m2 0h4m1 0h1m4 0h1m1 0h1M4 26.5h4m2 0h1m3 0h1m2 0h1m1 0h1m6 0h3m1 0h2m1 0h3m1 0h1m2 0h1M4 27.5h2m2 0h2m3 0h1m2 0h3m3 0h1m3 0h1m1 0h1m1 0h1m3 0h7M4 28.5h1m1 0h2m1 0h4m3 0h1m1 0h2m1 0h1m2 0h5m2 0h2m1 0h2m4 0h1M4 29.5h2m1 0h2m2 0h1m2 0h1m2 0h2m3 0h2m3 0h1m1 0h5m2 0h1M4 30.5h3m1 0h1m1 0h1m2 0h1m4 0h2m5 0h1m3 0h3m1 0h1m4 0h3M4 31.5h1m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m6 0h1m1 0h1m1 0h5M4 32.5h1m5 0h1m1 0h2m2 0h1m1 0h3m2 0h2m1 0h1m1 0h2m2 0h5m1 0h1m1 0h1M12 33.5h1m5 0h2m1 0h1m1 0h3m3 0h1m2 0h1m3 0h1m1 0h2M4 34.5h7m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3m3 0h1m4 0h1m1 0h1m1 0h1m3 0h1M4 35.5h1m5 0h1m1 0h4m1 0h2m1 0h1m3 0h2m3 0h4m3 0h1m3 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h4m2 0h1m1 0h7m3 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m1 0h3m6 0h1m1 0h2m1 0h6m3 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2m4 0h1m2 0h1m2 0h1m2 0h3m1 0h1M4 39.5h1m5 0h1m6 0h3m1 0h2m3 0h3m4 0h1m2 0h5M4 40.5h7m1 0h6m5 0h2m7 0h4m1 0h1m2 0h1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMm">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMm">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:maximos-minimos" data-modos='[
+      {"id":"crece","nombre":"Crece y decrece","generadores":["mm-crece"]},
+      {"id":"extremos","nombre":"Máximos y mínimos","generadores":["mm-extremos"]},
+      {"id":"concavidad","nombre":"Concavidad","generadores":["mm-concavidad"]},
+      {"id":"problemas","nombre":"Problemas","generadores":["mm-problemas"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mm-crece","mm-extremos","mm-concavidad","mm-problemas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-maximos-minimos.pdf?v=20261211" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/fluidos-movimiento.html">En física: los fluidos en movimiento →</a>
+  </nav>
+</footer>
+</body>
+</html>

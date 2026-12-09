@@ -1,0 +1,173 @@
+/* Máximos y mínimos: las dos escenas (la tangente que recorre una cúbica, y la caja que sale de una lámina con su
+   gráfica del volumen), la figura fija de «Crece y decrece» con su tabla de signos, y su letra en la tele. El molde de
+   la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
+   declara los suyos. Las clases llevan el prefijo mm-.
+   El color del nivel marca sólo las curvas y sus puntos. La cuadrícula, el marco, la tangente, la caja y todo lo demás
+   van en los neutros: lo que es cada cosa se dice con texto. La caja usa dos tonos neutros mezclados con el fondo: la
+   cara de arriba de la lámina (la de adentro de la caja), más oscura, y la de abajo (la de afuera), más clara; así se
+   ve el volumen sin otro color. Los textos de las escenas y de la figura van con la letra del texto (IBM Plex Sans),
+   que trae cifras claras, el ² y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- Las escenas ---------- */
+.mm-escena text,
+.mm-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.mm-escena-figura .mm-escena { max-width: 100%; }
+
+.mm-rejilla,
+.mm-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.mm-eje,
+.mm-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.mm-marco,
+.mm-fig__marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.mm-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.mm-marca--letra { font-style: italic; font-size: 13px; }
+
+.mm-escena .mm-rotulo {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+}
+
+.mm-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La tangente, en el color del texto: se distingue de la curva sin otro color. */
+.mm-tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.mm-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.mm-punto--chico { stroke-width: 1; }
+
+/* Los letreros de la curva (máximo, mínimo, inflexión) y, en cursiva y más tenues, sus formas: montaña y taza. */
+.mm-nota { fill: var(--color-text-primary); font-size: 12.5px; }
+.mm-nota--forma { fill: var(--color-text-secondary); font-style: italic; }
+
+.mm-fila { fill: var(--color-text-primary); font-size: 14px; }
+.mm-fila--meta { fill: var(--color-text-secondary); }
+.mm-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* ---------- La caja ---------- */
+.mm-cara {
+  fill: color-mix(in srgb, var(--color-text-secondary) 7%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.mm-cara--dentro { fill: color-mix(in srgb, var(--color-text-secondary) 20%, var(--color-bg-page)); }
+
+/* Las líneas de corte, sobre la lámina: marcan los cuadros de las esquinas antes de quitarlos. */
+.mm-corte {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 3;
+}
+
+/* ---------- La figura fija: crece y decrece ---------- */
+.mm-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.mm-fig--crece { max-width: 17rem; }
+
+.mm-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mm-fig__guia {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.mm-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.mm-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.mm-fig__texto { fill: var(--color-text-primary); font-size: 12px; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .mm-escena text,
+html[data-proyeccion] .es-proyectada .mm-fig text { font-family: var(--tele-cuenta); }
+
+/* La figura mide lo que su pantalla, no los rem de la lectura (leccion.css le pone un tope de alto). */
+html[data-proyeccion] .es-proyectada .mm-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .mm-fig--crece { width: calc(var(--u) * 30); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja su tope de alto, a escala, con el mismo tope de las demás
+   figuras (34u, como en leccion.css). La escena vuelve a empezar cada vez que llega su pantalla, y el botón de
+   repetir se proyecta, como en las demás lecciones. */
+html[data-proyeccion] .es-proyectada .mm-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada svg.mm-escena[viewBox] { max-height: calc(var(--u) * 34); }
+
+html[data-proyeccion] .es-proyectada[data-maximos] .leccion-texto p,
+html[data-proyeccion] .es-proyectada.mm-caja-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Rótulo y fórmula, sin flecha. */
+html[data-proyeccion] .es-proyectada .tele-formulas.mm-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Una respuesta con una fracción apilada mide casi dos renglones: en el enunciado del reto y en sus opciones va un poco
+   más chica que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }

@@ -1,0 +1,232 @@
+/* Fluidos en movimiento · estilos propios de la lección: las dos escenas (el tubo que se angosta, con sus dos
+   piezómetros, y la botella terminada, con sus tres chorros), las conversiones con paréntesis y su letra en la tele.
+   El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
+   declara los suyos. Un solo acento: las flechas de velocidad, lo que baja la presión y las marcas donde cae cada
+   chorro van en el color del nivel. El agua es el gris translúcido de Densidad y presión; los chorros, el mismo gris
+   pero lleno, para que se vean delgados; el tubo, el bote y lo demás, neutros. */
+
+.escena-fm {
+  --fm-agua: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+  --fm-chorro: color-mix(in srgb, var(--color-text-meta) 55%, var(--color-bg-page));
+  --fm-gris: var(--color-text-meta);
+  --fm-oscuro: var(--color-text-secondary);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- El agua ---------- */
+.fm-agua { fill: var(--fm-agua); stroke: none; }
+
+.fm-nivel {
+  fill: none;
+  stroke: var(--fm-gris);
+  stroke-width: 1.1;
+}
+
+/* Las partículas que viajan con el agua del tubo. */
+.fm-particula { fill: var(--fm-oscuro); stroke: none; }
+
+/* Los chorros y sus gotas: llenos, sin transparencia, para que el de en medio tape al de arriba donde se cruzan. */
+.fm-chorro {
+  fill: none;
+  stroke: var(--fm-chorro);
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.fm-gota { fill: var(--fm-chorro); stroke: none; }
+
+/* ---------- El tubo y sus piezómetros ---------- */
+.fm-pared {
+  fill: none;
+  stroke: var(--fm-oscuro);
+  stroke-width: 2;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+/* La guía punteada que lleva el nivel de la izquierda hasta la llave que mide lo que baja. */
+.fm-guia {
+  fill: none;
+  stroke: var(--fm-gris);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.fm-llave {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+/* ---------- La botella ---------- */
+.fm-piso {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.6;
+}
+
+.fm-regla {
+  fill: none;
+  stroke: var(--fm-gris);
+  stroke-width: 1;
+}
+
+/* Las paredes del bote, de 4 px: la derecha lleva los tres agujeros. */
+.fm-bote {
+  fill: none;
+  stroke: var(--fm-oscuro);
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.fm-tubo-llave {
+  fill: none;
+  stroke: var(--fm-oscuro);
+  stroke-width: 4;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.fm-tapon { fill: var(--fm-oscuro); stroke: none; }
+
+/* Dónde cae cada chorro. */
+.fm-marca {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+/* ---------- Las flechas de velocidad ---------- */
+.fm-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: butt;
+}
+
+.fm-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.fm-rotulo {
+  fill: var(--fm-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.fm-valor {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+/* Lo que baja la presión y dónde caen los chorros: lo que la escena quiere que se vea. */
+.fm-valor--fuerte {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .fm-rotulo,
+  .fm-valor { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-fm[data-quieta] * { transition: none !important; }
+
+/* ---------- Litros, cm² y minutos con paréntesis, igual que en Conversiones y Densidad y presión ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción; el
+   cuadrado de (1 m/100 cm)² va arriba, a la derecha. También en los pasos de la práctica, que escribe
+   ejercicios-fluidos-movimiento.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+.conv-exp {
+  align-self: flex-start;
+  margin-left: .05em;
+  font-size: .6em;
+  line-height: 1;
+}
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.fm-bloque { margin-top: var(--space-7); }
+.fm-paso { margin-top: var(--space-5); }
+.fm-paso > .editorial-note + .editorial-note { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
+   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
+html[data-proyeccion] .es-proyectada .escena-fm {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--u) * 40);
+}
+
+/* En la tele, los letreros de las escenas, la frase que acompaña a las escenas, los planteos de los
+   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y ρ de verdad.
+   Ninguna escena mide sus textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .fm-rotulo,
+html[data-proyeccion] .es-proyectada .fm-valor,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. La de Torricelli, en cuatro
+   (lo hondo · → · la rapidez), como las conversiones de Densidad y presión. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* La ecuación de Bernoulli completa es la fórmula más larga de la lección: va a 3 u, en un solo renglón, también
+   en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-formulas.fm-larga { font-size: calc(var(--u) * 3); }
+
+/* Las cuentas del pizarrón traen renglones largos (los paréntesis de los cm²): con las columnas a
+   5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
+   largas no se salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}
