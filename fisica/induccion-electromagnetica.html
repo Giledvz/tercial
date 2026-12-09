@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La inducción electromagnética · Física · Tercial</title>
+<meta name="description" content="El flujo magnético, Φ = BA; la ley de Faraday, ε = NΔΦ/Δt, y la de Lenz; el generador y la corriente alterna; el transformador, con Vs/Vp = Ns/Np, y los campos que se crean uno al otro y forman la luz. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-induccion-electromagnetica">
+<meta name="tercial:resource-title" content="La inducción electromagnética">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="induccion-electromagnetica">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./induccion-electromagnetica.css?v=20261214">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-induccion-electromagnetica.js?v=20261214"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-induccion-electromagnetica.js?v=20261214"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 26 · Física</p>
+    <h1 class="hero__title">La inducción <em>electromagnética</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Un imán que se mueve dentro de una bobina produce un voltaje: así se hace
+      casi toda la electricidad que usamos. Aquí ves el flujo magnético, la ley de Faraday, la ley de Lenz, el generador,
+      el transformador y los campos que se crean uno al otro, que viajan juntos y forman la luz.</span><span
+      data-solo-proyeccion>El flujo magnético, la ley de Faraday, la ley de Lenz, el generador, el transformador y los
+      campos que se crean uno al otro.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 6 del temario: electromagnetismo</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/derivadas-trascendentes.html">En matemáticas: las derivadas de funciones trascendentes</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaIE" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaIE">
+        <span class="lesson-section__kicker">Idea central</span> Un campo que cambia produce un voltaje
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un campo magnético que cambia produce un voltaje.</p>
+      <p class="tele-idea__apoyo">Así se hace casi toda la electricidad que usamos.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un campo que cambia produce un <em>voltaje</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./corriente-magnetismo.html#reglasMagnetismo">Corriente y magnetismo</a> viste que una corriente crea
+          un campo magnético, y que un imán que se mueve dentro de una bobina induce una corriente. Ésa es la
+          <strong>inducción electromagnética</strong>: un campo magnético que cambia produce un voltaje. Lo que cuenta no es
+          cuánto campo hay, sino qué tan rápido cambia.</p>
+        <p>Así se hace casi toda la electricidad que usamos. En las presas, el agua que cae mueve unas turbinas; en las
+          termoeléctricas, el vapor. Las turbinas hacen girar generadores, donde imanes y bobinas giran unos junto a otros, y
+          el voltaje que se induce llega por los cables hasta el enchufe. El mismo fenómeno deja subir o bajar el voltaje en
+          un transformador, como el del cargador del celular.</p>
+        <p>Aquí lo ves con números: el flujo magnético, que dice cuánto campo cruza una espira; la ley de Faraday, que da el
+          voltaje; la de Lenz, que da su sentido; el generador y el transformador. Al final, cómo un campo eléctrico y uno
+          magnético que cambian se crean uno al otro y viajan juntos: eso es la luz.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En las presas y las termoeléctricas, las turbinas hacen girar generadores.</p>
+        <p class="tele-idea__apoyo">Y un transformador sube o baja el voltaje.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaIE" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaIE">
+        <span class="lesson-section__kicker">Observa</span> Un imán en una bobina y un generador
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un imán de barra entra en una bobina de 8&nbsp;vueltas, se queda quieto adentro y
+      vuelve a salir; luego lo hace otra vez, al doble de rapidez. La bobina está conectada a un medidor con el cero en medio,
+      que marca el voltaje inducido: hacia un lado o hacia el otro, según el sentido de la corriente. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-ie" data-escena-fisica="bobina" viewBox="0 0 480 300" role="img" aria-labelledby="bobinaTitulo">
+        <title id="bobinaTitulo">Una bobina de 8 vueltas, conectada a un medidor de aguja con el cero en medio. Un imán de
+          barra, con el norte por delante, entra despacio en la bobina: la aguja se va a la derecha, y en la cara de la bobina
+          que da al imán aparece un norte, que lo empuja. Quieto adentro, la aguja vuelve a 0. Al salir, la aguja se va a la
+          izquierda, y en esa cara aparece un sur, que lo jala. Luego entra y sale otra vez, al doble de rapidez, y la aguja
+          llega el doble de lejos. Una flecha sobre el imán muestra su velocidad.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Mientras el imán se mueve, la aguja se mueve; quieto, marca 0.</strong><span data-solo-lectura> Al entrar, el
+        flujo que cruza la bobina sube y la aguja se va a un lado; al salir, el flujo baja y se va al otro. Con el imán
+        quieto adentro, el campo es fuerte, pero no cambia: no hay voltaje. Al doble de rapidez, el flujo cambia el doble de
+        rápido y la aguja llega el doble de lejos. Las letras de la bobina son el polo que se forma en ella: al entrar, le
+        pone un norte enfrente al norte del imán y lo empuja; al salir, un sur, que lo jala. Es la ley de Lenz, en las
+        reglas.</span><span data-solo-proyeccion> Más rápido, más voltaje. Las letras son el polo que se forma en la
+        bobina.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="ie-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora, un generador visto desde la punta de su eje: la espira es la raya que
+        gira entre los polos de un imán, el norte a la izquierda y el sur a la derecha, y sus dos lados largos son los
+        círculos. El punto dice que la corriente sale de la pantalla, hacia ti, y la cruz, que entra. A la derecha se
+        dibujan el flujo y el voltaje mientras gira. Una vuelta dura 12&nbsp;s.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-ie" data-escena-fisica="generador" viewBox="0 0 480 300" role="img" aria-labelledby="generadorTitulo">
+          <title id="generadorTitulo">Una espira, vista desde la punta de su eje, gira entre el norte de un imán, a la
+            izquierda, y el sur, a la derecha; las líneas del campo van del norte al sur. Una franja tenue marca el campo que
+            cruza la espira: de frente es la más ancha, y de canto desaparece. A la derecha se dibujan, al mismo tiempo que
+            gira, dos gráficas contra el tiempo: el flujo, que sube y baja como un coseno, y el voltaje, como un seno. De
+            frente, el flujo es el mayor y el voltaje es 0; de canto, el flujo es 0 y el voltaje es el mayor. En la segunda
+            media vuelta, los dos van al revés. En los dos lados de la espira, un punto o una cruz dice si la corriente sale
+            de la pantalla o entra, y cambia cada media vuelta. Una vuelta dura 12 segundos.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>De frente: flujo máximo, voltaje 0; de canto: flujo 0, voltaje máximo.</strong><span
+          data-solo-lectura> El flujo sube y baja como un coseno, y el voltaje, como un seno. El voltaje
+          es el mayor cuando el flujo pasa por 0, porque ahí cambia más rápido, y vale 0 en los picos del flujo, arriba o
+          abajo, donde por un instante deja de cambiar. En la segunda media vuelta, el campo cruza la espira por el otro
+          lado: el flujo y el voltaje van al revés, y la corriente cambia de sentido. Es corriente alterna, en las
+          reglas.</span><span data-solo-proyeccion> El flujo va como coseno, y el voltaje, como seno.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFlujo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFlujo">
+        <span class="lesson-section__kicker">Reglas</span> El flujo magnético
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El flujo es cuánto campo magnético atraviesa una espira.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Flujo</span><span>Φ = BA</span></p>
+        <p><span class="tele-formulas__rotulo">Unidad</span><span>1&nbsp;Wb = 1&nbsp;T·m²</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con B perpendicular a la espira.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">El <strong>flujo magnético</strong>, Φ (la letra griega fi), dice cuánto campo magnético
+        atraviesa una espira. Si el campo es perpendicular a la espira, <span class="expresion">Φ = BA</span>:
+        <strong>B</strong> es el campo, en teslas (T), y <strong>A</strong>, el área de la espira, en metros cuadrados. El
+        flujo se mide en <strong>webers</strong> (Wb): <span class="expresion">1&nbsp;Wb = 1&nbsp;T·m²</span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Como la lluvia</span><p>Piensa en el campo como lluvia que cae derecho y en la
+          espira como un aro: el flujo es cuánta lluvia pasa por el aro. Pasa más si el aro es más grande o si llueve más
+          fuerte.</p></li>
+        <li><span class="worked-steps__label">Los teslas</span><p>Un tesla es un campo muy fuerte. Un imán de refrigerador
+          da&nbsp;≈&nbsp;0.005&nbsp;T; el campo de la Tierra,&nbsp;≈&nbsp;0.00004&nbsp;T, que en
+          <a href="./notacion-cientifica.html#reglasOperar">Notación científica</a> es 4&nbsp;×&nbsp;10<sup>−5</sup>&nbsp;T, y el
+          resonador magnético de un hospital, de 1.5 a 3&nbsp;T.</p></li>
+      </ol>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Una espira de 0.2&nbsp;m², de frente a un campo de
+        0.5&nbsp;T: <span class="expresion">Φ = BA = 0.5 × 0.2 = 0.1&nbsp;Wb</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una espira de 0.2&nbsp;m², de frente a un campo de 0.5&nbsp;T.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El flujo</p>
+            <p>Φ = BA</p>
+            <p>Φ = 0.5 × 0.2</p>
+            <p>Φ = 0.1&nbsp;Wb</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Si se inclina.</strong> Si la espira se inclina, la atraviesa menos
+        campo, y si queda de canto, con el campo a lo largo de su plano, no la atraviesa nada: el flujo es 0. Con el ángulo
+        θ entre el campo y la perpendicular a la espira, <span class="expresion">Φ = BA cos θ</span> (en el nivel 3). Con
+        <span class="expresion">cos 60° = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, de
+        <a href="../matematicas/razones-trigonometricas.html#reglasNotables">Razones trigonométricas</a>, la misma espira
+        inclinada 60° lleva la mitad: <span class="expresion">Φ = 0.1 × <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = 0.05&nbsp;Wb</span>. De canto,
+        <span class="expresion">cos 90° = 0</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Inclinada, pasa menos campo: Φ = BA cos θ.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">De frente, 0°</span><span>0.1&nbsp;Wb</span></p>
+          <p><span class="tele-formulas__rotulo">Inclinada, 60°</span><span>0.05&nbsp;Wb</span></p>
+          <p><span class="tele-formulas__rotulo">De canto, 90°</span><span>0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">θ, desde la perpendicular a la espira.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los cm², a m².</strong> Antes de multiplicar por teslas, el área va
+        en m². Como 1&nbsp;m = 100&nbsp;cm, el paréntesis va al cuadrado, como en
+        <a href="./conversiones-unidades.html#cuidadoAreas">Conversiones de unidades</a>: 1&nbsp;m² = 10,000&nbsp;cm². Una espira de
+        200&nbsp;cm² en un campo de 0.3&nbsp;T: <span class="expresion">A = 200&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span> = <span class="fr"><span class="fr__n">200</span><span class="fr__d">10,000</span></span>&nbsp;m² = 0.02&nbsp;m²</span>, y
+        <span class="expresion">Φ = 0.3 × 0.02 = 0.006&nbsp;Wb</span>. En la práctica, los flujos tan chicos van en
+        notación científica: <span class="expresion">0.006&nbsp;Wb = 6&nbsp;×&nbsp;10<sup>−3</sup>&nbsp;Wb</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una espira de 200&nbsp;cm², en 0.3&nbsp;T.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El área</p>
+            <p>A = 200&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span></p>
+            <p>A = 0.02&nbsp;m²</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El flujo</p>
+            <p>Φ = 0.3 × 0.02</p>
+            <p>Φ = 0.006&nbsp;Wb</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFaraday" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFaraday">
+        <span class="lesson-section__kicker">Reglas</span> La ley de Faraday y la ley de Lenz
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El voltaje inducido es proporcional a la rapidez con que cambia el flujo.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Faraday</span><span>ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">N: las vueltas de la bobina.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La hoja de Física 10 lo dice así: el voltaje inducido en un circuito cerrado es directamente
+        proporcional a la rapidez con que cambia el flujo magnético. Con letras, ésa es la <strong>ley de Faraday</strong>:
+        <span class="expresion">ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></span>. <strong>ε</strong> (la letra griega épsilon) es el voltaje
+        inducido, en volts; en <a href="./corriente-magnetismo.html#ideaCorriente">Corriente y magnetismo</a>, el voltaje de
+        una pila era V. <strong>N</strong> es el número de vueltas de la bobina; <strong>ΔΦ</strong>, cuánto cambia el flujo
+        de cada vuelta, en webers, y <strong>Δt</strong>, en cuánto tiempo, en segundos.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Qué lo cambia</span><p>El flujo cambia si cambia el campo, porque el imán se
+          acerca o se aleja, o porque un electroimán sube o baja; si cambia el área de la espira, o si la espira gira.</p></li>
+        <li><span class="worked-steps__label">El cambio</span><p>Un imán quieto, por fuerte que sea, no induce nada: el flujo
+          no cambia. Y el voltaje depende de qué tan rápido cambia el flujo, no de cuánto campo hay.</p></li>
+        <li><span class="worked-steps__label">Faraday y Henry</span><p>Michael Faraday lo descubrió en Inglaterra y lo dio a
+          conocer en 1831; Joseph Henry lo encontró casi al mismo tiempo en Estados Unidos y lo publicó en 1832.</p></li>
+      </ol>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El flujo cambia si cambia el campo, el área o el ángulo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Imán que se mueve</span><span>sí induce</span></p>
+          <p><span class="tele-formulas__rotulo">Imán quieto</span><span>no induce nada</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Lo que cuenta es el cambio.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> En una bobina de 100&nbsp;vueltas, el flujo de cada
+        vuelta cambia 0.03&nbsp;Wb en 0.5&nbsp;s: <span class="expresion">ε = 100 × <span class="fr"><span class="fr__n">0.03</span><span class="fr__d">0.5</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">0.5</span></span> = 6&nbsp;V</span>.
+        Dividir entre 0.5 es multiplicar por 2.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una bobina de 100&nbsp;vueltas: su flujo cambia 0.03&nbsp;Wb en 0.5&nbsp;s.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El voltaje</p>
+            <p>ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></p>
+            <p>ε = <span class="fr"><span class="fr__n">100 × 0.03</span><span class="fr__d">0.5</span></span></p>
+            <p>ε = <span class="fr"><span class="fr__n">3</span><span class="fr__d">0.5</span></span></p>
+            <p>ε = 6&nbsp;V</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Más vueltas o menos tiempo.</strong> El voltaje es directamente
+        proporcional a N e inversamente proporcional a Δt, como en
+        <a href="./vectores-proporcionalidad.html#ideaProporcion">Vectores y proporcionalidad</a>. Con el doble de vueltas,
+        200, se inducen 12&nbsp;V. Con las mismas 100&nbsp;vueltas y el mismo cambio en la mitad del tiempo, 0.25&nbsp;s, también 12&nbsp;V. Con
+        las dos cosas a la vez, 4 veces: 24&nbsp;V.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Más vueltas o menos tiempo: más voltaje.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Doble de vueltas</span><span>6&nbsp;V</span><span class="tele-formulas__flecha">→</span><span>12&nbsp;V</span></p>
+          <p><span class="tele-formulas__rotulo">Mitad de tiempo</span><span>6&nbsp;V</span><span class="tele-formulas__flecha">→</span><span>12&nbsp;V</span></p>
+          <p><span class="tele-formulas__rotulo">Las dos</span><span>6&nbsp;V</span><span class="tele-formulas__flecha">→</span><span>24&nbsp;V</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La ley de Lenz.</strong> La corriente inducida se opone al cambio que
+        la produce. Si acercas el polo norte de un imán a una bobina, la bobina se vuelve un imán que le pone un norte
+        enfrente y lo empuja; si lo alejas, le pone un sur y lo jala, como en la escena. Heinrich Lenz lo enunció en 1834. Por
+        eso hay libros que escriben <span class="expresion">ε = −N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></span>: el signo menos dice que se opone. Aquí
+        el sentido lo da Lenz, y las cuentas van sin signo.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La corriente inducida se opone al cambio que la produce.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Acercas el norte</span><span>la bobina lo empuja</span></p>
+          <p><span class="tele-formulas__rotulo">Lo alejas</span><span>la bobina lo jala</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La bobina se vuelve un imán.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>No se crea energía.</strong> Por eso cuesta mover el imán: al
+        acercarlo, la bobina lo empuja, y al alejarlo, lo jala. El trabajo que haces para moverlo es la energía eléctrica que
+        sale. Si la bobina no está conectada a nada, no pasa corriente y el imán se mueve sin esfuerzo. La energía no se crea:
+        sólo cambia de forma.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Por eso cuesta mover el imán: ese trabajo es la energía eléctrica que sale.</p>
+        <p class="tele-idea__apoyo">La energía no se crea: cambia de forma.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasGenerador" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasGenerador">
+        <span class="lesson-section__kicker">Reglas</span> El generador, el transformador y la luz
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un generador es una bobina que gira entre imanes: la corriente cambia de sentido una y otra
+        vez.</p>
+      <p class="tele-idea__apoyo">Es la corriente alterna: 60 ciclos por segundo en México.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Un <strong>generador</strong> es una bobina que gira entre imanes. Al girar, el flujo que la
+        cruza sube y baja como un coseno: de frente al campo pasa todo, de canto nada, y luego pasa al revés. El voltaje sube
+        y baja como un seno, y la corriente cambia de sentido una y otra vez: es la <strong>corriente alterna</strong>, la del
+        enchufe. En México, el enchufe da 120 o 127&nbsp;V a 60 ciclos por segundo, 60&nbsp;Hz, la frecuencia que viste en
+        <a href="./ondas-sonido.html#reglasPeriodo">Ondas y sonido</a>. La de una pila siempre va en el mismo sentido: es
+        corriente directa.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">En las plantas</span><p>En una presa, el agua que cae mueve la turbina; en una
+          termoeléctrica, el vapor, y en un aerogenerador, el viento. En los generadores grandes lo que gira es el imán, un
+          electroimán, y las bobinas se quedan quietas: da lo mismo, porque lo que cuenta es que el flujo cambie.</p></li>
+        <li><span class="worked-steps__label">60 por segundo</span><p>Un generador con un norte y un sur da una vuelta por
+          cada ciclo: para dar 60&nbsp;Hz, gira 60 veces por segundo, 3,600&nbsp;vueltas por minuto.</p></li>
+      </ol>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El puente con matemáticas.</strong> El voltaje es la rapidez de
+        cambio del flujo: si el flujo va como coseno, el voltaje va como seno, y eso es una derivada. Lo ves en
+        <a href="../matematicas/derivadas-trascendentes.html">Las derivadas de funciones trascendentes</a>. En la escena se
+        nota sin cuentas: el voltaje es el mayor cuando el flujo pasa por 0, que es cuando cambia más rápido, y vale 0 en los
+        picos del flujo, donde por un instante deja de cambiar.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El voltaje es la rapidez con que cambia el flujo.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">El flujo</span><span>va como coseno</span></p>
+          <p><span class="tele-formulas__rotulo">El voltaje</span><span>va como seno</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En matemáticas, eso es una derivada.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El transformador.</strong> Son dos bobinas en un mismo núcleo de
+        hierro. La corriente alterna de la primera, el <strong>primario</strong> (p), hace en el hierro un flujo que cambia, y
+        el hierro lo lleva a la segunda, el <strong>secundario</strong> (s), donde induce un voltaje. Cada vuelta recibe el
+        mismo voltaje, así que las vueltas mandan:
+        <span class="expresion"><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">N<sub>s</sub></span><span class="fr__d">N<sub>p</sub></span></span></span>. Con más
+        vueltas en el secundario, el voltaje sube; con menos, baja. Sólo funciona con corriente alterna: con una pila, la
+        corriente no cambia, el flujo tampoco, y en el secundario no se induce nada.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Dos bobinas en un mismo núcleo de hierro: las vueltas mandan.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Transformador</span><span><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">N<sub>s</sub></span><span class="fr__d">N<sub>p</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sólo funciona con corriente alterna; con una pila, no.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El cargador.</strong> Un transformador con 1,200&nbsp;vueltas en el
+        primario y 50 en el secundario, conectado al enchufe de 120&nbsp;V, da
+        <span class="expresion">V<sub>s</sub> = 120 × <span class="fr"><span class="fr__n">50</span><span class="fr__d">1,200</span></span> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">24</span></span> = 5&nbsp;V</span>, los que pide un celular.
+        Los cargadores de hoy lo hacen con un transformador chiquito que trabaja mucho más rápido, y con electrónica, pero la
+        idea es ésta.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En 120&nbsp;V: 1,200&nbsp;vueltas en el primario y 50 en el secundario.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El cargador</p>
+            <p>V<sub>s</sub> = 120 × <span class="fr"><span class="fr__n">50</span><span class="fr__d">1,200</span></span></p>
+            <p>V<sub>s</sub> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">24</span></span></p>
+            <p>V<sub>s</sub> = 5&nbsp;V</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La potencia.</strong> Si el transformador no pierde energía, la
+        potencia que entra es la que sale: <span class="expresion">V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub></span>,
+        con la <span class="expresion">P = VI</span> de
+        <a href="./corriente-magnetismo.html#reglasPotencia">Corriente y magnetismo</a>. Si el voltaje baja, la corriente
+        sube, y al revés.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Si no pierde energía, la potencia que entra es la que sale.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Potencia</span><span>V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Si el voltaje baja, la corriente sube.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> El cargador da 2.4&nbsp;A a 5&nbsp;V:
+        <span class="expresion">P = 5 × 2.4 = 12&nbsp;W</span>. Del enchufe toma los mismos 12&nbsp;W, a 120&nbsp;V:
+        <span class="expresion">I<sub>p</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">120</span></span> = 0.1&nbsp;A</span>. El voltaje baja 24 veces, y la corriente sube
+        24 veces: <span class="expresion">0.1 × 24 = 2.4&nbsp;A</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El cargador da 2.4&nbsp;A a 5&nbsp;V.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La potencia</p>
+            <p>P = 5 × 2.4</p>
+            <p>P = 12&nbsp;W</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El primario</p>
+            <p>I<sub>p</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">120</span></span></p>
+            <p>I<sub>p</sub> = 0.1&nbsp;A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Por qué las líneas llevan alto voltaje.</strong> Un cable se calienta
+        más mientras más corriente lleva, y ese calor es energía que se pierde. Por eso, junto a la planta, un transformador
+        sube el voltaje del generador, de 20,000&nbsp;V, a 400,000&nbsp;V: 20 veces más. Con la misma potencia, la corriente baja 20
+        veces, y el calor de los cables baja todavía más, porque va con el cuadrado de la corriente. Cerca de las casas, otros
+        transformadores, como los de los postes, lo bajan por pasos hasta los 120 o 127&nbsp;V del enchufe.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La electricidad viaja a voltajes muy altos: con poca corriente, los cables se calientan
+          menos.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Voltaje</span><span>20,000&nbsp;V</span><span class="tele-formulas__flecha">→</span><span>400,000&nbsp;V</span></p>
+          <p><span class="tele-formulas__rotulo">Corriente</span><span>I</span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">I</span><span class="fr__d">20</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Los campos que se crean uno al otro.</strong> La ley de Faraday dice
+        más de lo que parece: un campo magnético que cambia crea un campo eléctrico, aunque no haya alambre; el alambre sólo
+        deja que ese campo mueva sus cargas. Y la ley de Ampère, con lo que le agregó Maxwell, dice lo contrario: un campo
+        magnético lo crea una corriente, como viste en
+        <a href="./corriente-magnetismo.html#reglasMagnetismo">Corriente y magnetismo</a>, y también un campo eléctrico que
+        cambia.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Los campos eléctrico y magnético se crean uno al otro.</p>
+        <div class="tele-formulas ie-formulas-palabras">
+          <p><span class="tele-formulas__rotulo">Faraday</span><span>magnético que cambia</span><span class="tele-formulas__flecha">→</span><span>eléctrico</span></p>
+          <p><span class="tele-formulas__rotulo">Ampère-Maxwell</span><span>eléctrico que cambia</span><span class="tele-formulas__flecha">→</span><span>magnético</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Y una corriente también crea un campo magnético.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La onda electromagnética.</strong> Juntos se sostienen: el campo
+        eléctrico que cambia crea el magnético, y el magnético que cambia crea el eléctrico. Así viajan solos por el vacío,
+        sin alambres ni aire, a <span class="expresion">3&nbsp;×&nbsp;10<sup>8</sup>&nbsp;m/s</span>: son una <strong>onda
+        electromagnética</strong>. Maxwell lo calculó hacia 1865, y esa rapidez resultó ser la de la luz: la luz es una de
+        ellas, como viste en <a href="./luz.html#reglasRapidez">La luz</a>. También lo son las ondas de radio, las microondas
+        y los rayos X.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Juntos se sostienen y viajan solos por el vacío: son una onda electromagnética.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Rapidez</span><span>c = 3&nbsp;×&nbsp;10<sup>8</sup>&nbsp;m/s</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La luz es una de ellas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaIE" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaIE">
+        <span class="lesson-section__kicker">Compara</span> El generador y el motor
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El generador y el motor son la misma máquina, usada al revés.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Generador</span><span>movimiento</span><span class="tele-formulas__flecha">→</span><span>electricidad</span></p>
+        <p><span class="tele-formulas__rotulo">Motor</span><span>electricidad</span><span class="tele-formulas__flecha">→</span><span>movimiento</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Un coche eléctrico frena con su motor, que se vuelve generador.</p>
+    </div>
+    <div data-solo-lectura>
+      <div class="reference-table-wrap" role="region" aria-label="El generador y el motor: qué convierten, cómo y dónde están" tabindex="0">
+        <table class="reference-table reference-table--apilada ie-tabla">
+          <caption class="visually-hidden">El generador y el motor: qué convierte cada uno, cómo lo hace y dónde se usa</caption>
+          <thead>
+            <tr><th scope="col">Máquina</th><th scope="col">Convierte</th><th scope="col">Cómo</th><th scope="col">Dónde</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Generador</th><td>movimiento en electricidad</td><td>la bobina gira entre imanes y se induce un
+              voltaje: ley de Faraday</td><td>presas, termoeléctricas, aerogeneradores, el dinamo de una bicicleta</td></tr>
+            <tr><th scope="row">Motor</th><td>electricidad en movimiento</td><td>la corriente hace de la bobina un imán, y los
+              imanes de alrededor la hacen girar</td><td>la licuadora, el ventilador, la lavadora</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="editorial-note"><strong>La misma máquina.</strong> Son la misma máquina usada al revés, como viste en
+        <a href="./corriente-magnetismo.html#reglasMagnetismo">Corriente y magnetismo</a>: si a un motor le das vueltas con la
+        mano, su bobina gira entre sus imanes, se induce un voltaje y se vuelve un generador. Así frenan los coches eléctricos:
+        el motor se vuelve generador y recarga la batería.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoIE" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoIE">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un imán muy fuerte, quieto dentro de la bobina.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">induce mucho voltaje</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">no induce nada</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Lo que induce es el cambio del flujo.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El cambio, no el flujo</span><p>Lo que induce es el cambio del flujo, no el flujo:
+        un imán quieto dentro de una bobina, por fuerte que sea, no induce nada.</p></li>
+      <li><span class="worked-steps__label">La rapidez del cambio</span><p>El voltaje depende de qué tan rápido cambia el
+        flujo, no de qué tan grande es el campo. Un imán débil que se mueve rápido puede inducir más que uno fuerte que se
+        mueve despacio.</p></li>
+      <li><span class="worked-steps__label">De frente y de canto</span><p>Con el campo perpendicular a la espira, el flujo es
+        el mayor; con el campo a lo largo de su plano, de canto, el flujo es 0.</p></li>
+      <li><span class="worked-steps__label">Los cm², a m²</span><p>Antes de multiplicar por teslas, los cm² se pasan a m², con
+        el paréntesis al cuadrado: 1&nbsp;m² son 10,000&nbsp;cm², no 100. Una espira de 400&nbsp;cm² mide 0.04&nbsp;m², no 4&nbsp;m².</p></li>
+      <li><span class="worked-steps__label">Con una pila, no</span><p>El transformador no funciona con una pila: su corriente
+        no cambia, y sin un flujo que cambie no se induce nada. Sólo al conectarla o desconectarla, un instante, el flujo
+        cambia y sale un pulso.</p></li>
+      <li><span class="worked-steps__label">No regala energía</span><p>Subir el voltaje no regala energía: si el voltaje sube
+        10 veces, la corriente baja 10 veces, y la potencia queda igual.</p></li>
+      <li><span class="worked-steps__label">Se opone al cambio</span><p>La corriente inducida se opone al cambio, no al imán: si
+        acercas el imán, la bobina lo empuja; si lo alejas, lo jala.</p></li>
+      <li><span class="worked-steps__label">Vueltas con vueltas</span><p>En el transformador, la proporción es de vueltas a
+        vueltas y de volts a volts: <span class="expresion"><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">N<sub>s</sub></span><span class="fr__d">N<sub>p</sub></span></span></span>,
+        y no se cruzan. Con 1,000&nbsp;vueltas en el primario y 50 en el secundario, en 120&nbsp;V:
+        <span class="expresion">V<sub>s</sub> = 120 × <span class="fr"><span class="fr__n">50</span><span class="fr__d">1,000</span></span> = 6&nbsp;V</span>, y no 2,400&nbsp;V.</p></li>
+    </ol>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un imán débil que se mueve rápido y uno fuerte, despacio.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el fuerte siempre induce más</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">depende de la rapidez del cambio</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿Cuándo cruza más campo la espira?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">con B a lo largo de la espira</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">con B perpendicular a la espira</span></p>
+        </div>
+        <p class="tele-idea__apoyo">De canto, flujo 0.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una espira de 400&nbsp;cm².</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">A = 4&nbsp;m²</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">A = 0.04&nbsp;m²</span></p>
+        </div>
+        <p class="tele-idea__apoyo">1&nbsp;m² son 10,000&nbsp;cm², no 100.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un transformador conectado a una pila.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">sube o baja su voltaje</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">no funciona: el flujo no cambia</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un transformador sube el voltaje 10 veces.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">da 10 veces más energía</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">la corriente baja 10 veces</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Alejas el norte de un imán de la bobina.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">la bobina lo empuja</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">la bobina lo jala</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se opone al cambio, no al imán.</p>
+      </div>
+    </div>
+    <div class="ie-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primario de 1,000&nbsp;vueltas y secundario de 50, en 120&nbsp;V.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">V<sub>s</sub> = 2,400&nbsp;V</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">V<sub>s</sub> = 6&nbsp;V</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Vueltas con vueltas, volts con volts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosIE" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosIE">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: B en teslas,
+        A en m² (los cm², ya pasados), Δt en segundos, las vueltas y los volts. Marca lo que te piden.</span><span
+        data-solo-proyeccion>Nombra cada dato, con su unidad.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>Flujo:
+        <span class="expresion">Φ = BA</span>; Faraday: <span class="expresion">ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></span>; transformador:
+        <span class="expresion"><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">N<sub>s</sub></span><span class="fr__d">N<sub>p</sub></span></span></span> y
+        <span class="expresion">V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub></span>.</span><span
+        data-solo-proyeccion>Faraday o el transformador.</span></p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p><span data-solo-lectura>Que el resultado cambie como dicen las
+        proporciones: más vueltas o menos tiempo, más voltaje; en el transformador, la misma potencia de los dos
+        lados.</span><span data-solo-proyeccion>Que las proporciones cuadren.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una bobina de 200&nbsp;vueltas y 50&nbsp;cm² está de frente al campo de un
+          electroimán, que sube de 0.1&nbsp;T a 0.5&nbsp;T en 0.2&nbsp;s. ¿Qué voltaje se induce? ¿Y si sube en la mitad del tiempo?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>ε = 2&nbsp;V</p>
+          <p>En 0.1&nbsp;s: ε = 4&nbsp;V</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">N = 200</span>,
+            <span class="expresion">A = 50&nbsp;cm²</span>; B pasa de 0.1&nbsp;T a 0.5&nbsp;T en <span class="expresion">Δt = 0.2&nbsp;s</span>.
+            Buscas ε.</p></li>
+          <li><span class="worked-steps__label">El área</span><p>
+            <span class="expresion">A = 50&nbsp;<span class="conv-u conv-u--tachada">cm</span>² <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span><span class="conv-exp">2</span></span> = <span class="fr"><span class="fr__n">50</span><span class="fr__d">10,000</span></span>&nbsp;m² = 0.005&nbsp;m²</span>.</p></li>
+          <li><span class="worked-steps__label">El cambio del flujo</span><p>El campo sube
+            <span class="expresion">ΔB = 0.5 − 0.1 = 0.4&nbsp;T</span>, así que
+            <span class="expresion">ΔΦ = AΔB = 0.005 × 0.4 = 0.002&nbsp;Wb</span>.</p></li>
+          <li><span class="worked-steps__label">Faraday</span><p>
+            <span class="expresion">ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span> = <span class="fr"><span class="fr__n">200 × 0.002</span><span class="fr__d">0.2</span></span> = <span class="fr"><span class="fr__n">0.4</span><span class="fr__d">0.2</span></span> = 2&nbsp;V</span>.</p></li>
+          <li><span class="worked-steps__label">En la mitad del tiempo</span><p>El mismo cambio en 0.1&nbsp;s:
+            <span class="expresion">ε = <span class="fr"><span class="fr__n">0.4</span><span class="fr__d">0.1</span></span> = 4&nbsp;V</span>, el doble.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>De frente, <span class="expresion">Φ = BA</span>: antes,
+            <span class="expresion">0.1 × 0.005 = 0.0005&nbsp;Wb</span>; después,
+            <span class="expresion">0.5 × 0.005 = 0.0025&nbsp;Wb</span>. Cambia 0.002&nbsp;Wb. Sí. <strong>Se inducen 2&nbsp;V; si el campo
+            sube en 0.1&nbsp;s, 4&nbsp;V.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">El transformador de una lámpara de halógeno baja los 120&nbsp;V del
+          enchufe a 12&nbsp;V. Su primario tiene 1,500&nbsp;vueltas. ¿Cuántas tiene el secundario? Si el foco toma 4&nbsp;A, ¿qué corriente
+          entra por el primario?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>N<sub>s</sub> = 150&nbsp;vueltas</p>
+          <p>I<sub>p</sub> = 0.4&nbsp;A</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">V<sub>p</sub> = 120&nbsp;V</span>,
+            <span class="expresion">V<sub>s</sub> = 12&nbsp;V</span>, <span class="expresion">N<sub>p</sub> = 1,500</span> e
+            <span class="expresion">I<sub>s</sub> = 4&nbsp;A</span>. Buscas N<sub>s</sub> e I<sub>p</sub>.</p></li>
+          <li><span class="worked-steps__label">Las vueltas</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">120</span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span></span>: el voltaje baja 10
+            veces, así que las vueltas también:
+            <span class="expresion">N<sub>s</sub> = <span class="fr"><span class="fr__n">1,500</span><span class="fr__d">10</span></span> = 150</span>&nbsp;vueltas.</p></li>
+          <li><span class="worked-steps__label">La potencia</span><p>El foco usa
+            <span class="expresion">P = V<sub>s</sub>I<sub>s</sub> = 12 × 4 = 48&nbsp;W</span>.</p></li>
+          <li><span class="worked-steps__label">El primario</span><p>Entran los mismos 48&nbsp;W:
+            <span class="expresion">I<sub>p</sub> = <span class="fr"><span class="fr__n">48</span><span class="fr__d">120</span></span> = 0.4&nbsp;A</span>. El voltaje baja 10 veces y la corriente sube
+            10 veces: 0.4&nbsp;A en el primario, 4&nbsp;A en el secundario.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">120 × 0.4 = 48</span> y
+            <span class="expresion">12 × 4 = 48</span>. Sí. <strong>El secundario tiene 150&nbsp;vueltas, y por el primario entran
+            0.4&nbsp;A.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["ie-flujo", "ie-faraday", "ie-transformador", "ie-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-induccion-electromagnetica.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h4m1 0h3m1 0h2m2 0h1m1 0h1m2 0h3m1 0h7M4 5.5h1m5 0h1m2 0h1m2 0h2m1 0h3m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m1 0h2m2 0h5m1 0h1m5 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h2m1 0h1m4 0h5m7 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h1m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h10m1 0h2m1 0h4m3 0h1m1 0h5m2 0h1M7 13.5h1m1 0h1m3 0h1m6 0h3m2 0h1m1 0h1m1 0h4m3 0h4M5 14.5h2m2 0h3m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m3 0h1M12 15.5h4m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h3m1 0h2M4 16.5h1m4 0h2m1 0h1m2 0h1m1 0h5m2 0h3m1 0h1m3 0h4m1 0h4M5 17.5h2m4 0h3m3 0h1m1 0h3m3 0h3m2 0h3m3 0h2M4 18.5h4m2 0h3m3 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h11M4 19.5h3m1 0h2m3 0h3m2 0h1m2 0h1m3 0h1m2 0h1m6 0h2m1 0h3M4 20.5h2m1 0h2m1 0h1m1 0h4m1 0h1m1 0h3m1 0h5m2 0h1m2 0h3m1 0h4M4 21.5h1m1 0h2m1 0h1m2 0h4m11 0h1m2 0h3m2 0h3m1 0h1M5 22.5h2m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m2 0h1m3 0h1m1 0h1m2 0h7m1 0h3m3 0h1m1 0h1m5 0h2M5 24.5h2m2 0h2m1 0h1m1 0h2m5 0h1m1 0h4m1 0h1m3 0h4m2 0h1M6 25.5h2m3 0h1m3 0h1m1 0h1m1 0h1m7 0h2m2 0h2m2 0h2M5 26.5h7m1 0h1m2 0h2m1 0h3m2 0h4m2 0h3m1 0h5M5 27.5h4m2 0h6m1 0h2m1 0h1m3 0h1m4 0h2m1 0h4m1 0h2M4 28.5h1m1 0h1m3 0h3m5 0h1m2 0h1m3 0h2m1 0h1m4 0h3m1 0h4M4 29.5h3m2 0h1m1 0h2m7 0h1m1 0h1m4 0h1m1 0h4m3 0h1M7 30.5h4m4 0h2m1 0h1m1 0h3m1 0h2m1 0h2m1 0h2m2 0h2m2 0h1M6 31.5h1m5 0h1m1 0h2m5 0h1m2 0h2m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1M4 32.5h2m1 0h1m1 0h6m3 0h4m1 0h4m1 0h1m3 0h7m1 0h1M12 33.5h1m1 0h1m4 0h2m5 0h2m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h3m2 0h3m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h4m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m4 0h1m2 0h2m1 0h3m3 0h2M4 38.5h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h3m4 0h2m4 0h3m2 0h1M4 39.5h1m5 0h1m3 0h5m2 0h1m1 0h6m7 0h1m1 0h2M4 40.5h7m1 0h2m3 0h2m1 0h2m2 0h4m3 0h1m2 0h2m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaIE">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaIE">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Flujo:
+      <span class="expresion">Φ = BA</span>, en webers, con A en m². Faraday:
+      <span class="expresion">ε = N<span class="fr"><span class="fr__n">ΔΦ</span><span class="fr__d">Δt</span></span></span>, en volts. Transformador:
+      <span class="expresion"><span class="fr"><span class="fr__n">V<sub>s</sub></span><span class="fr__d">V<sub>p</sub></span></span> = <span class="fr"><span class="fr__n">N<sub>s</sub></span><span class="fr__d">N<sub>p</sub></span></span></span> y
+      <span class="expresion">V<sub>p</sub>I<sub>p</sub> = V<sub>s</sub>I<sub>s</sub></span>.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:induccion-electromagnetica" data-modos='[
+      {"id":"flujo","nombre":"El flujo","generadores":["ie-flujo"]},
+      {"id":"faraday","nombre":"La ley de Faraday","generadores":["ie-faraday"]},
+      {"id":"transformador","nombre":"El transformador","generadores":["ie-transformador"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["ie-flujo","ie-faraday","ie-transformador","ie-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-induccion-electromagnetica.pdf?v=20261214" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/derivadas-trascendentes.html">← En matemáticas: las derivadas de funciones trascendentes</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

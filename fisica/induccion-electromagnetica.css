@@ -1,0 +1,291 @@
+/* La inducción electromagnética · estilos propios de la lección: las dos escenas (un imán que entra y sale de una
+   bobina conectada a un medidor, y un generador con las gráficas de su flujo y su voltaje), los cm² que se pasan a m²
+   con un paréntesis al cuadrado, la tabla del generador y el motor, y su letra en la tele. El molde vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Un solo acento: lo que se mide (la aguja, la curva del voltaje y el sentido de la corriente) y el norte (de los
+   imanes y de la bobina), como en Corriente y magnetismo. La bobina, la espira, los cables, el medidor, las líneas del
+   campo, la curva del flujo y la franja del campo que cruza la espira son neutros. */
+
+.escena-ie {
+  --ie-gris: var(--color-text-meta);
+  --ie-oscuro: var(--color-text-secondary);
+  --ie-franja: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- El medidor: su caja, su escala, su aguja y sus cables ---------- */
+.ie-medidor {
+  fill: var(--color-bg-page);
+  stroke: var(--ie-oscuro);
+  stroke-width: 1.6;
+}
+
+.ie-escala {
+  fill: none;
+  stroke: var(--ie-gris);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.ie-aguja {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.ie-pivote { fill: var(--color-text-primary); stroke: none; }
+
+.ie-cable {
+  fill: none;
+  stroke: var(--ie-oscuro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ie-borne {
+  fill: var(--color-bg-page);
+  stroke: var(--ie-oscuro);
+  stroke-width: 1.4;
+}
+
+/* ---------- La bobina: la mitad de atrás de cada vuelta va tenue, detrás del imán; la de adelante, encima ---------- */
+.ie-vuelta {
+  fill: none;
+  stroke: var(--ie-oscuro);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.ie-vuelta--atras {
+  stroke: var(--ie-gris);
+  stroke-width: 1.4;
+}
+
+/* ---------- Los imanes: el norte en el acento; el sur, en gris ---------- */
+.ie-iman-s {
+  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
+  stroke: none;
+}
+
+.ie-iman-n {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+.ie-iman-letra {
+  fill: var(--color-bg-page);
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold, 600);
+  stroke: none;
+}
+
+/* El polo que se forma en la bobina (ley de Lenz): norte en el acento, sur en gris oscuro, como los del imán. */
+.ie-polo {
+  font-family: var(--font-family-body);
+  font-size: 16px;
+  font-weight: var(--font-weight-semibold, 600);
+  stroke: none;
+}
+
+.ie-polo--n { fill: var(--color-accent); }
+.ie-polo--s { fill: var(--ie-oscuro); }
+
+/* La velocidad del imán: gris oscuro, de largo proporcional a su rapidez. */
+.ie-flecha {
+  fill: none;
+  stroke: var(--ie-oscuro);
+  stroke-width: 2;
+  stroke-linecap: butt;
+}
+
+.ie-flecha__punta { fill: var(--ie-oscuro); stroke: none; }
+
+/* ---------- El generador: el campo, la espira y sus dos lados, y la franja del campo que la cruza ---------- */
+.ie-linea-campo {
+  fill: none;
+  stroke: var(--ie-gris);
+  stroke-width: 1;
+}
+
+.ie-linea-campo__punta { fill: var(--ie-gris); stroke: none; }
+
+.ie-banda { fill: var(--ie-franja); stroke: none; }
+
+.ie-espira {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.ie-alambre {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+}
+
+/* El sentido de la corriente: punto (sale de la pantalla) o cruz (entra), en el acento, como la curva del voltaje. */
+.ie-punto { fill: var(--color-accent); stroke: none; }
+
+.ie-cruz {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ie-eje-giro { fill: var(--color-text-primary); stroke: none; }
+
+/* ---------- Las gráficas: el flujo en gris oscuro; el voltaje, lo que se mide, en el acento ---------- */
+.ie-eje {
+  fill: none;
+  stroke: var(--ie-gris);
+  stroke-width: 1;
+}
+
+.ie-curva-flujo {
+  fill: none;
+  stroke: var(--ie-oscuro);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ie-curva-voltaje {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ie-marca-flujo { fill: var(--ie-oscuro); stroke: none; }
+.ie-marca-voltaje { fill: var(--color-accent); stroke: none; }
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.ie-rotulo {
+  fill: var(--ie-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.ie-rotulo--fuerte {
+  fill: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .ie-rotulo { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-ie[data-quieta] * { transition: none !important; }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.ie-paso { margin-top: var(--space-5); }
+.ie-bloque { margin-top: var(--space-7); }
+.ie-paso > .editorial-note + .editorial-note { margin-top: var(--space-4); }
+
+/* ---------- Los cm² a m², con el paréntesis al cuadrado, igual que en Conversiones y Fluidos en movimiento ----------
+   El cm que se cancela lleva su raya en el acento; el paréntesis es tan alto como su fracción, y el cuadrado va arriba,
+   a la derecha. También en los pasos de la práctica, que escribe ejercicios-induccion-electromagnetica.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+.conv-exp {
+  align-self: flex-start;
+  margin-left: .05em;
+  font-size: .6em;
+  line-height: 1;
+}
+
+/* ---------- La tabla del generador y el motor ---------- */
+.ie-tabla th[scope="row"] { color: var(--color-text-primary); }
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
+   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
+html[data-proyeccion] .es-proyectada .escena-ie {
+  width: 100%;
+  height: auto;
+}
+
+/* En la tele, los letreros de las escenas, la frase que las acompaña, los planteos de los ejemplos y las preguntas
+   del reto van con la letra de las cuentas: cifras sin adornos y griegas claras. Las escenas no miden sus textos:
+   sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .ie-rotulo,
+html[data-proyeccion] .es-proyectada .ie-polo,
+html[data-proyeccion] .es-proyectada .ie-iman-letra,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las proporciones, el alto voltaje, los campos
+   y el generador con el motor, en cuatro (rótulo · antes → después). */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* El paréntesis al cuadrado alarga los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.03/0.5, no apilada a media frase; y el
+   paréntesis de los cm², del alto del renglón, con su cuadrado arriba. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
+   salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+  /* Los campos que se crean uno al otro van en palabras, más largas que una fórmula: a 2.6 u caben en 1024 × 768. */
+  html[data-proyeccion] .es-proyectada .tele-formulas.ie-formulas-palabras { font-size: calc(var(--u) * 2.6); }
+}
