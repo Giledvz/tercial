@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La ecuación general de segundo grado · Matemáticas · Tercial</title>
+<meta name="description" content="La ecuación general de segundo grado: las cónicas como cortes de un cono, la ecuación Ax² + Bxy + Cy² + Dx + Ey + F = 0, cómo saber qué cónica es con B² − 4AC y la traslación de ejes. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-ecuacion-general">
+<meta name="tercial:resource-title" content="La ecuación general de segundo grado">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="ecuacion-general">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./ecuacion-general.css?v=20261212">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-ecuacion-general.js?v=20261212"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-ecuacion-general.js?v=20261212"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 24 · Matemáticas</p>
+    <h1 class="hero__title">La ecuación general de segundo <em>grado</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>La circunferencia, la parábola, la elipse y la hipérbola son cortes de
+      un mismo cono, y caben en una sola ecuación. Aquí ves las cónicas como cortes de un cono, la ecuación general de
+      segundo grado, cómo saber qué cónica es y la traslación de ejes.</span><span data-solo-proyeccion>Las cónicas
+      como cortes de un cono, la ecuación general, cómo saber qué cónica es y la traslación de ejes.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 24</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/gravitacion-universal.html">En física: la gravitación universal</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaEg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaEg">
+        <span class="lesson-section__kicker">Idea central</span> Una sola familia
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las cuatro cónicas son cortes de un mismo cono.</p>
+      <p class="tele-idea__apoyo">Por eso caben en una sola ecuación, y sus números dicen cuál es.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Cuatro curvas, <em>un solo cono</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./circunferencia.html">La circunferencia</a>, <a href="./parabola.html">La parábola</a>,
+          <a href="./elipse.html">La elipse</a> y <a href="./hiperbola.html">La hipérbola</a> viste cuatro curvas, cada
+          una con su ecuación. No son cuatro cosas sueltas: las cuatro salen de cortar un cono con un plano. Según cómo
+          se incline el plano, sale una o la otra. Por eso se llaman <strong>cónicas</strong>.</p>
+        <p>Como son de la misma familia, caben en una sola ecuación, la <strong>ecuación general de segundo
+          grado</strong>: <span class="expresion">Ax<sup>2</sup> + Bxy + Cy<sup>2</sup> + Dx + Ey + F = 0</span>. Con sus números A, B y C
+          sabes qué cónica es antes de graficarla.</p>
+        <p>Y si la cónica no tiene su centro en el origen, mueves los ejes hasta él, y la ecuación se vuelve la de
+          siempre. Eso es la <strong>traslación de ejes</strong>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaEg" data-diapositiva="una" data-ecuacion>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaEg">
+        <span class="lesson-section__kicker">Observa</span> El plano corta el cono y los ejes se mueven
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un cono doble, visto de lado, y un plano que se ve de canto, como una
+      recta. El plano gira alrededor de un punto del eje y se inclina poco a poco. A la derecha está el corte de
+      verdad: la curva que el plano deja en el cono, vista de frente y a su tamaño.</p>
+    <figure class="leccion-figura eg-escena-figura">
+      <svg class="escena-mate eg-escena" data-escena-eg="cono" viewBox="0 0 640 340" role="img" aria-labelledby="egConoTitulo">
+        <title id="egConoTitulo">Un cono doble visto de lado, como dos triángulos unidos por la punta, y un plano visto
+          de canto, como una recta que gira alrededor de un punto del eje. A la derecha, la curva que el plano corta en el
+          cono, vista de frente. Con el plano horizontal, la curva es una circunferencia. Menos inclinado que el lado del
+          cono, es una elipse. Paralelo al lado, ya no se cierra: es una parábola. Más inclinado que el lado, corta las dos
+          mitades del cono y salen las dos ramas de una hipérbola.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Según la inclinación del plano, sale cada cónica.</strong><span data-solo-lectura> Horizontal, el corte
+        es una circunferencia. Menos inclinado que el lado del cono, se alarga en una elipse. Paralelo al lado, ya no se
+        cierra: es una parábola. Más inclinado que el lado, corta las dos mitades del cono, y salen las dos ramas de una
+        hipérbola. De lado, el tramo de color es la misma curva, vista de canto.</span><span data-solo-proyeccion> Más
+        inclinado que el lado, corta las dos mitades.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="cono">Repetir la animación</button>
+    </div>
+
+    <div class="eg-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, una elipse con su centro fuera del origen:
+        <span class="expresion">4x<sup>2</sup> + 9y<sup>2</sup> + 16x − 18y − 11 = 0</span>. Se completa el cuadrado, renglón por renglón,
+        y los ejes se deslizan hasta su centro, en una cuadrícula con la misma escala en los dos ejes.</p>
+      <figure class="leccion-figura eg-escena-figura">
+        <svg class="escena-mate eg-escena" data-escena-eg="ejes" viewBox="0 0 640 340" role="img" aria-labelledby="egEjesTitulo">
+          <title id="egEjesTitulo">Una cuadrícula con la misma escala en x y en y, y la elipse 4 x cuadrada más 9 y
+            cuadrada más 16 x menos 18 y menos 11 igual a 0. A un lado, la ecuación se reescribe renglón por renglón: se
+            agrupa, se completa el cuadrado y queda 4 por x más 2, al cuadrado, más 9 por y menos 1, al cuadrado, igual a
+            36. Se marca el centro, (−2, 1). Unos ejes nuevos, x prima y y prima, aparecen en el origen y se deslizan,
+            paralelos a los de antes, hasta el centro. Con ellos, la ecuación queda 4 x prima cuadrada más 9 y prima
+            cuadrada igual a 36.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con el origen en el centro, se van los términos de primer grado.</strong><span data-solo-lectura> Al
+          completar el cuadrado sale <span class="expresion">4(x + 2)<sup>2</sup> + 9(y − 1)<sup>2</sup> = 36</span>: el centro es
+          C(−2, 1). Con el origen ahí, <span class="expresion">x' = x + 2</span> y <span class="expresion">y' = y − 1</span>,
+          y la ecuación queda <span class="expresion">4x'<sup>2</sup> + 9y'<sup>2</sup> = 36</span>: la de una elipse con su centro en el
+          origen.</span><span data-solo-proyeccion> Queda 4x'<sup>2</sup> + 9y'<sup>2</sup> = 36.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="ejes">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasConicas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasConicas">
+        <span class="lesson-section__kicker">Reglas</span> Las cónicas y su ecuación
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Según cómo corte el plano al cono:</p>
+      <div class="tele-formulas eg-formulas-par">
+        <p><span class="tele-formulas__rotulo">Horizontal</span><span>circunferencia</span></p>
+        <p><span class="tele-formulas__rotulo">Menos inclinado que el lado</span><span>elipse</span></p>
+        <p><span class="tele-formulas__rotulo">Paralelo al lado</span><span>parábola</span></p>
+        <p><span class="tele-formulas__rotulo">Más inclinado que el lado</span><span>hipérbola</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Un <strong>cono doble</strong> son dos conos unidos por el vértice. Si
+      un plano lo corta horizontal, sale una circunferencia; menos inclinado que el lado del cono, una elipse; paralelo
+      al lado, una parábola; y más inclinado que el lado, corta las dos mitades y sale una hipérbola. Si el plano pasa
+      justo por el vértice, sale un punto, una recta o dos rectas.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La ecuación general</span><p>Las cuatro caben en
+        <span class="expresion">Ax<sup>2</sup> + Bxy + Cy<sup>2</sup> + Dx + Ey + F = 0</span>, con A, B y C que no son 0 los tres a la
+        vez. Es de segundo grado porque sus términos más altos, x<sup>2</sup>, xy y y<sup>2</sup>, son de grado 2. Como en las lecciones de
+        cada cónica, F es el número solo, no un foco.</p></li>
+      <li><span class="worked-steps__label">Con B = 0</span><p>Sin el término xy, es la forma general que ya conoces:
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + Dx + Ey + F = 0</span> en <a href="./circunferencia.html">La
+        circunferencia</a>, con A = C; <span class="expresion">x<sup>2</sup> + Dx + Ey + F = 0</span> en
+        <a href="./parabola.html">La parábola</a>, con C = 0 (o A = 0, si abre a un lado); y
+        <span class="expresion">Ax<sup>2</sup> + Cy<sup>2</sup> + Dx + Ey + F = 0</span> en <a href="./elipse.html">La elipse</a>, con A
+        y C del mismo signo, y en <a href="./hiperbola.html">La hipérbola</a>, con A y C de signos contrarios.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Se escribe como en esas lecciones: primero x<sup>2</sup>, xy y
+        y<sup>2</sup>; luego x y y; al final, el número solo. Sin factor común y con el primer número positivo:
+        <span class="expresion">2x<sup>2</sup> + 2y<sup>2</sup> − 4x − 6 = 0</span> se escribe
+        <span class="expresion">x<sup>2</sup> + y<sup>2</sup> − 2x − 3 = 0</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las cuatro caben en una sola ecuación:</p>
+        <div class="tele-formulas eg-formulas-una">
+          <p><span>Ax<sup>2</sup> + Bxy + Cy<sup>2</sup> + Dx + Ey + F = 0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sin término xy, B = 0: la forma general de siempre.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCual" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCual">
+        <span class="lesson-section__kicker">Reglas</span> Qué cónica es
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Antes de graficar, calcula B<sup>2</sup> − 4AC:</p>
+      <div class="tele-formulas eg-formulas-par">
+        <p><span class="tele-formulas__rotulo">Negativo</span><span>elipse</span></p>
+        <p><span class="tele-formulas__rotulo">Cero</span><span>parábola</span></p>
+        <p><span class="tele-formulas__rotulo">Positivo</span><span>hipérbola</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Circunferencia, si además B = 0 y A = C.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para saber qué cónica es sin graficar, calcula
+      <span class="expresion">B<sup>2</sup> − 4AC</span> con los números de x<sup>2</sup>, de xy y de y<sup>2</sup>. Su signo lo dice:</p>
+    <div class="reference-table-wrap" role="region" aria-label="Qué cónica es, según B² − 4AC" tabindex="0" data-solo-lectura>
+      <table class="reference-table eg-criterio">
+        <caption class="visually-hidden">Qué cónica es, según el signo de B² − 4AC</caption>
+        <thead>
+          <tr><th scope="col">B<sup>2</sup> − 4AC</th><th scope="col">Es una</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>negativo</td><td><a href="./elipse.html">elipse</a> (una <a href="./circunferencia.html">circunferencia</a>, si además B = 0 y A = C)</td></tr>
+          <tr><td>0</td><td><a href="./parabola.html">parábola</a></td></tr>
+          <tr><td>positivo</td><td><a href="./hiperbola.html">hipérbola</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Sin término xy</span><p>Si B = 0,
+        <span class="expresion">B<sup>2</sup> − 4AC = −4AC</span>, y sólo importan los signos de A y C. Del mismo signo, −4AC es
+        negativo: elipse, o circunferencia si A = C. De signos contrarios, es positivo: hipérbola. Si uno de los dos es
+        0, sale 0: parábola. Es la tabla de las cuatro de <a href="./hiperbola.html">La hipérbola</a>.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>En
+        <span class="expresion">x<sup>2</sup> − 9y<sup>2</sup> + 4x − 5 = 0</span>, A = 1, B = 0 y C = −9:
+        <span class="expresion">B<sup>2</sup> − 4AC = 0 − 4(1)(−9) = 36</span>, positivo. Es una hipérbola: A y C tienen signos
+        contrarios.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sin término xy, B<sup>2</sup> − 4AC = −4AC: sólo cuentan los signos de A y C.</p>
+        <div class="tele-formulas eg-formulas-par">
+          <p><span class="tele-formulas__rotulo">Iguales</span><span>circunferencia</span></p>
+          <p><span class="tele-formulas__rotulo">Del mismo signo</span><span>elipse</span></p>
+          <p><span class="tele-formulas__rotulo">Uno es cero</span><span>parábola</span></p>
+          <p><span class="tele-formulas__rotulo">Signos contrarios</span><span>hipérbola</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="eg-bloque" data-diapositiva="dos" data-figura="compacta">
+      <p class="section-intro" data-solo-lectura>El término xy <strong>gira</strong> la cónica. Por ejemplo, en
+        <span class="expresion">xy = 4</span>, A = 0, B = 1 y C = 0: <span class="expresion">B<sup>2</sup> − 4AC = 1</span>,
+        positivo, así que es una hipérbola. Como ni x ni y pueden valer 0, nunca toca los ejes: son sus asíntotas. Sus
+        vértices, (2, 2) y (−2, −2), están en la diagonal.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El término xy gira la cónica:</p>
+        <div class="tele-formulas eg-formulas-una">
+          <p><span>xy = 4</span></p>
+          <p><span>B<sup>2</sup> − 4AC = 1: hipérbola</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Girar los ejes para quitar el xy no es de este temario.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="eg-fig eg-fig--xy" viewBox="0 0 262 252" role="img" aria-labelledby="fig-xy"><title id="fig-xy">Unos ejes con la misma escala en x y en y, y la hipérbola x por y igual a 4: una rama en el primer cuadrante y otra en el tercero. Las dos se acercan a los ejes sin tocarlos, así que los ejes son sus asíntotas. Sus vértices son los puntos (2, 2) y (−2, −2), sobre la diagonal: la hipérbola está girada.</title><path class="eg-fig__rejilla" d="M56 228V8M78 228V8M100 228V8M122 228V8M144 228V8M166 228V8M188 228V8M210 228V8M232 228V8M34 206H254M34 184H254M34 162H254M34 140H254M34 118H254M34 96H254M34 74H254M34 52H254M34 30H254"/><rect class="eg-fig__marco" x="34" y="8" width="220" height="220"/><path class="eg-fig__eje" d="M34 118H254M144 228V8"/><text x="56" y="243" class="eg-fig__marca" text-anchor="middle">−4</text><text x="100" y="243" class="eg-fig__marca" text-anchor="middle">−2</text><text x="188" y="243" class="eg-fig__marca" text-anchor="middle">2</text><text x="232" y="243" class="eg-fig__marca" text-anchor="middle">4</text><text x="28" y="210" class="eg-fig__marca" text-anchor="end">−4</text><text x="28" y="166" class="eg-fig__marca" text-anchor="end">−2</text><text x="28" y="78" class="eg-fig__marca" text-anchor="end">2</text><text x="28" y="34" class="eg-fig__marca" text-anchor="end">4</text><path class="eg-fig__curva" d="M161.6 8L161.73 8.84L161.87 9.67L162.01 10.49L162.15 11.31L162.28 12.12L162.43 12.93L162.57 13.73L162.71 14.52L162.85 15.31L163 16.09L163.14 16.86L163.29 17.63L163.44 18.39L163.59 19.15L163.74 19.9L163.89 20.65L164.04 21.39L164.19 22.13L164.35 22.86L164.5 23.58L164.66 24.3L164.82 25.01L164.98 25.72L165.14 26.42L165.3 27.12L165.47 27.81L165.63 28.49L165.8 29.17L165.96 29.85L166.13 30.52L166.3 31.19L166.47 31.85L166.64 32.5L166.82 33.15L166.99 33.8L167.17 34.44L167.35 35.07L167.52 35.7L167.71 36.33L167.89 36.95L168.07 37.57L168.25 38.18L168.44 38.79L168.63 39.39L168.82 39.99L169.01 40.58L169.2 41.17L169.39 41.75L169.59 42.33L169.78 42.91L169.98 43.48L170.18 44.05L170.38 44.61L170.58 45.17L170.79 45.72L170.99 46.27L171.2 46.82L171.41 47.36L171.62 47.9L171.83 48.43L172.04 48.96L172.26 49.48L172.47 50.01L172.69 50.52L172.91 51.04L173.13 51.55L173.36 52.05L173.58 52.55L173.81 53.05L174.04 53.54L174.27 54.03L174.5 54.52L174.73 55L174.97 55.48L175.21 55.96L175.44 56.43L175.69 56.9L175.93 57.36L176.17 57.83L176.42 58.28L176.67 58.74L176.92 59.19L177.17 59.64L177.42 60.08L177.68 60.52L177.94 60.96L178.2 61.39L178.46 61.82L178.73 62.25L178.99 62.67L179.26 63.09L179.53 63.51L179.8 63.93L180.08 64.34L180.35 64.75L180.63 65.15L180.91 65.55L181.2 65.95L181.48 66.35L181.77 66.74L182.06 67.13L182.35 67.52L182.64 67.9L182.94 68.28L183.24 68.66L183.54 69.04L183.84 69.41L184.15 69.78L184.46 70.14L184.77 70.51L185.08 70.87L185.39 71.23L185.71 71.58L186.03 71.94L186.35 72.29L186.68 72.64L187 72.98L187.33 73.32L187.67 73.66L188 74L188.34 74.33L188.68 74.67L189.02 75L189.36 75.32L189.71 75.65L190.06 75.97L190.42 76.29L190.77 76.61L191.13 76.92L191.49 77.23L191.86 77.54L192.22 77.85L192.59 78.16L192.96 78.46L193.34 78.76L193.72 79.06L194.1 79.36L194.48 79.65L194.87 79.94L195.26 80.23L195.65 80.52L196.05 80.8L196.45 81.09L196.85 81.37L197.25 81.65L197.66 81.92L198.07 82.2L198.49 82.47L198.91 82.74L199.33 83.01L199.75 83.27L200.18 83.54L200.61 83.8L201.04 84.06L201.48 84.32L201.92 84.58L202.36 84.83L202.81 85.08L203.26 85.33L203.72 85.58L204.17 85.83L204.64 86.07L205.1 86.31L205.57 86.56L206.04 86.79L206.52 87.03L207 87.27L207.48 87.5L207.97 87.73L208.46 87.96L208.95 88.19L209.45 88.42L209.95 88.64L210.45 88.87L210.96 89.09L211.48 89.31L211.99 89.53L212.52 89.74L213.04 89.96L213.57 90.17L214.1 90.38L214.64 90.59L215.18 90.8L215.73 91.01L216.28 91.21L216.83 91.42L217.39 91.62L217.95 91.82L218.52 92.02L219.09 92.22L219.67 92.41L220.25 92.61L220.83 92.8L221.42 92.99L222.01 93.18L222.61 93.37L223.21 93.56L223.82 93.75L224.43 93.93L225.05 94.11L225.67 94.29L226.3 94.48L226.93 94.65L227.56 94.83L228.2 95.01L228.85 95.18L229.5 95.36L230.15 95.53L230.81 95.7L231.48 95.87L232.15 96.04L232.83 96.2L233.51 96.37L234.19 96.53L234.88 96.7L235.58 96.86L236.28 97.02L236.99 97.18L237.7 97.34L238.42 97.5L239.14 97.65L239.87 97.81L240.61 97.96L241.35 98.11L242.1 98.26L242.85 98.41L243.61 98.56L244.37 98.71L245.14 98.86L245.91 99L246.69 99.15L247.48 99.29L248.27 99.43L249.07 99.57L249.88 99.72L250.69 99.85L251.51 99.99L252.33 100.13L253.16 100.27L254 100.4"/><path class="eg-fig__curva" d="M126.4 228L126.27 227.16L126.13 226.33L125.99 225.51L125.85 224.69L125.72 223.88L125.57 223.07L125.43 222.27L125.29 221.48L125.15 220.69L125 219.91L124.86 219.14L124.71 218.37L124.56 217.61L124.41 216.85L124.26 216.1L124.11 215.35L123.96 214.61L123.81 213.87L123.65 213.14L123.5 212.42L123.34 211.7L123.18 210.99L123.02 210.28L122.86 209.58L122.7 208.88L122.53 208.19L122.37 207.51L122.2 206.83L122.04 206.15L121.87 205.48L121.7 204.81L121.53 204.15L121.36 203.5L121.18 202.85L121.01 202.2L120.83 201.56L120.65 200.93L120.48 200.3L120.29 199.67L120.11 199.05L119.93 198.43L119.75 197.82L119.56 197.21L119.37 196.61L119.18 196.01L118.99 195.42L118.8 194.83L118.61 194.25L118.41 193.67L118.22 193.09L118.02 192.52L117.82 191.95L117.62 191.39L117.42 190.83L117.21 190.28L117.01 189.73L116.8 189.18L116.59 188.64L116.38 188.1L116.17 187.57L115.96 187.04L115.74 186.52L115.53 185.99L115.31 185.48L115.09 184.96L114.87 184.45L114.64 183.95L114.42 183.45L114.19 182.95L113.96 182.46L113.73 181.97L113.5 181.48L113.27 181L113.03 180.52L112.79 180.04L112.56 179.57L112.31 179.1L112.07 178.64L111.83 178.17L111.58 177.72L111.33 177.26L111.08 176.81L110.83 176.36L110.58 175.92L110.32 175.48L110.06 175.04L109.8 174.61L109.54 174.18L109.27 173.75L109.01 173.33L108.74 172.91L108.47 172.49L108.2 172.07L107.92 171.66L107.65 171.25L107.37 170.85L107.09 170.45L106.8 170.05L106.52 169.65L106.23 169.26L105.94 168.87L105.65 168.48L105.36 168.1L105.06 167.72L104.76 167.34L104.46 166.96L104.16 166.59L103.85 166.22L103.54 165.86L103.23 165.49L102.92 165.13L102.61 164.77L102.29 164.42L101.97 164.06L101.65 163.71L101.32 163.36L101 163.02L100.67 162.68L100.33 162.34L100 162L99.66 161.67L99.32 161.33L98.98 161L98.64 160.68L98.29 160.35L97.94 160.03L97.58 159.71L97.23 159.39L96.87 159.08L96.51 158.77L96.14 158.46L95.78 158.15L95.41 157.84L95.04 157.54L94.66 157.24L94.28 156.94L93.9 156.64L93.52 156.35L93.13 156.06L92.74 155.77L92.35 155.48L91.95 155.2L91.55 154.91L91.15 154.63L90.75 154.35L90.34 154.08L89.93 153.8L89.51 153.53L89.09 153.26L88.67 152.99L88.25 152.73L87.82 152.46L87.39 152.2L86.96 151.94L86.52 151.68L86.08 151.42L85.64 151.17L85.19 150.92L84.74 150.67L84.28 150.42L83.83 150.17L83.36 149.93L82.9 149.69L82.43 149.44L81.96 149.21L81.48 148.97L81 148.73L80.52 148.5L80.03 148.27L79.54 148.04L79.05 147.81L78.55 147.58L78.05 147.36L77.55 147.13L77.04 146.91L76.52 146.69L76.01 146.47L75.48 146.26L74.96 146.04L74.43 145.83L73.9 145.62L73.36 145.41L72.82 145.2L72.27 144.99L71.72 144.79L71.17 144.58L70.61 144.38L70.05 144.18L69.48 143.98L68.91 143.78L68.33 143.59L67.75 143.39L67.17 143.2L66.58 143.01L65.99 142.82L65.39 142.63L64.79 142.44L64.18 142.25L63.57 142.07L62.95 141.89L62.33 141.71L61.7 141.52L61.07 141.35L60.44 141.17L59.8 140.99L59.15 140.82L58.5 140.64L57.85 140.47L57.19 140.3L56.52 140.13L55.85 139.96L55.17 139.8L54.49 139.63L53.81 139.47L53.12 139.3L52.42 139.14L51.72 138.98L51.01 138.82L50.3 138.66L49.58 138.5L48.86 138.35L48.13 138.19L47.39 138.04L46.65 137.89L45.9 137.74L45.15 137.59L44.39 137.44L43.63 137.29L42.86 137.14L42.09 137L41.31 136.85L40.52 136.71L39.73 136.57L38.93 136.43L38.12 136.28L37.31 136.15L36.49 136.01L35.67 135.87L34.84 135.73L34 135.6"/><circle class="eg-fig__punto" cx="188" cy="74" r="3.4"/><circle class="eg-fig__punto" cx="100" cy="162" r="3.4"/><text x="194.6" y="66.3" class="eg-fig__nota" text-anchor="start">(2, 2)</text><text x="93.4" y="180.7" class="eg-fig__nota" text-anchor="end">(−2, −2)</text><text x="86.8" y="47.6" class="eg-fig__ecuacion" text-anchor="middle">xy = 4</text></svg></figure>
+      <p class="editorial-note" data-solo-lectura><strong>Girar los ejes no es de este temario.</strong> Con término
+        xy, la cónica se clasifica con <span class="expresion">B<sup>2</sup> − 4AC</span> y nada más. Quitar el término xy girando
+        los ejes es otro tema, que no viene aquí.</p>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> en
+      <a href="../fisica/gravitacion-universal.html">La gravitación universal</a>, cada planeta gira en una elipse, con
+      el Sol en uno de sus focos, y algunos objetos que vienen de fuera del Sistema Solar pasan una sola vez, en
+      hipérbola. Las órbitas son cónicas.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, los planetas giran en elipses, con el Sol en un foco.</p>
+        <p class="tele-idea__apoyo">Algunos objetos de fuera del Sistema Solar pasan en hipérbola.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTraslacion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTraslacion">
+        <span class="lesson-section__kicker">Reglas</span> La traslación de ejes
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Para mover el origen al punto (h, k):</p>
+      <div class="tele-formulas eg-formulas-par">
+        <p><span>x = x' + h</span><span>y = y' + k</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Al completar el cuadrado se lee el centro o el vértice.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Trasladar los ejes es mover el origen a otro punto, O'(h, k), sin
+      girarlos: los ejes nuevos, x' y y', son paralelos a los de antes. Cada punto cambia de nombre con
+      <span class="expresion">x = x' + h</span> y <span class="expresion">y = y' + k</span>, o sea,
+      <span class="expresion">x' = x − h</span> y <span class="expresion">y' = y − k</span>. Si el origen nuevo es el
+      centro o el vértice, la ecuación queda como la de una cónica con su centro o su vértice en el origen.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Con el centro</span><p>Es lo de la escena. En
+        <span class="expresion">4x<sup>2</sup> + 9y<sup>2</sup> + 16x − 18y − 11 = 0</span>, agrupa y saca los factores:
+        <span class="expresion">4(x<sup>2</sup> + 4x) + 9(y<sup>2</sup> − 2y) = 11</span>. Completa el cuadrado, como en
+        <a href="./factorizacion.html">Factorización</a>: adentro se suman 4 y 1, y del otro lado,
+        <span class="expresion">4 · 4 = 16</span> y <span class="expresion">9 · 1 = 9</span>:
+        <span class="expresion">4(x + 2)<sup>2</sup> + 9(y − 1)<sup>2</sup> = 36</span>. El centro es C(−2, 1); con
+        <span class="expresion">x' = x + 2</span> y <span class="expresion">y' = y − 1</span>, queda
+        <span class="expresion">4x'<sup>2</sup> + 9y'<sup>2</sup> = 36</span>, sin términos de primer grado.</p></li>
+      <li><span class="worked-steps__label">Con el vértice</span><p>En la parábola
+        <span class="expresion">x<sup>2</sup> − 4x + 2y + 10 = 0</span>, deja la x de un lado:
+        <span class="expresion">x<sup>2</sup> − 4x = −2y − 10</span>. Completa con 4 de los dos lados:
+        <span class="expresion">(x − 2)<sup>2</sup> = −2y − 6 = −2(y + 3)</span>. El vértice es V(2, −3); con
+        <span class="expresion">x' = x − 2</span> y <span class="expresion">y' = y + 3</span>, queda
+        <span class="expresion">x'<sup>2</sup> = −2y'</span>. En la parábola se queda un término de primer grado: el de la letra
+        que no va al cuadrado.</p></li>
+      <li><span class="worked-steps__label">De regreso</span><p>Si te dan
+        <span class="expresion">x'<sup>2</sup> − 4y'<sup>2</sup> = 4</span> con el origen en O'(1, −2), cambia
+        <span class="expresion">x' = x − 1</span> y <span class="expresion">y' = y + 2</span>:
+        <span class="expresion">(x − 1)<sup>2</sup> − 4(y + 2)<sup>2</sup> = 4</span>. Desarrolla los binomios, como en
+        <a href="./productos-notables.html">Productos notables</a>:
+        <span class="expresion">x<sup>2</sup> − 2x + 1 − 4y<sup>2</sup> − 16y − 16 = 4</span>. Iguala a 0:
+        <span class="expresion">x<sup>2</sup> − 4y<sup>2</sup> − 2x − 16y − 19 = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Un punto o nada</span><p>Si a la derecha queda 0 o un negativo, no hay
+        elipse. En <span class="expresion">x<sup>2</sup> + 4y<sup>2</sup> + 2x − 8y + 5 = 0</span> sale
+        <span class="expresion">(x + 1)<sup>2</sup> + 4(y − 1)<sup>2</sup> = 0</span>: dos cuadrados suman 0 sólo si los dos son 0, así que
+        sólo el punto (−1, 1) la cumple. Con + 6 en lugar de + 5, a la derecha queda −1, y ningún punto la cumple.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con el vértice, en x<sup>2</sup> − 4x + 2y + 10 = 0:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Completa</p>
+            <p>x<sup>2</sup> − 4x = −2y − 10</p>
+            <p>(x − 2)<sup>2</sup> = −2(y + 3)</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Ejes nuevos</p>
+            <p>V(2, −3)</p>
+            <p>x'<sup>2</sup> = −2y'</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De regreso: x'<sup>2</sup> − 4y'<sup>2</sup> = 4, con el origen en O'(1, −2).</p>
+        <div class="tele-formulas eg-formulas-una">
+          <p><span>(x − 1)<sup>2</sup> − 4(y + 2)<sup>2</sup> = 4</span></p>
+          <p><span>x<sup>2</sup> − 4y<sup>2</sup> − 2x − 16y − 19 = 0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si a la derecha queda 0 o un negativo, no hay elipse.</p>
+        <div class="tele-formulas eg-formulas-una">
+          <p><span>(x + 1)<sup>2</sup> + 4(y − 1)<sup>2</sup> = 0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con 0, sólo un punto; con un negativo, ninguno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoEg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoEg">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En la elipse de la escena, el criterio usa C, no F:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">B<sup>2</sup> − 4AF = 176: hipérbola</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">B<sup>2</sup> − 4AC = −144: elipse</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">B<sup>2</sup> − 4AC, no otra cuenta</span><p>El criterio usa A, B y C, los
+        números de x<sup>2</sup>, xy y y<sup>2</sup>. No es <span class="expresion">B<sup>2</sup> − 4AF</span> ni el discriminante de una cuadrática
+        en x, <span class="expresion">D<sup>2</sup> − 4AF</span>. En la elipse de la escena,
+        <span class="expresion">B<sup>2</sup> − 4AF = 0 − 4(4)(−11) = 176</span> diría hipérbola; lo correcto es
+        <span class="expresion">B<sup>2</sup> − 4AC = 0 − 4(4)(9) = −144</span>: elipse.</p></li>
+      <li><span class="worked-steps__label">Sin xy, los signos</span><p>Sin término xy, no hace falta más cuenta que
+        los signos de A y C: del mismo signo, elipse; de signos contrarios, hipérbola.</p></li>
+      <li><span class="worked-steps__label">A = C</span><p>Sin término xy y con A = C, es una circunferencia, si el
+        radio sale positivo. Con xy, no: <span class="expresion">x<sup>2</sup> + xy + y<sup>2</sup> − 3 = 0</span> tiene A = C = 1, pero
+        <span class="expresion">B<sup>2</sup> − 4AC = 1 − 4 = −3</span>: es una elipse girada.</p></li>
+      <li><span class="worked-steps__label">Factoriza primero</span><p>Con un número enfrente del cuadrado, sácalo
+        antes de completar: <span class="expresion">4x<sup>2</sup> + 16x = 4(x<sup>2</sup> + 4x)</span>. Adentro completas con 4, pero ese
+        4 va multiplicado por el 4 de afuera: del otro lado se suma <span class="expresion">4 · 4 = 16</span>, no
+        4.</p></li>
+      <li><span class="worked-steps__label">El signo del centro</span><p>Al trasladar,
+        <span class="expresion">x' = x − h</span>: el paréntesis lleva el signo contrario. Si el centro es (−2, 1),
+        quedan <span class="expresion">(x + 2)<sup>2</sup></span> y <span class="expresion">(y − 1)<sup>2</sup></span>, no
+        <span class="expresion">(x − 2)<sup>2</sup></span> y <span class="expresion">(y + 1)<sup>2</sup></span>.</p></li>
+      <li><span class="worked-steps__label">De los dos lados</span><p>Lo que sumas de un lado de la ecuación, lo sumas
+        del otro. Si completas el cuadrado sólo a la izquierda, la ecuación cambia.</p></li>
+      <li><span class="worked-steps__label">0 o negativo</span><p>Si a la derecha sale 0 o un negativo, no es una
+        elipse: con 0 es un punto, y con un negativo, nada. Con A y C positivos, la izquierda nunca es negativa.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con xy, A = C no basta:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x<sup>2</sup> + xy + y<sup>2</sup> = 3: circunferencia</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">B<sup>2</sup> − 4AC = −3: elipse</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Factoriza antes de completar:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">4(x + 2)<sup>2</sup>: del otro lado, 4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">4(x + 2)<sup>2</sup>: del otro lado, 16</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con C(−2, 1), el paréntesis lleva el signo contrario:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">4(x − 2)<sup>2</sup> + 9(y + 1)<sup>2</sup> = 36</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">4(x + 2)<sup>2</sup> + 9(y − 1)<sup>2</sup> = 36</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con un negativo a la derecha, no hay elipse:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x<sup>2</sup> + 4y<sup>2</sup> = −4: elipse</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x<sup>2</sup> + 4y<sup>2</sup> = −4: ningún punto</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosEg" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosEg">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: el criterio, completar el cuadrado y los ejes nuevos.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">¿Qué cónica es cada una?
+          <span class="eg-cuatro">
+            <span>a) x<sup>2</sup> + y<sup>2</sup> + 4x − 10y + 13 = 0</span>
+            <span>b) 3x<sup>2</sup> + 2xy + 3y<sup>2</sup> − 8 = 0</span>
+            <span>c) x<sup>2</sup> + 6xy + 9y<sup>2</sup> − 2x + 5y = 0</span>
+            <span>d) 4x<sup>2</sup> − y<sup>2</sup> + 8x + 2y − 1 = 0</span>
+          </span></h3>
+        <div class="tele-respuesta eg-respuesta-par" data-solo-proyeccion data-revela>
+          <p>a) −4: circunferencia</p>
+          <p>b) −32: elipse</p>
+          <p>c) 0: parábola</p>
+          <p>d) 16: hipérbola</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">a) Circunferencia</span><p>A = 1, B = 0 y C = 1:
+            <span class="expresion">B<sup>2</sup> − 4AC = 0 − 4(1)(1) = −4</span>, negativo, y con B = 0 y A = C puede ser una
+            circunferencia. Falta que el radio salga positivo:
+            <span class="expresion">(x + 2)<sup>2</sup> + (y − 5)<sup>2</sup> = −13 + 4 + 25 = 16</span>. Radio 4: <strong>es una
+            circunferencia</strong>, con centro (−2, 5).</p></li>
+          <li><span class="worked-steps__label">b) Elipse</span><p>A = 3, B = 2 y C = 3:
+            <span class="expresion">B<sup>2</sup> − 4AC = 4 − 36 = −32</span>, negativo: <strong>una elipse</strong>. Aunque
+            A = C, tiene término xy: no es una circunferencia, es una elipse girada.</p></li>
+          <li><span class="worked-steps__label">c) Parábola</span><p>A = 1, B = 6 y C = 9:
+            <span class="expresion">B<sup>2</sup> − 4AC = 36 − 36 = 0</span>: <strong>una parábola</strong>. Sus términos de
+            segundo grado son un cuadrado: <span class="expresion">x<sup>2</sup> + 6xy + 9y<sup>2</sup> = (x + 3y)<sup>2</sup></span>, como en
+            <a href="./productos-notables.html">Productos notables</a>.</p></li>
+          <li><span class="worked-steps__label">d) Hipérbola</span><p>A = 4, B = 0 y C = −1:
+            <span class="expresion">B<sup>2</sup> − 4AC = 0 − 4(4)(−1) = 16</span>, positivo: <strong>una hipérbola</strong>.
+            Sin término xy bastaba ver que A y C tienen signos contrarios.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Lleva los ejes al centro de
+          <span class="expresion">9x<sup>2</sup> − 4y<sup>2</sup> + 18x + 16y − 43 = 0</span>. ¿Qué ecuación queda?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>C(−1, 2)</p>
+          <p>9x'<sup>2</sup> − 4y'<sup>2</sup> = 36</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Agrupa</span><p>Junta las x y las y, y saca los factores:
+            <span class="expresion">9(x<sup>2</sup> + 2x) − 4(y<sup>2</sup> − 4y) = 43</span>.</p></li>
+          <li><span class="worked-steps__label">Completa</span><p>Adentro, se suman 1 y 4. Del otro lado, cada uno por su
+            factor: <span class="expresion">9 · 1 = 9</span> y <span class="expresion">−4 · 4 = −16</span>. Queda
+            <span class="expresion">9(x + 1)<sup>2</sup> − 4(y − 2)<sup>2</sup> = 43 + 9 − 16 = 36</span>.</p></li>
+          <li><span class="worked-steps__label">El centro</span><p>El centro es C(−1, 2). Los ejes nuevos van ahí:
+            <span class="expresion">x' = x + 1</span> y <span class="expresion">y' = y − 2</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Queda
+            <span class="expresion">9x'<sup>2</sup> − 4y'<sup>2</sup> = 36</span>.</strong> Si divides entre 36, sale
+            <span class="expresion"><span class="fr"><span class="fr__n">x'<sup>2</sup></span><span class="fr__d">4</span></span> − <span class="fr"><span class="fr__n">y'<sup>2</sup></span><span class="fr__d">9</span></span> = 1</span>: una hipérbola horizontal con a = 2 y
+            b = 3, como en <a href="./hiperbola.html">La hipérbola</a>. Sus vértices están a 2 del centro, en (1, 2) y
+            (−3, 2).</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["eg-cortes", "eg-cual", "eg-traslacion", "eg-general"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>ecuacion-<wbr>general.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m2 0h1m1 0h7M4 5.5h1m5 0h1m4 0h1m1 0h1m1 0h3m1 0h1m2 0h1m1 0h5m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m2 0h4m5 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m3 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h5m1 0h2m3 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m4 0h1m4 0h1m3 0h1m2 0h3m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h6m4 0h2m2 0h1M4 12.5h1m1 0h5m4 0h2m1 0h1m3 0h3m1 0h4m4 0h5M4 13.5h1m1 0h1m2 0h1m2 0h2m1 0h2m1 0h4m4 0h2m4 0h1m2 0h1m2 0h2M5 14.5h1m1 0h5m1 0h2m1 0h2m3 0h1m2 0h1m1 0h1m2 0h7m2 0h3M5 15.5h1m1 0h2m6 0h4m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m1 0h2m3 0h1M4 16.5h2m1 0h2m1 0h1m2 0h1m1 0h3m2 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h3m4 0h1m1 0h4m1 0h1m1 0h2m1 0h5m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h6m2 0h2m2 0h1m1 0h2m1 0h5m2 0h1M6 19.5h3m2 0h4m1 0h3m1 0h3m2 0h1m1 0h1m2 0h1m1 0h5M4 20.5h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h1m5 0h6m1 0h2m1 0h1m1 0h3M5 21.5h5m2 0h2m2 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h1m6 0h1M4 22.5h1m1 0h1m1 0h3m2 0h2m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m2 0h1m3 0h5m2 0h1m3 0h3m1 0h2m1 0h1m2 0h2m5 0h1M5 24.5h4m1 0h5m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M4 25.5h2m8 0h2m2 0h1m4 0h3m1 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m2 0h1m1 0h2m1 0h8m2 0h1m1 0h3m1 0h4m2 0h4m1 0h2M8 27.5h2m1 0h2m1 0h2m3 0h2m4 0h1m1 0h2m1 0h4m1 0h2m3 0h1M4 28.5h1m3 0h1m1 0h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m2 0h3m1 0h2m1 0h1m1 0h3M4 29.5h1m2 0h3m1 0h2m1 0h3m1 0h3m4 0h1m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m5 0h1m1 0h1m3 0h2m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m3 0h2m2 0h1m2 0h2m3 0h1m1 0h1m2 0h2m4 0h1m2 0h2m3 0h1M4 32.5h1m1 0h3m1 0h3m1 0h5m1 0h2m4 0h1m1 0h9m1 0h3M12 33.5h3m2 0h1m2 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m2 0h2m1 0h6m2 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m4 0h5m1 0h1m4 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h6m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m4 0h1m8 0h4M4 39.5h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h4m1 0h1m3 0h4m1 0h1m3 0h1M4 40.5h7m1 0h1m4 0h5m1 0h1m2 0h2m1 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaEg">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaEg">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:ecuacion-general" data-modos='[
+      {"id":"cual","nombre":"Qué cónica es","generadores":["eg-cual"]},
+      {"id":"traslacion","nombre":"La traslación de ejes","generadores":["eg-traslacion"]},
+      {"id":"general","nombre":"La ecuación general","generadores":["eg-general"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["eg-cortes","eg-cual","eg-traslacion","eg-general"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-ecuacion-general.pdf?v=20261212" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/gravitacion-universal.html">En física: la gravitación universal →</a>
+  </nav>
+</footer>
+</body>
+</html>

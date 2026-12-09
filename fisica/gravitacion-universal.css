@@ -1,0 +1,152 @@
+/* La gravitación universal · estilos propios de la lección: la escena (un planeta que da vueltas alrededor del Sol,
+   con sus dos flechas y las dos áreas que barre en el mismo tiempo), la tabla de los planetas y su letra en la tele.
+   El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
+   declara los suyos. Un solo acento: la flecha de la fuerza, el Sol que la causa y «misma área» van en el color del
+   nivel. La velocidad, la órbita, el planeta y las áreas, neutros; las áreas, en el gris translúcido del agua de
+   Fluidos en movimiento. */
+
+.escena-gu {
+  --gu-area: color-mix(in srgb, var(--color-text-meta) 22%, transparent);
+  --gu-gris: var(--color-text-meta);
+  --gu-oscuro: var(--color-text-secondary);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- La órbita, su centro, el Sol y el planeta ---------- */
+.gu-orbita {
+  fill: none;
+  stroke: var(--gu-gris);
+  stroke-width: 1.2;
+}
+
+.gu-centro {
+  fill: none;
+  stroke: var(--gu-gris);
+  stroke-width: 1.2;
+}
+
+.gu-sol { fill: var(--color-accent); stroke: none; }
+
+.gu-planeta { fill: var(--color-text-primary); stroke: none; }
+
+/* Las dos áreas que barre en el mismo tiempo (y su muestra en la leyenda). */
+.gu-area {
+  fill: var(--gu-area);
+  stroke: var(--gu-gris);
+  stroke-width: .8;
+  stroke-linejoin: round;
+}
+
+/* ---------- Las flechas: la fuerza, en el acento; la velocidad, en gris oscuro ---------- */
+.gu-fuerza {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: butt;
+}
+
+.gu-fuerza__punta { fill: var(--color-accent); stroke: none; }
+
+.gu-flecha {
+  fill: none;
+  stroke: var(--gu-oscuro);
+  stroke-width: 2;
+  stroke-linecap: butt;
+}
+
+.gu-flecha__punta { fill: var(--gu-oscuro); stroke: none; }
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.gu-rotulo {
+  fill: var(--gu-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.gu-valor {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.gu-valor--fuerte {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .gu-rotulo,
+  .gu-valor { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-gu[data-quieta] * { transition: none !important; }
+
+/* ---------- La tabla de los planetas ---------- */
+/* Cinco columnas cortas: caben en un celular sin desplazarse. */
+.reference-table.gu-tabla { min-width: 0; }
+
+/* Los encabezados llevan letras de fórmula (r³, T²): en mayúsculas cambiarían de significado. */
+.gu-tabla thead th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.gu-tabla td { font-variant-numeric: tabular-nums; }
+
+/* Ningún número se parte: «≈ 868» va en un renglón, también en el celular (los encabezados sí pueden partirse).
+   En el celular, las celdas se acercan un poco para que las cinco columnas quepan sin desplazarse. */
+.gu-tabla td { white-space: nowrap; }
+
+@media (max-width: 36rem) {
+  .gu-tabla th,
+  .gu-tabla td { padding-inline: var(--space-3); }
+}
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.gu-paso { margin-top: var(--space-5); }
+.gu-paso > .editorial-note + .editorial-note,
+.gu-paso > .editorial-note + .reference-table-wrap { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* La escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
+   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
+html[data-proyeccion] .es-proyectada .escena-gu {
+  width: 100%;
+  height: auto;
+}
+
+/* En la tele, los letreros de la escena, la frase que la acompaña, la tabla, los planteos de los ejemplos y las
+   preguntas del reto van con la letra de las cuentas: cifras sin adornos y exponentes claros. La escena no mide sus
+   textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .gu-rotulo,
+html[data-proyeccion] .es-proyectada .gu-valor,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .gu-tabla,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las proporciones y la tercera ley, en
+   cuatro (rótulo · antes → después). */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* Las cuentas en notación científica alargan los renglones: con las columnas del pizarrón a 5 u, y no a 8, caben
+   en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
+   salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}

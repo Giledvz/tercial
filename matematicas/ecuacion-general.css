@@ -1,0 +1,208 @@
+/* La ecuación general de segundo grado: las dos escenas (el plano que corta el cono, con su corte de frente, y los
+   ejes que se deslizan hasta el centro de una elipse), la figura fija de xy = 4, la tabla del criterio y su letra en la
+   tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>:
+   aquí cada forma declara los suyos. Las clases llevan el prefijo eg-.
+   El color del nivel marca sólo las curvas, sus puntos y lo que el plano corta del cono (es la misma curva, de canto).
+   El cono, el plano, la cuadrícula, el marco, los ejes y todo lo demás van en los neutros: lo que es cada cosa se dice
+   con texto. Los textos de las escenas y de la figura van con la letra del texto (IBM Plex Sans), que trae cifras
+   claras, el ² y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- Las escenas ---------- */
+.eg-escena text,
+.eg-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.eg-escena-figura .eg-escena { max-width: 100%; }
+
+.eg-rejilla,
+.eg-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.eg-eje,
+.eg-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.eg-marco,
+.eg-fig__marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.eg-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.eg-marca--letra { font-style: italic; font-size: 13px; }
+.eg-marca--nueva { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+.eg-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eg-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.eg-nota { fill: var(--color-text-primary); font-size: 12.5px; }
+
+.eg-fila { fill: var(--color-text-primary); font-size: 15px; }
+.eg-fila--meta { fill: var(--color-text-secondary); font-size: 12.5px; }
+.eg-fila--nombre { font-size: 17px; }
+.eg-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* ---------- El cono ---------- */
+/* El cono, de lado: dos triángulos de un neutro mezclado con el fondo; su eje, punteado. */
+.eg-cono {
+  fill: color-mix(in srgb, var(--color-text-secondary) 9%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.eg-eje-cono {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+/* El plano, de canto: una recta del color del texto. Lo que tiene adentro del cono, del color de la curva. */
+.eg-plano {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.eg-tajo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.eg-pie { fill: var(--color-text-secondary); font-size: 12.5px; }
+
+/* ---------- Los ejes nuevos ---------- */
+/* Más gruesos que los de antes y del color del texto: se distinguen sin otro color. */
+.eg-eje-nuevo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.7;
+}
+
+/* ---------- La figura fija: xy = 4 ---------- */
+.eg-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.eg-fig--xy { max-width: 16rem; }
+
+.eg-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.eg-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.eg-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.eg-fig__nota { fill: var(--color-text-primary); font-size: 11.5px; }
+.eg-fig__ecuacion { fill: var(--color-text-primary); font-size: 13px; }
+
+/* ---------- El criterio y los ejemplos ---------- */
+.eg-criterio { min-width: 0; }
+.eg-criterio td:first-of-type { color: var(--color-text-primary); white-space: nowrap; }
+
+/* Las cuatro ecuaciones del primer ejemplo, una por renglón. */
+.eg-cuatro {
+  display: grid;
+  row-gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.eg-cuatro > span { white-space: nowrap; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .eg-escena text,
+html[data-proyeccion] .es-proyectada .eg-fig text { font-family: var(--tele-cuenta); }
+
+/* La figura mide lo que su pantalla, no los rem de la lectura (leccion.css le pone un tope de alto). */
+html[data-proyeccion] .es-proyectada .eg-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .eg-fig--xy { width: calc(var(--u) * 34); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en
+   las demás lecciones. */
+html[data-proyeccion] .es-proyectada .eg-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-ecuacion] .leccion-texto p,
+html[data-proyeccion] .es-proyectada.eg-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Rótulo y fórmula, sin flecha; o una fórmula por renglón. */
+html[data-proyeccion] .es-proyectada .tele-formulas.eg-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.eg-formulas-una { grid-template-columns: auto; }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* El primer ejemplo: las cuatro ecuaciones, una por renglón, con la letra de las cuentas. */
+html[data-proyeccion] .es-proyectada .eg-cuatro {
+  row-gap: calc(var(--u) * 1.2);
+  margin-top: calc(var(--u) * 1.8);
+  font-size: calc(var(--u) * 3);
+  line-height: 1.15;
+}
+
+/* Sus cuatro respuestas, de dos en dos: así la pantalla cabe sin encogerse. */
+html[data-proyeccion] .es-proyectada .tele-respuesta.eg-respuesta-par {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: calc(var(--u) * 8);
+  justify-content: start;
+  align-content: center;
+}
+
+/* En el reto, la forma general con la letra grande de las cuentas: dos por renglón se parten, así que van en una sola
+   columna, del ancho de la pantalla. Si la pregunta es una frase (es-texto), las opciones ya van chicas y caben en dos.
+   Una forma general en el enunciado mide casi una pantalla de ancho: va un poco más chica que un número solo. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eg-ecu--general) { grid-template-columns: minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.eg-ecu--general) { font-size: calc(var(--u) * 4); }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, (x + 1)²/4, no apilada a media frase. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
