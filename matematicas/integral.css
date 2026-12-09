@@ -1,0 +1,263 @@
+/* La integral: la notación (el signo ∫ con sus límites y la evaluación [F(x)] de a a b), las dos escenas (los
+   rectángulos que se vuelven el área, y el área que crece bajo una recta con su gráfica al lado), las tres figuras
+   fijas (la familia F + C, el área del ejemplo y la recta que pasa abajo del eje), la tabla de derivar contra integrar
+   y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el prefijo int-.
+   El color del nivel marca sólo las curvas, sus puntos y el área de verdad (su sombreado). Los rectángulos, la
+   cuadrícula, el marco, los ejes, el borde que se mueve, las tangentes y la parte de abajo del eje van en los neutros:
+   lo que es cada cosa se dice con texto. Los textos de las escenas y de las figuras van con la letra del texto (IBM
+   Plex Sans), que trae cifras claras, el ² y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- La notación: ∫ con a abajo y b arriba ---------- */
+/* Ni Fraunces ni IBM Plex Sans traen el ∫: va con una letra de matemáticas (STIX Two Math en la Mac y el iPad;
+   Cambria Math en Windows), alto como en el pizarrón. Un inline-flex: el signo y, a su derecha, una columna con el
+   límite de arriba y el de abajo, del alto del signo. */
+.int {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  margin-right: .06em;
+  line-height: 1;
+}
+
+.int__signo {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
+  font-size: 1.45em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.int__lim {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-left: .04em;
+  font-family: var(--font-family-body);
+  font-size: .6em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* La evaluación: lo de adentro entre corchetes del alto de lo que encierran, y los límites a la derecha. */
+.ev {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  line-height: 1.1;
+}
+
+/* Un bloque en línea, no flex: adentro, el exponente sube como en el texto (en un flex, el <sup> sería una caja más). */
+.ev__dentro {
+  position: relative;
+  display: inline-block;
+  padding: .1em .32em;
+}
+
+.ev__dentro::before,
+.ev__dentro::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: .2em;
+  border: .07em solid currentColor;
+}
+
+.ev__dentro::before { left: 0; border-right: 0; }
+.ev__dentro::after { right: 0; border-left: 0; }
+.ev .int__lim { margin-left: .08em; }
+
+/* ---------- Las escenas ---------- */
+.int-escena text,
+.int-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.int-escena-figura .int-escena { max-width: 100%; }
+
+.int-rejilla,
+.int-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.int-eje,
+.int-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.int-marco,
+.int-fig__marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.int-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
+.int-marca--letra { font-style: italic; font-size: 13px; }
+
+.int-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.int-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+/* Los rectángulos: un neutro mezclado con el fondo, con su orilla del color del texto secundario. */
+.int-rect {
+  fill: color-mix(in srgb, var(--color-text-secondary) 16%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: .9;
+  stroke-linejoin: miter;
+}
+
+/* El área de verdad, del color de la curva, más clara. */
+.int-area {
+  fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page));
+  stroke: none;
+}
+
+/* El borde que se mueve y las tangentes: rectas del color del texto. */
+.int-borde,
+.int-tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.int-nota { fill: var(--color-text-primary); font-size: 12.5px; }
+.int-nota--meta { fill: var(--color-text-secondary); }
+
+.int-fila { fill: var(--color-text-primary); font-size: 15px; }
+.int-fila--chica { font-size: 14px; }
+.int-fila--meta { fill: var(--color-text-secondary); }
+.int-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.int-fila__sup { font-size: .68em; }
+.int-fila__lim { font-size: 10.5px; }
+
+/* El ∫ de las escenas, con la misma letra de matemáticas que en el texto. */
+.int-escena .int-signo {
+  font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ---------- Las figuras fijas ---------- */
+.int-fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.int-fig--familia { max-width: 15rem; }
+.int-fig--ejemplo { max-width: 15rem; }
+.int-fig--abajo { max-width: 14rem; }
+
+.int-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.int-fig__tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.int-fig__borde {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+}
+
+.int-fig__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.int-fig__area {
+  fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page));
+  stroke: none;
+}
+
+/* La parte de abajo del eje, que resta: en un neutro, para que no se confunda con el área que suma. */
+.int-fig__area--abajo { fill: color-mix(in srgb, var(--color-text-secondary) 24%, var(--color-bg-page)); }
+
+.int-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.int-fig__nota { fill: var(--color-text-primary); font-size: 12px; }
+.int-fig__sup { font-size: 8.5px; }
+
+.int-figura-ejemplo { margin-block: var(--space-4); }
+
+/* ---------- Derivar contra integrar ---------- */
+.int-compara { min-width: 0; }
+.int-compara th[scope="row"] { color: var(--color-text-primary); white-space: nowrap; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. El ∫ conserva su letra de matemáticas. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .int-escena text,
+html[data-proyeccion] .es-proyectada .int-fig text { font-family: var(--tele-cuenta); }
+
+html[data-proyeccion] .es-proyectada .int-escena .int-signo { font-family: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'Times New Roman', serif; }
+
+/* Las figuras miden lo que su pantalla, no los rem de la lectura (leccion.css les pone un tope de alto). */
+html[data-proyeccion] .es-proyectada .int-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .int-fig--familia { width: calc(var(--u) * 28); }
+html[data-proyeccion] .es-proyectada .int-fig--abajo { width: calc(var(--u) * 32); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en
+   las demás lecciones. */
+html[data-proyeccion] .es-proyectada .int-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-integral] .leccion-texto p,
+html[data-proyeccion] .es-proyectada.int-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Rótulo y fórmula, sin flecha; o una fórmula por renglón. */
+html[data-proyeccion] .es-proyectada .tele-formulas.int-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.int-formulas-una { grid-template-columns: auto; }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Una integral o una fracción apilada miden casi dos renglones: en el enunciado del reto y en sus opciones van un poco
+   más chicas que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la
+   pantalla. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr, .int) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, x⁴/4, no apilada a media frase. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }

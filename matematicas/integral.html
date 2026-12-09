@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La integral · Matemáticas · Tercial</title>
+<meta name="description" content="La integral: la antiderivada, la integral inmediata de las potencias, la integral definida con F(b) − F(a) y el área bajo una curva, con rectángulos que se vuelven el área. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-integral">
+<meta name="tercial:resource-title" content="La integral">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="integral">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./integral.css?v=20261213">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-integral.js?v=20261213"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-integral.js?v=20261213"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 25 · Matemáticas</p>
+    <h1 class="hero__title">La <em>integral</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Derivar dice cómo cambia una función; integrar hace el camino de regreso,
+      y de paso mide áreas. Aquí ves la antiderivada, la integral inmediata de las potencias, la integral definida y el
+      área bajo una curva.</span><span data-solo-proyeccion>La antiderivada, la integral inmediata de las potencias, la
+      integral definida y el área bajo una curva.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 25</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/torca-hooke.html">En física: la torca y la ley de Hooke</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaInt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaInt">
+        <span class="lesson-section__kicker">Idea central</span> Derivar al revés
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Integrar es derivar al revés: buscar la función cuya derivada ya conoces.</p>
+      <div class="tele-formulas int-formulas-par">
+        <p><span class="tele-formulas__rotulo">Derivar</span><span>(x<sup>2</sup>)' = 2x</span></p>
+        <p><span class="tele-formulas__rotulo">Integrar</span><span><span class="int"><span class="int__signo">∫</span></span>2x dx = x<sup>2</sup> + C</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Y también mide el área bajo una curva.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">De regreso, <em>y un área</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./derivada.html">La derivada</a> aprendiste a sacar la pendiente de una función: la derivada de
+          x<sup>2</sup> es 2x. Ahora el camino va de regreso: te dan 2x y buscas de qué función salió. Eso es
+          <strong>integrar</strong>, y la función que encuentras es una <strong>antiderivada</strong>:
+          <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x dx = x<sup>2</sup> + C</span>.</p>
+        <p>Lo sorprendente es que la misma operación mide otra cosa: el <strong>área bajo una curva</strong>. Esa área se
+          aproxima con rectángulos cada vez más delgados, y la antiderivada da su valor exacto. Lo que junta las dos caras
+          tiene nombre: el <strong>teorema fundamental del cálculo</strong>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaInt" data-diapositiva="una" data-integral>
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaInt">
+        <span class="lesson-section__kicker">Observa</span> Los rectángulos se vuelven el área, y el área crece
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La curva y = x<sup>2</sup>, de 0 a 1, con la misma escala en los dos ejes. Debajo,
+      primero 2 rectángulos, luego 4, 8, 16 y 32, todos del mismo ancho. Cada uno mide de alto lo que vale la curva en su
+      orilla derecha. A un lado va la suma de sus áreas.</p>
+    <figure class="leccion-figura int-escena-figura">
+      <svg class="escena-mate int-escena" data-escena-int="rectangulos" viewBox="0 0 640 340" role="img" aria-labelledby="intRectTitulo">
+        <title id="intRectTitulo">La curva y igual a x cuadrada, de 0 a 1, con la misma escala en los dos ejes. Debajo
+          aparecen 2 rectángulos del mismo ancho; cada uno mide de alto lo que vale la curva en su orilla derecha, así que
+          se pasa un poco de la curva. La suma de sus áreas es 0.625. Cada rectángulo se parte en dos y la mitad izquierda
+          baja hasta la curva: con 4, la suma es aproximadamente 0.469; con 8, 0.398; con 16, 0.365; con 32, 0.349. Al
+          final, los rectángulos se vuelven el área bajo la curva, la integral de 0 a 1 de x cuadrada, que es un tercio,
+          aproximadamente 0.333.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Con rectángulos más delgados, la suma se acerca al área: 1/3.</strong><span data-solo-lectura> Con la
+        altura a la derecha, cada rectángulo se pasa un poco de la curva, así que la suma queda arriba del área: 0.625 con
+        2 rectángulos, ≈ 0.469 con 4 y ≈ 0.349 con 32. Con más y más, la suma se acerca a un número, el área exacta:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">1</span><span class="int__a">0</span></span></span>x<sup>2</sup> dx = <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> ≈ 0.333</span>.</span><span data-solo-proyeccion> Con 32,
+        ≈ 0.349.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="rectangulos">Repetir la animación</button>
+    </div>
+
+    <div class="int-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, el área bajo la recta y = x, desde 0 hasta un borde que se
+        mueve. Es un triángulo de base x y altura x, así que mide <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span></span>. A la derecha
+        se grafica esa área, A(x), con la misma escala: su pendiente, en cada punto, es la altura de la recta.</p>
+      <figure class="leccion-figura int-escena-figura">
+        <svg class="escena-mate int-escena" data-escena-int="area" viewBox="0 0 640 340" role="img" aria-labelledby="intAreaTitulo">
+          <title id="intAreaTitulo">A la izquierda, la recta y igual a x y el área bajo ella, sombreada, desde 0 hasta un
+            borde que se mueve: un triángulo de base x y altura x. A la derecha, con la misma escala, la gráfica de esa
+            área, A(x) igual a x cuadrada entre 2, que se va trazando junto con el borde. En x igual a 1, el área es un
+            medio y su tangente tiene pendiente 1, la altura de la recta ahí. En x igual a 2, el área es 2 y su tangente
+            tiene pendiente 2. La pendiente del área es la altura de la recta.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La pendiente del área es la altura de la recta: integrar deshace derivar.</strong><span data-solo-lectura>
+          En x = 1, el área es 1/2 y su pendiente, 1; en x = 2, el área es 2 y su pendiente, 2. Es la función de
+          <a href="./derivada.html">La derivada</a>, <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span></span>, cuya derivada es x, leída
+          al revés.</span><span data-solo-proyeccion> A(x) = x<sup>2</sup>/2, y su derivada es x.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="area">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasAnti" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasAnti">
+        <span class="lesson-section__kicker">Reglas</span> La antiderivada y su tabla
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">F es una antiderivada de f si su derivada da f:</p>
+      <div class="tele-formulas int-formulas-una">
+        <p><span>F'(x) = f(x)</span></p>
+        <p><span><span class="int"><span class="int__signo">∫</span></span>f(x) dx = F(x) + C</span></p>
+      </div>
+      <p class="tele-idea__apoyo">C es la constante de integración. Se comprueba derivando.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Una función F es una <strong>antiderivada</strong> de f si
+      <span class="expresion">F'(x) = f(x)</span>. Por ejemplo, x<sup>2</sup> es una antiderivada de 2x, porque
+      <span class="expresion">(x<sup>2</sup>)' = 2x</span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Hay muchas</span><p>x<sup>2</sup> − 1 y x<sup>2</sup> + 2 también lo son. Como la derivada de una
+        constante es 0 (lo viste en <a href="./derivada.html">La derivada</a>), sumarle un número no cambia la derivada.
+        Todas difieren en una constante y se escriben juntas:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>f(x) dx = F(x) + C</span>. Se lee «la integral de f(x)» y se llama la
+        <strong>integral indefinida</strong>; C es la <strong>constante de integración</strong>.</p></li>
+      <li><span class="worked-steps__label">Se comprueba derivando</span><p>Si la derivada de tu resultado no da lo de
+        adentro, está mal. Integrar tiene esa ventaja: siempre puedes revisarte.</p></li>
+    </ol>
+    <div class="int-bloque" data-diapositiva="dos" data-figura="compacta">
+      <p class="section-intro" data-solo-lectura>Las antiderivadas de 2x son parábolas iguales, una encima de otra. En
+        x = 1, las tres de la figura tienen la misma pendiente, 2: sus tangentes son paralelas. Los dos ejes tienen la
+        misma escala.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las antiderivadas de 2x difieren en una constante:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span>x<sup>2</sup> − 1, x<sup>2</sup>, x<sup>2</sup> + 2</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En x = 1, las tres tienen pendiente 2.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="int-fig int-fig--familia" viewBox="0 0 197.8 238" role="img" aria-labelledby="fig-familia"><title id="fig-familia">Unos ejes con la misma escala en x y en y, y tres parábolas iguales, una encima de otra: y igual a x cuadrada menos 1, x cuadrada, y x cuadrada más 2. Las tres son antiderivadas de 2x: difieren en una constante. En x igual a 1 se marcan sus puntos, (1, 0), (1, 1) y (1, 3), con su recta tangente: las tres tangentes tienen pendiente 2, así que son paralelas.</title><path class="int-fig__rejilla" d="M36.4 216V8M62.4 216V8M88.4 216V8M114.4 216V8M140.4 216V8M166.4 216V8M26 203H189.8M26 177H189.8M26 151H189.8M26 125H189.8M26 99H189.8M26 73H189.8M26 47H189.8M26 21H189.8"/><rect class="int-fig__marco" x="26" y="8" width="163.8" height="208"/><path class="int-fig__eje" d="M26 177H189.8M88.4 216V8"/><text x="36.4" y="231" class="int-fig__marca" text-anchor="middle">−2</text><text x="62.4" y="231" class="int-fig__marca" text-anchor="middle">−1</text><text x="114.4" y="231" class="int-fig__marca" text-anchor="middle">1</text><text x="140.4" y="231" class="int-fig__marca" text-anchor="middle">2</text><text x="166.4" y="231" class="int-fig__marca" text-anchor="middle">3</text><text x="20" y="207" class="int-fig__marca" text-anchor="end">−1</text><text x="20" y="155" class="int-fig__marca" text-anchor="end">1</text><text x="20" y="129" class="int-fig__marca" text-anchor="end">2</text><text x="20" y="103" class="int-fig__marca" text-anchor="end">3</text><text x="20" y="77" class="int-fig__marca" text-anchor="end">4</text><text x="20" y="51" class="int-fig__marca" text-anchor="end">5</text><text x="20" y="25" class="int-fig__marca" text-anchor="end">6</text><path class="int-fig__curva" d="M36.4 99L36.83 100.73L37.27 102.44L37.7 104.14L38.13 105.82L38.57 107.49L39 109.14L39.43 110.78L39.87 112.4L40.3 114.01L40.73 115.61L41.17 117.19L41.6 118.76L42.03 120.31L42.47 121.85L42.9 123.38L43.33 124.88L43.77 126.38L44.2 127.86L44.63 129.33L45.07 130.78L45.5 132.22L45.93 133.64L46.37 135.05L46.8 136.44L47.23 137.82L47.67 139.18L48.1 140.54L48.53 141.87L48.97 143.19L49.4 144.5L49.83 145.79L50.27 147.07L50.7 148.34L51.13 149.58L51.57 150.82L52 152.04L52.43 153.25L52.87 154.44L53.3 155.62L53.73 156.78L54.17 157.93L54.6 159.06L55.03 160.18L55.47 161.28L55.9 162.38L56.33 163.45L56.77 164.51L57.2 165.56L57.63 166.59L58.07 167.61L58.5 168.62L58.93 169.6L59.37 170.58L59.8 171.54L60.23 172.49L60.67 173.42L61.1 174.34L61.53 175.24L61.97 176.13L62.4 177L62.83 177.86L63.27 178.7L63.7 179.54L64.13 180.35L64.57 181.15L65 181.94L65.43 182.71L65.87 183.47L66.3 184.22L66.73 184.94L67.17 185.66L67.6 186.36L68.03 187.05L68.47 187.72L68.9 188.38L69.33 189.02L69.77 189.65L70.2 190.26L70.63 190.86L71.07 191.44L71.5 192.02L71.93 192.57L72.37 193.11L72.8 193.64L73.23 194.15L73.67 194.65L74.1 195.14L74.53 195.6L74.97 196.06L75.4 196.5L75.83 196.93L76.27 197.34L76.7 197.74L77.13 198.12L77.57 198.49L78 198.84L78.43 199.18L78.87 199.5L79.3 199.82L79.73 200.11L80.17 200.39L80.6 200.66L81.03 200.91L81.47 201.15L81.9 201.38L82.33 201.58L82.77 201.78L83.2 201.96L83.63 202.13L84.07 202.28L84.5 202.42L84.93 202.54L85.37 202.65L85.8 202.74L86.23 202.82L86.67 202.88L87.1 202.94L87.53 202.97L87.97 202.99L88.4 203L88.83 202.99L89.27 202.97L89.7 202.94L90.13 202.88L90.57 202.82L91 202.74L91.43 202.65L91.87 202.54L92.3 202.42L92.73 202.28L93.17 202.13L93.6 201.96L94.03 201.78L94.47 201.58L94.9 201.38L95.33 201.15L95.77 200.91L96.2 200.66L96.63 200.39L97.07 200.11L97.5 199.82L97.93 199.5L98.37 199.18L98.8 198.84L99.23 198.49L99.67 198.12L100.1 197.74L100.53 197.34L100.97 196.93L101.4 196.5L101.83 196.06L102.27 195.6L102.7 195.14L103.13 194.65L103.57 194.15L104 193.64L104.43 193.11L104.87 192.57L105.3 192.02L105.73 191.44L106.17 190.86L106.6 190.26L107.03 189.65L107.47 189.02L107.9 188.38L108.33 187.72L108.77 187.05L109.2 186.36L109.63 185.66L110.07 184.94L110.5 184.22L110.93 183.47L111.37 182.71L111.8 181.94L112.23 181.15L112.67 180.35L113.1 179.54L113.53 178.7L113.97 177.86L114.4 177L114.83 176.13L115.27 175.24L115.7 174.34L116.13 173.42L116.57 172.49L117 171.54L117.43 170.58L117.87 169.6L118.3 168.62L118.73 167.61L119.17 166.59L119.6 165.56L120.03 164.51L120.47 163.45L120.9 162.38L121.33 161.28L121.77 160.18L122.2 159.06L122.63 157.93L123.07 156.78L123.5 155.62L123.93 154.44L124.37 153.25L124.8 152.04L125.23 150.82L125.67 149.58L126.1 148.33L126.53 147.07L126.97 145.79L127.4 144.5L127.83 143.19L128.27 141.87L128.7 140.54L129.13 139.18L129.57 137.82L130 136.44L130.43 135.05L130.87 133.64L131.3 132.22L131.73 130.78L132.17 129.33L132.6 127.86L133.03 126.38L133.47 124.88L133.9 123.38L134.33 121.85L134.77 120.31L135.2 118.76L135.63 117.19L136.07 115.61L136.5 114.01L136.93 112.4L137.37 110.78L137.8 109.14L138.23 107.49L138.67 105.82L139.1 104.13L139.53 102.44L139.97 100.73L140.4 99"/><path class="int-fig__curva" d="M36.4 73L36.83 74.73L37.27 76.44L37.7 78.14L38.13 79.82L38.57 81.49L39 83.14L39.43 84.78L39.87 86.4L40.3 88.01L40.73 89.61L41.17 91.19L41.6 92.76L42.03 94.31L42.47 95.85L42.9 97.38L43.33 98.88L43.77 100.38L44.2 101.86L44.63 103.33L45.07 104.78L45.5 106.22L45.93 107.64L46.37 109.05L46.8 110.44L47.23 111.82L47.67 113.18L48.1 114.54L48.53 115.87L48.97 117.19L49.4 118.5L49.83 119.79L50.27 121.07L50.7 122.34L51.13 123.58L51.57 124.82L52 126.04L52.43 127.25L52.87 128.44L53.3 129.62L53.73 130.78L54.17 131.93L54.6 133.06L55.03 134.18L55.47 135.28L55.9 136.38L56.33 137.45L56.77 138.51L57.2 139.56L57.63 140.59L58.07 141.61L58.5 142.62L58.93 143.6L59.37 144.58L59.8 145.54L60.23 146.49L60.67 147.42L61.1 148.34L61.53 149.24L61.97 150.13L62.4 151L62.83 151.86L63.27 152.7L63.7 153.54L64.13 154.35L64.57 155.15L65 155.94L65.43 156.71L65.87 157.47L66.3 158.22L66.73 158.94L67.17 159.66L67.6 160.36L68.03 161.05L68.47 161.72L68.9 162.38L69.33 163.02L69.77 163.65L70.2 164.26L70.63 164.86L71.07 165.44L71.5 166.02L71.93 166.57L72.37 167.11L72.8 167.64L73.23 168.15L73.67 168.65L74.1 169.14L74.53 169.6L74.97 170.06L75.4 170.5L75.83 170.93L76.27 171.34L76.7 171.74L77.13 172.12L77.57 172.49L78 172.84L78.43 173.18L78.87 173.5L79.3 173.82L79.73 174.11L80.17 174.39L80.6 174.66L81.03 174.91L81.47 175.15L81.9 175.38L82.33 175.58L82.77 175.78L83.2 175.96L83.63 176.13L84.07 176.28L84.5 176.42L84.93 176.54L85.37 176.65L85.8 176.74L86.23 176.82L86.67 176.88L87.1 176.94L87.53 176.97L87.97 176.99L88.4 177L88.83 176.99L89.27 176.97L89.7 176.94L90.13 176.88L90.57 176.82L91 176.74L91.43 176.65L91.87 176.54L92.3 176.42L92.73 176.28L93.17 176.13L93.6 175.96L94.03 175.78L94.47 175.58L94.9 175.38L95.33 175.15L95.77 174.91L96.2 174.66L96.63 174.39L97.07 174.11L97.5 173.82L97.93 173.5L98.37 173.18L98.8 172.84L99.23 172.49L99.67 172.12L100.1 171.74L100.53 171.34L100.97 170.93L101.4 170.5L101.83 170.06L102.27 169.6L102.7 169.14L103.13 168.65L103.57 168.15L104 167.64L104.43 167.11L104.87 166.57L105.3 166.02L105.73 165.44L106.17 164.86L106.6 164.26L107.03 163.65L107.47 163.02L107.9 162.38L108.33 161.72L108.77 161.05L109.2 160.36L109.63 159.66L110.07 158.94L110.5 158.22L110.93 157.47L111.37 156.71L111.8 155.94L112.23 155.15L112.67 154.35L113.1 153.54L113.53 152.7L113.97 151.86L114.4 151L114.83 150.13L115.27 149.24L115.7 148.34L116.13 147.42L116.57 146.49L117 145.54L117.43 144.58L117.87 143.6L118.3 142.62L118.73 141.61L119.17 140.59L119.6 139.56L120.03 138.51L120.47 137.45L120.9 136.38L121.33 135.28L121.77 134.18L122.2 133.06L122.63 131.93L123.07 130.78L123.5 129.62L123.93 128.44L124.37 127.25L124.8 126.04L125.23 124.82L125.67 123.58L126.1 122.33L126.53 121.07L126.97 119.79L127.4 118.5L127.83 117.19L128.27 115.87L128.7 114.54L129.13 113.18L129.57 111.82L130 110.44L130.43 109.05L130.87 107.64L131.3 106.22L131.73 104.78L132.17 103.33L132.6 101.86L133.03 100.38L133.47 98.88L133.9 97.38L134.33 95.85L134.77 94.31L135.2 92.76L135.63 91.19L136.07 89.61L136.5 88.01L136.93 86.4L137.37 84.78L137.8 83.14L138.23 81.49L138.67 79.82L139.1 78.13L139.53 76.44L139.97 74.73L140.4 73"/><path class="int-fig__curva" d="M36.4 21L36.83 22.73L37.27 24.44L37.7 26.13L38.13 27.82L38.57 29.49L39 31.14L39.43 32.78L39.87 34.4L40.3 36.01L40.73 37.61L41.17 39.19L41.6 40.76L42.03 42.31L42.47 43.85L42.9 45.38L43.33 46.88L43.77 48.38L44.2 49.86L44.63 51.33L45.07 52.78L45.5 54.22L45.93 55.64L46.37 57.05L46.8 58.44L47.23 59.82L47.67 61.18L48.1 62.54L48.53 63.87L48.97 65.19L49.4 66.5L49.83 67.79L50.27 69.07L50.7 70.34L51.13 71.58L51.57 72.82L52 74.04L52.43 75.25L52.87 76.44L53.3 77.61L53.73 78.78L54.17 79.93L54.6 81.06L55.03 82.18L55.47 83.28L55.9 84.38L56.33 85.45L56.77 86.51L57.2 87.56L57.63 88.59L58.07 89.61L58.5 90.62L58.93 91.6L59.37 92.58L59.8 93.54L60.23 94.49L60.67 95.42L61.1 96.34L61.53 97.24L61.97 98.13L62.4 99L62.83 99.86L63.27 100.7L63.7 101.54L64.13 102.35L64.57 103.15L65 103.94L65.43 104.71L65.87 105.47L66.3 106.22L66.73 106.94L67.17 107.66L67.6 108.36L68.03 109.05L68.47 109.72L68.9 110.38L69.33 111.02L69.77 111.65L70.2 112.26L70.63 112.86L71.07 113.44L71.5 114.02L71.93 114.57L72.37 115.11L72.8 115.64L73.23 116.15L73.67 116.65L74.1 117.14L74.53 117.6L74.97 118.06L75.4 118.5L75.83 118.93L76.27 119.34L76.7 119.73L77.13 120.12L77.57 120.49L78 120.84L78.43 121.18L78.87 121.5L79.3 121.81L79.73 122.11L80.17 122.39L80.6 122.66L81.03 122.91L81.47 123.15L81.9 123.38L82.33 123.58L82.77 123.78L83.2 123.96L83.63 124.13L84.07 124.28L84.5 124.42L84.93 124.54L85.37 124.65L85.8 124.74L86.23 124.82L86.67 124.88L87.1 124.94L87.53 124.97L87.97 124.99L88.4 125L88.83 124.99L89.27 124.97L89.7 124.94L90.13 124.88L90.57 124.82L91 124.74L91.43 124.65L91.87 124.54L92.3 124.42L92.73 124.28L93.17 124.13L93.6 123.96L94.03 123.78L94.47 123.58L94.9 123.38L95.33 123.15L95.77 122.91L96.2 122.66L96.63 122.39L97.07 122.11L97.5 121.81L97.93 121.5L98.37 121.18L98.8 120.84L99.23 120.49L99.67 120.12L100.1 119.73L100.53 119.34L100.97 118.93L101.4 118.5L101.83 118.06L102.27 117.6L102.7 117.14L103.13 116.65L103.57 116.15L104 115.64L104.43 115.11L104.87 114.57L105.3 114.02L105.73 113.44L106.17 112.86L106.6 112.26L107.03 111.65L107.47 111.02L107.9 110.38L108.33 109.72L108.77 109.05L109.2 108.36L109.63 107.66L110.07 106.94L110.5 106.22L110.93 105.47L111.37 104.71L111.8 103.94L112.23 103.15L112.67 102.35L113.1 101.54L113.53 100.7L113.97 99.86L114.4 99L114.83 98.13L115.27 97.24L115.7 96.34L116.13 95.42L116.57 94.49L117 93.54L117.43 92.58L117.87 91.6L118.3 90.62L118.73 89.61L119.17 88.59L119.6 87.56L120.03 86.51L120.47 85.45L120.9 84.38L121.33 83.28L121.77 82.18L122.2 81.06L122.63 79.93L123.07 78.78L123.5 77.61L123.93 76.44L124.37 75.25L124.8 74.04L125.23 72.82L125.67 71.58L126.1 70.33L126.53 69.07L126.97 67.79L127.4 66.5L127.83 65.19L128.27 63.87L128.7 62.54L129.13 61.18L129.57 59.82L130 58.44L130.43 57.05L130.87 55.64L131.3 54.22L131.73 52.78L132.17 51.33L132.6 49.86L133.03 48.38L133.47 46.88L133.9 45.38L134.33 43.85L134.77 42.31L135.2 40.76L135.63 39.19L136.07 37.61L136.5 36.01L136.93 34.4L137.37 32.78L137.8 31.14L138.23 29.49L138.67 27.82L139.1 26.13L139.53 24.44L139.97 22.73L140.4 21"/><path class="int-fig__tangente" d="M101.4 203L127.4 151"/><path class="int-fig__tangente" d="M101.4 177L127.4 125"/><path class="int-fig__tangente" d="M101.4 125L127.4 73"/><circle class="int-fig__punto" cx="114.4" cy="177" r="3.4"/><circle class="int-fig__punto" cx="114.4" cy="151" r="3.4"/><circle class="int-fig__punto" cx="114.4" cy="99" r="3.4"/><text x="143.52" y="24.64" class="int-fig__nota" text-anchor="start">x<tspan class="int-fig__sup" dy="-5">2</tspan><tspan dy="5"> + 2</tspan></text><text x="143.52" y="76.64" class="int-fig__nota" text-anchor="start">x<tspan class="int-fig__sup" dy="-5">2</tspan></text><text x="143.52" y="102.64" class="int-fig__nota" text-anchor="start">x<tspan class="int-fig__sup" dy="-5">2</tspan><tspan dy="5"> − 1</tspan></text></svg></figure>
+    </div>
+    <p class="section-intro" data-solo-lectura>La tabla, con potencias. Cada renglón se comprueba derivando:</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Una constante</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>k dx = kx + C</span>,
+        porque <span class="expresion">(kx)' = k</span>. Por ejemplo, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>7 dx = 7x + C</span>.</p></li>
+      <li><span class="worked-steps__label">Una potencia</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>n</sup> dx = <span class="fr"><span class="fr__n">x<sup>n + 1</sup></span><span class="fr__d">n + 1</span></span> + C</span>,
+        si n ≠ −1: se suma 1 al exponente y se divide entre el exponente nuevo. Por ejemplo,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>4</sup> dx = <span class="fr"><span class="fr__n">x<sup>5</sup></span><span class="fr__d">5</span></span> + C</span>. Compruébalo: la derivada de
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>5</sup></span><span class="fr__d">5</span></span></span> es <span class="expresion"><span class="fr"><span class="fr__n">5x<sup>4</sup></span><span class="fr__d">5</span></span> = x<sup>4</sup></span>.</p></li>
+      <li><span class="worked-steps__label">El número sale, la suma se reparte</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>k f(x) dx = k<span class="int"><span class="int__signo">∫</span></span>f(x) dx</span>,
+        y una suma o una resta se integra término a término, como en La derivada:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>(6x<sup>2</sup> − 4x + 5) dx = 2x<sup>3</sup> − 2x<sup>2</sup> + 5x + C</span>. Cada término:
+        <span class="expresion">6 · <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> = 2x<sup>3</sup></span>, <span class="expresion">−4 · <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> = −2x<sup>2</sup></span>,
+        y 5 da 5x. Una sola C basta.</p></li>
+      <li><span class="worked-steps__label">Negativos y raíces</span><p>Primero se escriben como potencia, como en
+        <a href="./potencias-radicales.html">Potencias y radicales</a>:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">6</span><span class="fr__d">x<sup>4</sup></span></span> dx = <span class="int"><span class="int__signo">∫</span></span>6x<sup>−4</sup> dx = 6 · <span class="fr"><span class="fr__n">x<sup>−3</sup></span><span class="fr__d">−3</span></span> + C = −<span class="fr"><span class="fr__n">2</span><span class="fr__d">x<sup>3</sup></span></span> + C</span>.
+        Y <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>√x dx = <span class="int"><span class="int__signo">∫</span></span>x<sup>1/2</sup> dx = <span class="fr"><span class="fr__n">x<sup>3/2</sup></span><span class="fr__d">3/2</span></span> + C = <span class="fr"><span class="fr__n">2x√x</span><span class="fr__d">3</span></span> + C</span>,
+        porque dividir entre 3/2 es multiplicar por 2/3, y <span class="expresion">x<sup>3/2</sup> = x√x</span>.</p></li>
+      <li><span class="worked-steps__label">Un producto, desarrollado</span><p>La integral de un producto no es el
+        producto de las integrales. Primero se desarrolla, como en <a href="./productos-notables.html">Productos
+        notables</a>: <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>(x + 1)<sup>2</sup> dx = <span class="int"><span class="int__signo">∫</span></span>(x<sup>2</sup> + 2x + 1) dx = <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + x<sup>2</sup> + x + C</span>.</p></li>
+      <li><span class="worked-steps__label">El exponente −1 no cabe</span><p>La fórmula dividiría entre 0:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> dx</span> es un logaritmo. Las integrales de 1/x, e<sup>x</sup>, sen x y cos x
+        llegan después, con sus derivadas.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con n ≠ −1, el exponente sube 1 y se divide entre el nuevo:</p>
+        <div class="tele-formulas int-formulas-par">
+          <p><span class="tele-formulas__rotulo">Una constante</span><span><span class="int"><span class="int__signo">∫</span></span>k dx = kx + C</span></p>
+          <p><span class="tele-formulas__rotulo">Una potencia</span><span><span class="int"><span class="int__signo">∫</span></span>x<sup>n</sup> dx = <span class="fr"><span class="fr__n">x<sup>n + 1</sup></span><span class="fr__d">n + 1</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <div class="tele-formulas int-formulas-par">
+          <p><span class="tele-formulas__rotulo">El número sale</span><span><span class="int"><span class="int__signo">∫</span></span>k f(x) dx = k<span class="int"><span class="int__signo">∫</span></span>f(x) dx</span></p>
+          <p><span class="tele-formulas__rotulo">Una suma</span><span><span class="int"><span class="int__signo">∫</span></span>(6x<sup>2</sup> − 4x + 5) dx</span></p>
+          <p><span class="tele-formulas__rotulo"></span><span>= 2x<sup>3</sup> − 2x<sup>2</sup> + 5x + C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Término a término; una sola C basta.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Negativos y raíces, primero como potencia:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Un negativo</p>
+            <p><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">6</span><span class="fr__d">x<sup>4</sup></span></span> dx = <span class="int"><span class="int__signo">∫</span></span>6x<sup>−4</sup> dx</p>
+            <p>= −<span class="fr"><span class="fr__n">2</span><span class="fr__d">x<sup>3</sup></span></span> + C</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Una raíz</p>
+            <p><span class="int"><span class="int__signo">∫</span></span>√x dx = <span class="int"><span class="int__signo">∫</span></span>x<sup>1/2</sup> dx</p>
+            <p>= <span class="fr"><span class="fr__n">2x√x</span><span class="fr__d">3</span></span> + C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un producto se desarrolla antes:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>(x + 1)<sup>2</sup> dx = <span class="int"><span class="int__signo">∫</span></span>(x<sup>2</sup> + 2x + 1) dx</span></p>
+          <p><span>= <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + x<sup>2</sup> + x + C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">No es el producto de las integrales.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con n = −1, la fórmula dividiría entre 0.</p>
+        <p class="tele-idea__apoyo">La integral de 1/x es un logaritmo: llega después, con las de e<sup>x</sup>, sen x y cos x.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDefinida" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDefinida">
+        <span class="lesson-section__kicker">Reglas</span> La integral definida
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con límites, la integral da un número:</p>
+      <div class="tele-formulas int-formulas-una">
+        <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx = <span class="ev"><span class="ev__dentro">F(x)</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span></span></p>
+        <p><span>= F(b) − F(a)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Es el teorema fundamental del cálculo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con dos números en la <span class="int"><span class="int__signo">∫</span></span>, la integral es <strong>definida</strong>:
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx</span>. a es el <strong>límite inferior</strong>; b, el
+      <strong>superior</strong>; f(x), el <strong>integrando</strong>; y dx dice cuál es la variable. La <span class="int"><span class="int__signo">∫</span></span> es una S
+      alargada, de «suma»: la suma de los rectángulos de la escena.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Con una antiderivada</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx = <span class="ev"><span class="ev__dentro">F(x)</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span> = F(b) − F(a)</span>: la antiderivada en el de arriba,
+        menos la antiderivada en el de abajo. Es el <strong>teorema fundamental del cálculo</strong>; aquí se usa sin
+        demostrarlo.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx = <span class="ev"><span class="ev__dentro">x<sup>2</sup></span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span> = 3<sup>2</sup> − 1<sup>2</sup> = 9 − 1 = 8</span>.</p></li>
+      <li><span class="worked-steps__label">Sin constante</span><p>Con x<sup>2</sup> + C saldría
+        <span class="expresion">(9 + C) − (1 + C) = 8</span>: la C se cancela, así que no se escribe. El resultado es
+        un número, no una función.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La antiderivada en el de arriba, menos en el de abajo:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx = <span class="ev"><span class="ev__dentro">x<sup>2</sup></span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span></span></p>
+          <p><span>= 9 − 1 = 8</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La C se cancela: también da 8.</p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las propiedades de la definida. Son teoremas: aquí se usan sin
+      demostrarlos.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Límites iguales</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">a</span></span></span>f(x) dx = 0</span>:
+        de a hasta a no hay nada. Por ejemplo, <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">2</span><span class="int__a">2</span></span></span>(x<sup>3</sup> + 1) dx = 0</span>.</p></li>
+      <li><span class="worked-steps__label">Volteados</span><p>Al voltear los límites cambia el signo:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">b</span></span></span>f(x) dx = −<span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx</span>. Así,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">1</span><span class="int__a">3</span></span></span>2x dx = 1 − 9 = −8</span>.</p></li>
+      <li><span class="worked-steps__label">Partida</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx + <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">c</span><span class="int__a">b</span></span></span>f(x) dx = <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">c</span><span class="int__a">a</span></span></span>f(x) dx</span>. Con 2x:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">2</span><span class="int__a">1</span></span></span>2x dx + <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">2</span></span></span>2x dx = 3 + 5 = 8</span>.</p></li>
+      <li><span class="worked-steps__label">El número y la suma</span><p>Como en la indefinida, el número sale,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>k f(x) dx = k<span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx</span>, y la integral de una suma es la suma
+        de las integrales.</p></li>
+      <li><span class="worked-steps__label">Una función positiva</span><p>Si f(x) ≥ 0 en [a, b], con a menor que b, la
+        integral no es negativa.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos propiedades de la definida:</p>
+        <div class="tele-formulas int-formulas-par">
+          <p><span class="tele-formulas__rotulo">Límites iguales</span><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">a</span></span></span>f(x) dx = 0</span></p>
+          <p><span class="tele-formulas__rotulo">Volteados</span><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">b</span></span></span>f(x) dx = −<span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Son teoremas: aquí se usan sin demostrarlos.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se puede partir en un punto b:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx + <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">c</span><span class="int__a">b</span></span></span>f(x) dx = <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">c</span><span class="int__a">a</span></span></span>f(x) dx</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Si f(x) ≥ 0 en [a, b], no es negativa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasArea" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasArea">
+        <span class="lesson-section__kicker">Reglas</span> El área bajo una curva
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Bajo una curva positiva, el área es la integral definida:</p>
+      <div class="tele-formulas int-formulas-una">
+        <p><span>Área = <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span>f(x) dx</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con rectángulos más delgados, la suma se acerca a ese número.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El área bajo una curva positiva, entre a y b, se aproxima con
+      rectángulos, como en la escena: cada uno mide base por altura, y luego se suman. Con rectángulos más delgados, la
+      suma se acerca a un número: el área. Ese número es la integral definida, y es un límite, como los de
+      <a href="./limites.html">Los límites</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Integrable</span><p>Una función es <strong>integrable</strong> en [a, b] si
+        esas sumas se acercan a un número. Toda función continua en [a, b], sin saltos ni huecos, lo es.</p></li>
+      <li><span class="worked-steps__label">Se comprueba con figuras</span><p>Bajo una recta, el área es un trapecio o un
+        triángulo, como en <a href="./recta.html">La recta</a>. Bajo y = 2x, de 1 a 3, hay un trapecio de alturas 2 y 6
+        y base 2: <span class="expresion"><span class="fr"><span class="fr__n">2 + 6</span><span class="fr__d">2</span></span> · 2 = 8</span>, lo mismo que
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx</span>.</p></li>
+      <li><span class="worked-steps__label">Abajo del eje</span><p>Si la curva pasa abajo del eje, esa parte cuenta
+        negativa, y la integral ya no es el área. Para el área, se parte la integral en el cruce y cada parte se toma
+        positiva.</p></li>
+    </ol>
+    <div class="int-bloque" data-diapositiva="dos" data-figura="compacta">
+      <p class="section-intro" data-solo-lectura>Con y = x − 1, de 0 a 3: abajo del eje queda un triángulo de área 1/2,
+        y arriba uno de área 2. La integral los resta y el área los suma.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Abajo del eje, la integral resta:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">0</span></span></span>(x − 1) dx = 2 − <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span></p>
+          <p><span>Área = 2 + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Para el área, se parte en x = 1.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="int-fig int-fig--abajo" viewBox="0 0 166 166" role="img" aria-labelledby="fig-abajo"><title id="fig-abajo">Unos ejes con la misma escala en x y en y, y la recta y igual a x menos 1, que cruza el eje x en x igual a 1. De 0 a 1 queda abajo del eje un triángulo de área un medio, sombreado en gris: ése resta. De 1 a 3 queda arriba un triángulo de área 2, sombreado en color: ése suma. La integral de 0 a 3 da 2 menos un medio, 3 medios; el área es 2 más un medio, 5 medios.</title><path class="int-fig__rejilla" d="M39 144V8M73 144V8M107 144V8M141 144V8M22 127H158M22 93H158M22 59H158M22 25H158"/><rect class="int-fig__marco" x="22" y="8" width="136" height="136"/><path class="int-fig__eje" d="M22 93H158M39 144V8"/><path class="int-fig__area int-fig__area--abajo" d="M39 93L73 93L39 127Z"/><path class="int-fig__area" d="M73 93L141 93L141 25Z"/><text x="73" y="159" class="int-fig__marca" text-anchor="middle">1</text><text x="107" y="159" class="int-fig__marca" text-anchor="middle">2</text><text x="141" y="159" class="int-fig__marca" text-anchor="middle">3</text><text x="16" y="131" class="int-fig__marca" text-anchor="end">−1</text><text x="16" y="63" class="int-fig__marca" text-anchor="end">1</text><text x="16" y="29" class="int-fig__marca" text-anchor="end">2</text><path class="int-fig__curva" d="M30.5 135.5L31 135L31.49 134.51L31.99 134.01L32.48 133.52L32.98 133.02L33.48 132.53L33.97 132.03L34.47 131.53L34.96 131.04L35.46 130.54L35.95 130.05L36.45 129.55L36.95 129.05L37.44 128.56L37.94 128.06L38.43 127.57L38.93 127.07L39.42 126.57L39.92 126.08L40.42 125.58L40.91 125.09L41.41 124.59L41.9 124.1L42.4 123.6L42.9 123.1L43.39 122.61L43.89 122.11L44.38 121.62L44.88 121.12L45.38 120.63L45.87 120.13L46.37 119.63L46.86 119.14L47.36 118.64L47.85 118.15L48.35 117.65L48.85 117.15L49.34 116.66L49.84 116.16L50.33 115.67L50.83 115.17L51.33 114.68L51.82 114.18L52.32 113.68L52.81 113.19L53.31 112.69L53.8 112.2L54.3 111.7L54.8 111.2L55.29 110.71L55.79 110.21L56.28 109.72L56.78 109.22L57.28 108.73L57.77 108.23L58.27 107.73L58.76 107.24L59.26 106.74L59.75 106.25L60.25 105.75L60.75 105.25L61.24 104.76L61.74 104.26L62.23 103.77L62.73 103.27L63.22 102.78L63.72 102.28L64.22 101.78L64.71 101.29L65.21 100.79L65.7 100.3L66.2 99.8L66.7 99.3L67.19 98.81L67.69 98.31L68.18 97.82L68.68 97.32L69.18 96.82L69.67 96.33L70.17 95.83L70.66 95.34L71.16 94.84L71.65 94.35L72.15 93.85L72.65 93.35L73.14 92.86L73.64 92.36L74.13 91.87L74.63 91.37L75.13 90.88L75.62 90.38L76.12 89.88L76.61 89.39L77.11 88.89L77.6 88.4L78.1 87.9L78.6 87.4L79.09 86.91L79.59 86.41L80.08 85.92L80.58 85.42L81.08 84.93L81.57 84.43L82.07 83.93L82.56 83.44L83.06 82.94L83.55 82.45L84.05 81.95L84.55 81.45L85.04 80.96L85.54 80.46L86.03 79.97L86.53 79.47L87.03 78.97L87.52 78.48L88.02 77.98L88.51 77.49L89.01 76.99L89.5 76.5L90 76L90.5 75.5L90.99 75.01L91.49 74.51L91.98 74.02L92.48 73.52L92.98 73.03L93.47 72.53L93.97 72.03L94.46 71.54L94.96 71.04L95.45 70.55L95.95 70.05L96.45 69.55L96.94 69.06L97.44 68.56L97.93 68.07L98.43 67.57L98.93 67.07L99.42 66.58L99.92 66.08L100.41 65.59L100.91 65.09L101.4 64.6L101.9 64.1L102.4 63.6L102.89 63.11L103.39 62.61L103.88 62.12L104.38 61.62L104.88 61.13L105.37 60.63L105.87 60.13L106.36 59.64L106.86 59.14L107.35 58.65L107.85 58.15L108.35 57.65L108.84 57.16L109.34 56.66L109.83 56.17L110.33 55.67L110.82 55.18L111.32 54.68L111.82 54.18L112.31 53.69L112.81 53.19L113.3 52.7L113.8 52.2L114.3 51.7L114.79 51.21L115.29 50.71L115.78 50.22L116.28 49.72L116.78 49.22L117.27 48.73L117.77 48.23L118.26 47.74L118.76 47.24L119.25 46.75L119.75 46.25L120.25 45.75L120.74 45.26L121.24 44.76L121.73 44.27L122.23 43.77L122.73 43.28L123.22 42.78L123.72 42.28L124.21 41.79L124.71 41.29L125.2 40.8L125.7 40.3L126.2 39.8L126.69 39.31L127.19 38.81L127.68 38.32L128.18 37.82L128.68 37.32L129.17 36.83L129.67 36.33L130.16 35.84L130.66 35.34L131.15 34.85L131.65 34.35L132.15 33.85L132.64 33.36L133.14 32.86L133.63 32.37L134.13 31.87L134.63 31.38L135.12 30.88L135.62 30.38L136.11 29.89L136.61 29.39L137.1 28.9L137.6 28.4L138.1 27.9L138.59 27.41L139.09 26.91L139.58 26.42L140.08 25.92L140.57 25.43L141.07 24.93L141.57 24.43L142.06 23.94L142.56 23.44L143.05 22.95L143.55 22.45L144.05 21.95L144.54 21.46L145.04 20.96L145.53 20.47L146.03 19.97L146.53 19.47L147.02 18.98L147.52 18.48L148.01 17.99L148.51 17.49L149 17L149.5 16.5"/><path class="int-fig__borde" d="M141 93L141 25"/><text x="98.5" y="82.8" class="int-fig__nota" text-anchor="start">suma 2</text><text x="49.2" y="138.9" class="int-fig__nota" text-anchor="start">resta 1/2</text><text x="118.9" y="23.3" class="int-fig__nota" text-anchor="end">y = x − 1</text></svg></figure>
+      <p class="editorial-note" data-solo-lectura><strong>La cuenta:</strong>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">0</span></span></span>(x − 1) dx = <span class="ev"><span class="ev__dentro"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> − x</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">0</span></span></span> = <span class="fr"><span class="fr__n">9</span><span class="fr__d">2</span></span> − 3 = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>.
+        El área, partida en x = 1, es <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> + 2 = <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></span>.</p>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> bajo una recta que sale del origen, el área es
+      un triángulo, y la integral da lo mismo:
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">0</span></span></span>kx dx = <span class="ev"><span class="ev__dentro"><span class="fr"><span class="fr__n">kx<sup>2</sup></span><span class="fr__d">2</span></span></span><span class="int__lim"><span class="int__b">a</span><span class="int__a">0</span></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>ka<sup>2</sup></span>, la mitad de la base a
+      por la altura ka. En <a href="../fisica/torca-hooke.html#reglasHooke">La torca y la ley de Hooke</a>, ésa es la energía que
+      guarda un resorte. Y en <a href="../fisica/graficas-leer.html">Gráficas I</a>, el área bajo la velocidad es el
+      desplazamiento, y la de abajo del eje cuenta negativa: es lo mismo.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En física, bajo una recta que sale del origen:</p>
+        <div class="tele-formulas int-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">a</span><span class="int__a">0</span></span></span>kx dx = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>ka<sup>2</sup></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es el área de un triángulo: la energía que guarda un resorte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaInt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaInt">
+        <span class="lesson-section__kicker">Compara</span> Derivar e integrar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con la misma potencia:</p>
+      <div class="tele-formulas int-formulas-par">
+        <p><span class="tele-formulas__rotulo">Derivar</span><span><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span> x<sup>3</sup> = 3x<sup>2</sup></span></p>
+        <p><span class="tele-formulas__rotulo">Integrar</span><span><span class="int"><span class="int__signo">∫</span></span>x<sup>3</sup> dx = <span class="fr"><span class="fr__n">x<sup>4</sup></span><span class="fr__d">4</span></span> + C</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Derivar baja el exponente y multiplica; integrar lo sube y divide.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con la misma potencia, x<sup>3</sup>:
+      <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span> x<sup>3</sup> = 3x<sup>2</sup></span> y
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>3</sup> dx = <span class="fr"><span class="fr__n">x<sup>4</sup></span><span class="fr__d">4</span></span> + C</span>. Una operación deshace la otra.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Derivar contra integrar" tabindex="0" data-solo-lectura>
+      <table class="reference-table int-compara">
+        <caption class="visually-hidden">Derivar contra integrar, con la misma potencia</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Derivar</th><th scope="col">Integrar</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">El exponente</th><td>baja 1</td><td>sube 1</td></tr>
+          <tr><th scope="row">El número</th><td>el exponente multiplica</td><td>se divide entre el exponente nuevo</td></tr>
+          <tr><th scope="row">Una constante</th><td>da 0</td><td>da kx</td></tr>
+          <tr><th scope="row">La C</th><td>no lleva</td><td>+ C, en la indefinida</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoInt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoInt">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La + C va en la indefinida, no en la definida:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx = 8 + C</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx = 8</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La constante, sólo en la indefinida</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x dx = x<sup>2</sup> + C</span> lleva su C, pero
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span>2x dx = 8</span>, no 8 + C: en la definida, la C se cancela.</p></li>
+      <li><span class="worked-steps__label">Entre el exponente nuevo</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup> dx = <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + C</span>, no 2x: 2x es la derivada. Se suma 1 al exponente y
+        se divide entre el nuevo, n + 1.</p></li>
+      <li><span class="worked-steps__label">Una constante no da 0</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>5 dx = 5x + C</span>, no 0. El 0 es la derivada de 5.</p></li>
+      <li><span class="worked-steps__label">Desarrolla el producto</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x · x dx</span> no es
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> · <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">x<sup>4</sup></span><span class="fr__d">4</span></span></span>: derívalo y da x<sup>3</sup>, no x<sup>2</sup>. Primero
+        x · x = x<sup>2</sup>, y <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup> dx = <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + C</span>.</p></li>
+      <li><span class="worked-steps__label">Lo de abajo, como potencia</span><p>
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span> dx = <span class="int"><span class="int__signo">∫</span></span>x<sup>−2</sup> dx = <span class="fr"><span class="fr__n">x<sup>−1</sup></span><span class="fr__d">−1</span></span> + C = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> + C</span>.
+        El exponente nuevo es −2 + 1 = −1. Lo de abajo no se integra aparte: <span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>3</sup></span></span> + C está mal; derívalo y no regresa.</p></li>
+      <li><span class="worked-steps__label">En orden y con paréntesis</span><p>Es F(b) − F(a), y si un límite es
+        negativo, va entre paréntesis, como al evaluar en <a href="./funciones.html">Funciones</a>:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−2</span></span></span>3x<sup>2</sup> dx = <span class="ev"><span class="ev__dentro">x<sup>3</sup></span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−2</span></span></span> = 1<sup>3</sup> − (−2)<sup>3</sup> = 1 − (−8) = 9</span>. Sin el
+        paréntesis sale 1 − 8 = −7, y una función positiva no puede dar negativo.</p></li>
+      <li><span class="worked-steps__label">La integral no es el área</span><p>Si la curva pasa abajo del eje, la
+        integral resta esa parte: <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">0</span></span></span>(x − 1) dx = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>, pero el área es
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> + 2 = <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></span>. Para el área, se parte en el cruce.</p></li>
+      <li><span class="worked-steps__label">Que no se rompa</span><p>Antes de usar F(b) − F(a), la función no debe
+        romperse en [a, b]. Con <span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span> entre −1 y 1, la cuenta da
+        <span class="expresion"><span class="ev"><span class="ev__dentro">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−1</span></span></span> = −1 − 1 = −2</span>, y una función positiva no puede dar
+        negativo: <span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span> se rompe en x = 0, que está entre −1 y 1.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se divide entre el exponente nuevo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup> dx = 2x</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup> dx = <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una constante no da 0:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>5 dx = 0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>5 dx = 5x + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un producto se desarrolla antes de integrar:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>x · x dx = <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> · <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup> dx = <span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero como potencia: el exponente nuevo es −1.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span> dx = <span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>3</sup></span></span> + C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>x<sup>−2</sup> dx = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">F(b) − F(a), con paréntesis si el límite es negativo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="ev"><span class="ev__dentro">x<sup>3</sup></span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−2</span></span></span> = 1 − 8 = −7</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="ev"><span class="ev__dentro">x<sup>3</sup></span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−2</span></span></span> = 1 − (−8) = 9</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si la curva cruza el eje, la integral no es el área:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">Área = <span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">3</span><span class="int__a">0</span></span></span>(x − 1) dx = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">Área = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> + 2 = <span class="fr"><span class="fr__n">5</span><span class="fr__d">2</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La función no debe romperse en [a, b]:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">1</span><span class="int__a">−1</span></span></span><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span> dx = −2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">Se rompe en x = 0: así no se puede</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosInt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosInt">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: una antiderivada, con su comprobación, y un área.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Integra y comprueba derivando:
+          <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>(5x<sup>4</sup> − 6√x + <span class="fr"><span class="fr__n">4</span><span class="fr__d">x<sup>2</sup></span></span>) dx</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x<sup>5</sup> − 4x√x − <span class="fr"><span class="fr__n">4</span><span class="fr__d">x</span></span> + C</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Como potencias</span><p>La raíz y el de abajo, como potencias:
+            <span class="expresion">5x<sup>4</sup> − 6x<sup>1/2</sup> + 4x<sup>−2</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Término a término</span><p>
+            <span class="expresion">5 · <span class="fr"><span class="fr__n">x<sup>5</sup></span><span class="fr__d">5</span></span> = x<sup>5</sup></span>;
+            <span class="expresion">−6 · <span class="fr"><span class="fr__n">x<sup>3/2</sup></span><span class="fr__d">3/2</span></span> = −6 · <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>x<sup>3/2</sup> = −4x<sup>3/2</sup></span>; y
+            <span class="expresion">4 · <span class="fr"><span class="fr__n">x<sup>−1</sup></span><span class="fr__d">−1</span></span> = −4x<sup>−1</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Como se escribe</span><p>Con x<sup>3/2</sup> = x√x y
+            <span class="expresion">x<sup>−1</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span>: <strong><span class="expresion">x<sup>5</sup> − 4x√x − <span class="fr"><span class="fr__n">4</span><span class="fr__d">x</span></span> + C</span></strong>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>(x<sup>5</sup>)' = 5x<sup>4</sup>;
+            <span class="expresion">(−4x<sup>3/2</sup>)' = −4 · <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span>x<sup>1/2</sup> = −6√x</span>; y
+            <span class="expresion">(−4x<sup>−1</sup>)' = 4x<sup>−2</sup> = <span class="fr"><span class="fr__n">4</span><span class="fr__d">x<sup>2</sup></span></span></span>. Da lo de adentro: está bien.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Calcula el área bajo <span class="expresion">y = −x<sup>2</sup> + 4x</span>
+          entre x = 1 y x = 3.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">22</span><span class="fr__d">3</span></span> ≈ 7.33</p>
+        </div>
+        <figure class="leccion-figura int-figura-ejemplo" data-solo-lectura><svg class="int-fig int-fig--ejemplo" viewBox="0 0 180 195" role="img" aria-labelledby="fig-ejemplo"><title id="fig-ejemplo">Unos ejes con la misma escala en x y en y, y la parábola y igual a menos x cuadrada más 4x, que sale del origen, sube hasta su vértice en (2, 4) y baja hasta (4, 0). Está sombreada el área entre la curva y el eje x, de x igual a 1 a x igual a 3: arriba va la curva, abajo el eje, y a los lados las rectas x igual a 1 y x igual a 3, donde la curva vale 3.</title><path class="int-fig__rejilla" d="M37 173V8M67 173V8M97 173V8M127 173V8M157 173V8M22 158H172M22 128H172M22 98H172M22 68H172M22 38H172"/><rect class="int-fig__marco" x="22" y="8" width="150" height="165"/><path class="int-fig__eje" d="M22 158H172M37 173V8"/><path class="int-fig__area" d="M67 158L67 68L67.5 67.01L68 66.03L68.5 65.07L69 64.13L69.5 63.21L70 62.3L70.5 61.41L71 60.53L71.5 59.68L72 58.83L72.5 58.01L73 57.2L73.5 56.41L74 55.63L74.5 54.88L75 54.13L75.5 53.41L76 52.7L76.5 52.01L77 51.33L77.5 50.68L78 50.03L78.5 49.41L79 48.8L79.5 48.21L80 47.63L80.5 47.08L81 46.53L81.5 46.01L82 45.5L82.5 45.01L83 44.53L83.5 44.08L84 43.63L84.5 43.21L85 42.8L85.5 42.41L86 42.03L86.5 41.68L87 41.33L87.5 41.01L88 40.7L88.5 40.41L89 40.13L89.5 39.88L90 39.63L90.5 39.41L91 39.2L91.5 39.01L92 38.83L92.5 38.67L93 38.53L93.5 38.41L94 38.3L94.5 38.21L95 38.13L95.5 38.08L96 38.03L96.5 38.01L97 38L97.5 38.01L98 38.03L98.5 38.08L99 38.13L99.5 38.21L100 38.3L100.5 38.41L101 38.53L101.5 38.67L102 38.83L102.5 39.01L103 39.2L103.5 39.41L104 39.63L104.5 39.88L105 40.13L105.5 40.41L106 40.7L106.5 41.01L107 41.33L107.5 41.68L108 42.03L108.5 42.41L109 42.8L109.5 43.21L110 43.63L110.5 44.08L111 44.53L111.5 45.01L112 45.5L112.5 46.01L113 46.53L113.5 47.08L114 47.63L114.5 48.21L115 48.8L115.5 49.41L116 50.03L116.5 50.68L117 51.33L117.5 52.01L118 52.7L118.5 53.41L119 54.13L119.5 54.88L120 55.63L120.5 56.41L121 57.2L121.5 58.01L122 58.83L122.5 59.68L123 60.53L123.5 61.41L124 62.3L124.5 63.21L125 64.13L125.5 65.07L126 66.03L126.5 67.01L127 68L127 158Z"/><text x="67" y="188" class="int-fig__marca" text-anchor="middle">1</text><text x="97" y="188" class="int-fig__marca" text-anchor="middle">2</text><text x="127" y="188" class="int-fig__marca" text-anchor="middle">3</text><text x="157" y="188" class="int-fig__marca" text-anchor="middle">4</text><text x="16" y="132" class="int-fig__marca" text-anchor="end">1</text><text x="16" y="102" class="int-fig__marca" text-anchor="end">2</text><text x="16" y="72" class="int-fig__marca" text-anchor="end">3</text><text x="16" y="42" class="int-fig__marca" text-anchor="end">4</text><path class="int-fig__curva" d="M37 158L37.5 156.01L38 154.03L38.5 152.08L39 150.13L39.5 148.21L40 146.3L40.5 144.41L41 142.53L41.5 140.68L42 138.83L42.5 137.01L43 135.2L43.5 133.41L44 131.63L44.5 129.88L45 128.13L45.5 126.41L46 124.7L46.5 123.01L47 121.33L47.5 119.68L48 118.03L48.5 116.41L49 114.8L49.5 113.21L50 111.63L50.5 110.07L51 108.53L51.5 107.01L52 105.5L52.5 104.01L53 102.53L53.5 101.08L54 99.63L54.5 98.21L55 96.8L55.5 95.41L56 94.03L56.5 92.68L57 91.33L57.5 90.01L58 88.7L58.5 87.41L59 86.13L59.5 84.88L60 83.63L60.5 82.41L61 81.2L61.5 80.01L62 78.83L62.5 77.68L63 76.53L63.5 75.41L64 74.3L64.5 73.21L65 72.13L65.5 71.08L66 70.03L66.5 69.01L67 68L67.5 67.01L68 66.03L68.5 65.07L69 64.13L69.5 63.21L70 62.3L70.5 61.41L71 60.53L71.5 59.68L72 58.83L72.5 58.01L73 57.2L73.5 56.41L74 55.63L74.5 54.88L75 54.13L75.5 53.41L76 52.7L76.5 52.01L77 51.33L77.5 50.68L78 50.03L78.5 49.41L79 48.8L79.5 48.21L80 47.63L80.5 47.08L81 46.53L81.5 46.01L82 45.5L82.5 45.01L83 44.53L83.5 44.08L84 43.63L84.5 43.21L85 42.8L85.5 42.41L86 42.03L86.5 41.68L87 41.33L87.5 41.01L88 40.7L88.5 40.41L89 40.13L89.5 39.88L90 39.63L90.5 39.41L91 39.2L91.5 39.01L92 38.83L92.5 38.67L93 38.53L93.5 38.41L94 38.3L94.5 38.21L95 38.13L95.5 38.08L96 38.03L96.5 38.01L97 38L97.5 38.01L98 38.03L98.5 38.08L99 38.13L99.5 38.21L100 38.3L100.5 38.41L101 38.53L101.5 38.67L102 38.83L102.5 39.01L103 39.2L103.5 39.41L104 39.63L104.5 39.88L105 40.13L105.5 40.41L106 40.7L106.5 41.01L107 41.33L107.5 41.68L108 42.03L108.5 42.41L109 42.8L109.5 43.21L110 43.63L110.5 44.08L111 44.53L111.5 45.01L112 45.5L112.5 46.01L113 46.53L113.5 47.08L114 47.63L114.5 48.21L115 48.8L115.5 49.41L116 50.03L116.5 50.68L117 51.33L117.5 52.01L118 52.7L118.5 53.41L119 54.13L119.5 54.88L120 55.63L120.5 56.41L121 57.2L121.5 58.01L122 58.83L122.5 59.68L123 60.53L123.5 61.41L124 62.3L124.5 63.21L125 64.13L125.5 65.07L126 66.03L126.5 67.01L127 68L127.5 69.01L128 70.03L128.5 71.07L129 72.13L129.5 73.21L130 74.3L130.5 75.41L131 76.53L131.5 77.68L132 78.83L132.5 80.01L133 81.2L133.5 82.41L134 83.63L134.5 84.88L135 86.13L135.5 87.41L136 88.7L136.5 90.01L137 91.33L137.5 92.68L138 94.03L138.5 95.41L139 96.8L139.5 98.21L140 99.63L140.5 101.08L141 102.53L141.5 104.01L142 105.5L142.5 107.01L143 108.53L143.5 110.07L144 111.63L144.5 113.21L145 114.8L145.5 116.41L146 118.03L146.5 119.68L147 121.33L147.5 123.01L148 124.7L148.5 126.41L149 128.13L149.5 129.88L150 131.63L150.5 133.41L151 135.2L151.5 137.01L152 138.83L152.5 140.68L153 142.53L153.5 144.41L154 146.3L154.5 148.21L155 150.13L155.5 152.08L156 154.03L156.5 156.01L157 158"/><path class="int-fig__borde" d="M67 158L67 68"/><path class="int-fig__borde" d="M127 158L127 68"/><text x="169" y="21.5" class="int-fig__nota" text-anchor="end">y = −x<tspan class="int-fig__sup" dy="-5">2</tspan><tspan dy="5"> + 4x</tspan></text></svg></figure>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Es positiva</span><p>En [1, 3],
+            <span class="expresion">−x<sup>2</sup> + 4x = x(4 − x)</span> es positiva: el área es la integral.</p></li>
+          <li><span class="worked-steps__label">La antiderivada</span><p>
+            <span class="expresion">F(x) = −<span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + 2x<sup>2</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Sustituye</span><p>
+            <span class="expresion"><span class="ev"><span class="ev__dentro">−<span class="fr"><span class="fr__n">x<sup>3</sup></span><span class="fr__d">3</span></span> + 2x<sup>2</sup></span><span class="int__lim"><span class="int__b">3</span><span class="int__a">1</span></span></span> = (−9 + 18) − (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> + 2)</span>
+            <span class="expresion">= 9 − <span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span> = <span class="fr"><span class="fr__n">22</span><span class="fr__d">3</span></span></span>, porque <span class="expresion">9 = <span class="fr"><span class="fr__n">27</span><span class="fr__d">3</span></span></span>:
+            una resta como las de <a href="./fracciones.html">Fracciones</a>. <strong>El área es 22/3 ≈ 7.33.</strong></p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>La curva vale 3 en x = 1, sube a 4 en x = 2 y regresa a 3
+            en x = 3. El área queda entre la de un rectángulo de base 2 y altura 3, 6, y la de uno de altura 4, 8.
+            22/3 ≈ 7.33 sí está ahí.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["int-antiderivada", "int-definida", "int-area", "int-conceptos"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>integral.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h1m2 0h3m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h7M4 5.5h1m5 0h1m3 0h2m1 0h5m1 0h1m2 0h1m2 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m2 0h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m1 0h6m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m4 0h1m2 0h2m3 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m6 0h1m2 0h1m3 0h1m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h3m1 0h2m4 0h1m3 0h1M4 12.5h1m1 0h5m2 0h2m3 0h1m3 0h8m4 0h5M5 13.5h3m10 0h4m10 0h1m2 0h1m2 0h2M4 14.5h1m2 0h1m1 0h9m3 0h1m2 0h1m1 0h6m1 0h3m2 0h3M6 15.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m4 0h3m2 0h1m2 0h1m1 0h2m3 0h1M5 16.5h3m2 0h1m1 0h4m4 0h2m4 0h9m1 0h1m1 0h3M4 17.5h2m1 0h3m2 0h1m1 0h5m1 0h2m1 0h5m1 0h1m2 0h1m2 0h1M4 18.5h1m1 0h1m1 0h3m1 0h2m2 0h1m1 0h4m2 0h2m2 0h4m3 0h3m2 0h1M4 19.5h1m3 0h1m2 0h3m1 0h2m1 0h1m1 0h3m2 0h3m4 0h5M10 20.5h2m5 0h2m1 0h1m4 0h1m1 0h1m1 0h6m1 0h1m1 0h3M5 21.5h2m2 0h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m6 0h1M6 22.5h1m3 0h3m5 0h3m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M8 23.5h2m2 0h4m2 0h2m3 0h3m2 0h1m1 0h1m1 0h3m5 0h1M4 24.5h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M4 25.5h4m1 0h1m5 0h2m6 0h2m2 0h2m1 0h1m1 0h1m4 0h1M10 26.5h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h2M4 27.5h1m3 0h2m4 0h1m3 0h3m6 0h2m2 0h2m2 0h2m3 0h1M4 28.5h5m1 0h2m1 0h1m2 0h2m1 0h1m2 0h5m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m2 0h3m1 0h5m3 0h2m4 0h1m6 0h2m1 0h1m1 0h1M4 30.5h1m2 0h1m1 0h3m1 0h1m1 0h3m6 0h5m1 0h4m1 0h1m3 0h2M4 31.5h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h1m2 0h3m3 0h2m1 0h2m3 0h1M4 32.5h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m4 0h11m1 0h2M12 33.5h1m3 0h1m1 0h1m1 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m3 0h2m2 0h4m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h2m2 0h1m1 0h6m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h3m1 0h5m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m1 0h5m2 0h1m1 0h3m1 0h2m3 0h2m1 0h2m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h2m1 0h2m4 0h1m8 0h2m1 0h1M4 39.5h1m5 0h1m5 0h4m2 0h4m1 0h1m3 0h4m1 0h1m3 0h1M4 40.5h7m1 0h1m1 0h1m1 0h6m1 0h1m2 0h1m2 0h2m3 0h1m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaInt">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaInt">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:integral" data-modos='[
+      {"id":"antiderivada","nombre":"La antiderivada","generadores":["int-antiderivada"]},
+      {"id":"definida","nombre":"La integral definida","generadores":["int-definida"]},
+      {"id":"area","nombre":"El área","generadores":["int-area"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["int-conceptos","int-antiderivada","int-definida","int-area"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-integral.pdf?v=20261213" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/torca-hooke.html">En física: la torca y la ley de Hooke →</a>
+  </nav>
+</footer>
+</body>
+</html>

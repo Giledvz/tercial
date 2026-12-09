@@ -1,0 +1,297 @@
+/* La torca y la ley de Hooke · estilos propios de la lección: las dos escenas (la romana, y el resorte que cuelga con
+   su gráfica de F contra x), la tabla de Compara, los paréntesis de las conversiones y su letra en la tele. El molde
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. Un solo acento: lo que se mide y lo que dice la cuenta (los puntos y la recta de la gráfica, la aguja que
+   marca el estirón en la regla, «equilibrio» y la energía). El costal es de yute (crema); la barra, el pilón, las
+   pesas, el resorte y el soporte, de metal (gris); el triángulo, en el gris translúcido de Gravitación universal. */
+
+.escena-th {
+  --th-metal: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  --th-metal-oscuro: var(--color-text-secondary);
+  --th-metal-claro: color-mix(in srgb, var(--color-text-secondary) 26%, var(--color-bg-page));
+  --th-yute: var(--crema-500);
+  --th-yute-orilla: var(--crema-800);
+  --th-yute-amarre: var(--crema-900);
+  --th-area: color-mix(in srgb, var(--color-text-meta) 22%, transparent);
+  --th-gris: var(--color-text-meta);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- La romana: la viga, la guarda, la barra con su armadura, el costal y el pilón ---------- */
+.th-viga { fill: var(--th-metal-claro); stroke: none; }
+
+.th-varilla {
+  fill: none;
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+}
+
+/* La guarda: el estribo que cuelga de la viga y no deja que la barra se incline más de 8°. */
+.th-guarda {
+  fill: none;
+  stroke: var(--th-metal);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+/* La barra mide 6 de grueso y sus puntas son redondas: la escena cuenta con eso para que el pilón y los anillos
+   queden sobre ella y la barra se recargue en la guarda sin atravesarla. */
+.th-barra {
+  fill: none;
+  stroke: var(--th-metal);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.th-marca {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-linecap: butt;
+}
+
+.th-anillo {
+  fill: none;
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 1.6;
+}
+
+.th-placa {
+  fill: var(--th-metal-claro);
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 1.2;
+}
+
+.th-perno { fill: var(--th-metal-oscuro); stroke: none; }
+
+.th-cordon {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-linecap: butt;
+}
+
+.th-saco {
+  fill: var(--th-yute);
+  stroke: var(--th-yute-orilla);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.th-amarre {
+  fill: none;
+  stroke: var(--th-yute-amarre);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.th-gancho {
+  fill: none;
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.th-pilon { fill: var(--th-metal-oscuro); stroke: none; }
+
+/* ---------- El resorte: el soporte, la regla, el resorte, sus pesas y la gráfica ---------- */
+.th-piso {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+}
+
+.th-soporte {
+  fill: var(--th-metal-claro);
+  stroke: var(--th-metal);
+  stroke-width: 1;
+}
+
+.th-regla {
+  fill: var(--color-bg-raised);
+  stroke: var(--th-gris);
+  stroke-width: 1;
+}
+
+.th-regla__marca {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: .8;
+  stroke-linecap: butt;
+}
+
+.th-resorte {
+  fill: none;
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La aguja va de la punta del resorte a la regla: marca lo que se estiró. */
+.th-aguja {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-linecap: butt;
+}
+
+.th-metal {
+  fill: var(--th-metal);
+  stroke: var(--th-metal-oscuro);
+  stroke-width: 1;
+}
+
+.th-eje {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-linecap: butt;
+}
+
+.th-recta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.th-punto { fill: var(--color-accent); stroke: none; }
+
+.th-area { fill: var(--th-area); stroke: none; }
+
+/* ---------- Los letreros: en la letra del texto ---------- */
+.th-rotulo {
+  fill: var(--th-gris);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.th-valor {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: 12.5px;
+  font-weight: var(--font-weight-medium);
+  stroke: none;
+}
+
+.th-valor--fuerte {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* El subíndice de E_pe. */
+.th-sub { font-size: .72em; }
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .th-rotulo,
+  .th-valor { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-th[data-quieta] * { transition: none !important; }
+
+/* ---------- Centímetros y gramos con paréntesis, igual que en Conversiones y Trabajo mecánico ----------
+   La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción. También en los
+   pasos de la práctica, que escribe ejercicios-torca-hooke.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+/* ---------- La tabla de Compara ---------- */
+/* Tres columnas cortas: caben en un celular sin desplazarse. */
+.reference-table.th-tabla { min-width: 0; }
+
+/* Una fila se llama «Qué es d»: en mayúsculas, la d de distancia se volvería otra letra. */
+.th-tabla tbody th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.th-bloque { margin-top: var(--space-7); }
+.th-paso { margin-top: var(--space-5); }
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"), y su
+   frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
+html[data-proyeccion] .es-proyectada .escena-th {
+  width: 100%;
+  height: auto;
+}
+
+/* En la tele, los letreros de las escenas, la frase que las acompaña, la tabla, los planteos de los ejemplos y las
+   preguntas del reto van con la letra de las cuentas: cifras sin adornos y τ de verdad. Las escenas no miden sus
+   textos: sólo cambia la letra. */
+html[data-proyeccion] .es-proyectada .th-rotulo,
+html[data-proyeccion] .es-proyectada .th-valor,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .th-tabla,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* La tabla de Compara: que se lea de lejos, como la de las radiaciones en El átomo. Los rótulos de las filas se
+   quedan del tamaño de los demás rótulos. */
+html[data-proyeccion] .es-proyectada .th-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .th-tabla td { font-size: calc(var(--u) * 2.4); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las que comparan (rótulo · antes → después),
+   en cuatro. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 30/0.2, no apilada a media frase. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
+   salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}
