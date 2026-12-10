@@ -7,7 +7,7 @@
  * Electricidad y magnetismo», de «Corriente eléctrica» al final: V = IR, con V en volts, I en amperes y
  * R en ohms; P = VI, en watts; los cuatro factores de la resistencia; los polos, las líneas de campo,
  * Oersted, el electroimán, Faraday y Gauss magnética. El motor y el generador van bien dichos (la hoja
- * los tiene al revés).
+ * los tenía al revés; se corrigió el 2026-12-10).
  *
  *   corriente-ohm         V = IR, I = V/R y R = V/I.
  *                         1 · V, I o R, con amperes y ohms
