@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Las fracciones algebraicas · Matemáticas · Tercial</title>
+<meta name="description" content="Las fracciones algebraicas: simplificar factorizando y cancelando factores, los valores que se excluyen, multiplicar y dividir, y sumar y restar con el denominador común, como con las fracciones de números. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-fracciones-algebraicas">
+<meta name="tercial:resource-title" content="Las fracciones algebraicas">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="fracciones-algebraicas">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./fracciones-algebraicas.css?v=20261215">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fracciones-algebraicas.js?v=20261215"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-fracciones-algebraicas.js?v=20261215"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 27 · Matemáticas</p>
+    <h1 class="hero__title">Las fracciones <em>algebraicas</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una fracción algebraica es un polinomio entre otro, y se trabaja como
+      las fracciones de números, con un paso de más al principio: factorizar. Aquí ves cómo simplificarlas, cómo
+      multiplicarlas y dividirlas, y cómo sumarlas y restarlas.</span><span data-solo-proyeccion>Simplificar,
+      multiplicar y dividir, y sumar y restar fracciones algebraicas.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 27</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/circuitos-resistencias.html">En física: los circuitos de resistencias</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFa" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFa">
+        <span class="lesson-section__kicker">Idea central</span> Primero, factoriza
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Como con las de números, pero antes se factoriza.</p>
+      <div class="tele-formulas fa-formulas-una">
+        <p><span><span class="fr"><span class="fr__n">x<sup>2</sup> − 25</span><span class="fr__d">x<sup>2</sup> − 5x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">(x + 5)(x − 5)</span><span class="fr__d">x(x − 5)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x</span></span></span></p>
+        <p><span>x&nbsp;≠&nbsp;0 y x&nbsp;≠&nbsp;5</span></p>
+      </div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un polinomio entre <em>otro</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Una <strong>fracción algebraica</strong> es un polinomio entre otro, como <span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x</span></span> o
+          <span class="fa-junto"><span class="fr"><span class="fr__n">x<sup>2</sup> − 25</span><span class="fr__d">x<sup>2</sup> − 5x</span></span>.</span> Los polinomios son los de <a href="./expresiones-algebraicas.html">Expresiones
+          algebraicas</a>: sumas de términos con x. Se trabajan igual que las fracciones de números de
+          <a href="./fracciones.html">Fracciones</a>, con un paso de más al principio: <strong>factorizar</strong>, como
+          en <a href="./factorizacion.html">Factorización</a>.</p>
+        <p>Con números, <span class="fr"><span class="fr__n">12</span><span class="fr__d">18</span></span> se simplifica porque <span class="expresion">12&nbsp;=&nbsp;2 · 6</span> y
+          <span class="expresion">18&nbsp;=&nbsp;3 · 6</span>: el 6 está arriba y abajo, y queda <span class="fa-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>.</span> Con polinomios es
+          igual: <span class="expresion">x<sup>2</sup> − 25&nbsp;=&nbsp;(x + 5)(x − 5)</span> y
+          <span class="expresion">x<sup>2</sup> − 5x&nbsp;=&nbsp;x(x − 5)</span>. El factor x − 5 está arriba y abajo, y queda
+          <span class="fa-junto"><span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x</span></span>.</span></p>
+        <p>Factorizado, todo se ve: qué se cancela, cuál es el denominador común y qué valores de x no se valen. Aquí, x
+          no puede valer 0 ni 5, porque el denominador valdría 0.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena fa-observa" aria-labelledby="observaFa" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaFa">
+        <span class="lesson-section__kicker">Observa</span> Se cancelan factores y queda un hoyo
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La fracción <span class="fa-junto"><span class="fr"><span class="fr__n">x<sup>2</sup> + 2x − 3</span><span class="fr__d">x<sup>2</sup> − 1</span></span>,</span> pieza por pieza: se
+      factoriza arriba y abajo, se va el factor que se repite y, al final, se prueba con un número qué pasa si se tachan
+      términos.</p>
+    <figure class="leccion-figura fa-escena-figura">
+      <svg class="escena-mate fa-escena" data-escena-fa="factores" viewBox="0 0 640 300" role="img" aria-labelledby="faFactoresTitulo">
+        <title id="faFactoresTitulo">La fracción x² + 2x − 3 entre x² − 1. Arriba se factoriza en (x + 3)(x − 1), y abajo,
+          en (x + 1)(x − 1). Los dos x − 1 se marcan y se van, y queda x + 3 entre x + 1, con x distinto de −1 y de 1.
+          Luego se tachan las x de x + 3 y de x + 1, y daría 3; pero con x&nbsp;=&nbsp;2 sale 5 tercios, no 3, y el igual se vuelve
+          distinto.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Se cancelan factores, nunca términos.</strong><span data-solo-lectura> Arriba,
+        <span class="expresion">x<sup>2</sup> + 2x − 3&nbsp;=&nbsp;(x + 3)(x − 1)</span>; abajo,
+        <span class="expresion">x<sup>2</sup> − 1&nbsp;=&nbsp;(x + 1)(x − 1)</span>. El factor x − 1 multiplica a todo lo de arriba y a
+        todo lo de abajo: se va, y queda <span class="fa-junto"><span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x + 1</span></span>.</span> Las x de x + 3 y de x + 1 no se tachan: son términos, se
+        suman. Con <span class="expresion">x&nbsp;=&nbsp;2</span>, la fracción vale
+        <span class="expresion"><span class="fr"><span class="fr__n">2 + 3</span><span class="fr__d">2 + 1</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span></span>, no 3.</span><span data-solo-proyeccion> Con
+        x&nbsp;=&nbsp;2 vale 5/3, no 3.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="factores">Repetir la animación</button>
+    </div>
+
+    <div class="fa-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, las gráficas de las dos, con la misma escala en los dos ejes:
+        <span class="expresion">f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> + 2x − 3</span><span class="fr__d">x<sup>2</sup> − 1</span></span></span> y
+        <span class="expresion">g(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x + 1</span></span></span>, la simplificada. Un punto recorre cada una, a la
+        par.</p>
+      <figure class="leccion-figura fa-escena-figura">
+        <svg class="escena-mate fa-escena" data-escena-fa="hoyo" viewBox="0 0 640 312" role="img" aria-labelledby="faHoyoTitulo">
+          <title id="faHoyoTitulo">Dos gráficas con la misma escala en los dos ejes. A la izquierda, f de x igual a
+            x² + 2x − 3 entre x² − 1; a la derecha, g de x igual a x + 3 entre x + 1. Son la misma curva, con una asíntota
+            punteada en x&nbsp;=&nbsp;−1, pero la de f tiene un hoyo, un círculo vacío, en el punto (1, 2). Un punto recorre cada
+            curva, a la par, y se detiene en x&nbsp;=&nbsp;0, donde las dos valen 3; en x&nbsp;=&nbsp;1, donde f no existe y g vale 2; y en
+            x&nbsp;=&nbsp;3, donde las dos valen 3 medios.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Son la misma curva, salvo en x&nbsp;=&nbsp;1.</strong><span data-solo-lectura> Ahí f vale
+          <span class="fa-junto"><span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span>:</span> no existe, y su gráfica tiene un hoyo en (1, 2), como en <a href="./limites.html">Los
+          límites</a>. Por eso x&nbsp;=&nbsp;1 se excluye, aunque el factor x − 1 ya se haya ido. Las dos tienen la asíntota
+          <span class="expresion">x&nbsp;=&nbsp;−1</span>, donde el denominador simplificado vale 0.</span><span data-solo-proyeccion>
+          Ahí f tiene un hoyo, y g vale 2.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="hoyo">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSimplificar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSimplificar">
+        <span class="lesson-section__kicker">Reglas</span> Simplificar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Factoriza arriba y abajo, y cancela los factores que se repiten.</p>
+      <div class="tele-formulas fa-formulas-par">
+        <p><span class="tele-formulas__rotulo">Factoriza</span><span><span class="fr"><span class="fr__n">2x − 6</span><span class="fr__d">x<sup>2</sup> − 9</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2(x − 3)</span><span class="fr__d">(x + 3)(x − 3)</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Cancela</span><span><span class="fr"><span class="fr__n">2</span><span class="fr__d">x + 3</span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Simplificar una fracción algebraica es lo mismo que con números: se
+      escribe arriba y abajo como producto, y se cancela lo que se repite.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Factoriza</span><p>Arriba y abajo, con los casos de
+        <a href="./factorizacion.html">Factorización</a>: factor común, diferencia de cuadrados, trinomio cuadrado
+        perfecto o trinomio. En <span class="fa-junto"><span class="fr"><span class="fr__n">2x − 6</span><span class="fr__d">x<sup>2</sup> − 9</span></span>,</span> arriba sale 2 de factor común,
+        <span class="expresion">2x − 6&nbsp;=&nbsp;2(x − 3)</span>, y abajo hay una diferencia de cuadrados,
+        <span class="expresion">x<sup>2</sup> − 9&nbsp;=&nbsp;(x + 3)(x − 3)</span>.</p></li>
+      <li><span class="worked-steps__label">Cancela factores</span><p>Un factor multiplica a todo lo de arriba o a todo
+        lo de abajo. El x − 3 está arriba y abajo: se cancela, como el 6 de <span class="fa-junto"><span class="fr"><span class="fr__n">12</span><span class="fr__d">18</span></span>,</span> y queda <span class="fa-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">x + 3</span></span>.</span> Los
+        términos, que se suman, no se cancelan: en x + 3, ni la x ni el 3 se van con nada.</p></li>
+      <li><span class="worked-steps__label">Los valores excluidos</span><p>El denominador no puede valer 0. Antes de
+        cancelar, iguala a 0 cada factor de abajo: <span class="expresion">x + 3&nbsp;=&nbsp;0</span> y
+        <span class="expresion">x − 3&nbsp;=&nbsp;0</span>. Se excluyen <span class="expresion">x&nbsp;=&nbsp;−3</span> y
+        <span class="expresion">x&nbsp;=&nbsp;3</span>, aunque el x − 3 ya se haya ido: en x&nbsp;=&nbsp;3, la fracción de antes vale
+        <span class="fa-junto"><span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span>,</span> y su gráfica tiene un hoyo, como <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">x − 3</span></span> en <a href="./limites.html">Los
+        límites</a>.</p></li>
+      <li><span class="worked-steps__label">Opuestos</span><p>x − 4 y 4 − x son opuestos:
+        <span class="expresion">4 − x&nbsp;=&nbsp;−(x − 4)</span>, así que su cociente es −1. En <span class="fa-junto"><span class="fr"><span class="fr__n">4 − x</span><span class="fr__d">x<sup>2</sup> − 16</span></span>,</span> abajo
+        <span class="expresion">x<sup>2</sup> − 16&nbsp;=&nbsp;(x + 4)(x − 4)</span>; arriba sale el menos, −(x − 4), y queda
+        <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">x + 4</span></span></span>, con <span class="expresion">x&nbsp;≠&nbsp;−4</span> y
+        <span class="expresion">x&nbsp;≠&nbsp;4</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El denominador no puede valer 0, ni antes ni después de cancelar.</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fa-junto"><span class="fr"><span class="fr__n">2x − 6</span><span class="fr__d">x<sup>2</sup> − 9</span></span>:</span> x&nbsp;≠&nbsp;−3 y x&nbsp;≠&nbsp;3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En x&nbsp;=&nbsp;3 queda un hoyo.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">x − 4 y 4 − x son opuestos: su cociente es −1.</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">4 − x</span><span class="fr__d">x<sup>2</sup> − 16</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−(x − 4)</span><span class="fr__d">(x + 4)(x − 4)</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">x + 4</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasMultiplicar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasMultiplicar">
+        <span class="lesson-section__kicker">Reglas</span> Multiplicar y dividir
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Factoriza todo; arriba por arriba, abajo por abajo, y cancela.</p>
+      <div class="tele-formulas fa-formulas-una">
+        <p><span><span class="fr"><span class="fr__n">2x</span><span class="fr__d">x + 3</span></span> · <span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">4x<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2x(x + 3)(x − 3)</span><span class="fr__d">4x<sup>2</sup>(x + 3)</span></span></span></p>
+        <p><span>= <span class="fr"><span class="fr__n">x − 3</span><span class="fr__d">2x</span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Como con los números de <a href="./fracciones.html">Fracciones</a>:
+      arriba por arriba y abajo por abajo. Conviene factorizar antes de multiplicar: así se ve qué se cancela, y no
+      hay que desarrollar productos largos.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Multiplica</span><p>En <span class="fr"><span class="fr__n">2x</span><span class="fr__d">x + 3</span></span> · <span class="fa-junto"><span class="fr"><span class="fr__n">x<sup>2</sup> − 9</span><span class="fr__d">4x<sup>2</sup></span></span>,</span> factoriza
+        <span class="expresion">x<sup>2</sup> − 9&nbsp;=&nbsp;(x + 3)(x − 3)</span>. Arriba queda 2x(x + 3)(x − 3), y abajo,
+        4x<sup>2</sup>(x + 3). Se cancela x + 3, y 2x entre 4x<sup>2</sup> deja 2x abajo, como al dividir monomios en
+        <a href="./expresiones-algebraicas.html">Expresiones algebraicas</a>. Queda
+        <strong><span class="fr"><span class="fr__n">x − 3</span><span class="fr__d">2x</span></span></strong>, con <span class="expresion">x&nbsp;≠&nbsp;−3</span> y
+        <span class="expresion">x&nbsp;≠&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">Divide</span><p>Dividir entre una fracción es multiplicar por ella
+        volteada: <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> − 1</span><span class="fr__d">3x</span></span> ÷ <span class="fr"><span class="fr__n">x + 1</span><span class="fr__d">6x<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> − 1</span><span class="fr__d">3x</span></span> · <span class="fr"><span class="fr__n">6x<sup>2</sup></span><span class="fr__d">x + 1</span></span></span>.
+        Con <span class="expresion">x<sup>2</sup> − 1&nbsp;=&nbsp;(x + 1)(x − 1)</span>, se cancela x + 1, y 6x<sup>2</sup> entre 3x deja 2x:
+        <strong>2x(x − 1)</strong>. Se excluyen <span class="expresion">x&nbsp;=&nbsp;0</span> y
+        <span class="expresion">x&nbsp;=&nbsp;−1</span>: tampoco se vale dividir entre una fracción que vale 0.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dividir es multiplicar por la segunda volteada.</p>
+        <div class="tele-formulas fa-formulas-una fa-formulas-larga">
+          <p><span><span class="fr"><span class="fr__n">x<sup>2</sup> − 1</span><span class="fr__d">3x</span></span> ÷ <span class="fr"><span class="fr__n">x + 1</span><span class="fr__d">6x<sup>2</sup></span></span></span></p>
+          <p><span>= <span class="fr"><span class="fr__n">(x + 1)(x − 1)</span><span class="fr__d">3x</span></span> · <span class="fr"><span class="fr__n">6x<sup>2</sup></span><span class="fr__d">x + 1</span></span>&nbsp;=&nbsp;2x(x − 1)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSumar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSumar">
+        <span class="lesson-section__kicker">Reglas</span> Sumar y restar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con el mismo denominador, se suman los numeradores.</p>
+      <div class="tele-formulas fa-formulas-una">
+        <p><span><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x + 2</span></span> + <span class="fr"><span class="fr__n">x</span><span class="fr__d">x + 2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2x + 4</span><span class="fr__d">x + 2</span></span></span></p>
+        <p><span>= <span class="fr"><span class="fr__n">2(x + 2)</span><span class="fr__d">x + 2</span></span>&nbsp;=&nbsp;2</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Al final, simplifica.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para sumar o restar, las fracciones necesitan el mismo denominador, como
+      en <a href="./fracciones.html">Fracciones</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El mismo denominador</span><p>Se suman o se restan los numeradores, y el
+        denominador se queda: <span class="expresion"><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x + 2</span></span> + <span class="fr"><span class="fr__n">x</span><span class="fr__d">x + 2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2x + 4</span><span class="fr__d">x + 2</span></span></span>.
+        Al final se simplifica, si se puede: <span class="expresion">2x + 4&nbsp;=&nbsp;2(x + 2)</span>, así que queda 2, con
+        <span class="expresion">x&nbsp;≠&nbsp;−2</span>.</p></li>
+      <li><span class="worked-steps__label">El denominador común</span><p>Con distinto denominador, factoriza cada uno
+        y toma cada factor con su mayor exponente, como el mínimo común múltiplo de <a href="./fracciones.html">Fracciones</a>.
+        Con <span class="expresion">x<sup>2</sup> + 2x + 1&nbsp;=&nbsp;(x + 1)<sup>2</sup></span>, un trinomio cuadrado perfecto de
+        <a href="./productos-notables.html">Productos notables</a>, y <span class="expresion">x<sup>2</sup> − 1&nbsp;=&nbsp;(x + 1)(x − 1)</span>,
+        el común es <span class="expresion">(x + 1)<sup>2</sup>(x − 1)</span>: el x + 1 va al cuadrado, y el x − 1, una
+        vez.</p></li>
+      <li><span class="worked-steps__label">Completa y suma</span><p>Cada fracción se multiplica arriba y abajo por lo
+        que le falta para llegar al común. En <span class="fr"><span class="fr__n">2</span><span class="fr__d">x</span></span> + <span class="fa-junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">x + 1</span></span>,</span> el común es x(x + 1): a la primera le falta
+        x + 1, y a la segunda, x. Queda
+        <span class="expresion"><span class="fr"><span class="fr__n">2(x + 1) + 3x</span><span class="fr__d">x(x + 1)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5x + 2</span><span class="fr__d">x(x + 1)</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Al restar</span><p>El menos alcanza a todo el numerador de la segunda:
+        ponlo entre paréntesis, y al quitarlo, cambia el signo de cada término, como en
+        <a href="./expresiones-algebraicas.html">Expresiones algebraicas</a>. Al final, simplifica.</p></li>
+      <li><span class="worked-steps__label">Fracciones dentro de fracciones</span><p>En
+        <span class="fa-junto"><span class="fr"><span class="fr__n">1 − <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span><span class="fr__d">1 − <span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span></span></span>,</span> resuelve arriba, <span class="fa-junto"><span class="fr"><span class="fr__n">x − 1</span><span class="fr__d">x</span></span>,</span> y abajo, <span class="fa-junto"><span class="fr"><span class="fr__n">x<sup>2</sup> − 1</span><span class="fr__d">x<sup>2</sup></span></span>.</span> Luego
+        divide, con la de abajo volteada:
+        <span class="expresion"><span class="fr"><span class="fr__n">x − 1</span><span class="fr__d">x</span></span> · <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">(x + 1)(x − 1)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">x + 1</span></span></span>. También sale si
+        multiplicas arriba y abajo por x<sup>2</sup>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con distinto denominador, cada factor con su mayor exponente, como el mínimo común múltiplo.</p>
+        <div class="tele-formulas fa-formulas-par">
+          <p><span class="tele-formulas__rotulo">Abajo</span><span>(x + 1)<sup>2</sup> y (x + 1)(x − 1)</span></p>
+          <p><span class="tele-formulas__rotulo">Común</span><span>(x + 1)<sup>2</sup>(x − 1)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada fracción se completa al común, y se suman los de arriba.</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">2</span><span class="fr__d">x</span></span> + <span class="fr"><span class="fr__n">3</span><span class="fr__d">x + 1</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2(x + 1) + 3x</span><span class="fr__d">x(x + 1)</span></span></span></p>
+          <p><span>= <span class="fr"><span class="fr__n">5x + 2</span><span class="fr__d">x(x + 1)</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Fracciones dentro de fracciones: resuelve arriba, resuelve abajo y divide.</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">1 − <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span><span class="fr__d">1 − <span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x − 1</span><span class="fr__d">x</span></span> · <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">(x + 1)(x − 1)</span></span></span></p>
+          <p><span>= <span class="fr"><span class="fr__n">x</span><span class="fr__d">x + 1</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> en
+      <a href="../fisica/circuitos-resistencias.html">Los circuitos de resistencias</a> se suman inversos:
+      <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">a</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">b</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">a + b</span><span class="fr__d">ab</span></span></span>. Al voltear el resultado sale
+      <span class="fa-junto"><span class="fr"><span class="fr__n">ab</span><span class="fr__d">a + b</span></span>:</span> «producto entre suma».</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sumar inversos y voltear da producto entre suma:</p>
+        <div class="tele-formulas fa-formulas-par">
+          <p><span class="tele-formulas__rotulo">Suma</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d">a</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">b</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">a + b</span><span class="fr__d">ab</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Volteada</span><span><span class="fr"><span class="fr__n">ab</span><span class="fr__d">a + b</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">En física, la vas a usar en los circuitos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaFa" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaFa">
+        <span class="lesson-section__kicker">Compara</span> Con números y con polinomios
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La misma suma, paso por paso: a la izquierda, con números, como en
+      <a href="./fracciones.html">Fracciones</a>; a la derecha, con polinomios.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Una suma de fracciones de números y una de polinomios, paso por paso" tabindex="0">
+      <table class="reference-table fa-tabla">
+        <caption class="visually-hidden">La suma de un sexto más un quinceavo, junto a la de 1 entre x² + 2x más 1 entre
+          x² − 4: se factoriza, se busca el común y se suma</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Con números</th><th scope="col">Con polinomios</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">La suma</th><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">6</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span></td><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup> + 2x</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>2</sup> − 4</span></span></td></tr>
+          <tr><th scope="row">Factoriza</th><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">2 · 3</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">3 · 5</span></span></td><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">x(x + 2)</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">(x + 2)(x − 2)</span></span></td></tr>
+          <tr><th scope="row">El común</th><td>2 · 3 · 5&nbsp;=&nbsp;30</td><td>x(x + 2)(x − 2)</td></tr>
+          <tr><th scope="row">Suma</th><td><span class="fr"><span class="fr__n">5 + 2</span><span class="fr__d">30</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7</span><span class="fr__d">30</span></span></td><td><span class="fr"><span class="fr__n">x − 2 + x</span><span class="fr__d">x(x + 2)(x − 2)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2(x − 1)</span><span class="fr__d">x(x + 2)(x − 2)</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Con números, <span class="expresion">6&nbsp;=&nbsp;2 · 3</span> y
+      <span class="expresion">15&nbsp;=&nbsp;3 · 5</span>: el común es <span class="expresion">2 · 3 · 5&nbsp;=&nbsp;30</span>, con el 3
+      una sola vez. A <span class="fr"><span class="fr__n">1</span><span class="fr__d">6</span></span> le falta el 5, y a <span class="fa-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span>,</span> el 2. Con polinomios es igual:
+      <span class="expresion">x<sup>2</sup> + 2x&nbsp;=&nbsp;x(x + 2)</span> y <span class="expresion">x<sup>2</sup> − 4&nbsp;=&nbsp;(x + 2)(x − 2)</span>, y
+      el común es x(x + 2)(x − 2), con el x + 2 una sola vez. A la primera le falta x − 2, y a la segunda, x. Al final,
+      2x − 2&nbsp;=&nbsp;2(x − 1) no comparte factores con el de abajo: ya no se simplifica, como <span class="fa-junto"><span class="fr"><span class="fr__n">7</span><span class="fr__d">30</span></span>.</span></p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>El 3 y el x + 2 van una sola vez en el común.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoFa" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFa">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Se cancelan factores, no términos:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;4</span></p>
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">x<sup>2</sup> + 16</span><span class="fr__d">x + 4</span></span>&nbsp;=&nbsp;x + 4</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">ninguna de las dos se simplifica</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Factores, no términos</span><p>Sólo se cancela lo que multiplica a todo.
+        <span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x</span></span> no es 4: la x de arriba se suma con el 4, no lo multiplica. Con
+        <span class="expresion">x&nbsp;=&nbsp;2</span>, vale <span class="expresion"><span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;3</span>, no 4. Tampoco
+        <span class="fr"><span class="fr__n">x<sup>2</sup> + 16</span><span class="fr__d">x + 4</span></span> es x + 4: x<sup>2</sup> + 16 no se factoriza, así que no hay nada que cancelar.</p></li>
+      <li><span class="worked-steps__label">No sumes los de abajo</span><p><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> no es
+        <span class="fa-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">x + 3</span></span>.</span> Con el común 3x, es
+        <span class="expresion"><span class="fr"><span class="fr__n">3</span><span class="fr__d">3x</span></span> + <span class="fr"><span class="fr__n">x</span><span class="fr__d">3x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">3x</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">El menos, a todo</span><p>En <span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 2</span></span> − <span class="fa-junto"><span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 2</span></span>,</span> el
+        menos alcanza a la x y al 3: <span class="expresion">2x + 1 − (x + 3)&nbsp;=&nbsp;2x + 1 − x − 3&nbsp;=&nbsp;x − 2</span>. Queda
+        <span class="expresion"><span class="fr"><span class="fr__n">x − 2</span><span class="fr__d">x − 2</span></span>&nbsp;=&nbsp;1</span>, con <span class="expresion">x&nbsp;≠&nbsp;2</span>. Si sólo le
+        cambias el signo a la x, sale <span class="fa-junto"><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x − 2</span></span>,</span> que está mal.</p></li>
+      <li><span class="worked-steps__label">Excluidos, antes de cancelar</span><p>Los valores excluidos se buscan en el
+        denominador de antes de cancelar. En
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> − 25</span><span class="fr__d">x<sup>2</sup> − 5x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x</span></span></span>, no basta con
+        <span class="expresion">x&nbsp;≠&nbsp;0</span>: también <span class="expresion">x&nbsp;≠&nbsp;5</span>.</p></li>
+      <li><span class="worked-steps__label">Opuestos</span><p>x − 5 y 5 − x no son iguales: difieren en el signo.
+        <span class="expresion"><span class="fr"><span class="fr__n">5 − x</span><span class="fr__d">x − 5</span></span>&nbsp;=&nbsp;−1</span>, no 1. Con <span class="expresion">x&nbsp;=&nbsp;7</span>:
+        <span class="expresion"><span class="fr"><span class="fr__n">−2</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;−1</span>.</p></li>
+      <li><span class="worked-steps__label">Se voltea la segunda</span><p>Al dividir, se voltea la segunda fracción, la
+        que divide; la primera se queda como está:
+        <span class="expresion"><span class="fr"><span class="fr__n">a</span><span class="fr__d">b</span></span> ÷ <span class="fr"><span class="fr__n">c</span><span class="fr__d">d</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">a</span><span class="fr__d">b</span></span> · <span class="fr"><span class="fr__n">d</span><span class="fr__d">c</span></span></span>. Si volteas la primera, sale
+        el resultado volteado.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">No se suman los de arriba y los de abajo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2</span><span class="fr__d">x + 3</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">3x</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El menos alcanza a los dos términos:</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 2</span></span> − <span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 2</span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x − 2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">x − 2</span><span class="fr__d">x − 2</span></span>&nbsp;=&nbsp;1</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los excluidos se cuentan antes de cancelar:</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">x<sup>2</sup> − 25</span><span class="fr__d">x<sup>2</sup> − 5x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x</span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;≠&nbsp;0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;≠&nbsp;0 y x&nbsp;≠&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">x − 5 y 5 − x difieren en el signo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">5 − x</span><span class="fr__d">x − 5</span></span>&nbsp;=&nbsp;1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">5 − x</span><span class="fr__d">x − 5</span></span>&nbsp;=&nbsp;−1</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al dividir, se voltea la segunda, no la primera:</p>
+        <div class="tele-formulas fa-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">a</span><span class="fr__d">b</span></span> ÷ <span class="fr"><span class="fr__n">c</span><span class="fr__d">d</span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">b</span><span class="fr__d">a</span></span> · <span class="fr"><span class="fr__n">c</span><span class="fr__d">d</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">a</span><span class="fr__d">b</span></span> · <span class="fr"><span class="fr__n">d</span><span class="fr__d">c</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFa" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFa">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: factoriza, cuenta los excluidos y cancela.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Multiplica y simplifica <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> − 4</span><span class="fr__d">x<sup>2</sup> + 5x + 6</span></span> · <span class="fr"><span class="fr__n">3x + 9</span><span class="fr__d">x<sup>2</sup> − 2x</span></span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span></p>
+          <p>x&nbsp;≠&nbsp;−3, −2, 0 y 2</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Factoriza</span><p>Arriba,
+            <span class="expresion">x<sup>2</sup> − 4&nbsp;=&nbsp;(x + 2)(x − 2)</span>, una diferencia de cuadrados, y
+            <span class="expresion">3x + 9&nbsp;=&nbsp;3(x + 3)</span>, factor común. Abajo,
+            <span class="expresion">x<sup>2</sup> + 5x + 6&nbsp;=&nbsp;(x + 2)(x + 3)</span>, un trinomio, y
+            <span class="expresion">x<sup>2</sup> − 2x&nbsp;=&nbsp;x(x − 2)</span>.</p></li>
+          <li><span class="worked-steps__label">Los excluidos</span><p>Antes de cancelar, cada factor de abajo se iguala a
+            0: <span class="expresion">x&nbsp;≠&nbsp;−2</span>, <span class="expresion">x&nbsp;≠&nbsp;−3</span>,
+            <span class="expresion">x&nbsp;≠&nbsp;0</span> y <span class="expresion">x&nbsp;≠&nbsp;2</span>.</p></li>
+          <li><span class="worked-steps__label">Multiplica y cancela</span><p>Arriba queda 3(x + 2)(x − 2)(x + 3), y
+            abajo, x(x + 2)(x − 2)(x + 3). Se cancelan x + 2, x − 2 y x + 3.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Queda <span class="fa-junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span>,</span> con x&nbsp;≠&nbsp;−3, −2, 0 y
+            2.</strong> Compruébalo con x&nbsp;=&nbsp;1: <span class="expresion"><span class="fr"><span class="fr__n">−3</span><span class="fr__d">12</span></span> · <span class="fr"><span class="fr__n">12</span><span class="fr__d">−1</span></span>&nbsp;=&nbsp;3</span>, y
+            <span class="expresion"><span class="fr"><span class="fr__n">3</span><span class="fr__d">1</span></span>&nbsp;=&nbsp;3</span>.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Resta y simplifica <span class="expresion"><span class="fr"><span class="fr__n">x + 5</span><span class="fr__d">x<sup>2</sup> + x − 2</span></span> − <span class="fr"><span class="fr__n">2</span><span class="fr__d">x<sup>2</sup> − x</span></span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x(x + 2)</span></span></p>
+          <p>x&nbsp;≠&nbsp;−2, 0 y 1</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Factoriza abajo</span><p>
+            <span class="expresion">x<sup>2</sup> + x − 2&nbsp;=&nbsp;(x + 2)(x − 1)</span> y
+            <span class="expresion">x<sup>2</sup> − x&nbsp;=&nbsp;x(x − 1)</span>. Se excluyen x&nbsp;=&nbsp;−2, x&nbsp;=&nbsp;1 y x&nbsp;=&nbsp;0.</p></li>
+          <li><span class="worked-steps__label">El común</span><p>Cada factor una vez, con su mayor exponente:
+            x(x + 2)(x − 1). A la primera le falta x, y a la segunda, x + 2.</p></li>
+          <li><span class="worked-steps__label">Resta</span><p>Arriba:
+            <span class="expresion">x(x + 5) − 2(x + 2)&nbsp;=&nbsp;x<sup>2</sup> + 5x − 2x − 4&nbsp;=&nbsp;x<sup>2</sup> + 3x − 4</span>. El menos alcanzó al 2x
+            y al 4.</p></li>
+          <li><span class="worked-steps__label">Simplifica</span><p>
+            <span class="expresion">x<sup>2</sup> + 3x − 4&nbsp;=&nbsp;(x + 4)(x − 1)</span>: el x − 1 se cancela con el de abajo.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Queda <span class="fa-junto"><span class="fr"><span class="fr__n">x + 4</span><span class="fr__d">x(x + 2)</span></span>,</span> con x&nbsp;≠&nbsp;−2, 0 y
+            1.</strong> Con x&nbsp;=&nbsp;2: <span class="expresion"><span class="fr"><span class="fr__n">7</span><span class="fr__d">4</span></span> − 1&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>, y
+            <span class="expresion"><span class="fr"><span class="fr__n">6</span><span class="fr__d">8</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fa-simplifica", "fa-multiplica", "fa-suma", "fa-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>fracciones-<wbr>algebraicas.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h1m1 0h2m3 0h4m1 0h2m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h4m2 0h1m1 0h1m4 0h1m1 0h5m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h3m1 0h2m1 0h2m3 0h5m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m4 0h4m6 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h4m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m4 0h4m7 0h3m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m1 0h2m4 0h1m1 0h2m2 0h1M4 12.5h1m1 0h5m2 0h1m2 0h1m2 0h1m2 0h2m2 0h5m3 0h5M7 13.5h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h6m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h3m3 0h1m1 0h3m3 0h1m2 0h1m4 0h1m2 0h7m2 0h3M4 15.5h4m3 0h2m1 0h3m1 0h1m1 0h1m4 0h2m3 0h2m1 0h1m1 0h2m3 0h1M8 16.5h3m4 0h2m3 0h2m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M5 17.5h1m1 0h2m3 0h3m5 0h2m1 0h5m4 0h1m2 0h1M5 18.5h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h4m2 0h2m2 0h1m1 0h2m1 0h5m2 0h1M4 19.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h3m2 0h1m1 0h1m2 0h2M10 20.5h3m2 0h4m1 0h1m3 0h1m1 0h6m1 0h2m1 0h1m1 0h3M4 21.5h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m2 0h4m1 0h1m1 0h2m1 0h2m5 0h1M7 22.5h1m2 0h3m4 0h1m1 0h2m4 0h2m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m2 0h1m2 0h1m7 0h1m3 0h3m1 0h1m2 0h1m2 0h2m5 0h1M4 24.5h1m2 0h4m4 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M6 25.5h4m2 0h2m1 0h2m1 0h1m4 0h2m2 0h2m1 0h1m1 0h1m4 0h1M7 26.5h6m2 0h5m2 0h1m1 0h2m2 0h2m1 0h1m2 0h4m1 0h2M13 27.5h1m1 0h2m2 0h2m4 0h4m1 0h3m2 0h2m3 0h1M6 28.5h3m1 0h2m2 0h1m4 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h3M4 29.5h4m4 0h1m1 0h1m1 0h5m2 0h1m1 0h1m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m2 0h1m2 0h1m4 0h1m1 0h1m6 0h3m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m2 0h2m3 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m7 0h2m3 0h2M4 32.5h1m1 0h2m1 0h2m1 0h6m2 0h2m4 0h11m1 0h2M12 33.5h3m5 0h2m1 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m3 0h1m4 0h3m2 0h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h2m1 0h2m1 0h6m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m2 0h4m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m12 0h4M4 39.5h1m5 0h1m5 0h2m1 0h1m2 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h2m1 0h1m3 0h3m4 0h1m2 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFa">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFa">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:fracciones-algebraicas" data-modos='[
+      {"id":"simplificar","nombre":"Simplificar","generadores":["fa-simplifica"]},
+      {"id":"multiplicar","nombre":"Multiplicar y dividir","generadores":["fa-multiplica"]},
+      {"id":"sumar","nombre":"Sumar y restar","generadores":["fa-suma"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fa-ideas","fa-simplifica","fa-multiplica","fa-suma"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-fracciones-algebraicas.pdf?v=20261215" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/circuitos-resistencias.html">En física: los circuitos de resistencias →</a>
+  </nav>
+</footer>
+</body>
+</html>

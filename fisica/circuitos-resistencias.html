@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los circuitos de resistencias · Física · Tercial</title>
+<meta name="description" content="Las resistencias en serie, en paralelo y mixtas: la resistencia equivalente, cómo se reparten la corriente y el voltaje, y la potencia, P = VI = I²R = V²/R. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-circuitos-resistencias">
+<meta name="tercial:resource-title" content="Los circuitos de resistencias">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="circuitos-resistencias">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./circuitos-resistencias.css?v=20261215">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-circuitos-resistencias.js?v=20261215"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-circuitos-resistencias.js?v=20261215"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 27 · Física</p>
+    <h1 class="hero__title">Los circuitos de <em>resistencias</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En una serie de luces de Navidad de las viejas, si un foco se funde, se
+      apagan todos; en tu casa, si apagas la licuadora, el refrigerador sigue. Es la diferencia entre conectar en serie y en
+      paralelo. Aquí ves las resistencias en serie, en paralelo y mixtas, la resistencia equivalente, cómo se reparten la
+      corriente y el voltaje, y la potencia.</span><span data-solo-proyeccion>Las resistencias en serie, en paralelo y
+      mixtas; la equivalente, la corriente, el voltaje y la potencia.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 6 del temario: electromagnetismo</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/fracciones-algebraicas.html">En matemáticas: las fracciones algebraicas</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCircuitos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCircuitos">
+        <span class="lesson-section__kicker">Idea central</span> Dos maneras de conectar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En una casa, los aparatos van en paralelo: cada uno recibe todo el voltaje del enchufe.</p>
+      <p class="tele-idea__apoyo">Si apagas uno, los demás siguen.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Dos maneras de <em>conectar</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./corriente-magnetismo.html#reglasOhm">Corriente y magnetismo</a> viste la ley de Ohm,
+          <span class="expresion">V = IR</span>, con una sola resistencia. Casi ningún circuito tiene una sola: una serie de
+          luces tiene decenas de focos, y en tu casa hay muchos aparatos conectados a la vez. Hay dos maneras de
+          conectarlos.</p>
+        <p><strong>En serie</strong>, uno tras otro, en un solo camino: la corriente pasa por todos. Si uno se abre, como un
+          foco que se funde, el camino se corta y se apagan todos. <strong>En paralelo</strong>, cada uno en su propio
+          camino, entre los mismos dos puntos. Así van los aparatos de una casa: cada uno recibe todo el voltaje del enchufe,
+          y si apagas uno, los demás siguen.</p>
+        <p>Un arreglo de resistencias se puede cambiar por una sola que hace lo mismo: la <strong>resistencia
+          equivalente</strong>, R<sub>e</sub>. Aquí ves cómo se calcula, cómo se reparten la corriente y el voltaje en cada
+          caso, los arreglos mixtos y la potencia de cada resistencia.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En serie, la corriente pasa por todos, uno tras otro.</p>
+        <p class="tele-idea__apoyo">Si uno se abre, se apagan todos.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un arreglo de resistencias se cambia por una sola: la equivalente, R<sub>e</sub>.</p>
+        <p class="tele-idea__apoyo">Hace lo mismo que todas juntas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaCircuitos" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCircuitos">
+        <span class="lesson-section__kicker">Observa</span> En serie y en paralelo
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La misma batería de coche, de 12&nbsp;V, con las mismas dos resistencias,
+      <span class="expresion">R<sub>1</sub> = 2&nbsp;Ω</span> y <span class="expresion">R<sub>2</sub> = 6&nbsp;Ω</span>: a la
+      izquierda, en serie; a la derecha, en paralelo. Los puntos son electrones, como en Corriente y magnetismo: van del&nbsp;−
+      al&nbsp;+, por fuera de la batería, y corren más rápido donde hay más corriente. Junto a cada resistencia, su voltaje y su
+      corriente; junto a la batería, la corriente total. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-cr" data-escena-fisica="serie-paralelo" viewBox="0 0 480 300" role="img" aria-labelledby="serieParaleloTitulo">
+        <title id="serieParaleloTitulo">Dos circuitos lado a lado, con la misma batería de 12 V y las mismas resistencias de
+          2 Ω y 6 Ω. A la izquierda, en serie: la de 2 Ω arriba y la de 6 Ω a la derecha, en un solo camino. Unos puntos,
+          los electrones, salen del − de la batería, dan la vuelta y regresan al +, todos igual de lentos: pasan 1.5 A por
+          todo el circuito; la de 2 Ω toma 3 V, y la de 6 Ω, 9 V. A la derecha, en paralelo: cada resistencia en su rama,
+          entre los mismos dos nodos. De la batería salen 8 A, rápido; en el nodo de abajo se reparten, 6 A por la rama de
+          2 Ω y 2 A, más despacio, por la de 6 Ω, y en el nodo de arriba se vuelven a juntar. Las dos tienen los 12 V.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>En serie, la misma corriente pasa por las dos; en paralelo, cada una tiene todo el voltaje.</strong><span
+        data-solo-lectura> En serie hay un solo camino: los 1.5&nbsp;A pasan por las dos, y los 12&nbsp;V se reparten, 3&nbsp;V en la de
+        2&nbsp;Ω y 9&nbsp;V en la de 6&nbsp;Ω; la mayor toma más. En paralelo, las dos tienen los 12&nbsp;V, y la corriente se reparte: 6&nbsp;A por
+        la de 2&nbsp;Ω y 2&nbsp;A por la de 6&nbsp;Ω; la menor lleva más. De la batería salen 8&nbsp;A, y en cada nodo la corriente que entra
+        es la que sale: ningún electrón aparece ni desaparece.</span><span data-solo-proyeccion> En serie se reparte el
+        voltaje; en paralelo, la corriente.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="cr-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Ahora cada circuito lleva un interruptor en el cable de abajo: en serie, en
+        el único camino; en paralelo, en la rama de la resistencia de 6&nbsp;Ω. A los 5&nbsp;s se abren los dos.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-cr" data-escena-fisica="interruptor" viewBox="0 0 480 300" role="img" aria-labelledby="interruptorTitulo">
+          <title id="interruptorTitulo">Los mismos dos circuitos, cada uno con un interruptor cerrado en el cable de abajo:
+            en serie, en el único camino; en paralelo, en la rama de la resistencia de 6 Ω. Primero corren los electrones:
+            1.5 A en serie; en paralelo, 6 A por la rama de 2 Ω, 2 A por la de 6 Ω y 8 A en total. Luego se abren los dos
+            interruptores. En serie, todos los electrones se detienen: 0 A. En paralelo, sólo se detienen los de la rama de
+            6 Ω, con 0 A; la rama de 2 Ω sigue igual, con 6 A, y de la batería salen 6 A.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>En serie, si el camino se abre, se detiene todo; en paralelo, la otra rama sigue igual.</strong><span
+          data-solo-lectura> En serie hay un solo camino: al abrir el interruptor, la corriente se corta en todo el
+          circuito, de 1.5&nbsp;A a 0&nbsp;A. En paralelo, la rama de 2&nbsp;Ω sigue con sus 6&nbsp;A, como si nada, porque tiene los mismos
+          12&nbsp;V; sólo se detiene la rama abierta, y de la batería salen 6&nbsp;A en vez de 8&nbsp;A. Por eso los aparatos de una casa
+          van en paralelo.</span><span data-solo-proyeccion> De la batería salen 6&nbsp;A en vez de 8&nbsp;A.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSerie" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSerie">
+        <span class="lesson-section__kicker">Reglas</span> En serie: un solo camino
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En serie hay un solo camino: la misma corriente pasa por todas.</p>
+      <p class="tele-idea__apoyo">No se gasta en el camino.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro"><strong>En serie</strong>, las resistencias van una tras otra, en un solo camino. La corriente
+        no se gasta en el camino: es la misma en todas, I. Lo que se reparte es el voltaje: cada resistencia toma una parte,
+        y las partes suman el de la fuente, <span class="expresion">V = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></span>.
+        Las resistencias también se suman: la equivalente es
+        <span class="expresion">R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span>. Más resistencias en
+        serie, más resistencia y menos corriente.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La equivalente primero</span><p>Con la equivalente, la ley de Ohm da la
+          corriente de una vez: <span class="expresion">I = <span class="fr"><span class="fr__n">V</span><span class="fr__d">R<sub>e</sub></span></span></span>. Luego, el voltaje de cada una,
+          con su propia resistencia: <span class="expresion">V<sub>1</sub> = IR<sub>1</sub></span>.</p></li>
+        <li><span class="worked-steps__label">La mayor, más voltaje</span><p>Cada una toma un voltaje directamente
+          proporcional a su resistencia, como en
+          <a href="./vectores-proporcionalidad.html#ideaProporcion">Vectores y proporcionalidad</a>: la mayor toma el mayor
+          voltaje. En la escena, la de 6&nbsp;Ω toma 9&nbsp;V, el triple que la de 2&nbsp;Ω.</p></li>
+        <li><span class="worked-steps__label">Para despejar</span><p>Si conoces el voltaje de la fuente y la corriente,
+          <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">V</span><span class="fr__d">I</span></span></span>, y la que falta es lo que sobra:
+          <span class="expresion">R<sub>2</sub> = R<sub>e</sub> − R<sub>1</sub></span>, como en
+          <a href="./despejes.html#reglasDeshacer">Despejes</a>.</p></li>
+      </ol>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los voltajes se suman, y las resistencias también.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Voltaje</span><span>V = V<sub>1</sub> + V<sub>2</sub> + V<sub>3</sub></span></p>
+          <p><span class="tele-formulas__rotulo">Equivalente</span><span>R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La mayor resistencia toma el mayor voltaje.</p>
+        <p class="tele-idea__apoyo">Más resistencias en serie: más resistencia y menos corriente.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Una fuente de 9&nbsp;V con 10&nbsp;Ω, 20&nbsp;Ω y 30&nbsp;Ω en
+        serie: <span class="expresion">R<sub>e</sub> = 10 + 20 + 30 = 60&nbsp;Ω</span> e
+        <span class="expresion">I = <span class="fr"><span class="fr__n">9</span><span class="fr__d">60</span></span> = 0.15&nbsp;A</span>, la misma en las tres. Cada una toma
+        <span class="expresion">V<sub>1</sub> = 0.15 × 10 = 1.5&nbsp;V</span>,
+        <span class="expresion">V<sub>2</sub> = 0.15 × 20 = 3&nbsp;V</span> y
+        <span class="expresion">V<sub>3</sub> = 0.15 × 30 = 4.5&nbsp;V</span>. Comprueba:
+        <span class="expresion">1.5 + 3 + 4.5 = 9&nbsp;V</span>, el voltaje de la fuente.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una fuente de 9&nbsp;V con 10&nbsp;Ω, 20&nbsp;Ω y 30&nbsp;Ω en serie.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Todo el circuito</p>
+            <p>R<sub>e</sub> = 10 + 20 + 30 = 60&nbsp;Ω</p>
+            <p>I = <span class="fr"><span class="fr__n">9</span><span class="fr__d">60</span></span> = 0.15&nbsp;A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Suman los 9&nbsp;V de la fuente.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Cada una</p>
+            <p>V<sub>1</sub> = 0.15 × 10 = 1.5&nbsp;V</p>
+            <p>V<sub>2</sub> = 0.15 × 20 = 3&nbsp;V</p>
+            <p>V<sub>3</sub> = 0.15 × 30 = 4.5&nbsp;V</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasParalelo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasParalelo">
+        <span class="lesson-section__kicker">Reglas</span> En paralelo: cada una en su camino
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En paralelo, cada una tiene su propio camino: todas tienen el mismo voltaje.</p>
+      <p class="tele-idea__apoyo">Van entre los mismos dos puntos.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro"><strong>En paralelo</strong>, cada resistencia tiene su propio camino, o rama, entre los
+        mismos dos puntos: todas tienen el mismo voltaje, el de la fuente. La corriente que sale de la fuente se reparte en
+        las ramas y se vuelve a juntar: <span class="expresion">I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></span>. En
+        cada <strong>nodo</strong>, donde los cables se separan o se juntan, la corriente que entra es la que sale. Por la
+        menor resistencia pasa la mayor corriente.</p>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las corrientes se suman.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Corriente</span><span>I = I<sub>1</sub> + I<sub>2</sub> + I<sub>3</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Por la menor pasa la mayor corriente.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La equivalente.</strong> Cada camino nuevo deja pasar más
+        corriente, así que en paralelo la resistencia baja: se suman los inversos,
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>2</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>3</sub></span></span></span>,
+        y al final se voltea. La equivalente siempre es menor que la menor: más aparatos en paralelo, más corriente en total.
+        Por eso una pastilla corta la corriente si conectas demasiados, como ves abajo, con la potencia.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Se suman los inversos, y al final se voltea.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Equivalente</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>2</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>3</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es menor que la menor.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con dos, producto entre suma.</strong> Con dos resistencias hay un
+        atajo: <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">R<sub>1</sub>R<sub>2</sub></span><span class="fr__d">R<sub>1</sub> + R<sub>2</sub></span></span></span>,
+        el producto entre la suma. Sale de sumar las dos fracciones y voltear el resultado, como se suman las fracciones en
+        <a href="../matematicas/fracciones-algebraicas.html">Las fracciones algebraicas</a>. Sólo sirve con dos.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con dos hay un atajo: producto entre suma.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Con dos</span><span>R<sub>e</sub> = <span class="fr"><span class="fr__n">R<sub>1</sub>R<sub>2</sub></span><span class="fr__d">R<sub>1</sub> + R<sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sale de sumar fracciones algebraicas.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Una batería de 12&nbsp;V con 20&nbsp;Ω y 30&nbsp;Ω en
+        paralelo. Las dos tienen los 12&nbsp;V: <span class="expresion">I<sub>1</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">20</span></span> = 0.6&nbsp;A</span> e
+        <span class="expresion">I<sub>2</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">30</span></span> = 0.4&nbsp;A</span>, y de la batería salen
+        <span class="expresion">I = 0.6 + 0.4 = 1&nbsp;A</span>. Con producto entre suma,
+        <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">20 × 30</span><span class="fr__d">20 + 30</span></span> = <span class="fr"><span class="fr__n">600</span><span class="fr__d">50</span></span> = 12&nbsp;Ω</span>, menor que 20&nbsp;Ω.
+        Comprueba: <span class="expresion">I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">12</span></span> = 1&nbsp;A</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una batería de 12&nbsp;V con 20&nbsp;Ω y 30&nbsp;Ω en paralelo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Las ramas</p>
+            <p>I<sub>1</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">20</span></span> = 0.6&nbsp;A</p>
+            <p>I<sub>2</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">30</span></span> = 0.4&nbsp;A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De la batería sale la suma.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La total</p>
+            <p>I = 0.6 + 0.4 = 1&nbsp;A</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La equivalente</p>
+            <p>R<sub>e</sub> = <span class="fr"><span class="fr__n">20 × 30</span><span class="fr__d">20 + 30</span></span></p>
+            <p>R<sub>e</sub> = <span class="fr"><span class="fr__n">600</span><span class="fr__d">50</span></span></p>
+            <p>R<sub>e</sub> = 12&nbsp;Ω</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con tres.</strong> Producto entre suma ya no sirve: se suman los
+        inversos con un común denominador, como en <a href="../matematicas/fracciones.html">Fracciones</a>, y al final se
+        voltea. Con 10&nbsp;Ω, 15&nbsp;Ω y 30&nbsp;Ω,
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span></span>. Con 30 de común
+        denominador, <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">30</span></span> + <span class="fr"><span class="fr__n">2</span><span class="fr__d">30</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">30</span></span></span>,
+        así que <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">30</span><span class="fr__d">6</span></span> = 5&nbsp;Ω</span>, menor que la menor, 10&nbsp;Ω.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con tres, se suman los inversos.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Tres en paralelo</p>
+            <p><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">10</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">15</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">30</span></span></p>
+            <p><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">30</span></span></p>
+            <p>R<sub>e</sub> = <span class="fr"><span class="fr__n">30</span><span class="fr__d">6</span></span> = 5&nbsp;Ω</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Iguales.</strong> Con <em>n</em> resistencias iguales, de R cada
+        una, <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">R</span><span class="fr__d">n</span></span></span>: dos de 10&nbsp;Ω dan 5&nbsp;Ω; tres de 30&nbsp;Ω, 10&nbsp;Ω, y cuatro de
+        100&nbsp;Ω, 25&nbsp;Ω.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con n iguales, de R cada una:</p>
+        <div class="tele-formulas cr-formulas-una">
+          <p><span>R<sub>e</sub> = <span class="fr"><span class="fr__n">R</span><span class="fr__d">n</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Dos de 10&nbsp;Ω dan 5&nbsp;Ω; tres de 30&nbsp;Ω, 10&nbsp;Ω.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Para medir.</strong> El <strong>amperímetro</strong> mide la
+        corriente: se conecta en serie, para que la corriente pase por él. El <strong>voltímetro</strong> mide el voltaje
+        entre dos puntos: se conecta en paralelo, entre esos dos puntos.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada medidor se conecta según lo que mide.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Amperímetro</span><span>en serie</span></p>
+          <p><span class="tele-formulas__rotulo">Voltímetro</span><span>en paralelo</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La corriente pasa por el amperímetro; el voltímetro va entre los dos puntos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasMixtos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasMixtos">
+        <span class="lesson-section__kicker">Reglas</span> Los mixtos y la potencia
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un arreglo mixto se reduce por pedazos, hasta una sola resistencia.</p>
+      <p class="tele-idea__apoyo">Primero lo que está en paralelo; luego, lo que queda en serie.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Muchos circuitos mezclan las dos maneras: son <strong>arreglos mixtos</strong>. Se reducen por
+        pedazos: primero lo que está en paralelo, que se cambia por su equivalente; luego, lo que queda en serie, hasta que
+        queda una sola resistencia, la equivalente de todo. Con ella sale la corriente total. Después se regresa, para sacar
+        el voltaje y la corriente de cada una.</p>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Una batería de 12&nbsp;V con
+        <span class="expresion">R<sub>1</sub> = 3&nbsp;Ω</span>, en serie con un par en paralelo:
+        <span class="expresion">R<sub>2</sub> = 4&nbsp;Ω</span> y <span class="expresion">R<sub>3</sub> = 12&nbsp;Ω</span>. Al par lo
+        llamamos R<sub>p</sub>: <span class="expresion">R<sub>p</sub> = <span class="fr"><span class="fr__n">4 × 12</span><span class="fr__d">4 + 12</span></span> = <span class="fr"><span class="fr__n">48</span><span class="fr__d">16</span></span> = 3&nbsp;Ω</span>.
+        Queda en serie con R<sub>1</sub>: <span class="expresion">R<sub>e</sub> = 3 + 3 = 6&nbsp;Ω</span>, y de la batería salen
+        <span class="expresion">I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">6</span></span> = 2&nbsp;A</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una batería de 12&nbsp;V con R<sub>1</sub> = 3&nbsp;Ω, en serie con un par en paralelo:
+          R<sub>2</sub> = 4&nbsp;Ω y R<sub>3</sub> = 12&nbsp;Ω.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero el par; luego, en serie.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El par</p>
+            <p>R<sub>p</sub> = <span class="fr"><span class="fr__n">4 × 12</span><span class="fr__d">4 + 12</span></span> = 3&nbsp;Ω</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Todo</p>
+            <p>R<sub>e</sub> = 3 + 3 = 6&nbsp;Ω</p>
+            <p>I = <span class="fr"><span class="fr__n">12</span><span class="fr__d">6</span></span> = 2&nbsp;A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>De regreso.</strong> Los 2&nbsp;A pasan por R<sub>1</sub>, que toma
+        <span class="expresion">V<sub>1</sub> = 2 × 3 = 6&nbsp;V</span>; al par le quedan
+        <span class="expresion">V<sub>p</sub> = 12 − 6 = 6&nbsp;V</span>, los mismos en sus dos ramas. Por R<sub>2</sub> pasan
+        <span class="expresion">I<sub>2</sub> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span> = 1.5&nbsp;A</span>, y por R<sub>3</sub>,
+        <span class="expresion">I<sub>3</sub> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">12</span></span> = 0.5&nbsp;A</span>. Comprueba:
+        <span class="expresion">1.5 + 0.5 = 2&nbsp;A</span>, la que llega al par.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">De regreso.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Voltajes</p>
+            <p>V<sub>1</sub> = 2 × 3 = 6&nbsp;V</p>
+            <p>V<sub>p</sub> = 12 − 6 = 6&nbsp;V</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Corrientes</p>
+            <p>I<sub>2</sub> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span> = 1.5&nbsp;A</p>
+            <p>I<sub>3</sub> = <span class="fr"><span class="fr__n">6</span><span class="fr__d">12</span></span> = 0.5&nbsp;A</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La potencia.</strong> En
+        <a href="./corriente-magnetismo.html#reglasPotencia">Corriente y magnetismo</a> viste
+        <span class="expresion">P = VI</span>, en watts. Con la ley de Ohm salen otras dos maneras: si cambias V por IR,
+        <span class="expresion">P = I²R</span>, y si cambias I por <span class="fr"><span class="fr__n">V</span><span class="fr__d">R</span></span>,
+        <span class="expresion">P = <span class="fr"><span class="fr__n">V²</span><span class="fr__d">R</span></span></span>. La primera conviene en serie, donde todas llevan la misma corriente,
+        y la segunda en paralelo, donde todas tienen el mismo voltaje. Una resistencia convierte esa energía en calor, como
+        una plancha o un tostador.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La potencia, de tres maneras:</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Con los dos</span><span>P = VI</span></p>
+          <p><span class="tele-formulas__rotulo">Con la corriente</span><span>P = I²R</span></p>
+          <p><span class="tele-formulas__rotulo">Con el voltaje</span><span>P = <span class="fr"><span class="fr__n">V²</span><span class="fr__d">R</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Serie: la misma I. Paralelo: la misma V.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Cuál se calienta más.</strong> En la escena, en serie, las dos
+        llevan 1.5&nbsp;A: <span class="expresion">P<sub>1</sub> = 1.5² × 2 = 2.25 × 2 = 4.5&nbsp;W</span> y
+        <span class="expresion">P<sub>2</sub> = 2.25 × 6 = 13.5&nbsp;W</span>; la mayor se calienta más. En paralelo, las dos
+        tienen 12&nbsp;V: <span class="expresion">P<sub>1</sub> = <span class="fr"><span class="fr__n">12²</span><span class="fr__d">2</span></span> = <span class="fr"><span class="fr__n">144</span><span class="fr__d">2</span></span> = 72&nbsp;W</span> y
+        <span class="expresion">P<sub>2</sub> = <span class="fr"><span class="fr__n">144</span><span class="fr__d">6</span></span> = 24&nbsp;W</span>; ahí, la menor se calienta más, porque por ella
+        pasa más corriente.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En la escena:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Serie</p>
+            <p>P<sub>1</sub> = 1.5² × 2 = 4.5&nbsp;W</p>
+            <p>P<sub>2</sub> = 1.5² × 6 = 13.5&nbsp;W</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Paralelo</p>
+            <p>P<sub>1</sub> = <span class="fr"><span class="fr__n">12²</span><span class="fr__d">2</span></span> = 72&nbsp;W</p>
+            <p>P<sub>2</sub> = <span class="fr"><span class="fr__n">12²</span><span class="fr__d">6</span></span> = 24&nbsp;W</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En serie, la mayor se calienta más; en paralelo, la menor.</p>
+        <p class="tele-idea__apoyo">En paralelo, por la menor pasa más corriente.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La pastilla.</strong> Los aparatos de una casa van en paralelo:
+        cada uno toma su corriente, <span class="expresion">I = <span class="fr"><span class="fr__n">P</span><span class="fr__d">V</span></span></span>, y por el cable de la entrada, y por la
+        pastilla, pasa la suma. Una plancha de 1,200&nbsp;W en 120&nbsp;V toma
+        <span class="expresion">I = <span class="fr"><span class="fr__n">1,200</span><span class="fr__d">120</span></span> = 10&nbsp;A</span>; si en el mismo circuito prendes un horno de microondas
+        de 1,200&nbsp;W, toma otros 10&nbsp;A, y pasan <span class="expresion">I = 10 + 10 = 20&nbsp;A</span>. Una pastilla de 15&nbsp;A se
+        bota: corta la corriente antes de que los cables se calienten de más.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En 120&nbsp;V, una plancha y un microondas, de 1,200&nbsp;W cada uno.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Cada uno</span><span>I = <span class="fr"><span class="fr__n">1,200</span><span class="fr__d">120</span></span> = 10&nbsp;A</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por la pastilla pasa la suma.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">La pastilla</span><span>I = 10 + 10 = 20&nbsp;A</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Más de 15&nbsp;A: se bota.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaCircuitos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaCircuitos">
+        <span class="lesson-section__kicker">Compara</span> En serie y en paralelo
+      </h2>
+    </header>
+    <div class="reference-table-wrap" role="region" aria-label="En serie y en paralelo, lado a lado" tabindex="0">
+      <table class="reference-table cr-tabla">
+        <caption class="visually-hidden">En serie y en paralelo: qué es igual en todas, qué se suma y cómo sale la
+          resistencia equivalente</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Serie</th><th scope="col">Paralelo</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><span data-solo-lectura>Lo que es igual</span><span data-solo-proyeccion>Igual</span></th><td>la corriente</td><td>el voltaje</td></tr>
+          <tr><th scope="row"><span data-solo-lectura>Lo que se suma</span><span data-solo-proyeccion>Se suman</span></th><td>los voltajes</td><td>las corrientes</td></tr>
+          <tr><th scope="row">La equivalente</th><td><span class="expresion">R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub></span></td>
+            <td><span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>2</sub></span></span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Para comprobar.</strong> En serie, la equivalente es mayor que la
+      mayor; en paralelo, menor que la menor. Si te sale al revés, revisa: seguro sumaste las resistencias donde iban los
+      inversos, o al revés.</p>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En serie, la equivalente es mayor que la mayor; en paralelo, menor que la menor.</p>
+        <p class="tele-idea__apoyo">Si te sale al revés, revisa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoCircuitos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCircuitos">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">30&nbsp;Ω y 60&nbsp;Ω en paralelo.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">R<sub>e</sub> = 90&nbsp;Ω</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">R<sub>e</sub> = 20&nbsp;Ω</span></p>
+      </div>
+      <p class="tele-idea__apoyo">En paralelo no se suman: es menor que la menor.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">En paralelo no se suman</span><p>En paralelo, las resistencias no se suman: se
+        suman sus inversos, y la equivalente es menor que la menor. Con 30&nbsp;Ω y 60&nbsp;Ω,
+        <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">30 × 60</span><span class="fr__d">30 + 60</span></span> = <span class="fr"><span class="fr__n">1,800</span><span class="fr__d">90</span></span> = 20&nbsp;Ω</span>, y no 90&nbsp;Ω, que
+        sería en serie.</p></li>
+      <li><span class="worked-steps__label">Al final se voltea</span><p>Con 6&nbsp;Ω y 12&nbsp;Ω en paralelo,
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">12</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">12</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">12</span></span></span>, que vale 0.25: eso
+        es <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span>, no R<sub>e</sub>. Falta voltear:
+        <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">3</span></span> = 4&nbsp;Ω</span>, y no 0.25&nbsp;Ω.</p></li>
+      <li><span class="worked-steps__label">Producto entre suma, sólo con dos</span><p>Con tres no sirve. Con 10&nbsp;Ω, 20&nbsp;Ω y
+        20&nbsp;Ω en paralelo, el producto entre la suma da
+        <span class="expresion"><span class="fr"><span class="fr__n">10 × 20 × 20</span><span class="fr__d">10 + 20 + 20</span></span> = <span class="fr"><span class="fr__n">4,000</span><span class="fr__d">50</span></span> = 80&nbsp;Ω</span>, más que todas. Con los
+        inversos, <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">2</span><span class="fr__d">20</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">20</span></span> = <span class="fr"><span class="fr__n">4</span><span class="fr__d">20</span></span></span>,
+        y <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">20</span><span class="fr__d">4</span></span> = 5&nbsp;Ω</span>.</p></li>
+      <li><span class="worked-steps__label">La corriente no se gasta</span><p>En serie, la corriente que sale de cada
+        resistencia es la misma que entra: no se gasta en el camino. Lo que cada una toma es una parte del voltaje.</p></li>
+      <li><span class="worked-steps__label">En paralelo, el mismo voltaje</span><p>En paralelo, cada una tiene todo el
+        voltaje, no una parte: cada aparato de una casa recibe los 120 o 127&nbsp;V del enchufe.</p></li>
+      <li><span class="worked-steps__label">Las unidades, antes</span><p>Los mA se pasan a amperes, y los kΩ a ohms, antes de
+        usar la ley de Ohm. Una pila de 9&nbsp;V con dos resistencias de 1.5&nbsp;kΩ en serie:
+        <span class="expresion">R<sub>e</sub> = 3&nbsp;kΩ</span>, y <span class="expresion">3&nbsp;<span class="conv-u conv-u--tachada">kΩ</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;Ω</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">kΩ</span></span></span><span class="conv-par">)</span></span> = 3,000&nbsp;Ω</span>. Entonces
+        <span class="expresion">I = <span class="fr"><span class="fr__n">9</span><span class="fr__d">3,000</span></span> = 0.003&nbsp;A</span>, y
+        <span class="expresion">0.003&nbsp;<span class="conv-u conv-u--tachada">A</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1,000&nbsp;mA</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">A</span></span></span><span class="conv-par">)</span></span> = 3&nbsp;mA</span>, no 3&nbsp;A.</p></li>
+      <li><span class="worked-steps__label">Cada medidor en su lugar</span><p>El amperímetro va en serie, para que pase por
+        él la corriente; el voltímetro, en paralelo, entre los dos puntos que mide. Un amperímetro conectado en paralelo
+        deja pasar por él casi toda la corriente y se puede dañar.</p></li>
+    </ol>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">6&nbsp;Ω y 12&nbsp;Ω en paralelo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">R<sub>e</sub> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">12</span></span> = 0.25&nbsp;Ω</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">R<sub>e</sub> = <span class="fr"><span class="fr__n">12</span><span class="fr__d">3</span></span> = 4&nbsp;Ω</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Al final se voltea.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">10&nbsp;Ω, 20&nbsp;Ω y 20&nbsp;Ω en paralelo.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">producto entre suma: 80&nbsp;Ω</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">con los inversos: 5&nbsp;Ω</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Producto entre suma, sólo con dos.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En serie, ¿se gasta la corriente?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">sale menos de la que entra</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">es la misma en todas</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Lo que se reparte es el voltaje.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En paralelo, ¿cuánto voltaje tiene cada una?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">una parte</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">todo el de la fuente</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Cada aparato recibe todo el voltaje del enchufe.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una pila de 9&nbsp;V con 1.5&nbsp;kΩ y 1.5&nbsp;kΩ en serie.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">I = 3&nbsp;A</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">I = 3&nbsp;mA</span></p>
+        </div>
+        <p class="tele-idea__apoyo">3&nbsp;kΩ son 3,000&nbsp;Ω.</p>
+      </div>
+    </div>
+    <div class="cr-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para medir la corriente:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el amperímetro, en paralelo</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">el amperímetro, en serie</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El voltímetro, en paralelo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCircuitos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCircuitos">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre y su
+        unidad: R<sub>1</sub>, R<sub>2</sub>… en ohms, V en volts e I en amperes, con los kΩ y los mA ya pasados. Marca lo
+        que te piden.</span><span data-solo-proyeccion>Nombra cada dato, con su unidad.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>En serie, la misma I,
+        <span class="expresion">R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub></span>, y los voltajes se suman. En paralelo,
+        el mismo V, <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>2</sub></span></span></span>,
+        y las corrientes se suman. Luego, <span class="expresion">V = IR</span> y
+        <span class="expresion">P = VI</span>.</span><span data-solo-proyeccion>¿En serie o en paralelo?</span></p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p><span data-solo-lectura>Que los voltajes de una serie sumen el
+        de la fuente, y que las corrientes de las ramas sumen la total.</span><span data-solo-proyeccion>Que los voltajes o
+        las corrientes sumen.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una serie de luces de Navidad tiene 20 focos de 30&nbsp;Ω y va
+          conectada al enchufe de 120&nbsp;V. ¿Cuánto vale R<sub>e</sub>? ¿Qué corriente pasa y qué voltaje toma cada foco? ¿Y
+          si uno se funde?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>R<sub>e</sub> = 600&nbsp;Ω</p>
+          <p>I = 0.2&nbsp;A</p>
+          <p>Cada foco: 6&nbsp;V</p>
+          <p>Si uno se funde, se apagan todos.</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>20 focos en serie, de <span class="expresion">R = 30&nbsp;Ω</span>
+            cada uno, y <span class="expresion">V = 120&nbsp;V</span>. Cada foco lo tomamos como una resistencia fija: en
+            realidad, la de un foco sube cuando se calienta. Buscas R<sub>e</sub>, I y el voltaje de cada foco.</p></li>
+          <li><span class="worked-steps__label">La equivalente</span><p>En serie se suman: veinte veces 30&nbsp;Ω,
+            <span class="expresion">R<sub>e</sub> = 20 × 30 = 600&nbsp;Ω</span>.</p></li>
+          <li><span class="worked-steps__label">La corriente</span><p>
+            <span class="expresion">I = <span class="fr"><span class="fr__n">V</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">600</span></span> = 0.2&nbsp;A</span>, la misma en los 20
+            focos.</p></li>
+          <li><span class="worked-steps__label">Cada foco</span><p>
+            <span class="expresion">V<sub>1</sub> = IR = 0.2 × 30 = 6&nbsp;V</span>.</p></li>
+          <li><span class="worked-steps__label">Si uno se funde</span><p>El camino se abre y la corriente se corta en todo el
+            circuito: se apagan todos.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">20 × 6 = 120&nbsp;V</span>, el voltaje
+            del enchufe. Sí. <strong>R<sub>e</sub> = 600&nbsp;Ω; pasan 0.2&nbsp;A, y cada foco toma 6&nbsp;V. Si uno se funde, se apagan
+            todos.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un tostador de 15&nbsp;Ω y una cafetera de 30&nbsp;Ω están en paralelo, en
+          el enchufe de 120&nbsp;V. ¿Cuánto vale R<sub>e</sub>? ¿Qué corriente toma cada uno, y cuánta en total? ¿Qué potencia
+          toma el tostador?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>R<sub>e</sub> = 10&nbsp;Ω</p>
+          <p>8&nbsp;A y 4&nbsp;A: 12&nbsp;A en total</p>
+          <p>P = 960&nbsp;W</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>En paralelo, <span class="expresion">R<sub>1</sub> = 15&nbsp;Ω</span>,
+            el tostador, y <span class="expresion">R<sub>2</sub> = 30&nbsp;Ω</span>, la cafetera, también como resistencias
+            fijas, con <span class="expresion">V = 120&nbsp;V</span>. Buscas R<sub>e</sub>, las corrientes y la potencia del
+            tostador.</p></li>
+          <li><span class="worked-steps__label">La equivalente</span><p>Producto entre suma:
+            <span class="expresion">R<sub>e</sub> = <span class="fr"><span class="fr__n">15 × 30</span><span class="fr__d">15 + 30</span></span> = <span class="fr"><span class="fr__n">450</span><span class="fr__d">45</span></span> = 10&nbsp;Ω</span>, menor que la
+            menor.</p></li>
+          <li><span class="worked-steps__label">Cada rama</span><p>Cada uno tiene los 120&nbsp;V:
+            <span class="expresion">I<sub>1</sub> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">15</span></span> = 8&nbsp;A</span> e
+            <span class="expresion">I<sub>2</sub> = <span class="fr"><span class="fr__n">120</span><span class="fr__d">30</span></span> = 4&nbsp;A</span>.</p></li>
+          <li><span class="worked-steps__label">La total</span><p><span class="expresion">I = 8 + 4 = 12&nbsp;A</span>. Con
+            R<sub>e</sub> sale igual: <span class="expresion">I = <span class="fr"><span class="fr__n">120</span><span class="fr__d">10</span></span> = 12&nbsp;A</span>.</p></li>
+          <li><span class="worked-steps__label">La potencia</span><p>El tostador:
+            <span class="expresion">P = VI = 120 × 8 = 960&nbsp;W</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con <span class="expresion">P = I²R = 8² × 15 = 64 × 15 = 960&nbsp;W</span>.
+            Sí. La cafetera toma <span class="expresion">120 × 4 = 480&nbsp;W</span>, la mitad. <strong>R<sub>e</sub> = 10&nbsp;Ω; el
+            tostador toma 8&nbsp;A, y la cafetera, 4&nbsp;A: 12&nbsp;A en total. El tostador toma 960&nbsp;W.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cr-serie", "cr-paralelo", "cr-mixtos", "cr-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-circuitos-resistencias.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m3 0h1m1 0h2m2 0h1m3 0h1m3 0h1m3 0h7M4 5.5h1m5 0h1m3 0h3m2 0h4m2 0h2m2 0h2m3 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m4 0h2m1 0h5m2 0h1m3 0h2m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m3 0h4m1 0h4m1 0h3m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m2 0h3m1 0h3m3 0h1m1 0h3m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h2m4 0h1m4 0h1m1 0h1m3 0h2M4 12.5h1m1 0h1m3 0h2m1 0h1m1 0h3m1 0h4m1 0h1m10 0h1m2 0h1m1 0h1M4 13.5h1m11 0h2m2 0h2m1 0h3m1 0h2m1 0h3m1 0h2m1 0h4M4 14.5h1m1 0h6m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m3 0h1m2 0h1m1 0h1m3 0h1M5 15.5h3m4 0h3m1 0h1m1 0h3m1 0h1m3 0h2m2 0h1m2 0h5M5 16.5h2m3 0h3m1 0h1m1 0h3m4 0h2m2 0h2m5 0h2m4 0h1M5 17.5h1m6 0h3m1 0h2m1 0h10m2 0h2m1 0h2m1 0h1m2 0h1M6 18.5h2m1 0h3m1 0h1m3 0h3m3 0h1m3 0h2m1 0h5m2 0h4M5 19.5h2m1 0h2m1 0h1m1 0h1m1 0h1m2 0h4m5 0h2m1 0h8m2 0h1M6 20.5h3m1 0h1m1 0h1m8 0h1m1 0h1m6 0h3m1 0h2m4 0h1M5 21.5h1m5 0h1m1 0h2m1 0h2m5 0h2m2 0h3m1 0h2m1 0h1m2 0h1m1 0h2M5 22.5h1m2 0h3m3 0h3m1 0h2m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h3m1 0h1M5 23.5h1m2 0h1m2 0h3m8 0h3m5 0h1m1 0h2m3 0h1M4 24.5h4m2 0h1m1 0h1m1 0h1m1 0h5m3 0h1m3 0h1m2 0h1m2 0h2m1 0h1m1 0h1M4 25.5h1m1 0h1m1 0h2m2 0h2m1 0h1m2 0h2m2 0h3m2 0h1m1 0h4m1 0h1m5 0h1M4 26.5h1m1 0h2m2 0h1m2 0h1m2 0h8m2 0h4m1 0h3m3 0h2m1 0h1M4 27.5h1m2 0h3m4 0h2m4 0h1m1 0h1m3 0h2m2 0h1m1 0h2m1 0h3M4 28.5h2m2 0h3m2 0h1m1 0h3m1 0h4m1 0h1m2 0h2m2 0h1m2 0h2m4 0h1M5 29.5h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h2m1 0h6m4 0h1M4 30.5h9m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h1M8 31.5h1m2 0h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2m3 0h1m3 0h1m1 0h1m1 0h1M4 32.5h5m1 0h2m1 0h1m2 0h1m1 0h1m4 0h2m2 0h2m2 0h6M12 33.5h3m1 0h2m1 0h10m3 0h1m3 0h1m3 0h1M4 34.5h7m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m3 0h1M4 35.5h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1M4 36.5h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m3 0h6m2 0h2M4 37.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m4 0h2m2 0h3m1 0h1m1 0h1m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m1 0h2m1 0h2m1 0h3m2 0h1M4 39.5h1m5 0h1m2 0h1m2 0h2m10 0h1m3 0h1m3 0h2M4 40.5h7m1 0h4m1 0h3m3 0h2m2 0h1m4 0h2m1 0h1m1 0h1m2 0h1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCircuitos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCircuitos">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. En serie, la misma I y
+      <span class="expresion">R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub></span>. En paralelo, el mismo V y
+      <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">R<sub>2</sub></span></span></span>; con dos,
+      producto entre suma. La potencia: <span class="expresion">P = VI = I²R = <span class="fr"><span class="fr__n">V²</span><span class="fr__d">R</span></span></span>. Los mA y los kΩ, ya
+      pasados.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:circuitos-resistencias" data-modos='[
+      {"id":"serie","nombre":"En serie","generadores":["cr-serie"]},
+      {"id":"paralelo","nombre":"En paralelo","generadores":["cr-paralelo"]},
+      {"id":"mixtos","nombre":"Mixtos y la potencia","generadores":["cr-mixtos"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cr-serie","cr-paralelo","cr-mixtos","cr-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-circuitos-resistencias.pdf?v=20261215" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/fracciones-algebraicas.html">← En matemáticas: las fracciones algebraicas</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
