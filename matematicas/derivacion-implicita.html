@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La derivación implícita · Matemáticas · Tercial</title>
+<meta name="description" content="La derivación implícita: las funciones implícitas y explícitas, derivar sin despejar con la regla de la cadena y la del producto, la pendiente en un punto de la curva y la recta tangente. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-derivacion-implicita">
+<meta name="tercial:resource-title" content="La derivación implícita">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="derivacion-implicita">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./derivacion-implicita.css?v=20261216">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-derivacion-implicita.js?v=20261216"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-derivacion-implicita.js?v=20261216"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 28 · Matemáticas</p>
+    <h1 class="hero__title">La derivación <em>implícita</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cuando la y no está despejada, como en x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25, también se
+      puede derivar: sin despejar, con la regla de la cadena. Aquí ves las funciones implícitas y explícitas, cómo
+      derivar sin despejar, la pendiente en un punto de la curva y la recta tangente.</span><span data-solo-proyeccion>Implícitas
+      y explícitas, derivar sin despejar, la pendiente en un punto y la recta tangente.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 28</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/gases-ideales.html">En física: los gases ideales</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaDi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaDi">
+        <span class="lesson-section__kicker">Idea central</span> Derivar sin despejar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En una explícita, la y está despejada; en una implícita, no.</p>
+      <div class="tele-formulas di-formulas-par">
+        <p><span class="tele-formulas__rotulo">Explícita</span><span>y&nbsp;=&nbsp;x<sup>2</sup> + 1</span></p>
+        <p><span class="tele-formulas__rotulo">Implícita</span><span>x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Para derivar, no hace falta despejar.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Explícita o <em>implícita</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <span class="expresion">y&nbsp;=&nbsp;x<sup>2</sup> + 1</span>, la y está despejada: la ecuación dice cómo calcular y a partir
+          de x. Es una función <strong>explícita</strong>. En <span class="expresion">x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span>, la
+          circunferencia de radio 5 de <a href="./circunferencia.html">La circunferencia</a>, la y no está despejada:
+          la ecuación es <strong>implícita</strong>. Al despejar salen dos ramas,
+          <span class="expresion">y&nbsp;=&nbsp;√(25 − x<sup>2</sup>)</span> y <span class="expresion">y&nbsp;=&nbsp;−√(25 − x<sup>2</sup>)</span>.</p>
+        <p>Para derivar no hace falta despejar. Se deriva todo respecto a x, término por término y de los dos lados del
+          igual, sabiendo que y depende de x. Lo que tiene y lleva un y', por la regla de la cadena de
+          <a href="./derivada.html">La derivada</a>. Al final se despeja y'.</p>
+        <p>En la circunferencia, <span class="expresion">(x<sup>2</sup>)'&nbsp;=&nbsp;2x</span>, <span class="expresion">(y<sup>2</sup>)'&nbsp;=&nbsp;2yy'</span>
+          y <span class="expresion">(25)'&nbsp;=&nbsp;0</span>. Queda <span class="expresion">2x + 2yy'&nbsp;=&nbsp;0</span>, y al despejar,
+          <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x</span><span class="fr__d">2y</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span>. Esa sola fórmula da la pendiente en las dos
+          ramas.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se deriva todo respecto a x; lo que tiene y lleva y'.</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+          <p><span>2x + 2yy'&nbsp;=&nbsp;0</span></p>
+          <p><span>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena di-observa" aria-labelledby="observaDi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaDi">
+        <span class="lesson-section__kicker">Observa</span> La tangente a la circunferencia y sus dos ramas
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un punto le da la vuelta a la circunferencia
+      <span class="expresion">x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span> con su recta tangente, en unos ejes con la misma escala. En cada
+      parada se lee la pendiente con la fórmula de la idea central, <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span>.</p>
+    <figure class="leccion-figura di-escena-figura">
+      <svg class="escena-mate di-escena" data-escena-di="vuelta" viewBox="0 0 640 360" role="img" aria-labelledby="diVueltaTitulo">
+        <title id="diVueltaTitulo">La circunferencia x² + y²&nbsp;=&nbsp;25, en unos ejes con la misma escala. Un punto le da la
+          vuelta con su recta tangente y su radio, y se detiene en (3, 4), donde la pendiente es −3/4; en (0, 5), donde
+          vale 0 y la tangente es horizontal; en (−4, 3), donde vale 4/3; en (−5, 0), donde la pendiente no existe y la
+          tangente es vertical; en (0, −5), horizontal otra vez; y en (5, 0), vertical. Al final regresa a (3, 4). En
+          cada parada, la tangente es perpendicular al radio.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>La tangente es perpendicular al radio.</strong><span data-solo-lectura> La pendiente del radio que llega
+        a (x, y) es <span class="di-junto"><span class="fr"><span class="fr__n">y</span><span class="fr__d">x</span></span>,</span> y la de la tangente, −<span class="di-junto"><span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span>:</span> multiplicadas dan −1, como dos perpendiculares de
+        <a href="./recta.html">La recta</a>. En (3, 4), la pendiente es <span class="expresion">−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>; en
+        (−4, 3), <span class="expresion">−<span class="fr"><span class="fr__n">−4</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>. Arriba y abajo, en (0, 5) y en (0, −5), la x
+        vale 0: la pendiente es 0 y la tangente, horizontal. A los lados, en (5, 0) y en (−5, 0), la y vale 0 y queda
+        abajo de la fracción: la pendiente no existe, y la tangente es vertical.</span><span data-solo-proyeccion> Arriba
+        y abajo es horizontal; a los lados, vertical: ahí la pendiente no existe.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="vuelta">Repetir la animación</button>
+    </div>
+
+    <div class="di-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, las dos ramas. Una recta vertical corta a la circunferencia en
+        dos puntos: con <span class="expresion">x&nbsp;=&nbsp;3</span>, la y vale 4 o −4. Por eso la circunferencia no es una
+        función. Cada rama sí lo es: la de arriba, <span class="expresion">y&nbsp;=&nbsp;√(25 − x<sup>2</sup>)</span>, y la de abajo,
+        <span class="expresion">y&nbsp;=&nbsp;−√(25 − x<sup>2</sup>)</span>.</p>
+      <figure class="leccion-figura di-escena-figura">
+        <svg class="escena-mate di-escena" data-escena-di="ramas" viewBox="0 0 640 360" role="img" aria-labelledby="diRamasTitulo">
+          <title id="diRamasTitulo">La circunferencia x² + y²&nbsp;=&nbsp;25. Una recta vertical la recorre y se detiene en x&nbsp;=&nbsp;3,
+            donde la corta en dos puntos, (3, 4) y (3, −4): dos valores de y, así que no es una función. Luego se ilumina
+            la rama de arriba, y&nbsp;=&nbsp;√(25 − x²), con su tangente en (3, 4), de pendiente −3/4; después, la de abajo,
+            y&nbsp;=&nbsp;−√(25 − x²), con su tangente en (3, −4), de pendiente 3/4. Al final, las dos: una sola fórmula,
+            y'&nbsp;=&nbsp;−x/y, da la pendiente en las dos ramas.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Una sola fórmula para las dos ramas.</strong><span data-solo-lectura> En (3, 4),
+          <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>; en (3, −4),
+          <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">−4</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>. Despejando, habría que derivar cada rama por
+          separado; sin despejar, basta con <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span>.</span><span data-solo-proyeccion>
+          En (3, 4) vale −3/4; en (3, −4), 3/4.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="ramas">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasImplicitas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasImplicitas">
+        <span class="lesson-section__kicker">Reglas</span> Implícitas y explícitas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con x&nbsp;=&nbsp;3 salen dos valores de y.</p>
+      <div class="tele-formulas di-formulas-una">
+        <p><span>3<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        <p><span>y&nbsp;=&nbsp;4 o y&nbsp;=&nbsp;−4</span></p>
+      </div>
+      <p class="tele-idea__apoyo">No es función; cada rama sí lo es.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cuál es cuál, y por qué una ecuación implícita puede no ser una
+      función.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cuál es cuál</span><p>Si la y está sola de un lado, y del otro no hay y, la
+        ecuación es explícita: <span class="expresion">y&nbsp;=&nbsp;x<sup>3</sup> − 2x</span> o <span class="expresion">y&nbsp;=&nbsp;sen x</span>.
+        Si no, es implícita: <span class="expresion">x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span>, <span class="expresion">xy&nbsp;=&nbsp;4</span> o
+        <span class="expresion">x<sup>3</sup> + y<sup>3</sup>&nbsp;=&nbsp;6xy</span>. Algunas implícitas se despejan fácil, como xy&nbsp;=&nbsp;4, que da
+        <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">x</span></span></span>; otras no, como x<sup>3</sup> + y<sup>3</sup>&nbsp;=&nbsp;6xy. La derivación implícita sirve
+        para las dos.</p></li>
+      <li><span class="worked-steps__label">No siempre es función</span><p>Una función le da a cada x una sola salida,
+        como en <a href="./funciones.html">Funciones</a>. La circunferencia x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25 no lo es: con x&nbsp;=&nbsp;3,
+        <span class="expresion">9 + y<sup>2</sup>&nbsp;=&nbsp;25</span>, así que <span class="expresion">y<sup>2</sup>&nbsp;=&nbsp;16</span>, y la y vale 4 o
+        −4. Una recta vertical la corta en dos puntos.</p></li>
+      <li><span class="worked-steps__label">Una rama sí es función</span><p>Cerca de un punto, la curva sí es función.
+        Cerca de (3, 4), la curva es la rama de arriba, <span class="expresion">y&nbsp;=&nbsp;√(25 − x<sup>2</sup>)</span>; cerca de
+        (3, −4), la de abajo, <span class="expresion">y&nbsp;=&nbsp;−√(25 − x<sup>2</sup>)</span>. Por eso y' tiene sentido en cada punto:
+        es la pendiente de la rama que pasa por ahí.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasDerivar" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDerivar">
+        <span class="lesson-section__kicker">Reglas</span> Derivar sin despejar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Lo que tiene y se deriva con la cadena.</p>
+      <div class="tele-formulas di-formulas-par">
+        <p><span class="tele-formulas__rotulo">Como siempre</span><span>(x<sup>2</sup>)'&nbsp;=&nbsp;2x</span></p>
+        <p><span class="tele-formulas__rotulo">Con la cadena</span><span>(y<sup>2</sup>)'&nbsp;=&nbsp;2yy'</span></p>
+        <p><span class="tele-formulas__rotulo">Constante</span><span>(25)'&nbsp;=&nbsp;0</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Se deriva término por término, de los dos lados del igual, y al final se
+      despeja y'. También se escribe <span class="di-junto"><span class="fr"><span class="fr__n">dy</span><span class="fr__d">dx</span></span>,</span> como en <a href="./derivada.html">La derivada</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Sólo con x</span><p>Lo que sólo tiene x se deriva como siempre, con las
+        reglas de <a href="./derivada.html">La derivada</a>: <span class="expresion">(x<sup>3</sup>)'&nbsp;=&nbsp;3x<sup>2</sup></span> y
+        <span class="expresion">(5x)'&nbsp;=&nbsp;5</span>.</p></li>
+      <li><span class="worked-steps__label">Con y, la cadena</span><p>La y depende de x, aunque no se vea. Por eso lo que
+        tiene y se deriva con la regla de la cadena: se deriva como si fuera x, y se multiplica por y', la derivada de
+        lo de adentro. <span class="expresion">(y<sup>n</sup>)'&nbsp;=&nbsp;ny<sup>n − 1</sup> y'</span>: por ejemplo,
+        <span class="expresion">(y<sup>2</sup>)'&nbsp;=&nbsp;2yy'</span> y <span class="expresion">(4y<sup>3</sup>)'&nbsp;=&nbsp;12y<sup>2</sup> y'</span>.</p></li>
+      <li><span class="worked-steps__label">Seno, exponencial y logaritmo</span><p>Con las derivadas de
+        <a href="./derivadas-trascendentes.html">Derivadas de funciones trascendentes</a>, y también con la cadena:
+        <span class="expresion">(sen y)'&nbsp;=&nbsp;cos y · y'</span>, <span class="expresion">(e<sup>y</sup>)'&nbsp;=&nbsp;e<sup>y</sup> y'</span> y
+        <span class="expresion">(ln y)'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">y'</span><span class="fr__d">y</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Un producto</span><p>Un producto de x y y se deriva con la regla del
+        producto: la derivada del primero por el segundo, más el primero por la derivada del segundo.
+        <span class="expresion">(xy)'&nbsp;=&nbsp;1 · y + x · y'&nbsp;=&nbsp;y + xy'</span>, y
+        <span class="expresion">(x<sup>2</sup>y)'&nbsp;=&nbsp;2xy + x<sup>2</sup>y'</span>.</p></li>
+      <li><span class="worked-steps__label">Las constantes</span><p>Un número solo deriva en 0, también el del otro lado
+        del igual: en x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25, el 25 se vuelve 0.</p></li>
+      <li><span class="worked-steps__label">Despeja y'</span><p>Al final, los términos con y' van a un lado y lo demás al
+        otro; se factoriza y' y se divide, como en <a href="./ecuaciones-primer-grado.html">Ecuaciones de primer
+        grado</a>. En <span class="expresion">x<sup>2</sup> + xy + y<sup>2</sup>&nbsp;=&nbsp;7</span>:
+        <span class="expresion">2x + y + xy' + 2yy'&nbsp;=&nbsp;0</span>, luego
+        <span class="expresion">y'(x + 2y)&nbsp;=&nbsp;−(2x + y)</span>, y
+        <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x + y</span><span class="fr__d">x + 2y</span></span></span>. Escríbela simplificada: el menos, adelante de la
+        fracción, y el factor común, afuera.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un producto de x y y, con la regla del producto.</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>(xy)'&nbsp;=&nbsp;y + xy'</span></p>
+          <p><span>(x<sup>2</sup>y)'&nbsp;=&nbsp;2xy + x<sup>2</sup>y'</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Junta los términos con y', factoriza y divide.</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>x<sup>2</sup> + xy + y<sup>2</sup>&nbsp;=&nbsp;7</span></p>
+          <p><span>2x + y + xy' + 2yy'&nbsp;=&nbsp;0</span></p>
+          <p><span>y'(x + 2y)&nbsp;=&nbsp;−(2x + y)</span></p>
+          <p><span>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x + y</span><span class="fr__d">x + 2y</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con seno, exponencial y logaritmo, también va la cadena.</p>
+        <div class="tele-formulas di-formulas-par">
+          <p><span class="tele-formulas__rotulo">Seno</span><span>(sen y)'&nbsp;=&nbsp;cos y · y'</span></p>
+          <p><span class="tele-formulas__rotulo">Exponencial</span><span>(e<sup>y</sup>)'&nbsp;=&nbsp;e<sup>y</sup> y'</span></p>
+          <p><span class="tele-formulas__rotulo">Logaritmo</span><span>(ln y)'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">y'</span><span class="fr__d">y</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> <span class="expresion">xy&nbsp;=&nbsp;k</span> da
+      <span class="expresion">y + xy'&nbsp;=&nbsp;0</span>, así que <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">y</span><span class="fr__d">x</span></span></span>: con k positivo,
+      si x crece, y baja. Es una hipérbola como la de <span class="expresion">xy&nbsp;=&nbsp;4</span> en
+      <a href="./ecuacion-general.html">La ecuación general de segundo grado</a>. En
+      <a href="../fisica/gases-ideales.html">Los gases ideales</a>, con la temperatura fija, la presión por el volumen
+      no cambia: es esta misma hipérbola.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con xy&nbsp;=&nbsp;k y k positivo, si x crece, y baja.</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>y + xy'&nbsp;=&nbsp;0</span></p>
+          <p><span>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">y</span><span class="fr__d">x</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">En física, a temperatura fija, la presión por el volumen no cambia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTangente" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTangente">
+        <span class="lesson-section__kicker">Reglas</span> La pendiente en un punto y la tangente
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Comprueba que el punto está en la curva, y sustituye en y'.</p>
+      <div class="tele-formulas di-formulas-par">
+        <p><span class="tele-formulas__rotulo">En la curva</span><span>3<sup>2</sup> + 4<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        <p><span class="tele-formulas__rotulo">Pendiente</span><span>m&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25 y su derivada, <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span>,
+      en el punto (3, 4).</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">¿Está en la curva?</span><p>La x y la y del punto tienen que cumplir la
+        ecuación. El (3, 4) sí está: <span class="expresion">3<sup>2</sup> + 4<sup>2</sup>&nbsp;=&nbsp;9 + 16&nbsp;=&nbsp;25</span>. El (2, 3) no:
+        <span class="expresion">4 + 9&nbsp;=&nbsp;13</span>, no 25. Si el punto no está en la curva, no hay tangente que
+        buscar.</p></li>
+      <li><span class="worked-steps__label">La pendiente</span><p>Se sustituyen la x y la y del punto en y'. En (3, 4):
+        <span class="expresion">m&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">La recta tangente</span><p>Con el punto y la pendiente, la forma
+        punto-pendiente de <a href="./derivada.html">La derivada</a> y de <a href="./recta.html">La recta</a>:
+        <span class="expresion">y − y<sub>1</sub>&nbsp;=&nbsp;m(x − x<sub>1</sub>)</span>. Aquí,
+        <span class="expresion">y − 4&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span>(x − 3)</span>; por 4,
+        <span class="expresion">4y − 16&nbsp;=&nbsp;−3x + 9</span>, o sea <span class="expresion">3x + 4y − 25&nbsp;=&nbsp;0</span>.
+        Compruébala con el punto: <span class="expresion">9 + 16 − 25&nbsp;=&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">Horizontal o vertical</span><p>Donde el numerador de y' vale 0 y el
+        denominador no, la pendiente es 0: la tangente es horizontal. Donde vale 0 el denominador y el numerador no, la
+        pendiente no existe: la tangente es vertical. Aquí, <span class="expresion">x&nbsp;=&nbsp;0</span> da, en la ecuación,
+        <span class="expresion">y<sup>2</sup>&nbsp;=&nbsp;25</span>: horizontal en (0, 5) y en (0, −5). Y <span class="expresion">y&nbsp;=&nbsp;0</span>
+        da <span class="expresion">x<sup>2</sup>&nbsp;=&nbsp;25</span>: vertical en (5, 0) y en (−5, 0).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La recta tangente, como en La derivada:</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>y − y<sub>1</sub>&nbsp;=&nbsp;m(x − x<sub>1</sub>)</span></p>
+          <p><span>y − 4&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span>(x − 3)</span></p>
+          <p><span>4y − 16&nbsp;=&nbsp;−3x + 9</span></p>
+          <p><span>3x + 4y − 25&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si el de arriba vale 0, la tangente es horizontal; si el de abajo, vertical.</p>
+        <div class="tele-formulas di-formulas-par">
+          <p><span class="tele-formulas__rotulo">Pendiente</span><span>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Horizontal</span><span>(0, ±5)</span></p>
+          <p><span class="tele-formulas__rotulo">Vertical</span><span>(±5, 0)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaDi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaDi">
+        <span class="lesson-section__kicker">Compara</span> Despejando y sin despejar
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La pendiente de <span class="expresion">y<sup>2</sup> − x<sup>2</sup>&nbsp;=&nbsp;9</span>, una
+      hipérbola como las de <a href="./hiperbola.html">La hipérbola</a>, en el punto (4, 5), que está en la curva (<span class="expresion">25 − 16&nbsp;=&nbsp;9</span>), por dos caminos: a la izquierda,
+      despejando y y derivando con la cadena; a la derecha, sin despejar.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La pendiente de una curva en un punto, despejando y sin despejar" tabindex="0">
+      <table class="reference-table di-tabla">
+        <caption class="visually-hidden">La pendiente de y² − x²&nbsp;=&nbsp;9 en (4, 5): despejando, y&nbsp;=&nbsp;√(x² + 9) y su derivada
+          con la cadena; sin despejar, 2yy' − 2x&nbsp;=&nbsp;0. Las dos dan 4/5</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Despejando</th><th scope="col">Sin despejar</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">La ecuación</th><td>y&nbsp;=&nbsp;√(x<sup>2</sup> + 9)</td><td>y<sup>2</sup> − x<sup>2</sup>&nbsp;=&nbsp;9</td></tr>
+          <tr><th scope="row">Derivas</th><td>y'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2x</span><span class="fr__d">2√(x<sup>2</sup> + 9)</span></span></td><td>2yy' − 2x&nbsp;=&nbsp;0</td></tr>
+          <tr><th scope="row">Queda</th><td>y'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">√(x<sup>2</sup> + 9)</span></span></td><td>y'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></td></tr>
+          <tr><th scope="row">En (4, 5)</th><td><span class="fr"><span class="fr__n">4</span><span class="fr__d">√25</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></td><td><span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Despejando, <span class="expresion">y<sup>2</sup>&nbsp;=&nbsp;x<sup>2</sup> + 9</span>; en (4, 5) la y
+      es positiva, así que la rama es la de arriba, <span class="expresion">y&nbsp;=&nbsp;√(x<sup>2</sup> + 9)</span>. Su derivada sale con
+      la cadena: la de la raíz, <span class="di-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2√(x<sup>2</sup> + 9)</span></span>,</span> por la de lo de adentro, 2x. Sin despejar,
+      <span class="expresion">2yy' − 2x&nbsp;=&nbsp;0</span> da <span class="expresion">y'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">y</span></span></span> de una vez. En
+      (4, 5), los dos caminos dan <span class="di-junto"><span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span>:</span> la raíz √(x<sup>2</sup> + 9) es la y, y ahí vale 5.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Dan lo mismo; sin despejar es más corto.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoDi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoDi">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La y depende de x: su derivada lleva y'.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(y<sup>2</sup>)'&nbsp;=&nbsp;2y</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(y<sup>2</sup>)'&nbsp;=&nbsp;2yy'</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Falta y'</span><p><span class="expresion">(y<sup>2</sup>)'</span> no es 2y: la y
+        depende de x, y la cadena pide multiplicar por la derivada de lo de adentro, y'. Es
+        <span class="expresion">(y<sup>2</sup>)'&nbsp;=&nbsp;2yy'</span>. En cambio, <span class="expresion">(x<sup>2</sup>)'&nbsp;=&nbsp;2x</span>, porque la
+        derivada de x es 1.</p></li>
+      <li><span class="worked-steps__label">El producto</span><p><span class="expresion">(xy)'</span> no es xy': x y y
+        son dos factores que cambian, así que va la regla del producto:
+        <span class="expresion">(xy)'&nbsp;=&nbsp;y + xy'</span>.</p></li>
+      <li><span class="worked-steps__label">La constante</span><p>En x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25, el 25 también se deriva: es una
+        constante, y deriva en 0. Queda <span class="expresion">2x + 2yy'&nbsp;=&nbsp;0</span>, no
+        <span class="expresion">2x + 2yy'&nbsp;=&nbsp;25</span>.</p></li>
+      <li><span class="worked-steps__label">Junta los y'</span><p>En <span class="expresion">x<sup>2</sup> + y<sup>2</sup> + 3y&nbsp;=&nbsp;10</span>,
+        al derivar queda <span class="expresion">2x + 2yy' + 3y'&nbsp;=&nbsp;0</span>. Si sólo pasas 2yy' y divides, y' queda de
+        los dos lados: <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x + 3y'</span><span class="fr__d">2y</span></span></span> no despeja nada. Junta los términos con
+        y' y factoriza: <span class="expresion">y'(2y + 3)&nbsp;=&nbsp;−2x</span>, así que
+        <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x</span><span class="fr__d">2y + 3</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">El punto, en la curva</span><p>Antes de sustituir, comprueba que el punto
+        cumple la ecuación. En x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25, el (2, 3) no está: <span class="expresion">4 + 9&nbsp;=&nbsp;13</span>. Con él,
+        −<span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span> no es la pendiente de nada. El (3, 4) sí está: <span class="expresion">9 + 16&nbsp;=&nbsp;25</span>.</p></li>
+      <li><span class="worked-steps__label">Un binomio</span><p><span class="expresion">(x + y)<sup>2</sup></span> se deriva con la
+        cadena, y la derivada de lo de adentro es 1 + y':
+        <span class="expresion">[(x + y)<sup>2</sup>]'&nbsp;=&nbsp;2(x + y)(1 + y')</span>. Tampoco es lo mismo que x<sup>2</sup> + y<sup>2</sup>: al
+        desarrollar, <span class="expresion">(x + y)<sup>2</sup>&nbsp;=&nbsp;x<sup>2</sup> + 2xy + y<sup>2</sup></span>, como en
+        <a href="./productos-notables.html">Productos notables</a>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un producto se deriva con la regla del producto:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(xy)'&nbsp;=&nbsp;xy'</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(xy)'&nbsp;=&nbsp;y + xy'</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La constante del otro lado también deriva en 0:</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2x + 2yy'&nbsp;=&nbsp;25</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2x + 2yy'&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para despejar y', junta todos los términos con y' y factoriza:</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>2x + 2yy' + 3y'&nbsp;=&nbsp;0</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x + 3y'</span><span class="fr__d">2y</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2x</span><span class="fr__d">2y + 3</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El punto tiene que estar en la curva:</p>
+        <div class="tele-formulas di-formulas-una">
+          <p><span>x<sup>2</sup> + y<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(2, 3): 4 + 9&nbsp;≠&nbsp;25</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(3, 4): 9 + 16&nbsp;=&nbsp;25</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un binomio al cuadrado, con la cadena: lo de adentro lleva y'.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">[(x + y)<sup>2</sup>]'&nbsp;=&nbsp;2(x + y)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">[(x + y)<sup>2</sup>]'&nbsp;=&nbsp;2(x + y)(1 + y')</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosDi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosDi">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: deriva término por término, junta los y' y simplifica.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Deriva sin despejar <span class="expresion">3x<sup>2</sup>y + y<sup>3</sup>&nbsp;=&nbsp;14</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2xy</span><span class="fr__d">x<sup>2</sup> + y<sup>2</sup></span></span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Deriva cada término</span><p>3x<sup>2</sup>y es un producto:
+            <span class="expresion">(3x<sup>2</sup>y)'&nbsp;=&nbsp;3(2xy + x<sup>2</sup>y')</span>, o sea, <span class="expresion">6xy + 3x<sup>2</sup>y'</span>.
+            Con la cadena, <span class="expresion">(y<sup>3</sup>)'&nbsp;=&nbsp;3y<sup>2</sup>y'</span>. El 14 deriva en 0. Queda
+            <span class="expresion">6xy + 3x<sup>2</sup>y' + 3y<sup>2</sup>y'&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">Junta los y'</span><p>
+            <span class="expresion">y'(3x<sup>2</sup> + 3y<sup>2</sup>)&nbsp;=&nbsp;−6xy</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">6xy</span><span class="fr__d">3x<sup>2</sup> + 3y<sup>2</sup></span></span></span>. Arriba y abajo sale 3 de factor común:
+            <span class="expresion">6xy&nbsp;=&nbsp;3 · 2xy</span> y <span class="expresion">3x<sup>2</sup> + 3y<sup>2</sup>&nbsp;=&nbsp;3(x<sup>2</sup> + y<sup>2</sup>)</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">2xy</span><span class="fr__d">x<sup>2</sup> + y<sup>2</sup></span></span></strong>, con el menos
+            adelante de la fracción.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">La recta tangente a <span class="expresion">x<sup>3</sup> + y<sup>3</sup>&nbsp;=&nbsp;9</span> en (1, 2)</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>m&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span></p>
+          <p>x + 4y − 9&nbsp;=&nbsp;0</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">¿Está en la curva?</span><p>
+            <span class="expresion">1<sup>3</sup> + 2<sup>3</sup>&nbsp;=&nbsp;1 + 8&nbsp;=&nbsp;9</span>: sí está.</p></li>
+          <li><span class="worked-steps__label">Deriva</span><p><span class="expresion">3x<sup>2</sup> + 3y<sup>2</sup>y'&nbsp;=&nbsp;0</span>, así que
+            <span class="expresion">y'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">3x<sup>2</sup></span><span class="fr__d">3y<sup>2</sup></span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">y<sup>2</sup></span></span></span>.</p></li>
+          <li><span class="worked-steps__label">La pendiente</span><p>En (1, 2):
+            <span class="expresion">m&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1<sup>2</sup></span><span class="fr__d">2<sup>2</sup></span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">La tangente</span><p>
+            <span class="expresion">y − 2&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">4</span></span>(x − 1)</span>. Por 4,
+            <span class="expresion">4y − 8&nbsp;=&nbsp;−x + 1</span>, o sea <span class="expresion">x + 4y − 9&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>La tangente es x + 4y − 9&nbsp;=&nbsp;0.</strong>
+            Compruébala con el punto: <span class="expresion">1 + 8 − 9&nbsp;=&nbsp;0</span>.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["di-ideas", "di-deriva", "di-punto", "di-deriva"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>derivacion-<wbr>implicita.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h1m2 0h1m3 0h3m1 0h1m1 0h1m2 0h3m1 0h7M4 5.5h1m5 0h1m5 0h1m2 0h1m1 0h1m2 0h3m5 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h4m3 0h6m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h1m1 0h2m2 0h1m2 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m6 0h1m2 0h4m3 0h2m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m1 0h1m3 0h3m1 0h2m1 0h1m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h5m3 0h2m2 0h1m1 0h5m2 0h1m1 0h5m2 0h1M4 13.5h2m1 0h1m1 0h1m1 0h1m8 0h2m1 0h3m1 0h1m1 0h4m3 0h4M5 14.5h2m2 0h5m1 0h2m3 0h1m1 0h1m4 0h1m1 0h3m3 0h1M6 15.5h1m1 0h2m2 0h2m3 0h1m3 0h5m1 0h2m1 0h3m1 0h3m1 0h2M5 16.5h1m1 0h2m1 0h1m1 0h1m1 0h2m1 0h5m1 0h6m3 0h4m1 0h4M5 17.5h1m1 0h1m5 0h2m4 0h3m3 0h3m2 0h3m3 0h2M4 18.5h3m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m1 0h4m1 0h4m2 0h5M9 19.5h1m1 0h6m8 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3M4 20.5h2m3 0h2m2 0h2m2 0h4m2 0h6m4 0h3m1 0h4M5 21.5h1m2 0h1m3 0h3m2 0h2m3 0h1m3 0h2m2 0h3m2 0h3m1 0h1M4 22.5h1m2 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h1m3 0h5m1 0h2M7 23.5h3m2 0h1m5 0h5m1 0h4m2 0h1m7 0h2M7 24.5h5m1 0h5m3 0h1m1 0h4m1 0h1m3 0h4m2 0h1M5 25.5h1m2 0h2m4 0h3m1 0h2m7 0h2m2 0h2m2 0h2M6 26.5h3m1 0h1m2 0h1m1 0h1m1 0h5m2 0h2m1 0h1m1 0h4m2 0h4M8 27.5h1m3 0h3m1 0h2m1 0h1m1 0h2m2 0h2m4 0h1m3 0h2m1 0h2M6 28.5h1m1 0h1m1 0h1m1 0h5m5 0h1m1 0h3m3 0h1m1 0h4m1 0h4M4 29.5h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m6 0h1m1 0h5m2 0h1M6 30.5h1m3 0h2m2 0h1m2 0h1m2 0h3m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1M7 31.5h1m4 0h2m2 0h1m4 0h1m3 0h1m1 0h2m2 0h3m1 0h1m2 0h1m1 0h1M4 32.5h2m2 0h6m1 0h1m1 0h1m1 0h3m1 0h6m2 0h8M12 33.5h4m3 0h3m4 0h2m2 0h1m1 0h1m3 0h1M4 34.5h7m1 0h3m2 0h3m2 0h1m1 0h5m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h2m1 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m6 0h1m4 0h1m4 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m3 0h1m4 0h1m1 0h1m4 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m2 0h3m2 0h4m1 0h5m3 0h1m1 0h1m2 0h1m1 0h2M4 40.5h7m1 0h1m1 0h2m2 0h1m1 0h2m2 0h4m3 0h1m3 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaDi">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaDi">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:derivacion-implicita" data-modos='[
+      {"id":"deriva","nombre":"Deriva","generadores":["di-deriva"]},
+      {"id":"punto","nombre":"En un punto","generadores":["di-punto"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["di-ideas","di-deriva","di-punto"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-derivacion-implicita.pdf?v=20261216" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/gases-ideales.html">En física: los gases ideales →</a>
+  </nav>
+</footer>
+</body>
+</html>

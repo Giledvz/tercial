@@ -1,0 +1,202 @@
+/* La derivación implícita: las dos escenas (la tangente que le da la vuelta a la circunferencia, con su radio, y las dos
+   ramas que se iluminan por turnos), la tabla de Compara y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Las clases llevan el prefijo di-.
+   El color del nivel marca sólo la curva (o la rama que se ilumina), sus puntos y la pendiente que se lee. La
+   cuadrícula, el marco, los ejes, la tangente, el radio, la marca del ángulo recto y la recta vertical van en los
+   neutros: lo que es cada cosa se dice con texto. Los textos de las escenas van con la letra del texto (IBM Plex Sans),
+   que trae cifras claras, el ² y el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- Las escenas ---------- */
+.di-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.di-escena-figura .di-escena { max-width: 100%; }
+
+.di-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.di-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.di-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.di-marca { fill: var(--color-text-secondary); font-size: 12.5px; }
+.di-nombre { fill: var(--color-text-secondary); font-size: 14px; font-style: italic; }
+
+.di-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Una rama apagada: la curva en un neutro, más delgada; la que se ilumina va encima, del color del nivel. */
+.di-curva--apagada {
+  stroke: var(--color-text-meta);
+  stroke-width: 1.6;
+}
+
+.di-tangente {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.di-radio {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+/* La marca del ángulo recto entre el radio y la tangente. */
+.di-angulo {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: miter;
+}
+
+/* La recta vertical que recorre la circunferencia, punteada, como las de Funciones. */
+.di-vertical {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 4;
+}
+
+.di-centro { fill: var(--color-text-secondary); stroke: none; }
+
+.di-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+/* Donde la recta vertical corta la circunferencia mientras se mueve: un anillo neutro. */
+.di-corte {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.3;
+}
+
+/* Lo que se lee, del tamaño que aguanta el panel: en la tele, la escena se proyecta al tope de alto de las figuras. */
+.di-fila { fill: var(--color-text-primary); font-size: 16px; }
+.di-fila--meta { fill: var(--color-text-secondary); font-size: 14px; }
+.di-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como ya lo hace la tele (leccion.css): con la raya del ancho del
+   numerador, x sobre x + 2y quedaría con una rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- En la lectura ---------- */
+/* Una fracción apilada y el signo que la sigue («,», «:», «.») no se parten: el signo nunca empieza un renglón. */
+.di-junto { white-space: nowrap; }
+
+/* ---------- Lo que en la tele es pantalla propia ---------- */
+/* Al leer conserva el aire que llevaría solo. */
+.di-bloque { margin-top: var(--space-7); }
+
+/* ---------- La tabla de Compara ---------- */
+/* Los rótulos de las filas llevan letras de fórmula, como (4, 5): ni mayúsculas ni separación de rótulo, que cambiarían
+   sus letras. Cada paso, en un renglón, sin partirse: una cuenta partida a media fracción no se lee. En el celular, la
+   tabla se desplaza de lado dentro de su recuadro, como las demás tablas. */
+.reference-table.di-tabla { min-width: 0; }
+.di-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.di-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.di-tabla th,
+.di-tabla td { white-space: nowrap; }
+.di-tabla td { color: var(--color-text-primary); vertical-align: middle; }
+.di-tabla .fr { margin-block: .15em; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .di-tabla,
+html[data-proyeccion] .es-proyectada .di-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en
+   las demás lecciones. */
+html[data-proyeccion] .es-proyectada .di-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.di-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.di-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; o rótulo y fórmula, sin flecha. */
+html[data-proyeccion] .es-proyectada .tele-formulas.di-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.di-formulas-par { grid-template-columns: repeat(2, auto); }
+
+/* Una fórmula antes de un «así no / así sí»: el problema, y abajo, las dos respuestas. */
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de Compara: que se lea de lejos, como la de Las fracciones algebraicas. Los rótulos de las columnas se
+   quedan del tamaño de los demás rótulos. */
+html[data-proyeccion] .es-proyectada .di-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .di-tabla tbody th { font-size: calc(var(--u) * 1.9); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .di-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Los ejemplos: el planteo es una ecuación; un poco más grande que el de leccion.css, para que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.6); }
+
+/* En el reto, una fracción apilada mide casi dos renglones: en el enunciado y en las opciones va un poco más chica
+   que un número solo, como en La derivada, para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, −(2x + y)/(x + 2y), no apiladas a media frase.
+   Lo que en línea necesita paréntesis (un numerador o un denominador de varios términos o de varios factores) lo
+   marca el generador con di-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.di-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.di-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.di-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.di-p::after { content: ')'; }

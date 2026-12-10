@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los gases ideales · Física · Tercial</title>
+<meta name="description" content="La teoría cinética, la presión y la temperatura de un gas, las leyes de Boyle, Charles y Gay-Lussac, la ley general y la ecuación de estado, PV = nRT. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-gases-ideales">
+<meta name="tercial:resource-title" content="Los gases ideales">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="gases-ideales">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./gases-ideales.css?v=20261216">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-gases-ideales.js?v=20261216"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-gases-ideales.js?v=20261216"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 28 · Física</p>
+    <h1 class="hero__title">Los gases <em>ideales</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una bolsa de papas que se cierra en la playa llega inflada a la Ciudad
+      de México. Un gas son muchísimas partículas que vuelan y chocan: de sus choques sale la presión, y de su rapidez, la
+      temperatura. Aquí ves la teoría cinética, la presión y la temperatura de un gas, las leyes de Boyle, Charles y
+      Gay-Lussac, la ley general y la ecuación de estado, <span class="expresion">PV = nRT</span>.</span><span
+      data-solo-proyeccion>La teoría cinética, la presión y la temperatura de un gas, las leyes de Boyle, Charles y
+      Gay-Lussac, la ley general y la ecuación de estado.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 4 del temario: termodinámica</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/derivacion-implicita.html">En matemáticas: la derivación implícita</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaGas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaGas">
+        <span class="lesson-section__kicker">Idea central</span> Partículas que chocan
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un gas son muchísimas partículas que vuelan al azar, muy separadas.</p>
+      <p class="tele-idea__apoyo">Sus choques contra las paredes son la presión.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Partículas que <em>chocan</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Abre un frasco de perfume en una esquina del salón y, al rato, huele en todo el salón: sus partículas vuelan entre
+          las del aire, chocando unas con otras. Un gas son muchísimas partículas que se mueven al azar, muy separadas: en el
+          aire, la distancia entre ellas es&nbsp;≈&nbsp;10 veces su tamaño.</p>
+        <p>Cada vez que una partícula choca contra una pared, la empuja un poquito. Son tantos choques que el empuje se siente
+          parejo: ésa es la <strong>presión</strong> del gas. Y la <strong>temperatura</strong>, en kelvin, mide la energía
+          cinética promedio de las partículas, como viste en
+          <a href="./calor-temperatura.html#ideaCalor">Calor y temperatura</a>: más caliente, más rápido se mueven.</p>
+        <p>Si cambias el volumen o la temperatura de un gas, cambia su presión, y las leyes de los gases dicen cuánto. Aquí
+          ves la teoría cinética, las leyes de Boyle, Charles y Gay-Lussac, la ley general y la ecuación de estado,
+          <span class="expresion">PV = nRT</span>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La temperatura en kelvin mide su energía cinética promedio.</p>
+        <p class="tele-idea__apoyo">Más caliente, más rápido se mueven.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si cambias el volumen o la temperatura, cambia la presión.</p>
+        <p class="tele-idea__apoyo">Las leyes de los gases dicen cuánto.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las letras de esta lección.</strong> Aquí P es la presión; V, el
+        volumen; T, la temperatura en kelvin; n, los moles, y R, la constante de los gases. En
+        <a href="./circuitos-resistencias.html">Los circuitos de resistencias</a>, V era el voltaje, P la potencia y R la
+        resistencia; aquí no.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las letras de hoy.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Presión</span><span>P</span></p>
+          <p><span class="tele-formulas__rotulo">Volumen</span><span>V</span></p>
+          <p><span class="tele-formulas__rotulo">Temperatura</span><span>T</span></p>
+          <p><span class="tele-formulas__rotulo">Moles</span><span>n</span></p>
+          <p><span class="tele-formulas__rotulo">Constante</span><span>R</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En Circuitos, V era el voltaje, P la potencia y R la resistencia.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaGas" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaGas">
+        <span class="lesson-section__kicker">Observa</span> Apretar el gas y calentarlo
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un cilindro con un émbolo y 30 partículas que vuelan al azar. Arriba a la
+      derecha, un medidor de presión, conectado al fondo con un tubo; pegado a la pared, un termómetro; a la izquierda, la
+      escala del volumen, con una marca cada medio litro. Empieza con 3&nbsp;L a 1&nbsp;atm y 27&nbsp;°C, que son 300&nbsp;K. Va en cámara
+      lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-gi" data-escena-fisica="boyle" viewBox="0 0 480 300" role="img" aria-labelledby="boyleTitulo">
+        <title id="boyleTitulo">Un cilindro con un émbolo y 30 partículas que vuelan y rebotan en las paredes. Empieza con
+          3 L, 1 atm y 27 °C, que son 300 K. El émbolo baja a 2 L: la aguja del medidor sube a 1.5 atm. Luego baja a 1.5 L: la
+          presión llega a 2 atm. El termómetro se queda en 27 °C: las partículas van igual de rápido, pero chocan más seguido
+          contra las paredes.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Con la temperatura fija, a la mitad del volumen, el doble de presión.</strong><span data-solo-lectura> El
+        émbolo baja de 3&nbsp;L a 2&nbsp;L, y luego a 1.5&nbsp;L. Las partículas no van más rápido: la temperatura sigue en 300&nbsp;K. Pero tienen
+        menos espacio y chocan más seguido contra las paredes, así que la presión sube: 1.5&nbsp;atm con 2&nbsp;L, y 2&nbsp;atm con 1.5&nbsp;L, la
+        mitad de los 3&nbsp;L. En las tres paradas, <span class="expresion">PV = 3 atm·L</span>. Ésa es la ley de
+        Boyle.</span><span data-solo-proyeccion> Misma rapidez, más choques.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="gi-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>El mismo gas: 3&nbsp;L a 1&nbsp;atm y 27&nbsp;°C. Ahora dos pernos sujetan el émbolo, así
+        que el volumen no cambia, y una flama calienta el gas.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-gi" data-escena-fisica="gay-lussac" viewBox="0 0 480 300" role="img" aria-labelledby="gayLussacTitulo">
+          <title id="gayLussacTitulo">El mismo cilindro, con 3 L, 1 atm y 27 °C. Dos pernos sujetan el émbolo. Abajo se prende
+            una flama: el termómetro sube a 177 °C, que son 450 K, y el medidor a 1.5 atm. Se prende otra vez: 327 °C, que son
+            600 K, y 2 atm. Las partículas van cada vez más rápido, y chocan más seguido y más fuerte.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con el volumen fijo, al doble de kelvin, el doble de presión.</strong><span data-solo-lectura> La flama
+          calienta el gas de 300&nbsp;K a 450&nbsp;K, y luego a 600&nbsp;K, el doble. Las partículas van más rápido, así que chocan más seguido
+          y más fuerte, y la presión sube en la misma proporción que los kelvin: 1.5&nbsp;atm y 2&nbsp;atm. En grados Celsius, de 27&nbsp;°C a
+          327&nbsp;°C, no es el doble. La rapidez tampoco se duplica: con el doble de kelvin, las partículas van&nbsp;≈&nbsp;1.4 veces más
+          rápido; con el cuádruple, al doble. Ésa es la ley de Gay-Lussac.</span><span data-solo-proyeccion> Más rápido:
+          choques más seguidos y más fuertes.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasModelo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasModelo">
+        <span class="lesson-section__kicker">Reglas</span> La teoría cinética
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En el gas ideal, las partículas son muy chicas comparadas con la distancia entre ellas.</p>
+      <p class="tele-idea__apoyo">No se atraen y chocan sin perder energía.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">La <strong>teoría cinética</strong> explica un gas con un modelo sencillo, el <strong>gas
+        ideal</strong>: las partículas son muy chicas comparadas con la distancia entre ellas, no se atraen y chocan sin
+        perder energía, como bolas de billar perfectas. Los gases de todos los días, como el aire de un cuarto o el de un
+        globo, se portan casi así.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La presión son los choques</span><p>Cada choque empuja la pared. La presión es
+          esa fuerza entre el área de la pared, <span class="expresion">P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span>, como en
+          <a href="./densidad-presion.html#reglasPresion">Densidad y presión</a>. Más choques por segundo, o más fuertes, más
+          presión.</p></li>
+        <li><span class="worked-steps__label">Sus unidades</span><p>En pascales, <span class="expresion">1&nbsp;Pa = 1 N/m²</span>.
+          Para los gases se usa más la atmósfera, la presión del aire al nivel del mar:
+          <span class="expresion">1&nbsp;atm = 760&nbsp;mmHg&nbsp;≈&nbsp;101,300&nbsp;Pa</span>. Los mmHg son milímetros de mercurio: al nivel del
+          mar, el aire sostiene una columna de mercurio de 760&nbsp;mm. En la Ciudad de México, a unos 2,240&nbsp;m de altura, hay menos
+          aire arriba:&nbsp;≈&nbsp;0.76&nbsp;atm.</p></li>
+        <li><span class="worked-steps__label">La temperatura es la energía</span><p>La energía cinética promedio de las
+          partículas es proporcional a la temperatura en kelvin: al doble de kelvin, el doble de energía. En grados Celsius
+          no: de 27&nbsp;°C a 54&nbsp;°C no es el doble, porque en kelvin va de 300&nbsp;K a 327&nbsp;K, apenas 9&nbsp;% más. Por eso, en kelvin:
+          <span class="expresion">K = °C + 273</span>, como en
+          <a href="./calor-temperatura.html#reglasEscalas">Calor y temperatura</a>.</p></li>
+        <li><span class="worked-steps__label">El cero absoluto</span><p>En 0&nbsp;K, que son −273&nbsp;°C, las partículas ya no
+          tendrían energía cinética. Es el <strong>cero absoluto</strong>: no hay temperaturas más bajas, y en kelvin no hay
+          números negativos.</p></li>
+      </ol>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La presión es el empuje de los choques contra las paredes.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Presión</span><span>P = <span class="fr"><span class="fr__n">F</span><span class="fr__d">A</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Más choques, o más fuertes, más presión.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sus unidades.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Nivel del mar</span><span>1&nbsp;atm = 760&nbsp;mmHg</span></p>
+          <p><span class="tele-formulas__rotulo">En pascales</span><span>1&nbsp;atm&nbsp;≈&nbsp;101,300&nbsp;Pa</span></p>
+          <p><span class="tele-formulas__rotulo">Ciudad de México</span><span>≈&nbsp;0.76&nbsp;atm</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La energía cinética promedio es proporcional a los kelvin.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Kelvin</span><span>K = °C + 273</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Al doble de kelvin, el doble de energía; en °C, no.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De 27&nbsp;°C a 54&nbsp;°C no es el doble.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En kelvin</p>
+            <p>27 + 273 = 300&nbsp;K</p>
+            <p>54 + 273 = 327&nbsp;K</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">Apenas 9&nbsp;% más energía.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">0&nbsp;K = −273&nbsp;°C: el cero absoluto.</p>
+        <p class="tele-idea__apoyo">Las partículas ya no tendrían energía cinética. No hay nada más frío.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLeyes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLeyes">
+        <span class="lesson-section__kicker">Reglas</span> Las tres leyes
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con la misma cantidad de gas, una cosa se queda fija y las otras dos cambian juntas.</p>
+      <p class="tele-idea__apoyo">Boyle, Charles y Gay-Lussac.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las tres leyes de los gases son para la misma cantidad de gas, que pasa de un
+      estado 1 a un estado 2. En cada una, algo se queda fijo: la temperatura, la presión o el volumen. Y en las tres, la
+      temperatura va <strong>siempre en kelvin</strong>.</p>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Boyle: con la temperatura fija.</strong> La presión y el volumen
+        son inversamente proporcionales, como en
+        <a href="./vectores-proporcionalidad.html#ideaProporcion">Vectores y razonamiento proporcional</a>: a la mitad del
+        volumen, el doble de presión. Su producto no cambia:
+        <span class="expresion">P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></span>. Es la primera escena:
+        <span class="expresion">1 × 3 = 1.5 × 2 = 2 × 1.5 = 3</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Boyle: con T fija, P y V son inversamente proporcionales.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Boyle</span><span>P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">A la mitad del volumen, el doble de presión.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La bolsa de papas.</strong> Una bolsa de papas se cierra en la
+        costa, a 1&nbsp;atm, con 0.76&nbsp;L de aire, y llega a la Ciudad de México, a&nbsp;≈&nbsp;0.76&nbsp;atm, a la misma temperatura. Su volumen:
+        <span class="expresion">V<sub>2</sub> = <span class="fr"><span class="fr__n">P<sub>1</sub>V<sub>1</sub></span><span class="fr__d">P<sub>2</sub></span></span> = <span class="fr"><span class="fr__n">1 × 0.76</span><span class="fr__d">0.76</span></span> = 1&nbsp;L</span>.
+        Por eso llega inflada: afuera hay menos presión, y el aire de adentro se expande hasta igualarla.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una bolsa de papas sube a la Ciudad de México.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p>P<sub>1</sub> = 1&nbsp;atm</p>
+            <p>V<sub>1</sub> = 0.76&nbsp;L</p>
+            <p>P<sub>2</sub> = 0.76&nbsp;atm</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p>V<sub>2</sub> = <span class="fr"><span class="fr__n">1 × 0.76</span><span class="fr__d">0.76</span></span> = 1&nbsp;L</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gi-paso gi-puente" data-diapositiva="dos" data-figura="compacta">
+      <p class="editorial-note" data-solo-lectura><strong>El puente con la mate.</strong> Con la temperatura fija, si dibujas
+        la presión contra el volumen, los puntos de la escena caen en una curva: <span class="expresion">PV = 3</span> es
+        una <a href="../matematicas/hiperbola.html">hipérbola</a>. Al crecer el volumen, la presión baja,
+        primero rápido y luego cada vez más despacio. Qué tan rápido baja en cada punto lo dice la
+        <a href="../matematicas/derivacion-implicita.html">derivación implícita</a>, en Matemáticas.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con T fija, P contra V es una hipérbola.</p>
+        <p class="tele-idea__apoyo">Qué tan rápido baja P lo dice la derivación implícita.</p>
+      </div>
+      <figure class="leccion-figura gi-hip-figura" data-lado="figura">
+        <svg class="gi-hip" viewBox="0 0 320 240" role="img" aria-labelledby="hipTitulo"><title id="hipTitulo">La gráfica de la presión contra el volumen, con la temperatura fija: la hipérbola PV = 3. Pasa por los tres puntos de la escena: 3 L y 1 atm, 2 L y 1.5 atm, y 1.5 L y 2 atm. Al crecer el volumen, la presión baja, primero rápido y luego cada vez más despacio.</title><path class="gi-hip__guia" d="M168 200V160H48M128 200V140H48M108 200V120H48"/><path class="gi-hip__eje" d="M48 200H312M48 200V20M88 200v4M128 200v4M168 200v4M208 200v4M248 200v4M288 200v4M48 160h-4M48 120h-4M48 80h-4M48 40h-4"/><path class="gi-hip__curva" d="M78 40L80 50L82 58.8L84 66.7L86 73.7L88 80L90 85.7L92 90.9L94 95.7L96 100L98 104L100 107.7L102 111.1L104 114.3L106 117.2L108 120L110 122.6L112 125L114 127.3L116 129.4L118 131.4L120 133.3L122 135.1L124 136.8L126 138.5L128 140L130 141.5L132 142.9L134 144.2L136 145.5L138 146.7L140 147.8L142 148.9L144 150L146 151L148 152L150 152.9L152 153.8L154 154.7L156 155.6L158 156.4L160 157.1L162 157.9L164 158.6L166 159.3L168 160L170 160.7L172 161.3L174 161.9L176 162.5L178 163.1L180 163.6L182 164.2L184 164.7L186 165.2L188 165.7L190 166.2L192 166.7L194 167.1L196 167.6L198 168L200 168.4L202 168.8L204 169.2L206 169.6L208 170L210 170.4L212 170.7L214 171.1L216 171.4L218 171.8L220 172.1L222 172.4L224 172.7L226 173L228 173.3L230 173.6L232 173.9L234 174.2L236 174.5L238 174.7L240 175L242 175.3L244 175.5L246 175.8L248 176L250 176.2L252 176.5L254 176.7L256 176.9L258 177.1L260 177.4L262 177.6L264 177.8L266 178L268 178.2L270 178.4L272 178.6L274 178.8L276 178.9L278 179.1L280 179.3L282 179.5L284 179.7L286 179.8L288 180L290 180.2L292 180.3L294 180.5L296 180.6L298 180.8"/><circle class="gi-hip__punto" cx="168" cy="160" r="4"/><circle class="gi-hip__punto" cx="128" cy="140" r="4"/><circle class="gi-hip__punto" cx="108" cy="120" r="4"/><text class="gi-hip__texto" x="88" y="217" text-anchor="middle">1</text><text class="gi-hip__texto" x="128" y="217" text-anchor="middle">2</text><text class="gi-hip__texto" x="168" y="217" text-anchor="middle">3</text><text class="gi-hip__texto" x="208" y="217" text-anchor="middle">4</text><text class="gi-hip__texto" x="248" y="217" text-anchor="middle">5</text><text class="gi-hip__texto" x="288" y="217" text-anchor="middle">6</text><text class="gi-hip__texto" x="40" y="164" text-anchor="end">1</text><text class="gi-hip__texto" x="40" y="124" text-anchor="end">2</text><text class="gi-hip__texto" x="40" y="84" text-anchor="end">3</text><text class="gi-hip__texto" x="40" y="44" text-anchor="end">4</text><text class="gi-hip__rotulo" x="312" y="234" text-anchor="end">V (L)</text><text class="gi-hip__rotulo" x="30" y="13" text-anchor="start">P (atm)</text><text class="gi-hip__rotulo" x="196" y="156" text-anchor="start">PV = 3</text></svg>
+      </figure>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Charles: con la presión fija.</strong> El volumen y la temperatura
+        en kelvin son directamente proporcionales: al doble de kelvin, el doble de volumen. Su cociente no cambia:
+        <span class="expresion"><span class="fr"><span class="fr__n">V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span>. Un globo
+        se encoge en el congelador y crece al sol: adentro, la presión es casi la de afuera, y no cambia.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Charles: con P fija, V y T son directamente proporcionales.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Charles</span><span><span class="fr"><span class="fr__n">V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Al doble de kelvin, el doble de volumen.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Gay-Lussac: con el volumen fijo.</strong> La presión y la
+        temperatura en kelvin son directamente proporcionales:
+        <span class="expresion"><span class="fr"><span class="fr__n">P<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">P<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span>. Es la
+        segunda escena. Un frasco de vidrio cerrado, a 1&nbsp;atm y 27&nbsp;°C, se queda en un coche al sol y llega a 57&nbsp;°C: de 300&nbsp;K a
+        330&nbsp;K, así que <span class="expresion">P<sub>2</sub> = <span class="fr"><span class="fr__n">1 × 330</span><span class="fr__d">300</span></span> = 1.1&nbsp;atm</span>. Por eso no se calienta
+        un aerosol: la presión de adentro sube y la lata puede reventar.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Gay-Lussac: con V fijo, P y T son directamente proporcionales.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Gay-Lussac</span><span><span class="fr"><span class="fr__n">P<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">P<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Por eso no se calienta un aerosol.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La ley general.</strong> Junta las tres:
+        <span class="expresion"><span class="fr"><span class="fr__n">P<sub>1</sub>V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">P<sub>2</sub>V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span>.
+        Sirve cuando cambian las tres cantidades. Si una se queda fija, se cancela y queda una de las otras leyes: con T
+        fija, Boyle; con P fija, Charles; con V fijo, Gay-Lussac.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La ley general junta las tres.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">General</span><span><span class="fr"><span class="fr__n">P<sub>1</sub>V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">P<sub>2</sub>V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Lo que se queda fijo se cancela.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Un cilindro de laboratorio con 6&nbsp;L de gas a
+        1&nbsp;atm y 27&nbsp;°C se aprieta a 5&nbsp;L y se calienta a 127&nbsp;°C. En kelvin, 300&nbsp;K y 400&nbsp;K:
+        <span class="expresion">P<sub>2</sub> = <span class="fr"><span class="fr__n">P<sub>1</sub>V<sub>1</sub>T<sub>2</sub></span><span class="fr__d">T<sub>1</sub>V<sub>2</sub></span></span> = <span class="fr"><span class="fr__n">1 × 6 × 400</span><span class="fr__d">300 × 5</span></span> = <span class="fr"><span class="fr__n">2,400</span><span class="fr__d">1,500</span></span> = 1.6&nbsp;atm</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">6&nbsp;L a 1&nbsp;atm y 27&nbsp;°C; luego, 5&nbsp;L y 127&nbsp;°C.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En kelvin</p>
+            <p>T<sub>1</sub> = 27 + 273 = 300&nbsp;K</p>
+            <p>T<sub>2</sub> = 127 + 273 = 400&nbsp;K</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿Qué presión tiene al final?</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La presión</p>
+            <p>P<sub>2</sub> = <span class="fr"><span class="fr__n">1 × 6 × 400</span><span class="fr__d">300 × 5</span></span></p>
+            <p>P<sub>2</sub> = <span class="fr"><span class="fr__n">2,400</span><span class="fr__d">1,500</span></span> = 1.6&nbsp;atm</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Siempre en kelvin.</strong> En las tres leyes y en la general, la
+        temperatura va en kelvin. La presión y el volumen pueden ir en atm o en mmHg, en L o en mL, con tal de que sea la misma
+        unidad de los dos lados: el resultado sale en esa unidad.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Siempre en kelvin.</p>
+        <p class="tele-idea__apoyo">P y V, en las mismas unidades de los dos lados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEstado" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEstado">
+        <span class="lesson-section__kicker">Reglas</span> La ecuación de estado
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La ecuación de estado junta P, V y T con los moles, n.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Estado</span><span>PV = nRT</span></p>
+        <p><span class="tele-formulas__rotulo">Constante</span><span>R = 0.082&nbsp;<span class="fr"><span class="fr__n">atm·L</span><span class="fr__d">mol·K</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Todo en atm, L, mol y K.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Las tres leyes comparan dos estados del mismo gas. La <strong>ecuación de estado del gas
+        ideal</strong> describe uno solo, con la cantidad de gas: <span class="expresion">PV = nRT</span>. Aquí n son los
+        moles y R es la constante de los gases, <span class="expresion">R = 0.082&nbsp;atm·L/(mol·K)</span>, la misma para
+        cualquier gas. Con ella, todo va en atm, L, mol y K.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">El mol</span><p>Un mol es una docena gigante:
+          <span class="expresion">6.022 × 10<sup>23</sup></span> partículas, como en
+          <a href="../ecoems/quimica/mol-masa-molar.html#ideaMol">Mol y masa molar</a>, de Química. Dos moles de oxígeno son el
+          doble de partículas que un mol.</p></li>
+        <li><span class="worked-steps__label">Un mol de cualquier gas</span><p>A 0&nbsp;°C y 1&nbsp;atm, un mol de cualquier gas ocupa
+         &nbsp;≈&nbsp;22.4&nbsp;L. A 27&nbsp;°C, que son 300&nbsp;K, ocupa <span class="expresion">V = <span class="fr"><span class="fr__n">nRT</span><span class="fr__d">P</span></span> = <span class="fr"><span class="fr__n">1 × 0.082 × 300</span><span class="fr__d">1</span></span> = 24.6&nbsp;L</span>.</p></li>
+        <li><span class="worked-steps__label">Los cuatro despejes</span><p>Como en
+          <a href="./despejes.html#reglasDeshacer">Despejes en fórmulas físicas</a>:
+          <span class="expresion">P = <span class="fr"><span class="fr__n">nRT</span><span class="fr__d">V</span></span></span>, <span class="expresion">V = <span class="fr"><span class="fr__n">nRT</span><span class="fr__d">P</span></span></span>,
+          <span class="expresion">n = <span class="fr"><span class="fr__n">PV</span><span class="fr__d">RT</span></span></span> y <span class="expresion">T = <span class="fr"><span class="fr__n">PV</span><span class="fr__d">nR</span></span></span>.</p></li>
+        <li><span class="worked-steps__label">Las unidades, antes</span><p>Con R = 0.082, los mL se pasan a litros y los
+          mmHg a atmósferas, como en <a href="./conversiones-unidades.html#reglasFactor">Conversiones de unidades</a>:
+          <span class="expresion">500&nbsp;<span class="conv-u conv-u--tachada">mL</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;L</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">mL</span></span></span><span class="conv-par">)</span></span> = 0.5&nbsp;L</span> y <span class="expresion">380&nbsp;<span class="conv-u conv-u--tachada">mmHg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;atm</span><span class="fr__d">760&nbsp;<span class="conv-u conv-u--tachada">mmHg</span></span></span><span class="conv-par">)</span></span> = 0.5&nbsp;atm</span>.</p></li>
+        <li><span class="worked-steps__label">En otras unidades</span><p>Con la presión en pascales y el volumen en m³, R vale
+          <span class="expresion">8.31&nbsp;J/(mol·K)</span>. Es la misma constante en otras unidades; aquí usamos 0.082.</p></li>
+      </ol>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un mol es una docena gigante: 6.022 × 10<sup>23</sup> partículas.</p>
+        <p class="tele-idea__apoyo">De cualquier gas, a 0&nbsp;°C y 1&nbsp;atm, ocupa&nbsp;≈&nbsp;22.4&nbsp;L.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los cuatro despejes.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Presión</span><span>P = <span class="fr"><span class="fr__n">nRT</span><span class="fr__d">V</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Volumen</span><span>V = <span class="fr"><span class="fr__n">nRT</span><span class="fr__d">P</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Moles</span><span>n = <span class="fr"><span class="fr__n">PV</span><span class="fr__d">RT</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Temperatura</span><span>T = <span class="fr"><span class="fr__n">PV</span><span class="fr__d">nR</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Antes de usar R, pasa las unidades.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Volumen</span><span>500&nbsp;mL</span><span class="tele-formulas__flecha" aria-hidden="true">→</span><span>0.5&nbsp;L</span></p>
+          <p><span class="tele-formulas__rotulo">Presión</span><span>380&nbsp;mmHg</span><span class="tele-formulas__flecha" aria-hidden="true">→</span><span>0.5&nbsp;atm</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Entre 1,000 y entre 760.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaGas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaGas">
+        <span class="lesson-section__kicker">Compara</span> Las tres leyes, lado a lado
+      </h2>
+    </header>
+    <div class="reference-table-wrap" role="region" aria-label="Las tres leyes, lado a lado" tabindex="0">
+      <table class="reference-table gi-tabla">
+        <caption class="visually-hidden">Las leyes de Boyle, Charles y Gay-Lussac: qué se queda fijo, su fórmula y si la
+          relación es directa o inversa</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Se queda fija</th><th scope="col" data-solo-lectura>Fórmula</th><th scope="col">Relación</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Boyle</th><td><span data-solo-lectura>la temperatura</span><span data-solo-proyeccion>T</span></td>
+            <td data-solo-lectura><span class="expresion">P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub></span></td><td>inversa</td></tr>
+          <tr><th scope="row">Charles</th><td><span data-solo-lectura>la presión</span><span data-solo-proyeccion>P</span></td>
+            <td data-solo-lectura><span class="expresion"><span class="fr"><span class="fr__n">V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span></td><td>directa</td></tr>
+          <tr><th scope="row">Gay-Lussac</th><td><span data-solo-lectura>el volumen</span><span data-solo-proyeccion>V</span></td>
+            <td data-solo-lectura><span class="expresion"><span class="fr"><span class="fr__n">P<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">P<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span></td><td>directa</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Para recordar.</strong> Las tres son la ley general con algo fijo,
+      que se cancela. Boyle es la única inversa: si el volumen baja, la presión sube. En las otras dos, los kelvin y lo
+      que cambia suben juntos.</p>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Boyle es la única inversa.</p>
+        <p class="tele-idea__apoyo">Las tres son la ley general con algo fijo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoGas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoGas">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con la presión fija, un gas se calienta de 20&nbsp;°C a 40&nbsp;°C.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el doble de volumen</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">de 293&nbsp;K a 313&nbsp;K:&nbsp;≈&nbsp;7&nbsp;% más</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Siempre en kelvin</span><p>De 20&nbsp;°C a 40&nbsp;°C, el volumen de un gas no se
+        duplica: en kelvin va de 293&nbsp;K a 313&nbsp;K, y crece apenas&nbsp;≈&nbsp;7&nbsp;%. Duplicarlo pide el doble de kelvin: de 293&nbsp;K a 586&nbsp;K,
+        que son 313&nbsp;°C.</p></li>
+      <li><span class="worked-steps__label">Boyle es inversa</span><p>Al doble de presión, la mitad de volumen, no el doble.
+        Una jeringa tapada con 40&nbsp;mL de aire a 1&nbsp;atm, apretada hasta 2&nbsp;atm, queda con 20&nbsp;mL, no con 80&nbsp;mL.</p></li>
+      <li><span class="worked-steps__label">Las mismas unidades</span><p>En las leyes, P y V van en la misma unidad de los
+        dos lados. Con <span class="expresion">PV = nRT</span> y R = 0.082, todo en atm, L, mol y K.</p></li>
+      <li><span class="worked-steps__label">0&nbsp;°C no es 0&nbsp;K</span><p>0&nbsp;°C son 273&nbsp;K: el agua se congela, pero las
+        partículas se siguen moviendo. 0&nbsp;K son −273&nbsp;°C, el cero absoluto.</p></li>
+      <li><span class="worked-steps__label">Primero, las unidades</span><p>Una jeringa con 24.6&nbsp;mL de aire a
+        760&nbsp;mmHg y 27&nbsp;°C. Antes de usar R: <span class="expresion">24.6&nbsp;<span class="conv-u conv-u--tachada">mL</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;L</span><span class="fr__d">1,000&nbsp;<span class="conv-u conv-u--tachada">mL</span></span></span><span class="conv-par">)</span></span> = 0.0246&nbsp;L</span>,
+        <span class="expresion">760&nbsp;<span class="conv-u conv-u--tachada">mmHg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;atm</span><span class="fr__d">760&nbsp;<span class="conv-u conv-u--tachada">mmHg</span></span></span><span class="conv-par">)</span></span> = 1&nbsp;atm</span> y 300&nbsp;K. Entonces
+        <span class="expresion">n = <span class="fr"><span class="fr__n">1 × 0.0246</span><span class="fr__d">24.6</span></span> = 0.001&nbsp;mol</span>, y no 1&nbsp;mol, que sale si se te olvida pasar
+        los mL.</p></li>
+    </ol>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una jeringa tapada, con 40&nbsp;mL a 1&nbsp;atm, se aprieta hasta 2&nbsp;atm.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">80&nbsp;mL</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">20&nbsp;mL</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Boyle es inversa.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">0&nbsp;°C no es 0&nbsp;K.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">0&nbsp;°C = 0&nbsp;K</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">0&nbsp;°C = 273&nbsp;K</span></p>
+        </div>
+        <p class="tele-idea__apoyo">0&nbsp;K son −273&nbsp;°C, el cero absoluto.</p>
+      </div>
+    </div>
+    <div class="gi-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">24.6&nbsp;mL a 760&nbsp;mmHg y 300&nbsp;K: ¿cuántos moles?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">1&nbsp;mol</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">0.001&nbsp;mol</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Los mL a L y los mmHg a atm, antes de R.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosGas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosGas">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre y su
+        unidad: P<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub> y P<sub>2</sub>, V<sub>2</sub>, T<sub>2</sub>, o P, V, n y T.
+        Marca lo que te piden.</span><span data-solo-proyeccion>Nombra cada dato, con su unidad.</span></p></li>
+      <li><span class="worked-steps__label">Kelvin y unidades</span><p><span data-solo-lectura>Pasa las temperaturas a
+        kelvin, con <span class="expresion">K = °C + 273</span>. Si usas R = 0.082, los mL a L y los mmHg a
+        atm.</span><span data-solo-proyeccion>Todo en kelvin; con R, en atm y L.</span></p></li>
+      <li><span class="worked-steps__label">La ley</span><p><span data-solo-lectura>¿Qué se queda fijo? Usa esa ley, o la
+        general si cambian las tres; si hay moles, <span class="expresion">PV = nRT</span>. Despeja y
+        sustituye.</span><span data-solo-proyeccion>¿Qué se queda fijo?</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un globo de 4&nbsp;L, a 27&nbsp;°C, se mete al congelador, a −18&nbsp;°C. Con
+          la misma presión, ¿qué volumen tiene?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>V<sub>2</sub> = 3.4&nbsp;L</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>La misma cantidad de aire, con la presión fija: es Charles.
+            <span class="expresion">V<sub>1</sub> = 4&nbsp;L</span>, <span class="expresion">T<sub>1</sub> = 27&nbsp;°C</span> y
+            <span class="expresion">T<sub>2</sub> = −18&nbsp;°C</span>. Buscas V<sub>2</sub>.</p></li>
+          <li><span class="worked-steps__label">Los kelvin</span><p>
+            <span class="expresion">T<sub>1</sub> = 27 + 273 = 300&nbsp;K</span> y
+            <span class="expresion">T<sub>2</sub> = −18 + 273 = 255&nbsp;K</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>De
+            <span class="expresion"><span class="fr"><span class="fr__n">V<sub>1</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">V<sub>2</sub></span><span class="fr__d">T<sub>2</sub></span></span></span>,
+            <span class="expresion">V<sub>2</sub> = <span class="fr"><span class="fr__n">V<sub>1</sub>T<sub>2</sub></span><span class="fr__d">T<sub>1</sub></span></span> = <span class="fr"><span class="fr__n">4 × 255</span><span class="fr__d">300</span></span> = <span class="fr"><span class="fr__n">1,020</span><span class="fr__d">300</span></span> = 3.4&nbsp;L</span>.</p></li>
+          <li><span class="worked-steps__label">En Celsius, no</span><p>Con los grados Celsius, T<sub>2</sub> sería negativa
+            y saldría un volumen negativo: imposible.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Más frío, menos volumen: 3.4&nbsp;L es menos que 4&nbsp;L. Sí.
+            <strong>El globo queda con 3.4&nbsp;L.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un recipiente rígido de 8.2&nbsp;L tiene oxígeno a 27&nbsp;°C y
+          1,140&nbsp;mmHg. ¿Cuántos moles de oxígeno hay?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>n = 0.5&nbsp;mol</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">V = 8.2&nbsp;L</span>,
+            <span class="expresion">T = 27&nbsp;°C</span> y <span class="expresion">P = 1,140&nbsp;mmHg</span>. Buscas n, con
+            <span class="expresion">PV = nRT</span>.</p></li>
+          <li><span class="worked-steps__label">Las unidades</span><p>
+            <span class="expresion">1,140&nbsp;<span class="conv-u conv-u--tachada">mmHg</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;atm</span><span class="fr__d">760&nbsp;<span class="conv-u conv-u--tachada">mmHg</span></span></span><span class="conv-par">)</span></span> = 1.5&nbsp;atm</span>, y
+            <span class="expresion">T = 27 + 273 = 300&nbsp;K</span>. El volumen ya está en litros.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>
+            <span class="expresion">RT = 0.082 × 300 = 24.6</span>, y
+            <span class="expresion">n = <span class="fr"><span class="fr__n">PV</span><span class="fr__d">RT</span></span> = <span class="fr"><span class="fr__n">1.5 × 8.2</span><span class="fr__d">24.6</span></span> = <span class="fr"><span class="fr__n">12.3</span><span class="fr__d">24.6</span></span> = 0.5&nbsp;mol</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">PV = 1.5 × 8.2 = 12.3</span> y
+            <span class="expresion">nRT = 0.5 × 24.6 = 12.3</span>. Sí. <strong>Hay 0.5&nbsp;mol de oxígeno.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["gi-leyes", "gi-general", "gi-estado", "gi-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-gases-ideales.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h2m1 0h1m1 0h1m2 0h2m1 0h3m1 0h1m2 0h3m1 0h7M4 5.5h1m5 0h1m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m4 0h4m1 0h3m2 0h1m1 0h2m2 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h1m3 0h3m1 0h1m2 0h1m1 0h3m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h4m1 0h1m1 0h4m2 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h1m1 0h1m1 0h1m4 0h4m4 0h1M4 12.5h1m3 0h1m1 0h6m1 0h1m2 0h1m3 0h1m2 0h2m2 0h1m1 0h5m2 0h1M5 13.5h3m1 0h1m4 0h1m1 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h4m3 0h4M4 14.5h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h1m2 0h2m3 0h1m1 0h3m3 0h1M4 15.5h2m1 0h1m3 0h2m1 0h1m2 0h9m1 0h1m2 0h2m2 0h3m1 0h2M5 16.5h3m2 0h1m2 0h6m1 0h2m2 0h3m1 0h1m2 0h5m1 0h4M6 17.5h1m5 0h1m6 0h2m4 0h3m1 0h4m3 0h2M4 18.5h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h1m2 0h3m2 0h5M4 19.5h1m3 0h1m3 0h3m1 0h3m2 0h2m3 0h1m1 0h1m1 0h1m3 0h3m1 0h3M6 20.5h8m4 0h2m2 0h2m2 0h2m5 0h3m1 0h4M6 21.5h1m1 0h2m1 0h1m1 0h3m2 0h1m1 0h1m2 0h2m2 0h1m2 0h2m3 0h3m1 0h1M5 22.5h2m2 0h4m2 0h2m1 0h1m1 0h3m1 0h2m1 0h1m3 0h1m1 0h3m1 0h2M4 23.5h2m1 0h1m3 0h1m1 0h1m2 0h1m4 0h2m2 0h2m1 0h1m1 0h1m1 0h1m5 0h2M4 24.5h1m3 0h5m6 0h1m1 0h1m1 0h6m3 0h4m2 0h1M5 25.5h1m1 0h1m4 0h1m1 0h4m1 0h1m1 0h1m5 0h3m1 0h2m2 0h2M4 26.5h5m1 0h1m1 0h1m1 0h1m2 0h4m1 0h1m1 0h4m3 0h3m1 0h4M4 27.5h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m5 0h1m4 0h2m3 0h2m1 0h2M4 28.5h2m1 0h4m2 0h1m6 0h1m3 0h1m3 0h1m3 0h4m1 0h4M4 29.5h2m1 0h3m1 0h4m3 0h1m3 0h2m2 0h8m2 0h1M6 30.5h1m2 0h4m1 0h2m1 0h3m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1M6 31.5h1m1 0h2m2 0h1m1 0h1m2 0h1m1 0h3m1 0h3m5 0h1m1 0h1m1 0h1m2 0h2M4 32.5h2m1 0h2m1 0h2m3 0h1m4 0h2m2 0h3m1 0h1m3 0h9M12 33.5h1m2 0h1m1 0h1m1 0h2m4 0h3m2 0h1m1 0h1m3 0h1M4 34.5h7m1 0h2m1 0h1m2 0h2m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h2m3 0h2m1 0h3m2 0h3m3 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h3m1 0h2m4 0h2m2 0h1m5 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m4 0h1m4 0h2m2 0h1m1 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m3 0h4m3 0h1m3 0h4m2 0h1m1 0h1m2 0h1m1 0h2M4 40.5h7m1 0h2m1 0h2m1 0h4m1 0h4m4 0h1m1 0h1m1 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaGas">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaGas">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Las temperaturas, siempre en kelvin,
+      con <span class="expresion">K = °C + 273</span>. Con <span class="expresion">PV = nRT</span> y
+      <span class="expresion">R = 0.082&nbsp;atm·L/(mol·K)</span>, todo en atm, L, mol y K.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:gases-ideales" data-modos='[
+      {"id":"leyes","nombre":"Las tres leyes","generadores":["gi-leyes"]},
+      {"id":"general","nombre":"La ley general","generadores":["gi-general"]},
+      {"id":"estado","nombre":"PV = nRT","generadores":["gi-estado"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["gi-leyes","gi-general","gi-estado","gi-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-gases-ideales.pdf?v=20261216" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/derivacion-implicita.html">← En matemáticas: la derivación implícita</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>
