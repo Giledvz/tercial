@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Las desigualdades · Matemáticas · Tercial</title>
+<meta name="description" content="Las desigualdades: qué es una desigualdad, sus propiedades, cómo se resuelve, la recta numérica y los intervalos, y las desigualdades dobles. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-desigualdades">
+<meta name="tercial:resource-title" content="Las desigualdades">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="desigualdades">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./desigualdades.css?v=20261218">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-desigualdades.js?v=20261218"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-desigualdades.js?v=20261218"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 30 · Matemáticas</p>
+    <h1 class="hero__title">Las <em>desigualdades</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una ecuación como <span class="expresion">2x + 1&nbsp;=&nbsp;7</span> tiene una solución; una
+      desigualdad como <span class="expresion">2x + 1&nbsp;&lt;&nbsp;7</span> tiene muchísimas. Aquí ves qué es una desigualdad, sus propiedades, cómo se
+      resuelve, la recta numérica y los intervalos, y las desigualdades dobles.</span><span data-solo-proyeccion>Qué es,
+      sus propiedades, cómo se resuelve, la recta y los intervalos, y las dobles.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 30</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/fenomenos-ondas.html">En física: los fenómenos de las ondas</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaDes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaDes">
+        <span class="lesson-section__kicker">Idea central</span> Todo un pedazo de la recta
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una ecuación tiene una solución; una desigualdad, todo un pedazo de la recta.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Ecuación</span><span>2x + 1&nbsp;=&nbsp;7</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;=&nbsp;3</span></p>
+        <p><span class="tele-formulas__rotulo">Desigualdad</span><span>2x + 1&nbsp;&lt;&nbsp;7</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;&lt;&nbsp;3</span></p>
+      </div>
+      <div class="des-recta-tele"><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en 3, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">1</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">2</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">5</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">6</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Una solución o <em>muchísimas</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En la ecuación <span class="expresion">2x + 1&nbsp;=&nbsp;7</span>, sólo un número sirve: <span class="expresion">x&nbsp;=&nbsp;3</span>, como en
+          <a href="./ecuaciones-primer-grado.html">Ecuaciones de primer grado</a>. En la desigualdad
+          <span class="expresion">2x + 1&nbsp;&lt;&nbsp;7</span>, que se lee «2x + 1 es menor que 7», sirven muchísimos: con el 2, el lado izquierdo da 5;
+          con el 0, da 1, y con el −10, da −19. Los tres son menores que 7. Sirve cualquier número menor que 3, aunque
+          no sea entero. La solución es <span class="expresion">x&nbsp;&lt;&nbsp;3</span>: todo un pedazo de la recta.</p>
+        <figure class="leccion-figura des-figura-recta"><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en 3, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">1</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">2</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">5</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">6</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></figure>
+        <p>En la recta, el 3 lleva un punto hueco, porque no entra (con él, los dos lados dan 7, y 7 no es menor que 7),
+          y se pinta hacia la izquierda, sin fin.</p>
+        <p>Se resuelve casi igual que una ecuación, con una sola regla nueva: al multiplicar o dividir entre un número
+          negativo, la desigualdad se voltea. De <span class="expresion">−2x&nbsp;&lt;&nbsp;6</span> sale <span class="expresion">x&nbsp;&gt;&nbsp;−3</span>, no <span class="expresion">x&nbsp;&lt;&nbsp;−3</span>.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se resuelve como una ecuación. Lo nuevo: entre un negativo, se voltea.</p>
+        <div class="tele-formulas des-formulas-flecha">
+          <p><span>−2x&nbsp;&lt;&nbsp;6</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;&gt;&nbsp;−3</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena des-observa" aria-labelledby="observaDes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaDes">
+        <span class="lesson-section__kicker">Observa</span> Lo que hace cada paso y la solución que se pinta
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Dos números en la recta, el −1 y el 2. Como <span class="expresion">−1&nbsp;&lt;&nbsp;2</span>, el −1 está a
+      la izquierda. Mira qué les pasa al sumar, al multiplicar por un positivo y al multiplicar por −1.</p>
+    <figure class="leccion-figura des-escena-figura">
+      <svg class="escena-mate des-escena" data-escena-des="pasos" viewBox="0 0 640 298" role="img" aria-labelledby="desPasosTitulo">
+        <title id="desPasosTitulo">La recta numérica de −5 a 5, con dos puntos: el −1, de color, y el 2. Como −1&nbsp;&lt;&nbsp;2, el
+          de color está a la izquierda. Al sumar 2, los dos se recorren 2 a la derecha: 1&nbsp;&lt;&nbsp;4. Al multiplicar por 2,
+          se alejan del 0 al doble: −2&nbsp;&lt;&nbsp;4. En los dos casos, el orden se queda. Al multiplicar por −1, se reflejan en
+          el 0: cada uno da media vuelta por arriba, el −1 hasta el 1 y el 2 hasta el −2. Queda 1&nbsp;&gt;&nbsp;−2: el de color
+          pasó a la derecha, y el orden se voltea.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Por un negativo, el orden se voltea.</strong><span data-solo-lectura> Al sumar 2, los dos se recorren
+        igual: <span class="expresion">1&nbsp;&lt;&nbsp;4</span>. Al multiplicar por 2, los dos se alejan del 0 al doble: <span class="expresion">−2&nbsp;&lt;&nbsp;4</span>. En los dos, el de
+        color sigue a la izquierda: el orden se queda. Al multiplicar por −1, se reflejan en el 0: cada uno da media
+        vuelta por arriba, como en <a href="./signos.html">Los signos</a>. El −1 llega al 1, y el 2, al −2. Ahora el de
+        la izquierda es el −2: <span class="expresion">1&nbsp;&gt;&nbsp;−2</span>. El orden se volteó.</span><span data-solo-proyeccion> Sumar o
+        multiplicar por un positivo no lo cambia.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="pasos">Repetir la animación</button>
+    </div>
+
+    <div class="des-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, una desigualdad que se resuelve paso a paso,
+        <span class="expresion">7 − 3x&nbsp;≤&nbsp;1</span>, y la parte de la recta que la cumple.</p>
+      <figure class="leccion-figura des-escena-figura">
+        <svg class="escena-mate des-escena" data-escena-des="pinta" viewBox="0 0 640 262" role="img" aria-labelledby="desPintaTitulo">
+          <title id="desPintaTitulo">La desigualdad 7 − 3x&nbsp;≤&nbsp;1, paso a paso: resta 7, y queda −3x&nbsp;≤&nbsp;−6; entre −3, que es
+            negativo, se voltea: x&nbsp;≥&nbsp;2. En la recta de −3 a 7, el 2 entra: punto relleno. Desde él se pinta hacia la
+            derecha, hasta la flecha: el intervalo [2, ∞). Para comprobar, el 3 la cumple, porque 7 − 9&nbsp;=&nbsp;−2 y −2&nbsp;≤&nbsp;1; el
+            0 no, porque 7&nbsp;≤&nbsp;1 es falso.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Se pinta la parte de la recta que la cumple.</strong><span data-solo-lectura> Resta 7 de los dos
+          lados: <span class="expresion">−3x&nbsp;≤&nbsp;−6</span>. Divide entre −3; es negativo, se voltea: <span class="expresion">x&nbsp;≥&nbsp;2</span>. El 2 sí la cumple, porque el
+          símbolo trae el igual: <span class="expresion">7 − 6&nbsp;=&nbsp;1</span>, y <span class="expresion">1&nbsp;≤&nbsp;1</span>. Por eso su punto va relleno. Desde ahí se pinta hacia
+          la derecha, y la flecha dice que sigue sin fin. Comprueba con uno de adentro, el 3: <span class="expresion">7 − 9&nbsp;=&nbsp;−2</span>, y
+          <span class="expresion">−2&nbsp;≤&nbsp;1</span>, sí. Con uno de afuera, el 0: <span class="expresion">7&nbsp;≤&nbsp;1</span>, no.</span><span data-solo-proyeccion> El 2 entra:
+          punto relleno.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="pinta">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSimbolos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSimbolos">
+        <span class="lesson-section__kicker">Reglas</span> Los símbolos y cómo se leen
+      </h2>
+    </header>
+    <p class="tele-idea__frase" data-solo-proyeccion>La punta señala al menor; el lado abierto, al mayor.</p>
+    <p class="section-intro" data-solo-lectura>Cuatro símbolos. La punta señala al menor, y el lado abierto, al mayor:
+      <span class="expresion">3&nbsp;&lt;&nbsp;5</span> y <span class="expresion">5&nbsp;&gt;&nbsp;3</span> dicen lo mismo.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Los símbolos de las desigualdades y cómo se leen" tabindex="0">
+      <table class="reference-table des-tabla des-tabla-simbolos">
+        <caption class="visually-hidden">Los cuatro símbolos: cómo se leen y cómo se dicen en un problema</caption>
+        <thead>
+          <tr><th scope="col">Símbolo</th><th scope="col">Se lee</th><th scope="col">En un problema</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">&lt;</th><td>menor que</td><td>menos de</td></tr>
+          <tr><th scope="row">&gt;</th><td>mayor que</td><td>más de</td></tr>
+          <tr><th scope="row">≤</th><td>menor o igual que</td><td>a lo más, no más de</td></tr>
+          <tr><th scope="row">≥</th><td>mayor o igual que</td><td>al menos</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>5&nbsp;&gt;&nbsp;x es lo mismo que x&nbsp;&lt;&nbsp;5.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El igual de abajo</span><p>≤ y&nbsp;≥&nbsp;traen una rayita de igual: el número del
+        otro lado también cuenta. <span class="expresion">5&nbsp;≤&nbsp;5</span> es cierto; <span class="expresion">5&nbsp;&lt;&nbsp;5</span>, no.</p></li>
+      <li><span class="worked-steps__label">De los dos lados</span><p><span class="expresion">5&nbsp;&gt;&nbsp;x</span> es lo mismo que <span class="expresion">x&nbsp;&lt;&nbsp;5</span>: «5 es
+        mayor que x» y «x es menor que 5». Al cambiarla de lado, la punta sigue señalando a la x. Aquí, la respuesta se
+        escribe con la x a la izquierda.</p></li>
+      <li><span class="worked-steps__label">En palabras</span><p>«Al menos 18» es 18 o más, con el 18 adentro:
+        <span class="expresion">x&nbsp;≥&nbsp;18</span>, no <span class="expresion">x&nbsp;&gt;&nbsp;18</span>. «A lo más» y «no más de» son ≤; «más de» es &gt;, y «menos de», &lt;.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasPropiedades" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPropiedades">
+        <span class="lesson-section__kicker">Reglas</span> Lo que no la cambia y lo que la voltea
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Entre un negativo, la desigualdad se voltea.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Suma 3</span><span>x − 3&nbsp;&lt;&nbsp;5</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;&lt;&nbsp;8</span></p>
+        <p><span class="tele-formulas__rotulo">Entre 2</span><span>2x&nbsp;&lt;&nbsp;6</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;&lt;&nbsp;3</span></p>
+        <p><span class="tele-formulas__rotulo">Entre −2</span><span>−2x&nbsp;&lt;&nbsp;6</span><span class="tele-formulas__flecha">→</span><span>x&nbsp;&gt;&nbsp;−3</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las propiedades dicen qué se puede hacer en los dos lados sin cambiar las
+      soluciones. Son las de las ecuaciones, con una diferencia.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Sumar o restar</span><p>Sumar o restar el mismo número en los dos lados no
+        cambia la desigualdad, aunque el número sea negativo. De <span class="expresion">x − 3&nbsp;&lt;&nbsp;5</span>, sumando 3, sale <span class="expresion">x&nbsp;&lt;&nbsp;8</span>.</p></li>
+      <li><span class="worked-steps__label">Entre un positivo</span><p>Multiplicar o dividir los dos lados entre un
+        positivo, tampoco. De <span class="expresion">2x&nbsp;&lt;&nbsp;6</span>, entre 2, sale <span class="expresion">x&nbsp;&lt;&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">Entre un negativo</span><p>Al multiplicar o dividir entre un negativo, el
+        símbolo se voltea. De <span class="expresion">−2x&nbsp;&lt;&nbsp;6</span>, entre −2, sale <span class="expresion">x&nbsp;&gt;&nbsp;−3</span>. Por qué: multiplicar por −1 refleja la
+        recta en el 0, como en <a href="./signos.html">Los signos</a>, y el orden queda al revés: <span class="expresion">−2&nbsp;&lt;&nbsp;3</span>, pero
+        <span class="expresion">2&nbsp;&gt;&nbsp;−3</span>. Compruébalo con el 0, que es mayor que −3: <span class="expresion">−2(0)&nbsp;=&nbsp;0</span>, y <span class="expresion">0&nbsp;&lt;&nbsp;6</span>.</p></li>
+      <li><span class="worked-steps__label">Nunca entre algo con x</span><p>No se multiplica ni se divide entre algo con
+        x: no se sabe si es positivo o negativo, así que no sabrías si voltear. Para quitar una x de un lado, réstala
+        de los dos.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por −1, la recta se refleja en el 0: el orden queda al revés.</p>
+        <div class="tele-formulas des-formulas-flecha">
+          <p><span>−2&nbsp;&lt;&nbsp;3</span><span class="tele-formulas__flecha">→</span><span>2&nbsp;&gt;&nbsp;−3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como en Los signos.</p>
+      </div>
+    </div>
+    <div class="des-bloque" data-solo-lectura>
+      <p class="section-intro">Para resolver, los pasos de <a href="./ecuaciones-primer-grado.html">Ecuaciones de primer
+        grado</a>, cada uno con la propiedad que usa. Al final se comprueba con un número de la solución y uno de
+        afuera.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Agrupa</span><p>En <span class="expresion">4x + 3&nbsp;&lt;&nbsp;6x − 7</span>, las x a la izquierda y los
+          números a la derecha, cada uno con la operación contraria: <span class="expresion">4x − 6x&nbsp;&lt;&nbsp;−7 − 3</span>, o sea
+          <span class="expresion">−2x&nbsp;&lt;&nbsp;−10</span>.</p></li>
+        <li><span class="worked-steps__label">Despeja</span><p>Divide entre −2; es negativo, se voltea:
+          <span class="expresion">x&nbsp;&gt;&nbsp;5</span>.</p></li>
+        <li><span class="worked-steps__label">Comprueba</span><p>Con uno de adentro, el 6: <span class="expresion">4(6) + 3&nbsp;=&nbsp;27</span> y
+          <span class="expresion">6(6) − 7&nbsp;=&nbsp;29</span>, y <span class="expresion">27&nbsp;&lt;&nbsp;29</span>, sí. Con uno de afuera, el 0: <span class="expresion">3&nbsp;&lt;&nbsp;−7</span>, no. El 5 no entra: los
+          dos lados dan 23, y 23 no es menor que 23.</p></li>
+        <li><span class="worked-steps__label">Con fracciones</span><p>Multiplica los dos lados por el mínimo común
+          múltiplo de los denominadores, como en <a href="./fracciones.html">Operaciones con fracciones</a>: es positivo,
+          así que no se voltea. En <span class="expresion"><span class="fr"><span class="fr__n">x</span><span class="fr__d">2</span></span> + 1&nbsp;≥&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">3</span></span></span>, por 6: <span class="expresion">3x + 6&nbsp;≥&nbsp;2x</span>, o sea
+          <span class="expresion">x&nbsp;≥&nbsp;−6</span>.</p></li>
+      </ol>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se resuelve como una ecuación, paso a paso.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>4x + 3&nbsp;&lt;&nbsp;6x − 7</span></p>
+          <p><span>4x − 6x&nbsp;&lt;&nbsp;−7 − 3</span></p>
+          <p><span>−2x&nbsp;&lt;&nbsp;−10</span></p>
+          <p><span>x&nbsp;&gt;&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Comprueba: adentro la cumple; afuera, no.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Adentro: 6</p>
+            <p>4(6) + 3&nbsp;=&nbsp;27</p>
+            <p>6(6) − 7&nbsp;=&nbsp;29</p>
+            <p>27&nbsp;&lt;&nbsp;29 <span class="tele-veredicto">sí</span></p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Afuera: 0</p>
+            <p>4(0) + 3&nbsp;=&nbsp;3</p>
+            <p>6(0) − 7&nbsp;=&nbsp;−7</p>
+            <p>3&nbsp;&lt;&nbsp;−7 <span class="tele-veredicto tele-veredicto--no">no</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSolucion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSolucion">
+        <span class="lesson-section__kicker">Reglas</span> La solución, de tres maneras
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Corchete y punto relleno si el número entra; paréntesis y hueco si no.</p>
+      <div class="tele-formulas des-formulas-tres">
+        <p><span>x&nbsp;≥&nbsp;2</span><span><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto relleno en 2, pintada hacia la derecha"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M100 15H187"/><path class="des-recta__punta" d="M186 9.5L197 15L186 20.5Z"/><circle class="des-recta__punto" cx="100" cy="15" r="4.6"/></svg></span><span>[2, ∞)</span></p>
+        <p><span>x&nbsp;&lt;&nbsp;2</span><span><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en 2, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></span><span>(−∞, 2)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El infinito siempre va con paréntesis.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La solución <span class="expresion">x&nbsp;≥&nbsp;2</span> también se dibuja en la recta numérica y se
+      escribe como intervalo.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Como desigualdad</span><p>Con la x a la izquierda: <span class="expresion">x&nbsp;≥&nbsp;2</span>.</p></li>
+      <li><span class="worked-steps__label">En la recta</span><p>Un punto en el 2: relleno si el 2 entra, con&nbsp;≤&nbsp;o ≥, y
+        hueco si no, con&nbsp;&lt;&nbsp;o &gt;. Desde ahí se pinta hacia donde están las soluciones, con una flecha en la punta:
+        sigue sin fin.</p></li>
+      <li><span class="worked-steps__label">Como intervalo</span><p>Los dos extremos, el menor primero, entre corchetes
+        o paréntesis: corchete si el número entra, paréntesis si no. Cuando no hay fin, el extremo es el infinito, ∞ o
+        −∞. No es un número: nunca entra, y siempre lleva paréntesis. <span class="expresion">[2, ∞)</span> se lee «de 2 a infinito», con el
+        2.</p></li>
+    </ol>
+    <div class="reference-table-wrap" data-solo-lectura role="region" aria-label="Una solución de tres maneras: desigualdad, recta e intervalo" tabindex="0">
+      <table class="reference-table des-tabla des-tabla-maneras">
+        <caption class="visually-hidden">Las cuatro desigualdades con el 2, en la recta numérica y como intervalo</caption>
+        <thead>
+          <tr><th scope="col">Desigualdad</th><th scope="col">En la recta</th><th scope="col">Intervalo</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">x&nbsp;≥&nbsp;2</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto relleno en 2, pintada hacia la derecha"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M100 15H187"/><path class="des-recta__punta" d="M186 9.5L197 15L186 20.5Z"/><circle class="des-recta__punto" cx="100" cy="15" r="4.6"/></svg></td><td>[2, ∞)</td></tr>
+          <tr><th scope="row">x&nbsp;&gt;&nbsp;2</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en 2, pintada hacia la derecha"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M100 15H187"/><path class="des-recta__punta" d="M186 9.5L197 15L186 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></td><td>(2, ∞)</td></tr>
+          <tr><th scope="row">x&nbsp;≤&nbsp;2</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto relleno en 2, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto" cx="100" cy="15" r="4.6"/></svg></td><td>(−∞, 2]</td></tr>
+          <tr><th scope="row">x&nbsp;&lt;&nbsp;2</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en 2, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">1</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">3</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></td><td>(−∞, 2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="des-bloque" data-solo-lectura>
+      <p class="section-intro">Las desigualdades dobles llevan la x en medio. Se hace lo mismo en las tres partes a la
+        vez, y la solución es un segmento.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Las tres partes</span><p>En <span class="expresion">−3&nbsp;&lt;&nbsp;2x − 1&nbsp;≤&nbsp;7</span>, suma 1 en las tres:
+          <span class="expresion">−2&nbsp;&lt;&nbsp;2x&nbsp;≤&nbsp;8</span>. Divide entre 2, que es positivo: <span class="expresion">−1&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;4</span>. Es el intervalo <span class="expresion">(−1, 4]</span>: el
+          −1 no entra y el 4 sí. Con el 4, <span class="expresion">2(4) − 1&nbsp;=&nbsp;7</span>, y <span class="expresion">7&nbsp;≤&nbsp;7</span>.</p></li>
+        <li><span class="worked-steps__label">Entre un negativo</span><p>Se voltean las dos. En
+          <span class="expresion">3&nbsp;≤&nbsp;1 − 2x&nbsp;&lt;&nbsp;9</span>, resta 1: <span class="expresion">2&nbsp;≤&nbsp;−2x&nbsp;&lt;&nbsp;8</span>. Divide entre −2: <span class="expresion">−1&nbsp;≥&nbsp;x&nbsp;&gt;&nbsp;−4</span>. Conviene
+          escribirla de menor a mayor: <span class="expresion">−4&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;−1</span>, o sea <span class="expresion">(−4, −1]</span>.</p></li>
+      </ol>
+      <div class="reference-table-wrap" role="region" aria-label="Las dos dobles, en la recta y como intervalo" tabindex="0">
+        <table class="reference-table des-tabla des-tabla-maneras">
+          <caption class="visually-hidden">Las soluciones de las dos dobles, en la recta numérica y como intervalo</caption>
+          <thead>
+            <tr><th scope="col">Desigualdad</th><th scope="col">En la recta</th><th scope="col">Intervalo</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">−1&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;4</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en −1 y punto relleno en 4, pintada entre los dos"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M40 11V19M64 11V19M88 11V19M112 11V19M136 11V19M160 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−2</text><text class="des-recta__num des-recta__num--extremo" x="40" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="64" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="88" y="38" text-anchor="middle">1</text><text class="des-recta__num" x="112" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="136" y="38" text-anchor="middle">3</text><text class="des-recta__num des-recta__num--extremo" x="160" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M40 15H160"/><circle class="des-recta__punto des-recta__punto--hueco" cx="40" cy="15" r="4.6"/><circle class="des-recta__punto" cx="160" cy="15" r="4.6"/></svg></td><td>(−1, 4]</td></tr>
+            <tr><th scope="row">−4&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;−1</th><td><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en −4 y punto relleno en −1, pintada entre los dos"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−6</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">−5</text><text class="des-recta__num des-recta__num--extremo" x="72" y="38" text-anchor="middle">−4</text><text class="des-recta__num" x="100" y="38" text-anchor="middle">−3</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">−2</text><text class="des-recta__num des-recta__num--extremo" x="156" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">0</text><path class="des-recta__pinta" d="M72 15H156"/><circle class="des-recta__punto des-recta__punto--hueco" cx="72" cy="15" r="4.6"/><circle class="des-recta__punto" cx="156" cy="15" r="4.6"/></svg></td><td>(−4, −1]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En una doble, lo mismo en las tres partes a la vez.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>−3&nbsp;&lt;&nbsp;2x − 1&nbsp;≤&nbsp;7</span></p>
+          <p><span>−2&nbsp;&lt;&nbsp;2x&nbsp;≤&nbsp;8</span></p>
+          <p><span>−1&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;4</span></p>
+          <p><span class="des-con-recta"><span>(−1, 4]</span><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en −1 y punto relleno en 4, pintada entre los dos"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M40 11V19M64 11V19M88 11V19M112 11V19M136 11V19M160 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−2</text><text class="des-recta__num des-recta__num--extremo" x="40" y="38" text-anchor="middle">−1</text><text class="des-recta__num" x="64" y="38" text-anchor="middle">0</text><text class="des-recta__num" x="88" y="38" text-anchor="middle">1</text><text class="des-recta__num" x="112" y="38" text-anchor="middle">2</text><text class="des-recta__num" x="136" y="38" text-anchor="middle">3</text><text class="des-recta__num des-recta__num--extremo" x="160" y="38" text-anchor="middle">4</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">5</text><path class="des-recta__pinta" d="M40 15H160"/><circle class="des-recta__punto des-recta__punto--hueco" cx="40" cy="15" r="4.6"/><circle class="des-recta__punto" cx="160" cy="15" r="4.6"/></svg></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Entre un negativo, se voltean las dos; luego, de menor a mayor.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>3&nbsp;≤&nbsp;1 − 2x&nbsp;&lt;&nbsp;9</span></p>
+          <p><span>2&nbsp;≤&nbsp;−2x&nbsp;&lt;&nbsp;8</span></p>
+          <p><span>−1&nbsp;≥&nbsp;x&nbsp;&gt;&nbsp;−4</span></p>
+          <p><span>−4&nbsp;&lt;&nbsp;x&nbsp;≤&nbsp;−1</span></p>
+          <p><span>(−4, −1]</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> una desigualdad doble es un intervalo, un
+      pedazo de la recta. En <a href="../fisica/fenomenos-ondas.html">Los fenómenos de las ondas</a>, las frecuencias
+      que oye una persona forman uno.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una desigualdad doble es un intervalo: un pedazo de la recta.</p>
+        <div class="tele-formulas des-formulas-flecha">
+          <p><span>a&nbsp;≤&nbsp;x&nbsp;≤&nbsp;b</span><span class="tele-formulas__flecha">→</span><span>[a, b]</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En física, las frecuencias que oye una persona forman uno.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaDes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaDes">
+        <span class="lesson-section__kicker">Compara</span> Una ecuación y una desigualdad
+      </h2>
+    </header>
+    <p class="tele-idea__frase" data-solo-proyeccion>Los mismos pasos; sólo al dividir entre −4, se voltea.</p>
+    <div class="tele-pizarron" data-solo-proyeccion>
+      <div class="tele-pizarron__columna">
+        <p class="tele-pizarron__rotulo">Ecuación</p>
+        <p>1 − 4x&nbsp;=&nbsp;9</p>
+        <p>−4x&nbsp;=&nbsp;8</p>
+        <p>x&nbsp;=&nbsp;−2</p>
+      </div>
+      <div class="tele-pizarron__columna">
+        <p class="tele-pizarron__rotulo">Desigualdad</p>
+        <p>1 − 4x&nbsp;≥&nbsp;9</p>
+        <p>−4x&nbsp;≥&nbsp;8</p>
+        <p>x&nbsp;≤&nbsp;−2</p>
+        <p>(−∞, −2]</p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Los mismos números, con un igual y con ≥. Los pasos son los mismos, salvo
+      al dividir entre −4.</p>
+    <div class="reference-table-wrap" data-solo-lectura role="region" aria-label="Una ecuación y una desigualdad con los mismos números, paso a paso" tabindex="0">
+      <table class="reference-table des-tabla">
+        <caption class="visually-hidden">1 − 4x&nbsp;=&nbsp;9 y 1 − 4x&nbsp;≥&nbsp;9, paso a paso: una da un número y la otra, un intervalo</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Ecuación</th><th scope="col">Desigualdad</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Así empieza</th><td>1 − 4x&nbsp;=&nbsp;9</td><td>1 − 4x&nbsp;≥&nbsp;9</td></tr>
+          <tr><th scope="row">Resta 1</th><td>−4x&nbsp;=&nbsp;8</td><td>−4x&nbsp;≥&nbsp;8</td></tr>
+          <tr><th scope="row">Entre −4</th><td>x&nbsp;=&nbsp;−2</td><td>x&nbsp;≤&nbsp;−2, se voltea</td></tr>
+          <tr><th scope="row">La solución</th><td>un número: −2</td><td>un intervalo: (−∞, −2]</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>La ecuación da un solo número; la desigualdad, todos los que hay del −2
+      hacia la izquierda, con el −2 incluido. Compruébalo con el −3: <span class="expresion">1 − 4(−3)&nbsp;=&nbsp;13</span>, y <span class="expresion">13&nbsp;≥&nbsp;9</span>, sí; con el 0,
+      <span class="expresion">1&nbsp;≥&nbsp;9</span>, no.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoDes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoDes">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Entre un negativo, se voltea.</p>
+      <div class="tele-formulas des-formulas-una">
+        <p><span>−3x&nbsp;&lt;&nbsp;12</span></p>
+      </div>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;&lt;&nbsp;−4</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;&gt;&nbsp;−4</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Entre un negativo</span><p>En <span class="expresion">−3x&nbsp;&lt;&nbsp;12</span>, divide entre −3 y voltea:
+        <span class="expresion">x&nbsp;&gt;&nbsp;−4</span>. Si no la volteas, sale <span class="expresion">x&nbsp;&lt;&nbsp;−4</span>, y el −5 no la cumple: <span class="expresion">−3(−5)&nbsp;=&nbsp;15</span>, y 15 no es
+        menor que 12.</p></li>
+      <li><span class="worked-steps__label">Sumar no voltea</span><p>Sólo se voltea al multiplicar o dividir entre un
+        negativo. Al sumar o restar, aunque haya negativos, no: en <span class="expresion">x − 4&nbsp;&gt;&nbsp;−1</span>, suma 4 a los dos lados y queda
+        <span class="expresion">x&nbsp;&gt;&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">Relleno o hueco</span><p>≤ y&nbsp;≥&nbsp;van con punto relleno y corchete;&nbsp;&lt;&nbsp;y &gt;,
+        con punto hueco y paréntesis. <span class="expresion">x&nbsp;≤&nbsp;4</span> es <span class="expresion">(−∞, 4]</span>, no <span class="expresion">(−∞, 4)</span>.</p></li>
+      <li><span class="worked-steps__label">El infinito</span><p>El infinito no es un número, así que nunca entra:
+        <span class="expresion">x&nbsp;≥&nbsp;1</span> es <span class="expresion">[1, ∞)</span>, no <span class="expresion">[1, ∞]</span>.</p></li>
+      <li><span class="worked-steps__label">Las tres partes</span><p>En una doble, lo mismo en las tres partes. En
+        <span class="expresion">−2&nbsp;&lt;&nbsp;x + 3&nbsp;&lt;&nbsp;7</span>, resta 3 en las tres: <span class="expresion">−5&nbsp;&lt;&nbsp;x&nbsp;&lt;&nbsp;4</span>. Si sólo se lo restas al centro, sale
+        <span class="expresion">−2&nbsp;&lt;&nbsp;x&nbsp;&lt;&nbsp;7</span>, y el 5 no la cumple: <span class="expresion">5 + 3&nbsp;=&nbsp;8</span>, que no es menor que 7.</p></li>
+      <li><span class="worked-steps__label">Al menos</span><p>«Al menos 18» incluye al 18: es <span class="expresion">x&nbsp;≥&nbsp;18</span>, no
+        <span class="expresion">x&nbsp;&gt;&nbsp;18</span>. «Más de 18» sí lo deja fuera.</p></li>
+      <li><span class="worked-steps__label">Entre x, no</span><p>En <span class="expresion">2x&nbsp;&gt;&nbsp;x</span>, no dividas entre x: si x es
+        negativo, habría que voltear, y no lo sabes. Resta x de los dos lados: <span class="expresion">x&nbsp;&gt;&nbsp;0</span>. Dividiendo saldría
+        <span class="expresion">2&nbsp;&gt;&nbsp;1</span>, cierto con cualquier x, y no es así: con el −1, <span class="expresion">−2&nbsp;&gt;&nbsp;−1</span> es falso.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sumar o restar no la voltea, aunque haya negativos.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>x − 4&nbsp;&gt;&nbsp;−1</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;&lt;&nbsp;3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;&gt;&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si el número entra, corchete.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>x&nbsp;≤&nbsp;4</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(−∞, 4)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(−∞, 4]</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El infinito nunca lleva corchete.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>x&nbsp;≥&nbsp;1</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">[1, ∞]</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">[1, ∞)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En una doble, lo mismo en las tres partes.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>−2&nbsp;&lt;&nbsp;x + 3&nbsp;&lt;&nbsp;7</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−2&nbsp;&lt;&nbsp;x&nbsp;&lt;&nbsp;7</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−5&nbsp;&lt;&nbsp;x&nbsp;&lt;&nbsp;4</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">«Al menos 18» incluye al 18.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;&gt;&nbsp;18</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;≥&nbsp;18</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">No dividas entre x: no se sabe su signo.</p>
+        <div class="tele-formulas des-formulas-una">
+          <p><span>2x&nbsp;&gt;&nbsp;x</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2&nbsp;&gt;&nbsp;1: cualquier x</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;&gt;&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con −1: −2&nbsp;&gt;&nbsp;−1 es falso.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosDes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosDes">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: resuelve, comprueba y da la solución en la recta y como intervalo.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Resuelve <span class="expresion">2(x − 3)&nbsp;&gt;&nbsp;5x + 9</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x&nbsp;&lt;&nbsp;−5</p>
+          <p class="des-respuesta-recta"><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en −5, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−8</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">−7</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">−6</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">−5</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">−4</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">−3</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">−2</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></p>
+          <p>(−∞, −5)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Paréntesis</span><p>El 2 multiplica a los dos:
+            <span class="expresion">2x − 6&nbsp;&gt;&nbsp;5x + 9</span>.</p></li>
+          <li><span class="worked-steps__label">Agrupa</span><p><span class="expresion">2x − 5x&nbsp;&gt;&nbsp;9 + 6</span>, o sea <span class="expresion">−3x&nbsp;&gt;&nbsp;15</span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p>Divide entre −3; es negativo, se voltea:
+            <span class="expresion">x&nbsp;&lt;&nbsp;−5</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con el −6: <span class="expresion">2(−6 − 3)&nbsp;=&nbsp;−18</span> y
+            <span class="expresion">5(−6) + 9&nbsp;=&nbsp;−21</span>, y <span class="expresion">−18&nbsp;&gt;&nbsp;−21</span>, sí. Con el 0: <span class="expresion">−6&nbsp;&gt;&nbsp;9</span>, no. El −5 no entra: los dos lados
+            dan −16.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>x&nbsp;&lt;&nbsp;−5</strong>: punto hueco en el −5 y
+            pintada hacia la izquierda. Como intervalo, <strong>(−∞, −5)</strong>.</p></li>
+        </ol>
+        <figure class="leccion-figura des-figura-recta" data-solo-lectura><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto hueco en −5, pintada hacia la izquierda"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">−8</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">−7</text><text class="des-recta__num" x="72" y="38" text-anchor="middle">−6</text><text class="des-recta__num des-recta__num--extremo" x="100" y="38" text-anchor="middle">−5</text><text class="des-recta__num" x="128" y="38" text-anchor="middle">−4</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">−3</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">−2</text><path class="des-recta__pinta" d="M13 15H100"/><path class="des-recta__punta" d="M14 9.5L3 15L14 20.5Z"/><circle class="des-recta__punto des-recta__punto--hueco" cx="100" cy="15" r="4.6"/></svg></figure>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Ana sacó 7 y 9 en dos exámenes. ¿Cuánto necesita en el
+          tercero para que su promedio sea al menos 8? Las calificaciones van de 0 a 10.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>8&nbsp;≤&nbsp;x&nbsp;≤&nbsp;10</p>
+          <p class="des-respuesta-recta"><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto relleno en 8 y punto relleno en 10, pintada entre los dos"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">6</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">7</text><text class="des-recta__num des-recta__num--extremo" x="72" y="38" text-anchor="middle">8</text><text class="des-recta__num" x="100" y="38" text-anchor="middle">9</text><text class="des-recta__num des-recta__num--extremo" x="128" y="38" text-anchor="middle">10</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">11</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">12</text><path class="des-recta__pinta" d="M72 15H128"/><circle class="des-recta__punto" cx="72" cy="15" r="4.6"/><circle class="des-recta__punto" cx="128" cy="15" r="4.6"/></svg></p>
+          <p>[8, 10]</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Nombra</span><p>La calificación del tercero: x.</p></li>
+          <li><span class="worked-steps__label">Plantea</span><p>El promedio es la suma entre 3, y «al menos» es ≥:
+            <span class="expresion"><span class="fr"><span class="fr__n">7 + 9 + x</span><span class="fr__d">3</span></span>&nbsp;≥&nbsp;8</span>.</p></li>
+          <li><span class="worked-steps__label">Resuelve</span><p>Multiplica por 3, que es positivo; no se voltea:
+            <span class="expresion">16 + x&nbsp;≥&nbsp;24</span>. Resta 16: <span class="expresion">x&nbsp;≥&nbsp;8</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p>Además, x no pasa de 10. Necesita de 8 a 10:
+            <strong>8&nbsp;≤&nbsp;x&nbsp;≤&nbsp;10</strong>, o sea <strong>[8, 10]</strong>. Con 8, el promedio es <span class="expresion"><span class="fr"><span class="fr__n">24</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;8</span>,
+            justo; con 7 sería <span class="des-junto"><span class="fr"><span class="fr__n">23</span><span class="fr__d">3</span></span>,</span> menos de 8.</p></li>
+        </ol>
+        <figure class="leccion-figura des-figura-recta" data-solo-lectura><svg class="des-recta" viewBox="0 0 200 44" role="img" aria-label="Recta numérica: punto relleno en 8 y punto relleno en 10, pintada entre los dos"><path class="des-recta__eje" d="M4 15H196"/><path class="des-recta__marca" d="M16 11V19M44 11V19M72 11V19M100 11V19M128 11V19M156 11V19M184 11V19"/><text class="des-recta__num" x="16" y="38" text-anchor="middle">6</text><text class="des-recta__num" x="44" y="38" text-anchor="middle">7</text><text class="des-recta__num des-recta__num--extremo" x="72" y="38" text-anchor="middle">8</text><text class="des-recta__num" x="100" y="38" text-anchor="middle">9</text><text class="des-recta__num des-recta__num--extremo" x="128" y="38" text-anchor="middle">10</text><text class="des-recta__num" x="156" y="38" text-anchor="middle">11</text><text class="des-recta__num" x="184" y="38" text-anchor="middle">12</text><path class="des-recta__pinta" d="M72 15H128"/><circle class="des-recta__punto" cx="72" cy="15" r="4.6"/><circle class="des-recta__punto" cx="128" cy="15" r="4.6"/></svg></figure>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["des-ideas", "des-resuelve", "des-intervalo", "des-dobles"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>desigualdades.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m2 0h1m2 0h1m1 0h2m5 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h3m1 0h1m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h1m4 0h1m1 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h1m6 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h1m2 0h2m3 0h4m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m7 0h6m1 0h1m2 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h1m1 0h2m1 0h1m6 0h1m2 0h2M4 12.5h1m1 0h2m1 0h3m3 0h2m1 0h1m3 0h1m3 0h2m2 0h3m1 0h1m2 0h1m1 0h2M9 13.5h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h1m3 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h6m1 0h1m2 0h1m2 0h4M4 15.5h1m1 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m1 0h1m4 0h2m2 0h2m1 0h3M10 16.5h1m1 0h1m1 0h3m2 0h3m1 0h1m2 0h1m1 0h7m1 0h1m1 0h3M4 17.5h3m1 0h2m1 0h2m2 0h2m2 0h5m1 0h2m1 0h1m1 0h8m1 0h2M8 18.5h1m1 0h3m2 0h4m4 0h3m3 0h2m1 0h2m2 0h1m1 0h1M5 19.5h1m6 0h1m2 0h1m1 0h1m2 0h1m6 0h1m4 0h1m1 0h3M4 20.5h3m3 0h1m3 0h6m1 0h1m4 0h1m1 0h2m2 0h1m4 0h2M4 21.5h1m1 0h1m2 0h1m1 0h3m1 0h2m5 0h2m2 0h3m2 0h1m2 0h2m1 0h4M4 22.5h3m1 0h1m1 0h2m2 0h2m2 0h1m5 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m2 0h1m3 0h1m1 0h2m2 0h5m1 0h1m3 0h1m2 0h2m3 0h2m1 0h1M6 24.5h1m2 0h3m2 0h3m1 0h6m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h1M4 25.5h1m1 0h1m1 0h1m2 0h1m1 0h6m2 0h1m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m4 0h2m2 0h1m4 0h1m3 0h1m4 0h1m2 0h1m4 0h1M4 27.5h1m3 0h1m2 0h2m1 0h1m2 0h2m2 0h1m1 0h1m3 0h1m1 0h2m2 0h1m2 0h3M4 28.5h9m1 0h1m3 0h3m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3M7 29.5h2m4 0h2m2 0h2m2 0h1m4 0h1m3 0h3m1 0h3m2 0h2M5 30.5h3m2 0h5m1 0h1m1 0h1m3 0h1m5 0h3m2 0h2m2 0h3M4 31.5h1m1 0h1m4 0h2m3 0h2m1 0h1m2 0h7m2 0h1m2 0h2m4 0h1M7 32.5h4m5 0h2m2 0h1m1 0h6m1 0h1m1 0h8M12 33.5h1m1 0h3m1 0h2m2 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h2m2 0h5m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h6m1 0h2m1 0h3m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m2 0h1m3 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h4m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h4m2 0h2m1 0h1m3 0h1m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m2 0h2m1 0h1m2 0h1m3 0h1m2 0h1m1 0h2m5 0h4M4 40.5h7m1 0h1m3 0h2m2 0h2m4 0h1m2 0h2m2 0h1m2 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaDes">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaDes">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:desigualdades" data-modos='[
+      {"id":"resuelve","nombre":"Resuelve","generadores":["des-resuelve"]},
+      {"id":"recta","nombre":"La recta y los intervalos","generadores":["des-intervalo"]},
+      {"id":"dobles","nombre":"Dobles","generadores":["des-dobles"]},
+      {"id":"palabras","nombre":"Con palabras","generadores":["des-palabras"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["des-ideas","des-resuelve","des-intervalo","des-dobles","des-palabras"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-desigualdades.pdf?v=20261218" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/fenomenos-ondas.html">En física: los fenómenos de las ondas →</a>
+  </nav>
+</footer>
+</body>
+</html>

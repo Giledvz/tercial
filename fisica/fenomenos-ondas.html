@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los fenómenos de las ondas · Física · Tercial</title>
+<meta name="description" content="La reflexión y la refracción de las ondas, la difracción, la interferencia constructiva y destructiva y la energía que se reparte entre la onda que rebota y la que pasa. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-fenomenos-ondas">
+<meta name="tercial:resource-title" content="Los fenómenos de las ondas">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="fenomenos-ondas">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./fenomenos-ondas.css?v=20261218">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fenomenos-ondas.js?v=20261218"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-fenomenos-ondas.js?v=20261218"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 30 · Física</p>
+    <h1 class="hero__title">Los fenómenos de las <em>ondas</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Gritas frente a una barda y tu voz regresa. Oyes a alguien que habla en
+      el pasillo aunque no lo veas. Una onda rebota, cambia de rapidez, rodea lo que encuentra y se suma con otras. Aquí
+      ves la reflexión, la refracción, la difracción, la interferencia y la energía que se reparte entre la onda que
+      rebota y la que pasa.</span><span data-solo-proyeccion>La reflexión, la refracción, la difracción, la interferencia
+      y la energía que se reparte.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 5 del temario: ondas</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/desigualdades.html">En matemáticas: las desigualdades</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaFen" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaFen">
+        <span class="lesson-section__kicker">Idea central</span> Rebota, se desvía, rodea o se suma
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Al llegar a otro medio o a un obstáculo, una onda rebota, se desvía, lo rodea o se suma con otra.</p>
+      <p class="tele-idea__apoyo">La frecuencia no cambia: la pone la fuente.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La frecuencia la pone la <em>fuente</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Grita frente a una barda y tu voz regresa: el sonido rebotó. Las olas del mar llegan casi derechas a la playa,
+          aunque vengan de lado: cambiaron de rapidez al llegar a donde el agua es baja. Oyes la música de un cuarto con la
+          puerta abierta aunque no veas la bocina: el sonido rodea la orilla de la puerta. Y dos ondas que llegan al mismo
+          lugar se suman: a veces se refuerzan y a veces se cancelan.</p>
+        <p>En todo eso hay algo que no cambia: la <strong>frecuencia</strong>. La pone la fuente, lo que vibra. Lo que
+          cambia con el medio es la <strong>rapidez</strong>, y con ella la <strong>longitud de onda</strong>, porque
+          <span class="expresion">v = λf</span>, como viste en
+          <a href="./ondas-sonido.html#reglasRapidez">Las ondas y el sonido</a>.</p>
+        <p>Aquí ves la reflexión y la refracción, la difracción y la interferencia, y cómo se reparte la energía de una
+          onda entre la que rebota y la que pasa.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 3&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con el medio cambia la rapidez, y con ella la longitud de onda.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Rapidez</span><span>v = λf</span></p>
+          <p><span class="tele-formulas__rotulo">Longitud de onda</span><span>λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La frecuencia se queda igual.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las letras de esta lección.</strong> Aquí v es la rapidez de la
+        onda, en m/s; f, la frecuencia, en Hz; λ, la longitud de onda, en m, y A, la amplitud: qué tanto sube la onda.
+        Los subíndices 1 y 2 marcan el medio: v<sub>1</sub> y λ<sub>1</sub> en el primero, v<sub>2</sub> y
+        λ<sub>2</sub> en el segundo. La frecuencia no lleva subíndice, porque no cambia. Y Δd es la diferencia de los
+        caminos, en la interferencia.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las letras de hoy.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Rapidez</span><span>v</span></p>
+          <p><span class="tele-formulas__rotulo">Frecuencia</span><span>f</span></p>
+          <p><span class="tele-formulas__rotulo">Longitud de onda</span><span>λ</span></p>
+          <p><span class="tele-formulas__rotulo">Amplitud</span><span>A</span></p>
+          <p><span class="tele-formulas__rotulo">Diferencia de caminos</span><span>Δd</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Los subíndices 1 y 2 marcan el medio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaFen" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaFen">
+        <span class="lesson-section__kicker">Observa</span> Una cuerda con dos partes y dos fuentes en el agua
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una cuerda delgada amarrada a una gruesa, 4 veces más pesada por metro,
+      las dos con la misma tensión. Por la delgada, una onda va a 10&nbsp;m/s; por la gruesa, a la mitad: 5&nbsp;m/s. Llega un
+      pulso por la delgada. Va en cámara lenta, y más lenta mientras el pulso cruza el nudo.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-fo" data-escena-fisica="fo-cuerda" viewBox="0 0 480 232" role="img" aria-labelledby="cuerdaFoTitulo">
+        <title id="cuerdaFoTitulo">Una cuerda delgada, a la izquierda, amarrada a una gruesa, a la derecha. Por la delgada
+          llega un pulso hacia arriba, a 10 m/s. Al llegar al nudo, una parte rebota hacia la izquierda, volteada, con un
+          tercio de la altura, a 10 m/s. Otra parte pasa a la gruesa, derecha, con dos tercios de la altura y la mitad de
+          largo, a 5 m/s. Rebota un noveno de la energía y pasan ocho novenos.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Una parte rebota volteada; otra pasa derecha, más lenta y más angosta.</strong><span data-solo-lectura>
+        El pulso que rebota se queda en la delgada: regresa a 10&nbsp;m/s, volteado y con 1/3 de la altura. El que pasa va a
+        5&nbsp;m/s, derecho, con 2/3 de la altura y la mitad de largo: tarda lo mismo en pasar por un punto, 0.1&nbsp;s, como la
+        frecuencia, que no cambia. La energía se reparte: 1/9 rebota y 8/9 pasan. Ojo: tener 2/3 de la altura no
+        quiere decir llevar 4/9 de la energía, porque la cuerda gruesa pesa más.</span><span data-solo-proyeccion>
+        1/9 de la energía rebota; 8/9 pasan.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="fo-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Un estanque visto desde arriba. Dos fuentes, a 20&nbsp;cm una de otra,
+        golpean el agua al mismo ritmo, 4 veces por segundo. Va en cámara lenta, 4 veces más lenta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-fo" data-escena-fisica="fo-fuentes" viewBox="0 0 480 300" role="img" aria-labelledby="fuentesFoTitulo">
+          <title id="fuentesFoTitulo">Un estanque visto desde arriba, con dos fuentes a 20 cm una de otra que golpean el
+            agua 4 veces por segundo. Las crestas salen de cada fuente en circunferencias, a 10 cm una de otra, a 40 cm/s.
+            Unos puntos marcan donde se cruzan dos crestas: ahí el agua sube más. Unas líneas marcan donde el agua se
+            queda quieta: ahí llega una cresta con un valle; son hipérbolas. El punto P está a 30 cm de una fuente y a
+            35 cm de la otra: la diferencia, 5 cm, es media longitud de onda, y está en una línea quieta.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Cresta con cresta, el agua sube más; cresta con valle, se queda quieta.</strong><span data-solo-lectura>
+          Las crestas de cada fuente son circunferencias a <span class="expresion">λ = 10&nbsp;cm</span> una de otra, y avanzan a
+          <span class="expresion">v = λf = 10 × 4 = 40&nbsp;cm/s</span>. Los puntos marcan dónde se cruzan dos crestas: ahí
+          el agua sube más. En las líneas del color de acento siempre llega una cresta con un valle, y el agua casi no se
+          mueve. El punto P está a 30&nbsp;cm de una fuente y a 35&nbsp;cm de la otra: la diferencia de caminos es
+          <span class="expresion">Δd = 5&nbsp;cm</span>, media λ. Las líneas quietas son hipérbolas, como las de
+          <a href="../matematicas/hiperbola.html#ideaHip">La hipérbola</a>: en cada una, la diferencia de las distancias a
+          las dos fuentes no cambia.</span><span data-solo-proyeccion> En P, la diferencia es media λ.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRebota" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRebota">
+        <span class="lesson-section__kicker">Reglas</span> Rebota y pasa
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Al llegar a otro medio, una parte de la onda rebota y otra pasa.</p>
+      <p class="tele-idea__apoyo">Rebotar es la reflexión; pasar y cambiar de rapidez, la refracción.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Cuando una onda llega a otro medio (del aire al agua, de una cuerda delgada a una
+        gruesa), una parte rebota y otra pasa. Que rebote es la <strong>reflexión</strong>; que pase y cambie de rapidez,
+        la <strong>refracción</strong>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">El eco</span><p>El eco es reflexión: el sonido rebota en una barda y
+          regresa, como viste en <a href="./ondas-sonido.html#reglasSonido">Las ondas y el sonido</a>. La luz también
+          rebota: en un espejo sale con el mismo ángulo con que llega, como en
+          <a href="./luz.html#reglasReflexion">La luz</a>.</p></li>
+        <li><span class="worked-steps__label">En una cuerda</span><p>Un pulso que llega a un extremo amarrado a una
+          pared, que no se mueve, regresa volteado. Si el extremo está libre, como un aro que sube y baja por un tubo liso,
+          regresa derecho. Con la cuerda gruesa de la escena pasa algo intermedio: una parte rebota volteada y otra
+          pasa.</p></li>
+        <li><span class="worked-steps__label">La refracción</span><p>Al pasar a otro medio cambia la rapidez. La
+          frecuencia no: la pone la fuente. Como <span class="expresion">λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span>, la longitud de onda cambia
+          en la misma proporción que la rapidez: a la mitad de rapidez, la mitad de λ. Como el pulso de la escena, que en
+          la gruesa mide la mitad.</p></li>
+        <li><span class="worked-steps__label">Si llega inclinada</span><p>Si la onda llega inclinada, además se desvía,
+          como la luz al entrar al agua, en <a href="./luz.html#reglasRefraccion">La luz</a>.</p></li>
+        <li><span class="worked-steps__label">Las olas</span><p>Las olas van más lento donde el agua es baja. Una ola
+          que llega de lado toca primero lo bajo con una punta; esa punta se frena, y la ola gira hasta quedar casi
+          paralela a la orilla. Por eso las olas llegan casi derechas a la playa.</p></li>
+      </ol>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El eco es sonido que rebota.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Extremo fijo</span><span>regresa volteado</span></p>
+          <p><span class="tele-formulas__rotulo">Extremo libre</span><span>regresa derecho</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Así rebota un pulso en una cuerda.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al pasar a otro medio, cambian la rapidez y la longitud de onda.</p>
+        <div class="tele-formulas fo-formulas-una">
+          <p><span>λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La frecuencia no cambia: a la mitad de rapidez, la mitad de λ.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Donde el agua es baja, las olas van más lento.</p>
+        <p class="tele-idea__apoyo">Por eso giran y llegan casi derechas a la playa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasRodea" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasRodea">
+        <span class="lesson-section__kicker">Reglas</span> Rodea y se suma
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una onda rodea los obstáculos y se abre al pasar por una abertura: es la difracción.</p>
+      <p class="tele-idea__apoyo">Se nota cuando la abertura es parecida a λ o más chica.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La <strong>difracción</strong>: una onda rodea los obstáculos y se abre al
+      pasar por una abertura. Se nota mucho cuando la abertura es parecida a la longitud de onda o más chica; con una
+      abertura mucho más grande que λ, casi no.</p>
+    <div class="fo-paso fo-abertura-paso" data-diapositiva="dos" data-figura="amplia">
+      <p class="editorial-note" data-solo-lectura><strong>Angosta o ancha.</strong> Olas rectas llegan a una pared con
+        una abertura. Si la abertura es angosta, del tamaño de λ, del otro lado salen en semicírculos. Si es ancha, de 6
+        veces λ, siguen casi rectas y sólo se doblan un poco en las orillas. En las dos, λ es la misma antes y después de
+        la pared: el medio no cambió.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Angosta, la onda se abre; ancha, sigue casi recta.</p>
+        <p class="tele-idea__apoyo">λ es la misma antes y después.</p>
+      </div>
+      <figure class="leccion-figura fo-abertura-figura" data-lado="figura">
+        <svg class="fo-ab" viewBox="0 0 480 216" role="img" aria-labelledby="aberturaTitulo"><title id="aberturaTitulo">Olas rectas llegan desde arriba a dos paredes, con la misma longitud de onda antes y después. A la izquierda, la abertura es angosta, más o menos del tamaño de la longitud de onda: del otro lado, las olas salen en semicírculos. A la derecha, la abertura mide 6 veces la longitud de onda: las olas siguen casi rectas, y sólo se doblan un poco en las orillas.</title><path class="fo-ab__pared" d="M10,66H114V74H10ZM126,66H230V74H126Z"/><path class="fo-ab__llega" d="M10,52H230M10,38H230M10,24H230M10,10H230"/><path class="fo-ab__pared" d="M250,66H318V74H250ZM402,66H470V74H402Z"/><path class="fo-ab__llega" d="M250,52H470M250,38H470M250,24H470M250,10H470"/><path class="fo-ab__sale" d="M133.98,74.73A14,14 0 0 1 106.02,74.73M147.96,75.47A28,28 0 0 1 92.04,75.47M161.94,76.2A42,42 0 0 1 78.06,76.2M175.92,76.93A56,56 0 0 1 64.08,76.93M189.9,77.66A70,70 0 0 1 50.1,77.66M203.88,78.4A84,84 0 0 1 36.12,78.4M217.87,79.13A98,98 0 0 1 22.13,79.13"/><path class="fo-ab__sale" d="M318,88H402M318,102H402M318,116H402M318,130H402M318,144H402M318,158H402M318,172H402"/><path class="fo-ab__orilla" d="M309.97,85.47A14,14 0 0 0 318,88M402,88A14,14 0 0 0 410.03,85.47M301.94,96.94A28,28 0 0 0 318,102M402,102A28,28 0 0 0 418.06,96.94M293.91,108.4A42,42 0 0 0 318,116M402,116A42,42 0 0 0 426.09,108.4M285.88,119.87A56,56 0 0 0 318,130M402,130A56,56 0 0 0 434.12,119.87M277.85,131.34A70,70 0 0 0 318,144M402,144A70,70 0 0 0 442.15,131.34M269.82,142.81A84,84 0 0 0 318,158M402,158A84,84 0 0 0 450.18,142.81M261.79,154.28A98,98 0 0 0 318,172M402,172A98,98 0 0 0 458.21,154.28"/><text class="fo-ab__rotulo" x="120" y="196" text-anchor="middle">abertura angosta, ≈&#160;λ</text><text class="fo-ab__texto" x="120" y="212" text-anchor="middle">sale en semicírculos</text><text class="fo-ab__rotulo" x="360" y="196" text-anchor="middle">abertura ancha, 6&#160;λ</text><text class="fo-ab__texto" x="360" y="212" text-anchor="middle">sigue casi recta</text></svg>
+      </figure>
+    </div>
+    <div class="fo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Detrás de una puerta.</strong> Por eso oyes a alguien detrás
+        de una puerta y no lo ves. Una puerta mide&nbsp;≈&nbsp;0.85&nbsp;m. Un sonido de 340&nbsp;Hz tiene
+        <span class="expresion">λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">340</span></span> = 1&nbsp;m</span>: más que la puerta, y la rodea bien. Uno agudo, de
+        3,400&nbsp;Hz, tiene <span class="expresion">λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">3,400</span></span> = 0.1&nbsp;m</span>, 10&nbsp;cm: mucho menos que la puerta,
+        y la rodea mucho menos. La luz visible tiene λ de 400 a 750 nanómetros, menos de una milésima de milímetro:
+        muchísimo menos que la puerta, y casi no se abre. Lo grave dobla la esquina; lo agudo, mucho menos.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Oyes detrás de una puerta de 0.85&nbsp;m, pero no ves.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Grave</span><span>λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">340</span></span> = 1&nbsp;m</span></p>
+          <p><span class="tele-formulas__rotulo">Agudo</span><span>λ = <span class="fr"><span class="fr__n">340</span><span class="fr__d">3,400</span></span> = 0.1&nbsp;m</span></p>
+          <p><span class="tele-formulas__rotulo">Luz</span><span>de 400 a 750&nbsp;nm</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La interferencia.</strong> Dos ondas en el mismo lugar se
+        suman. Si llega cresta con cresta, se refuerzan: es <strong>constructiva</strong>. Si llega cresta con valle, se
+        cancelan: es <strong>destructiva</strong>. Lo decide la diferencia de caminos, Δd, lo que una onda recorre de
+        más que la otra: constructiva si <span class="expresion">Δd = nλ</span>, y destructiva si
+        <span class="expresion">Δd = (n + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)λ</span>, con n = 0, 1, 2…</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Dos ondas en el mismo lugar se suman.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Constructiva</span><span>Δd = nλ</span></p>
+          <p><span class="tele-formulas__rotulo">Destructiva</span><span>Δd = (n + <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>)λ</span></p>
+        </div>
+        <p class="tele-idea__apoyo">La diferencia de caminos lo decide.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>La energía no se pierde.</strong> Donde las ondas se cancelan
+        falta energía, y donde se suman sobra: se acomoda, pero no se pierde. Los audífonos que cancelan el ruido mandan
+        una onda volteada, con un valle donde el ruido trae una cresta. Y los colores de una pompa de jabón salen de la
+        luz que rebota en sus dos caras: según el grueso de la pompa, unos colores se refuerzan y otros se cancelan.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La energía no se pierde: lo que falta donde se cancelan, sobra donde se suman.</p>
+        <p class="tele-idea__apoyo">Los audífonos que cancelan el ruido mandan la onda volteada.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El puente con la mate.</strong> Lo que oye una persona cumple
+        <span class="expresion">15&nbsp;Hz ≤ f ≤ 20,000&nbsp;Hz</span>: una desigualdad doble, que en matemáticas es un intervalo,
+        un pedazo de la recta. Y el sonido rodea bien una puerta de 0.85&nbsp;m cuando su λ es al menos el ancho de la puerta:
+        <span class="expresion"><span class="fr"><span class="fr__n">340</span><span class="fr__d">f</span></span> ≥ 0.85</span>. Al resolver esa desigualdad salen las frecuencias que lo
+        logran: <span class="expresion">f ≤ 400&nbsp;Hz</span>. Cómo se resuelve lo ves en
+        <a href="../matematicas/desigualdades.html">Las desigualdades</a>, en Matemáticas.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Lo que oímos es un intervalo: una desigualdad doble.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Oímos</span><span>15&nbsp;Hz ≤ f ≤ 20,000&nbsp;Hz</span></p>
+          <p><span class="tele-formulas__rotulo">Rodea la puerta</span><span><span class="fr"><span class="fr__n">340</span><span class="fr__d">f</span></span> ≥ 0.85</span></p>
+          <p><span class="tele-formulas__rotulo">Entonces</span><span>f ≤ 400&nbsp;Hz</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se resuelve en Las desigualdades.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEnergia" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEnergia">
+        <span class="lesson-section__kicker">Reglas</span> La energía se reparte
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La energía que llega se reparte entre la que rebota y la que pasa.</p>
+      <div class="tele-formulas fo-formulas-una">
+        <p><span>E<sub>i</sub> = E<sub>r</sub> + E<sub>t</sub></span></p>
+      </div>
+      <p class="tele-idea__apoyo">La que llega es la suma de las otras dos.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Al llegar a otro medio, la energía de la onda que llega, E<sub>i</sub>, se reparte entre
+        la que rebota, E<sub>r</sub>, y la que pasa, E<sub>t</sub>:
+        <span class="expresion">E<sub>i</sub> = E<sub>r</sub> + E<sub>t</sub></span>. Es la conservación de la
+        energía, como en <a href="./energia-mecanica.html#reglasConservacion">La energía mecánica</a>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Con números</span><p>Si el pulso de la escena trae 9&nbsp;J, rebota 1/9 de
+          9&nbsp;J, que es 1&nbsp;J, y pasan los otros 8&nbsp;J: <span class="expresion">9&nbsp;J = 1&nbsp;J + 8&nbsp;J</span>.</p></li>
+        <li><span class="worked-steps__label">El cuadrado de la amplitud</span><p>En un mismo medio y con la misma
+          frecuencia, la energía va con el cuadrado de la amplitud: con el doble de amplitud,
+          <span class="expresion">2<sup>2</sup> = 4</span> veces la energía; con el triple,
+          <span class="expresion">3<sup>2</sup> = 9</span> veces.</p></li>
+        <li><span class="worked-steps__label">Sólo en el mismo medio</span><p>La regla del cuadrado compara ondas en el
+          mismo medio. En la escena, el pulso que pasa a la cuerda gruesa tiene 2/3 de la altura y se lleva 8/9 de la
+          energía, no 4/9, que es el cuadrado de 2/3: la cuerda gruesa pesa más por metro.</p></li>
+        <li><span class="worked-steps__label">Casi todo rebota, o casi todo pasa</span><p>Del aire al agua, el sonido
+          casi no pasa: rebota&nbsp;≈&nbsp;99.9&nbsp;% de su energía y pasa&nbsp;≈&nbsp;0.1&nbsp;%. Por eso, debajo del agua casi no oyes lo que pasa
+          afuera. En cambio, al vidrio de una ventana la luz pasa casi toda: rebota&nbsp;≈&nbsp;4&nbsp;% en cada cara.</p></li>
+      </ol>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Llega un pulso de 9&nbsp;J y rebota 1/9 de su energía.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Rebota</p>
+            <p>E<sub>r</sub> = <span class="fr"><span class="fr__n">9</span><span class="fr__d">9</span></span> = 1&nbsp;J</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Pasa</p>
+            <p>E<sub>t</sub> = 9 − 1 = 8&nbsp;J</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un mismo medio, la energía va con el cuadrado de la amplitud.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">El doble</span><span>2<sup>2</sup> = 4 veces la energía</span></p>
+          <p><span class="tele-formulas__rotulo">El triple</span><span>3<sup>2</sup> = 9 veces</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">A veces casi todo rebota; a veces casi todo pasa.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Sonido al agua</span><span>pasa&nbsp;≈&nbsp;0.1&nbsp;%</span></p>
+          <p><span class="tele-formulas__rotulo">Luz al vidrio</span><span>rebota&nbsp;≈&nbsp;4&nbsp;%</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Bajo el agua casi no oyes lo de afuera.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaFen" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaFen">
+        <span class="lesson-section__kicker">Compara</span> Los cuatro fenómenos, lado a lado
+      </h2>
+    </header>
+    <div class="reference-table-wrap" role="region" aria-label="Los cuatro fenómenos, lado a lado" tabindex="0">
+      <table class="reference-table fo-tabla">
+        <caption class="visually-hidden">La reflexión, la refracción, la difracción y la interferencia: qué le pasa a la
+          onda, qué cambia, qué no cambia y un ejemplo</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Qué le pasa</th><th scope="col">Qué cambia</th><th scope="col">No cambia</th><th scope="col">Ejemplo</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Reflexión</th><td>rebota</td><td>la dirección</td><td>f, v y λ</td><td>el eco</td></tr>
+          <tr><th scope="row">Refracción</th><td>pasa a otro medio</td><td>v y λ<span data-solo-lectura>, y la dirección si
+            llega inclinada</span></td><td>f</td><td>las olas<span data-solo-lectura> que llegan derechas a la
+            playa</span></td></tr>
+          <tr><th scope="row">Difracción</th><td>rodea<span data-solo-lectura> un obstáculo o se abre al pasar</span></td>
+            <td>la dirección</td><td>f, v y λ</td><td><span data-solo-lectura>oír detrás de </span>la puerta</td></tr>
+          <tr><th scope="row">Interferencia</th><td>se suma con otra</td><td>la amplitud</td><td>f, v y λ</td><td>los
+            audífonos<span data-solo-lectura> que cancelan el ruido</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Para recordar.</strong> En los cuatro, la frecuencia no cambia:
+      la pone la fuente. La rapidez y la longitud de onda sólo cambian al cambiar de medio.</p>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En los cuatro, la frecuencia no cambia: la pone la fuente.</p>
+        <p class="tele-idea__apoyo">La rapidez y λ sólo cambian al cambiar de medio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="cuidadoFen" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoFen">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un sonido pasa del aire al agua.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">cambia su frecuencia</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">cambian v y λ; f, no</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La frecuencia no cambia</span><p>Al cambiar de medio cambian la rapidez y la
+        longitud de onda; la frecuencia, no: la pone la fuente.</p></li>
+      <li><span class="worked-steps__label">Del tamaño de la onda</span><p>La difracción se nota cuando la abertura es parecida
+        a λ o más chica, no cuando es mucho más grande. Por la puerta de tu casa la luz pasa derecha: su λ es muchísimo
+        más chica que la puerta.</p></li>
+      <li><span class="worked-steps__label">La energía no desaparece</span><p>En la interferencia destructiva el agua se
+        queda quieta en unas líneas, pero la energía no se pierde: se va a donde las ondas se suman.</p></li>
+      <li><span class="worked-steps__label">El eco es reflexión</span><p>El eco es reflexión, no refracción: el sonido
+        rebota y vuelve por el mismo aire, sin cambiar de medio.</p></li>
+      <li><span class="worked-steps__label">La diferencia de caminos</span><p>Δd es la diferencia de los caminos, no la
+        distancia entre las fuentes. Con dos bocinas a 2&nbsp;m una de otra y tú a 5&nbsp;m de una y a 6&nbsp;m de la otra,
+        <span class="expresion">Δd = 6 − 5 = 1&nbsp;m</span>, no 2&nbsp;m.</p></li>
+      <li><span class="worked-steps__label">El cuadrado, en el mismo medio</span><p>La regla de la amplitud al
+        cuadrado compara ondas en el mismo medio. Entre dos medios distintos, como las dos cuerdas de la escena, no
+        sirve.</p></li>
+    </ol>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿Cuándo se nota la difracción?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">abertura mucho mayor que λ</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">abertura parecida a λ</span></p>
+        </div>
+        <p class="tele-idea__apoyo">O más chica.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la destructiva, ¿se pierde la energía?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">desaparece</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">se va a donde se suman</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El eco, ¿qué fenómeno es?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">refracción</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">reflexión</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Rebota y vuelve por el mismo aire.</p>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos bocinas a 2&nbsp;m una de otra; tú, a 5&nbsp;m y a 6&nbsp;m de ellas.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">Δd = 2&nbsp;m</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">Δd = 6 − 5 = 1&nbsp;m</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="fo-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En la cuerda gruesa, el pulso lleva 2/3 de la altura.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">4/9 de la energía</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">8/9 de la energía</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El cuadrado compara en el mismo medio.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosFen" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosFen">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre y su
+        unidad: f, v<sub>1</sub>, v<sub>2</sub>, λ<sub>1</sub>, λ<sub>2</sub>, o las dos distancias. Marca lo que te
+        piden.</span><span data-solo-proyeccion>Cada dato, con su unidad.</span></p></li>
+      <li><span class="worked-steps__label">Lo que no cambia</span><p><span data-solo-lectura>La frecuencia es la misma
+        en los dos medios. Si te dan λ en cm o f en kHz, pásalas a m y a Hz, como en
+        <a href="./conversiones-unidades.html#reglasFactor">Conversiones de unidades</a>.</span><span
+        data-solo-proyeccion>f no cambia; usa m, m/s y Hz.</span></p></li>
+      <li><span class="worked-steps__label">La fórmula</span><p><span data-solo-lectura>Usa
+        <span class="expresion">v = λf</span> en cada medio, y despeja como en
+        <a href="./despejes.html#reglasDeshacer">Despejes</a>. En la interferencia, saca λ y compara Δd con
+        λ.</span><span data-solo-proyeccion>v = λf en cada medio.</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una bocina junto a una alberca da un tono de 250&nbsp;Hz. En el
+          aire va a 340&nbsp;m/s, y al pasar al agua, a&nbsp;≈&nbsp;1,500&nbsp;m/s. ¿Qué longitud de onda tiene en cada medio?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>λ<sub>1</sub> = 1.36&nbsp;m</p>
+          <p>λ<sub>2</sub>&nbsp;≈&nbsp;6&nbsp;m</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">f = 250&nbsp;Hz</span>,
+            <span class="expresion">v<sub>1</sub> = 340&nbsp;m/s</span> en el aire y
+            <span class="expresion">v<sub>2</sub>&nbsp;≈&nbsp;1,500&nbsp;m/s</span> en el agua. Buscas λ<sub>1</sub> y
+            λ<sub>2</sub>.</p></li>
+          <li><span class="worked-steps__label">En el aire</span><p>
+            <span class="expresion">λ<sub>1</sub> = <span class="fr"><span class="fr__n">v<sub>1</sub></span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">340</span><span class="fr__d">250</span></span> = 1.36&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">En el agua</span><p>La frecuencia no cambia: sigue en 250&nbsp;Hz.
+            <span class="expresion">λ<sub>2</sub> = <span class="fr"><span class="fr__n">v<sub>2</sub></span><span class="fr__d">f</span></span>&nbsp;≈&nbsp;<span class="fr"><span class="fr__n">1,500</span><span class="fr__d">250</span></span> = 6&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con <span class="expresion">v = λf</span>:
+            <span class="expresion">1.36 × 250 = 340</span> y <span class="expresion">6 × 250 = 1,500</span>. Sí. En el
+            agua, la λ es más larga porque el sonido va más rápido. <strong>El tono tiene λ = 1.36&nbsp;m en el aire y
+           &nbsp;≈&nbsp;6&nbsp;m en el agua.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">En un patio, dos bocinas iguales dan el mismo tono de 425&nbsp;Hz,
+          al mismo ritmo. Estás a 4&nbsp;m de una y a 5.2&nbsp;m de la otra. ¿Ahí el sonido se suma o se cancela?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>λ = 0.8&nbsp;m</p>
+          <p>Δd = 1.2&nbsp;m = 1.5λ: se cancela</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p><span class="expresion">f = 425&nbsp;Hz</span>,
+            <span class="expresion">v = 340&nbsp;m/s</span>, y los dos caminos: 4&nbsp;m y 5.2&nbsp;m.</p></li>
+          <li><span class="worked-steps__label">La longitud de onda</span><p>
+            <span class="expresion">λ = <span class="fr"><span class="fr__n">v</span><span class="fr__d">f</span></span> = <span class="fr"><span class="fr__n">340</span><span class="fr__d">425</span></span> = 0.8&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">La diferencia de caminos</span><p>
+            <span class="expresion">Δd = 5.2 − 4 = 1.2&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">Compara</span><p>
+            <span class="expresion"><span class="fr"><span class="fr__n">Δd</span><span class="fr__d">λ</span></span> = <span class="fr"><span class="fr__n">1.2</span><span class="fr__d">0.8</span></span> = 1.5</span>: es 1 más un medio. Llega cresta con
+            valle: la interferencia es destructiva.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">1.5 × 0.8 = 1.2</span>. Sí. <strong>Ahí el sonido se cancela: casi no se
+            oye.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fo-medio", "fo-interferencia", "fo-difraccion", "fo-energia", "fo-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-fenomenos-ondas.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m2 0h1m1 0h2m2 0h1m1 0h5m2 0h3m1 0h7M4 5.5h1m5 0h1m2 0h2m1 0h6m1 0h1m1 0h2m1 0h1m5 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h2m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h2m1 0h3m1 0h2m9 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m5 0h1m1 0h1m3 0h4m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h4m1 0h1m1 0h2m1 0h1m3 0h5m2 0h1m1 0h5m2 0h1M4 13.5h3m4 0h1m1 0h1m2 0h1m1 0h1m2 0h3m1 0h1m1 0h3m1 0h2m3 0h4M4 14.5h1m2 0h1m2 0h2m2 0h1m1 0h2m1 0h1m2 0h2m3 0h5m3 0h1M4 15.5h6m1 0h1m4 0h2m1 0h7m4 0h2m2 0h3m1 0h2M6 16.5h1m2 0h2m2 0h2m5 0h2m2 0h3m1 0h1m3 0h4m1 0h4M4 17.5h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h3m5 0h2m1 0h4m3 0h2M4 18.5h2m1 0h1m2 0h2m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h5M4 19.5h3m1 0h1m2 0h3m3 0h2m2 0h2m2 0h2m1 0h1m1 0h1m2 0h4m1 0h3M5 20.5h1m1 0h2m1 0h4m2 0h1m2 0h1m2 0h2m1 0h3m2 0h1m2 0h3m1 0h4M6 21.5h2m3 0h1m1 0h3m4 0h1m2 0h2m2 0h1m2 0h3m2 0h3m1 0h1M4 22.5h1m1 0h1m2 0h5m3 0h1m2 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m2 0h2m2 0h3m2 0h2m6 0h2M9 24.5h5m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h5m2 0h1M5 25.5h1m3 0h1m1 0h3m2 0h1m1 0h2m1 0h1m5 0h2m2 0h2m2 0h2M4 26.5h2m1 0h1m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h4M4 27.5h2m1 0h1m1 0h1m3 0h1m3 0h3m5 0h2m3 0h2m3 0h2m1 0h2M4 28.5h8m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m3 0h1m4 0h3m1 0h4M4 29.5h1m2 0h3m1 0h2m1 0h4m4 0h2m3 0h1m1 0h4m3 0h1M8 30.5h3m1 0h2m1 0h1m1 0h3m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m2 0h1M6 31.5h1m2 0h1m2 0h1m6 0h3m1 0h3m1 0h2m4 0h1m1 0h1m2 0h3M4 32.5h2m1 0h1m1 0h4m3 0h3m1 0h2m2 0h3m1 0h1m2 0h10M12 33.5h1m1 0h2m1 0h1m1 0h2m4 0h3m2 0h1m1 0h1m3 0h1M4 34.5h7m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h2m1 0h1m2 0h1m1 0h3m2 0h3m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m3 0h3m3 0h2m2 0h1m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h3m4 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h2m4 0h3m2 0h1M4 39.5h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h2m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2M4 40.5h7m1 0h1m2 0h3m1 0h3m1 0h5m3 0h1m3 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaFen">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaFen">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. El sonido va a 340&nbsp;m/s en el aire y a
+     &nbsp;≈&nbsp;1,500&nbsp;m/s en el agua. En todo, <span class="expresion">v = λf</span>, y la frecuencia no cambia al cambiar de
+      medio.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:fenomenos-ondas" data-modos='[
+      {"id":"medio","nombre":"Cambio de medio","generadores":["fo-medio"]},
+      {"id":"interferencia","nombre":"Interferencia","generadores":["fo-interferencia"]},
+      {"id":"difraccion","nombre":"Difracción","generadores":["fo-difraccion"]},
+      {"id":"energia","nombre":"Energía","generadores":["fo-energia"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["fo-medio","fo-interferencia","fo-difraccion","fo-energia","fo-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-fenomenos-ondas.pdf?v=20261218" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/desigualdades.html">← En matemáticas: las desigualdades</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* Las desigualdades: las dos escenas (lo que hace cada paso a dos puntos de la recta, y la solución que se pinta), la
+   recta numérica de la lección y de la práctica (la arma M.desigualdades.recta, en ejercicios-desigualdades.js), las
+   tablas y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y
+   relleno vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el prefijo des-.
+   El color del nivel marca sólo lo que es la solución o lo que se sigue con la vista: la parte pintada, sus puntos y
+   su flecha, el punto de color de la escena y lo que se voltea. La recta, sus marcas y sus números, el otro punto, las
+   medias vueltas y las marcas de comprobar van en los neutros: lo que es cada cosa se dice con texto. Los textos de las
+   escenas y de las rectas van con la letra del texto (IBM Plex Sans), que trae cifras claras y el signo menos: se
+   leen igual al leer y en la tele. */
+
+/* ---------- Las escenas ---------- */
+.des-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.des-escena-figura .des-escena { max-width: 100%; }
+
+.des-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+}
+
+.des-marca {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.des-num { fill: var(--color-text-secondary); font-size: 14px; }
+
+/* El punto de color (el que se sigue) y el otro, en un neutro oscuro. El anillo del color del fondo los despega de la
+   recta y de la parte pintada. */
+.des-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.6;
+}
+
+.des-punto--b { fill: var(--color-text-primary); }
+
+/* Por dónde pasó cada punto en la media vuelta: punteado y neutro. */
+.des-guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+/* La parte de la recta que cumple la desigualdad, y su flecha: sigue sin fin. */
+.des-pinta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 5;
+  stroke-linecap: butt;
+}
+
+.des-punta { fill: var(--color-accent); stroke: none; }
+
+/* Las marcas de comprobar: un número de adentro y uno de afuera. */
+.des-sonda { fill: var(--color-text-secondary); stroke: none; }
+.des-sonda-texto { fill: var(--color-text-secondary); font-size: 13px; }
+
+/* Lo que se lee, del tamaño que aguanta el panel: en la tele, la escena se proyecta al tope de alto de las figuras. */
+.des-fila { fill: var(--color-text-primary); font-size: 17px; }
+.des-fila--meta { fill: var(--color-text-secondary); font-size: 15px; }
+.des-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.des-fila__a { fill: var(--color-accent); font-weight: var(--font-weight-semibold); }
+.des-fila__b { font-weight: var(--font-weight-semibold); }
+.des-fila__voltea { fill: var(--color-accent); font-weight: var(--font-weight-semibold); }
+
+/* En el celular, la escena se dibuja en su acomodo angosto: la letra, un poco más chica. */
+.des-escena[data-acomodo="estrecha"] .des-fila { font-size: 15px; }
+.des-escena[data-acomodo="estrecha"] .des-fila--meta { font-size: 13.5px; }
+.des-escena[data-acomodo="estrecha"] .des-num { font-size: 12px; }
+.des-escena[data-acomodo="estrecha"] .des-sonda-texto { font-size: 12px; }
+
+/* ---------- La recta numérica de la lección y de la práctica ---------- */
+/* Un punto relleno si el extremo entra y hueco si no (con el color del fondo adentro, para que no se vea la parte
+   pintada a través), y una flecha donde la solución sigue sin fin. */
+.des-recta {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.des-recta__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.des-recta__marca {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.des-recta__num {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.des-recta__num--extremo { fill: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+
+.des-recta__pinta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3.2;
+  stroke-linecap: butt;
+}
+
+.des-recta__punta { fill: var(--color-accent); stroke: none; }
+
+.des-recta__punto {
+  fill: var(--color-accent);
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.des-recta__punto--hueco { fill: var(--color-bg-page); }
+
+/* Al leer: la recta de un resultado, a la izquierda y de un ancho que se lee. */
+.des-figura-recta .des-recta { max-width: 24rem; }
+/* En las tablas, la recta no se encoge con la celda: en el celular, la tabla se desplaza de lado, como las demás. */
+.des-tabla-maneras .des-recta { width: 15rem; max-width: none; }
+
+/* En la práctica: en las opciones y en el enunciado («Escríbela como intervalo» con una recta). */
+.sin-fin__valor:has(.des-recta) { flex: 1 1 auto; min-width: 0; }
+.sin-fin__valor .des-recta { width: 14rem; max-width: 100%; }
+.sin-fin__enunciado .des-recta { width: 22rem; max-width: 100%; margin-top: var(--space-2); }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como ya lo hace la tele (leccion.css): con la raya del ancho del
+   numerador, 7 + 9 + x sobre 3 se vería bien, pero 1 sobre x + 2 quedaría con una rayita. Vale también para la
+   práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- En la lectura ---------- */
+/* Una fracción apilada y el signo que la sigue («,», «:», «.») no se parten: el signo nunca empieza un renglón. */
+.des-junto { white-space: nowrap; }
+
+/* ---------- Lo que en la tele es pantalla propia ---------- */
+/* Al leer conserva el aire que llevaría solo. */
+.des-bloque { margin-top: var(--space-7); }
+
+/* ---------- Las tablas ---------- */
+/* Los rótulos de las filas llevan fórmulas, como x ≥ 2: ni mayúsculas ni separación de rótulo, que cambiarían sus
+   letras. Cada celda, en un renglón: un intervalo partido en la coma no se lee. En el celular, la tabla se desplaza de
+   lado dentro de su recuadro, como las demás tablas. */
+.reference-table.des-tabla { min-width: 0; }
+
+.des-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: middle;
+}
+
+.des-tabla th,
+.des-tabla td { white-space: nowrap; }
+.des-tabla td { color: var(--color-text-primary); vertical-align: middle; }
+.des-tabla-simbolos tbody th { font-size: 1.35em; font-weight: var(--font-weight-regular); }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .des-tabla,
+html[data-proyeccion] .es-proyectada .des-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en
+   las demás lecciones. */
+html[data-proyeccion] .es-proyectada .des-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.des-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.des-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; antes → después, sin rótulo; o la desigualdad, su recta y su intervalo. */
+html[data-proyeccion] .es-proyectada .tele-formulas.des-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.des-formulas-flecha { grid-template-columns: repeat(3, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.des-formulas-tres {
+  grid-template-columns: repeat(3, auto);
+  column-gap: calc(var(--u) * 4);
+}
+
+/* La recta en la tele: del ancho que la deja leer desde el fondo del salón. */
+html[data-proyeccion] .es-proyectada .des-recta-tele .des-recta { width: calc(var(--u) * 46); }
+html[data-proyeccion] .es-proyectada .tele-formulas .des-recta { width: calc(var(--u) * 34); }
+html[data-proyeccion] .es-proyectada .des-con-recta {
+  display: inline-flex;
+  align-items: center;
+  column-gap: calc(var(--u) * 4);
+}
+html[data-proyeccion] .es-proyectada .tele-respuesta .des-respuesta-recta .des-recta { width: calc(var(--u) * 34); }
+
+/* Una fórmula antes de un «así no / así sí»: el problema, y abajo, las dos respuestas. */
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+
+/* La frase, la tabla o el pizarrón y el apoyo, cuando van sueltos en la sección (Los símbolos y Compara): con el aire
+   que les daría .tele-idea. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase:not(.tele-idea > *) { margin-bottom: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo:not(.tele-idea > *) { margin-top: calc(var(--u) * 2.6); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de los símbolos: que se lea de lejos, como la de Las fracciones algebraicas. Los rótulos de las columnas se
+   quedan del tamaño de los demás rótulos; los símbolos, más grandes. */
+html[data-proyeccion] .es-proyectada .des-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .des-tabla tbody th { font-size: calc(var(--u) * 2.5); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .des-tabla-simbolos tbody th { font-size: calc(var(--u) * 3.4); line-height: 1; }
+html[data-proyeccion] .es-proyectada .des-tabla td {
+  font-size: calc(var(--u) * 2.5);
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Los ejemplos: el planteo que es una desigualdad, un poco más grande que el de leccion.css, para que se lea de lejos.
+   El que es un problema con palabras se queda en su tamaño de frase. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo:not(.ejemplo__planteo--frase) { font-size: calc(var(--u) * 3.6); }
+
+/* En el reto, una recta en el enunciado o en las opciones. */
+html[data-proyeccion] .es-proyectada .reto__enunciado .des-recta { width: calc(var(--u) * 40); margin-top: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada .reto__valor .des-recta { width: calc(var(--u) * 30); }
+
+/* En el reto, una fracción apilada mide casi dos renglones: en el enunciado y en las opciones va un poco más chica
+   que un número solo, como en La derivada, para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, (x + 3)/2, no apiladas a media frase. Lo que
+   en línea necesita paréntesis (un numerador o un denominador de varios términos) lo marca el generador con des-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.des-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.des-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.des-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.des-p::after { content: ')'; }
