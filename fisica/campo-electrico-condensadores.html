@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>El campo eléctrico y los condensadores · Física · Tercial</title>
+<meta name="description" content="El campo eléctrico, el campo de una carga, sus líneas, los condensadores, Q = CV, y cómo se conectan en serie y en paralelo. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="fisica-campo-electrico-condensadores">
+<meta name="tercial:resource-title" content="El campo eléctrico y los condensadores">
+<meta name="tercial:subject" content="fisica">
+<meta name="tercial:topic" content="campo-electrico-condensadores">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // Física sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./fisica.css?v=20261118-tele">
+<link rel="stylesheet" href="./campo-electrico-condensadores.css?v=20261219">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-fisica.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-campo-electrico-condensadores.js?v=20261219"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-campo-electrico-condensadores.js?v=20261219"></script>
+</head>
+<body>
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 31 · Física</p>
+    <h1 class="hero__title">El campo eléctrico y los <em>condensadores</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Si frotas un globo en tu pelo y lo alejas despacio, tu pelo se levanta
+      hacia él sin tocarlo. Una carga cambia el espacio que la rodea, y ahí cualquier otra carga siente una fuerza. Aquí
+      ves el campo eléctrico, el campo de una carga, sus líneas, los condensadores y cómo se conectan en serie y en
+      paralelo.</span><span data-solo-proyeccion>El campo eléctrico, el campo de una carga, sus líneas, los
+      condensadores y cómo se conectan en serie y en paralelo.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Física</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Tema 6 del temario: electromagnetismo</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/sistemas-cramer.html">En matemáticas: los sistemas 3 × 3 y la regla de Cramer</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCampo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCampo">
+        <span class="lesson-section__kicker">Idea central</span> Una carga cambia el espacio
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una carga cambia el espacio que la rodea: ahí, cualquier otra carga siente una fuerza.</p>
+      <p class="tele-idea__apoyo">Eso es el campo eléctrico.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Una carga cambia el <em>espacio</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Si frotas un globo en tu pelo, el globo queda negativo y tu pelo, positivo, como viste en
+          <a href="./ley-coulomb.html#ideaCoulomb">La ley de Coulomb</a>. Aleja el globo despacio: tu pelo se levanta hacia
+          él, sin tocarlo. La carga del globo cambia el espacio que la rodea, y ahí cualquier otra carga siente una fuerza.
+          Eso es el <strong>campo eléctrico</strong>.</p>
+        <p>El campo está ahí aunque no haya otra carga para sentirlo, como la gravedad de la Tierra está ahí aunque no
+          caiga nada. Para medirlo se usa una <strong>carga de prueba</strong>: una carga chica, que no mueve a las
+          demás.</p>
+        <p>Un <strong>condensador</strong> guarda carga en dos placas separadas por un aislante, y entre ellas deja un
+          campo. Aquí ves el campo de una carga, sus líneas, los condensadores y cómo se conectan en serie y en
+          paralelo.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un condensador guarda carga en dos placas separadas por un aislante.</p>
+        <p class="tele-idea__apoyo">Entre las placas deja un campo.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Las letras de esta lección.</strong> Aquí <i>E</i> es el campo
+        eléctrico, en N/C, y <i>F</i> la fuerza, en N. La carga que siente el campo es <i>q</i>, y la que lo crea, <i>Q</i>. En los
+        condensadores, <i>Q</i> es la carga de cada placa; <i>C</i>, la capacitancia, y <i>V</i>, el voltaje, como en
+        <a href="./corriente-magnetismo.html#reglasOhm">Corriente y magnetismo</a>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las letras de hoy.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Campo</span><span><i>E</i></span></p>
+          <p><span class="tele-formulas__rotulo">Fuerza</span><span><i>F</i></span></p>
+          <p><span class="tele-formulas__rotulo">Carga que lo siente</span><span><i>q</i></span></p>
+          <p><span class="tele-formulas__rotulo">Carga que lo crea</span><span><i>Q</i></span></p>
+          <p><span class="tele-formulas__rotulo">Capacitancia</span><span><i>C</i></span></p>
+          <p><span class="tele-formulas__rotulo">Voltaje</span><span><i>V</i></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena" aria-labelledby="observaCampo" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCampo">
+        <span class="lesson-section__kicker">Observa</span> El campo de una carga y el condensador que se carga
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Una esfera de metal con <span class="expresion"><i>Q</i> = +4&nbsp;nC</span>, fija
+      sobre un soporte aislante. Una carga de prueba positiva, en su propio soporte, se para a 10&nbsp;cm, a 20&nbsp;cm y a 30&nbsp;cm del
+      centro; la flecha es la fuerza que siente. Abajo se apunta el campo en cada lugar. Va en cámara lenta.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="escena-cec" data-escena-fisica="prueba" viewBox="0 0 480 300" role="img" aria-labelledby="pruebaTitulo">
+        <title id="pruebaTitulo">Una esfera con 4 nC y una carga de prueba positiva, más chica. A 10 cm del centro, la
+          flecha de la fuerza sobre la carga de prueba es larga: ahí el campo vale 3,600 N/C. A 20 cm, la flecha mide la
+          cuarta parte: 900 N/C. A 30 cm, la novena parte: 400 N/C. Abajo quedan las tres flechas del campo, una bajo otra.
+          Al final, una carga de prueba negativa a 20 cm: su flecha apunta al revés, hacia la esfera.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Al doble de distancia, la cuarta parte; al triple, la novena.</strong><span data-solo-lectura> Con 4&nbsp;nC,
+        el campo vale 3,600&nbsp;N/C a 10&nbsp;cm, 900&nbsp;N/C a 20&nbsp;cm y 400&nbsp;N/C a 30&nbsp;cm: la flecha mide la cuarta parte y luego la
+        novena parte de la primera. Al final, una carga de prueba negativa a 20&nbsp;cm siente la fuerza al revés, hacia la
+        esfera. El campo no cambió: sigue apuntando hacia afuera.</span><span data-solo-proyeccion> Una carga negativa
+        siente la fuerza al revés.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+    </div>
+    <div class="cec-bloque" data-diapositiva="dos" data-figura="amplia">
+      <p class="section-intro" data-solo-lectura>Un condensador de 10&nbsp;µF, una pila de 6&nbsp;V y un interruptor abierto. La
+        placa de arriba va al&nbsp;+ de la pila, y la de abajo, al&nbsp;−. Va en cámara lenta.</p>
+      <figure class="leccion-figura" data-lado="figura">
+        <svg class="escena-cec" data-escena-fisica="condensador" viewBox="0 0 480 300" role="img" aria-labelledby="condensadorTitulo">
+          <title id="condensadorTitulo">Un circuito con una pila de 6 V, un interruptor y un condensador de 10 µF: dos
+            placas, una arriba de la otra. Se cierra el interruptor: los electrones salen de la placa de arriba, pasan por
+            la pila y llegan a la de abajo, cada vez más despacio. La placa de arriba queda con signos positivos y la de
+            abajo con el mismo número de negativos; entre ellas aparecen las líneas del campo, rectas y parejas. Al final,
+            el condensador tiene 6 V y 60 µC.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La carga crece cada vez más despacio, hasta que el condensador tiene el voltaje de la pila.</strong><span
+          data-solo-lectura> Los electrones salen de la placa unida al&nbsp;+ y, por los cables y la pila, llegan a la otra:
+          nunca cruzan el hueco entre las placas. Mientras más carga hay, más cuesta meter la siguiente, y el flujo se
+          frena. En cada instante, <span class="expresion"><i>Q</i> = <i>C</i><i>V</i></span>: con 3&nbsp;V, 30&nbsp;µC. Al final,
+          <span class="expresion"><i>Q</i> = 10 × 6 = 60&nbsp;µC</span>, y entre las placas queda un campo, con líneas rectas y
+          parejas, de la placa&nbsp;+ a la&nbsp;−.</span><span data-solo-proyeccion> Al final, 6&nbsp;V y 60&nbsp;µC.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCampo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCampo">
+        <span class="lesson-section__kicker">Reglas</span> El campo eléctrico
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El campo es la fuerza sobre cada coulomb de carga.</p>
+      <div class="tele-formulas">
+        <p><span class="tele-formulas__rotulo">Campo</span><span><i>E</i> = <span class="fr"><span class="fr__n"><i>F</i></span><span class="fr__d"><i>q</i></span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Fuerza</span><span><i>F</i> = <i>q</i><i>E</i></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se mide en N/C, newtons por coulomb.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">El <strong>campo eléctrico</strong> en un punto es la fuerza que siente cada coulomb de
+        carga puesto ahí: <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n"><i>F</i></span><span class="fr__d"><i>q</i></span></span></span>, en N/C, newtons por coulomb. Al revés, la
+        fuerza sobre una carga <i>q</i> es <span class="expresion"><i>F</i> = <i>q</i><i>E</i></span>.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">Es un vector</span><p>Tiene tamaño y dirección, como los de
+          <a href="./vectores-proporcionalidad.html#ideaVector">Vectores y razonamiento proporcional</a>. Apunta hacia donde
+          empujaría a una carga positiva. Una carga negativa siente la fuerza al revés del campo.</p></li>
+        <li><span class="worked-steps__label">Con números</span><p>Una carga de prueba de 4&nbsp;µC siente una fuerza de
+          0.02&nbsp;N. Con la carga en coulombs, <span class="expresion">4&nbsp;µC = 4&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;C</span>, el campo es
+          <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n">0.02</span><span class="fr__d">4&nbsp;×&nbsp;10<sup>−6</sup></span></span> = 5,000&nbsp;N/C</span>.</p></li>
+        <li><span class="worked-steps__label">El de la Tierra</span><p>Cerca del suelo, con buen tiempo, la Tierra tiene un
+          campo de&nbsp;≈&nbsp;100 a 150&nbsp;N/C que apunta hacia el suelo. Ahí, una carga positiva siente una fuerza hacia abajo, y una
+          negativa, hacia arriba.</p></li>
+        <li><span class="worked-steps__label">Existe solo</span><p>El campo está ahí aunque no haya otra carga para
+          sentirlo. La carga de prueba sólo sirve para medirlo.</p></li>
+      </ol>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Es un vector: apunta hacia donde empujaría a una carga positiva.</p>
+        <p class="tele-idea__apoyo">Una carga negativa siente la fuerza al revés.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una carga de prueba de 4&nbsp;µC siente 0.02&nbsp;N.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p><i>q</i> = 4&nbsp;µC = 4&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;C</p>
+            <p><i>F</i> = 0.02&nbsp;N</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p><i>E</i> = <span class="fr"><span class="fr__n">0.02</span><span class="fr__d">4&nbsp;×&nbsp;10<sup>−6</sup></span></span></p>
+            <p><i>E</i> = 5,000&nbsp;N/C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cerca del suelo, el campo de la Tierra es de&nbsp;≈&nbsp;100 a 150&nbsp;N/C.</p>
+        <p class="tele-idea__apoyo">Apunta hacia el suelo.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El campo existe aunque no haya otra carga que lo sienta.</p>
+        <p class="tele-idea__apoyo">La carga de prueba sólo lo mide.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El campo de una carga.</strong> Una carga <i>Q</i> crea a su alrededor
+        un campo <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n"><i>K</i><i>Q</i></span><span class="fr__d"><i>r</i><sup>2</sup></span></span></span>, con la misma <i>K</i> de
+        <a href="./ley-coulomb.html#reglasCoulomb">La ley de Coulomb</a>,
+        <span class="expresion"><i>K</i> = 9&nbsp;×&nbsp;10<sup>9</sup>&nbsp;N·m²/C²</span>, y <i>r</i>, la distancia al centro de la carga, en
+        metros. Aquí va <i>Q</i>, la que crea el campo, no la que lo siente. Si <i>Q</i> es positiva, el campo apunta hacia afuera;
+        si es negativa, hacia ella.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El campo de una carga <i>Q</i>, a una distancia <i>r</i>.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Campo</span><span><i>E</i> = <span class="fr"><span class="fr__n"><i>K</i><i>Q</i></span><span class="fr__d"><i>r</i><sup>2</sup></span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Constante</span><span><i>K</i> = 9&nbsp;×&nbsp;10<sup>9</sup>&nbsp;N·m²/C²</span></p>
+        </div>
+        <p class="tele-idea__apoyo"><i>Q</i> es la que crea el campo.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con la distancia.</strong> Al doble de distancia, el campo es la
+        cuarta parte; al triple, la novena, porque <i>r</i> va al cuadrado. Con 4&nbsp;nC,
+        <span class="expresion"><i>K</i><i>Q</i> = (9&nbsp;×&nbsp;10<sup>9</sup>)(4&nbsp;×&nbsp;10<sup>−9</sup>) = 36</span>, y el campo vale
+        <span class="expresion"><span class="fr"><span class="fr__n">36</span><span class="fr__d">0.01</span></span> = 3,600&nbsp;N/C</span> a 10&nbsp;cm,
+        <span class="expresion"><span class="fr"><span class="fr__n">36</span><span class="fr__d">0.04</span></span> = 900&nbsp;N/C</span> a 20&nbsp;cm y
+        <span class="expresion"><span class="fr"><span class="fr__n">36</span><span class="fr__d">0.09</span></span> = 400&nbsp;N/C</span> a 30&nbsp;cm. Es la primera escena.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">El campo de 4&nbsp;nC, a 10&nbsp;cm.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p><i>K</i><i>Q</i> = (9&nbsp;×&nbsp;10<sup>9</sup>)(4&nbsp;×&nbsp;10<sup>−9</sup>) = 36</p>
+            <p><i>E</i> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">0.01</span></span> = 3,600&nbsp;N/C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al doble de distancia, la cuarta parte; al triple, la novena.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">A 20&nbsp;cm</p>
+            <p><i>E</i> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">0.04</span></span> = 900&nbsp;N/C</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">A 30&nbsp;cm</p>
+            <p><i>E</i> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">0.09</span></span> = 400&nbsp;N/C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Primero, las unidades.</strong> Antes de usar <i>K</i>, las cargas van
+        en coulombs y las distancias en metros, con un paréntesis, como en
+        <a href="./notacion-cientifica.html#reglasPrefijos">Notación científica</a> y
+        <a href="./conversiones-unidades.html#reglasFactor">Conversiones de unidades</a>:
+        <span class="expresion">3&nbsp;<span class="conv-u conv-u--tachada">µC</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">10<sup>−6</sup>&nbsp;C</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">µC</span></span></span><span class="conv-par">)</span></span> = 3&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;C</span>,
+        <span class="expresion">4&nbsp;<span class="conv-u conv-u--tachada">nC</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">10<sup>−9</sup>&nbsp;C</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">nC</span></span></span><span class="conv-par">)</span></span> = 4&nbsp;×&nbsp;10<sup>−9</sup>&nbsp;C</span> y
+        <span class="expresion">20&nbsp;<span class="conv-u conv-u--tachada">cm</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 0.2&nbsp;m</span>.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Antes de usar <i>K</i>: coulombs y metros.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Microcoulombs</span><span>3&nbsp;µC</span><span class="tele-formulas__flecha" aria-hidden="true">→</span><span>3&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;C</span></p>
+          <p><span class="tele-formulas__rotulo">Nanocoulombs</span><span>4&nbsp;nC</span><span class="tele-formulas__flecha" aria-hidden="true">→</span><span>4&nbsp;×&nbsp;10<sup>−9</sup>&nbsp;C</span></p>
+          <p><span class="tele-formulas__rotulo">Centímetros</span><span>20&nbsp;cm</span><span class="tele-formulas__flecha" aria-hidden="true">→</span><span>0.2&nbsp;m</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="dos" data-figura="amplia">
+      <p class="editorial-note" data-solo-lectura><strong>Las líneas del campo.</strong> Para ver el campo se dibujan sus
+        <strong>líneas</strong>: en cada punto van hacia donde apunta el campo. Salen de las cargas positivas y entran a
+        las negativas. Donde están más juntas, el campo es más fuerte, y nunca se cruzan: en cada punto, el campo apunta
+        hacia un solo lado. Abajo, las de una carga positiva y una negativa del mismo tamaño, calculadas con el campo de
+        las dos.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Las líneas salen de las cargas positivas y entran a las negativas.</p>
+        <p class="tele-idea__apoyo">Más juntas, campo más fuerte. Nunca se cruzan.</p>
+      </div>
+      <figure class="leccion-figura cec-lineas-figura" data-lado="figura">
+        <svg class="cec-lineas" viewBox="0 0 400 240" role="img" aria-labelledby="lineasTitulo"><title id="lineasTitulo">Las líneas del campo de dos cargas del mismo tamaño: una positiva, a la izquierda, y una negativa, a la derecha. Las líneas salen de la positiva y entran a la negativa; las de afuera dan la vuelta y algunas salen del dibujo. Cerca de las cargas están más juntas, porque ahí el campo es más fuerte. Ninguna se cruza con otra.</title><path class="cec-lineas__linea" d="M142.7,122.9L146.2,123.7L149.7,124.5L153.2,125.2L156.7,126L160.3,126.7L163.8,127.4L167.3,128L170.9,128.6L174.4,129.2L178,129.7L181.6,130.1L185.2,130.5L188.8,130.8L192.3,131.1L195.9,131.2L199.5,131.2L203.1,131.2L206.7,131.1L210.3,130.9L213.9,130.6L217.5,130.3L221.1,129.8L224.6,129.3L228.2,128.8L231.8,128.2L235.3,127.5L238.8,126.9L242.4,126.1L245.9,125.4L249.4,124.7L252.9,123.9L256.4,123.1L257.6,122.8M140.2,128.1L143,130.3L145.9,132.5L148.7,134.7L151.6,136.8L154.6,138.9L157.6,140.9L160.6,142.9L163.7,144.7L166.8,146.5L170,148.2L173.2,149.7L176.5,151.1L179.9,152.4L183.3,153.5L186.8,154.4L190.4,155.1L193.9,155.6L197.5,155.8L201.1,155.9L204.7,155.7L208.3,155.3L211.8,154.7L215.3,153.8L218.8,152.8L222.2,151.6L225.5,150.3L228.8,148.8L232,147.2L235.2,145.4L238.3,143.6L241.3,141.7L244.3,139.7L247.2,137.6L250.2,135.5L253.1,133.3L255.9,131.2L258.8,128.9L260.6,127.5M135.6,131.7L137.2,134.9L138.9,138.1L140.6,141.3L142.3,144.5L144,147.6L145.9,150.7L147.8,153.8L149.8,156.8L151.9,159.7L154,162.6L156.3,165.4L158.7,168.1L161.2,170.7L163.8,173.2L166.5,175.5L169.3,177.8L172.3,179.8L175.3,181.7L178.5,183.4L181.8,184.8L185.2,186.1L188.7,187L192.2,187.8L195.7,188.2L199.3,188.4L202.9,188.3L206.5,188L210.1,187.3L213.6,186.4L217,185.3L220.3,183.9L223.5,182.3L226.6,180.5L229.6,178.5L232.5,176.4L235.3,174.1L237.9,171.6L240.4,169.1L242.9,166.4L245.2,163.6L247.4,160.8L249.5,157.9L251.5,154.9L253.4,151.8L255.3,148.8L257.1,145.6L258.8,142.5L260.5,139.3L262.2,136.1L263.8,132.9L264.8,130.7M130,133L130,136.6L130.1,140.2L130.2,143.8L130.4,147.4L130.6,151L130.9,154.6L131.2,158.2L131.6,161.7L132.1,165.3L132.6,168.9L133.3,172.4L134,175.9L134.8,179.4L135.7,182.9L136.7,186.4L137.8,189.8L139.1,193.2L140.4,196.5L141.9,199.8L143.4,203.1L145.1,206.2L147,209.3L148.9,212.4L151,215.3L153.2,218.1L155.5,220.9L158,223.5L160.6,226L163.3,228.3L166.2,230.5L169.1,232.6L172.2,234.4L175.2,236M124.4,131.7L122.8,135L121.3,138.2L119.8,141.5L118.4,144.8L117,148.1L115.6,151.4L114.2,154.8L112.9,158.1L111.6,161.5L110.4,164.9L109.2,168.3L108.1,171.7L107,175.1L106,178.6L105,182.1L104.1,185.5L103.3,189L102.5,192.5L101.7,196.1L101.1,199.6L100.4,203.2L99.9,206.7L99.4,210.3L99,213.9L98.6,217.4L98.4,221L98.1,224.6L98,228.2L97.9,231.8L98,235.4L98,236M119.8,128.1L117,130.4L114.2,132.6L111.5,134.9L108.7,137.2L105.9,139.5L103.2,141.9L100.5,144.2L97.8,146.6L95.1,149L92.4,151.4L89.7,153.8L87.1,156.2L84.4,158.7L81.8,161.2L79.2,163.7L76.7,166.2L74.1,168.7L71.6,171.3L69.1,173.9L66.6,176.5L64.1,179.1L61.7,181.7L59.2,184.4L56.8,187.1L54.4,189.8L52.1,192.5L49.7,195.2L47.4,198L45.1,200.8L42.9,203.5L40.6,206.4L38.4,209.2L36.2,212L34,214.9L31.9,217.8L29.7,220.7L27.6,223.6L25.6,226.6L23.5,229.5L21.5,232.5L19.5,235.5L19.1,236M117.3,122.9L113.8,123.7L110.3,124.5L106.8,125.3L103.3,126.2L99.8,127L96.3,127.8L92.8,128.7L89.3,129.5L85.8,130.4L82.3,131.2L78.8,132.1L75.3,133L71.8,133.9L68.4,134.8L64.9,135.7L61.4,136.6L57.9,137.5L54.4,138.5L50.9,139.4L47.5,140.3L44,141.3L40.5,142.2L37.1,143.2L33.6,144.2L30.1,145.2L26.7,146.2L23.2,147.2L19.8,148.2L16.3,149.2L12.9,150.2L9.4,151.3L6,152.3L4,152.9M117.3,117.1L113.8,116.3L110.3,115.5L106.8,114.7L103.3,113.8L99.8,113L96.3,112.2L92.8,111.3L89.3,110.5L85.8,109.6L82.3,108.8L78.8,107.9L75.3,107L71.8,106.1L68.4,105.2L64.9,104.3L61.4,103.4L57.9,102.5L54.4,101.5L50.9,100.6L47.5,99.7L44,98.7L40.5,97.8L37.1,96.8L33.6,95.8L30.1,94.8L26.7,93.8L23.2,92.8L19.8,91.8L16.3,90.8L12.9,89.8L9.4,88.7L6,87.7L4,87.1M119.8,111.9L117,109.6L114.2,107.4L111.5,105.1L108.7,102.8L105.9,100.5L103.2,98.1L100.5,95.8L97.8,93.4L95.1,91L92.4,88.6L89.7,86.2L87.1,83.8L84.4,81.3L81.8,78.8L79.2,76.3L76.7,73.8L74.1,71.3L71.6,68.7L69.1,66.1L66.6,63.5L64.1,60.9L61.7,58.3L59.2,55.6L56.8,52.9L54.4,50.2L52.1,47.5L49.7,44.8L47.4,42L45.1,39.2L42.9,36.5L40.6,33.6L38.4,30.8L36.2,28L34,25.1L31.9,22.2L29.7,19.3L27.6,16.4L25.6,13.4L23.5,10.5L21.5,7.5L19.5,4.5L19.1,4M124.4,108.3L122.8,105L121.3,101.8L119.8,98.5L118.4,95.2L117,91.9L115.6,88.6L114.2,85.2L112.9,81.9L111.6,78.5L110.4,75.1L109.2,71.7L108.1,68.3L107,64.9L106,61.4L105,57.9L104.1,54.5L103.3,51L102.5,47.5L101.7,43.9L101.1,40.4L100.4,36.8L99.9,33.3L99.4,29.7L99,26.1L98.6,22.6L98.4,19L98.1,15.4L98,11.8L97.9,8.2L98,4.6L98,4M130,107L130,103.4L130.1,99.8L130.2,96.2L130.4,92.6L130.6,89L130.9,85.4L131.2,81.8L131.6,78.3L132.1,74.7L132.6,71.1L133.3,67.6L134,64.1L134.8,60.6L135.7,57.1L136.7,53.6L137.8,50.2L139.1,46.8L140.4,43.5L141.9,40.2L143.4,36.9L145.1,33.8L147,30.7L148.9,27.6L151,24.7L153.2,21.9L155.5,19.1L158,16.5L160.6,14L163.3,11.7L166.2,9.5L169.1,7.4L172.2,5.6L175.2,4M135.6,108.3L137.2,105.1L138.9,101.9L140.6,98.7L142.3,95.5L144,92.4L145.9,89.3L147.8,86.2L149.8,83.2L151.9,80.3L154,77.4L156.3,74.6L158.7,71.9L161.2,69.3L163.8,66.8L166.5,64.5L169.3,62.2L172.3,60.2L175.3,58.3L178.5,56.6L181.8,55.2L185.2,53.9L188.7,53L192.2,52.2L195.7,51.8L199.3,51.6L202.9,51.7L206.5,52L210.1,52.7L213.6,53.6L217,54.7L220.3,56.1L223.5,57.7L226.6,59.5L229.6,61.5L232.5,63.6L235.3,65.9L237.9,68.4L240.4,70.9L242.9,73.6L245.2,76.4L247.4,79.2L249.5,82.1L251.5,85.1L253.4,88.2L255.3,91.2L257.1,94.4L258.8,97.5L260.5,100.7L262.2,103.9L263.8,107.1L264.8,109.3M140.2,111.9L143,109.7L145.9,107.5L148.7,105.3L151.6,103.2L154.6,101.1L157.6,99.1L160.6,97.1L163.7,95.3L166.8,93.5L170,91.8L173.2,90.3L176.5,88.9L179.9,87.6L183.3,86.5L186.8,85.6L190.4,84.9L193.9,84.4L197.5,84.2L201.1,84.1L204.7,84.3L208.3,84.7L211.8,85.3L215.3,86.2L218.8,87.2L222.2,88.4L225.5,89.7L228.8,91.2L232,92.8L235.2,94.6L238.3,96.4L241.3,98.3L244.3,100.3L247.2,102.4L250.2,104.5L253.1,106.7L255.9,108.8L258.8,111.1L260.6,112.5M142.7,117.1L146.2,116.3L149.7,115.5L153.2,114.8L156.7,114L160.3,113.3L163.8,112.6L167.3,112L170.9,111.4L174.4,110.8L178,110.3L181.6,109.9L185.2,109.5L188.8,109.2L192.3,108.9L195.9,108.8L199.5,108.8L203.1,108.8L206.7,108.9L210.3,109.1L213.9,109.4L217.5,109.7L221.1,110.2L224.6,110.7L228.2,111.2L231.8,111.8L235.3,112.5L238.8,113.1L242.4,113.9L245.9,114.6L249.4,115.3L252.9,116.1L256.4,116.9L257.6,117.2"/><path class="cec-lineas__punta" d="M202.7,131.2L193.8,134.7L193.7,127.9Z"/><path class="cec-lineas__punta" d="M203.1,155.8L194.2,159.4L194.1,152.6Z"/><path class="cec-lineas__punta" d="M203.7,188.3L194.9,192.1L194.6,185.3Z"/><path class="cec-lineas__punta" d="M139.3,193.9L133,186.7L139.4,184.3Z"/><path class="cec-lineas__punta" d="M104.2,185.2L103.2,175.6L109.8,177.3Z"/><path class="cec-lineas__punta" d="M63.6,179.7L67.2,170.8L72.2,175.4Z"/><path class="cec-lineas__punta" d="M58.3,137.4L66.1,131.8L67.9,138.4Z"/><path class="cec-lineas__punta" d="M58.3,102.6L67.9,101.6L66.1,108.2Z"/><path class="cec-lineas__punta" d="M63.6,60.3L72.2,64.6L67.2,69.2Z"/><path class="cec-lineas__punta" d="M104.2,54.8L109.8,62.7L103.2,64.4Z"/><path class="cec-lineas__punta" d="M139.3,46.1L139.4,55.7L133,53.3Z"/><path class="cec-lineas__punta" d="M203.7,51.7L194.6,54.7L194.9,47.9Z"/><path class="cec-lineas__punta" d="M203.1,84.2L194.1,87.4L194.2,80.6Z"/><path class="cec-lineas__punta" d="M202.7,108.8L193.7,112.1L193.8,105.3Z"/><circle class="cec-lineas__carga" cx="130" cy="120" r="11"/><circle class="cec-lineas__carga" cx="270" cy="120" r="11"/><path class="cec-lineas__signo" d="M124.5,120H135.5M130,114.5V125.5M264.5,120H275.5"/></svg>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCondensador" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCondensador">
+        <span class="lesson-section__kicker">Reglas</span> Los condensadores
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un condensador: dos placas conductoras separadas por un aislante.</p>
+      <p class="tele-idea__apoyo">Con una pila, una placa queda con +<i>Q</i> y la otra con −<i>Q</i>. Entre ellas no pasa carga.</p>
+    </div>
+    <div data-solo-lectura>
+      <p class="section-intro">Un <strong>condensador</strong>, también llamado capacitor, son dos placas conductoras
+        separadas por un aislante, como aire o plástico. Conectado a una pila, una placa queda con +<i>Q</i> y la otra con
+        −<i>Q</i>: la misma carga, de signo contrario. Entre las placas no pasa carga: el aislante no la deja pasar.</p>
+      <ol class="worked-steps">
+        <li><span class="worked-steps__label">La capacitancia</span><p>La <strong>capacitancia</strong>, <i>C</i>, dice cuánta
+          carga guarda por cada volt: <span class="expresion"><i>Q</i> = <i>C</i><i>V</i></span>. Se mide en faradios, F. Un faradio es
+          muchísimo: en los circuitos se usan microfaradios, µF. Con µF y volts, la carga sale en µC.</p></li>
+        <li><span class="worked-steps__label">Con números</span><p>Un condensador de 100&nbsp;µF con una pila de 9&nbsp;V guarda
+          <span class="expresion"><i>Q</i> = 100 × 9 = 900&nbsp;µC</span>, que son
+          <span class="expresion">9&nbsp;×&nbsp;10<sup>−4</sup>&nbsp;C</span>.</p></li>
+        <li><span class="worked-steps__label">Más capacitancia</span><p>Con más área en las placas, o con las placas más
+          cerca, cabe más carga con el mismo voltaje: más capacitancia. Con un aislante como el plástico entre las placas,
+          también más.</p></li>
+        <li><span class="worked-steps__label">Guarda energía</span><p>Un condensador cargado guarda energía y la puede
+          soltar de golpe: el flash de una cámara la junta en un condensador y la gasta en un destello.</p></li>
+        <li><span class="worked-steps__label">Letras y unidades</span><p>La fuerza es <i>F</i> y el faradio es F; la
+          capacitancia es <i>C</i> y el coulomb es C. En las cuentas, la letra va en cursiva y la unidad, derecha:
+          <span class="expresion"><i>C</i> = 100&nbsp;µF</span> y <span class="expresion"><i>Q</i> = 900&nbsp;µC</span>.</p></li>
+      </ol>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La capacitancia dice cuánta carga guarda por cada volt.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Carga</span><span><i>Q</i> = <i>C</i><i>V</i></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con µF y volts, la carga sale en µC.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un condensador de 100&nbsp;µF, con una pila de 9&nbsp;V.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p><i>C</i> = 100&nbsp;µF</p>
+            <p><i>V</i> = 9&nbsp;V</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p><i>Q</i> = 100 × 9 = 900&nbsp;µC</p>
+            <p><i>Q</i> = 9&nbsp;×&nbsp;10<sup>−4</sup>&nbsp;C</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Más área, placas más cerca o un aislante entre ellas: más capacitancia.</p>
+        <p class="tele-idea__apoyo">Guarda carga y también energía.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase"><i>F</i> es la fuerza y F, el faradio; <i>C</i> es la capacitancia y C, el coulomb.</p>
+        <p class="tele-idea__apoyo">La letra va en cursiva; la unidad, derecha.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasArreglos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasArreglos">
+        <span class="lesson-section__kicker">Reglas</span> En serie y en paralelo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Los condensadores se combinan al revés que las resistencias.</p>
+      <p class="tele-idea__apoyo">En paralelo, como resistencias en serie; en serie, como resistencias en paralelo.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Los condensadores se combinan al revés que las resistencias de
+      <a href="./circuitos-resistencias.html#reglasSerie">Los circuitos de resistencias</a>: en paralelo, como las
+      resistencias en serie, y en serie, como las resistencias en
+      <a href="./circuitos-resistencias.html#reglasParalelo">paralelo</a>. La equivalente, <i>C</i><sub>e</sub>, es el condensador que
+      guardaría la misma carga con el mismo voltaje.</p>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>En paralelo.</strong> Cada uno se conecta directo a la pila, así
+        que todos tienen el mismo voltaje, y las cargas se suman. La equivalente es la suma,
+        <span class="expresion"><i>C</i><sub>e</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub> + <i>C</i><sub>3</sub></span>, mayor que la más grande.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En paralelo: el mismo voltaje, y las cargas se suman.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Equivalente</span><span><i>C</i><sub>e</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub> + <i>C</i><sub>3</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Mayor que la más grande.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>En serie.</strong> Uno tras otro, en un solo camino: la placa de
+        abajo de uno y la de arriba del siguiente sólo están unidas entre sí, así que la carga que pierde una la gana la
+        otra. Todos guardan la misma carga, y los voltajes se suman hasta el de la pila. Se suman los inversos:
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>2</sub></span></span></span>. Con dos,
+        <span class="expresion"><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n"><i>C</i><sub>1</sub><i>C</i><sub>2</sub></span><span class="fr__d"><i>C</i><sub>1</sub> + <i>C</i><sub>2</sub></span></span></span>, como dos resistencias en paralelo. La
+        equivalente es menor que la más chica.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En serie: la misma carga, y los voltajes se suman.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Los inversos</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Menor que la más chica.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con dos en serie: el producto entre la suma.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Equivalente</span><span><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n"><i>C</i><sub>1</sub><i>C</i><sub>2</sub></span><span class="fr__d"><i>C</i><sub>1</sub> + <i>C</i><sub>2</sub></span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Como dos resistencias en paralelo.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>Con números.</strong> Un condensador de 3&nbsp;µF y otro de 6&nbsp;µF. En
+        paralelo, <span class="expresion"><i>C</i><sub>e</sub> = 3 + 6 = 9&nbsp;µF</span>. En serie,
+        <span class="expresion"><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n">3 × 6</span><span class="fr__d">3 + 6</span></span> = <span class="fr"><span class="fr__n">18</span><span class="fr__d">9</span></span> = 2&nbsp;µF</span>, menos que 3&nbsp;µF.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con 3&nbsp;µF y 6&nbsp;µF.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En paralelo</p>
+            <p><i>C</i><sub>e</sub> = 3 + 6 = 9&nbsp;µF</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En serie</p>
+            <p><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n">3 × 6</span><span class="fr__d">3 + 6</span></span></p>
+            <p><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n">18</span><span class="fr__d">9</span></span> = 2&nbsp;µF</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una">
+      <p class="editorial-note" data-solo-lectura><strong>El puente con la mate.</strong> Tres condensadores de 1, 2 y
+        3&nbsp;µF, en paralelo, se reparten una carga de 30&nbsp;µC. Sus tres cargas cumplen tres ecuaciones a la vez: suman 30&nbsp;µC,
+        y en los tres, <span class="fr"><span class="fr__n"><i>Q</i></span><span class="fr__d"><i>C</i></span></span> es el mismo voltaje. Es un sistema 3 × 3, como los de
+        <a href="../matematicas/sistemas-cramer.html">Los sistemas 3 × 3 y la regla de Cramer</a>, en Matemáticas. Aquí lo
+        resuelve un atajo, el mismo voltaje: <span class="expresion"><i>C</i><sub>e</sub> = 1 + 2 + 3 = 6&nbsp;µF</span>,
+        <span class="expresion"><i>V</i> = <span class="fr"><span class="fr__n">30</span><span class="fr__d">6</span></span> = 5&nbsp;V</span>, y las cargas son 5, 10 y 15&nbsp;µC. En general, los circuitos
+        se resuelven con sistemas así.</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Tres condensadores en paralelo se reparten una carga: tres ecuaciones a la vez.</p>
+        <p class="tele-idea__apoyo">Es un sistema 3 × 3; aquí, el atajo es el mismo voltaje.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">1, 2 y 3&nbsp;µF, en paralelo, se reparten 30&nbsp;µC.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p><i>C</i><sub>e</sub> = 1 + 2 + 3 = 6&nbsp;µF</p>
+            <p><i>V</i> = <span class="fr"><span class="fr__n">30</span><span class="fr__d">6</span></span> = 5&nbsp;V</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con 5&nbsp;V en los tres:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p><i>Q</i><sub>1</sub> = 1 × 5 = 5&nbsp;µC</p>
+            <p><i>Q</i><sub>2</sub> = 2 × 5 = 10&nbsp;µC</p>
+            <p><i>Q</i><sub>3</sub> = 3 × 5 = 15&nbsp;µC</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">5 + 10 + 15 = 30&nbsp;µC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaCondensadores" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaCondensadores">
+        <span class="lesson-section__kicker">Compara</span> Resistencias y condensadores
+      </h2>
+    </header>
+    <div class="reference-table-wrap" role="region" aria-label="Resistencias y condensadores, en serie y en paralelo" tabindex="0">
+      <table class="reference-table cec-tabla">
+        <caption class="visually-hidden">Las resistencias y los condensadores, en serie y en paralelo: lo que es igual en
+          todos, lo que se suma y cómo sale la equivalente</caption>
+        <colgroup><col class="cec-tabla__que"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Qué se compara</span></th><th scope="col">Resistencias</th><th scope="col">Condensadores</th></tr>
+        </thead>
+        <tbody>
+          <tr class="cec-tabla__grupo"><th scope="rowgroup" colspan="3">En serie</th></tr>
+          <tr><th scope="row"><span data-solo-lectura>Lo que es igual</span><span data-solo-proyeccion>Igual</span></th><td><span data-solo-lectura>la corriente</span><span data-solo-proyeccion>corriente</span></td><td><span data-solo-lectura>la carga</span><span data-solo-proyeccion>carga</span></td></tr>
+          <tr><th scope="row"><span data-solo-lectura>Lo que se suma</span><span data-solo-proyeccion>Se suman</span></th><td><span data-solo-lectura>los voltajes</span><span data-solo-proyeccion>voltajes</span></td><td><span data-solo-lectura>los voltajes</span><span data-solo-proyeccion>voltajes</span></td></tr>
+          <tr><th scope="row"><span data-solo-lectura>La equivalente</span><span data-solo-proyeccion>Equivalente</span></th>
+            <td><span class="expresion"><i>R</i><sub>e</sub> = <i>R</i><sub>1</sub> + <i>R</i><sub>2</sub></span></td>
+            <td><span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>C</i><sub>2</sub></span></span></span></td></tr>
+        </tbody>
+        <tbody>
+          <tr class="cec-tabla__grupo"><th scope="rowgroup" colspan="3">En paralelo</th></tr>
+          <tr><th scope="row"><span data-solo-lectura>Lo que es igual</span><span data-solo-proyeccion>Igual</span></th><td><span data-solo-lectura>el voltaje</span><span data-solo-proyeccion>voltaje</span></td><td><span data-solo-lectura>el voltaje</span><span data-solo-proyeccion>voltaje</span></td></tr>
+          <tr><th scope="row"><span data-solo-lectura>Lo que se suma</span><span data-solo-proyeccion>Se suman</span></th><td><span data-solo-lectura>las corrientes</span><span data-solo-proyeccion>corrientes</span></td><td><span data-solo-lectura>las cargas</span><span data-solo-proyeccion>cargas</span></td></tr>
+          <tr><th scope="row"><span data-solo-lectura>La equivalente</span><span data-solo-proyeccion>Equivalente</span></th>
+            <td><span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>R</i><sub>e</sub></span></span> = <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>R</i><sub>1</sub></span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d"><i>R</i><sub>2</sub></span></span></span></td>
+            <td><span class="expresion"><i>C</i><sub>e</sub> = <i>C</i><sub>1</sub> + <i>C</i><sub>2</sub></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Para recordar.</strong> Los condensadores se combinan al revés que
+      las resistencias, como en <a href="./circuitos-resistencias.html#comparaCircuitos">la tabla de Los circuitos de
+      resistencias</a>: en serie, la equivalente es menor que la más chica; en paralelo, mayor que la más grande. Lo que
+      se suma cambia: en las resistencias, los voltajes o las corrientes; en los condensadores, los voltajes o las
+      cargas.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoCampo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCampo">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Una carga de 2&nbsp;nC: a 10&nbsp;cm, el campo vale 1,800&nbsp;N/C. ¿Y a 20&nbsp;cm?</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">900&nbsp;N/C, la mitad</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">450&nbsp;N/C, la cuarta parte</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La carga que lo crea</span><p>En
+        <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n"><i>K</i><i>Q</i></span><span class="fr__d"><i>r</i><sup>2</sup></span></span></span> va <i>Q</i>, la carga que crea el campo, no <i>q</i>, la
+        que lo siente. La que lo siente sólo entra en la fuerza, <span class="expresion"><i>F</i> = <i>q</i><i>E</i></span>.</p></li>
+      <li><span class="worked-steps__label">Al cuadrado</span><p>Al doble de distancia, el campo es la cuarta parte, no la
+        mitad. Con 2&nbsp;nC, a 10&nbsp;cm vale 1,800&nbsp;N/C, y a 20&nbsp;cm, 450&nbsp;N/C, no 900&nbsp;N/C.</p></li>
+      <li><span class="worked-steps__label">El sentido</span><p>El campo apunta hacia donde empujaría a una carga positiva.
+        Una negativa siente la fuerza al revés: en el campo de la Tierra, que apunta hacia el suelo, una gota con carga
+        negativa siente una fuerza hacia arriba.</p></li>
+      <li><span class="worked-steps__label">Primero, las unidades</span><p>Antes de usar <i>K</i>, los µC y los nC a coulombs y
+        los cm a metros. Una carga de 2&nbsp;µC, a 30&nbsp;cm:
+        <span class="expresion"><i>K</i><i>Q</i> = (9&nbsp;×&nbsp;10<sup>9</sup>)(2&nbsp;×&nbsp;10<sup>−6</sup>) = 1.8&nbsp;×&nbsp;10<sup>4</sup></span> y
+        <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n">1.8&nbsp;×&nbsp;10<sup>4</sup></span><span class="fr__d">0.09</span></span> = 2&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C</span>. Con 2 y 30 sin
+        convertir sale 2&nbsp;×&nbsp;10<sup>7</sup>&nbsp;N/C: con un campo así, en el aire saltaría una chispa.</p></li>
+      <li><span class="worked-steps__label">En serie, al revés</span><p>Los condensadores en serie no se suman: 3&nbsp;µF y
+        6&nbsp;µF en serie dan 2&nbsp;µF, no 9&nbsp;µF. En serie, la equivalente es menor que la más chica.</p></li>
+      <li><span class="worked-steps__label">La letra y la unidad</span><p>El faradio, F, no es la fuerza, <i>F</i>; el coulomb,
+        C, no es la capacitancia, <i>C</i>. La letra va en cursiva; la unidad, derecha.</p></li>
+    </ol>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">2&nbsp;µC a 30&nbsp;cm: ¿cuánto vale el campo?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2&nbsp;×&nbsp;10<sup>7</sup>&nbsp;N/C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Primero: µC a C y cm a m.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <i>E</i> = <i>K</i><i>Q</i>/<i>r</i><sup>2</sup>, ¿qué carga va?</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">la que siente el campo, <i>q</i></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">la que lo crea, <i>Q</i></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una gota con carga negativa, en el campo de la Tierra.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">fuerza hacia el suelo</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">fuerza hacia arriba</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El campo apunta hacia el suelo.</p>
+      </div>
+    </div>
+    <div class="cec-paso" data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un condensador de 3&nbsp;µF y otro de 6&nbsp;µF, en serie.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">9&nbsp;µF</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2&nbsp;µF</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En serie, menor que la más chica.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCampo" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCampo">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Antes de calcular, tres pasos.</p>
+    <ol class="worked-steps">
+      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su letra y su
+        unidad: <i>Q</i>, <i>q</i>, <i>r</i>, <i>E</i> y <i>F</i>, o <i>C</i>, <i>V</i> y <i>Q</i>. Marca lo que te piden.</span><span data-solo-proyeccion>Nombra
+        cada dato, con su unidad.</span></p></li>
+      <li><span class="worked-steps__label">Las unidades</span><p><span data-solo-lectura>Para usar <i>K</i>, las cargas en
+        coulombs y las distancias en metros. Con µF y volts, la carga sale en µC.</span><span data-solo-proyeccion>Con
+        <i>K</i>, en coulombs y metros.</span></p></li>
+      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>¿Es el campo de una carga, la fuerza
+        en un campo o un condensador? En serie, la misma carga; en paralelo, el mismo voltaje.</span><span
+        data-solo-proyeccion>¿Campo, fuerza o condensador?</span></p></li>
+    </ol>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una esfera con +8&nbsp;µC está fija. ¿Cuánto vale su campo a
+          40&nbsp;cm del centro? Si ahí pones una carga de −2&nbsp;µC, ¿qué fuerza siente?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><i>E</i> = 4.5&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C; <i>F</i> = 0.9&nbsp;N, hacia la esfera</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>
+            <span class="expresion"><i>Q</i> = 8&nbsp;µC</span> crea el campo; <span class="expresion"><i>q</i> = −2&nbsp;µC</span> lo siente,
+            y <span class="expresion"><i>r</i> = 40&nbsp;cm</span>. Buscas <i>E</i> y <i>F</i>.</p></li>
+          <li><span class="worked-steps__label">Convierte</span><p>
+            <span class="expresion">8&nbsp;<span class="conv-u conv-u--tachada">µC</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">10<sup>−6</sup>&nbsp;C</span><span class="fr__d">1&nbsp;<span class="conv-u conv-u--tachada">µC</span></span></span><span class="conv-par">)</span></span> = 8&nbsp;×&nbsp;10<sup>−6</sup>&nbsp;C</span> y
+            <span class="expresion">40&nbsp;<span class="conv-u conv-u--tachada">cm</span> <span class="conv-pot"><span class="conv-par">(</span><span class="fr"><span class="fr__n">1&nbsp;m</span><span class="fr__d">100&nbsp;<span class="conv-u conv-u--tachada">cm</span></span></span><span class="conv-par">)</span></span> = 0.4&nbsp;m</span>.</p></li>
+          <li><span class="worked-steps__label">El campo</span><p>
+            <span class="expresion"><i>K</i><i>Q</i> = (9&nbsp;×&nbsp;10<sup>9</sup>)(8&nbsp;×&nbsp;10<sup>−6</sup>) = 7.2&nbsp;×&nbsp;10<sup>4</sup></span> y
+            <span class="expresion"><i>r</i><sup>2</sup> = (0.4)<sup>2</sup> = 0.16</span>, así que
+            <span class="expresion"><i>E</i> = <span class="fr"><span class="fr__n">7.2&nbsp;×&nbsp;10<sup>4</sup></span><span class="fr__d">0.16</span></span> = 4.5&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C</span>, hacia afuera
+            de la esfera.</p></li>
+          <li><span class="worked-steps__label">La fuerza</span><p>
+            <span class="expresion"><i>F</i> = <i>q</i><i>E</i> = (2&nbsp;×&nbsp;10<sup>−6</sup>)(4.5&nbsp;×&nbsp;10<sup>5</sup>) = 0.9&nbsp;N</span>. La carga es
+            negativa: la fuerza va al revés del campo, hacia la esfera.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con <a href="./ley-coulomb.html#reglasCoulomb">La ley de
+            Coulomb</a>, <i>K</i> por las dos cargas da
+            <span class="expresion">(9&nbsp;×&nbsp;10<sup>9</sup>)(8&nbsp;×&nbsp;10<sup>−6</sup>)(2&nbsp;×&nbsp;10<sup>−6</sup>) = 0.144</span>, y entre
+            <span class="expresion"><i>r</i><sup>2</sup> = 0.16</span> da 0.9&nbsp;N, lo mismo. Y una carga positiva y una negativa
+            se atraen. Sí. <strong>El campo vale 4.5&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C, y la fuerza, 0.9&nbsp;N, hacia la
+            esfera.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un condensador de 4&nbsp;µF y otro de 12&nbsp;µF van en serie con una
+          batería de 12&nbsp;V. ¿Qué carga guarda cada uno y qué voltaje tiene cada uno?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><i>Q</i> = 36&nbsp;µC en cada uno; <i>V</i><sub>1</sub> = 9&nbsp;V y <i>V</i><sub>2</sub> = 3&nbsp;V</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Datos</span><p>
+            <span class="expresion"><i>C</i><sub>1</sub> = 4&nbsp;µF</span> y <span class="expresion"><i>C</i><sub>2</sub> = 12&nbsp;µF</span>, en serie, con
+            <span class="expresion"><i>V</i> = 12&nbsp;V</span>. Buscas la carga y el voltaje de cada uno.</p></li>
+          <li><span class="worked-steps__label">La equivalente</span><p>Con dos en serie,
+            <span class="expresion"><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n"><i>C</i><sub>1</sub><i>C</i><sub>2</sub></span><span class="fr__d"><i>C</i><sub>1</sub> + <i>C</i><sub>2</sub></span></span></span>, así que
+            <span class="expresion"><i>C</i><sub>e</sub> = <span class="fr"><span class="fr__n">4 × 12</span><span class="fr__d">4 + 12</span></span> = <span class="fr"><span class="fr__n">48</span><span class="fr__d">16</span></span> = 3&nbsp;µF</span>, menos que 4&nbsp;µF.</p></li>
+          <li><span class="worked-steps__label">La carga</span><p>
+            <span class="expresion"><i>Q</i> = <i>C</i><sub>e</sub><i>V</i> = 3 × 12 = 36&nbsp;µC</span>. En serie, es la misma en los dos.</p></li>
+          <li><span class="worked-steps__label">Los voltajes</span><p>
+            <span class="expresion"><i>V</i><sub>1</sub> = <span class="fr"><span class="fr__n"><i>Q</i></span><span class="fr__d"><i>C</i><sub>1</sub></span></span> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">4</span></span> = 9&nbsp;V</span> y
+            <span class="expresion"><i>V</i><sub>2</sub> = <span class="fr"><span class="fr__n"><i>Q</i></span><span class="fr__d"><i>C</i><sub>2</sub></span></span> = <span class="fr"><span class="fr__n">36</span><span class="fr__d">12</span></span> = 3&nbsp;V</span>. El más chico se queda con más
+            voltaje.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">9 + 3 = 12&nbsp;V</span>, el de la batería. Sí. <strong>Cada uno guarda 36&nbsp;µC; el de 4&nbsp;µF
+            tiene 9&nbsp;V, y el de 12&nbsp;µF, 3&nbsp;V.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cec-campo", "cec-condensador", "cec-arreglos", "cec-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-campo-electrico-condensadores.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h2m3 0h1m1 0h5m2 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h1m4 0h1m2 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m5 0h2m4 0h3m4 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m5 0h5m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h3m2 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m1 0h2m1 0h1m1 0h2m8 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m1 0h1m1 0h2m3 0h3m1 0h1M4 12.5h1m1 0h5m2 0h4m4 0h1m1 0h1m2 0h5m3 0h5M5 13.5h3m3 0h1m2 0h2m3 0h1m1 0h1m1 0h2m2 0h2m3 0h1m2 0h1m2 0h2M4 14.5h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m2 0h7m2 0h3M4 15.5h2m1 0h2m2 0h2m4 0h1m2 0h1m4 0h3m2 0h4m1 0h2m3 0h1M6 16.5h1m1 0h1m1 0h1m1 0h2m1 0h3m1 0h3m4 0h5m1 0h3m1 0h1m1 0h3M5 17.5h1m1 0h2m2 0h1m2 0h3m3 0h1m2 0h2m1 0h2m4 0h1m2 0h1M4 18.5h1m1 0h2m2 0h3m1 0h1m1 0h2m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m2 0h4m2 0h1M6 19.5h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h2m1 0h2M7 20.5h1m2 0h2m1 0h4m4 0h1m4 0h6m1 0h2m1 0h1m1 0h3M6 21.5h4m1 0h4m1 0h2m2 0h1m1 0h4m1 0h1m1 0h1m9 0h1M4 22.5h1m1 0h6m1 0h2m2 0h1m1 0h1m4 0h3m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h2m5 0h3m2 0h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h3m5 0h1M5 24.5h1m4 0h2m1 0h2m2 0h3m1 0h1m4 0h1m1 0h3m1 0h3m1 0h3M6 25.5h1m5 0h5m6 0h2m2 0h2m1 0h1m1 0h1m4 0h1M4 26.5h5m1 0h1m1 0h1m1 0h1m4 0h1m4 0h1m1 0h1m1 0h2m1 0h1m2 0h4m1 0h2M5 27.5h2m1 0h1m6 0h1m2 0h3m4 0h1m1 0h2m1 0h7m3 0h1M4 28.5h1m3 0h9m2 0h1m1 0h1m1 0h2m1 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m1 0h1m2 0h1m2 0h6m2 0h1m2 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1M4 30.5h1m4 0h3m2 0h3m2 0h1m5 0h2m3 0h2m1 0h1m1 0h1m3 0h2M4 31.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m2 0h5m1 0h1m2 0h1m2 0h2m4 0h1M4 32.5h1m2 0h6m1 0h1m3 0h4m1 0h1m2 0h11m1 0h3M12 33.5h2m3 0h2m1 0h1m2 0h5m3 0h2m3 0h2M4 34.5h7m8 0h4m1 0h3m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h3m4 0h2m2 0h1m1 0h1m6 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h4m2 0h5m3 0h1m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h4m1 0h1m1 0h2m2 0h2m1 0h2m1 0h2M4 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m8 0h4M4 39.5h1m5 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h2m3 0h2m2 0h1m3 0h1M4 40.5h7m1 0h1m1 0h5m1 0h2m4 0h1m2 0h2m2 0h2m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCampo">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCampo">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones falsas
+      son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos. Con
+      <span class="expresion"><i>K</i> = 9&nbsp;×&nbsp;10<sup>9</sup>&nbsp;N·m²/C²</span>, las cargas van en coulombs y las distancias en
+      metros; con µF y volts, la carga sale en µC.</p>
+    <div data-sin-fin data-tanda="10" data-clave="fisica:campo-electrico-condensadores" data-modos='[
+      {"id":"campo","nombre":"El campo","generadores":["cec-campo"]},
+      {"id":"condensador","nombre":"Un condensador","generadores":["cec-condensador"]},
+      {"id":"arreglos","nombre":"Serie y paralelo","generadores":["cec-arreglos"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cec-campo","cec-condensador","cec-arreglos","cec-ideas"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-campo-electrico-condensadores.pdf?v=20261219" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Física</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="../matematicas/sistemas-cramer.html">← En matemáticas: los sistemas 3 × 3 y la regla de Cramer</a>
+    <a href="./index.html">Índice de Física</a>
+  </nav>
+</footer>
+
+</body>
+</html>

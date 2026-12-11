@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los sistemas 3 × 3 y la regla de Cramer · Matemáticas · Tercial</title>
+<meta name="description" content="Los sistemas de tres ecuaciones con tres incógnitas: cómo se resuelven por eliminación, los determinantes de 2 × 2 y de 3 × 3, con la regla de Sarrus, y la regla de Cramer. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-sistemas-cramer">
+<meta name="tercial:resource-title" content="Los sistemas 3 × 3 y la regla de Cramer">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="sistemas-cramer">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./sistemas-cramer.css?v=20261219">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-sistemas-cramer.js?v=20261219"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-sistemas-cramer.js?v=20261219"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 31 · Matemáticas</p>
+    <h1 class="hero__title">Los sistemas 3 × 3 y la regla de <em>Cramer</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Con dos incógnitas hacen falta dos ecuaciones; con tres, tres. Aquí ves
+      el sistema 3 × 3, cómo se resuelve por eliminación, los determinantes de 2 × 2 y de 3 × 3, y la regla de Cramer,
+      que resuelve cualquier sistema con la misma receta.</span><span data-solo-proyeccion>El sistema 3 × 3, la
+      eliminación, los determinantes de 2 × 2 y de 3 × 3, y la regla de Cramer.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 31</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/campo-electrico-condensadores.html">En física: el campo eléctrico y los condensadores</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaSc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaSc">
+        <span class="lesson-section__kicker">Idea central</span> Tres incógnitas, tres ecuaciones
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con dos incógnitas hacen falta dos ecuaciones; con tres, tres.</p>
+      <div class="tele-formulas sc-formulas-una">
+        <p><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + y + z = 6</span><span class="sc-ec">2x − y + z = 3</span><span class="sc-ec">x + 2y − z = 2</span></span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Su solución cumple las tres a la vez.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Una solución que cumple <em>las tres</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Una ecuación como <span class="expresion">x + y&nbsp;=&nbsp;5</span> la cumplen muchas parejas: 1 y 4, 2 y 3, 6 y −1… Con
+          una segunda ecuación queda una sola pareja, como en los sistemas 2 × 2 de
+          <a href="./cuadraticas-sistemas.html#reglasSistemas">Ecuaciones de segundo grado y sistemas</a>. Con tres
+          incógnitas pasa lo mismo: hacen falta tres ecuaciones, y la solución es la terna que cumple las tres a la
+          vez.</p>
+        <p class="sc-display"><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + y + z = 6</span><span class="sc-ec">2x − y + z = 3</span><span class="sc-ec">x + 2y − z = 2</span></span></span></p>
+        <p>Este sistema tiene una sola solución, <span class="expresion">x&nbsp;=&nbsp;1, y&nbsp;=&nbsp;2, z&nbsp;=&nbsp;3</span>: en la primera,
+          <span class="expresion">1 + 2 + 3&nbsp;=&nbsp;6</span>; en la segunda, <span class="expresion">2 − 2 + 3&nbsp;=&nbsp;3</span>, y en
+          la tercera, <span class="expresion">1 + 4 − 3&nbsp;=&nbsp;2</span>.</p>
+        <p>Un sistema 3 × 3 se resuelve igual que uno de 2 × 2: se elimina una letra hasta que queda una sola. La regla de
+          Cramer hace lo mismo con una receta fija: cada incógnita es un cociente de dos determinantes. Los dos caminos
+          dan la misma solución.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La regla de Cramer: cada incógnita es un cociente de dos determinantes.</p>
+        <div class="tele-formulas sc-formulas-tres">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>x</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span></span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>y</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span></span></p>
+          <p><span>z&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>z</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena sc-observa" aria-labelledby="observaSc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaSc">
+        <span class="lesson-section__kicker">Observa</span> Sarrus paso a paso, y la columna que se cambia
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El determinante de los coeficientes de
+      <span class="expresion">2x + 2y − z&nbsp;=&nbsp;−6</span>, <span class="expresion">2x + y + 2z&nbsp;=&nbsp;−1</span> y
+      <span class="expresion">x − y + z&nbsp;=&nbsp;−2</span>, por la regla de Sarrus: se copian a la derecha las dos primeras
+      columnas, y se recorren las seis diagonales, una por una, con su producto.</p>
+    <figure class="leccion-figura sc-escena-figura">
+      <svg class="escena-mate sc-escena" data-escena-sc="sarrus" viewBox="0 0 640 360" role="img" aria-labelledby="scSarrusTitulo">
+        <title id="scSarrusTitulo">El determinante con renglones 2, 2, −1; 2, 1, 2, y 1, −1, 1. Sus dos primeras columnas se
+          copian a la derecha. Una banda recorre, una por una, las tres diagonales que bajan, con sus productos: 2·1·1&nbsp;=&nbsp;2,
+          2·2·1&nbsp;=&nbsp;4 y (−1)·2·(−1)&nbsp;=&nbsp;2, que suman 8. Luego, las tres que suben: 1·1·(−1)&nbsp;=&nbsp;−1, (−1)·2·2&nbsp;=&nbsp;−4 y 1·2·2&nbsp;=&nbsp;4,
+          que suman −1. Al final, Δ&nbsp;=&nbsp;8 − (−1)&nbsp;=&nbsp;9.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Las que bajan se suman; las que suben se restan.</strong><span data-solo-lectura> Las que bajan dan 2, 4 y
+        2, que suman 8; las que suben, −1, −4 y 4, que suman −1. Así, <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;8 − (−1)&nbsp;=&nbsp;9</span>.
+        Cada producto lleva su signo, como en <a href="./signos.html#reglasProducto">Operaciones con signos</a>:
+        <span class="expresion">(−1)·2·(−1)&nbsp;=&nbsp;2</span>, con dos negativos, y
+        <span class="expresion">(−1)·2·2&nbsp;=&nbsp;−4</span>, con uno.</span><span data-solo-proyeccion>
+        <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;8 − (−1)&nbsp;=&nbsp;9</span>.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="sarrus">Repetir la animación</button>
+    </div>
+
+    <div class="sc-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, del mismo sistema, <span class="sc-g">Δ</span><sub>x</sub>, <span class="sc-g">Δ</span><sub>y</sub> y <span class="sc-g">Δ</span><sub>z</sub>: la columna de los
+        números de la derecha, −6, −1 y −2, entra en el lugar de la de x; luego en el de la de y, y en el de la de z. Al
+        final, los tres cocientes.</p>
+      <figure class="leccion-figura sc-escena-figura">
+        <svg class="escena-mate sc-escena" data-escena-sc="columnas" viewBox="0 0 640 370" role="img" aria-labelledby="scColumnasTitulo">
+          <title id="scColumnasTitulo">El mismo determinante, Δ&nbsp;=&nbsp;9, y a su derecha la columna de los números de la
+            derecha: −6, −1 y −2. La columna sube, pasa por arriba y baja al lugar de la columna de x, que se va: es
+            Δx&nbsp;=&nbsp;−27. Luego, al lugar de la de y: Δy&nbsp;=&nbsp;9; y al de la de z: Δz&nbsp;=&nbsp;18. Al final regresa a su lugar, y se leen
+            los tres cocientes: x&nbsp;=&nbsp;−27/9&nbsp;=&nbsp;−3, y&nbsp;=&nbsp;9/9&nbsp;=&nbsp;1 y z&nbsp;=&nbsp;18/9&nbsp;=&nbsp;2.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Cada incógnita es su determinante entre <span class="sc-g">Δ</span>.</strong><span data-solo-lectura> Aquí
+          <span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;−27</span>, <span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;9</span> y
+          <span class="expresion"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;18</span>, así que <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−27</span><span class="fr__d">9</span></span>&nbsp;=&nbsp;−3</span>,
+          <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">9</span><span class="fr__d">9</span></span>&nbsp;=&nbsp;1</span> y <span class="expresion">z&nbsp;=&nbsp;<span class="fr"><span class="fr__n">18</span><span class="fr__d">9</span></span>&nbsp;=&nbsp;2</span>. Comprueba
+          en la primera: <span class="expresion">2(−3) + 2(1) − 2&nbsp;=&nbsp;−6</span>.</span><span data-solo-proyeccion>
+          <span class="expresion">x&nbsp;=&nbsp;−3, y&nbsp;=&nbsp;1, z&nbsp;=&nbsp;2</span>.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="columnas">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEliminacion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEliminacion">
+        <span class="lesson-section__kicker">Reglas</span> Por eliminación
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Elimina la misma letra dos veces: queda un sistema 2 × 2.</p>
+      <div class="tele-formulas sc-formulas-par">
+        <p><span class="tele-formulas__rotulo">1.ª + 3.ª</span><span>2x + 3y&nbsp;=&nbsp;8</span></p>
+        <p><span class="tele-formulas__rotulo">2.ª + 3.ª</span><span>3x + y&nbsp;=&nbsp;5</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con el sistema de la idea central,
+      <span class="expresion">x + y + z&nbsp;=&nbsp;6</span>, <span class="expresion">2x − y + z&nbsp;=&nbsp;3</span> y
+      <span class="expresion">x + 2y − z&nbsp;=&nbsp;2</span>, y con las palabras de los sistemas 2 × 2 de
+      <a href="./cuadraticas-sistemas.html#reglasSistemas">Ecuaciones de segundo grado y sistemas</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">En orden</span><p>Escribe las tres con las letras en el mismo orden y el
+        número solo a la derecha: <span class="expresion">ax + by + cz&nbsp;=&nbsp;d</span>. Si falta una letra, su coeficiente es
+        0: <span class="expresion">4x − z&nbsp;=&nbsp;9</span> es <span class="expresion">4x + 0y − z&nbsp;=&nbsp;9</span>.</p></li>
+      <li><span class="worked-steps__label">Elimina</span><p>Elige una letra y quítala dos veces, con dos pares de
+        ecuaciones. Aquí, la z: la primera más la tercera dan <span class="expresion">2x + 3y&nbsp;=&nbsp;8</span>, y la segunda
+        más la tercera, <span class="expresion">3x + y&nbsp;=&nbsp;5</span>. Queda un sistema 2 × 2.</p></li>
+      <li><span class="worked-steps__label">Multiplica</span><p>Resuélvelo como siempre. La segunda por 3 da
+        <span class="expresion">9x + 3y&nbsp;=&nbsp;15</span>; al restarle <span class="expresion">2x + 3y&nbsp;=&nbsp;8</span>, queda
+        <span class="expresion">7x&nbsp;=&nbsp;7</span>, así que <span class="expresion">x&nbsp;=&nbsp;1</span>.</p></li>
+      <li><span class="worked-steps__label">Sustituye</span><p>Hacia atrás, y despejando como en
+        <a href="./ecuaciones-primer-grado.html#reglasPasar">Ecuaciones de primer grado</a>: en
+        <span class="expresion">3x + y&nbsp;=&nbsp;5</span>, <span class="expresion">3 + y&nbsp;=&nbsp;5</span>, así que
+        <span class="expresion">y&nbsp;=&nbsp;2</span>; en la primera, <span class="expresion">1 + 2 + z&nbsp;=&nbsp;6</span>, así que
+        <span class="expresion">z&nbsp;=&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">Comprueba</span><p>En las tres: <span class="expresion">1 + 2 + 3&nbsp;=&nbsp;6</span>,
+        <span class="expresion">2 − 2 + 3&nbsp;=&nbsp;3</span> y <span class="expresion">1 + 4 − 3&nbsp;=&nbsp;2</span> ✓. Si una no se
+        cumple, hay un error.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Resuelve el 2 × 2 y sustituye hacia atrás.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Multiplica y resta</p>
+            <p>9x + 3y&nbsp;=&nbsp;15</p>
+            <p>7x&nbsp;=&nbsp;7</p>
+            <p>x&nbsp;=&nbsp;1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Sustituye</p>
+            <p>y&nbsp;=&nbsp;5 − 3&nbsp;=&nbsp;2</p>
+            <p>z&nbsp;=&nbsp;6 − 1 − 2&nbsp;=&nbsp;3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Comprueba en las tres ecuaciones.</p>
+        <div class="tele-formulas sc-formulas-una">
+          <p><span>1 + 2 + 3&nbsp;=&nbsp;6<span class="tele-veredicto">sí</span></span></p>
+          <p><span>2 − 2 + 3&nbsp;=&nbsp;3<span class="tele-veredicto">sí</span></span></p>
+          <p><span>1 + 4 − 3&nbsp;=&nbsp;2<span class="tele-veredicto">sí</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si falta una letra, su coeficiente es 0.</p>
+        <div class="tele-formulas">
+          <p><span>4x − z&nbsp;=&nbsp;9</span><span class="tele-formulas__flecha">→</span><span>4x + 0y − z&nbsp;=&nbsp;9</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDeterminantes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDeterminantes">
+        <span class="lesson-section__kicker">Reglas</span> Con dos incógnitas: el determinante y la regla de Cramer
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El determinante 2 × 2: la diagonal que baja menos la que sube.</p>
+      <div class="tele-formulas sc-formulas-par">
+        <p><span class="tele-formulas__rotulo">Con letras</span><span><span class="sc-det sc-det--2"><span><i>a</i></span><span><i>b</i></span><span><i>c</i></span><span><i>d</i></span></span>&nbsp;=&nbsp;ad − bc</span></p>
+        <p><span class="tele-formulas__rotulo">Con números</span><span><span class="sc-det sc-det--2"><span>2</span><span>−3</span><span>4</span><span>1</span></span>&nbsp;=&nbsp;2 + 12&nbsp;=&nbsp;14</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Un determinante es un número que se calcula con un arreglo cuadrado de
+      números, escrito entre dos rayas.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El de 2 × 2</span><p>La diagonal que baja, de arriba a la izquierda hacia
+        abajo a la derecha, menos la que sube: <span class="expresion"><span class="sc-det sc-det--2"><span><i>a</i></span><span><i>b</i></span><span><i>c</i></span><span><i>d</i></span></span>&nbsp;=&nbsp;ad − bc</span>. Por ejemplo,
+        <span class="expresion"><span class="sc-det sc-det--2"><span>2</span><span>−3</span><span>4</span><span>1</span></span>&nbsp;=&nbsp;2·1 − (−3)·4&nbsp;=&nbsp;2 + 12&nbsp;=&nbsp;14</span>.</p></li>
+      <li><span class="worked-steps__label">Los tres determinantes</span><p>En un sistema 2 × 2, <span class="sc-g">Δ</span> es el determinante de los
+        coeficientes. <span class="sc-g">Δ</span><sub>x</sub> es el mismo, con la columna de x cambiada por los números de la derecha, y <span class="sc-g">Δ</span><sub>y</sub>, con la de
+        y. Con <span class="expresion">2x + 3y&nbsp;=&nbsp;13</span> y <span class="expresion">x + y&nbsp;=&nbsp;5</span>, el sistema de
+        Ecuaciones de segundo grado y sistemas:</p></li>
+    </ol>
+    <p class="sc-display" data-solo-lectura><span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>2</span><span>3</span><span>1</span><span>1</span></span>&nbsp;=&nbsp;2 − 3&nbsp;=&nbsp;−1</span><span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span class="sc-det__marca">13</span><span>3</span><span class="sc-det__marca">5</span><span>1</span></span>&nbsp;=&nbsp;13 − 15&nbsp;=&nbsp;−2</span><span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>2</span><span class="sc-det__marca">13</span><span>1</span><span class="sc-det__marca">5</span></span>&nbsp;=&nbsp;10 − 13&nbsp;=&nbsp;−3</span></p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Divide</span><p>Cada incógnita es su determinante entre <span class="sc-g">Δ</span>:
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>x</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−2</span><span class="fr__d">−1</span></span>&nbsp;=&nbsp;2</span> y
+        <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>y</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−3</span><span class="fr__d">−1</span></span>&nbsp;=&nbsp;3</span>. Es la misma solución que por
+        eliminación.</p></li>
+      <li><span class="worked-steps__label">Si el determinante vale 0</span><p>Cramer no sirve: no se puede dividir entre 0. El
+        sistema no tiene solución, como <span class="expresion">x + y&nbsp;=&nbsp;5</span> con <span class="expresion">x + y&nbsp;=&nbsp;2</span>,
+        dos rectas paralelas; o tiene una infinidad, como <span class="expresion">x + y&nbsp;=&nbsp;5</span> con
+        <span class="expresion">2x + 2y&nbsp;=&nbsp;10</span>, la misma recta dos veces. Con <span class="sc-g">Δ</span> distinto de 0 hay una sola
+        solución.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="sc-g">Δ</span><sub>x</sub>, los de la derecha toman el lugar de la columna de x.</p>
+        <div class="tele-formulas sc-formulas-una">
+          <p><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">2x + 3y = 13</span><span class="sc-ec">x + y = 5</span></span></span></span></p>
+          <p><span><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span class="sc-det__marca">13</span><span>3</span><span class="sc-det__marca">5</span><span>1</span></span>&nbsp;=&nbsp;−2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada incógnita es su determinante entre <span class="sc-g">Δ</span>.</p>
+        <div class="tele-formulas sc-formulas-par sc-formulas-aire">
+          <p><span><span class="sc-g">Δ</span>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>2</span><span>3</span><span>1</span><span>1</span></span>&nbsp;=&nbsp;−1</span></p>
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−2</span><span class="fr__d">−1</span></span>&nbsp;=&nbsp;2</span></p>
+          <p><span><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>2</span><span class="sc-det__marca">13</span><span>1</span><span class="sc-det__marca">5</span></span>&nbsp;=&nbsp;−3</span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−3</span><span class="fr__d">−1</span></span>&nbsp;=&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si <span class="sc-g">Δ</span>&nbsp;=&nbsp;0, Cramer no sirve: no hay solución, o hay una infinidad.</p>
+        <div class="tele-formulas sc-formulas-par">
+          <p><span class="tele-formulas__rotulo">Ninguna</span><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + y = 5</span><span class="sc-ec">x + y = 2</span></span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Una infinidad</span><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + y = 5</span><span class="sc-ec">2x + 2y = 10</span></span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSarrus" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSarrus">
+        <span class="lesson-section__kicker">Reglas</span> Con tres incógnitas: Sarrus y la regla de Cramer
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Copia a la derecha las dos primeras columnas.</p>
+      <div class="tele-formulas sc-formulas-una">
+        <p><span><span class="sc-g">Δ</span>&nbsp;=&nbsp;<span class="sc-sarrus"><span class="sc-det sc-det--3"><span>1</span><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>1</span><span>2</span><span>−1</span></span><span class="sc-sarrus__copia" aria-hidden="true"><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>2</span></span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con el sistema de la idea central. La regla de Sarrus sirve sólo para los de
+      3 × 3.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Copia</span><p>Escribe <span class="sc-g">Δ</span> y copia a su derecha las dos primeras
+        columnas:</p></li>
+    </ol>
+    <p class="sc-display" data-solo-lectura><span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;<span class="sc-sarrus"><span class="sc-det sc-det--3"><span>1</span><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>1</span><span>2</span><span>−1</span></span><span class="sc-sarrus__copia" aria-hidden="true"><span>1</span><span>1</span><span>2</span><span>−1</span><span>1</span><span>2</span></span></span></span></p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Las que bajan</span><p>Multiplica las tres diagonales que bajan, de arriba a
+        la izquierda hacia abajo a la derecha, y súmalas: <span class="expresion">1·(−1)·(−1)&nbsp;=&nbsp;1</span>,
+        <span class="expresion">1·1·1&nbsp;=&nbsp;1</span> y <span class="expresion">1·2·2&nbsp;=&nbsp;4</span>; suman 6.</p></li>
+      <li><span class="worked-steps__label">Las que suben</span><p>Igual con las tres que suben, de abajo a la izquierda
+        hacia arriba a la derecha: <span class="expresion">1·(−1)·1&nbsp;=&nbsp;−1</span>,
+        <span class="expresion">2·1·1&nbsp;=&nbsp;2</span> y <span class="expresion">(−1)·2·1&nbsp;=&nbsp;−2</span>; suman −1.</p></li>
+      <li><span class="worked-steps__label">Resta</span><p>Las que bajan menos las que suben:
+        <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;6 − (−1)&nbsp;=&nbsp;7</span>. Cada producto lleva su signo, y las que suben se restan
+        completas.</p></li>
+      <li><span class="worked-steps__label">Cramer en 3 × 3</span><p>Igual que en 2 × 2, con <span class="sc-g">Δ</span><sub>x</sub>, <span class="sc-g">Δ</span><sub>y</sub> y <span class="sc-g">Δ</span><sub>z</sub>: la
+        columna de x, la de y o la de z, cambiada por los números de la derecha, 6, 3 y 2. Por Sarrus,
+        <span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;14 − 7&nbsp;=&nbsp;7</span>, <span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;7 − (−7)&nbsp;=&nbsp;14</span> y
+        <span class="expresion"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;25 − 4&nbsp;=&nbsp;21</span>.</p></li>
+    </ol>
+    <p class="sc-display" data-solo-lectura><span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span class="sc-det__marca">6</span><span>1</span><span>1</span><span class="sc-det__marca">3</span><span>−1</span><span>1</span><span class="sc-det__marca">2</span><span>2</span><span>−1</span></span></span><span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span>1</span><span class="sc-det__marca">6</span><span>1</span><span>2</span><span class="sc-det__marca">3</span><span>1</span><span>1</span><span class="sc-det__marca">2</span><span>−1</span></span></span><span class="expresion"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span>1</span><span>1</span><span class="sc-det__marca">6</span><span>2</span><span>−1</span><span class="sc-det__marca">3</span><span>1</span><span>2</span><span class="sc-det__marca">2</span></span></span></p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Divide</span><p>
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;1</span>, <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;2</span> y
+        <span class="expresion">z&nbsp;=&nbsp;<span class="fr"><span class="fr__n">21</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;3</span>: la solución de la idea central.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las tres que bajan se suman; las tres que suben se restan.</p>
+        <div class="tele-formulas sc-formulas-par">
+          <p><span class="tele-formulas__rotulo">Bajan</span><span>1 + 1 + 4&nbsp;=&nbsp;6</span></p>
+          <p><span class="tele-formulas__rotulo">Suben</span><span>−1 + 2 − 2&nbsp;=&nbsp;−1</span></p>
+          <p><span class="tele-formulas__rotulo">Resta</span><span><span class="sc-g">Δ</span>&nbsp;=&nbsp;6 − (−1)&nbsp;=&nbsp;7</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cramer en 3 × 3: igual, con <span class="sc-g">Δ</span><sub>x</sub>, <span class="sc-g">Δ</span><sub>y</sub> y <span class="sc-g">Δ</span><sub>z</sub>.</p>
+        <div class="tele-formulas sc-formulas-tres">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;1</span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;2</span></p>
+          <p><span>z&nbsp;=&nbsp;<span class="fr"><span class="fr__n">21</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> un sistema 3 × 3 aparece cuando tres
+      cantidades desconocidas, x, y y z, cumplen tres condiciones a la vez: cada condición es una ecuación. En
+      <a href="../fisica/campo-electrico-condensadores.html">El campo eléctrico y los condensadores</a>, las cargas de
+      tres condensadores en paralelo son un ejemplo.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Tres cantidades desconocidas, x, y y z, con tres condiciones: tres ecuaciones.</p>
+        <p class="tele-idea__apoyo">Lo verás en El campo eléctrico y los condensadores.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaSc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaSc">
+        <span class="lesson-section__kicker">Compara</span> Eliminación y Cramer
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El sistema de la idea central por los dos caminos: a la izquierda, por
+      eliminación; a la derecha, con la regla de Cramer.</p>
+    <div class="reference-table-wrap" role="region" aria-label="El mismo sistema por eliminación y con la regla de Cramer" tabindex="0">
+      <table class="reference-table sc-tabla">
+        <caption class="visually-hidden">x + y + z&nbsp;=&nbsp;6, 2x − y + z&nbsp;=&nbsp;3 y x + 2y − z&nbsp;=&nbsp;2: por eliminación, se va la z y
+          queda un sistema 2 × 2; con Cramer, cuatro determinantes y tres divisiones. Los dos dan x&nbsp;=&nbsp;1, y&nbsp;=&nbsp;2, z&nbsp;=&nbsp;3</caption>
+        <colgroup><col class="sc-col-rotulo"><col class="sc-col-cuenta"><col class="sc-col-cuenta"></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Eliminación</th><th scope="col">Cramer</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Empieza</th><td>Elimina la z</td><td><span class="sc-g">Δ</span>&nbsp;=&nbsp;7</td></tr>
+          <tr><th scope="row">Sigue</th><td><span class="sc-celda">2x + 3y&nbsp;=&nbsp;8</span><span class="sc-celda">3x + y&nbsp;=&nbsp;5</span></td><td><span class="sc-celda"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;7, <span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;14</span><span class="sc-celda"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;21</span></td></tr>
+          <tr><th scope="row">Termina</th><td><span class="sc-celda">x&nbsp;=&nbsp;1</span><span class="sc-celda">y&nbsp;=&nbsp;2, z&nbsp;=&nbsp;3</span></td><td><span class="sc-celda">x&nbsp;=&nbsp;<span class="sc-junto"><span class="fr"><span class="fr__n">7</span><span class="fr__d">7</span></span>,</span> y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">7</span></span></span><span class="sc-celda">z&nbsp;=&nbsp;<span class="fr"><span class="fr__n">21</span><span class="fr__d">7</span></span></span></td></tr>
+          <tr><th scope="row">Solución</th><td>x&nbsp;=&nbsp;1, y&nbsp;=&nbsp;2, z&nbsp;=&nbsp;3</td><td>x&nbsp;=&nbsp;1, y&nbsp;=&nbsp;2, z&nbsp;=&nbsp;3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Los dos caminos dan la misma solución. La eliminación se acomoda a cada
+      sistema: si a una ecuación ya le falta una letra, te ahorras un paso. Cramer es siempre la misma receta, cuatro
+      determinantes y tres divisiones, aunque los números no se presten.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Dan lo mismo: la eliminación se acomoda a cada sistema; Cramer es
+      siempre la misma receta.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoSc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoSc">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las que suben se restan completas, con el signo de su producto.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="sc-g">Δ</span>&nbsp;=&nbsp;6 + (−1)&nbsp;=&nbsp;5</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="sc-g">Δ</span>&nbsp;=&nbsp;6 − (−1)&nbsp;=&nbsp;7</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Las que suben, completas</span><p>Se restan las tres, cada una con el signo de
+        su producto. En el <span class="sc-g">Δ</span> de las reglas, las que suben dan −1, 2 y −2, que suman −1:
+        <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;6 − (−1)&nbsp;=&nbsp;7</span>. Si las sumas, sale 5.</p></li>
+      <li><span class="worked-steps__label">La columna se cambia</span><p>En <span class="sc-g">Δ</span><sub>x</sub>, los números de la derecha toman el
+        lugar de la columna de x; no se le suman. Con <span class="expresion">2x + 3y&nbsp;=&nbsp;13</span> y
+        <span class="expresion">x + y&nbsp;=&nbsp;5</span>, <span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>13</span><span>3</span><span>5</span><span>1</span></span>&nbsp;=&nbsp;−2</span>, y x&nbsp;=&nbsp;2.
+        Sumándolos saldría <span class="expresion"><span class="sc-det sc-det--2"><span>15</span><span>3</span><span>6</span><span>1</span></span>&nbsp;=&nbsp;−3</span>, y x&nbsp;=&nbsp;3.</p></li>
+      <li><span class="worked-steps__label">El mismo abajo</span><p><span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>x</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span></span>, no
+        al revés: el determinante de los coeficientes va abajo en las tres incógnitas. En las reglas,
+        <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;2</span>; al revés saldría <span class="sc-junto"><span class="fr"><span class="fr__n">7</span><span class="fr__d">14</span></span>,</span> que es <span class="sc-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>.</span></p></li>
+      <li><span class="worked-steps__label">La letra que falta</span><p>En <span class="expresion">2y − z&nbsp;=&nbsp;4</span> falta
+        la x: sus coeficientes son 0, 2 y −1, y a la derecha va 4. Las demás no se recorren: leerla como
+        <span class="expresion">2x − y&nbsp;=&nbsp;4</span> es cambiar de ecuación.</p></li>
+      <li><span class="worked-steps__label">Con su signo</span><p>Los números de la derecha entran con su signo. Con
+        <span class="expresion">x + 2y&nbsp;=&nbsp;−1</span> y <span class="expresion">3x − y&nbsp;=&nbsp;4</span>,
+        <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;−7</span> y <span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--2"><span>−1</span><span>2</span><span>4</span><span>−1</span></span>&nbsp;=&nbsp;1 − 8&nbsp;=&nbsp;−7</span>,
+        así que x&nbsp;=&nbsp;1. Con 1 en lugar de −1 saldría <span class="expresion"><span class="sc-det sc-det--2"><span>1</span><span>2</span><span>4</span><span>−1</span></span>&nbsp;=&nbsp;−9</span>, y x&nbsp;=&nbsp;<span class="sc-junto"><span class="fr"><span class="fr__n">9</span><span class="fr__d">7</span></span>.</span></p></li>
+      <li><span class="worked-steps__label">Comprueba en las tres</span><p>La terna x&nbsp;=&nbsp;−1, y&nbsp;=&nbsp;1, z&nbsp;=&nbsp;6 cumple las dos
+        primeras ecuaciones de las reglas: <span class="expresion">−1 + 1 + 6&nbsp;=&nbsp;6</span> y
+        <span class="expresion">−2 − 1 + 6&nbsp;=&nbsp;3</span>. Pero en la tercera da <span class="expresion">−1 + 2 − 6&nbsp;=&nbsp;−5</span>,
+        no 2: no es la solución. Por eso se comprueba en las tres, no en una.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En <span class="sc-g">Δ</span><sub>x</sub> se cambia la columna; no se suma.</p>
+        <div class="tele-formulas sc-formulas-una">
+          <p><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">2x + 3y = 13</span><span class="sc-ec">x + y = 5</span></span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="sc-det sc-det--2"><span>15</span><span>3</span><span>6</span><span>1</span></span>&nbsp;=&nbsp;−3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="sc-det sc-det--2"><span class="sc-det__marca">13</span><span>3</span><span class="sc-det__marca">5</span><span>1</span></span>&nbsp;=&nbsp;−2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase"><span class="sc-g">Δ</span> va abajo, en las tres incógnitas.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span></span><span class="fr__d"><span class="sc-g">Δ</span><sub>y</sub></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7</span><span class="fr__d">14</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="sc-g">Δ</span><sub>y</sub></span><span class="fr__d"><span class="sc-g">Δ</span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La letra que falta lleva un 0; las demás no se recorren.</p>
+        <div class="tele-formulas sc-formulas-una">
+          <p><span>2y − z&nbsp;=&nbsp;4</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2x − y&nbsp;=&nbsp;4</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">0x + 2y − z&nbsp;=&nbsp;4</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los números de la derecha van con su signo.</p>
+        <div class="tele-formulas sc-formulas-una">
+          <p><span><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + 2y = −1</span><span class="sc-ec">3x − y = 4</span></span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="sc-det sc-det--2"><span>1</span><span>2</span><span>4</span><span>−1</span></span>&nbsp;=&nbsp;−9</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="sc-det sc-det--2"><span class="sc-det__marca">−1</span><span>2</span><span class="sc-det__marca">4</span><span>−1</span></span>&nbsp;=&nbsp;−7</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">x&nbsp;=&nbsp;−1, y&nbsp;=&nbsp;1, z&nbsp;=&nbsp;6 cumple dos, pero no la tercera.</p>
+        <div class="tele-formulas sc-formulas-par">
+          <p><span class="tele-formulas__rotulo">1.ª</span><span>−1 + 1 + 6&nbsp;=&nbsp;6<span class="tele-veredicto">sí</span></span></p>
+          <p><span class="tele-formulas__rotulo">2.ª</span><span>−2 − 1 + 6&nbsp;=&nbsp;3<span class="tele-veredicto">sí</span></span></p>
+          <p><span class="tele-formulas__rotulo">3.ª</span><span>−1 + 2 − 6&nbsp;=&nbsp;−5<span class="tele-veredicto tele-veredicto--no">no</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosSc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosSc">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: ordena, calcula cada determinante con cuidado en los signos y comprueba en
+      las tres.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Resuelve con la regla de Cramer <span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">2x + y − 2z = 1</span><span class="sc-ec">3x + 2y − 2z = 3</span><span class="sc-ec">x − 2y = 5</span></span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="sc-g">Δ</span>&nbsp;=&nbsp;6, <span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;18, <span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;−6, <span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;12</p>
+          <p>x&nbsp;=&nbsp;3, y&nbsp;=&nbsp;−1, z&nbsp;=&nbsp;2</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">En orden</span><p>A la tercera le falta la z:
+            <span class="expresion">x − 2y + 0z&nbsp;=&nbsp;5</span>. En los determinantes, ese 0 va en su lugar.</p></li>
+          <li><span class="worked-steps__label">El del sistema</span><p>Con Sarrus, en
+            <span class="expresion"><span class="sc-det sc-det--3"><span>2</span><span>1</span><span>−2</span><span>3</span><span>2</span><span>−2</span><span>1</span><span>−2</span><span>0</span></span></span>, las que bajan dan
+            <span class="expresion">2·2·0&nbsp;=&nbsp;0</span>, <span class="expresion">1·(−2)·1&nbsp;=&nbsp;−2</span> y
+            <span class="expresion">(−2)·3·(−2)&nbsp;=&nbsp;12</span>: suman 10. Las que suben,
+            <span class="expresion">1·2·(−2)&nbsp;=&nbsp;−4</span>, <span class="expresion">(−2)·(−2)·2&nbsp;=&nbsp;8</span> y
+            <span class="expresion">0·3·1&nbsp;=&nbsp;0</span>: suman 4. <span class="expresion"><span class="sc-g">Δ</span>&nbsp;=&nbsp;10 − 4&nbsp;=&nbsp;6</span>.</p></li>
+          <li><span class="worked-steps__label">Los de cada incógnita</span><p>Cada columna, cambiada por 1, 3 y 5:
+            <span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;2 − (−16)&nbsp;=&nbsp;18</span>, <span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;−32 − (−26)&nbsp;=&nbsp;−6</span> y
+            <span class="expresion"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;17 − 5&nbsp;=&nbsp;12</span>.</p></li>
+        </ol>
+        <p class="sc-display" data-solo-lectura><span class="expresion"><span class="sc-g">Δ</span><sub>x</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span class="sc-det__marca">1</span><span>1</span><span>−2</span><span class="sc-det__marca">3</span><span>2</span><span>−2</span><span class="sc-det__marca">5</span><span>−2</span><span>0</span></span></span><span class="expresion"><span class="sc-g">Δ</span><sub>y</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span>2</span><span class="sc-det__marca">1</span><span>−2</span><span>3</span><span class="sc-det__marca">3</span><span>−2</span><span>1</span><span class="sc-det__marca">5</span><span>0</span></span></span><span class="expresion"><span class="sc-g">Δ</span><sub>z</sub>&nbsp;=&nbsp;<span class="sc-det sc-det--3"><span>2</span><span>1</span><span class="sc-det__marca">1</span><span>3</span><span>2</span><span class="sc-det__marca">3</span><span>1</span><span>−2</span><span class="sc-det__marca">5</span></span></span></p>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Divide</span><p><span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">18</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;3</span>,
+            <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;−1</span> y <span class="expresion">z&nbsp;=&nbsp;<span class="fr"><span class="fr__n">12</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;2</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">2(3) + (−1) − 2(2)&nbsp;=&nbsp;1</span> ✓, <span class="expresion">3(3) + 2(−1) − 2(2)&nbsp;=&nbsp;3</span> ✓
+            y <span class="expresion">3 − 2(−1)&nbsp;=&nbsp;5</span> ✓. <strong>x&nbsp;=&nbsp;3, y&nbsp;=&nbsp;−1, z&nbsp;=&nbsp;2.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo"><span data-solo-lectura>En una función de cine se vendieron 30 boletos: de niño, a
+          $50; de adulto, a $80, y de adulto mayor, a $40. Se juntaron $1,550, y hubo tantos boletos de niño como de
+          adulto y de adulto mayor juntos. ¿Cuántos se vendieron de cada uno?</span><span data-solo-proyeccion>30 boletos:
+          de niño, a $50; de adulto, a $80; de adulto mayor, a $40. Total: $1,550. De niño, tantos como de adulto y de
+          adulto mayor juntos. ¿Cuántos de cada uno?</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>15 de niño</p>
+          <p>5 de adulto</p>
+          <p>10 de adulto mayor</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Plantea</span><p>Con x, los boletos de niño; y, los de adulto, y z, los de
+            adulto mayor. Tres condiciones, tres ecuaciones:</p></li>
+        </ol>
+        <p class="sc-display" data-solo-lectura><span class="sc-sistema"><span class="sc-llave" aria-hidden="true"><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="sc-llave__palo"></span><svg class="sc-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="sc-sistema__ecs"><span class="sc-ec">x + y + z = 30</span><span class="sc-ec">50x + 80y + 40z = 1550</span><span class="sc-ec">x − y − z = 0</span></span></span></p>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Sustituye</span><p>La tercera dice que <span class="expresion">x&nbsp;=&nbsp;y + z</span>.
+            En la primera, <span class="expresion">(y + z) + y + z&nbsp;=&nbsp;30</span>, o sea
+            <span class="expresion">2y + 2z&nbsp;=&nbsp;30</span>: <span class="expresion">y + z&nbsp;=&nbsp;15</span>, y por la tercera,
+            <span class="expresion">x&nbsp;=&nbsp;15</span>.</p></li>
+          <li><span class="worked-steps__label">Elimina</span><p>La segunda, entre 10, es
+            <span class="expresion">5x + 8y + 4z&nbsp;=&nbsp;155</span>. Con x&nbsp;=&nbsp;15, <span class="expresion">75 + 8y + 4z&nbsp;=&nbsp;155</span>:
+            <span class="expresion">8y + 4z&nbsp;=&nbsp;80</span>, y entre 4, <span class="expresion">2y + z&nbsp;=&nbsp;20</span>. Al restarle
+            <span class="expresion">y + z&nbsp;=&nbsp;15</span> queda <span class="expresion">y&nbsp;=&nbsp;5</span>, así que
+            <span class="expresion">z&nbsp;=&nbsp;10</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><span class="expresion">15 + 5 + 10&nbsp;=&nbsp;30</span> ✓,
+            <span class="expresion">50(15) + 80(5) + 40(10)&nbsp;=&nbsp;750 + 400 + 400&nbsp;=&nbsp;1550</span> ✓ y
+            <span class="expresion">15&nbsp;=&nbsp;5 + 10</span> ✓.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>15 boletos de niño, 5 de adulto y 10 de adulto
+            mayor.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["sc-ideas", "sc-det", "sc-cramer2", "sc-det"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>sistemas-<wbr>cramer.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h1m1 0h4m1 0h1m1 0h5m3 0h2m1 0h7M4 5.5h1m5 0h1m2 0h3m1 0h5m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m1 0h1m4 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h2m2 0h1m3 0h1m2 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h2m1 0h1m2 0h1m1 0h3m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h3m1 0h1m1 0h4m1 0h2m5 0h1m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m5 0h1m3 0h4m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h6m2 0h1m1 0h1m3 0h5m1 0h2m1 0h5m2 0h1M4 13.5h1m4 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h3m1 0h1m1 0h7m2 0h4M4 14.5h1m1 0h1m3 0h3m1 0h1m2 0h1m1 0h1m2 0h2m3 0h1m1 0h3m3 0h1M4 15.5h2m2 0h2m7 0h1m1 0h7m4 0h2m2 0h3m1 0h2M9 16.5h2m2 0h3m4 0h2m2 0h3m1 0h1m2 0h5m1 0h4M6 17.5h1m1 0h1m2 0h1m2 0h3m1 0h3m5 0h2m2 0h3m3 0h2M7 18.5h1m2 0h2m3 0h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h4m1 0h5M5 19.5h2m1 0h2m1 0h2m1 0h1m6 0h2m2 0h2m1 0h1m1 0h1m3 0h3m1 0h3M5 20.5h1m4 0h3m5 0h2m2 0h2m1 0h3m5 0h3m1 0h4M5 21.5h1m1 0h1m4 0h5m3 0h1m2 0h2m2 0h1m2 0h3m2 0h3m1 0h1M4 22.5h1m2 0h1m1 0h3m1 0h1m1 0h3m2 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m1 0h2m1 0h1m3 0h2m3 0h1m2 0h2m2 0h4m1 0h2m6 0h2M6 24.5h1m2 0h2m1 0h2m2 0h2m1 0h1m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M4 25.5h2m3 0h1m1 0h2m3 0h1m1 0h2m1 0h1m5 0h3m1 0h2m2 0h2M7 26.5h2m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h8M4 27.5h1m2 0h1m6 0h1m2 0h1m1 0h1m5 0h2m3 0h2m3 0h2m1 0h2M4 28.5h1m1 0h2m2 0h7m1 0h1m1 0h1m3 0h1m3 0h1m4 0h3m1 0h4M4 29.5h2m2 0h2m1 0h2m2 0h4m3 0h2m3 0h1m1 0h1m1 0h3m2 0h1M8 30.5h6m1 0h5m1 0h3m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1M9 31.5h1m6 0h1m2 0h3m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h3M4 32.5h4m1 0h4m3 0h3m1 0h2m2 0h5m3 0h9M12 33.5h4m1 0h1m1 0h2m4 0h3m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h1m5 0h2m1 0h1m2 0h1m2 0h3m2 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m5 0h1m2 0h1m1 0h3m2 0h3m3 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h2m2 0h1m5 0h2m2 0h1m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h5m2 0h2m2 0h1m1 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h3m5 0h1m2 0h1m1 0h2M4 40.5h7m1 0h1m3 0h2m1 0h3m1 0h4m4 0h1m1 0h1m1 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaSc">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaSc">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:sistemas-cramer" data-modos='[
+      {"id":"determinantes","nombre":"Determinantes","generadores":["sc-det"]},
+      {"id":"cramer2","nombre":"Cramer 2 × 2","generadores":["sc-cramer2"]},
+      {"id":"sistemas","nombre":"Sistemas 3 × 3","generadores":["sc-sistema"]},
+      {"id":"palabras","nombre":"Con palabras","generadores":["sc-palabras"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["sc-ideas","sc-det","sc-cramer2","sc-sistema","sc-palabras"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-sistemas-cramer.pdf?v=20261219" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/campo-electrico-condensadores.html">En física: el campo eléctrico y los condensadores →</a>
+  </nav>
+</footer>
+</body>
+</html>

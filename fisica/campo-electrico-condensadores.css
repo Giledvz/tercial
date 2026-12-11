@@ -1,0 +1,351 @@
+/* El campo eléctrico y los condensadores · estilos propios de la lección: las dos escenas (la carga de prueba junto a
+   una esfera con carga, y el condensador que se carga con una pila), la figura de las líneas del campo de dos cargas,
+   los µC, los nC y los cm que se pasan con un paréntesis, la tabla de Compara y su letra en la tele. El molde vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Un solo acento: las flechas de la fuerza y del campo, y los electrones que corren por los cables. Las esferas, los
+   soportes, la pila, el interruptor, las placas, sus signos y las líneas del campo son neutros; las lecturas van del
+   color del texto. Las letras de las cantidades van en cursiva (E, F, q, Q, C, V) y las unidades, derechas. */
+
+.escena-cec {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- La carga de prueba: la esfera, sus soportes, la cota y las flechas ---------- */
+.cec-esfera {
+  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke-width: 1;
+}
+
+/* La carga de prueba, más chica y del mismo metal, un tono más oscura para distinguirla. */
+.cec-prueba {
+  fill: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.cec-brillo {
+  fill: var(--color-bg-page);
+  fill-opacity: .32;
+  stroke: none;
+}
+
+.cec-signo {
+  fill: none;
+  stroke: var(--color-bg-page);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.cec-signo--chico { stroke-width: 1.8; }
+
+.cec-soporte {
+  fill: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg-page));
+  stroke: none;
+}
+
+.cec-mesa {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cec-cota {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.cec-cota__punta { fill: var(--color-text-meta); stroke: none; }
+
+/* Las flechas de la fuerza y del campo: el acento. */
+.cec-flecha {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.cec-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* ---------- El condensador: los cables, la pila, el interruptor, las placas y sus cargas ---------- */
+.cec-cable {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La pila, como en Los circuitos de resistencias: la placa larga es el +, la corta y gruesa, el −. */
+.cec-placa {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+}
+
+.cec-placa--corta { stroke-width: 5; }
+
+.cec-contacto {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.6;
+}
+
+.cec-cuchilla {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* Las placas del condensador: metal, neutras. */
+.cec-lamina {
+  fill: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-bg-page));
+  stroke: none;
+}
+
+/* Los + y los − de las placas: del color del texto. */
+.cec-carga {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Las líneas del campo entre las placas: rectas, finas y neutras, con su punta hacia la placa −. */
+.cec-linea {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linecap: butt;
+}
+
+.cec-linea__punta { fill: var(--color-text-secondary); stroke: none; }
+
+.cec-electron {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+/* ---------- Los letreros ---------- */
+.cec-lectura,
+.cec-nombre,
+.cec-rotulo,
+.cec-signo-texto {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.cec-lectura {
+  fill: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.cec-signo-texto {
+  fill: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+}
+
+.cec-nombre { fill: var(--color-text-secondary); }
+.cec-rotulo { fill: var(--color-text-meta); }
+
+/* Las letras de las cantidades, en cursiva; el subíndice, más chico (la escena lo baja 3 px). */
+.cec-letra { font-style: italic; }
+.cec-sub { font-size: .75em; }
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .cec-lectura,
+  .cec-nombre,
+  .cec-rotulo { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-cec[data-quieta] * { transition: none !important; }
+
+/* ---------- Las líneas del campo de dos cargas (figura fija, calculada) ---------- */
+.cec-lineas {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.cec-lineas-figura { margin-block: var(--space-6); }
+
+.cec-lineas__linea {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cec-lineas__punta { fill: var(--color-text-secondary); stroke: none; }
+
+.cec-lineas__carga {
+  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
+  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
+  stroke-width: 1;
+}
+
+.cec-lineas__signo {
+  fill: none;
+  stroke: var(--color-bg-page);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.cec-paso { margin-top: var(--space-5); }
+.cec-bloque { margin-top: var(--space-7); }
+.cec-paso > .editorial-note + .editorial-note { margin-top: var(--space-4); }
+
+/* ---------- Las letras y las fracciones ---------- */
+/* La letra de una cantidad va en cursiva (<i>, que base.css ya pone en cursiva) y su unidad, derecha: C = 10 µF. La
+   cursiva de IBM Plex Sans se carga con la página, para que no salga una cursiva fingida. */
+
+/* La raya cubre lo más ancho, arriba o abajo, como en Las fracciones algebraicas: aquí muchas llevan una letra
+   arriba y un cuadrado abajo, o al revés. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- Los µC y los nC a C y los cm a m, con un paréntesis, igual que en La ley de Coulomb ----------
+   La unidad que se cancela lleva su raya en el acento; el paréntesis es tan alto como su fracción. También en los
+   pasos de la práctica, que escribe ejercicios-campo-electrico-condensadores.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+.conv-exp {
+  align-self: flex-start;
+  margin-left: .05em;
+  font-size: .6em;
+  line-height: 1;
+}
+
+/* ---------- La tabla de Compara ---------- */
+/* Tres columnas con anchos fijos: lo que se compara, las resistencias y los condensadores; la conexión, en serie o en
+   paralelo, encabeza cada grupo de filas. Así cabe en un celular sin deslizarse y sin partir sus fórmulas, y en la
+   tele no se sale de su envoltura. Los encabezados no llevan letras de fórmula: pueden ir en mayúsculas, como en las
+   demás tablas. */
+.reference-table.cec-tabla {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.cec-tabla__que { width: 30%; }
+
+.cec-tabla tbody th { color: var(--color-text-primary); }
+.cec-tabla tbody + tbody { border-top: var(--border-thin) solid var(--color-border); }
+.cec-tabla__grupo th { padding-bottom: 0; }
+
+/* En un celular, menos aire a los lados de cada celda: así cabe sin deslizarse. */
+@media (max-width: 36rem) {
+  .cec-tabla th,
+  .cec-tabla td { padding-inline: var(--space-2); }
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
+   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
+html[data-proyeccion] .es-proyectada .escena-cec,
+html[data-proyeccion] .es-proyectada .cec-lineas {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada .cec-lineas-figura { margin: 0; }
+
+/* En la tele, los letreros de las escenas, la frase que las acompaña, la tabla, los planteos de los ejemplos y las
+   preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus textos: sólo
+   cambia la letra. */
+html[data-proyeccion] .es-proyectada .cec-lectura,
+html[data-proyeccion] .es-proyectada .cec-nombre,
+html[data-proyeccion] .es-proyectada .cec-rotulo,
+html[data-proyeccion] .es-proyectada .cec-signo-texto,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .cec-tabla,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas, un poco
+   más grandes que los demás rótulos; las celdas, a 2.4 u. */
+html[data-proyeccion] .es-proyectada .cec-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .cec-tabla tbody th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .cec-tabla td { font-size: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .cec-tabla__que { width: 22%; }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las que convierten (rótulo · antes →
+   después), en cuatro. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.cec-formulas-una { grid-template-columns: auto; }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.06/(2 × 10⁻⁶), no apilada a media frase. Lo
+   de abajo que trae una cuenta va entre paréntesis (fr__d--par), y lo de arriba, si suma o resta (fr__n--par): las
+   clases las pone ejercicios-campo-electrico-condensadores.js. El paréntesis de los µC y los cm, del alto del
+   renglón. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n--par::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n--par::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d--par::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d--par::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
+   salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}

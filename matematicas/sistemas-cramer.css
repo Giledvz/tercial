@@ -1,0 +1,293 @@
+/* Los sistemas 3 × 3 y la regla de Cramer: los sistemas con su llave (como \begin{cases} en las hojas de Gil), los
+   determinantes entre dos rayas (como vmatrix), la regla de Sarrus con sus dos columnas copiadas, las dos escenas
+   (Sarrus paso a paso y la columna que se cambia), la tabla de Compara y su letra en la tele. El molde de la lección
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. Las clases llevan el prefijo sc-.
+   El color del nivel marca sólo lo que cambia o se lee: la diagonal que se recorre, la columna de los números de la
+   derecha y el resultado. Las rayas, las copias y los rótulos van en los neutros: lo que es cada cosa se dice con texto.
+   La Δ y los textos de las escenas van con la letra del texto (IBM Plex Sans): Fraunces no trae la Δ. */
+
+/* ---------- La Δ ---------- */
+.sc-g {
+  font-family: var(--font-family-body);
+  font-style: normal;
+}
+
+/* ---------- Un sistema, con su llave ---------- */
+/* La llave se arma con cinco piezas: las dos puntas y el pico, dibujados, y dos palos que crecen con los renglones;
+   así se ve igual con dos ecuaciones que con tres. Mide lo mismo que el renglón: nunca se parte. */
+.sc-sistema {
+  display: inline-flex;
+  align-items: stretch;
+  column-gap: .32em;
+  vertical-align: middle;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sc-llave {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: .42em;
+}
+
+.sc-llave svg {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-llave__palo {
+  flex: 1 1 0;
+  min-height: .1em;
+  margin-left: calc(50% - .025em);
+  border-left: .05em solid currentColor;
+}
+
+.sc-sistema__ecs {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.35;
+}
+
+.sc-ec { display: block; }
+
+/* «x = ?», después del sistema, en la práctica. */
+.sc-pide { margin-left: .5em; white-space: nowrap; }
+
+/* ---------- Un determinante, entre dos rayas ---------- */
+.sc-det,
+.sc-sarrus__copia {
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  column-gap: .75em;
+  row-gap: .08em;
+  padding-block: .06em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.sc-det {
+  padding-inline: .42em;
+  border-inline: max(1.5px, .055em) solid currentColor;
+}
+
+.sc-det--2 { grid-template-columns: repeat(2, auto); }
+.sc-det--3 { grid-template-columns: repeat(3, auto); }
+
+/* La columna que se cambió por los números de la derecha. */
+.sc-det__marca { color: var(--color-accent); }
+
+/* Sarrus: las dos primeras columnas, copiadas a la derecha, en un neutro. */
+.sc-sarrus {
+  display: inline-flex;
+  align-items: stretch;
+  column-gap: .6em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sc-sarrus__copia {
+  grid-template-columns: repeat(2, auto);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- En la lectura ---------- */
+/* Un sistema o un determinante aparte, en su renglón. Si van varios, bajan uno debajo de otro cuando no caben
+   juntos; cada uno no se parte nunca: si a 390 de ancho no cabe, se desplaza él solo, sin mover la página. */
+.sc-display {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) .9em;
+  margin-block: var(--space-4);
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: left;
+  font-size: 1.08em;
+}
+
+/* Una fracción apilada y el signo que la sigue («,», «:», «.») no se parten: el signo nunca empieza un renglón. */
+.sc-junto { white-space: nowrap; }
+
+/* La raya cubre lo más ancho, arriba o abajo: con la raya del ancho del numerador, Δ sobre Δx quedaría con una
+   rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* Lo que en la tele es pantalla propia. Al leer conserva el aire que llevaría solo. */
+.sc-bloque { margin-top: var(--space-7); }
+
+/* ---------- En la práctica ---------- */
+/* El enunciado es grande: un sistema de tres renglones o un determinante de 3 × 3, un poco más chicos. */
+.sin-fin__enunciado .sc-sistema { font-size: .62em; }
+.sin-fin__enunciado .sc-det { font-size: .7em; }
+.sin-fin__enunciado .sc-pide { font-size: .62em; }
+.sin-fin__enunciado--texto .sc-sistema,
+.sin-fin__enunciado--texto .sc-det { font-size: 1em; }
+
+/* ---------- Las escenas ---------- */
+.sc-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-escena-figura .sc-escena { max-width: 100%; }
+
+.sc-num { fill: var(--color-text-primary); }
+.sc-num--copia { fill: var(--color-text-secondary); }
+.sc-num--luz { fill: var(--color-accent); }
+
+.sc-raya {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* La diagonal que se recorre: una banda detrás de los números, como un marcador. */
+.sc-banda {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-opacity: .18;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sc-resultado { fill: var(--color-text-primary); }
+
+.sc-lector { fill: var(--color-text-primary); }
+.sc-lector--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+.sc-raya-fr {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.3;
+  stroke-linecap: butt;
+}
+
+.sc-letra { fill: var(--color-text-meta); font-style: italic; }
+.sc-letra--recta { font-style: normal; }
+
+/* ---------- La tabla de Compara ---------- */
+/* Los rótulos de las filas son palabras; las celdas, cuentas: cada una en su renglón, sin partirse. En el celular, la
+   tabla se desplaza de lado dentro de su recuadro, como las demás tablas. */
+.reference-table.sc-tabla { min-width: 0; }
+.sc-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.sc-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.sc-tabla td {
+  color: var(--color-text-primary);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sc-tabla .fr { margin-block: .15em; }
+.sc-celda { display: block; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos, los sistemas, los determinantes y los textos de las escenas van con la letra del texto
+   (cifras sin adornos, el signo menos y la Δ), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .reto__porque,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .sc-tabla,
+html[data-proyeccion] .es-proyectada .sc-sistema,
+html[data-proyeccion] .es-proyectada .sc-det,
+html[data-proyeccion] .es-proyectada .sc-sarrus,
+html[data-proyeccion] .es-proyectada .sc-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en
+   las demás lecciones. */
+html[data-proyeccion] .es-proyectada .sc-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.sc-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.sc-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; dos o tres en fila; o rótulo y fórmula, sin flecha. */
+html[data-proyeccion] .es-proyectada .tele-formulas.sc-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.sc-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.sc-formulas-tres { grid-template-columns: repeat(3, auto); column-gap: calc(var(--u) * 5); }
+/* Dos fórmulas sin rótulo en el mismo renglón: con aire entre las dos, como en las de tres. */
+html[data-proyeccion] .es-proyectada .tele-formulas.sc-formulas-aire { column-gap: calc(var(--u) * 3.6); }
+
+/* Un sistema o un determinante en las fórmulas: sus renglones, con aire. */
+html[data-proyeccion] .es-proyectada .tele-formulas .sc-sistema__ecs,
+html[data-proyeccion] .es-proyectada .tele-formulas .sc-det,
+html[data-proyeccion] .es-proyectada .tele-formulas .sc-sarrus__copia { line-height: 1.22; }
+
+/* Una fórmula antes de un «así no / así sí»: el problema, y abajo, las dos respuestas. */
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+
+/* En el pizarrón, un sistema o un determinante, del tamaño de sus renglones. */
+html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p .sc-sistema__ecs,
+html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p .sc-det { line-height: 1.22; }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de Compara: que se lea de lejos, con anchos fijos para que no se salga de la pantalla (el zoom de
+   leccion.js no ve lo que se desborda dentro de la envoltura). Los rótulos de las columnas se quedan del tamaño de los
+   demás rótulos. */
+html[data-proyeccion] .es-proyectada .sc-tabla {
+  table-layout: fixed;
+  width: 100%;
+}
+
+html[data-proyeccion] .es-proyectada .sc-tabla col.sc-col-rotulo { width: 22%; }
+html[data-proyeccion] .es-proyectada .sc-tabla col.sc-col-cuenta { width: 39%; }
+html[data-proyeccion] .es-proyectada .sc-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .sc-tabla tbody th { font-size: calc(var(--u) * 2); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .sc-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.25;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Los ejemplos: el planteo es un sistema o un problema; el sistema, un poco más grande que el texto. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .ejemplo__planteo .sc-sistema { font-size: 1.2em; }
+
+/* En el reto, un sistema o un determinante miden varios renglones: un poco más chicos que un número solo, para que la
+   pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__enunciado .sc-sistema,
+html[data-proyeccion] .es-proyectada .reto__enunciado .sc-det,
+html[data-proyeccion] .es-proyectada .reto__enunciado .sc-pide { font-size: .66em; }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, −16/−4, no apiladas a media frase. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
