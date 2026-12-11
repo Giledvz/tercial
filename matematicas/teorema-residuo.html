@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>El teorema del residuo · Matemáticas · Tercial</title>
+<meta name="description" content="El teorema del residuo: la división sintética, el residuo de dividir entre x − a sin dividir, el teorema del factor, cómo encontrar un coeficiente y cómo se factoriza un polinomio de tercer grado. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-teorema-residuo">
+<meta name="tercial:resource-title" content="El teorema del residuo">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="teorema-residuo">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./teorema-residuo.css?v=20261220">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-teorema-residuo.js?v=20261220"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-teorema-residuo.js?v=20261220"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 32 · Matemáticas</p>
+    <h1 class="hero__title">El teorema del <em>residuo</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Para saber cuánto sobra al dividir un polinomio entre
+      <span class="expresion">x − a</span> no hace falta dividir: basta sustituir. Aquí ves la división sintética, el
+      teorema del residuo, el teorema del factor y cómo se factoriza un polinomio de tercer grado.</span><span
+      data-solo-proyeccion>La división sintética, el teorema del residuo, el del factor y cómo factorizar uno de tercer
+      grado.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 32</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/binomio-newton.html">También esta semana: el binomio de Newton</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaTr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaTr">
+        <span class="lesson-section__kicker">Idea central</span> Sustituye en lugar de dividir
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El residuo de dividir P(x) entre x&nbsp;−&nbsp;a es P(a).</p>
+      <div class="tele-formulas tr-formulas-una">
+        <p><span>x<sup>3</sup> − 2x + 5 entre x − 2</span></p>
+        <p><span>P(2)&nbsp;=&nbsp;(2)<sup>3</sup> − 2(2) + 5&nbsp;=&nbsp;9</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si da 0, x&nbsp;−&nbsp;a es factor.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un residuo sin <em>dividir</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Con números, 17 entre 5 da 3 y sobran 2: <span class="expresion">17&nbsp;=&nbsp;5 · 3 + 2</span>. Con polinomios
+          pasa igual. Al dividir un polinomio P(x) entre <span class="expresion">x − a</span> salen un cociente, Q(x), y un
+          residuo, R, que es un número: <span class="expresion">P(x)&nbsp;=&nbsp;(x − a)Q(x) + R</span>.</p>
+        <p>Si en esa igualdad pones <span class="expresion">x&nbsp;=&nbsp;a</span>, el paréntesis vale 0 y se lleva al
+          cociente con él: queda <span class="expresion">P(a)&nbsp;=&nbsp;R</span>. El residuo es lo que vale el polinomio en
+          <span class="expresion">x&nbsp;=&nbsp;a</span>, y para saberlo basta sustituir, como en
+          <a href="./expresiones-algebraicas.html#observaSustituir">Expresiones algebraicas</a>.</p>
+        <p>Por ejemplo, <span class="expresion">x<sup>3</sup> − 2x + 5</span> entre <span class="expresion">x − 2</span>:
+          <span class="expresion">P(2)&nbsp;=&nbsp;(2)<sup>3</sup> − 2(2) + 5</span>, o sea,
+          <span class="expresion">8 − 4 + 5&nbsp;=&nbsp;9</span>. El residuo es 9; la división sintética, que viene abajo,
+          da lo mismo, con el cociente <span class="expresion">x<sup>2</sup> + 2x + 2</span>.</p>
+        <p>Y si P(a) da 0, la división es exacta: <span class="expresion">x − a</span> es un <strong>factor</strong> de
+          P(x), como el 5 lo es de 15.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena tr-observa" aria-labelledby="observaTr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaTr">
+        <span class="lesson-section__kicker">Observa</span> La sintética, paso a paso, y el residuo como altura
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura><span class="expresion">x<sup>3</sup> − 3x<sup>2</sup> − x + 3</span>
+      entre <span class="expresion">x − 2</span>, con la división sintética: se baja el primero, se multiplica por 2 y se
+      suma, columna por columna.</p>
+    <figure class="leccion-figura tr-escena-figura">
+      <svg class="escena-mate tr-escena" data-escena-tr="sintetica" viewBox="0 0 640 284" role="img" aria-labelledby="trSinteticaTitulo">
+        <title id="trSinteticaTitulo">La división sintética de x³ − 3x² − x + 3 entre x − 2. Arriba, los coeficientes 1,
+          −3, −1 y 3, y a la derecha, tras una raya, el 2. Se baja el 1. Luego, 1 por 2 es 2, y −3 + 2 = −1; −1 por 2 es
+          −2, y −1 + (−2) = −3; −3 por 2 es −6, y 3 + (−6) = −3. El último número, −3, se enmarca: es el residuo. Los
+          demás, 1, −1 y −3, son el cociente, x² − x − 3.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El último número es el residuo: −3.</strong><span data-solo-lectura> Los demás, 1, −1 y −3, son el
+        cociente, de un grado menos: <span class="expresion">Q(x)&nbsp;=&nbsp;x<sup>2</sup> − x − 3</span>. Y sin dividir:
+        <span class="expresion">P(2)&nbsp;=&nbsp;8 − 12 − 2 + 3&nbsp;=&nbsp;−3</span>, el mismo.</span><span
+        data-solo-proyeccion> Y P(2)&nbsp;=&nbsp;−3: el mismo.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="sintetica">Repetir la animación</button>
+    </div>
+
+    <div class="tr-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, la gráfica de
+        <span class="expresion">P(x)&nbsp;=&nbsp;x<sup>3</sup> − 3x<sup>2</sup> − x + 3</span>. Una recta vertical prueba
+        valores de x: primero el 2, y luego los divisores de 3.</p>
+      <figure class="leccion-figura tr-escena-figura">
+        <svg class="escena-mate tr-escena" data-escena-tr="altura" viewBox="0 0 640 300" role="img" aria-labelledby="trAlturaTitulo">
+          <title id="trAlturaTitulo">La gráfica de P de x igual a x³ − 3x² − x + 3, con x de −2 a 4 y y de −5 a 5. Una
+            recta vertical se detiene en x = 2, donde la altura de la gráfica es −3: el residuo de dividir entre x − 2.
+            Luego prueba los divisores de 3: en x = 3, en x = 1 y en x = −1 la altura es 0 y la gráfica toca el eje x, que
+            queda marcado en esos tres puntos. Al final, P de x igual a (x + 1)(x − 1)(x − 3).</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>El residuo es la altura de la gráfica en x&nbsp;=&nbsp;a.</strong><span data-solo-lectura> Donde la
+          gráfica toca el eje x, la altura es 0: ahí <span class="expresion">x − a</span> es factor. Las tres raíces, −1, 1
+          y 3, dan los tres factores: <span class="expresion">P(x)&nbsp;=&nbsp;(x + 1)(x − 1)(x − 3)</span>.</span><span
+          data-solo-proyeccion> Donde toca el eje x, la altura es 0: ahí x&nbsp;−&nbsp;a es factor.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="altura">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSintetica" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSintetica">
+        <span class="lesson-section__kicker">Reglas</span> La división sintética
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Baja el primero; multiplica por a y suma al siguiente.</p>
+      <div class="tele-formulas tr-formulas-una tr-formulas-chica">
+        <p><span>2x<sup>3</sup> + x<sup>2</sup> − 5x + 6 entre x + 2</span></p>
+      </div>
+      <div class="tr-sintetica-fila">
+        <div class="tr-sintetica-marco">
+          <table class="tr-sintetica">
+            <caption class="visually-hidden">División sintética de 2x³ + x² − 5x + 6 entre x + 2: coeficientes 2, 1, −5 y 6,
+              con a = −2; productos −4, 6 y −2; abajo, 2, −3, 1 y el residuo 4</caption>
+            <tbody>
+              <tr><td>2</td><td>1</td><td>−5</td><td>6</td><td class="tr-sintetica__a">−2</td></tr>
+              <tr class="tr-sintetica__productos"><td></td><td>−4</td><td>6</td><td>−2</td><td class="tr-sintetica__a"></td></tr>
+              <tr class="tr-sintetica__abajo"><td>2</td><td>−3</td><td>1</td><td class="tr-sintetica__residuo">4</td><td></td></tr>
+              <tr class="tr-sintetica__rotulos"><td colspan="3">cociente</td><td>residuo</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tele-formulas tr-formulas-una tr-formulas-chica">
+          <p><span>Q(x)&nbsp;=&nbsp;2x<sup>2</sup> − 3x + 1, R&nbsp;=&nbsp;4</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La división sintética es la división entre
+      <span class="expresion">x − a</span> escrita sólo con números. Por ejemplo,
+      <span class="expresion">2x<sup>3</sup> + x<sup>2</sup> − 5x + 6</span> entre <span class="expresion">x + 2</span>:</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Los coeficientes</span><p>En orden, de la potencia mayor a la menor, con un 0
+        en cada potencia que falta. En <span class="expresion">2x<sup>3</sup> + x<sup>2</sup> − 5x + 6</span> son 2, 1, −5
+        y 6. En <span class="expresion">x<sup>3</sup> − 5x + 2</span> falta x<sup>2</sup>, así que van 1, 0, −5 y 2.</p></li>
+      <li><span class="worked-steps__label">El número a</span><p>Se divide entre <span class="expresion">x − a</span>, y a
+        va a la derecha, tras una raya. Para <span class="expresion">x + 2</span>, <span class="expresion">a&nbsp;=&nbsp;−2</span>,
+        porque <span class="expresion">x + 2&nbsp;=&nbsp;x − (−2)</span>.</p></li>
+      <li><span class="worked-steps__label">Baja, multiplica y suma</span><p>Baja el 2. Luego, en cada columna, multiplica
+        por a el último número de abajo y súmaselo al coeficiente de arriba:
+        <span class="expresion">2 · (−2)&nbsp;=&nbsp;−4</span> y <span class="expresion">1 + (−4)&nbsp;=&nbsp;−3</span>;
+        <span class="expresion">−3 · (−2)&nbsp;=&nbsp;6</span> y <span class="expresion">−5 + 6&nbsp;=&nbsp;1</span>;
+        <span class="expresion">1 · (−2)&nbsp;=&nbsp;−2</span> y <span class="expresion">6 + (−2)&nbsp;=&nbsp;4</span>.</p>
+        <div class="tr-sintetica-marco" role="region" aria-label="División sintética de 2x³ + x² − 5x + 6 entre x + 2" tabindex="0">
+          <table class="tr-sintetica">
+            <caption class="visually-hidden">Coeficientes 2, 1, −5 y 6, con a = −2; productos −4, 6 y −2; abajo, 2, −3, 1
+              y el residuo 4</caption>
+            <tbody>
+              <tr><td>2</td><td>1</td><td>−5</td><td>6</td><td class="tr-sintetica__a">−2</td></tr>
+              <tr class="tr-sintetica__productos"><td></td><td>−4</td><td>6</td><td>−2</td><td class="tr-sintetica__a"></td></tr>
+              <tr class="tr-sintetica__abajo"><td>2</td><td>−3</td><td>1</td><td class="tr-sintetica__residuo">4</td><td></td></tr>
+              <tr class="tr-sintetica__rotulos"><td colspan="3">cociente</td><td>residuo</td><td></td></tr>
+            </tbody>
+          </table>
+        </div></li>
+      <li><span class="worked-steps__label">Lee el resultado</span><p>El último número, 4, es el residuo. Los demás, 2, −3
+        y 1, son el cociente, de un grado menos: <span class="expresion">Q(x)&nbsp;=&nbsp;2x<sup>2</sup> − 3x + 1</span> y
+        <span class="expresion">R&nbsp;=&nbsp;4</span>. Para comprobar, multiplica de regreso:
+        <span class="expresion">(x + 2)(2x<sup>2</sup> − 3x + 1) + 4</span> da otra vez
+        <span class="expresion">2x<sup>3</sup> + x<sup>2</sup> − 5x + 6</span>.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasTeoremas" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTeoremas">
+        <span class="lesson-section__kicker">Reglas</span> El residuo y el factor
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El residuo de dividir entre x&nbsp;−&nbsp;a es P(a).</p>
+      <div class="tele-formulas tr-formulas-una">
+        <p><span>x<sup>3</sup> + 4x<sup>2</sup> − 2 entre x + 3</span></p>
+        <p><span>P(−3)&nbsp;=&nbsp;(−3)<sup>3</sup> + 4(−3)<sup>2</sup> − 2&nbsp;=&nbsp;7</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Para x&nbsp;+&nbsp;3, a&nbsp;=&nbsp;−3.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El teorema del residuo</span><p>El residuo de dividir P(x) entre
+        <span class="expresion">x − a</span> es P(a). Ojo con el signo: para <span class="expresion">x + 3</span>,
+        <span class="expresion">a&nbsp;=&nbsp;−3</span>, porque <span class="expresion">x + 3&nbsp;=&nbsp;x − (−3)</span>. En
+        <span class="expresion">x<sup>3</sup> + 4x<sup>2</sup> − 2</span> entre <span class="expresion">x + 3</span>:
+        <span class="expresion">P(−3)&nbsp;=&nbsp;(−3)<sup>3</sup> + 4(−3)<sup>2</sup> − 2</span>, o sea,
+        <span class="expresion">−27 + 36 − 2&nbsp;=&nbsp;7</span>. La sintética, con 1, 4, 0 y −2, da el mismo residuo:
+        7.</p></li>
+      <li><span class="worked-steps__label">El teorema del factor</span><p><span class="expresion">x − a</span> es factor
+        de P(x) si y sólo si <span class="expresion">P(a)&nbsp;=&nbsp;0</span>; entonces
+        <span class="expresion">P(x)&nbsp;=&nbsp;(x − a)Q(x)</span>. En <span class="expresion">x<sup>3</sup> − 2x<sup>2</sup> − 2x − 3</span>:
+        <span class="expresion">P(3)&nbsp;=&nbsp;27 − 18 − 6 − 3&nbsp;=&nbsp;0</span>, así que
+        <span class="expresion">x − 3</span> es factor. La sintética da 1, 1, 1 y residuo 0, y
+        <span class="expresion">x<sup>3</sup> − 2x<sup>2</sup> − 2x − 3</span> es igual a
+        <span class="expresion">(x − 3)(x<sup>2</sup> + x + 1)</span>.</p></li>
+      <li><span class="worked-steps__label">Encuentra un coeficiente</span><p>Si <span class="expresion">x − 2</span> es
+        factor de <span class="expresion">x<sup>3</sup> + kx − 6</span>, entonces <span class="expresion">P(2)&nbsp;=&nbsp;0</span>:
+        <span class="expresion">(2)<sup>3</sup> + k(2) − 6&nbsp;=&nbsp;0</span>, o sea,
+        <span class="expresion">2k + 2&nbsp;=&nbsp;0</span>, y <span class="expresion">k&nbsp;=&nbsp;−1</span>. Compruébalo:
+        <span class="expresion">x<sup>3</sup> − x − 6</span> entre <span class="expresion">x − 2</span> da 1, 2, 3 y
+        residuo 0.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si P(a)&nbsp;=&nbsp;0, x&nbsp;−&nbsp;a es factor.</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>P(x)&nbsp;=&nbsp;x<sup>3</sup> − 2x<sup>2</sup> − 2x − 3</span></p>
+          <p><span>P(3)&nbsp;=&nbsp;27 − 18 − 6 − 3&nbsp;=&nbsp;0</span></p>
+          <p><span>P(x)&nbsp;=&nbsp;(x − 3)(x<sup>2</sup> + x + 1)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si x&nbsp;−&nbsp;2 es factor de x<sup>3</sup> + kx − 6, entonces P(2)&nbsp;=&nbsp;0:</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>8 + 2k − 6&nbsp;=&nbsp;0</span></p>
+          <p><span>2k + 2&nbsp;=&nbsp;0</span></p>
+          <p><span>k&nbsp;=&nbsp;−1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFactoriza" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFactoriza">
+        <span class="lesson-section__kicker">Reglas</span> Factoriza uno de tercer grado
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Prueba divisores del número solo.</p>
+      <div class="tele-formulas tr-formulas-par">
+        <p><span class="tele-formulas__rotulo">Prueba</span><span>P(1)&nbsp;=&nbsp;1 − 1 − 4 + 4&nbsp;=&nbsp;0</span></p>
+        <p><span class="tele-formulas__rotulo">Divide</span><span>x<sup>3</sup> − x<sup>2</sup> − 4x + 4&nbsp;=&nbsp;(x − 1)(x<sup>2</sup> − 4)</span></p>
+        <p><span class="tele-formulas__rotulo">Queda</span><span>(x + 2)(x − 1)(x − 2)</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cuando el polinomio es de tercer grado, con un 1 en
+      <span class="expresion">x<sup>3</sup></span> y raíces enteras, el teorema del factor da el primer factor, y la
+      sintética, lo demás. Por ejemplo, <span class="expresion">x<sup>3</sup> − x<sup>2</sup> − 4x + 4</span>:</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Los candidatos</span><p>Cada raíz entera divide al término independiente, el
+        número solo. Aquí es 4: se prueban 1, −1, 2, −2, 4 y −4.</p></li>
+      <li><span class="worked-steps__label">Prueba</span><p>Sustituye uno por uno, hasta que uno dé 0:
+        <span class="expresion">P(1)&nbsp;=&nbsp;1 − 1 − 4 + 4&nbsp;=&nbsp;0</span>. Entonces
+        <span class="expresion">x − 1</span> es factor.</p></li>
+      <li><span class="worked-steps__label">Divide</span><p>La sintética entre <span class="expresion">x − 1</span>, con
+        1, −1, −4 y 4, da 1, 0, −4 y residuo 0: el cociente es <span class="expresion">x<sup>2</sup> − 4</span>.</p></li>
+      <li><span class="worked-steps__label">Factoriza el cociente</span><p>Es de segundo grado: se factoriza con los casos
+        de <a href="./factorizacion.html#reglasCasos">Factorización</a>. Aquí es una diferencia de cuadrados,
+        <span class="expresion">x<sup>2</sup> − 4&nbsp;=&nbsp;(x + 2)(x − 2)</span>. Si no ves un caso, sus raíces salen
+        con la fórmula general de <a href="./cuadraticas-sistemas.html#reglasFormula">Ecuaciones de segundo grado</a>.</p></li>
+      <li><span class="worked-steps__label">Contesta</span><p>Queda
+        <span class="expresion">(x + 2)(x − 1)(x − 2)</span>. Multiplica de regreso para comprobarlo.</p></li>
+      <li><span class="worked-steps__label">El puente</span><p>En <a href="../matematicas/binomio-newton.html">El binomio
+        de Newton</a> se desarrolla <span class="expresion">(x + 1)<sup>3</sup>&nbsp;=&nbsp;x<sup>3</sup> + 3x<sup>2</sup> + 3x + 1</span>.
+        Al dividirlo entre <span class="expresion">x + 1</span>, con <span class="expresion">a&nbsp;=&nbsp;−1</span>:
+        <span class="expresion">P(−1)&nbsp;=&nbsp;−1 + 3 − 3 + 1&nbsp;=&nbsp;0</span>. Residuo 0, como debe ser:
+        <span class="expresion">x + 1</span> es factor de su propio cubo. La sintética da 1, 2, 1 y residuo 0, y el
+        cociente es <span class="expresion">x<sup>2</sup> + 2x + 1&nbsp;=&nbsp;(x + 1)<sup>2</sup></span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">(x&nbsp;+&nbsp;1)<sup>n</sup> deja residuo 0 entre x&nbsp;+&nbsp;1.</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>(x + 1)<sup>3</sup>&nbsp;=&nbsp;x<sup>3</sup> + 3x<sup>2</sup> + 3x + 1</span></p>
+          <p><span>P(−1)&nbsp;=&nbsp;−1 + 3 − 3 + 1&nbsp;=&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sale del binomio de Newton.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaTr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaTr">
+        <span class="lesson-section__kicker">Compara</span> La división larga y la sintética
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La misma división,
+      <span class="expresion">x<sup>3</sup> − 5x<sup>2</sup> + 2x + 7</span> entre <span class="expresion">x − 3</span>, de
+      las dos formas: a la izquierda, la larga, con sus x; a la derecha, la sintética, sólo con números.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La división larga y la sintética de x³ − 5x² + 2x + 7 entre x − 3, vuelta por vuelta" tabindex="0">
+      <table class="reference-table tr-tabla">
+        <caption class="visually-hidden">x³ − 5x² + 2x + 7 entre x − 3: en cada vuelta, la larga multiplica por x − 3 y
+          resta; la sintética multiplica por 3 y suma. Las dos dan el cociente x² − 2x − 4 y el residuo −5</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">La larga</th><th scope="col">La sintética</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Primera vuelta</th><td>x<sup>2</sup>(x − 3)&nbsp;=&nbsp;x<sup>3</sup> − 3x<sup>2</sup><br>−5x<sup>2</sup> − (−3x<sup>2</sup>)&nbsp;=&nbsp;−2x<sup>2</sup></td><td>1 · 3&nbsp;=&nbsp;3<br>−5 + 3&nbsp;=&nbsp;−2</td></tr>
+          <tr><th scope="row">Segunda vuelta</th><td>−2x(x − 3)&nbsp;=&nbsp;−2x<sup>2</sup> + 6x<br>2x − 6x&nbsp;=&nbsp;−4x</td><td>−2 · 3&nbsp;=&nbsp;−6<br>2 + (−6)&nbsp;=&nbsp;−4</td></tr>
+          <tr><th scope="row">Tercera vuelta</th><td>−4(x − 3)&nbsp;=&nbsp;−4x + 12<br>7 − 12&nbsp;=&nbsp;−5</td><td>−4 · 3&nbsp;=&nbsp;−12<br>7 + (−12)&nbsp;=&nbsp;−5</td></tr>
+          <tr><th scope="row">Queda</th><td>Q(x)&nbsp;=&nbsp;x<sup>2</sup> − 2x − 4, R&nbsp;=&nbsp;−5</td><td>1, −2, −4 y residuo −5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>En la larga, cada vuelta multiplica por
+      <span class="expresion">x − 3</span> y resta; en la sintética, multiplica por 3 y suma. Es lo mismo: restar −3 es
+      sumar 3. Por eso a lleva el signo contrario al del binomio, y la sintética anota sólo los números: el cociente,
+      <span class="expresion">x<sup>2</sup> − 2x − 4</span>, y el residuo, −5, salen iguales.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>El mismo cociente y el mismo residuo; la sintética, sólo con
+      números.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoTr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoTr">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Para x&nbsp;+&nbsp;3, a&nbsp;=&nbsp;−3, no 3:</p>
+      <div class="tele-formulas tr-formulas-una">
+        <p><span>x<sup>2</sup> + 2x − 1 entre x + 3</span></p>
+      </div>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P(3)&nbsp;=&nbsp;9 + 6 − 1&nbsp;=&nbsp;14</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P(−3)&nbsp;=&nbsp;9 − 6 − 1&nbsp;=&nbsp;2</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El signo de a</span><p>Para dividir entre <span class="expresion">x + 3</span>,
+        <span class="expresion">a&nbsp;=&nbsp;−3</span>: <span class="expresion">x + 3&nbsp;=&nbsp;x − (−3)</span>. En
+        <span class="expresion">x<sup>2</sup> + 2x − 1</span>: <span class="expresion">P(−3)&nbsp;=&nbsp;9 − 6 − 1&nbsp;=&nbsp;2</span>.
+        Con 3 saldría <span class="expresion">9 + 6 − 1&nbsp;=&nbsp;14</span>, que está mal.</p></li>
+      <li><span class="worked-steps__label">El 0 de la que falta</span><p>En <span class="expresion">x<sup>3</sup> − 4x + 3</span>
+        falta x<sup>2</sup>: los coeficientes son 1, 0, −4 y 3. Entre <span class="expresion">x − 2</span>, la sintética
+        da 1, 2, 0 y residuo 3, como <span class="expresion">P(2)&nbsp;=&nbsp;8 − 8 + 3&nbsp;=&nbsp;3</span>. Sin el 0, con 1,
+        −4 y 3, sale residuo −1: los números se corrieron de lugar.</p></li>
+      <li><span class="worked-steps__label">Un grado menos</span><p>El cociente tiene un grado menos que P(x). Arriba, 1, 2
+        y 0 son <span class="expresion">x<sup>2</sup> + 2x + 0</span>: <span class="expresion">Q(x)&nbsp;=&nbsp;x<sup>2</sup> + 2x</span>,
+        no <span class="expresion">x<sup>3</sup> + 2x<sup>2</sup></span>.</p></li>
+      <li><span class="worked-steps__label">Las potencias de un negativo</span><p>Una potencia impar de un negativo es
+        negativa: <span class="expresion">(−2)<sup>3</sup>&nbsp;=&nbsp;−8</span>. En
+        <span class="expresion">x<sup>3</sup> + 2x<sup>2</sup> − 1</span> entre <span class="expresion">x + 2</span>:
+        <span class="expresion">P(−2)&nbsp;=&nbsp;−8 + 8 − 1&nbsp;=&nbsp;−1</span>, no
+        <span class="expresion">8 + 8 − 1&nbsp;=&nbsp;15</span>. Y el negativo entra con su paréntesis:
+        <span class="expresion">(−2)<sup>2</sup>&nbsp;=&nbsp;4</span>, no −4.</p></li>
+      <li><span class="worked-steps__label">Sólo entre x − a</span><p>El teorema del residuo y la sintética son para
+        dividir entre <span class="expresion">x − a</span>, con la x sola. Para dividir entre
+        <span class="expresion">x<sup>2</sup> + 1</span> o entre <span class="expresion">2x − 1</span> hace falta otra
+        cosa, que esta lección no cubre.</p></li>
+      <li><span class="worked-steps__label">Residuo distinto de 0</span><p>Si el residuo no es 0, la división no es exacta,
+        y <span class="expresion">x − a</span> no es factor. En <span class="expresion">x<sup>2</sup> + x − 5</span> entre
+        <span class="expresion">x − 2</span>: <span class="expresion">P(2)&nbsp;=&nbsp;4 + 2 − 5&nbsp;=&nbsp;1</span>. Sobra
+        1: <span class="expresion">x − 2</span> no es factor.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada potencia que falta lleva su 0:</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>x<sup>3</sup> − 4x + 3 entre x − 2</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">1, −4, 3: R&nbsp;=&nbsp;−1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">1, 0, −4, 3: R&nbsp;=&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El cociente tiene un grado menos:</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>1, 2, 0 y residuo 3</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">Q(x)&nbsp;=&nbsp;x<sup>3</sup> + 2x<sup>2</sup></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">Q(x)&nbsp;=&nbsp;x<sup>2</sup> + 2x</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una potencia impar de un negativo es negativa:</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>x<sup>3</sup> + 2x<sup>2</sup> − 1 entre x + 2</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">P(−2)&nbsp;=&nbsp;8 + 8 − 1&nbsp;=&nbsp;15</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">P(−2)&nbsp;=&nbsp;−8 + 8 − 1&nbsp;=&nbsp;−1</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sólo sirve para dividir entre x&nbsp;−&nbsp;a, con la x sola:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">entre x<sup>2</sup> + 1 o entre 2x − 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">entre x − 2 o entre x + 5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si el residuo no es 0, no es factor:</p>
+        <div class="tele-formulas tr-formulas-una">
+          <p><span>x<sup>2</sup> + x − 5 entre x − 2</span></p>
+          <p><span>P(2)&nbsp;=&nbsp;4 + 2 − 5&nbsp;=&nbsp;1<span class="tele-veredicto tele-veredicto--no">no es factor</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosTr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosTr">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: los coeficientes con sus 0, a con su signo y cada cuenta comprobada.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Divide <span class="expresion">x<sup>4</sup> − 2x<sup>3</sup> + 5x − 3</span> entre
+          <span class="expresion">x + 1</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Q(x)&nbsp;=&nbsp;x<sup>3</sup> − 3x<sup>2</sup> + 3x + 2</p>
+          <p>R&nbsp;=&nbsp;−5</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los coeficientes</span><p>Falta x<sup>2</sup>: van 1, −2, 0, 5 y −3. Para
+            <span class="expresion">x + 1</span>, <span class="expresion">a&nbsp;=&nbsp;−1</span>.</p></li>
+          <li><span class="worked-steps__label">La sintética</span><p>Baja el 1.
+            <span class="expresion">1 · (−1)&nbsp;=&nbsp;−1</span> y <span class="expresion">−2 + (−1)&nbsp;=&nbsp;−3</span>;
+            <span class="expresion">−3 · (−1)&nbsp;=&nbsp;3</span> y <span class="expresion">0 + 3&nbsp;=&nbsp;3</span>;
+            <span class="expresion">3 · (−1)&nbsp;=&nbsp;−3</span> y <span class="expresion">5 + (−3)&nbsp;=&nbsp;2</span>;
+            <span class="expresion">2 · (−1)&nbsp;=&nbsp;−2</span> y <span class="expresion">−3 + (−2)&nbsp;=&nbsp;−5</span>.</p>
+            <div class="tr-sintetica-marco" role="region" aria-label="División sintética de x⁴ − 2x³ + 5x − 3 entre x + 1" tabindex="0">
+              <table class="tr-sintetica">
+                <caption class="visually-hidden">Coeficientes 1, −2, 0, 5 y −3, con a = −1; productos −1, 3, −3 y −2;
+                  abajo, 1, −3, 3, 2 y el residuo −5</caption>
+                <tbody>
+                  <tr><td>1</td><td>−2</td><td>0</td><td>5</td><td>−3</td><td class="tr-sintetica__a">−1</td></tr>
+                  <tr class="tr-sintetica__productos"><td></td><td>−1</td><td>3</td><td>−3</td><td>−2</td><td class="tr-sintetica__a"></td></tr>
+                  <tr class="tr-sintetica__abajo"><td>1</td><td>−3</td><td>3</td><td>2</td><td class="tr-sintetica__residuo">−5</td><td></td></tr>
+                  <tr class="tr-sintetica__rotulos"><td colspan="4">cociente</td><td>residuo</td><td></td></tr>
+                </tbody>
+              </table>
+            </div></li>
+          <li><span class="worked-steps__label">Lee</span><p>El cociente es de tercer grado, uno menos:
+            <span class="expresion">Q(x)&nbsp;=&nbsp;x<sup>3</sup> − 3x<sup>2</sup> + 3x + 2</span>, y
+            <span class="expresion">R&nbsp;=&nbsp;−5</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><strong>Con el teorema del residuo:</strong>
+            <span class="expresion">P(−1)&nbsp;=&nbsp;(−1)<sup>4</sup> − 2(−1)<sup>3</sup> + 5(−1) − 3</span>, o sea,
+            <span class="expresion">1 + 2 − 5 − 3&nbsp;=&nbsp;−5</span>. El mismo residuo.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Factoriza <span class="expresion">x<sup>3</sup> + 2x<sup>2</sup> − 5x − 6</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>(x + 1)(x + 3)(x − 2)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los candidatos</span><p>Los divisores de −6: 1, −1, 2, −2, 3, −3, 6 y
+            −6.</p></li>
+          <li><span class="worked-steps__label">Prueba</span><p><span class="expresion">P(1)&nbsp;=&nbsp;1 + 2 − 5 − 6&nbsp;=&nbsp;−8</span>:
+            no. <span class="expresion">P(−1)&nbsp;=&nbsp;−1 + 2 + 5 − 6&nbsp;=&nbsp;0</span>: sí, así que
+            <span class="expresion">x + 1</span> es factor.</p></li>
+          <li><span class="worked-steps__label">Divide</span><p>La sintética entre <span class="expresion">x + 1</span>,
+            con <span class="expresion">a&nbsp;=&nbsp;−1</span>, da 1, 1, −6 y residuo 0: el cociente es
+            <span class="expresion">x<sup>2</sup> + x − 6</span>.</p>
+            <div class="tr-sintetica-marco" role="region" aria-label="División sintética de x³ + 2x² − 5x − 6 entre x + 1" tabindex="0">
+              <table class="tr-sintetica">
+                <caption class="visually-hidden">Coeficientes 1, 2, −5 y −6, con a = −1; productos −1, −1 y 6; abajo, 1,
+                  1, −6 y el residuo 0</caption>
+                <tbody>
+                  <tr><td>1</td><td>2</td><td>−5</td><td>−6</td><td class="tr-sintetica__a">−1</td></tr>
+                  <tr class="tr-sintetica__productos"><td></td><td>−1</td><td>−1</td><td>6</td><td class="tr-sintetica__a"></td></tr>
+                  <tr class="tr-sintetica__abajo"><td>1</td><td>1</td><td>−6</td><td class="tr-sintetica__residuo">0</td><td></td></tr>
+                  <tr class="tr-sintetica__rotulos"><td colspan="3">cociente</td><td>residuo</td><td></td></tr>
+                </tbody>
+              </table>
+            </div></li>
+          <li><span class="worked-steps__label">Factoriza el cociente</span><p>3 y −2 multiplicados dan −6 y sumados, 1:
+            <span class="expresion">x<sup>2</sup> + x − 6&nbsp;=&nbsp;(x + 3)(x − 2)</span>, como en
+            <a href="./factorizacion.html#reglasCasos">Factorización</a>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Queda
+            <span class="expresion">(x + 1)(x + 3)(x − 2)</span>.</strong> Multiplica de regreso:
+            <span class="expresion">(x + 1)(x + 3)&nbsp;=&nbsp;x<sup>2</sup> + 4x + 3</span>, y por
+            <span class="expresion">x − 2</span> da <span class="expresion">x<sup>3</sup> + 2x<sup>2</sup> − 5x − 6</span>.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["tr-residuo", "tr-sintetica", "tr-factor", "tr-k", "tr-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>teorema-<wbr>residuo.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h1m2 0h5m1 0h5m2 0h2m2 0h7M4 5.5h1m5 0h1m2 0h6m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m4 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m3 0h1m2 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h4m1 0h2m4 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m5 0h1m1 0h1m3 0h4m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h6m1 0h2m1 0h1m3 0h5m2 0h1m1 0h5m2 0h1M4 13.5h1m2 0h1m3 0h6m4 0h3m1 0h1m1 0h3m1 0h3m2 0h4M4 14.5h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h2m3 0h5m3 0h1M4 15.5h2m1 0h3m2 0h1m2 0h3m1 0h7m2 0h1m1 0h2m2 0h3m1 0h2M6 16.5h1m2 0h3m1 0h2m5 0h2m2 0h5m2 0h5m1 0h4M6 17.5h1m4 0h1m1 0h4m1 0h3m5 0h2m1 0h4m3 0h2M4 18.5h2m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h5M6 19.5h1m4 0h3m7 0h2m2 0h2m1 0h1m4 0h1m1 0h2m1 0h3M5 20.5h1m1 0h1m2 0h5m2 0h3m2 0h2m1 0h4m4 0h3m1 0h4M7 21.5h1m1 0h1m3 0h1m2 0h1m3 0h1m2 0h2m2 0h1m2 0h3m2 0h3m1 0h1M4 22.5h1m1 0h1m2 0h2m1 0h2m2 0h2m2 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h1m2 0h2m2 0h4m1 0h2m6 0h2M6 24.5h1m2 0h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M5 25.5h1m2 0h2m1 0h2m3 0h1m1 0h2m1 0h1m5 0h3m1 0h2m2 0h2M7 26.5h4m1 0h2m2 0h1m2 0h2m1 0h1m1 0h1m2 0h1m2 0h3m2 0h4M4 27.5h1m2 0h2m4 0h2m2 0h1m1 0h1m5 0h2m3 0h2m3 0h2m1 0h2M6 28.5h3m1 0h3m2 0h1m1 0h1m2 0h1m3 0h1m8 0h3m1 0h4M4 29.5h6m6 0h3m3 0h2m3 0h1m1 0h1m1 0h2m3 0h1M6 30.5h5m1 0h2m3 0h3m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1M6 31.5h2m1 0h1m1 0h2m2 0h2m2 0h3m1 0h3m1 0h2m3 0h2m1 0h1m2 0h3M4 32.5h4m1 0h2m1 0h1m2 0h4m1 0h2m2 0h3m1 0h1m3 0h9M12 33.5h4m3 0h2m4 0h3m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h2m5 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h2m1 0h2m1 0h1m1 0h3m2 0h3m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m3 0h2m2 0h1m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h2m2 0h1m1 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m2 0h1m1 0h4m2 0h1m3 0h3m6 0h1m1 0h1m1 0h2M4 40.5h7m1 0h1m2 0h3m1 0h3m1 0h5m3 0h1m1 0h1m1 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaTr">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaTr">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:teorema-residuo" data-modos='[
+      {"id":"residuo","nombre":"El residuo","generadores":["tr-residuo"]},
+      {"id":"sintetica","nombre":"División sintética","generadores":["tr-sintetica"]},
+      {"id":"factor","nombre":"¿Es factor?","generadores":["tr-factor"]},
+      {"id":"factoriza","nombre":"Factoriza","generadores":["tr-factoriza"]},
+      {"id":"k","nombre":"Encuentra k","generadores":["tr-k"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["tr-ideas","tr-residuo","tr-sintetica","tr-factor","tr-factoriza","tr-k"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-teorema-residuo.pdf?v=20261220" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/binomio-newton.html">También esta semana: el binomio de Newton →</a>
+  </nav>
+</footer>
+</body>
+</html>

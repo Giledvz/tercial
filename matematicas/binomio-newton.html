@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>El binomio de Newton · Matemáticas · Tercial</title>
+<meta name="description" content="El binomio de Newton: el triángulo de Pascal, el desarrollo de (a + b) a la n sin multiplicar, los signos con una resta, los números de adentro y el término general. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-binomio-newton">
+<meta name="tercial:resource-title" content="El binomio de Newton">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="binomio-newton">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./binomio-newton.css?v=20261220">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-binomio-newton.js?v=20261220"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-binomio-newton.js?v=20261220"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 32 · Matemáticas</p>
+    <h1 class="hero__title">El binomio de <em>Newton</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Elevar un binomio a cualquier potencia sin multiplicar paréntesis por
+      paréntesis: los exponentes siguen un patrón y los coeficientes salen de un triángulo de números. Aquí ves el
+      triángulo de Pascal, el desarrollo de <span class="expresion">(a + b)<sup>n</sup></span>, los signos con una resta y el
+      término general.</span><span data-solo-proyeccion>El triángulo de Pascal, el desarrollo de (a + b)<sup>n</sup>, los signos con una
+      resta y el término general.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 32</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/teorema-residuo.html">También esta semana: el teorema del residuo</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaBn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaBn">
+        <span class="lesson-section__kicker">Idea central</span> Elevar sin multiplicar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Sin multiplicar: hay un patrón.</p>
+      <div class="tele-formulas bn-formulas-una">
+        <p><span>(a + b)<sup>4</sup></span></p>
+        <p><span>= a<sup>4</sup> + 4a<sup>3</sup>b + 6a<sup>2</sup>b<sup>2</sup> + 4ab<sup>3</sup> + b<sup>4</sup></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Los coeficientes salen del triángulo de Pascal.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un patrón en vez de <em>multiplicar</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Al cuadrado y al cubo ya tienes fórmulas: en <a href="./productos-notables.html#cuboProductos">Productos
+          notables</a>, <span class="expresion">(x + 2)<sup>3</sup>&nbsp;=&nbsp;x<sup>3</sup></span> <span class="expresion">+&nbsp;6x<sup>2</sup></span> <span class="expresion">+&nbsp;12x</span> <span class="expresion">+&nbsp;8</span>. Con un exponente más grande, multiplicar paréntesis por
+          paréntesis es largo: <span class="expresion">(a + b)<sup>4</sup></span> son cuatro paréntesis, y
+          <span class="expresion">(a + b)<sup>7</sup></span>, siete.</p>
+        <p>Pero los términos siguen un patrón.
+          <span class="expresion">(a + b)<sup>4</sup>&nbsp;=&nbsp;a<sup>4</sup></span> <span class="expresion">+&nbsp;4a<sup>3</sup>b</span> <span class="expresion">+&nbsp;6a<sup>2</sup>b<sup>2</sup></span> <span class="expresion">+&nbsp;4ab<sup>3</sup></span> <span class="expresion">+&nbsp;b<sup>4</sup></span>: la a empieza con exponente 4 y baja de uno en uno; la b
+          empieza en 0 y sube. Los coeficientes, 1, 4, 6, 4, 1, salen de un triángulo de números, el triángulo de
+          Pascal.</p>
+        <p>Ese desarrollo es el binomio de Newton. Con él escribes cualquier potencia de un binomio sin multiplicar, o un
+          solo término sin escribir los demás.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena bn-observa" aria-labelledby="observaBn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaBn">
+        <span class="lesson-section__kicker">Observa</span> Los ocho productos y el triángulo que crece
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Para elevar al cubo se multiplican tres paréntesis,
+      <span class="expresion">(a + b)(a + b)(a + b)</span>. De cada paréntesis se escoge una letra, a o b, y se
+      multiplican las tres: salen <span class="expresion">2 · 2 · 2&nbsp;=&nbsp;8</span> productos.</p>
+    <figure class="leccion-figura bn-escena-figura">
+      <svg class="escena-mate bn-escena" data-escena-bn="productos" viewBox="0 0 640 330" role="img" aria-labelledby="bnProductosTitulo">
+        <title id="bnProductosTitulo">Los tres paréntesis (a + b)(a + b)(a + b). Uno por uno se marcan las letras
+          escogidas, una de cada paréntesis, y aparece su producto en una columna: aaa en la de ninguna b; aab, aba y baa
+          en la de una b; abb, bab y bba en la de dos; bbb en la de tres. Son 8 productos. Abajo, cada columna se junta:
+          a³, 3a²b, 3ab² y b³, así que (a + b)³&nbsp;=&nbsp;a³ + 3a²b + 3ab² + b³. Los coeficientes 1, 3, 3, 1 son el renglón 3 del
+          triángulo de Pascal.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Se juntan los iguales: 1, 3, 3 y 1.</strong><span data-solo-lectura> aab, aba y baa son el mismo
+        producto, <span class="expresion">a<sup>2</sup>b</span>: tres maneras de escoger una sola b. Por eso el término es
+        <span class="expresion">3a<sup>2</sup>b</span>. Sólo hay una manera de sacar aaa y una de sacar bbb. Los coeficientes,
+        1, 3, 3, 1, cuentan de cuántas maneras sale cada término.</span><span data-solo-proyeccion> Tres maneras de
+        escoger una b: por eso 3a<sup>2</sup>b.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="productos">Repetir la animación</button>
+    </div>
+
+    <div class="bn-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Esos conteos salen de un triángulo que se arma renglón por renglón:
+        las orillas son 1, y cada número de adentro es la suma de los dos que tiene arriba.</p>
+      <figure class="leccion-figura bn-escena-figura">
+        <svg class="escena-mate bn-escena" data-escena-bn="triangulo" viewBox="0 0 640 340" role="img" aria-labelledby="bnTrianguloTitulo">
+          <title id="bnTrianguloTitulo">El triángulo de Pascal crece del renglón 0 al 6. Cada renglón empieza con sus
+            orillas, dos 1. Luego aparece cada número de adentro: se marcan los dos de arriba con un más entre ellos y
+            abajo sale su suma. En el renglón 2, 1 + 1&nbsp;=&nbsp;2; en el 3, 1 + 2&nbsp;=&nbsp;3 y 2 + 1&nbsp;=&nbsp;3; en el 4, 1 + 3&nbsp;=&nbsp;4,
+            3 + 3&nbsp;=&nbsp;6 y 3 + 1&nbsp;=&nbsp;4; en el 5, 5, 10, 10 y 5; en el 6, 6, 15, 20, 15 y 6.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Cada número es la suma de los dos de arriba.</strong><span data-solo-lectura> El de hasta arriba, el 1
+          solo, es el renglón 0. El renglón 3 es 1, 3, 3, 1: los coeficientes de <span class="expresion">(a + b)<sup>3</sup></span>,
+          los mismos de los ocho productos. El 6 del renglón 4 sale de <span class="expresion">3 + 3</span>.</span><span data-solo-proyeccion> El renglón 3 da
+          los coeficientes de <span class="expresion">(a + b)<sup>3</sup></span>.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="triangulo">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPatron" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPatron">
+        <span class="lesson-section__kicker">Reglas</span> El patrón y el triángulo de Pascal
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">En cada término, los exponentes suman n.</p>
+      <div class="tele-formulas bn-formulas-una">
+        <p><span>(a + b)<sup>4</sup></span></p>
+        <p><span>a<sup>4</sup> &nbsp; a<sup>3</sup>b &nbsp; a<sup>2</sup>b<sup>2</sup> &nbsp; ab<sup>3</sup> &nbsp; b<sup>4</sup></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Son 5 términos: n + 1.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El patrón de las letras, y de dónde salen los coeficientes.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Las letras</span><p>En <span class="expresion">(a + b)<sup>n</sup></span>, el
+        exponente de a baja de n a 0, y el de b sube de 0 a n. En cada término suman n. En
+        <span class="expresion">(a + b)<sup>4</sup></span>, las letras son a<sup>4</sup>, a<sup>3</sup>b, a<sup>2</sup>b<sup>2</sup>, ab<sup>3</sup> y b<sup>4</sup>: en todas, los exponentes
+        suman 4. Hay <span class="expresion">n + 1</span> términos: de exponente 4 a exponente 0 son 5. Es el mismo
+        patrón del cubo de <a href="./productos-notables.html#cuboProductos">Productos notables</a>.</p></li>
+      <li><span class="worked-steps__label">El triángulo</span><p>Los coeficientes salen del triángulo de Pascal. Sus
+        orillas son 1, y cada número de adentro es la suma de los dos de arriba: en el renglón 4, el 6 sale de
+        <span class="expresion">3 + 3</span>. El renglón n da los coeficientes de
+        <span class="expresion">(a + b)<sup>n</sup></span>, y se cuentan desde arriba: el 1 solo es el renglón 0, porque
+        <span class="expresion">(a + b)<sup>0</sup>&nbsp;=&nbsp;1</span>.</p></li>
+      <li><span class="worked-steps__label">Suma de un renglón</span><p>Los números del renglón n suman 2<sup>n</sup>:
+        <span class="expresion">1 + 4 + 6 + 4 + 1&nbsp;=&nbsp;16&nbsp;=&nbsp;2<sup>4</sup></span>. Son los 2<sup>n</sup> productos que salen al escoger una
+        letra de cada paréntesis, ya juntos.</p></li>
+    </ol>
+    <div data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Cada número es la suma de los dos de arriba.</p>
+      </div>
+      <div class="bn-pascal-caja"><table class="bn-pascal">
+  <caption class="visually-hidden">El triángulo de Pascal, del renglón 0 al 6. Cada número es la suma de los dos que tiene arriba. El renglón 4, 1, 4, 6, 4, 1, da los coeficientes de (a + b)⁴.</caption>
+  <tbody>
+    <tr class="bn-pascal__cabeza" aria-hidden="true"><th>renglón</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>0</th><td></td><td></td><td></td><td></td><td></td><td></td><td class="bn-pascal__lleno">1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>1</th><td></td><td></td><td></td><td></td><td></td><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">1</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>2</th><td></td><td></td><td></td><td></td><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">2</td><td></td><td class="bn-pascal__lleno">1</td><td></td><td></td><td></td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>3</th><td></td><td></td><td></td><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">3</td><td></td><td class="bn-pascal__lleno">3</td><td></td><td class="bn-pascal__lleno">1</td><td></td><td></td><td></td></tr>
+    <tr class="bn-pascal__marca"><th scope="row"><span class="visually-hidden">Renglón </span>4</th><td></td><td></td><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">4</td><td></td><td class="bn-pascal__lleno">6</td><td></td><td class="bn-pascal__lleno">4</td><td></td><td class="bn-pascal__lleno">1</td><td></td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>5</th><td></td><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">5</td><td></td><td class="bn-pascal__lleno">10</td><td></td><td class="bn-pascal__lleno">10</td><td></td><td class="bn-pascal__lleno">5</td><td></td><td class="bn-pascal__lleno">1</td><td></td></tr>
+    <tr><th scope="row"><span class="visually-hidden">Renglón </span>6</th><td class="bn-pascal__lleno">1</td><td></td><td class="bn-pascal__lleno">6</td><td></td><td class="bn-pascal__lleno">15</td><td></td><td class="bn-pascal__lleno">20</td><td></td><td class="bn-pascal__lleno">15</td><td></td><td class="bn-pascal__lleno">6</td><td></td><td class="bn-pascal__lleno">1</td></tr>
+  </tbody>
+</table></div>
+      <p class="tele-idea__apoyo" data-solo-proyeccion>El renglón n da los coeficientes de (a + b)<sup>n</sup>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSignos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSignos">
+        <span class="lesson-section__kicker">Reglas</span> Con una resta y con números adentro
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con una resta, los signos se alternan: +, −, +, −…</p>
+      <div class="tele-formulas bn-formulas-una">
+        <p><span>(x − 1)<sup>5</sup></span></p>
+        <p><span>= x<sup>5</sup> − 5x<sup>4</sup> + 10x<sup>3</sup> − 10x<sup>2</sup> + 5x − 1</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El primero siempre es +.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>El mismo patrón sirve cuando el binomio trae una resta o números
+      adentro.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Con una resta</span><p><span class="expresion">(a − b)<sup>n</sup></span> es
+        <span class="expresion">(a + (−b))<sup>n</sup></span>: el segundo término es −b, y sus potencias cambian de signo. Una
+        potencia par de un negativo es positiva, y una impar, negativa, como en
+        <a href="./signos.html#reglasProducto">Operaciones con signos</a>: <span class="expresion">(−1)<sup>2</sup>&nbsp;=&nbsp;1</span> y
+        <span class="expresion">(−1)<sup>3</sup>&nbsp;=&nbsp;−1</span>. Por eso los signos se alternan, y el primero, que no lleva b, siempre
+        es +: <span class="expresion">(x − 1)<sup>5</sup>&nbsp;=&nbsp;x<sup>5</sup></span> <span class="expresion">−&nbsp;5x<sup>4</sup></span> <span class="expresion">+&nbsp;10x<sup>3</sup></span> <span class="expresion">−&nbsp;10x<sup>2</sup></span> <span class="expresion">+&nbsp;5x</span> <span class="expresion">−&nbsp;1</span>.</p></li>
+      <li><span class="worked-steps__label">Con números adentro</span><p>Cada término lleva su número de Pascal por
+        las potencias completas de los dos términos del binomio. En <span class="expresion">(2x + 3)<sup>4</sup></span>, el
+        término con x<sup>3</sup> lleva el 4 del renglón 4, <span class="expresion">(2x)<sup>3</sup></span> y
+        <span class="expresion">(3)<sup>1</sup></span>: <span class="expresion">4(2x)<sup>3</sup>(3)&nbsp;=&nbsp;4 · 8x<sup>3</sup> · 3&nbsp;=&nbsp;96x<sup>3</sup></span>. El 2
+        también se eleva: <span class="expresion">(2x)<sup>3</sup>&nbsp;=&nbsp;2<sup>3</sup>x<sup>3</sup>&nbsp;=&nbsp;8x<sup>3</sup></span>, como en
+        <a href="./potencias-radicales.html#reglasLeyes">Potencias y radicales</a>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La resta es sumar un negativo.</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span>(x − 1)<sup>5</sup>&nbsp;=&nbsp;(x + (−1))<sup>5</sup></span></p>
+          <p><span>(−1)<sup>2</sup>&nbsp;=&nbsp;1</span></p>
+          <p><span>(−1)<sup>3</sup>&nbsp;=&nbsp;−1</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Potencia par, +; potencia impar, −.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El número de adentro también se eleva.</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span>(2x + 3)<sup>4</sup></span></p>
+          <p><span>4(2x)<sup>3</sup>(3)&nbsp;=&nbsp;4 · 8x<sup>3</sup> · 3&nbsp;=&nbsp;96x<sup>3</sup></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Cada término, con sus potencias completas.</p>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Un puente:</strong>
+      <span class="expresion">(x − 2)<sup>3</sup>&nbsp;=&nbsp;x<sup>3</sup></span> <span class="expresion">−&nbsp;6x<sup>2</sup></span> <span class="expresion">+&nbsp;12x</span> <span class="expresion">−&nbsp;8</span>. Si sustituyes <span class="expresion">x&nbsp;=&nbsp;2</span>, el binomio vale
+      <span class="expresion">0<sup>3</sup>&nbsp;=&nbsp;0</span>, y el desarrollo también: <span class="expresion">8</span> <span class="expresion">−&nbsp;24</span> <span class="expresion">+&nbsp;24</span> <span class="expresion">−&nbsp;8&nbsp;=&nbsp;0</span>. Un polinomio que vale
+      0 en x&nbsp;=&nbsp;2 tiene a <span class="expresion">x − 2</span> de factor: eso es lo que explica
+      <a href="../matematicas/teorema-residuo.html">El teorema del residuo</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En x&nbsp;=&nbsp;2, el desarrollo vale 0.</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span>(x − 2)<sup>3</sup>&nbsp;=&nbsp;x<sup>3</sup> − 6x<sup>2</sup> + 12x − 8</span></p>
+          <p><span>8 − 24 + 24 − 8&nbsp;=&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Lo explica el teorema del residuo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTermino" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTermino">
+        <span class="lesson-section__kicker">Reglas</span> El término general
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El término número k + 1:</p>
+      <div class="tele-formulas bn-formulas-una">
+        <p><span>T<sub>k + 1</sub>&nbsp;=&nbsp;<span class="bn-comb"><span class="bn-comb__n">n</span><span class="visually-hidden"> en </span><span class="bn-comb__k">k</span></span>a<sup>n − k</sup>b<sup>k</sup></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se lee «n en k»: es el número k del renglón n.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para un solo término no hace falta escribir los demás.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La fórmula</span><p>El término que lleva b<sup>k</sup> es
+        <span class="expresion">T<sub>k + 1</sub>&nbsp;=&nbsp;<span class="bn-comb"><span class="bn-comb__n">n</span><span class="visually-hidden"> en </span><span class="bn-comb__k">k</span></span>a<sup>n − k</sup>b<sup>k</sup></span>. Es el término número <span class="expresion">k + 1</span>, porque k se cuenta
+        desde 0: el primero, a<sup>n</sup>, lleva b<sup>0</sup>. El número de arriba es n y el de abajo, k; se lee «n en k», y es el número
+        k del renglón n de Pascal, contando desde 0.</p></li>
+      <li><span class="worked-steps__label">Con factoriales</span><p>Sin el triángulo, sale con factoriales:
+        <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">n</span><span class="visually-hidden"> en </span><span class="bn-comb__k">k</span></span>&nbsp;=&nbsp;<span class="bn-junto"><span class="fr"><span class="fr__n">n!</span><span class="fr__d">k!(n − k)!</span></span>,</span></span> donde n! es el producto de n por todos los
+        números menores, hasta 1: <span class="expresion">n!&nbsp;=&nbsp;n(n − 1)(n − 2) ⋯ 1</span>, y
+        <span class="expresion">4!&nbsp;=&nbsp;4 · 3 · 2 · 1&nbsp;=&nbsp;24</span>. Por acuerdo, <span class="expresion">0!&nbsp;=&nbsp;1</span>: así,
+        <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">5</span><span class="visually-hidden"> en </span><span class="bn-comb__k">0</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5!</span><span class="fr__d">0! · 5!</span></span>&nbsp;=&nbsp;1</span>, el 1 de la orilla.</p></li>
+      <li><span class="worked-steps__label">Un término</span><p>El término número 3 de
+        <span class="expresion">(a + b)<sup>5</sup></span> usa k&nbsp;=&nbsp;2:
+        <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">5</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5!</span><span class="fr__d">2! · 3!</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">120</span><span class="fr__d">12</span></span>&nbsp;=&nbsp;10</span>, el 10 del renglón 5, así que
+        <span class="expresion">T<sub>3</sub>&nbsp;=&nbsp;10a<sup>3</sup>b<sup>2</sup></span>.</p></li>
+      <li><span class="worked-steps__label">El último</span><p>El término que no lleva x es el término
+        independiente: el último, con k&nbsp;=&nbsp;n. En <span class="expresion">(x − 2)<sup>3</sup></span>, es
+        <span class="expresion">(−2)<sup>3</sup>&nbsp;=&nbsp;−8</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El número combinatorio, con factoriales:</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span><span class="bn-comb"><span class="bn-comb__n">n</span><span class="visually-hidden"> en </span><span class="bn-comb__k">k</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">n!</span><span class="fr__d">k!(n − k)!</span></span></span></p>
+          <p><span>n!&nbsp;=&nbsp;n(n − 1)(n − 2) ⋯ 1</span></p>
+          <p><span>0!&nbsp;=&nbsp;1</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Por ejemplo, 4!&nbsp;=&nbsp;4 · 3 · 2 · 1&nbsp;=&nbsp;24.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El término número 3 de (a + b)<sup>5</sup> usa k&nbsp;=&nbsp;2.</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span><span class="bn-comb"><span class="bn-comb__n">5</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5!</span><span class="fr__d">2! · 3!</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">120</span><span class="fr__d">12</span></span>&nbsp;=&nbsp;10</span></p>
+          <p><span>T<sub>3</sub>&nbsp;=&nbsp;10a<sup>3</sup>b<sup>2</sup></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaBn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaBn">
+        <span class="lesson-section__kicker">Compara</span> Multiplicando y con Pascal
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura><span class="expresion">(a + b)<sup>3</sup></span> por dos caminos: a la
+      izquierda, multiplicando paso a paso, como en <a href="./productos-notables.html">Productos notables</a>; a la
+      derecha, con el renglón 3 del triángulo.</p>
+    <div class="reference-table-wrap" role="region" aria-label="El cubo de un binomio, multiplicando y con Pascal" tabindex="0">
+      <table class="reference-table bn-tabla">
+        <caption class="visually-hidden">(a + b)³ multiplicando paso a paso y con el triángulo de Pascal. Los dos
+          caminos dan a³ + 3a²b + 3ab² + b³</caption>
+        <colgroup><col class="bn-tabla__rotulo"><col class="bn-tabla__mult"><col class="bn-tabla__pascal"></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Multiplicando</th><th scope="col">Con Pascal</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Primero</th><td>(a + b)<sup>2</sup>&nbsp;=&nbsp;a<sup>2</sup> + 2ab + b<sup>2</sup></td><td>Renglón 3: 1, 3, 3, 1</td></tr>
+          <tr><th scope="row">Luego</th><td>(a<sup>2</sup> + 2ab + b<sup>2</sup>)(a + b)</td><td>a<sup>3</sup>, a<sup>2</sup>b, ab<sup>2</sup>, b<sup>3</sup></td></tr>
+          <tr><th scope="row">Se junta</th><td>a<sup>3</sup> + a<sup>2</sup>b + 2a<sup>2</sup>b + 2ab<sup>2</sup> + ab<sup>2</sup> + b<sup>3</sup></td><td>Cada una con su número</td></tr>
+          <tr><th scope="row">Queda</th><td>a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup></td><td>a<sup>3</sup> + 3a<sup>2</sup>b + 3ab<sup>2</sup> + b<sup>3</sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Multiplicando, primero se eleva al cuadrado y luego se multiplica por
+      <span class="expresion">(a + b)</span> término por término: salen seis términos, y se juntan los semejantes,
+      <span class="expresion">a<sup>2</sup>b + 2a<sup>2</sup>b&nbsp;=&nbsp;3a<sup>2</sup>b</span> y <span class="expresion">2ab<sup>2</sup> + ab<sup>2</sup>&nbsp;=&nbsp;3ab<sup>2</sup></span>. Con
+      Pascal, el renglón 3 da los coeficientes y el patrón da las letras: el mismo resultado, en un renglón.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>El mismo resultado; con Pascal, en un renglón.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoBn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoBn">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Son n + 1 términos, no n:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(x + 3)<sup>5</sup>: 5 términos</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(x + 3)<sup>5</sup>: 6 términos</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Cuántos términos</span><p><span class="expresion">(x + 3)<sup>5</sup></span> no tiene 5
+        términos, sino 6: la x va de exponente 5 a exponente 0, y de 5 a 0 hay seis exponentes. El último es el número
+        solo, <span class="expresion">3<sup>5</sup>&nbsp;=&nbsp;243</span>.</p></li>
+      <li><span class="worked-steps__label">Eleva el de adentro</span><p><span class="expresion">(2x)<sup>3</sup></span> no es
+        2x<sup>3</sup>: el 2 también se eleva. <span class="expresion">(2x)<sup>3</sup>&nbsp;=&nbsp;8x<sup>3</sup></span>.</p></li>
+      <li><span class="worked-steps__label">Los signos</span><p>Con una resta, los signos se alternan, y el primero
+        siempre es +. <span class="expresion">(a − b)<sup>3</sup>&nbsp;=&nbsp;a<sup>3</sup></span> <span class="expresion">−&nbsp;3a<sup>2</sup>b</span> <span class="expresion">+&nbsp;3ab<sup>2</sup></span> <span class="expresion">−&nbsp;b<sup>3</sup></span>, no <span class="expresion">a<sup>3</sup></span> <span class="expresion">−&nbsp;3a<sup>2</sup>b</span> <span class="expresion">−&nbsp;3ab<sup>2</sup></span> <span class="expresion">−&nbsp;b<sup>3</sup></span>:
+        <span class="expresion">(−b)<sup>2</sup>&nbsp;=&nbsp;b<sup>2</sup></span> es positivo.</p></li>
+      <li><span class="worked-steps__label">El número del término</span><p>El término número <span class="expresion">k + 1</span> usa k. El término número 3 de
+        <span class="expresion">(a + b)<sup>6</sup></span> usa k&nbsp;=&nbsp;2: <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">6</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>a<sup>4</sup>b<sup>2</sup>&nbsp;=&nbsp;15a<sup>4</sup>b<sup>2</sup></span>, no
+        <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">6</span><span class="visually-hidden"> en </span><span class="bn-comb__k">3</span></span>a<sup>3</sup>b<sup>3</sup>&nbsp;=&nbsp;20a<sup>3</sup>b<sup>3</sup></span>, que es el término número 4.</p></li>
+      <li><span class="worked-steps__label">Cero factorial</span><p><span class="expresion">0!&nbsp;=&nbsp;1</span>, no 0. Con 0!&nbsp;=&nbsp;0,
+        <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">5</span><span class="visually-hidden"> en </span><span class="bn-comb__k">0</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5!</span><span class="fr__d">0! · 5!</span></span></span> sería una división entre 0; con 0!&nbsp;=&nbsp;1, vale 1, el 1
+        de la orilla.</p></li>
+      <li><span class="worked-steps__label">Pascal, no los exponentes</span><p>Los coeficientes de
+        <span class="expresion">(a + b)<sup>4</sup></span> son 1, 4, 6, 4, 1, los del renglón 4. No son los exponentes:
+        <span class="expresion">a<sup>4</sup></span> <span class="expresion">+&nbsp;4a<sup>3</sup>b</span> <span class="expresion">+&nbsp;3a<sup>2</sup>b<sup>2</sup></span> <span class="expresion">+&nbsp;2ab<sup>3</sup></span> <span class="expresion">+&nbsp;b<sup>4</sup></span> está mal. Una prueba rápida: los coeficientes suman 2<sup>4</sup>&nbsp;=&nbsp;16, y
+        <span class="expresion">1 + 4 + 3 + 2 + 1&nbsp;=&nbsp;11</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El número de adentro también se eleva:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(2x)<sup>3</sup>&nbsp;=&nbsp;2x<sup>3</sup></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(2x)<sup>3</sup>&nbsp;=&nbsp;8x<sup>3</sup></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con una resta, los signos se alternan:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">a<sup>3</sup> − 3a<sup>2</sup>b − 3ab<sup>2</sup> − b<sup>3</sup></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">a<sup>3</sup> − 3a<sup>2</sup>b + 3ab<sup>2</sup> − b<sup>3</sup></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El término número 3 usa k&nbsp;=&nbsp;2:</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span>(a + b)<sup>6</sup></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="bn-comb"><span class="bn-comb__n">6</span><span class="visually-hidden"> en </span><span class="bn-comb__k">3</span></span>&nbsp;=&nbsp;20</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="bn-comb"><span class="bn-comb__n">6</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>&nbsp;=&nbsp;15</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por acuerdo, 0! vale 1:</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span><span class="bn-comb"><span class="bn-comb__n">5</span><span class="visually-hidden"> en </span><span class="bn-comb__k">0</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5!</span><span class="fr__d">0! · 5!</span></span>&nbsp;=&nbsp;1</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">0!&nbsp;=&nbsp;0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">0!&nbsp;=&nbsp;1</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los coeficientes salen de Pascal:</p>
+        <div class="tele-formulas bn-formulas-una">
+          <p><span>(a + b)<sup>4</sup></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">1, 4, 3, 2, 1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">1, 4, 6, 4, 1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosBn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosBn">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: el renglón de Pascal, las potencias y una multiplicación por término.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Desarrolla <span class="expresion">(3x − 1)<sup>4</sup></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>81x<sup>4</sup> − 108x<sup>3</sup> + 54x<sup>2</sup> − 12x + 1</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El renglón</span><p>El exponente es 4: renglón 4, 1, 4, 6, 4, 1. Son 5
+            términos, y con el −1 los signos se alternan.</p></li>
+          <li><span class="worked-steps__label">Término por término</span><p>
+            <span class="expresion">(3x)<sup>4</sup>&nbsp;=&nbsp;81x<sup>4</sup></span>;
+            <span class="expresion">4(3x)<sup>3</sup>(−1)&nbsp;=&nbsp;4 · 27x<sup>3</sup> · (−1)&nbsp;=&nbsp;−108x<sup>3</sup></span>;
+            <span class="expresion">6(3x)<sup>2</sup>(−1)<sup>2</sup>&nbsp;=&nbsp;6 · 9x<sup>2</sup> · 1&nbsp;=&nbsp;54x<sup>2</sup></span>;
+            <span class="expresion">4(3x)(−1)<sup>3</sup>&nbsp;=&nbsp;4 · 3x · (−1)&nbsp;=&nbsp;−12x</span>;
+            <span class="expresion">(−1)<sup>4</sup>&nbsp;=&nbsp;1</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong><span class="expresion">(3x − 1)<sup>4</sup>&nbsp;=&nbsp;81x<sup>4</sup></span> <span class="expresion">−&nbsp;108x<sup>3</sup></span> <span class="expresion">+&nbsp;54x<sup>2</sup></span> <span class="expresion">−&nbsp;12x</span> <span class="expresion">+&nbsp;1</span>.</strong>
+            Compruébalo con x&nbsp;=&nbsp;1: <span class="expresion">(3 − 1)<sup>4</sup>&nbsp;=&nbsp;16</span>, y
+            <span class="expresion">81 − 108 + 54 − 12 + 1&nbsp;=&nbsp;16</span>.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">El coeficiente de x<sup>5</sup> en <span class="expresion">(x + 2)<sup>7</sup></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>T<sub>3</sub>&nbsp;=&nbsp;84x<sup>5</sup></p>
+          <p>El coeficiente es 84.</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Cuál término</span><p>El de x<sup>5</sup> lleva
+            <span class="expresion">x<sup>7 − k</sup>&nbsp;=&nbsp;x<sup>5</sup></span>, así que k&nbsp;=&nbsp;2: es el término número 3. Desarrollar todo
+            serían 8 términos; con la fórmula basta uno.</p></li>
+          <li><span class="worked-steps__label">El número de Pascal</span><p>
+            <span class="expresion"><span class="bn-comb"><span class="bn-comb__n">7</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7!</span><span class="fr__d">2! · 5!</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7 · 6</span><span class="fr__d">2 · 1</span></span>&nbsp;=&nbsp;21</span>: como
+            <span class="expresion">7!&nbsp;=&nbsp;7 · 6 · 5!</span>, el 5! se cancela. Es el 21 del renglón 7: 1, 7, 21, 35, 35,
+            21, 7, 1.</p></li>
+          <li><span class="worked-steps__label">El término</span><p>
+            <span class="expresion">T<sub>3</sub>&nbsp;=&nbsp;<span class="bn-comb"><span class="bn-comb__n">7</span><span class="visually-hidden"> en </span><span class="bn-comb__k">2</span></span>x<sup>5</sup>(2)<sup>2</sup>&nbsp;=&nbsp;21 · x<sup>5</sup> · 4&nbsp;=&nbsp;84x<sup>5</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>El coeficiente de x<sup>5</sup> es 84.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["bn-ideas", "bn-pascal", "bn-termino", "bn-termino"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>binomio-<wbr>newton.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h7M4 5.5h1m5 0h1m2 0h1m3 0h2m1 0h2m1 0h1m2 0h1m1 0h5m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m3 0h3m4 0h4m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m4 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m2 0h2m3 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h3m1 0h2m2 0h1m3 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m1 0h1m1 0h1m4 0h3m1 0h2m1 0h2m3 0h5M5 13.5h2m2 0h1m1 0h2m2 0h2m1 0h4m5 0h1m4 0h1m2 0h1m2 0h2M5 14.5h1m2 0h3m1 0h1m8 0h1m2 0h1m1 0h1m1 0h8m2 0h3M5 15.5h1m3 0h1m1 0h2m1 0h1m2 0h1m2 0h1m4 0h3m2 0h2m1 0h1m1 0h2m3 0h1M4 16.5h1m3 0h3m2 0h1m1 0h1m2 0h1m1 0h2m4 0h5m1 0h3m1 0h1m1 0h3M5 17.5h2m5 0h2m3 0h1m2 0h2m1 0h5m1 0h1m2 0h1m2 0h1M6 18.5h1m1 0h1m1 0h2m2 0h2m1 0h5m2 0h1m1 0h1m1 0h4m2 0h4m2 0h1M4 19.5h2m1 0h2m3 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m4 0h1m2 0h2M4 20.5h1m1 0h1m1 0h3m1 0h2m1 0h1m4 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M6 21.5h1m5 0h4m2 0h2m2 0h1m1 0h2m1 0h3m2 0h1m6 0h1M5 22.5h2m1 0h3m3 0h7m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M4 23.5h1m3 0h2m1 0h3m4 0h2m3 0h3m1 0h1m2 0h5m5 0h1M4 24.5h2m1 0h1m2 0h3m1 0h3m2 0h1m1 0h1m1 0h1m2 0h5m1 0h3m1 0h3M5 25.5h1m1 0h1m1 0h1m1 0h1m1 0h1m9 0h2m2 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m1 0h2M4 27.5h1m3 0h1m2 0h1m5 0h4m6 0h2m1 0h7m3 0h1M4 28.5h4m1 0h3m1 0h4m1 0h2m2 0h5m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m2 0h3m2 0h2m3 0h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1M4 30.5h1m3 0h1m1 0h2m1 0h5m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m4 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h3m4 0h1m1 0h2m3 0h2M4 32.5h1m1 0h2m1 0h2m3 0h2m4 0h2m4 0h5m1 0h5m1 0h3M12 33.5h2m3 0h1m2 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m3 0h3m1 0h4m2 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h5m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h3m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h4m1 0h3m2 0h1m1 0h4m1 0h2m2 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h5m2 0h2m1 0h2m4 0h1m8 0h4M4 39.5h1m5 0h1m3 0h2m2 0h2m2 0h4m5 0h3m2 0h1m3 0h1M4 40.5h7m1 0h2m5 0h3m1 0h1m2 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaBn">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaBn">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:binomio-newton" data-modos='[
+      {"id":"pascal","nombre":"Pascal","generadores":["bn-pascal"]},
+      {"id":"desarrolla","nombre":"Desarrolla","generadores":["bn-desarrolla"]},
+      {"id":"termino","nombre":"Un término","generadores":["bn-termino"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["bn-ideas","bn-pascal","bn-desarrolla","bn-termino"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-binomio-newton.pdf?v=20261220" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/teorema-residuo.html">También esta semana: el teorema del residuo →</a>
+  </nav>
+</footer>
+</body>
+</html>

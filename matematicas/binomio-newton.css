@@ -1,0 +1,204 @@
+/* El binomio de Newton: el número combinatorio apilado, el triángulo de Pascal en una tabla, las dos escenas (los
+   ocho productos de (a + b)³ y el triángulo que crece), la tabla de Compara, el pedazo de triángulo de la práctica y
+   su letra en la tele. El molde de la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el prefijo bn-.
+   El color del nivel marca sólo lo que se escoge o se suma en ese momento: las letras escogidas, los dos números de
+   arriba con su +, el número que acaba de salir y el hueco que hay que llenar. Lo demás va en los neutros: lo que es
+   cada cosa se dice con texto. Los textos de las escenas van con la letra del texto (IBM Plex Sans), que trae cifras
+   claras, el ² y el ³: se leen igual al leer y en la tele. */
+
+/* ---------- El número combinatorio ---------- */
+/* n arriba de k, entre paréntesis altos: se lee «n en k». Los paréntesis son los bordes de la caja, curvos. */
+.bn-comb {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 .1em;
+  padding: .04em .36em;
+  border-left: .075em solid currentColor;
+  border-right: .075em solid currentColor;
+  border-radius: .55em / 50%;
+  font-size: .9em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.08;
+  vertical-align: middle;
+}
+.bn-comb__n,
+.bn-comb__k { display: block; }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como en Las fracciones algebraicas. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- En la lectura ---------- */
+/* Una fracción apilada y el signo que la sigue no se parten: el signo nunca empieza un renglón. */
+.bn-junto { white-space: nowrap; }
+/* Lo que en la tele es pantalla propia conserva al leer el aire que llevaría solo. */
+.bn-bloque { margin-top: var(--space-7); }
+
+/* ---------- El triángulo de Pascal ---------- */
+/* Una tabla de 13 columnas iguales y una para el número de renglón: cada número queda entre los dos de arriba. Con
+   table-layout: fixed, la tabla mide lo que su caja y no se sale, ni a 390 de ancho ni en la tele. */
+.bn-pascal-caja { margin-block: var(--space-5); }
+.bn-pascal {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+.bn-pascal th,
+.bn-pascal td {
+  padding: .3em 0;
+  border: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-18);
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+}
+.bn-pascal th {
+  width: 2.2em;
+  color: var(--color-text-meta);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+}
+.bn-pascal__cabeza th { padding-bottom: .5em; }
+.bn-pascal__marca td.bn-pascal__lleno { color: var(--color-accent); font-weight: var(--font-weight-medium); }
+@media (max-width: 30rem) {
+  .bn-pascal th,
+  .bn-pascal td { font-size: var(--font-size-14); }
+  .bn-pascal th { width: 1.6em; font-size: var(--font-size-12); }
+}
+
+/* ---------- Las escenas ---------- */
+.bn-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+.bn-escena-figura .bn-escena { max-width: 100%; }
+
+.bn-paren { fill: var(--color-text-primary); }
+.bn-paren .bn-elegida { fill: var(--color-accent); font-weight: var(--font-weight-semibold); }
+.bn-producto { fill: var(--color-text-primary); letter-spacing: .04em; }
+.bn-raya {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+.bn-suma { fill: var(--color-text-primary); }
+.bn-coef { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.bn-leyenda { fill: var(--color-text-secondary); }
+
+.bn-num { fill: var(--color-text-primary); }
+.bn-num--nueva { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.bn-anillo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+.bn-mas { fill: var(--color-accent); }
+.bn-rotulo { fill: var(--color-text-meta); }
+
+/* ---------- La tabla de Compara ---------- */
+/* Los rótulos de las filas son palabras, pero las celdas llevan letras de fórmula: ni mayúsculas ni separación de
+   rótulo. Cada paso va en un renglón; en el celular, la tabla se desplaza de lado dentro de su recuadro. */
+.reference-table.bn-tabla { min-width: 0; table-layout: fixed; }
+.bn-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+.bn-tabla tbody th {
+  width: 6.5em;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+.bn-tabla col.bn-tabla__rotulo { width: 6.5em; }
+.bn-tabla col.bn-tabla__mult { width: 20em; }
+.bn-tabla col.bn-tabla__pascal { width: 15em; }
+.bn-tabla th,
+.bn-tabla td { white-space: nowrap; }
+.bn-tabla td { color: var(--color-text-primary); vertical-align: middle; }
+
+/* ---------- La práctica: el pedazo de triángulo con un hueco ---------- */
+/* Dos renglones, cada número en una celda del mismo ancho: el de abajo tiene una celda más, así que queda corrido
+   media celda, como en el triángulo. Las celdas vacías guardan el lugar de lo que falta del renglón. */
+.bn-trozo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .2em;
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  vertical-align: middle;
+}
+.bn-trozo__fila { display: flex; justify-content: center; }
+.bn-trozo__fila > span { width: 1.9em; text-align: center; }
+.bn-trozo__hueco { color: var(--color-accent); font-weight: var(--font-weight-semibold); }
+.sin-fin__enunciado .bn-trozo { font-size: .55em; }
+.sin-fin__falla .bn-trozo { font-size: .8em; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .bn-tabla,
+html[data-proyeccion] .es-proyectada .bn-pascal,
+html[data-proyeccion] .es-proyectada .bn-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: en la tele, cada escena se arma con su acomodo de la tele (escenas-binomio-newton.js), más ancho y con letra
+   más grande, y ocupa todo el ancho con el alto que le deja el tope de las figuras de leccion.css. */
+html[data-proyeccion] .es-proyectada .bn-escena {
+  width: 100%;
+  height: auto;
+}
+html[data-proyeccion] .es-proyectada.bn-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.bn-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; o rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.bn-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.bn-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* El triángulo de Pascal: que se lea desde el fondo del salón, angosto como un triángulo y no como una tabla
+   estirada a todo lo ancho. */
+html[data-proyeccion] .es-proyectada .bn-pascal-caja { margin-block: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .bn-pascal { width: calc(var(--u) * 62); max-width: none; }
+html[data-proyeccion] .es-proyectada .bn-pascal td { padding: calc(var(--u) * .35) 0; font-size: calc(var(--u) * 2.5); }
+html[data-proyeccion] .es-proyectada .bn-pascal th { width: calc(var(--u) * 4); font-size: calc(var(--u) * 1.5); }
+
+/* La tabla de Compara: que se lea de lejos. Los rótulos de las columnas, del tamaño de los demás rótulos. */
+html[data-proyeccion] .es-proyectada .bn-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .bn-tabla tbody th { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .bn-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.2;
+}
+
+/* Los ejemplos: el planteo es un binomio; un poco más grande que el de leccion.css, para que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.6); }
+
+/* En el reto, el número combinatorio y el pedazo de triángulo van un poco más chicos que un número solo, para que la
+   pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__enunciado .bn-trozo { font-size: .6em; }
+html[data-proyeccion] .es-proyectada .reto__enunciado .bn-comb { font-size: .75em; }
+/* El porqué del reto es prosa: su número combinatorio va chico, del alto del renglón, como un tbinom, para no
+   romper el renglón. */
+.reto__porque .bn-comb,
+.sin-fin__pasos .bn-comb { font-size: .68em; line-height: 1; padding-inline: .3em; }
