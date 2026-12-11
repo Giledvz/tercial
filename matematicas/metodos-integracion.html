@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los métodos de integración · Matemáticas · Tercial</title>
+<meta name="description" content="Los métodos de integración: la tabla con el logaritmo, la exponencial, el seno y el coseno; el cambio de variable, y la integración por partes. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-metodos-integracion">
+<meta name="tercial:resource-title" content="Los métodos de integración">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="metodos-integracion">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./metodos-integracion.css?v=20261217">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-metodos-integracion.js?v=20261217"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-metodos-integracion.js?v=20261217"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 29 · Matemáticas</p>
+    <h1 class="hero__title">Los métodos de <em>integración</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Con las derivadas del logaritmo, la exponencial, el seno y el coseno, la tabla de
+      integrales crece. Y lo que no está en la tabla se lleva a ella con dos métodos: el cambio de variable y la
+      integración por partes.</span><span data-solo-proyeccion>La tabla con ln, e, sen y cos; el cambio de variable, y
+      por partes.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 29</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../fisica/leyes-termodinamica.html">En física: las leyes de la termodinámica</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaMi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMi">
+        <span class="lesson-section__kicker">Idea central</span> Derivar al revés
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Integrar es derivar al revés: cada derivada da un renglón de la tabla.</p>
+      <div class="tele-formulas mi-formulas-par">
+        <p><span class="tele-formulas__rotulo">Derivada</span><span>(sen x)'&nbsp;=&nbsp;cos x</span></p>
+        <p><span class="tele-formulas__rotulo">Integral</span><span><span class="int"><span class="int__signo">∫</span></span>cos x dx&nbsp;=&nbsp;sen x + C</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada resultado se comprueba derivando.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Cada derivada, un renglón de la <em>tabla</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./integral.html">La integral</a> viste que integrar es derivar al revés:
+          <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x dx&nbsp;=&nbsp;x<sup>2</sup> + C</span> porque <span class="expresion">(x<sup>2</sup>)'&nbsp;=&nbsp;2x</span>. Con las derivadas de
+          <a href="./derivadas-trascendentes.html">Derivadas de funciones trascendentes</a>, la tabla crece. Como
+          <span class="expresion">(sen x)'&nbsp;=&nbsp;cos x</span>, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>cos x dx&nbsp;=&nbsp;sen x + C</span>; como <span class="expresion">(e<sup>x</sup>)'&nbsp;=&nbsp;e<sup>x</sup></span>, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx&nbsp;=&nbsp;e<sup>x</sup> + C</span>.</p>
+        <p>Muchas integrales no están en la tabla tal cual, como <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x cos(x<sup>2</sup>) dx</span> o <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span>. Se llevan
+          a la tabla con dos métodos. El <strong>cambio de variable</strong> es la regla de la cadena al revés, y la
+          integración <strong>por partes</strong> es la regla del producto al revés. Las dos reglas están en
+          <a href="./derivada.html#reglasFormulas">La derivada</a>.</p>
+        <p>Cada resultado se comprueba igual que en La integral: derivando. Si la derivada da lo de adentro de la
+          integral, está bien.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Lo que no está en la tabla se lleva a ella:</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Cambio de variable</span><span><span class="int"><span class="int__signo">∫</span></span>2x cos(x<sup>2</sup>) dx</span></p>
+          <p><span class="tele-formulas__rotulo">Por partes</span><span><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Deshacen la cadena y el producto.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena mi-observa" aria-labelledby="observaMi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMi">
+        <span class="lesson-section__kicker">Observa</span> El área que es un logaritmo y el arco que se aprieta
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Abajo de <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span> se sombrea el área desde 1 hasta un borde que
+      avanza. En la otra cuadrícula, un punto sube a la altura que vale esa área. Las dos cuadrículas tienen la misma
+      escala en los dos ejes.</p>
+    <figure class="leccion-figura mi-escena-figura">
+      <svg class="escena-mate mi-escena" data-escena-mi="area" viewBox="0 0 640 262" role="img" aria-labelledby="miAreaTitulo">
+        <title id="miAreaTitulo">Dos cuadrículas con la misma escala. En la primera, la curva y&nbsp;=&nbsp;1/x; un borde vertical
+          arranca en x&nbsp;=&nbsp;1 y avanza a la derecha, y el área bajo la curva, desde 1 hasta el borde, se sombrea. En la
+          segunda, un punto sube a la altura que vale esa área y deja su trazo: la curva y&nbsp;=&nbsp;ln x. Se detiene en
+          x&nbsp;=&nbsp;1, donde el área es 0 y ln 1&nbsp;=&nbsp;0; en x&nbsp;=&nbsp;2, donde el área y ln 2 valen&nbsp;≈&nbsp;0.69; en x&nbsp;=&nbsp;e, donde los dos
+          valen 1; y en x&nbsp;=&nbsp;3, donde valen&nbsp;≈&nbsp;1.10. Al final regresa a x&nbsp;=&nbsp;e: el área bajo 1/x, de 1 a x, es ln x.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El área bajo 1/x, desde 1, es ln x.</strong><span data-solo-lectura> Por eso
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln|x| + C</span>: la derivada del logaritmo es <span class="mi-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span>.</span> En
+        <span class="expresion">x&nbsp;=&nbsp;e</span>, el área vale justo 1: <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">e</span><span class="int__a">1</span></span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln e − ln 1&nbsp;=&nbsp;1 − 0&nbsp;=&nbsp;1</span>. Y de 1 a 2 vale
+        <span class="expresion">ln 2&nbsp;≈&nbsp;0.69</span>. Antes de 1, el área contaría negativa, porque ahí ln x es negativo: por eso la escena
+        empieza en 1.</span><span data-solo-proyeccion> En x&nbsp;=&nbsp;e, el área vale 1.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="area">Repetir la animación</button>
+    </div>
+
+    <div class="mi-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, el cambio de variable como un cambio de escala. El arco de
+        <span class="expresion">y&nbsp;=&nbsp;sen x</span>, de 0 a π, encierra un área de 2. Con 2x adentro, el mismo arco se aprieta a la mitad de ancho; con
+        3x, a un tercio.</p>
+      <figure class="leccion-figura mi-escena-figura">
+        <svg class="escena-mate mi-escena" data-escena-mi="arco" viewBox="0 0 640 250" role="img" aria-labelledby="miArcoTitulo">
+          <title id="miArcoTitulo">El arco de y&nbsp;=&nbsp;sen x, de 0 a π, sombreado: su área es 2. El arco se aprieta de lado sin
+            cambiar de alto: y&nbsp;=&nbsp;sen(2x), de 0 a π/2, encierra un área de 1, la mitad; y y&nbsp;=&nbsp;sen(3x), de 0 a π/3, encierra
+            2/3, un tercio. Con 3x adentro, el área se divide entre 3: por eso la integral lleva 1/3.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Con 3x adentro, el área se divide entre 3.</strong><span data-solo-lectura>
+          <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>sen x dx&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">−cos x</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>&nbsp;=&nbsp;1 + 1&nbsp;=&nbsp;2</span>. Con 3x adentro,
+          <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">π/3</span><span class="int__a">0</span></span></span>sen(3x) dx&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> cos(3x)</span><span class="int__lim"><span class="int__b">π/3</span><span class="int__a">0</span></span></span></span>, que da <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> + <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></span>. El
+          <span class="mi-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></span> que sale al integrar es el mismo que aprieta el arco.</span><span data-solo-proyeccion>
+          Por eso la integral de sen(3x) lleva un tercio.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="arco">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTabla" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTabla">
+        <span class="lesson-section__kicker">Reglas</span> La tabla de integrales
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Los renglones nuevos de la tabla:</p>
+      <div class="tele-formulas mi-formulas-una">
+        <p><span><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln|x| + C</span></p>
+        <p><span><span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx&nbsp;=&nbsp;e<sup>x</sup> + C</span></p>
+        <p><span><span class="int"><span class="int__signo">∫</span></span>sen x dx&nbsp;=&nbsp;−cos x + C</span></p>
+      </div>
+      <p class="tele-idea__apoyo">La de 1/x es el caso n&nbsp;=&nbsp;−1.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cada renglón sale de una derivada de
+      <a href="./derivadas-trascendentes.html">Derivadas de funciones trascendentes</a>, y se comprueba derivando.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El logaritmo, aparte</span><p>La regla de la potencia de
+        <a href="./integral.html#reglasAnti">La integral</a>, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>n</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>n + 1</sup></span><span class="fr__d">n + 1</span></span> + C</span>, no sirve con
+        <span class="expresion">n&nbsp;=&nbsp;−1</span>: dividiría entre 0. Ese caso lo cubre el logaritmo. Como <span class="expresion">(ln|x|)'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span>,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln|x| + C</span>. Las barras del valor absoluto dejan usarla también con x negativa.</p></li>
+      <li><span class="worked-steps__label">Exponencial, seno y coseno</span><p>Como <span class="expresion">(e<sup>x</sup>)'&nbsp;=&nbsp;e<sup>x</sup></span>,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx&nbsp;=&nbsp;e<sup>x</sup> + C</span>. Como <span class="expresion">(cos x)'&nbsp;=&nbsp;−sen x</span>, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>sen x dx&nbsp;=&nbsp;−cos x + C</span>, con el menos. Como
+        <span class="expresion">(sen x)'&nbsp;=&nbsp;cos x</span>, <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>cos x dx&nbsp;=&nbsp;sen x + C</span>. Y como <span class="expresion">(tan x)'&nbsp;=&nbsp;sec<sup>2</sup> x</span>,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>sec<sup>2</sup> x dx&nbsp;=&nbsp;tan x + C</span>.</p></li>
+      <li><span class="worked-steps__label">Cuatro más</span><p>Con las demás derivadas salen otros cuatro renglones:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>a<sup>x</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">a<sup>x</sup></span><span class="fr__d">ln a</span></span> + C</span>, porque <span class="expresion">(a<sup>x</sup>)'&nbsp;=&nbsp;a<sup>x</sup> ln a</span>; <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>csc<sup>2</sup> x dx&nbsp;=&nbsp;−cot x + C</span>;
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>sec x tan x dx&nbsp;=&nbsp;sec x + C</span>; y <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>csc x cot x dx&nbsp;=&nbsp;−csc x + C</span>. Por ejemplo,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2<sup>x</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2<sup>x</sup></span><span class="fr__d">ln 2</span></span> + C</span>.</p></li>
+      <li><span class="worked-steps__label">El número sale y la suma se reparte</span><p>Como en La integral:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>(4e<sup>x</sup> − <span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span>) dx&nbsp;=&nbsp;4e<sup>x</sup> − 3 ln|x| + C</span>. Compruébala:
+        <span class="expresion">(4e<sup>x</sup> − 3 ln|x|)'&nbsp;=&nbsp;4e<sup>x</sup> − <span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">La definida</span><p>Con <span class="expresion">F(b) − F(a)</span>, como en
+        <a href="./integral.html#reglasDefinida">La integral</a>:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>sen x dx&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">−cos x</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>&nbsp;=&nbsp;−cos π + cos 0</span>, que da <span class="expresion">1 + 1&nbsp;=&nbsp;2</span>. Y
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">e</span><span class="int__a">1</span></span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">ln x</span><span class="int__lim"><span class="int__b">e</span><span class="int__a">1</span></span></span>&nbsp;=&nbsp;ln e − ln 1</span>, que da <span class="expresion">1 − 0&nbsp;=&nbsp;1</span>. Los resultados van exactos, con ln, e y π;
+        si das un decimal, con «≈»: <span class="expresion">ln 2&nbsp;≈&nbsp;0.69</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Del coseno y de la secante:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>cos x dx&nbsp;=&nbsp;sen x + C</span></p>
+          <p><span><span class="int"><span class="int__signo">∫</span></span>sec<sup>2</sup> x dx&nbsp;=&nbsp;tan x + C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Compruébalas: (sen x)'&nbsp;=&nbsp;cos x y (tan x)'&nbsp;=&nbsp;sec<sup>2</sup> x.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con las demás derivadas, cuatro renglones más:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>a<sup>x</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">a<sup>x</sup></span><span class="fr__d">ln a</span></span> + C</span></p>
+          <p><span><span class="int"><span class="int__signo">∫</span></span>csc<sup>2</sup> x dx&nbsp;=&nbsp;−cot x + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Los otros dos:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>sec x tan x dx&nbsp;=&nbsp;sec x + C</span></p>
+          <p><span><span class="int"><span class="int__signo">∫</span></span>csc x cot x dx&nbsp;=&nbsp;−csc x + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El número sale y la suma se reparte:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>(4e<sup>x</sup> − <span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span>) dx&nbsp;=&nbsp;4e<sup>x</sup> − 3 ln|x| + C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Compruébala: la derivada de 4e<sup>x</sup> − 3 ln|x| es 4e<sup>x</sup> − 3/x.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La definida, con F(b) − F(a): resultados exactos.</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>sen x dx&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">−cos x</span><span class="int__lim"><span class="int__b">π</span><span class="int__a">0</span></span></span>&nbsp;=&nbsp;1 + 1&nbsp;=&nbsp;2</span></p>
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">e</span><span class="int__a">1</span></span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;<span class="ev"><span class="ev__dentro">ln x</span><span class="int__lim"><span class="int__b">e</span><span class="int__a">1</span></span></span>&nbsp;=&nbsp;1 − 0&nbsp;=&nbsp;1</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>En física:</strong> el área bajo <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">k</span><span class="fr__d">x</span></span></span> de a a b es
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span><span class="fr"><span class="fr__n">k</span><span class="fr__d">x</span></span> dx&nbsp;=&nbsp;k ln <span class="fr"><span class="fr__n">b</span><span class="fr__d">a</span></span></span>, porque <span class="expresion">k ln b − k ln a&nbsp;=&nbsp;k ln <span class="fr"><span class="fr__n">b</span><span class="fr__d">a</span></span></span>. Por ejemplo,
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">6</span><span class="int__a">2</span></span></span><span class="fr"><span class="fr__n">3</span><span class="fr__d">x</span></span> dx&nbsp;=&nbsp;3 ln <span class="fr"><span class="fr__n">6</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;3 ln 3</span>. En
+      <a href="../fisica/leyes-termodinamica.html">Las leyes de la termodinámica</a>, el trabajo de un gas es el área bajo
+      su curva, y con la temperatura fija esa curva es esta hipérbola.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El área bajo y&nbsp;=&nbsp;k/x, de a a b:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span><span class="int__lim"><span class="int__b">b</span><span class="int__a">a</span></span></span><span class="fr"><span class="fr__n">k</span><span class="fr__d">x</span></span> dx&nbsp;=&nbsp;k ln <span class="fr"><span class="fr__n">b</span><span class="fr__d">a</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">En física, es el trabajo de un gas a temperatura fija.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCambio" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCambio">
+        <span class="lesson-section__kicker">Reglas</span> El cambio de variable
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Escoge u, la de adentro; dx también cambia.</p>
+      <div class="tele-formulas mi-formulas-par">
+        <p><span class="tele-formulas__rotulo">Cambio</span><span>u&nbsp;=&nbsp;3x,&ensp;du&nbsp;=&nbsp;3 dx</span></p>
+        <p><span class="tele-formulas__rotulo">En la tabla</span><span><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span><span class="int"><span class="int__signo">∫</span></span>cos u du</span></p>
+        <p><span class="tele-formulas__rotulo">De regreso</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x) + C</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Es la regla de la cadena de <a href="./derivada.html#reglasFormulas">La
+      derivada</a>, al revés. Se usa cuando adentro de una función hay otra, y afuera está su derivada o sólo falta un
+      número.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Escoge u</span><p>u es lo de adentro: <span class="expresion">u&nbsp;=&nbsp;g(x)</span>. Su diferencial es
+        <span class="expresion">du&nbsp;=&nbsp;g'(x) dx</span>. En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx</span>, <span class="expresion">u&nbsp;=&nbsp;3x</span> y <span class="expresion">du&nbsp;=&nbsp;3 dx</span>.</p></li>
+      <li><span class="worked-steps__label">Todo con u</span><p>La integral se escribe toda con u, también la dx:
+        <span class="expresion">dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">du</span><span class="fr__d">3</span></span></span>. Queda <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span><span class="int"><span class="int__signo">∫</span></span>cos u du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen u</span>, que ya está en la tabla.</p></li>
+      <li><span class="worked-steps__label">Regresa a x</span><p>La respuesta va con x:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x) + C</span>. Compruébala con la cadena:
+        <span class="expresion">[<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x)]'&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> cos(3x) · 3&nbsp;=&nbsp;cos(3x)</span>.</p></li>
+      <li><span class="worked-steps__label">La derivada de adentro, afuera</span><p>En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x(x<sup>2</sup> + 1)<sup>3</sup> dx</span>,
+        <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup> + 1</span> y <span class="expresion">du&nbsp;=&nbsp;2x dx</span>: el 2x de afuera es justo du. Queda <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">u<sup>4</sup></span><span class="fr__d">4</span></span></span>, y de
+        regreso, <span class="expresion"><span class="fr"><span class="fr__n">(x<sup>2</sup> + 1)<sup>4</sup></span><span class="fr__d">4</span></span> + C</span>. En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">2x</span><span class="fr__d">x<sup>2</sup> + 1</span></span> dx</span>, lo de arriba es du:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">du</span><span class="fr__d">u</span></span>&nbsp;=&nbsp;ln|u|</span>. Como <span class="expresion">x<sup>2</sup> + 1</span> siempre es positivo, no hacen falta las barras:
+        <span class="expresion">ln(x<sup>2</sup> + 1) + C</span>.</p></li>
+      <li><span class="worked-steps__label">Un número sí, una x no</span><p>Si falta un número, se ajusta:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>e<sup>5x</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">5</span></span>e<sup>5x</sup> + C</span>, porque <span class="expresion">du&nbsp;=&nbsp;5 dx</span>. Si falta una x, no: en
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>e<sup>x<sup>2</sup></sup> dx</span>, con <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup></span>, <span class="expresion">du&nbsp;=&nbsp;2x dx</span>, y afuera no hay x que lo complete. Esa integral no
+        sale con ninguno de los métodos de esta lección.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si afuera está la derivada de u, es du.</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span>u&nbsp;=&nbsp;x<sup>2</sup> + 1,&ensp;du&nbsp;=&nbsp;2x dx</span></p>
+          <p><span><span class="int"><span class="int__signo">∫</span></span>2x(x<sup>2</sup> + 1)<sup>3</sup> dx&nbsp;=&nbsp;<span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> du</span></p>
+          <p><span>= <span class="fr"><span class="fr__n">(x<sup>2</sup> + 1)<sup>4</sup></span><span class="fr__d">4</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Arriba está la derivada de abajo: sale un logaritmo.</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">2x</span><span class="fr__d">x<sup>2</sup> + 1</span></span> dx&nbsp;=&nbsp;<span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">du</span><span class="fr__d">u</span></span></span></p>
+          <p><span>= ln(x<sup>2</sup> + 1) + C</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Sin barras: x<sup>2</sup> + 1 siempre es positivo.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un número se ajusta; una x, no.</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Sale</span><span><span class="int"><span class="int__signo">∫</span></span>e<sup>5x</sup> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">5</span></span>e<sup>5x</sup> + C</span></p>
+          <p><span class="tele-formulas__rotulo">No sale</span><span><span class="int"><span class="int__signo">∫</span></span>e<sup>x<sup>2</sup></sup> dx</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con u&nbsp;=&nbsp;x<sup>2</sup>, afuera falta la x.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPartes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPartes">
+        <span class="lesson-section__kicker">Reglas</span> Por partes
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La regla del producto, al revés:</p>
+      <div class="tele-formulas mi-formulas-una">
+        <p><span><span class="int"><span class="int__signo">∫</span></span>u dv&nbsp;=&nbsp;uv − <span class="int"><span class="int__signo">∫</span></span>v du</span></p>
+      </div>
+      <p class="tele-idea__apoyo">u se simplifica al derivar; dv se sabe integrar.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para un producto de dos funciones distintas, como <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span>. Sale
+      de la regla del producto de <a href="./derivada.html#reglasFormulas">La derivada</a>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">De dónde sale</span><p>La regla del producto dice <span class="expresion">(uv)'&nbsp;=&nbsp;u'v + uv'</span>. Al
+        integrar los dos lados y despejar, queda <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>u dv&nbsp;=&nbsp;uv − <span class="int"><span class="int__signo">∫</span></span>v du</span>. La idea: cambiar una integral por
+        otra más fácil.</p></li>
+      <li><span class="worked-steps__label">Escoge u y dv</span><p>u es la que se simplifica al derivar, y dv, la que
+        sabes integrar. Para escoger u, el orden de los libros: primero un logaritmo, luego una potencia de x, después
+        una trigonométrica y al final una exponencial.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span>, <span class="expresion">u&nbsp;=&nbsp;x</span> y <span class="expresion">dv&nbsp;=&nbsp;e<sup>x</sup> dx</span>,
+        así que <span class="expresion">du&nbsp;=&nbsp;dx</span> y <span class="expresion">v&nbsp;=&nbsp;e<sup>x</sup></span>. Queda <span class="expresion">xe<sup>x</sup> − <span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx&nbsp;=&nbsp;xe<sup>x</sup> − e<sup>x</sup> + C</span>. Igual,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x cos x dx&nbsp;=&nbsp;x sen x − <span class="int"><span class="int__signo">∫</span></span>sen x dx</span>, que da <span class="expresion">x sen x + cos x + C</span>. Compruébala con la regla del producto:
+        <span class="expresion">(x sen x + cos x)'&nbsp;=&nbsp;sen x + x cos x − sen x&nbsp;=&nbsp;x cos x</span>.</p></li>
+      <li><span class="worked-steps__label">El logaritmo solo</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>ln x dx</span> también va por partes, con
+        <span class="expresion">u&nbsp;=&nbsp;ln x</span> y <span class="expresion">dv&nbsp;=&nbsp;dx</span>: <span class="expresion">du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span></span> y <span class="expresion">v&nbsp;=&nbsp;x</span>. Queda
+        <span class="expresion">x ln x − <span class="int"><span class="int__signo">∫</span></span>x · <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> dx&nbsp;=&nbsp;x ln x − x + C</span>.</p></li>
+      <li><span class="worked-steps__label">Dos veces seguidas</span><p>En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup>e<sup>x</sup> dx</span>, con <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup></span>,
+        queda <span class="expresion">x<sup>2</sup>e<sup>x</sup> − <span class="int"><span class="int__signo">∫</span></span>2xe<sup>x</sup> dx</span>, y esa otra va por partes:
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2xe<sup>x</sup> dx&nbsp;=&nbsp;2xe<sup>x</sup> − 2e<sup>x</sup></span>. Todo junto:
+        <span class="expresion">x<sup>2</sup>e<sup>x</sup> − 2xe<sup>x</sup> + 2e<sup>x</sup> + C&nbsp;=&nbsp;(x<sup>2</sup> − 2x + 2)e<sup>x</sup> + C</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para escoger u, el orden de los libros:</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Primero</span><span>ln x</span></p>
+          <p><span class="tele-formulas__rotulo">Luego</span><span>x<sup>n</sup></span></p>
+          <p><span class="tele-formulas__rotulo">Después</span><span>sen x, cos x</span></p>
+          <p><span class="tele-formulas__rotulo">Al final</span><span>e<sup>x</sup></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con u&nbsp;=&nbsp;x, dv&nbsp;=&nbsp;e<sup>x</sup> dx:</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Derivas e integras</span><span>du&nbsp;=&nbsp;dx,&ensp;v&nbsp;=&nbsp;e<sup>x</sup></span></p>
+          <p><span class="tele-formulas__rotulo">Queda</span><span><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx&nbsp;=&nbsp;xe<sup>x</sup> − <span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx</span></p>
+          <p><span class="tele-formulas__rotulo">Respuesta</span><span>xe<sup>x</sup> − e<sup>x</sup> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El logaritmo solo, con u&nbsp;=&nbsp;ln x y dv&nbsp;=&nbsp;dx:</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Derivas e integras</span><span>du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>,&ensp;v&nbsp;=&nbsp;x</span></p>
+          <p><span class="tele-formulas__rotulo">Respuesta</span><span><span class="int"><span class="int__signo">∫</span></span>ln x dx&nbsp;=&nbsp;x ln x − x + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos vueltas:</p>
+        <div class="tele-formulas mi-formulas-par">
+          <p><span class="tele-formulas__rotulo">Primera</span><span><span class="int"><span class="int__signo">∫</span></span>x<sup>2</sup>e<sup>x</sup> dx&nbsp;=&nbsp;x<sup>2</sup>e<sup>x</sup> − <span class="int"><span class="int__signo">∫</span></span>2xe<sup>x</sup> dx</span></p>
+          <p><span class="tele-formulas__rotulo">Segunda</span><span><span class="int"><span class="int__signo">∫</span></span>2xe<sup>x</sup> dx&nbsp;=&nbsp;2xe<sup>x</sup> − 2e<sup>x</sup></span></p>
+          <p><span class="tele-formulas__rotulo">Respuesta</span><span>(x<sup>2</sup> − 2x + 2)e<sup>x</sup> + C</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaMi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaMi">
+        <span class="lesson-section__kicker">Compara</span> Derivar e integrar, ida y vuelta
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Cada método deshace una regla de derivar. A la izquierda, la cadena y el
+      cambio de variable; a la derecha, el producto y por partes. En cada columna, la ida y la vuelta.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Cada método de integración con la regla de derivar que deshace" tabindex="0">
+      <table class="reference-table mi-tabla">
+        <caption class="visually-hidden">La cadena y el cambio de variable: la derivada de sen(x²) es 2x cos(x²), y la
+          integral de 2x cos(x²) es sen(x²) + C. El producto y por partes: la derivada de x sen x es sen x + x cos x, y la
+          integral de x cos x es x sen x + cos x + C</caption>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">La cadena y el cambio de variable</th><th scope="col">El producto y por partes</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Derivas</th><td><span class="expresion">[sen(x<sup>2</sup>)]'</span> <span class="expresion">= 2x cos(x<sup>2</sup>)</span></td><td><span class="expresion">(x sen x)'</span> <span class="expresion">= sen x + x cos x</span></td></tr>
+          <tr><th scope="row">Integras</th><td><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x cos(x<sup>2</sup>) dx</span> <span class="expresion">= sen(x<sup>2</sup>) + C</span></td><td><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x cos x dx</span> <span class="expresion">= x sen x + cos x + C</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>La derivada de <span class="expresion">sen(x<sup>2</sup>)</span> lleva el 2x de lo de adentro, por la
+      cadena; por eso <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>2x cos(x<sup>2</sup>) dx</span> regresa a <span class="expresion">sen(x<sup>2</sup>) + C</span>, con <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup></span>. Y de
+      <span class="expresion">(x sen x)'&nbsp;=&nbsp;sen x + x cos x</span>, despejando, <span class="expresion">x cos x&nbsp;=&nbsp;(x sen x)' − sen x</span>; al integrar,
+      <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x cos x dx&nbsp;=&nbsp;x sen x + cos x + C</span>. Eso hace por partes, con <span class="expresion">u&nbsp;=&nbsp;x</span> y <span class="expresion">dv&nbsp;=&nbsp;cos x dx</span>.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Cada método deshace una regla de derivar.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoMi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoMi">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">1/x es el caso n&nbsp;=&nbsp;−1: su integral es un logaritmo.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>0</sup></span><span class="fr__d">0</span></span></span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln|x| + C</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">No es x<sup>0</sup> entre 0</span><p>La regla de la potencia sube el exponente
+        y divide entre el nuevo: con <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;x<sup>−1</sup></span> daría <span class="expresion"><span class="fr"><span class="fr__n">x<sup>0</sup></span><span class="fr__d">0</span></span></span>, que no existe. El caso <span class="expresion">n&nbsp;=&nbsp;−1</span> va
+        aparte: <span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;ln|x| + C</span>.</p></li>
+      <li><span class="worked-steps__label">El menos del seno</span><p>Como <span class="expresion">(cos x)'&nbsp;=&nbsp;−sen x</span>,
+        <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>sen x dx&nbsp;=&nbsp;−cos x + C</span>. Sin el menos no regresa: la derivada de cos x es −sen x, no sen x.</p></li>
+      <li><span class="worked-steps__label">El número de adentro divide</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x) + C</span>,
+        no <span class="expresion">3 sen(3x)</span>. Compruébalo: <span class="expresion">[3 sen(3x)]'&nbsp;=&nbsp;9 cos(3x)</span>, y <span class="expresion">[<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x)]'&nbsp;=&nbsp;cos(3x)</span>.</p></li>
+      <li><span class="worked-steps__label">La dx también cambia</span><p>Con <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup> + 1</span>, la integral queda toda
+        con u: <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> du</span>, porque <span class="expresion">du&nbsp;=&nbsp;2x dx</span>. <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> dx</span> mezcla u con dx y no se puede integrar
+        así.</p></li>
+      <li><span class="worked-steps__label">Regresa a x y no olvides la C</span><p>La respuesta va con la letra de la
+        pregunta: <span class="expresion"><span class="fr"><span class="fr__n">(x<sup>2</sup> + 1)<sup>4</sup></span><span class="fr__d">4</span></span> + C</span>, no <span class="mi-junto"><span class="fr"><span class="fr__n">u<sup>4</sup></span><span class="fr__d">4</span></span>.</span> Y toda integral
+        indefinida lleva + C.</p></li>
+      <li><span class="worked-steps__label">El menos de por partes</span><p>Es <span class="expresion">uv − <span class="int"><span class="int__signo">∫</span></span>v du</span>, con menos: sale de
+        despejar la regla del producto. <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx&nbsp;=&nbsp;xe<sup>x</sup> − e<sup>x</sup> + C</span>. Con más daría
+        <span class="expresion">xe<sup>x</sup> + e<sup>x</sup></span>, cuya derivada es <span class="expresion">xe<sup>x</sup> + 2e<sup>x</sup></span>, no xe<sup>x</sup>.</p></li>
+      <li><span class="worked-steps__label">Escoge bien u</span><p>En <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span>, si escoges <span class="expresion">u&nbsp;=&nbsp;e<sup>x</sup></span> y
+        <span class="expresion">dv&nbsp;=&nbsp;x dx</span>, queda <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span>e<sup>x</sup> − <span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span>e<sup>x</sup> dx</span>: la potencia subió y la integral
+        es más difícil. Con <span class="expresion">u&nbsp;=&nbsp;x</span>, la potencia baja y desaparece.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La integral del seno lleva menos:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>sen x dx&nbsp;=&nbsp;cos x + C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>sen x dx&nbsp;=&nbsp;−cos x + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con 3x adentro, se divide entre 3:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx&nbsp;=&nbsp;3 sen(3x) + C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>cos(3x) dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> sen(3x) + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La dx cambia:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span>u&nbsp;=&nbsp;x<sup>2</sup> + 1,&ensp;du&nbsp;=&nbsp;2x dx</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>2x(x<sup>2</sup> + 1)<sup>3</sup> dx&nbsp;=&nbsp;<span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> dx</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>2x(x<sup>2</sup> + 1)<sup>3</sup> dx&nbsp;=&nbsp;<span class="int"><span class="int__signo">∫</span></span>u<sup>3</sup> du</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al final, regresa a x y escribe la C:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">u<sup>4</sup></span><span class="fr__d">4</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">(x<sup>2</sup> + 1)<sup>4</sup></span><span class="fr__d">4</span></span> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Por partes lleva un menos:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx&nbsp;=&nbsp;xe<sup>x</sup> + e<sup>x</sup> + C</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx&nbsp;=&nbsp;xe<sup>x</sup> − e<sup>x</sup> + C</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si escoges mal u, se complica:</p>
+        <div class="tele-formulas mi-formulas-una">
+          <p><span><span class="int"><span class="int__signo">∫</span></span>xe<sup>x</sup> dx</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">u&nbsp;=&nbsp;e<sup>x</sup>:&ensp;queda <span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span>e<sup>x</sup> dx</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">u&nbsp;=&nbsp;x:&ensp;queda <span class="int"><span class="int__signo">∫</span></span>e<sup>x</sup> dx</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosMi" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosMi">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: escoge el método, integra y comprueba derivando.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Integra <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x sen(x<sup>2</sup>) dx</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> cos(x<sup>2</sup>) + C</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Escoge u</span><p>Lo de adentro del seno: <span class="expresion">u&nbsp;=&nbsp;x<sup>2</sup></span>, así que
+            <span class="expresion">du&nbsp;=&nbsp;2x dx</span>.</p></li>
+          <li><span class="worked-steps__label">Ajusta el número</span><p>Afuera sólo hay x dx, sin el 2:
+            <span class="expresion">x dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">du</span><span class="fr__d">2</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Integra con u</span><p>
+            <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>sen(x<sup>2</sup>) x dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span><span class="int"><span class="int__signo">∫</span></span>sen u du&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> cos u</span>.</p></li>
+          <li><span class="worked-steps__label">Regresa a x</span><p><strong><span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> cos(x<sup>2</sup>) + C</span></strong>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con la cadena:
+            <span class="expresion">[−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> cos(x<sup>2</sup>)]'&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> · (−sen(x<sup>2</sup>)) · 2x&nbsp;=&nbsp;x sen(x<sup>2</sup>)</span>. Es lo de adentro de la
+            integral.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Integra <span class="expresion"><span class="int"><span class="int__signo">∫</span></span>x ln x dx</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> ln x − <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">4</span></span> + C</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Escoge u</span><p>Hay un logaritmo y una potencia de x. Por el orden, el
+            logaritmo va primero: <span class="expresion">u&nbsp;=&nbsp;ln x</span> y <span class="expresion">dv&nbsp;=&nbsp;x dx</span>.</p></li>
+          <li><span class="worked-steps__label">Deriva e integra</span><p><span class="expresion">du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">dx</span><span class="fr__d">x</span></span></span> y
+            <span class="mi-junto"><span class="expresion">v&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span></span>.</span></p></li>
+          <li><span class="worked-steps__label">La fórmula</span><p>
+            <span class="expresion">uv − <span class="int"><span class="int__signo">∫</span></span>v du&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> ln x − <span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> · <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> dx</span>. Como
+            <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> · <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x</span><span class="fr__d">2</span></span></span>, queda <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> ln x − <span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">x</span><span class="fr__d">2</span></span> dx</span>.</p></li>
+          <li><span class="worked-steps__label">Termina</span><p><span class="expresion"><span class="int"><span class="int__signo">∫</span></span><span class="fr"><span class="fr__n">x</span><span class="fr__d">2</span></span> dx&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">4</span></span></span>. Queda
+            <strong><span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> ln x − <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">4</span></span> + C</span></strong>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con la regla del producto:
+            <span class="expresion">(<span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> ln x − <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">4</span></span>)'&nbsp;=&nbsp;x ln x + <span class="fr"><span class="fr__n">x<sup>2</sup></span><span class="fr__d">2</span></span> · <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> − <span class="fr"><span class="fr__n">x</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;x ln x</span>.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mi-ideas", "mi-tabla", "mi-cambio", "mi-tabla"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>metodos-<wbr>integracion.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h6m1 0h1m5 0h1m1 0h1m4 0h7M4 5.5h1m5 0h1m1 0h1m1 0h2m6 0h1m2 0h5m2 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m5 0h2m1 0h2m1 0h2m3 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m1 0h1m6 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m3 0h3m2 0h4m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m3 0h2m8 0h2m3 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m2 0h2m3 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h1m1 0h2M4 13.5h2m1 0h1m1 0h1m4 0h1m4 0h1m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2M8 14.5h3m2 0h1m4 0h1m1 0h1m1 0h8m2 0h1m2 0h4M5 15.5h3m3 0h1m2 0h2m2 0h1m1 0h1m1 0h1m1 0h1m4 0h3m1 0h2m1 0h3M4 16.5h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h4m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h1m1 0h1m1 0h2m2 0h5m1 0h6m1 0h2m1 0h10m1 0h2M4 18.5h2m3 0h2m2 0h1m1 0h3m5 0h3m3 0h1m2 0h3m1 0h1m1 0h1M4 19.5h1m2 0h2m2 0h5m1 0h2m1 0h1m4 0h3m2 0h1m1 0h5M4 20.5h3m2 0h3m1 0h2m1 0h4m1 0h1m2 0h3m2 0h1m7 0h2M4 21.5h3m1 0h1m2 0h1m3 0h1m2 0h1m3 0h2m2 0h3m2 0h1m2 0h2m1 0h4M4 22.5h1m3 0h3m1 0h1m1 0h1m1 0h1m8 0h2m1 0h1m2 0h1m3 0h1m1 0h1m1 0h2M4 23.5h2m3 0h1m2 0h2m1 0h2m1 0h6m8 0h1m3 0h2m1 0h1M4 24.5h1m2 0h2m1 0h1m3 0h3m2 0h5m1 0h1m4 0h1m2 0h1m1 0h2m3 0h1M4 25.5h2m2 0h1m2 0h2m4 0h2m2 0h1m1 0h2m2 0h4m1 0h1m4 0h1M8 26.5h3m1 0h5m1 0h1m3 0h1m2 0h3m1 0h1m5 0h1M4 27.5h1m3 0h2m3 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h2m1 0h1m3 0h1m2 0h3M5 28.5h1m1 0h1m2 0h4m4 0h3m2 0h1m5 0h3m1 0h2m1 0h1m1 0h3M7 29.5h1m3 0h1m2 0h1m3 0h1m2 0h1m1 0h1m4 0h1m2 0h2m1 0h3m2 0h2M5 30.5h3m1 0h2m1 0h1m2 0h1m2 0h1m3 0h2m4 0h3m2 0h2m2 0h3M4 31.5h1m2 0h2m2 0h3m1 0h2m2 0h1m2 0h1m1 0h4m4 0h1m1 0h2M7 32.5h1m1 0h3m2 0h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m1 0h10M12 33.5h2m2 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h1m3 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m2 0h2m1 0h1m1 0h5m2 0h2m1 0h3m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h5m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h1m2 0h2m1 0h2m1 0h2m1 0h2m1 0h1m1 0h1M4 39.5h1m5 0h1m4 0h1m3 0h1m3 0h1m2 0h1m1 0h2m3 0h1m1 0h4M4 40.5h7m1 0h1m1 0h3m3 0h2m4 0h1m2 0h2m3 0h1m1 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMi">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMi">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:metodos-integracion" data-modos='[
+      {"id":"tabla","nombre":"La tabla","generadores":["mi-tabla"]},
+      {"id":"cambio","nombre":"Cambio de variable","generadores":["mi-cambio"]},
+      {"id":"partes","nombre":"Por partes","generadores":["mi-partes"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mi-ideas","mi-tabla","mi-cambio","mi-partes"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-metodos-integracion.pdf?v=20261217" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../fisica/leyes-termodinamica.html">En física: las leyes de la termodinámica →</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* Las leyes de la termodinámica · estilos propios de la lección: las dos escenas (el calor que se reparte, con un
+   cilindro, un émbolo con pesa, una parrilla, la gráfica de P contra V y tres barras; y la máquina térmica, con sus
+   flechas), la figura de la ley cero, la del puente con la mate, las tablas de Compara y su letra en la tele. El molde
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos.
+   Un solo acento: lo que es calor o temperatura. Las partículas, la columna y el bulbo del termómetro, la resistencia
+   prendida de la parrilla, la barra y las flechas del calor, la recta y el punto de la gráfica, y la fuente caliente,
+   con un tinte. La energía interna, un tinte del acento. El trabajo es neutro: su barra, su rectángulo y su flecha van
+   del color del metal, como el émbolo y la pesa. La fuente fría, un tinte neutro. Las lecturas van del color del texto,
+   y los nombres, un tono más claro. */
+
+.escena-lt {
+  --lt-metal: color-mix(in srgb, var(--color-text-secondary) 45%, var(--color-bg-page));
+  --lt-trabajo: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ---------- El cilindro, el émbolo, la pesa, el termómetro y la parrilla ---------- */
+.lt-pared {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 5;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+
+.lt-marca {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-linecap: butt;
+}
+
+.lt-embolo-placa,
+.lt-pesa {
+  fill: var(--lt-metal);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1;
+}
+
+.lt-termo-tubo {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+}
+
+.lt-termo-bulbo {
+  fill: var(--color-accent);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+}
+
+.lt-parrilla {
+  fill: var(--lt-metal);
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+.lt-resistencia,
+.lt-resistencia-prendida {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.lt-resistencia { stroke: var(--color-text-secondary); }
+.lt-resistencia-prendida { stroke: var(--color-accent); stroke-width: 2.6; }
+
+/* Las partículas y la columna del termómetro: el acento. */
+.lt-termo-columna,
+.lt-particula {
+  fill: var(--color-accent);
+  stroke: none;
+}
+
+/* ---------- La gráfica de P contra V y las barras ---------- */
+.lt-eje {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+.lt-area {
+  fill: var(--lt-trabajo);
+  stroke: none;
+}
+
+.lt-recta {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.lt-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
+
+.lt-barra-q { fill: var(--color-accent); stroke: none; }
+.lt-barra-du { fill: color-mix(in srgb, var(--color-accent) 40%, var(--color-bg-page)); stroke: none; }
+.lt-barra-w { fill: var(--lt-metal); stroke: none; }
+
+.lt-guia {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+/* ---------- La máquina ---------- */
+.lt-fuente-caliente {
+  fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg-page));
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.lt-fuente-fria {
+  fill: color-mix(in srgb, var(--color-text-secondary) 10%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+}
+
+/* La máquina va encima de las flechas que salen de ella: su relleno es opaco. */
+.lt-maquina {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+}
+
+.lt-flecha-calor { fill: var(--color-accent); stroke: none; }
+.lt-flecha-trabajo { fill: var(--lt-metal); stroke: var(--color-text-secondary); stroke-width: 1; }
+
+/* ---------- Los letreros ---------- */
+.lt-lectura,
+.lt-nombre,
+.lt-eje-texto,
+.lt-eje-nombre,
+.lt-area-nombre {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.lt-lectura,
+.lt-eje-nombre,
+.lt-area-nombre {
+  fill: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.lt-nombre,
+.lt-eje-texto { fill: var(--color-text-secondary); }
+
+.lt-sub { font-size: .75em; }
+
+/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+@media (max-width: 36rem) {
+  .lt-lectura,
+  .lt-nombre,
+  .lt-eje-texto,
+  .lt-eje-nombre,
+  .lt-area-nombre { font-size: 13px; }
+}
+
+/* Con movimiento reducido, el cuadro quieto sin transiciones. */
+.escena-lt[data-quieta] * { transition: none !important; }
+
+/* ---------- La ley cero: A, B y C, como en la hoja ---------- */
+.lt-cero,
+.lt-puente {
+  display: block;
+  width: 100%;
+  max-width: 24rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+.lt-cero-figura,
+.lt-puente-figura { margin-block: var(--space-6); }
+
+.lt-cero__caja {
+  fill: color-mix(in srgb, var(--color-text-secondary) 8%, var(--color-bg-page));
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+.lt-cero__flecha {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lt-cero__letra {
+  fill: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: 22px;
+  font-style: italic;
+  stroke: none;
+}
+
+.lt-cero__texto {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+/* ---------- El puente: el área bajo la curva P–V ---------- */
+.lt-puente__eje {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+}
+
+.lt-puente__area {
+  fill: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
+  stroke: none;
+}
+
+.lt-puente__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lt-puente__punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
+
+.lt-puente__texto,
+.lt-puente__rotulo {
+  font-family: var(--font-family-body);
+  font-size: 12px;
+  stroke: none;
+}
+
+.lt-puente__texto { fill: var(--color-text-secondary); }
+.lt-puente__rotulo { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
+   llevaría solo (leccion.css lo hace igual con los suyos). */
+.lt-paso { margin-top: var(--space-5); }
+.lt-bloque { margin-top: var(--space-7); }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como en Las fracciones algebraicas: aquí hay un número corto arriba y
+   uno largo abajo (500 entre 2,000). Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- Los mL a L, los L a m³ y los kPa a Pa, con un paréntesis, como en Los gases ideales ----------
+   La unidad que se cancela lleva su raya en el acento; el paréntesis es tan alto como su fracción. Sólo salen en los
+   pasos de la práctica, que escribe ejercicios-leyes-termodinamica.js. */
+.conv-u {
+  position: relative;
+  display: inline-block;
+}
+
+.conv-u--tachada { --tacha: 1; }
+
+.conv-u::after {
+  content: '';
+  position: absolute;
+  top: 55%;
+  right: -.1em;
+  left: -.1em;
+  border-top: .09em solid var(--color-accent);
+  transform: rotate(-24deg) scaleX(var(--tacha, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.conv-pot {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.conv-par {
+  font-size: 1.9em;
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  transform: translateY(-.05em);
+}
+
+.conv-exp {
+  align-self: flex-start;
+  margin-left: .05em;
+  font-size: .6em;
+  line-height: 1;
+}
+
+/* ---------- Las tablas de Compara ---------- */
+/* Los procesos: cinco columnas cortas, caben en un celular sin desplazarse. Las letras de W, ΔU y Q no van en
+   mayúsculas ni en la letra de los rótulos (reference-table__symbol les quita las mayúsculas). */
+.reference-table.lt-tabla { min-width: 0; }
+.lt-tabla th[scope="row"] { color: var(--color-text-primary); }
+.lt-tabla th.reference-table__symbol {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+}
+
+.lt-tabla td { white-space: nowrap; }
+.lt-tabla--leyes td { white-space: normal; }
+
+/* En un celular, menos aire a los lados de cada celda, y «la temperatura fija» puede bajar a otro renglón (las
+   fórmulas no): así cabe sin deslizarse. */
+@media (max-width: 36rem) {
+  .lt-tabla th,
+  .lt-tabla td { padding-inline: var(--space-2); }
+  .lt-tabla td:nth-child(2) { white-space: normal; }
+}
+
+/* ---------- La tele ---------- */
+/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
+   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
+html[data-proyeccion] .es-proyectada .escena-lt {
+  width: 100%;
+  height: auto;
+}
+
+/* La ley cero y el puente van en una columna «compacta», que mide lo que su figura: se le da su alto y el ancho sale
+   del viewBox, como la gráfica del puente de Los gases ideales. */
+html[data-proyeccion] .es-proyectada .lt-cero,
+html[data-proyeccion] .es-proyectada .lt-puente {
+  width: auto;
+  max-width: none;
+  height: calc(var(--u) * 26);
+}
+
+/* La ley cero es ancha y baja (360 × 150): a 26 u de alto dejaría la frase en una columna angosta, de dos palabras
+   por renglón. A 19 u, la frase y la figura se reparten la pantalla. */
+html[data-proyeccion] .es-proyectada .lt-cero { height: calc(var(--u) * 19); }
+
+html[data-proyeccion] .es-proyectada .lt-cero-figura,
+html[data-proyeccion] .es-proyectada .lt-puente-figura { margin: 0; }
+
+/* En la tele, los letreros de las escenas y de las figuras, la frase que las acompaña, las tablas, los planteos de los
+   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus
+   textos: sólo cambia la letra. Las letras A, B y C de la ley cero se quedan en cursiva, como en la hoja. */
+html[data-proyeccion] .es-proyectada .lt-lectura,
+html[data-proyeccion] .es-proyectada .lt-nombre,
+html[data-proyeccion] .es-proyectada .lt-eje-texto,
+html[data-proyeccion] .es-proyectada .lt-eje-nombre,
+html[data-proyeccion] .es-proyectada .lt-area-nombre,
+html[data-proyeccion] .es-proyectada .lt-cero__texto,
+html[data-proyeccion] .es-proyectada .lt-puente__texto,
+html[data-proyeccion] .es-proyectada .lt-puente__rotulo,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .lt-tabla,
+html[data-proyeccion] .es-proyectada .lt-tabla th.reference-table__symbol,
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+
+/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas se
+   quedan del tamaño de los demás rótulos; los de W, ΔU y Q, del tamaño de las celdas. */
+html[data-proyeccion] .es-proyectada .lt-tabla thead th { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .lt-tabla thead th.reference-table__symbol,
+html[data-proyeccion] .es-proyectada .lt-tabla td { font-size: calc(var(--u) * 2.4); }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Los procesos (rótulo · qué se queda fijo →
+   lo que pasa), en cuatro. Las de las unidades, sin rótulo, en una. */
+html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.lt-formulas-una { grid-template-columns: auto; }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 500/2,000, no apilada a media frase. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
+html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
+
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
+   salen por la derecha. */
+@media (max-aspect-ratio: 3/2) {
+  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
+  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+}
