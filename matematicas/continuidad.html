@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La continuidad · Matemáticas · Tercial</title>
+<meta name="description" content="La continuidad de una función: las tres condiciones, el hoyo, el salto y la asíntota, dónde es continua cada función y la continuidad en un intervalo, con funciones por partes y la k que cierra un salto. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-continuidad">
+<meta name="tercial:resource-title" content="La continuidad">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="continuidad">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./continuidad.css?v=20261221">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-continuidad.js?v=20261221"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-continuidad.js?v=20261221"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 33 · Matemáticas</p>
+    <h1 class="hero__title">La <em>continuidad</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Una función es continua si su gráfica se dibuja sin levantar el
+      lápiz. Aquí ves qué es una función continua, las tres condiciones que lo dicen con límites, el hoyo, el salto y la
+      asíntota, dónde es continua cada función y la continuidad en un intervalo.</span><span data-solo-proyeccion>Las
+      tres condiciones; el hoyo, el salto y la asíntota; y la continuidad en un intervalo.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 33</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/algebra-funciones.html">También esta semana: el álgebra de funciones</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCnt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCnt">
+        <span class="lesson-section__kicker">Idea central</span> Sin levantar el lápiz
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Es continua en x&nbsp;=&nbsp;a si su gráfica pasa por ahí sin levantar el lápiz.</p>
+      <div class="tele-formulas cnt-formulas-una">
+        <p><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x)&nbsp;=&nbsp;f(a)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El límite y el valor existen, y son el mismo.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">De un solo <em>trazo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Una función es <strong>continua</strong> en x&nbsp;=&nbsp;a cuando su gráfica pasa por ese punto sin hoyos ni saltos:
+          se dibuja sin levantar el lápiz. Con el límite, que ya viste en <a href="./limites.html">Los límites</a>, se dice
+          en una línea: <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x)&nbsp;=&nbsp;f(a)</span>. El límite existe, f(a) existe, y valen lo
+          mismo.</p>
+        <p>Por ejemplo, f(x)&nbsp;=&nbsp;x<sup>2</sup> + 1 en x&nbsp;=&nbsp;2. Al sustituir, <span class="expresion">f(2)&nbsp;=&nbsp;2<sup>2</sup> + 1&nbsp;=&nbsp;5</span>. Cerca de
+          2, los valores se acercan a 5 por los dos lados: <span class="expresion">f(1.9)&nbsp;=&nbsp;4.61</span> y
+          <span class="expresion">f(1.99)&nbsp;=&nbsp;4.9601</span>; <span class="expresion">f(2.1)&nbsp;=&nbsp;5.41</span> y
+          <span class="expresion">f(2.01)&nbsp;=&nbsp;5.0401</span>. El límite es 5, lo mismo que f(2): es continua en x&nbsp;=&nbsp;2.</p>
+        <p>Si una función es continua en cada punto de un intervalo, es continua en el intervalo. Hay una definición más
+          formal, con ε y δ, que dice lo mismo con distancias; aquí basta la de los límites.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena cnt-observa" aria-labelledby="observaCnt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCnt">
+        <span class="lesson-section__kicker">Observa</span> El lápiz que no se levanta y la k que cierra el salto
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Dos escenas. En la primera, cuatro gráficas llegan a x&nbsp;=&nbsp;2 y sólo una
+      se dibuja de un trazo. En la segunda, un número k sube y baja una parábola hasta cerrar un salto.</p>
+    <figure class="leccion-figura cnt-escena-figura">
+      <svg class="escena-mate cnt-escena" data-escena-cnt="lapiz" viewBox="0 0 640 676" role="img" aria-labelledby="cntLapizTitulo">
+        <title id="cntLapizTitulo">Cuatro gráficas con la misma ventana, x y y de −1 a 5, y la misma escala en los dos
+          ejes. f de x igual a 4 − x, continua. x² − 2x entre x − 2, con un hoyo, un círculo vacío, en el punto (2, 2). Una
+          función por partes, x + 1 si x es menor que 2 y x − 2 si x es mayor o igual que 2, con un círculo vacío en
+          (2, 3) y un punto lleno en (2, 0). Y 1 entre x − 2, más 2, con una asíntota punteada en x&nbsp;=&nbsp;2. Un lápiz dibuja
+          cada una, a la par, hasta x&nbsp;=&nbsp;2 y luego hasta el final: sólo el de la primera no se levanta. f(2) vale 2, no
+          existe, vale 0 y no existe.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El lápiz que no se levanta.</strong><span data-solo-lectura> Las cuatro llegan a x&nbsp;=&nbsp;2. La primera,
+        f(x)&nbsp;=&nbsp;4 − x, se dibuja de un solo trazo: es continua. En las otras hay que levantar el lápiz: en un hoyo, en un
+        salto y en una asíntota.</span><span data-solo-proyeccion> Sólo la primera llega de un trazo.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="lapiz">Repetir la animación</button>
+    </div>
+
+    <div class="cnt-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, una función por partes con un número k en la parte de la
+        izquierda, que sube y baja hasta cerrar el salto.</p>
+      <figure class="leccion-figura cnt-escena-figura">
+        <svg class="escena-mate cnt-escena" data-escena-cnt="k" viewBox="0 0 640 306" role="img" aria-labelledby="cntKTitulo">
+          <title id="cntKTitulo">La gráfica de f de x igual a x² + k si x es menor que 1, y 4 − x si x es mayor o igual
+            que 1, con x de −3 a 4 y y de −1 a 6. La parte de la derecha va de un punto lleno en (1, 3) a (4, 0). La de la
+            izquierda es la parábola x² subida k, y llega a x&nbsp;=&nbsp;1 en un círculo vacío. Con k&nbsp;=&nbsp;0 llega a 1 y con k&nbsp;=&nbsp;4
+            llega a 5: hay un salto. Con k&nbsp;=&nbsp;2 llega a 3 y el salto se cierra.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La k que cierra el salto.</strong><span data-solo-lectura> Por la derecha llega a
+          <span class="expresion">4 − 1&nbsp;=&nbsp;3</span>; por la izquierda, a <span class="expresion">1<sup>2</sup> + k&nbsp;=&nbsp;1 + k</span>.
+          Con k&nbsp;=&nbsp;0 hay un salto de 1 a 3, y con k&nbsp;=&nbsp;4, de 5 a 3. Sólo con <span class="expresion">1 + k&nbsp;=&nbsp;3</span>, o sea
+          k&nbsp;=&nbsp;2, las dos partes llegan a 3: se cierra el salto.</span><span data-solo-proyeccion> Sólo con k&nbsp;=&nbsp;2 las dos
+          partes llegan a 3.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="k">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCondiciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCondiciones">
+        <span class="lesson-section__kicker">Reglas</span> Las tres condiciones
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Es continua en x&nbsp;=&nbsp;a si se cumplen las tres:</p>
+      <div class="tele-formulas cnt-formulas-par">
+        <p><span class="tele-formulas__rotulo">1</span><span>f(a) existe</span></p>
+        <p><span class="tele-formulas__rotulo">2</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x) existe</span></p>
+        <p><span class="tele-formulas__rotulo">3</span><span><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x)&nbsp;=&nbsp;f(a)</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si una falla, es discontinua.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La idea central, en tres condiciones que se revisan en orden. Si falla
+      una, la función es <strong>discontinua</strong> en x&nbsp;=&nbsp;a, y la primera que falla dice qué pasa.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Condición 1</span><p><strong>f(a) existe.</strong> Al sustituir x&nbsp;=&nbsp;a sale
+        un número: a está en el dominio, como en <a href="./funciones.html#reglasDominio">Funciones</a>. Si sale una
+        división entre 0, o a no entra en ninguna parte de la función, f(a) no existe.</p></li>
+      <li><span class="worked-steps__label">Condición 2</span><p><strong>El límite existe.</strong> Por la izquierda y
+        por la derecha se llega al mismo número, como en <a href="./limites.html#reglasLados">Los límites</a>:
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>−</sup></span></span> f(x)&nbsp;=&nbsp;<span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a<sup>+</sup></span></span> f(x)</span>. Si los laterales no coinciden, no hay
+        límite.</p></li>
+      <li><span class="worked-steps__label">Condición 3</span><p><strong>Valen lo mismo:</strong>
+        <span class="expresion"><span class="lim"><span class="lim__op">lím</span><span class="lim__x">x → a</span></span> f(x)&nbsp;=&nbsp;f(a)</span>. Pueden existir los dos y no ser iguales, si a f(a) le
+        dieron otro valor. Sin f(a), la 3 ni se revisa: falla antes la 1.</p></li>
+      <li><span class="worked-steps__label">Por partes</span><p>Dentro de cada parte manda su fórmula, y un polinomio es
+        continuo. Sólo hay que revisar donde cambia la fórmula: f(a) con la parte donde entra x&nbsp;=&nbsp;a, y cada lateral con
+        la fórmula de su lado. Si una parte lleva un número k, igualar los laterales da una ecuación de primer grado,
+        como la de la escena.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Donde cambia la fórmula:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span>f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">2x − 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;3</span><span class="cnt-partes__f">x + 2</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;3</span></span></span></span></p>
+        </div>
+        <div class="tele-formulas cnt-formulas-par cnt-formulas-lista">
+          <p><span class="tele-formulas__rotulo">Izquierda</span><span>2 · 3 − 1&nbsp;=&nbsp;5</span></p>
+          <p><span class="tele-formulas__rotulo">Derecha</span><span>3 + 2&nbsp;=&nbsp;5</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Las dos dan 5&nbsp;=&nbsp;f(3): continua.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTipos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTipos">
+        <span class="lesson-section__kicker">Reglas</span> El hoyo, el salto y la asíntota
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <div class="tele-formulas cnt-formulas-par cnt-formulas-lista cnt-formulas-grande">
+        <p><span class="tele-formulas__rotulo">Hoyo</span><span><span class="fr"><span class="fr__n">x<sup>2</sup> − 4x</span><span class="fr__d">x − 4</span></span> en x&nbsp;=&nbsp;4</span></p>
+        <p><span class="tele-formulas__rotulo">Salto</span><span><span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x − 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;3</span><span class="cnt-partes__f">4</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;3</span></span></span> en x&nbsp;=&nbsp;3</span></p>
+        <p><span class="tele-formulas__rotulo">Asíntota</span><span><span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span> en x&nbsp;=&nbsp;0</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cuando una función no es continua en un punto, su gráfica se rompe de
+      una de tres maneras, y cada una dice qué condición falla.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Un hoyo</span><p>El límite existe, pero f(a) no existe o vale otra cosa:
+        falla la 1 o la 3. En <span class="expresion">f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> − 4x</span><span class="fr__d">x − 4</span></span></span>, en x&nbsp;=&nbsp;4 sale 0/0. Al
+        factorizar, <span class="expresion">x<sup>2</sup> − 4x&nbsp;=&nbsp;x(x − 4)</span>: se cancela x − 4, queda x, y el límite es 4. Un
+        hoyo se <strong>tapa</strong>: se define f(4)&nbsp;=&nbsp;4, y las tres condiciones se cumplen.</p></li>
+      <li><span class="worked-steps__label">Un salto</span><p>Los dos laterales existen, pero son distintos: falla la
+        2. Pasa en las funciones por partes, donde cambia la fórmula, como en
+        <span class="cnt-display">f(x)&nbsp;=&nbsp;<span class="cnt-junto"><span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x − 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;3</span><span class="cnt-partes__f">4</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;3</span></span></span>.</span></span>
+        Por la izquierda llega a <span class="expresion">3 − 1&nbsp;=&nbsp;2</span>, y por la derecha vale 4. f(3)&nbsp;=&nbsp;4 sí existe,
+        pero no hay límite. Un salto no se tapa con un punto.</p></li>
+      <li><span class="worked-steps__label">Una asíntota</span><p>Cerca de a, la función crece o baja sin fin, como
+        <span class="expresion">f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span> en x&nbsp;=&nbsp;0: no existen f(0) ni el límite. La gráfica se acerca a
+        la recta x&nbsp;=&nbsp;0 sin tocarla. Pasa donde el denominador vale 0 y su factor no se cancela.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasDonde" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDonde">
+        <span class="lesson-section__kicker">Reglas</span> Dónde es continua
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cada función es continua donde existe:</p>
+      <div class="tele-formulas cnt-formulas-par cnt-formulas-lista">
+        <p><span class="tele-formulas__rotulo">Polinomio</span><span>todos los reales</span></p>
+        <p><span class="tele-formulas__rotulo">Fracción</span><span>salvo donde abajo vale 0</span></p>
+        <p><span class="tele-formulas__rotulo">Raíz</span><span>donde adentro es&nbsp;≥&nbsp;0</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las funciones de las semanas pasadas son continuas en todo su dominio,
+      donde existen. Como en <a href="./funciones.html#reglasDominio">Funciones</a>, no se divide entre 0 ni se saca raíz
+      cuadrada de un negativo.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Polinomios</span><p>Continuos en todos los reales, como
+        x<sup>2</sup> − 3x + 1: sólo suman y multiplican.</p></li>
+      <li><span class="worked-steps__label">Fracciones</span><p>Continuas salvo donde el denominador vale 0, como en
+        <a href="./fracciones-algebraicas.html#reglasSimplificar">Las fracciones algebraicas</a>:
+        <span class="expresion"><span class="fr"><span class="fr__n">x + 3</span><span class="fr__d">x − 5</span></span></span> es continua salvo en x&nbsp;=&nbsp;5. Que el numerador valga 0 no
+        importa.</p></li>
+      <li><span class="worked-steps__label">Raíces</span><p>Donde lo de adentro es 0 o positivo:
+        <span class="expresion"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 3</span></span></span> es continua para x&nbsp;≥&nbsp;3, o sea en [3, ∞).</p></li>
+      <li><span class="worked-steps__label">Logaritmos</span><p>Donde lo de adentro es positivo: ln x, para x&nbsp;&gt;&nbsp;0, en
+        (0, ∞), como en <a href="./funciones-logaritmicas.html#reglasPropiedades">Las funciones
+        logarítmicas</a>.</p></li>
+      <li><span class="worked-steps__label">Exponencial, seno y coseno</span><p>En todos los reales: e<sup>x</sup>, sen x y cos x,
+        como en <a href="./funciones-exponenciales.html#reglasFuncion">Las funciones exponenciales</a> y
+        <a href="./funciones-trigonometricas.html#reglasCirculo">Las funciones trigonométricas</a>.</p></li>
+      <li><span class="worked-steps__label">Tangente</span><p><span class="expresion">tan x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">sen x</span><span class="fr__d">cos x</span></span></span> es
+        una fracción: es continua salvo donde cos x&nbsp;=&nbsp;0, como en <span class="cnt-junto">x&nbsp;=&nbsp;<span class="cnt-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></span></p></li>
+      <li><span class="worked-steps__label">En un intervalo</span><p>Es continua en un intervalo si lo es en cada uno de
+        sus puntos. En [a, b], los extremos se revisan sólo por el lado de adentro: en a, por la derecha, y en b, por la
+        izquierda. El intervalo se escribe como en <a href="./desigualdades.html#reglasSolucion">Las desigualdades</a>:
+        corchete si el extremo entra y paréntesis si no; el ∞, siempre con paréntesis.
+        <span class="expresion"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 3</span></span></span> es continua en [3, ∞): en 3 vale √0&nbsp;=&nbsp;0. Pero
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 3</span></span></span></span></span> es continua en (3, ∞): en 3 dividiría entre 0. Una
+        función continua en [a, b] se puede integrar, como en <a href="./integral.html#reglasArea">La
+        integral</a>.</p></li>
+      <li><span class="worked-steps__label">Las operaciones</span><p>Como en
+        <a href="../matematicas/algebra-funciones.html">El álgebra de funciones</a>: si f y g son continuas en a, también
+        lo son f + g, f − g y f · g, y <span class="cnt-junto"><span class="cnt-junto"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span>,</span></span> salvo donde g(a)&nbsp;=&nbsp;0. Y f(g(x)) es
+        continua en a si g lo es en a y f lo es en g(a). Por ejemplo,
+        <span class="expresion">h(x)&nbsp;=&nbsp;x<sup>2</sup> + <span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 1</span></span></span>: x<sup>2</sup> es continua en todos los reales y
+        <span class="expresion"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 1</span></span></span> donde x&nbsp;≥&nbsp;1, así que h es continua en [1, ∞).</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Y las de las semanas pasadas:</p>
+        <div class="tele-formulas cnt-formulas-par cnt-formulas-lista">
+          <p><span class="tele-formulas__rotulo">Logaritmo</span><span>donde adentro es&nbsp;&gt;&nbsp;0</span></p>
+          <p><span class="tele-formulas__rotulo">Exponencial</span><span>todos los reales</span></p>
+          <p><span class="tele-formulas__rotulo">Seno y coseno</span><span>todos los reales</span></p>
+          <p><span class="tele-formulas__rotulo">Tangente</span><span>salvo donde cos x&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si el extremo entra, va con corchete; si no, con paréntesis.</p>
+        <div class="tele-formulas cnt-formulas-par">
+          <p><span><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 3</span></span></span><span>[3, ∞)</span></p>
+          <p><span><span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 3</span></span></span></span></span><span>(3, ∞)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En 3, √0&nbsp;=&nbsp;0 sí existe; abajo, no. El ∞, siempre con paréntesis.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Sumar, restar, multiplicar o componer continuas da una continua; al dividir, salvo
+          donde abajo vale 0.</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span>h(x)&nbsp;=&nbsp;x<sup>2</sup> + <span class="cnt-junto"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x − 1</span></span>:</span> [1, ∞)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">x<sup>2</sup> siempre; la raíz, si x&nbsp;≥&nbsp;1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaCnt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaCnt">
+        <span class="lesson-section__kicker">Compara</span> Qué falla en cada una
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Las tres maneras de romperse, lado a lado: qué condición falla, qué hacen
+      los laterales y cómo se ve.</p>
+    <div class="reference-table-wrap" role="region" aria-label="El hoyo, el salto y la asíntota: qué falla y cómo se ve" tabindex="0">
+      <table class="reference-table cnt-tabla">
+        <caption class="visually-hidden">El hoyo, el salto y la asíntota: qué condición falla, qué hacen los laterales,
+          cómo se ve la gráfica y si se tapa con un punto</caption>
+        <colgroup><col class="cnt-tabla__rotulo"><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Hoyo</th><th scope="col">Salto</th><th scope="col">Asíntota</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Falla</th><td>la 1 o la 3</td><td>la 2</td><td>la 1 y la 2</td></tr>
+          <tr><th scope="row">Laterales</th><td>iguales</td><td>distintos</td><td>sin fin</td></tr>
+          <tr><th scope="row">Se ve</th><td>un círculo vacío</td><td>dos pedazos</td><td>se pega a una recta</td></tr>
+          <tr><th scope="row">Se tapa</th><td>sí, con f(a)</td><td>no</td><td>no</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>El hoyo es un punto que falta, o que está en otro lugar; el salto parte
+      la gráfica en dos pedazos a distinta altura, y la asíntota la manda hacia arriba o hacia abajo sin fin. Sólo el
+      hoyo se tapa: basta darle a f(a) el valor del límite.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Sólo el hoyo se tapa con un punto.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoCnt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCnt">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Que exista f(a) no basta:</p>
+      <div class="tele-formulas cnt-formulas-una">
+        <p><span>f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x<sup>2</sup></span><span class="cnt-partes__si">si x&nbsp;≠&nbsp;1</span><span class="cnt-partes__f">3</span><span class="cnt-partes__si">si x&nbsp;=&nbsp;1</span></span></span></span></p>
+      </div>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f(1)&nbsp;=&nbsp;3: es continua</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">el límite es 1, no 3</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El valor no basta</span><p>Esta función sí tiene valor en x&nbsp;=&nbsp;1:
+        <span class="cnt-display">f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x<sup>2</sup></span><span class="cnt-partes__si">si x&nbsp;≠&nbsp;1</span><span class="cnt-partes__f">3</span><span class="cnt-partes__si">si x&nbsp;=&nbsp;1</span></span></span></span>
+        f(1)&nbsp;=&nbsp;3, pero cerca de 1 va x<sup>2</sup>, que se acerca a 1. El límite es 1 y f(1) es 3: falla la 3. Es un hoyo con
+        el punto movido.</p></li>
+      <li><span class="worked-steps__label">El límite no basta</span><p>En
+        <span class="expresion">f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> − 6x</span><span class="fr__d">x − 6</span></span></span>, al cancelar x − 6 queda x, y el límite en 6 es 6. Pero
+        f(6) da 0/0: no existe, falla la 1.</p></li>
+      <li><span class="worked-steps__label">Cancelar cambia</span><p>
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> + 3x</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;x + 3</span> sólo para x&nbsp;≠&nbsp;0. La de la izquierda no existe en x&nbsp;=&nbsp;0;
+        la de la derecha vale 3. Como en <a href="./fracciones-algebraicas.html#cuidadoFa">los valores excluidos</a>, lo
+        que no se vale se busca antes de cancelar.</p></li>
+      <li><span class="worked-steps__label">Abajo, no arriba</span><p>
+        <span class="expresion"><span class="fr"><span class="fr__n">x − 2</span><span class="fr__d">x + 5</span></span></span> se rompe en x&nbsp;=&nbsp;−5, donde el denominador vale 0. En x&nbsp;=&nbsp;2 vale
+        <span class="expresion"><span class="fr"><span class="fr__n">0</span><span class="fr__d">7</span></span>&nbsp;=&nbsp;0</span>: existe y ahí es continua.</p></li>
+      <li><span class="worked-steps__label">Los dos lados</span><p>Aquí la fórmula cambia en x&nbsp;=&nbsp;2:
+        <span class="cnt-display">f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x + 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;2</span><span class="cnt-partes__f">2x</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;2</span></span></span></span>
+        <span class="expresion">f(2)&nbsp;=&nbsp;2 · 2&nbsp;=&nbsp;4</span>, pero por la izquierda llega a
+        <span class="expresion">2 + 1&nbsp;=&nbsp;3</span>. Los laterales no coinciden: es un salto, aunque f(2) exista.</p></li>
+      <li><span class="worked-steps__label">Cada extremo</span><p>
+        <span class="expresion"><span class="fr"><span class="fr__n">x</span><span class="fr__d"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x + 2</span></span></span></span></span> es continua en (−2, ∞), no en [−2, ∞): en −2, abajo queda
+        √0&nbsp;=&nbsp;0. En cambio, <span class="expresion"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x + 2</span></span></span> sí es continua en [−2, ∞). Y el ∞ va siempre con
+        paréntesis: [1, ∞), nunca [1, ∞].</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Que exista el límite tampoco basta:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span>f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> − 6x</span><span class="fr__d">x − 6</span></span> en x&nbsp;=&nbsp;6</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">el límite es 6: es continua</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f(6) no existe: un hoyo</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cancelar cambia la función:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">x<sup>2</sup> + 3x</span><span class="fr__d">x</span></span>&nbsp;=&nbsp;x + 3, con x&nbsp;≠&nbsp;0</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">en x&nbsp;=&nbsp;0 vale 3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">en x&nbsp;=&nbsp;0 no existe</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se rompe donde el de abajo vale 0, no el de arriba:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">x − 2</span><span class="fr__d">x + 5</span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">en x&nbsp;=&nbsp;2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">en x&nbsp;=&nbsp;−5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Revisa los dos lados:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span>f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">x + 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;2</span><span class="cnt-partes__f">2x</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;2</span></span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f(2)&nbsp;=&nbsp;4: es continua</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">por la izquierda, 3: un salto</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada extremo entra o no:</p>
+        <div class="tele-formulas cnt-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">x</span><span class="fr__d"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x + 2</span></span></span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">[−2, ∞)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(−2, ∞): abajo no va √0</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCnt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCnt">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: sustituye de cada lado y revisa las condiciones.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Encuentra k para que sea continua
+          <span class="cnt-display">f(x)&nbsp;=&nbsp;<span class="cnt-partes"><span class="cnt-llave" aria-hidden="true"><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="cnt-llave__palo"></span><svg class="cnt-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="cnt-partes__filas"><span class="cnt-partes__f">kx − 1</span><span class="cnt-partes__si">si x&nbsp;&lt;&nbsp;2</span><span class="cnt-partes__f">x<sup>2</sup> + 1</span><span class="cnt-partes__si">si x&nbsp;≥&nbsp;2</span></span></span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>k&nbsp;=&nbsp;3</p>
+          <p>2 · 3 − 1&nbsp;=&nbsp;5&nbsp;=&nbsp;f(2)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El cambio</span><p>La fórmula cambia en x&nbsp;=&nbsp;2. f(2) se calcula con la de
+            abajo, porque 2 entra en x&nbsp;≥&nbsp;2: <span class="expresion">f(2)&nbsp;=&nbsp;2<sup>2</sup> + 1&nbsp;=&nbsp;5</span>.</p></li>
+          <li><span class="worked-steps__label">Los laterales</span><p>Por la derecha también va x<sup>2</sup> + 1: llega a 5. Por
+            la izquierda va kx − 1: llega a <span class="expresion">k · 2 − 1&nbsp;=&nbsp;2k − 1</span>.</p></li>
+          <li><span class="worked-steps__label">Iguala</span><p><span class="expresion">2k − 1&nbsp;=&nbsp;5</span>, así que
+            <span class="expresion">2k&nbsp;=&nbsp;6</span> y <span class="expresion">k&nbsp;=&nbsp;3</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>k&nbsp;=&nbsp;3.</strong> Compruébalo: por la izquierda,
+            <span class="expresion">3 · 2 − 1&nbsp;=&nbsp;5</span>; por la derecha, 5; y f(2)&nbsp;=&nbsp;5. Se cumplen las tres.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Dónde es continua <span class="expresion">f(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">x + 1</span></span></span><span class="fr__d"><span class="cnt-raiz">√<span class="cnt-raiz__dentro">5 − x</span></span></span></span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>[−1, 5)</p>
+          <p>x&nbsp;≥&nbsp;−1 y x&nbsp;&lt;&nbsp;5</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Arriba</span><p>La raíz de arriba pide x + 1&nbsp;≥&nbsp;0: x&nbsp;≥&nbsp;−1. En −1 vale
+            √0&nbsp;=&nbsp;0, que sí existe.</p></li>
+          <li><span class="worked-steps__label">Abajo</span><p>La de abajo pide 5 − x&nbsp;≥&nbsp;0, y además no puede valer 0,
+            porque divide: 5 − x&nbsp;&gt;&nbsp;0, o sea x&nbsp;&lt;&nbsp;5.</p></li>
+          <li><span class="worked-steps__label">Las dos a la vez</span><p>x&nbsp;≥&nbsp;−1 y x&nbsp;&lt;&nbsp;5: el intervalo [−1, 5), con
+            corchete en −1 y paréntesis en 5.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Es continua en [−1, 5).</strong> Compruébalo: en
+            0, <span class="expresion"><span class="fr"><span class="fr__n">√1</span><span class="fr__d">√5</span></span></span> existe; en −1, <span class="expresion"><span class="fr"><span class="fr__n">0</span><span class="fr__d">√6</span></span>&nbsp;=&nbsp;0</span>; en 5,
+            abajo queda √0&nbsp;=&nbsp;0 y no se divide; en −2, √(−1) no existe. En el examen, una pregunta así trae cuatro
+            opciones; aquí, [−1, ∞) olvidaría la raíz de abajo, (−∞, 5) la de arriba y [−1, 5] metería el 5.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cnt-ideas", "cnt-punto", "cnt-tipo", "cnt-intervalo", "cnt-k"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>continuidad.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h1m2 0h2m2 0h2m7 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h7m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m5 0h3m3 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h3m5 0h5m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h2m3 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m2 0h1m1 0h4m3 0h1m5 0h1m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h4m3 0h4m1 0h3m1 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h5M4 13.5h3m4 0h3m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h2M6 14.5h2m1 0h8m1 0h4m1 0h1m2 0h1m1 0h4m1 0h3m2 0h3M6 15.5h1m1 0h2m2 0h2m1 0h1m3 0h1m3 0h5m2 0h1m1 0h2m1 0h2m3 0h1M6 16.5h1m2 0h2m1 0h2m1 0h1m3 0h3m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M4 17.5h1m1 0h1m1 0h1m4 0h1m3 0h1m2 0h1m2 0h2m1 0h2m4 0h1m2 0h1M6 18.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h4m2 0h1M5 19.5h4m4 0h2m1 0h1m3 0h1m6 0h1m4 0h2m1 0h2M4 20.5h3m3 0h1m4 0h1m1 0h1m4 0h1m1 0h8m1 0h2m1 0h1m1 0h3M4 21.5h2m5 0h2m2 0h2m1 0h3m4 0h1m1 0h1m1 0h1m2 0h1m6 0h1M4 22.5h4m2 0h2m4 0h1m1 0h1m5 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h2M7 23.5h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m4 0h2m1 0h2m5 0h1M6 24.5h1m1 0h7m2 0h1m3 0h1m4 0h1m1 0h3m1 0h3m1 0h3M6 25.5h1m6 0h1m1 0h2m4 0h1m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m2 0h2m1 0h2m2 0h1m1 0h4m1 0h1m2 0h2m2 0h1m2 0h1m1 0h1m1 0h3m1 0h2M4 27.5h2m1 0h1m1 0h1m3 0h2m2 0h6m2 0h4m1 0h4m1 0h2m3 0h1M7 28.5h1m2 0h6m2 0h3m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3M4 29.5h2m1 0h3m1 0h2m5 0h2m2 0h1m1 0h4m4 0h1m2 0h1m1 0h1M4 30.5h1m4 0h2m4 0h6m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2M4 31.5h1m1 0h2m1 0h1m1 0h3m1 0h2m2 0h1m2 0h5m1 0h1m2 0h2m1 0h2M4 32.5h1m5 0h2m2 0h1m1 0h1m2 0h3m1 0h1m2 0h1m1 0h9m1 0h1m1 0h1M12 33.5h2m3 0h1m2 0h1m2 0h2m1 0h2m3 0h2m3 0h2M4 34.5h7m2 0h3m3 0h2m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m2 0h1m1 0h4m2 0h1m8 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m2 0h1m1 0h6m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m2 0h5m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m3 0h1m1 0h1m3 0h1m8 0h4M4 39.5h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h2m2 0h1m3 0h1M4 40.5h7m1 0h1m1 0h3m3 0h2m4 0h2m1 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCnt">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCnt">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:continuidad" data-modos='[
+      {"id":"punto","nombre":"En un punto","generadores":["cnt-punto"]},
+      {"id":"tipo","nombre":"El tipo","generadores":["cnt-tipo"]},
+      {"id":"intervalo","nombre":"En qué intervalo","generadores":["cnt-intervalo"]},
+      {"id":"k","nombre":"Encuentra k","generadores":["cnt-k"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cnt-ideas","cnt-punto","cnt-tipo","cnt-intervalo","cnt-k"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-continuidad.pdf?v=20261221" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/algebra-funciones.html">También esta semana: el álgebra de funciones →</a>
+  </nav>
+</footer>
+</body>
+</html>

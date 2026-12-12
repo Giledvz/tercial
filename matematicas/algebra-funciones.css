@@ -1,0 +1,320 @@
+/* El álgebra de funciones: las dos escenas (la suma punto por punto y las máquinas en fila), la raíz con su techo, el
+   cociente con sus paréntesis altos, las dos tablas (la de valores y la de Compara) y su letra en la tele. El molde de
+   la lección vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
+   declara los suyos. Las clases llevan el prefijo alf-.
+   El color del nivel marca sólo el resultado: la curva y los puntos de f + g, la cuenta de cada máquina, lo que sale
+   al final y sus anillos. f, g, la barra con la altura de g, la cuadrícula, el marco, los ejes y las máquinas van en
+   los neutros: lo que es cada cosa se dice con texto (la leyenda y la regla de cada máquina). Los textos de las
+   escenas van con la letra del texto (IBM Plex Sans), que trae cifras claras, el ² y el signo menos. */
+
+/* ---------- Las escenas ---------- */
+.alf-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.alf-escena-figura .alf-escena { max-width: 100%; }
+
+.alf-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.alf-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.alf-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.alf-marca { fill: var(--color-text-secondary); }
+
+/* La guía de cada parada: punteada, más oscura que la cuadrícula, sobre la que ya marca esa x. */
+.alf-guia {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+/* f, continua; g, discontinua; las dos en los neutros. La suma, del color del nivel. */
+.alf-curva-f {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alf-curva-g {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.alf-curva-suma {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* La barra con la altura de g: del color de g, gruesa y un poco transparente, para que los puntos se vean encima. Su
+   grueso lo pone la escena. */
+.alf-barra {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-opacity: .5;
+  stroke-linecap: butt;
+}
+
+.alf-punto-f {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.alf-punto-g {
+  fill: var(--color-text-secondary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.alf-punto-suma {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.alf-texto { fill: var(--color-text-primary); }
+.alf-texto--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.alf-texto--titulo { font-weight: var(--font-weight-medium); }
+
+/* Las máquinas, como las de Funciones: el cuerpo, sus dos ranuras y su regla. Las fichas pasan por detrás del frente. */
+.alf-maquina {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.4;
+}
+
+.alf-ranura {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.alf-flecha {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+}
+
+.alf-ficha {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+}
+
+.alf-ficha--sale { stroke: var(--color-accent); stroke-width: 1.8; }
+
+.alf-anillo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+}
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como en Las fracciones algebraicas: 1 sobre x − 2 no queda con una
+   rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- La raíz con su techo: abarca todo lo de adentro, como en La parábola ---------- */
+.alf-raiz { white-space: nowrap; }
+/* El signo y el techo son cajas en línea, y antes de una caja el navegador puede partir el renglón aunque la separe
+   un espacio duro: «f(x) =» quedaba arriba y la raíz abajo. Con una unión de palabras (U+2060) al principio de la
+   raíz, ese corte queda adentro de la pieza que no se parte. */
+.alf-raiz::before { content: '\2060'; }
+
+.alf-raiz__dentro {
+  display: inline-block;
+  padding: .1em .08em 0 .06em;
+  border-top: .055em solid currentColor;
+  line-height: 1;
+}
+
+/* Con un exponente adentro, el techo queda más arriba que la punta del signo: el signo se estira hacia arriba, desde
+   su base, hasta tocarlo. */
+.alf-raiz__signo { display: inline-block; }
+.alf-raiz--alta > .alf-raiz__signo {
+  transform: scaleY(1.17);
+  transform-origin: 50% 100%;
+}
+
+/* ---------- El cociente f/g, con sus paréntesis altos, como el número combinatorio de El binomio de Newton ---------- */
+.alf-coc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 .04em 0 .1em;
+  padding: .02em .2em;
+  border-left: .075em solid currentColor;
+  border-right: .075em solid currentColor;
+  border-radius: .55em / 50%;
+  vertical-align: middle;
+}
+
+.alf-coc > .fr { margin: 0; }
+
+/* ---------- El aro de la composición, f ∘ g ---------- */
+/* La letra del texto lo trae chico y bajo, casi un punto de lejos: se dibuja con un borde, centrado a la altura del
+   signo menos. El signo sigue adentro (oculto), para copiarlo y para los lectores de pantalla. */
+.alf-aro {
+  display: inline-block;
+  box-sizing: border-box;
+  width: .38em;
+  height: .38em;
+  margin: 0 .04em;
+  overflow: hidden;
+  border: .075em solid currentColor;
+  border-radius: 50%;
+  text-indent: 1em;
+  white-space: nowrap;
+  vertical-align: .11em;
+}
+/* El aro y sus dos espacios duros van en una pieza que no se parte: antes de una caja en línea el renglón se puede
+   partir aunque haya un espacio duro, y «f» quedaba arriba y «∘ g» abajo. */
+.alf-op { white-space: nowrap; }
+
+/* ---------- Entre dos funciones, f(x) = … y g(x) = … ---------- */
+/* Un espacio común con margen: mide 1 em en Chrome y en Safari (el espacio largo, U+2003, Safari lo dibuja angosto y
+   «x − 2 g(x)» parecía «2g(x)»), y ahí sí se puede partir el renglón, sin sangría en el de abajo. */
+.alf-em { margin-right: .75em; }
+
+/* ---------- En la lectura ---------- */
+/* Una fórmula y el signo que la sigue («,», «:», «.») no se parten: el signo nunca empieza un renglón. */
+.alf-junto { white-space: nowrap; }
+
+/* En la práctica, las dos funciones y lo que se pide van en renglones aparte. */
+.alf-pide { display: inline-block; line-height: 1.6; }
+
+/* Un polinomio no se parte, y «f(x) = 3x² + 20x + 25», con la letra de 32 px de la práctica, no cabe en un celular
+   de 360 o 375 px: ahí baja a 28 px. */
+@media (max-width: 24.25rem) {
+  .sin-fin__enunciado:not(.sin-fin__enunciado--texto) { font-size: calc(var(--font-size-32) * .875); }
+}
+
+/* ---------- Lo que en la tele es pantalla propia ---------- */
+/* Al leer conserva el aire que llevaría solo. */
+.alf-bloque { margin-top: var(--space-7); }
+
+/* ---------- Las tablas ---------- */
+/* Cada celda, en un renglón, sin partirse: una cuenta partida a media fórmula no se lee. En el celular, la tabla se
+   desplaza de lado dentro de su recuadro, como las demás tablas. Los encabezados llevan letras de fórmulas (f, g, x):
+   sin mayúsculas, con la letra del texto. */
+.reference-table.alf-tabla { min-width: 0; }
+.alf-tabla th,
+.alf-tabla td { white-space: nowrap; }
+.alf-tabla td { color: var(--color-text-primary); font-variant-numeric: tabular-nums; vertical-align: middle; }
+.alf-tabla tbody th { vertical-align: middle; }
+.alf-tabla thead th {
+  color: var(--color-text-secondary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.alf-tabla--valores td,
+.alf-tabla--valores thead th { text-align: center; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .alf-tabla,
+html[data-proyeccion] .es-proyectada .alf-tabla th,
+html[data-proyeccion] .es-proyectada .alf-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala; en la tele, la escena trae su propio acomodo, más ancho y con letra más grande. La escena vuelve a empezar
+   cada vez que llega su pantalla, y el botón de repetir se proyecta, como en las demás lecciones. */
+html[data-proyeccion] .es-proyectada .alf-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.alf-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.alf-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; o rótulo y fórmula. */
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-par { grid-template-columns: repeat(2, auto); }
+/* Una cuenta que sigue en el renglón de abajo: los iguales, uno abajo del otro, como en el pizarrón. Así ningún
+   renglón pasa de unas 60 u: en una pantalla 4:3 la columna mide 75 u, y leccion.js agranda hasta 1.3 veces las
+   pantallas a las que les sobra alto. Un renglón que va de orilla a orilla (las dos funciones) ocupa las dos
+   columnas. */
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-igual { grid-template-columns: repeat(2, auto); column-gap: .3em; }
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-igual > p > :first-child { justify-self: end; }
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-igual > p > .alf-formulas__fila { grid-column: 1 / -1; justify-self: start; }
+/* Las cuatro operaciones, una abajo de la otra: con la letra de siempre no caben sin achicar toda la pantalla. */
+html[data-proyeccion] .es-proyectada .tele-formulas.alf-formulas-chicas { font-size: calc(var(--u) * 3.2); }
+
+/* El planteo de un ejemplo, si se parte, en renglones parejos (sin una palabra sola abajo). */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { text-wrap: balance; }
+
+/* Una fórmula antes de un «así no / así sí»: el problema, y abajo, las dos respuestas. */
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de valores, sola en su pantalla, abajo de su frase. */
+html[data-proyeccion] .es-proyectada.alf-bloque .tele-idea__frase + .reference-table-wrap { margin-top: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada.alf-bloque .reference-table-wrap + .tele-idea__apoyo { margin-top: calc(var(--u) * 2); }
+
+/* Las tablas: que se lean de lejos, como la de Torca y la ley de Hooke. Columnas fijas, para que el zoom de la tele vea
+   todo su ancho; los rótulos de los renglones se quedan del tamaño de los demás rótulos. */
+html[data-proyeccion] .es-proyectada .reference-table.alf-tabla { table-layout: fixed; width: 100%; }
+html[data-proyeccion] .es-proyectada .alf-tabla--compara .alf-tabla__rotulos { width: 16%; }
+html[data-proyeccion] .es-proyectada .alf-tabla thead th { font-size: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .alf-tabla tbody th { font-size: calc(var(--u) * 1.5); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .alf-tabla td {
+  font-size: calc(var(--u) * 2.5);
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* En el reto, una fracción apilada mide casi dos renglones: en el enunciado y en las opciones va un poco más chica que
+   un número solo, como en Las fracciones algebraicas, para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, (x + 3)/(x − 2), no apiladas a media frase. Lo
+   que en línea necesita paréntesis (un numerador o un denominador de varios términos) lo marca el generador con
+   alf-p; el nombre del cociente, f/g, va entre paréntesis normales: (f/g)(x). */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.alf-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.alf-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.alf-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.alf-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .alf-coc { display: inline; margin: 0; padding: 0; border: 0; border-radius: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .alf-coc::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .alf-coc::after { content: ')'; }

@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>El álgebra de funciones · Matemáticas · Tercial</title>
+<meta name="description" content="El álgebra de funciones: la suma, la resta, el producto y el cociente de funciones, su dominio como intervalo, la composición f(g(x)) y cómo se descompone una función en la de adentro y la de afuera. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-algebra-funciones">
+<meta name="tercial:resource-title" content="El álgebra de funciones">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="algebra-funciones">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./algebra-funciones.css?v=20261221">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-algebra-funciones.js?v=20261221"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-algebra-funciones.js?v=20261221"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 33 · Matemáticas</p>
+    <h1 class="hero__title">El álgebra de <em>funciones</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Las funciones se suman, se restan, se multiplican y se dividen como
+      los números, y también se ponen en fila: lo que sale de una entra a la otra. Aquí ves la suma, la resta, el
+      producto y el cociente de funciones, su dominio, la composición y cómo se descompone una función.</span><span data-solo-proyeccion>La
+      suma, la resta, el producto y el cociente de funciones, su dominio, la composición y cómo se descompone una
+      función.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 33</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/continuidad.html">También esta semana: la continuidad</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaAlf" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaAlf">
+        <span class="lesson-section__kicker">Idea central</span> Como con los números
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las funciones se operan x por x, como los números. Y se ponen en fila.</p>
+      <div class="tele-formulas alf-formulas-una">
+        <p><span>f(x)&nbsp;=&nbsp;x<sup>2</sup><span class="alf-em"> </span>g(x)&nbsp;=&nbsp;3x</span></p>
+        <p><span>(f + g)(x)&nbsp;=&nbsp;x<sup>2</sup> + 3x</span></p>
+        <p><span>f(g(2))&nbsp;=&nbsp;f(6)&nbsp;=&nbsp;36</span></p>
+      </div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Dos funciones, <em>una cuenta</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Dos funciones se suman, se restan, se multiplican y se dividen como dos números: en cada x, con sus
+          resultados. Con <span class="expresion">f(x)&nbsp;=&nbsp;x<sup>2</sup></span> y
+          <span class="expresion">g(x)&nbsp;=&nbsp;3x</span>, la suma es
+          <span class="expresion">(f + g)(x)&nbsp;=&nbsp;x<sup>2</sup> + 3x</span>. En x&nbsp;=&nbsp;2,
+          <span class="expresion">f(2)&nbsp;=&nbsp;4</span> y <span class="expresion">g(2)&nbsp;=&nbsp;6</span>, y la suma vale
+          <span class="expresion">4 + 6&nbsp;=&nbsp;10</span>, lo mismo que
+          <span class="expresion">2<sup>2</sup> + 3 · 2</span>.</p>
+        <p>También se ponen en fila, como las máquinas de <a href="./funciones.html#observaMaquina">Funciones</a>: lo
+          que sale de una entra a la otra. El 2 entra a g y sale 6; el 6 entra a f y sale 36. Eso es la
+          <strong>composición</strong>: <span class="expresion">f(g(2))&nbsp;=&nbsp;f(6)&nbsp;=&nbsp;36</span>.</p>
+        <p>En cada operación se cuidan dos cosas: dónde existe el resultado, que es su dominio, y, al componer, el
+          orden.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena alf-observa" aria-labelledby="observaAlf" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaAlf">
+        <span class="lesson-section__kicker">Observa</span> La suma, punto por punto, y las máquinas en fila
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Las gráficas de
+      <span class="expresion">f(x)&nbsp;=&nbsp;x<sup>2</sup> − 6x + 10</span> y de
+      <span class="expresion">g(x)&nbsp;=&nbsp;x</span>, con la misma escala en los dos ejes. En cada x, la altura de g
+      se sube encima del punto de f, y los puntos que salen dibujan f + g.</p>
+    <figure class="leccion-figura alf-escena-figura">
+      <svg class="escena-mate alf-escena" data-escena-alf="suma" viewBox="0 0 640 340" role="img" aria-labelledby="alfSumaTitulo">
+        <title id="alfSumaTitulo">Las gráficas de f(x)&nbsp;=&nbsp;x² − 6x + 10, una parábola, y de g(x)&nbsp;=&nbsp;x, una recta,
+          con la misma escala en los dos ejes. En x&nbsp;=&nbsp;1, 2, 3 y 4, una barra con la altura de g se sube encima
+          del punto de f, y su punta marca el punto de f + g: 6, 4, 4 y 6. Al final, la curva de f + g,
+          x² − 5x + 10, pasa por esas cuatro puntas.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada punto de f + g es una suma.</strong><span data-solo-lectura> En x&nbsp;=&nbsp;1,
+        <span class="expresion">f(1)&nbsp;=&nbsp;5</span> y <span class="expresion">g(1)&nbsp;=&nbsp;1</span>, así que
+        <span class="expresion">(f + g)(1)&nbsp;=&nbsp;5 + 1&nbsp;=&nbsp;6</span>. En x&nbsp;=&nbsp;3, f vale 1 y g vale 3: la suma
+        vale 4. Los puntos dibujan la parábola
+        <span class="expresion">(f + g)(x)&nbsp;=&nbsp;x<sup>2</sup> − 5x + 10</span>, la que sale de sumar los dos
+        polinomios.</span><span data-solo-proyeccion> En x&nbsp;=&nbsp;1: 5 + 1&nbsp;=&nbsp;6.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="suma">Repetir la animación</button>
+    </div>
+
+    <div class="alf-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, la composición, con
+        <span class="expresion">f(x)&nbsp;=&nbsp;2x + 1</span> y <span class="expresion">g(x)&nbsp;=&nbsp;x<sup>2</sup></span>: el
+        2 entra a una máquina, y lo que sale entra a la otra. Primero en el orden f(g(2)); luego, al revés.</p>
+      <figure class="leccion-figura alf-escena-figura">
+        <svg class="escena-mate alf-escena" data-escena-alf="maquinas" viewBox="0 0 640 300" role="img" aria-labelledby="alfMaquinasTitulo">
+          <title id="alfMaquinasTitulo">Dos máquinas en fila. El 2 entra a la máquina g(x)&nbsp;=&nbsp;x² y sale 4; el 4
+            entra a la máquina f(x)&nbsp;=&nbsp;2x + 1 y sale 9: f(g(2))&nbsp;=&nbsp;9. Luego, con las máquinas al revés, el 2
+            entra a f y sale 5, y el 5 entra a g y sale 25: g(f(2))&nbsp;=&nbsp;25.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>El orden importa.</strong><span data-solo-lectura> En f(g(2)), el 2 entra a g y sale
+          <span class="expresion">2<sup>2</sup>&nbsp;=&nbsp;4</span>; el 4 entra a f y sale
+          <span class="expresion">2 · 4 + 1&nbsp;=&nbsp;9</span>. Al revés, en g(f(2)), el 2 entra a f y sale 5, y el 5 entra a
+          g y sale 25. Con el mismo número, 9 y 25.</span><span data-solo-proyeccion>
+          f(g(2))&nbsp;=&nbsp;9, pero g(f(2))&nbsp;=&nbsp;25.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="maquinas">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasOperaciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasOperaciones">
+        <span class="lesson-section__kicker">Reglas</span> Las cuatro operaciones
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Se opera con lo que vale cada una.</p>
+      <div class="tele-formulas alf-formulas-igual alf-formulas-chicas">
+        <p><span>(f + g)(x)</span><span>=&nbsp;f(x) + g(x)</span></p>
+        <p><span>(f − g)(x)</span><span>=&nbsp;f(x) − g(x)</span></p>
+        <p><span>(f · g)(x)</span><span>=&nbsp;f(x) · g(x)</span></p>
+        <p><span><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)</span><span>=&nbsp;<span class="fr"><span class="fr__n">f(x)</span><span class="fr__d">g(x)</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con g(x)&nbsp;≠&nbsp;0.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Como en <a href="./funciones.html#reglasEvaluar">Funciones</a>, f(x) es
+      lo que sale de f cuando entra x. Para operar dos funciones, se opera lo que sale de cada una. Aquí,
+      <span class="expresion">f(x)&nbsp;=&nbsp;3x − 2</span> y <span class="expresion">g(x)&nbsp;=&nbsp;x + 4</span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Suma y resta</span><p>
+        <span class="expresion">(f + g)(x)&nbsp;=&nbsp;f(x) + g(x)</span> y
+        <span class="expresion">(f − g)(x)&nbsp;=&nbsp;f(x) − g(x)</span>. Se juntan los términos semejantes:
+        <span class="expresion">(f + g)(x)&nbsp;=&nbsp;3x − 2 + x + 4&nbsp;=&nbsp;4x + 2</span>. En la resta, g(x) va entre
+        paréntesis, y el menos le toca a cada término:
+        <span class="expresion">(f − g)(x)&nbsp;=&nbsp;3x − 2 − (x + 4)</span>, o sea,
+        <span class="expresion">3x − 2 − x − 4&nbsp;=&nbsp;2x − 6</span>.</p></li>
+      <li><span class="worked-steps__label">Producto</span><p>
+        <span class="expresion">(f · g)(x)&nbsp;=&nbsp;f(x) · g(x)</span>: cada término por cada término,
+        <span class="expresion">(3x − 2)(x + 4)&nbsp;=&nbsp;3x<sup>2</sup> + 12x − 2x − 8</span>, que da
+        <span class="expresion">3x<sup>2</sup> + 10x − 8</span>.
+        Se escribe de la potencia mayor a la menor, como en
+        <a href="./productos-notables.html#reglasProductos">Productos notables</a>.</p></li>
+      <li><span class="worked-steps__label">Cociente</span><p>
+        <span class="expresion"><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">f(x)</span><span class="fr__d">g(x)</span></span></span>,
+        con g(x)&nbsp;≠&nbsp;0: aquí, <span class="alf-junto"><span class="fr"><span class="fr__n">3x − 2</span><span class="fr__d">x + 4</span></span>,</span>
+        con <span class="expresion">x&nbsp;≠&nbsp;−4</span>, porque <span class="expresion">g(−4)&nbsp;=&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">En un número</span><p>Se evalúa cada una y se opera:
+        <span class="expresion">f(2)&nbsp;=&nbsp;4</span> y <span class="expresion">g(2)&nbsp;=&nbsp;6</span>, así que
+        <span class="expresion">(f + g)(2)&nbsp;=&nbsp;f(2) + g(2)&nbsp;=&nbsp;4 + 6&nbsp;=&nbsp;10</span> y
+        <span class="expresion">(f · g)(2)&nbsp;=&nbsp;4 · 6&nbsp;=&nbsp;24</span>. Sale lo mismo con lo desarrollado:
+        <span class="expresion">4 · 2 + 2&nbsp;=&nbsp;10</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Junta los semejantes. El menos va a todo g(x).</p>
+        <div class="tele-formulas alf-formulas-igual">
+          <p><span class="alf-formulas__fila">f(x)&nbsp;=&nbsp;3x − 2<span class="alf-em"> </span>g(x)&nbsp;=&nbsp;x + 4</span></p>
+          <p><span>(f + g)(x)</span><span>=&nbsp;4x + 2</span></p>
+          <p><span>(f − g)(x)</span><span>=&nbsp;3x − 2 − (x + 4)</span></p>
+          <p><span></span><span>=&nbsp;2x − 6</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada término por cada término; en el cociente, x&nbsp;≠&nbsp;−4.</p>
+        <div class="tele-formulas alf-formulas-igual">
+          <p><span>(f · g)(x)</span><span>=&nbsp;(3x − 2)(x + 4)</span></p>
+          <p><span></span><span>=&nbsp;3x<sup>2</sup> + 10x − 8</span></p>
+          <p><span><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)</span><span>=&nbsp;<span class="fr"><span class="fr__n">3x − 2</span><span class="fr__d">x + 4</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un número: evalúa cada una y opera.</p>
+        <div class="tele-formulas alf-formulas-igual">
+          <p><span>(f + g)(2)</span><span>=&nbsp;f(2) + g(2)</span></p>
+          <p><span></span><span>=&nbsp;4 + 6&nbsp;=&nbsp;10</span></p>
+          <p><span>(f · g)(2)</span><span>=&nbsp;f(2) · g(2)</span></p>
+          <p><span></span><span>=&nbsp;4 · 6&nbsp;=&nbsp;24</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="alf-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Con una tabla, se opera renglón por renglón: en cada x, se leen f(x)
+        y g(x) y se suman. Con una gráfica es igual: en cada x se suman las dos alturas, como en Observa.</p>
+      <p class="tele-idea__frase" data-solo-proyeccion>Con una tabla, se suma renglón por renglón.</p>
+      <div class="reference-table-wrap" role="region" aria-label="Los valores de f, de g y de su suma en x igual a 0, 1 y 2" tabindex="0">
+        <table class="reference-table alf-tabla alf-tabla--valores">
+          <caption class="visually-hidden">Con f(x)&nbsp;=&nbsp;3x − 2 y g(x)&nbsp;=&nbsp;x + 4: en x&nbsp;=&nbsp;0, f vale −2, g vale 4 y la
+            suma, 2; en x&nbsp;=&nbsp;1, 1, 5 y 6; en x&nbsp;=&nbsp;2, 4, 6 y 10</caption>
+          <thead>
+            <tr><th scope="col">x</th><th scope="col">f(x)</th><th scope="col">g(x)</th><th scope="col">(f + g)(x)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>0</td><td>−2</td><td>4</td><td>−2 + 4&nbsp;=&nbsp;2</td></tr>
+            <tr><td>1</td><td>1</td><td>5</td><td>1 + 5&nbsp;=&nbsp;6</td></tr>
+            <tr><td>2</td><td>4</td><td>6</td><td>4 + 6&nbsp;=&nbsp;10</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="tele-idea__apoyo" data-solo-proyeccion>Con una gráfica, se suman las dos alturas.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDominio" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDominio">
+        <span class="lesson-section__kicker">Reglas</span> El dominio
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La suma, la resta y el producto existen donde existen las dos.</p>
+      <div class="tele-formulas alf-formulas-una">
+        <p><span>f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 3</span></span><span class="alf-em"> </span>g(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">x − 2</span></span></span></p>
+        <p><span>x&nbsp;≥&nbsp;−3 y x&nbsp;≠&nbsp;2</span></p>
+        <p><span>[−3,&nbsp;2)&nbsp;∪ (2,&nbsp;∞)</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>El dominio de una función son las x donde existe, como en
+      <a href="./funciones.html#reglasDominio">Funciones</a>. Para operar dos funciones en una x, tienen que existir
+      las dos.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Suma, resta y producto</span><p>Su dominio son las x que están en los dos
+        dominios a la vez. Con <span class="expresion">f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 3</span></span></span> y
+        <span class="alf-junto">g(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">x − 2</span></span>:</span> f pide
+        <span class="expresion">x + 3&nbsp;≥&nbsp;0</span>, o sea <span class="expresion">x&nbsp;≥&nbsp;−3</span>, y g pide
+        <span class="expresion">x&nbsp;≠&nbsp;2</span>, porque abajo no puede quedar 0. Las dos a la vez: x&nbsp;≥&nbsp;−3 y
+        x&nbsp;≠&nbsp;2.</p></li>
+      <li><span class="worked-steps__label">Como intervalo</span><p>Como en
+        <a href="./desigualdades.html#reglasSolucion">Las desigualdades</a>: corchete si el extremo entra, paréntesis si
+        no, y el infinito siempre con paréntesis. Aquí, <span class="expresion">[−3,&nbsp;2)&nbsp;∪ (2,&nbsp;∞)</span>: el −3
+        entra y el 2 no.</p></li>
+      <li><span class="worked-steps__label">El cociente</span><p>Además, se quitan las x donde g vale 0: ahí no se
+        divide. Con <span class="expresion">f(x)&nbsp;=&nbsp;x<sup>2</sup> − 4x</span> y
+        <span class="expresion">g(x)&nbsp;=&nbsp;x − 4</span>, g vale 0 en x&nbsp;=&nbsp;4. Se simplifica,
+        <span class="expresion"><span class="fr"><span class="fr__n">x(x − 4)</span><span class="fr__d">x − 4</span></span>&nbsp;=&nbsp;x</span>, pero
+        x&nbsp;=&nbsp;4 se queda fuera aunque el factor se cancele, como los valores excluidos de
+        <a href="./fracciones-algebraicas.html#reglasSimplificar">Las fracciones algebraicas</a>:
+        <span class="expresion">(−∞,&nbsp;4)&nbsp;∪ (4,&nbsp;∞)</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el cociente, quita también donde g vale 0, aunque se cancele.</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sup>2</sup> − 4x</span><span class="fr__d">x − 4</span></span>&nbsp;=&nbsp;x</span></p>
+          <p><span>(−∞,&nbsp;4)&nbsp;∪ (4,&nbsp;∞)</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Con La continuidad:</strong> con
+      <span class="expresion">f(x)&nbsp;=&nbsp;x + 1</span> y <span class="expresion">g(x)&nbsp;=&nbsp;x − 3</span>, el cociente
+      <span class="fr"><span class="fr__n">x + 1</span><span class="fr__d">x − 3</span></span> pierde x&nbsp;=&nbsp;3, donde g vale 0. Ahí su
+      gráfica se rompe: tiene una asíntota. Cuándo una gráfica se rompe y cuándo no es el tema de
+      <a href="./continuidad.html">La continuidad</a>, la otra lección de esta semana.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Donde g vale 0, la gráfica del cociente se rompe: de eso trata La continuidad.</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x + 1</span><span class="fr__d">x − 3</span></span></span></p>
+          <p><span>x&nbsp;≠&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasComposicion" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasComposicion">
+        <span class="lesson-section__kicker">Reglas</span> La composición
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Primero g, luego f. g(x) entra completa, con paréntesis.</p>
+      <div class="tele-formulas alf-formulas-una">
+        <p><span>(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;f(g(x))</span></p>
+        <p><span>f(x)&nbsp;=&nbsp;x<sup>2</sup><span class="alf-em"> </span>g(x)&nbsp;=&nbsp;x − 3</span></p>
+        <p><span>f(g(x))&nbsp;=&nbsp;(x − 3)<sup>2</sup></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se lee «f compuesta con g».</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Componer es poner dos funciones en fila: lo que sale de g entra a f. Se
+      escribe <span class="expresion">(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;f(g(x))</span> y se lee «f compuesta con g».</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Primero g</span><p>En f(g(x)), x entra a g, y lo que sale, g(x), entra a f.
+        f se escribe primero, pero se evalúa al último. Con <span class="expresion">f(x)&nbsp;=&nbsp;x<sup>2</sup></span> y
+        <span class="expresion">g(x)&nbsp;=&nbsp;x − 3</span>, en x&nbsp;=&nbsp;5: <span class="expresion">g(5)&nbsp;=&nbsp;2</span> y
+        <span class="expresion">f(2)&nbsp;=&nbsp;4</span>, así que <span class="expresion">f(g(5))&nbsp;=&nbsp;4</span>.</p></li>
+      <li><span class="worked-steps__label">Con paréntesis</span><p>Para desarrollarla, en f(x) se cambia cada x por g(x)
+        completa, entre paréntesis: <span class="expresion">f(g(x))&nbsp;=&nbsp;(x − 3)<sup>2</sup></span>. Con el cuadrado de
+        un binomio de <a href="./productos-notables.html#reglasProductos">Productos notables</a>,
+        <span class="expresion">(x − 3)<sup>2</sup>&nbsp;=&nbsp;x<sup>2</sup> − 6x + 9</span>. Sin paréntesis saldría
+        x<sup>2</sup> − 3, que es otra función.</p></li>
+      <li><span class="worked-steps__label">El orden importa</span><p>Al revés,
+        <span class="expresion">g(f(x))&nbsp;=&nbsp;x<sup>2</sup> − 3</span>: primero el cuadrado, y luego se resta 3. En
+        x&nbsp;=&nbsp;5, <span class="expresion">g(f(5))&nbsp;=&nbsp;g(25)&nbsp;=&nbsp;22</span>, no 4. Casi siempre, f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g y g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f
+        son distintas.</p></li>
+      <li><span class="worked-steps__label">Su dominio</span><p>Son las x del dominio de g cuyo g(x) está en el dominio
+        de f. Con <span class="expresion">f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span></span> y
+        <span class="expresion">g(x)&nbsp;=&nbsp;x + 5</span>, g acepta todas las x, pero a f le entra x + 5, que no puede
+        ser negativo: <span class="expresion">x + 5&nbsp;≥&nbsp;0</span>, o sea <span class="expresion">x&nbsp;≥&nbsp;−5</span>.
+        El dominio de f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g es <span class="expresion">[−5,&nbsp;∞)</span>, no el de f, que es
+        <span class="expresion">[0,&nbsp;∞)</span>.</p></li>
+      <li><span class="worked-steps__label">Descomponer</span><p>Es al revés: dada una función, se buscan la de adentro y
+        la de afuera. En <span class="expresion">h(x)&nbsp;=&nbsp;<span class="alf-raiz alf-raiz--alta"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x<sup>2</sup> + 1</span></span></span>,
+        lo primero que se calcula es x<sup>2</sup> + 1: ésa es la de adentro,
+        <span class="expresion">g(x)&nbsp;=&nbsp;x<sup>2</sup> + 1</span>. Luego se saca la raíz: ésa es la de afuera,
+        <span class="expresion">f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span></span>. Y
+        <span class="expresion">h(x)&nbsp;=&nbsp;f(g(x))</span>. Así piensa la regla de la cadena de
+        <a href="./derivada.html#reglasFormulas">La derivada</a>: la derivada de la de afuera, en la de adentro, por la
+        derivada de la de adentro.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al revés, casi siempre sale otra.</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span>g(f(x))&nbsp;=&nbsp;x<sup>2</sup> − 3</span></p>
+          <p><span>f(g(5))&nbsp;=&nbsp;f(2)&nbsp;=&nbsp;4</span></p>
+          <p><span>g(f(5))&nbsp;=&nbsp;g(25)&nbsp;=&nbsp;22</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Su dominio: las x de g cuyo g(x) entra a f.</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span>f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span><span class="alf-em"> </span>g(x)&nbsp;=&nbsp;x + 5</span></p>
+          <p><span>f(g(x))&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 5</span></span></span></p>
+          <p><span>x + 5&nbsp;≥&nbsp;0</span></p>
+          <p><span>[−5,&nbsp;∞)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Descomponer es encontrar la de adentro y la de afuera.</p>
+        <div class="tele-formulas alf-formulas-par">
+          <p><span class="tele-formulas__rotulo">Toda</span><span>h(x)&nbsp;=&nbsp;<span class="alf-raiz alf-raiz--alta"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x<sup>2</sup> + 1</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Adentro</span><span>g(x)&nbsp;=&nbsp;x<sup>2</sup> + 1</span></p>
+          <p><span class="tele-formulas__rotulo">Afuera</span><span>f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Así piensa la regla de la cadena.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaAlf" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaAlf">
+        <span class="lesson-section__kicker">Compara</span> Los dos órdenes
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El mismo par,
+      <span class="expresion">f(x)&nbsp;=&nbsp;2x + 1</span> y <span class="expresion">g(x)&nbsp;=&nbsp;x<sup>2</sup></span>, el de
+      las máquinas, compuesto en los dos órdenes: a la izquierda, f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g; a la derecha, g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La composición en los dos órdenes, paso por paso" tabindex="0">
+      <table class="reference-table alf-tabla alf-tabla--compara">
+        <caption class="visually-hidden">Con f(x)&nbsp;=&nbsp;2x + 1 y g(x)&nbsp;=&nbsp;x²: f compuesta con g da 2x² + 1, y g
+          compuesta con f da (2x + 1)², que es 4x² + 4x + 1; en x&nbsp;=&nbsp;2, la primera vale 9 y la segunda, 25</caption>
+        <colgroup><col class="alf-tabla__rotulos"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g</th><th scope="col">g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Primero</th><td>g(x)&nbsp;=&nbsp;x<sup>2</sup></td><td>f(x)&nbsp;=&nbsp;2x + 1</td></tr>
+          <tr><th scope="row">Luego</th><td>f(x<sup>2</sup>)&nbsp;=&nbsp;2x<sup>2</sup> + 1</td><td>g(2x + 1)&nbsp;=&nbsp;(2x + 1)<sup>2</sup></td></tr>
+          <tr><th scope="row">Queda</th><td>2x<sup>2</sup> + 1</td><td>4x<sup>2</sup> + 4x + 1</td></tr>
+          <tr><th scope="row">En 2</th><td>f(4)&nbsp;=&nbsp;9</td><td>g(5)&nbsp;=&nbsp;25</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>En f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g, primero se eleva al cuadrado, y luego se multiplica por 2 y se
+      suma 1. En g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f, primero se multiplica por 2 y se suma 1, y al final se eleva al cuadrado. Por eso salen
+      distintas: en x&nbsp;=&nbsp;2, una vale 9 y la otra, 25, los números de las máquinas.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Con el mismo par, salen distintas.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoAlf" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoAlf">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Primero g, y g(x) entra completa, con paréntesis:</p>
+      <div class="tele-formulas alf-formulas-una">
+        <p><span>f(x)&nbsp;=&nbsp;x<sup>2</sup><span class="alf-em"> </span>g(x)&nbsp;=&nbsp;x − 3</span></p>
+      </div>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f(g(x))&nbsp;=&nbsp;x<sup>2</sup> − 3</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f(g(x))&nbsp;=&nbsp;(x − 3)<sup>2</sup></span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Primero g</span><p>(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x) es f(g(x)): x entra primero a g. f se escribe
+        primero, pero se evalúa al último.</p></li>
+      <li><span class="worked-steps__label">Componer no es multiplicar</span><p>f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g no es f · g. Con
+        <span class="expresion">f(x)&nbsp;=&nbsp;2x + 1</span> y <span class="expresion">g(x)&nbsp;=&nbsp;x<sup>2</sup></span>,
+        <span class="expresion">(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;2x<sup>2</sup> + 1</span>, pero
+        <span class="expresion">(f · g)(x)&nbsp;=&nbsp;(2x + 1)x<sup>2</sup>&nbsp;=&nbsp;2x<sup>3</sup> + x<sup>2</sup></span>.</p></li>
+      <li><span class="worked-steps__label">Con paréntesis</span><p>Al sustituir, g(x) entra completa: con
+        <span class="expresion">f(x)&nbsp;=&nbsp;x<sup>2</sup></span> y <span class="expresion">g(x)&nbsp;=&nbsp;x − 3</span>,
+        <span class="expresion">f(g(x))&nbsp;=&nbsp;(x − 3)<sup>2</sup></span>, no x<sup>2</sup> − 3. En x&nbsp;=&nbsp;5, la buena vale 4, y
+        la otra, 22.</p></li>
+      <li><span class="worked-steps__label">Aunque se cancele</span><p>En el cociente se quitan las x donde g vale 0,
+        aunque luego se cancele un factor:
+        <span class="expresion"><span class="fr"><span class="fr__n">x<sup>2</sup> + 2x</span><span class="fr__d">x + 2</span></span>&nbsp;=&nbsp;x</span>,
+        pero sin x&nbsp;=&nbsp;−2. Su dominio es <span class="expresion">(−∞,&nbsp;−2)&nbsp;∪ (−2,&nbsp;∞)</span>, no todos los
+        reales.</p></li>
+      <li><span class="worked-steps__label">A la vez, no cualquiera</span><p>El dominio de una suma son las x de los dos
+        dominios a la vez. En <span class="expresion"><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span> + <span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x − 4</span></span></span>,
+        la primera pide x&nbsp;≥&nbsp;0 y la segunda, x&nbsp;≥&nbsp;4: el dominio es
+        <span class="expresion">[4,&nbsp;∞)</span>, no <span class="expresion">[0,&nbsp;∞)</span>. En x&nbsp;=&nbsp;1, la segunda raíz
+        no existe.</p></li>
+      <li><span class="worked-steps__label">El menos, a todo</span><p>(f − g)(x) resta todo g(x): el menos le cambia el
+        signo a cada término. Así, <span class="expresion">(x<sup>2</sup> + 1) − (x<sup>2</sup> − 3x + 2)</span> se vuelve
+        <span class="expresion">x<sup>2</sup> + 1 − x<sup>2</sup> + 3x − 2</span>, que da 3x&nbsp;−&nbsp;1.
+        Si sólo le cambias el signo al x<sup>2</sup>, sale −3x + 3, que está mal.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Componer no es multiplicar:</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span>f(x)&nbsp;=&nbsp;2x + 1<span class="alf-em"> </span>g(x)&nbsp;=&nbsp;x<sup>2</sup></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;2x<sup>3</sup> + x<sup>2</sup></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;2x<sup>2</sup> + 1</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En el cociente, quita donde g vale 0, aunque se cancele:</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span><span class="fr"><span class="fr__n">x<sup>2</sup> + 2x</span><span class="fr__d">x + 2</span></span>&nbsp;=&nbsp;x</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(−∞,&nbsp;∞)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(−∞,&nbsp;−2)&nbsp;∪ (−2,&nbsp;∞)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El dominio de la suma: las x de las dos a la vez.</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x</span></span> + <span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x − 4</span></span></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">[0,&nbsp;∞)</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">[4,&nbsp;∞)</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El menos va a cada término de g(x):</p>
+        <div class="tele-formulas alf-formulas-una">
+          <p><span>(x<sup>2</sup> + 1) − (x<sup>2</sup> − 3x + 2)</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−3x + 3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">3x − 1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosAlf" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosAlf">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: cada dominio como intervalo, y cada composición con paréntesis.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Con <span class="alf-junto">f(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span></span> y
+          <span class="alf-junto">g(x)&nbsp;=&nbsp;x − 5,</span> encuentra la suma, el producto y el cociente, con
+          su dominio</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>(f + g)(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span> + x − 5, en [−4,&nbsp;∞)</p>
+          <p>(f · g)(x)&nbsp;=&nbsp;(x − 5)<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span>, en [−4,&nbsp;∞)</p>
+          <p><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span></span><span class="fr__d">x − 5</span></span>, en [−4,&nbsp;5)&nbsp;∪ (5,&nbsp;∞)</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los dominios</span><p>f pide
+            <span class="expresion">x + 4&nbsp;≥&nbsp;0</span>, o sea <span class="expresion">x&nbsp;≥&nbsp;−4</span>:
+            <span class="expresion">[−4,&nbsp;∞)</span>. g es un polinomio: acepta todos los reales.</p></li>
+          <li><span class="worked-steps__label">Suma y producto</span><p>
+            <span class="expresion">(f + g)(x)&nbsp;=&nbsp;<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span> + x − 5</span> y
+            <span class="expresion">(f · g)(x)&nbsp;=&nbsp;(x − 5)<span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span></span>. Existen donde existen las
+            dos: <span class="expresion">[−4,&nbsp;∞)</span>.</p></li>
+          <li><span class="worked-steps__label">Cociente</span><p>
+            <span class="expresion"><span class="alf-coc"><span class="fr"><span class="fr__n">f</span><span class="fr__d">g</span></span></span>(x)&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">x + 4</span></span></span><span class="fr__d">x − 5</span></span></span>.
+            Además, <span class="expresion">g(5)&nbsp;=&nbsp;0</span>: se quita x&nbsp;=&nbsp;5. Queda
+            <span class="expresion">[−4,&nbsp;5)&nbsp;∪ (5,&nbsp;∞)</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p><strong>En x&nbsp;=&nbsp;5, el cociente da
+            <span class="alf-junto"><span class="fr"><span class="fr__n"><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">9</span></span></span><span class="fr__d">0</span></span>:</span> no
+            existe.</strong> En x&nbsp;=&nbsp;−4 sí existen las tres: la suma vale
+            <span class="expresion">0 − 9&nbsp;=&nbsp;−9</span>, y el producto y el cociente, 0. En x&nbsp;=&nbsp;−5, ninguna:
+            <span class="expresion"><span class="alf-raiz"><span class="alf-raiz__signo">√</span><span class="alf-raiz__dentro">−1</span></span></span> no existe.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Con <span class="alf-junto">f(x)&nbsp;=&nbsp;x<sup>2</sup> + 3x</span> y
+          <span class="alf-junto">g(x)&nbsp;=&nbsp;x − 2,</span> desarrolla f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g y g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f, y evalúa las dos en 3</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(x)&nbsp;=&nbsp;x<sup>2</sup> − x − 2</p>
+          <p>(g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f)(x)&nbsp;=&nbsp;x<sup>2</sup> + 3x − 2</p>
+          <p>(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(3)&nbsp;=&nbsp;4 y (g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f)(3)&nbsp;=&nbsp;16</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g</span><p>g(x) entra a f, con paréntesis:
+            <span class="expresion">f(g(x))&nbsp;=&nbsp;(x − 2)<sup>2</sup> + 3(x − 2)</span>. Se desarrolla y se juntan los
+            semejantes: <span class="expresion">x<sup>2</sup> − 4x + 4 + 3x − 6&nbsp;=&nbsp;x<sup>2</sup> − x − 2</span>.</p></li>
+          <li><span class="worked-steps__label">g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f</span><p>f(x) entra a g:
+            <span class="expresion">g(f(x))&nbsp;=&nbsp;(x<sup>2</sup> + 3x) − 2&nbsp;=&nbsp;x<sup>2</sup> + 3x − 2</span>.</p></li>
+          <li><span class="worked-steps__label">En 3</span><p>
+            <span class="expresion">(f<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>g)(3)&nbsp;=&nbsp;f(g(3))&nbsp;=&nbsp;f(1)&nbsp;=&nbsp;4</span> y
+            <span class="expresion">(g<span class="alf-op">&nbsp;<span class="alf-aro">∘</span>&nbsp;</span>f)(3)&nbsp;=&nbsp;g(f(3))&nbsp;=&nbsp;g(18)&nbsp;=&nbsp;16</span>. Con lo desarrollado sale lo
+            mismo: <span class="expresion">9 − 3 − 2&nbsp;=&nbsp;4</span> y <span class="expresion">9 + 9 − 2&nbsp;=&nbsp;16</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Son distintas:
+            x<sup>2</sup> − x − 2 y x<sup>2</sup> + 3x − 2.</strong> En 3, una vale 4 y la otra, 16.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["alf-opera", "alf-dominio", "alf-compon", "alf-descompon", "alf-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>algebra-<wbr>funciones.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h2m2 0h1m1 0h1m1 0h1m4 0h2m1 0h1m4 0h7M4 5.5h1m5 0h1m3 0h1m1 0h1m3 0h2m2 0h1m1 0h1m2 0h4m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h4m6 0h2m4 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h4m3 0h3m6 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h4m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h2m2 0h2m3 0h1m8 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1M4 12.5h1m1 0h5m3 0h1m1 0h5m2 0h1m3 0h4m3 0h5M5 13.5h1m1 0h1m3 0h1m1 0h2m3 0h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h1m3 0h1m1 0h2m1 0h2m1 0h2m1 0h3m1 0h1m2 0h1m1 0h4m1 0h3m2 0h3M4 15.5h1m2 0h1m1 0h1m1 0h4m1 0h2m1 0h1m3 0h5m2 0h1m2 0h1m1 0h2m3 0h1M4 16.5h4m2 0h1m1 0h1m4 0h1m1 0h3m1 0h1m2 0h9m1 0h1m1 0h3M7 17.5h1m3 0h2m2 0h4m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1M4 18.5h1m2 0h1m2 0h1m1 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h4m2 0h4m2 0h1M5 19.5h4m3 0h5m1 0h1m1 0h1m4 0h1m1 0h1m4 0h5M4 20.5h1m1 0h1m3 0h2m2 0h4m4 0h1m1 0h1m1 0h9m1 0h1m1 0h3M6 21.5h4m2 0h6m1 0h2m4 0h3m1 0h2m1 0h1m6 0h1M5 22.5h1m2 0h3m2 0h2m1 0h3m5 0h3m4 0h1m3 0h1m1 0h1m1 0h2M6 23.5h1m2 0h1m4 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h1m2 0h1m2 0h2m5 0h1M4 24.5h2m2 0h1m1 0h1m4 0h2m4 0h1m4 0h9m1 0h3M4 25.5h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1M4 26.5h2m1 0h1m2 0h1m5 0h1m1 0h2m1 0h1m2 0h2m2 0h1m1 0h2m1 0h1m1 0h3m1 0h2M4 27.5h1m2 0h2m2 0h2m1 0h1m1 0h2m1 0h4m2 0h1m1 0h2m1 0h3m1 0h3m3 0h1M5 28.5h3m1 0h2m4 0h3m1 0h2m2 0h1m2 0h1m1 0h4m1 0h2m1 0h1m1 0h3M4 29.5h3m2 0h1m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m4 0h1m2 0h1m1 0h1M4 30.5h1m1 0h2m1 0h3m3 0h1m1 0h4m2 0h1m1 0h2m3 0h4m1 0h1m3 0h2M4 31.5h1m6 0h4m2 0h1m1 0h1m2 0h5m1 0h1m2 0h2m1 0h2m4 0h1M4 32.5h1m1 0h1m1 0h4m1 0h2m1 0h1m1 0h4m1 0h1m2 0h11m1 0h1M12 33.5h1m7 0h1m2 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m4 0h2m1 0h3m1 0h1m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m3 0h2m1 0h2m2 0h1m1 0h1m6 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m3 0h1m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h3m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h1m1 0h4m4 0h1m14 0h4M4 39.5h1m5 0h1m6 0h2m1 0h1m1 0h4m1 0h2m2 0h4m1 0h1m3 0h1M4 40.5h7m1 0h3m1 0h3m1 0h2m4 0h1m2 0h2m2 0h1m2 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaAlf">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaAlf">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:algebra-funciones" data-modos='[
+      {"id":"opera","nombre":"Opera","generadores":["alf-opera"]},
+      {"id":"dominio","nombre":"El dominio","generadores":["alf-dominio"]},
+      {"id":"compon","nombre":"Compón","generadores":["alf-compon"]},
+      {"id":"descompon","nombre":"Descompón","generadores":["alf-descompon"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["alf-ideas","alf-opera","alf-dominio","alf-compon","alf-descompon"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-algebra-funciones.pdf?v=20261221" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/continuidad.html">También esta semana: la continuidad →</a>
+  </nav>
+</footer>
+</body>
+</html>
