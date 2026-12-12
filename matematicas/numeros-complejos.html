@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Los números complejos · Matemáticas · Tercial</title>
+<meta name="description" content="Los números complejos: la unidad imaginaria i, las raíces de los negativos, la forma a + bi, la suma, la resta, la multiplicación, las potencias de i, el conjugado y las ecuaciones de segundo grado sin solución real. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-numeros-complejos">
+<meta name="tercial:resource-title" content="Los números complejos">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="numeros-complejos">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./numeros-complejos.css?v=20261222">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-numeros-complejos.js?v=20261222"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-numeros-complejos.js?v=20261222"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 34&nbsp;·&nbsp;Matemáticas</p>
+    <h1 class="hero__title">Los números <em>complejos</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Ningún número real al cuadrado da −1, así que x<sup>2</sup> +&nbsp;1&nbsp;=&nbsp;0 no tiene
+      solución real. Con un número nuevo, la i, sí la tiene. Aquí ves la unidad imaginaria i, las raíces de los
+      negativos, la forma a +&nbsp;bi, la suma, la resta, la multiplicación, las potencias de i y el conjugado.</span><span data-solo-proyeccion>La
+      unidad imaginaria i, las raíces de los negativos, la forma a +&nbsp;bi, la suma, la resta, la multiplicación, las
+      potencias de i y el conjugado.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 34</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/distancia-punto-recta.html">También esta semana: la distancia de un punto a una recta</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaCx" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaCx">
+        <span class="lesson-section__kicker">Idea central</span> Un número nuevo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Ningún real al cuadrado da negativo: x<sup>2</sup> +&nbsp;1&nbsp;=&nbsp;0 no tiene solución real.</p>
+      <div class="tele-formulas cx-formulas-par">
+        <p><span class="tele-formulas__rotulo">Se inventa</span><span>i<sup>2</sup>&nbsp;=&nbsp;−1</span></p>
+        <p><span class="tele-formulas__rotulo">Entonces</span><span>x&nbsp;=&nbsp;i o x&nbsp;=&nbsp;−i</span></p>
+      </div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un número <em>nuevo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Un número real al cuadrado nunca da negativo: <span class="expresion">3<sup>2</sup>&nbsp;=&nbsp;9</span> y
+          <span class="expresion">(−3)<sup>2</sup>&nbsp;=&nbsp;9</span>, porque menos por menos da más, como en
+          <a href="./signos.html#reglasProducto">Operaciones con signos</a>. Por eso
+          <span class="expresion">x<sup>2</sup> +&nbsp;1&nbsp;=&nbsp;0</span>, que pide <span class="expresion">x<sup>2</sup>&nbsp;=&nbsp;−1</span>, no tiene
+          solución real.</p>
+        <p>Se inventa un número nuevo, la <strong>unidad imaginaria</strong> i, con una sola regla:
+          <span class="expresion">i<sup>2</sup>&nbsp;=&nbsp;−1</span>. Con ella, x<sup>2</sup> +&nbsp;1&nbsp;=&nbsp;0 tiene dos soluciones,
+          <span class="expresion">x&nbsp;=&nbsp;i</span> y <span class="expresion">x&nbsp;=&nbsp;−i</span>, porque
+          <span class="expresion">(−i)<sup>2</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;=&nbsp;−1</span>.</p>
+        <p>Los números de la forma a +&nbsp;bi, con a y b reales, se llaman <strong>complejos</strong>. Se suman, se restan y
+          se multiplican como los binomios de álgebra, con una sola diferencia: cada i<sup>2</sup> se cambia por −1.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura&nbsp;·&nbsp;2&nbsp;min</span>
+      </footer>
+    </article>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con la i, los números a +&nbsp;bi se suman, se restan y se multiplican como binomios.</p>
+        <p class="tele-idea__apoyo">Al final, i<sup>2</sup> se cambia por −1.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="leccion-escena cx-observa" aria-labelledby="observaCx" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCx">
+        <span class="lesson-section__kicker">Observa</span> La vuelta de la i y la suma con flechas
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>En el plano complejo, a +&nbsp;bi es el punto (a, b), en unos ejes con la
+      misma escala. Primero, el 1 se multiplica por i una y otra vez.</p>
+    <figure class="leccion-figura cx-escena-figura">
+      <svg class="escena-mate cx-escena" data-escena-cx="vuelta" viewBox="0 0 640 360" role="img" aria-labelledby="cxVueltaTitulo">
+        <title id="cxVueltaTitulo">El plano complejo, con la misma escala en los dos ejes y la circunferencia de radio 1
+          punteada. Una flecha va del origen al 1. Se multiplica por i una y otra vez: cada vez, la flecha gira un cuarto
+          de vuelta, contra las manecillas del reloj, y se detiene en i, en −1, en −i y otra vez en 1. En cada parada se
+          escribe la potencia: i a la 1 es i, i² es −1, i³ es −i, i a la 4 es 1. Una segunda vuelta escribe de i a la 5
+          hasta i a la 8, al lado de las primeras: i, −1, −i y 1 otra vez. Al final: se repite cada 4.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Cada vez, un cuarto de vuelta.</strong><span data-solo-lectura> Multiplicar por i gira la flecha 90°,
+        contra las manecillas del reloj: 1, i, −1, −i y otra vez 1. Por eso las potencias de i se repiten cada 4:
+        i<sup>5</sup>&nbsp;=&nbsp;i, como i<sup>1</sup>; i<sup>6</sup>&nbsp;=&nbsp;−1, como i<sup>2</sup>.</span><span data-solo-proyeccion> Por eso las potencias de i se repiten
+        cada 4.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="vuelta">Repetir la animación</button>
+    </div>
+
+    <div class="cx-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, una suma: <span class="expresion">(4 +&nbsp;i) +&nbsp;(−2 +&nbsp;3i)</span>.
+        Cada complejo es una flecha desde el origen hasta su punto.</p>
+      <figure class="leccion-figura cx-escena-figura">
+        <svg class="escena-mate cx-escena" data-escena-cx="suma" viewBox="0 0 640 360" role="img" aria-labelledby="cxSumaTitulo">
+          <title id="cxSumaTitulo">El plano complejo, de −3 a 5 en el eje real y de −1 a 5 en el imaginario, con la misma
+            escala en los dos ejes. La flecha de 4 + i va del origen al punto (4, 1). Aparece la de −2 + 3i, del origen al
+            punto (−2, 3), y se desliza sin girar hasta empezar en la punta de la primera: va de (4, 1) a (2, 4). La suma
+            es la flecha del origen a (2, 4): real, 4 − 2 = 2; imaginaria, 1 + 3 = 4. La suma es 2 + 4i.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Real con real e imaginaria con imaginaria.</strong><span data-solo-lectura> La segunda flecha se pone
+          en la punta de la primera: desde (4, 1), avanza −2 en el eje real y 3 en el imaginario. La suma es la flecha del
+          origen al final: <span class="expresion">4 −&nbsp;2&nbsp;=&nbsp;2</span> y <span class="expresion">1 +&nbsp;3&nbsp;=&nbsp;4</span>, el punto
+          (2, 4), o sea, 2 +&nbsp;4i.</span><span data-solo-proyeccion> La segunda flecha va en la punta de la
+          primera.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="suma">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasForma" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasForma">
+        <span class="lesson-section__kicker">Reglas</span> La unidad imaginaria y la forma de un complejo
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La raíz de un negativo ya existe: se saca la i.</p>
+      <div class="tele-formulas cx-formulas-una">
+        <p><span>√−25&nbsp;=&nbsp;5i</span></p>
+        <p><span>√−7&nbsp;=&nbsp;i√7</span></p>
+        <p><span>√−12&nbsp;=&nbsp;i√12&nbsp;=&nbsp;2i√3</span></p>
+      </div>
+      <p class="tele-idea__apoyo">La raíz que queda se simplifica como siempre.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Qué es i, cómo se saca la raíz de un negativo y cómo se lee un complejo.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La unidad imaginaria</span><p>i es el número con
+        <span class="expresion">i<sup>2</sup>&nbsp;=&nbsp;−1</span>; por eso se escribe <span class="expresion">i&nbsp;=&nbsp;√−1</span>. Si a es
+        positivo, <span class="expresion">√−a&nbsp;=&nbsp;i√a</span>: la raíz de un negativo es i por la raíz del positivo.
+        <span class="expresion">√−25&nbsp;=&nbsp;i√25&nbsp;=&nbsp;5i</span>, y se comprueba al revés:
+        <span class="expresion">(5i)<sup>2</sup>&nbsp;=&nbsp;25i<sup>2</sup>&nbsp;=&nbsp;−25</span>.</p></li>
+      <li><span class="worked-steps__label">La raíz que queda</span><p>Se simplifica como en
+        <a href="./potencias-radicales.html#reglasRadicales">Potencias y radicales</a>:
+        <span class="expresion">√−12&nbsp;=&nbsp;i√12&nbsp;=&nbsp;i√(4&nbsp;·&nbsp;3)&nbsp;=&nbsp;2i√3</span>. Si no sale ningún cuadrado, se queda como está:
+        <span class="expresion">√−7&nbsp;=&nbsp;i√7</span>. La i va antes de la raíz, para que no parezca que está adentro.</p></li>
+      <li><span class="worked-steps__label cx-rotulo-formula">La forma a +&nbsp;bi</span><p>Un complejo se escribe a +&nbsp;bi: a es la
+        <strong>parte real</strong> y b, la <strong>parte imaginaria</strong>. La parte imaginaria es un número real,
+        sin la i: en 6 −&nbsp;2i, la parte real es 6 y la imaginaria, −2. Si b es negativo, se escribe a −&nbsp;bi; i y −i van
+        sin el 1.</p></li>
+      <li><span class="worked-steps__label">Real o imaginario puro</span><p>Si b&nbsp;=&nbsp;0, el complejo es un real:
+        <span class="expresion">7&nbsp;=&nbsp;7 +&nbsp;0i</span>. Si a&nbsp;=&nbsp;0, es un <strong>imaginario puro</strong>:
+        <span class="expresion">4i&nbsp;=&nbsp;0 +&nbsp;4i</span>. Los reales también son complejos: los que tienen la parte
+        imaginaria en 0.</p></li>
+      <li><span class="worked-steps__label">Dos complejos iguales</span><p>Son iguales si tienen la misma parte real y la
+        misma imaginaria. Si <span class="expresion">x +&nbsp;yi&nbsp;=&nbsp;5 −&nbsp;3i</span>, con x y y reales, entonces
+        <span class="expresion">x&nbsp;=&nbsp;5</span> y <span class="expresion">y&nbsp;=&nbsp;−3</span>.</p></li>
+      <li><span class="worked-steps__label">El plano complejo</span><p>a +&nbsp;bi se dibuja como el punto (a, b): la parte
+        real en el eje horizontal, el eje real, y la imaginaria en el vertical, el eje imaginario. −2 +&nbsp;3i es el punto
+        (−2, 3); 4i, el (0, 4); y −5, el (−5, 0), sobre el eje real.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En a +&nbsp;bi, a es la parte real y b, la parte imaginaria: un número real, sin la i.</p>
+        <div class="tele-formulas">
+          <p><span class="tele-formulas__rotulo">Parte real</span><span>6 −&nbsp;2i</span><span class="tele-formulas__flecha">→</span><span>6</span></p>
+          <p><span class="tele-formulas__rotulo">Parte imaginaria</span><span>6 −&nbsp;2i</span><span class="tele-formulas__flecha">→</span><span>−2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si b&nbsp;=&nbsp;0, es un real; si a&nbsp;=&nbsp;0, es un imaginario puro.</p>
+        <div class="tele-formulas cx-formulas-par">
+          <p><span class="tele-formulas__rotulo">Real</span><span>7&nbsp;=&nbsp;7 +&nbsp;0i</span></p>
+          <p><span class="tele-formulas__rotulo">Imaginario puro</span><span>4i&nbsp;=&nbsp;0 +&nbsp;4i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Dos complejos son iguales si tienen la misma parte real y la misma imaginaria.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>x +&nbsp;yi&nbsp;=&nbsp;5 −&nbsp;3i</span></p>
+          <p><span>x&nbsp;=&nbsp;5 y y&nbsp;=&nbsp;−3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">a +&nbsp;bi es el punto (a, b): la parte real en el eje horizontal; la imaginaria, en el vertical.</p>
+        <div class="tele-formulas cx-formulas-par">
+          <p><span class="tele-formulas__rotulo">Complejo</span><span>−2 +&nbsp;3i</span></p>
+          <p><span class="tele-formulas__rotulo">Punto</span><span>(−2, 3)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasOperaciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasOperaciones">
+        <span class="lesson-section__kicker">Reglas</span> Sumar, restar y multiplicar
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Real con real e imaginaria con imaginaria, como términos semejantes.</p>
+      <div class="tele-formulas cx-formulas-par">
+        <p><span class="tele-formulas__rotulo">Suma</span><span>(5 +&nbsp;2i) +&nbsp;(1 −&nbsp;6i)</span></p>
+        <p><span class="tele-formulas__rotulo">Real</span><span>5 +&nbsp;1&nbsp;=&nbsp;6</span></p>
+        <p><span class="tele-formulas__rotulo">Imaginaria</span><span>2 −&nbsp;6&nbsp;=&nbsp;−4</span></p>
+        <p><span class="tele-formulas__rotulo">Queda</span><span>6 −&nbsp;4i</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con la i, las cuentas son las de álgebra; al final, cada i<sup>2</sup> se cambia
+      por −1.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Sumar</span><p>Real con real e imaginaria con imaginaria, como los términos
+        semejantes de <a href="./expresiones-algebraicas.html#reglasReducir">Expresiones algebraicas</a>:
+        en <span class="expresion">(5 +&nbsp;2i) +&nbsp;(1 −&nbsp;6i)</span>, la real es <span class="expresion">5 +&nbsp;1&nbsp;=&nbsp;6</span> y la
+        imaginaria, <span class="expresion">2 −&nbsp;6&nbsp;=&nbsp;−4</span>. Queda <span class="expresion">6 −&nbsp;4i</span>.</p></li>
+      <li><span class="worked-steps__label">Restar</span><p>El menos de enfrente del paréntesis cambia el signo de sus
+        dos partes: <span class="expresion">(5 +&nbsp;2i) −&nbsp;(1 −&nbsp;6i)</span>&nbsp;=&nbsp;5 +&nbsp;2i −&nbsp;1 +&nbsp;6i. La real es
+        <span class="expresion">5 −&nbsp;1&nbsp;=&nbsp;4</span> y la imaginaria, <span class="expresion">2 +&nbsp;6&nbsp;=&nbsp;8</span>. Queda
+        <span class="expresion">4 +&nbsp;8i</span>.</p></li>
+      <li><span class="worked-steps__label">Multiplicar</span><p>Cada término por cada término, como los binomios de
+        <a href="./productos-notables.html#reglasProductos">Productos notables</a>:
+        <span class="expresion"><span class="cx-junto">(1 +&nbsp;2i)(3 −&nbsp;i)</span></span>&nbsp;=&nbsp;3 −&nbsp;i +&nbsp;6i −&nbsp;2i<sup>2</sup>. Al final, i<sup>2</sup> se cambia por −1:
+        <span class="expresion">−2i<sup>2</sup>&nbsp;=&nbsp;2</span>. Se juntan los semejantes: <span class="expresion">3 +&nbsp;2&nbsp;=&nbsp;5</span> y
+        <span class="expresion">−i +&nbsp;6i&nbsp;=&nbsp;5i</span>. Queda <span class="expresion">5 +&nbsp;5i</span>.</p></li>
+      <li><span class="worked-steps__label">El conjugado</span><p>El conjugado de a +&nbsp;bi es a −&nbsp;bi: la parte real se
+        queda y la imaginaria cambia de signo. El de 1 +&nbsp;2i es 1 −&nbsp;2i. Su producto es el de los binomios conjugados:
+        <span class="expresion"><span class="cx-junto">(a +&nbsp;bi)(a −&nbsp;bi)</span></span>&nbsp;=&nbsp;a<sup>2</sup> −&nbsp;b<sup>2</sup>i<sup>2</sup>&nbsp;=&nbsp;a<sup>2</sup> +&nbsp;b<sup>2</sup>, porque
+        <span class="expresion">−b<sup>2</sup>i<sup>2</sup>&nbsp;=&nbsp;+b<sup>2</sup></span>. Es un número real: <span class="expresion"><span class="cx-junto">(1 +&nbsp;2i)(1 −&nbsp;2i)</span></span>&nbsp;=&nbsp;1 −&nbsp;4i<sup>2</sup>&nbsp;=&nbsp;1 +&nbsp;4&nbsp;=&nbsp;5.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al restar, el menos cambia el signo de las dos partes.</p>
+        <div class="tele-formulas cx-formulas-par">
+          <p><span class="tele-formulas__rotulo">Resta</span><span>(5 +&nbsp;2i) −&nbsp;(1 −&nbsp;6i)</span></p>
+          <p><span class="tele-formulas__rotulo">Sin paréntesis</span><span>5 +&nbsp;2i −&nbsp;1 +&nbsp;6i</span></p>
+          <p><span class="tele-formulas__rotulo">Queda</span><span>4 +&nbsp;8i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada término por cada término, como los binomios; al final, i<sup>2</sup>&nbsp;=&nbsp;−1.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span><span class="cx-junto">(1 +&nbsp;2i)(3 −&nbsp;i)</span></span></p>
+          <p><span>= 3 −&nbsp;i +&nbsp;6i −&nbsp;2i<sup>2</sup></span></p>
+          <p><span>= 3 +&nbsp;5i +&nbsp;2</span></p>
+          <p><span>= 5 +&nbsp;5i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El conjugado de a +&nbsp;bi es a −&nbsp;bi; su producto es real.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span><span class="cx-junto">(1 +&nbsp;2i)(1 −&nbsp;2i)</span></span></p>
+          <p><span>= 1 −&nbsp;4i<sup>2</sup></span></p>
+          <p><span>= 1 +&nbsp;4&nbsp;=&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>El puente con La distancia de un punto a una recta:</strong>
+      3 +&nbsp;4i es el punto (3, 4). Su distancia al origen sale con Pitágoras, como la distancia entre dos puntos de
+      <a href="./recta.html#reglasDistancia">La recta</a>: <span class="expresion">√(3<sup>2</sup> +&nbsp;4<sup>2</sup>)&nbsp;=&nbsp;√25&nbsp;=&nbsp;5</span>. Esa
+      distancia se llama el <strong>módulo</strong> del complejo. Su cuadrado sale de multiplicar por el conjugado:
+      <span class="expresion"><span class="cx-junto">(3 +&nbsp;4i)(3 −&nbsp;4i)</span></span>&nbsp;=&nbsp;9 +&nbsp;16&nbsp;=&nbsp;25. La misma cuenta, la raíz de una suma de
+      cuadrados, está abajo de la fórmula de
+      <a href="../matematicas/distancia-punto-recta.html">La distancia de un punto a una recta</a>.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">3 +&nbsp;4i es el punto (3, 4), a 5 del origen; por su conjugado, da 25.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>√(3<sup>2</sup> +&nbsp;4<sup>2</sup>)&nbsp;=&nbsp;5</span></p>
+          <p><span><span class="cx-junto">(3 +&nbsp;4i)(3 −&nbsp;4i)</span>&nbsp;=&nbsp;9 +&nbsp;16&nbsp;=&nbsp;25</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPotencias" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPotencias">
+        <span class="lesson-section__kicker">Reglas</span> Las potencias de i y las ecuaciones
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las potencias de i se repiten cada 4.</p>
+      <div class="tele-formulas cx-formulas-cuatro">
+        <p><span>i<sup>1</sup>&nbsp;=&nbsp;i</span></p>
+        <p><span>i<sup>2</sup>&nbsp;=&nbsp;−1</span></p>
+        <p><span>i<sup>3</sup>&nbsp;=&nbsp;−i</span></p>
+        <p><span>i<sup>4</sup>&nbsp;=&nbsp;1</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Después de i<sup>4</sup>&nbsp;=&nbsp;1, vuelve a empezar.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cómo se calcula i<sup>n</sup> con n grande, y qué pasa con una ecuación de segundo
+      grado sin solución real.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El ciclo</span><p><span class="expresion">i<sup>1</sup>&nbsp;=&nbsp;i</span> e
+        <span class="expresion">i<sup>2</sup>&nbsp;=&nbsp;−1</span>. Cada potencia es la anterior por i:
+        <span class="expresion">i<sup>3</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;·&nbsp;i&nbsp;=&nbsp;−i</span> e <span class="expresion">i<sup>4</sup>&nbsp;=&nbsp;i<sup>3</sup>&nbsp;·&nbsp;i&nbsp;=&nbsp;−i<sup>2</sup>&nbsp;=&nbsp;1</span>.
+        Con i<sup>4</sup>&nbsp;=&nbsp;1, todo vuelve a empezar: i<sup>5</sup>&nbsp;=&nbsp;i, i<sup>6</sup>&nbsp;=&nbsp;−1, i<sup>7</sup>&nbsp;=&nbsp;−i, i<sup>8</sup>&nbsp;=&nbsp;1. Las potencias se repiten cada 4:
+        i, −1, −i, 1.</p></li>
+      <li><span class="worked-steps__label">Manda el residuo</span><p>Para i<sup>n</sup>, se divide n entre 4. Cada 4 es una vuelta
+        completa, que da 1; manda lo que sobra, el residuo. <span class="expresion">27&nbsp;=&nbsp;4&nbsp;·&nbsp;6 +&nbsp;3</span>, así que
+        <span class="expresion">i<sup>27</sup>&nbsp;=&nbsp;i<sup>24</sup>&nbsp;·&nbsp;i<sup>3</sup></span>&nbsp;=&nbsp;(i<sup>4</sup>)<sup>6</sup>&nbsp;·&nbsp;i<sup>3</sup>&nbsp;=&nbsp;1&nbsp;·&nbsp;(−i)&nbsp;=&nbsp;−i.</p></li>
+      <li><span class="worked-steps__label">Residuo 2 y residuo 0</span><p><span class="expresion">50&nbsp;=&nbsp;4&nbsp;·&nbsp;12 +&nbsp;2</span>,
+        así que <span class="expresion">i<sup>50</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;=&nbsp;−1</span>. Con residuo 0, la potencia vale 1:
+        <span class="expresion">80&nbsp;=&nbsp;4&nbsp;·&nbsp;20</span>, así que <span class="expresion">i<sup>80</sup>&nbsp;=&nbsp;(i<sup>4</sup>)<sup>20</sup>&nbsp;=&nbsp;1</span>.</p></li>
+      <li><span class="worked-steps__label">Las ecuaciones</span><p>Con la fórmula general de
+        <a href="./cuadraticas-sistemas.html#reglasFormula">Ecuaciones de segundo grado y sistemas</a>,
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−b ±&nbsp;√(b<sup>2</sup> −&nbsp;4ac)</span><span class="fr__d">2a</span></span></span>. Si el discriminante,
+        <span class="expresion">b<sup>2</sup> −&nbsp;4ac</span>, es negativo, no hay solución real, como en
+        <a href="./cuadraticas-sistemas.html#comparaDiscriminante">¿Cuántas soluciones?</a>; con la i, esa raíz ya
+        existe, y salen dos soluciones complejas, conjugadas: p +&nbsp;qi y p −&nbsp;qi.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>En <span class="expresion">x<sup>2</sup> −&nbsp;2x +&nbsp;3&nbsp;=&nbsp;0</span>,
+        a&nbsp;=&nbsp;1, b&nbsp;=&nbsp;−2 y c&nbsp;=&nbsp;3. <span class="expresion">b<sup>2</sup> −&nbsp;4ac&nbsp;=&nbsp;4 −&nbsp;12&nbsp;=&nbsp;−8</span>, y
+        <span class="expresion">√−8&nbsp;=&nbsp;i√8&nbsp;=&nbsp;2i√2</span>. Entonces
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2 ±&nbsp;2i√2</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;1 ±&nbsp;i√2</span>: las soluciones son 1 +&nbsp;i√2 y 1 −&nbsp;i√2.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Para i<sup>n</sup>, divide n entre 4: manda el residuo.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>27&nbsp;=&nbsp;4&nbsp;·&nbsp;6 +&nbsp;3</span></p>
+          <p><span>i<sup>27</sup>&nbsp;=&nbsp;i<sup>24</sup>&nbsp;·&nbsp;i<sup>3</sup></span></p>
+          <p><span>= 1&nbsp;·&nbsp;(−i)&nbsp;=&nbsp;−i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con residuo 0, la potencia vale 1.</p>
+        <div class="tele-pizarron cx-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Residuo 2</p>
+            <p>50&nbsp;=&nbsp;4&nbsp;·&nbsp;12 +&nbsp;2</p>
+            <p>i<sup>50</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;=&nbsp;−1</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Residuo 0</p>
+            <p>80&nbsp;=&nbsp;4&nbsp;·&nbsp;20</p>
+            <p>i<sup>80</sup>&nbsp;=&nbsp;1</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con discriminante negativo salen dos soluciones conjugadas.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>x<sup>2</sup> −&nbsp;2x +&nbsp;3&nbsp;=&nbsp;0</span></p>
+          <p><span>b<sup>2</sup> −&nbsp;4ac&nbsp;=&nbsp;4 −&nbsp;12&nbsp;=&nbsp;−8</span></p>
+          <p><span>√−8&nbsp;=&nbsp;2i√2</span></p>
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2 ±&nbsp;2i√2</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;1 ±&nbsp;i√2</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaCx" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaCx">
+        <span class="lesson-section__kicker">Compara</span> Con x y con i
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El mismo producto de binomios, con x y con i. Las cuentas son las mismas
+      hasta el final: x<sup>2</sup> se queda, e i<sup>2</sup> se vuelve −1.</p>
+    <div class="reference-table-wrap" role="region" aria-label="Un producto de binomios con x y con i" tabindex="0">
+      <table class="reference-table cx-tabla">
+        <caption class="visually-hidden">El producto <span class="cx-junto">(2 +&nbsp;3x)(1 −&nbsp;2x)</span> y el producto <span class="cx-junto">(2 +&nbsp;3i)(1 −&nbsp;2i)</span>, paso a paso: las
+          mismas cuentas hasta que i² se vuelve −1. Con x queda −6x² −&nbsp;x +&nbsp;2; con i, 8 −&nbsp;i</caption>
+        <colgroup><col class="cx-tabla__rotulo"><col class="cx-tabla__cuenta"><col class="cx-tabla__cuenta"></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Con x</th><th scope="col">Con i</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Multiplica</th><td><span class="cx-junto">(2 +&nbsp;3x)(1 −&nbsp;2x)</span></td><td><span class="cx-junto">(2 +&nbsp;3i)(1 −&nbsp;2i)</span></td></tr>
+          <tr><th scope="row">Término por término</th><td>2 −&nbsp;4x +&nbsp;3x −&nbsp;6x<sup>2</sup></td><td>2 −&nbsp;4i +&nbsp;3i −&nbsp;6i<sup>2</sup></td></tr>
+          <tr><th scope="row">Junta</th><td>2 −&nbsp;x −&nbsp;6x<sup>2</sup></td><td>2 −&nbsp;i −&nbsp;6i<sup>2</sup></td></tr>
+          <tr><th scope="row">El cuadrado</th><td>−6x<sup>2</sup> se queda</td><td>−6i<sup>2</sup>&nbsp;=&nbsp;6</td></tr>
+          <tr><th scope="row">Queda</th><td>−6x<sup>2</sup> −&nbsp;x +&nbsp;2</td><td>8 −&nbsp;i</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Con x, el resultado se ordena por grados: −6x<sup>2</sup> −&nbsp;x +&nbsp;2. Con i, se
+      escribe en la forma a +&nbsp;bi: primero la parte real, <span class="expresion">2 +&nbsp;6&nbsp;=&nbsp;8</span>, y luego la
+      imaginaria, −1: <span class="expresion">8 −&nbsp;i</span>.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>Las mismas cuentas; con i, i<sup>2</sup>&nbsp;=&nbsp;−1.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoCx" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoCx">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">i<sup>2</sup> es −1, no 1: el término −3i<sup>2</sup> vale +3.</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−3i<sup>2</sup>&nbsp;=&nbsp;−3</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−3i<sup>2</sup>&nbsp;=&nbsp;−3(−1)&nbsp;=&nbsp;3</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label cx-rotulo-formula">i<sup>2</sup> es −1, no 1</span><p>El término −3i<sup>2</sup> vale +3:
+        <span class="expresion">−3i<sup>2</sup>&nbsp;=&nbsp;−3(−1)&nbsp;=&nbsp;3</span>. Con i<sup>2</sup>&nbsp;=&nbsp;1 saldría −3, con el signo al revés.</p></li>
+      <li><span class="worked-steps__label">Dos raíces de negativos</span><p>
+        <span class="expresion">√−4&nbsp;·&nbsp;√−9</span> no es <span class="expresion">√36&nbsp;=&nbsp;6</span>. Primero se saca la i de
+        cada una: <span class="expresion">√−4&nbsp;=&nbsp;2i</span> y <span class="expresion">√−9&nbsp;=&nbsp;3i</span>, así que
+        <span class="expresion">2i&nbsp;·&nbsp;3i&nbsp;=&nbsp;6i<sup>2</sup>&nbsp;=&nbsp;−6</span>. Juntar dos raíces en una, como en
+        <a href="./potencias-radicales.html#reglasRadicales">Potencias y radicales</a>, vale con positivos; con dos
+        negativos, no.</p></li>
+      <li><span class="worked-steps__label">La parte imaginaria</span><p>En 3 −&nbsp;5i, la parte imaginaria es −5, un número
+        real: la i no es parte de ella. La parte real es 3.</p></li>
+      <li><span class="worked-steps__label">El menos, a las dos partes</span><p>
+        <span class="expresion">(6 +&nbsp;i) −&nbsp;(2 −&nbsp;3i)</span>&nbsp;=&nbsp;6 +&nbsp;i −&nbsp;2 +&nbsp;3i&nbsp;=&nbsp;4 +&nbsp;4i. Si el menos cambia sólo la parte
+        real, sale 4 −&nbsp;2i.</p></li>
+      <li><span class="worked-steps__label">El conjugado</span><p>Cambia sólo el signo de la parte imaginaria: el de
+        −2 +&nbsp;7i es −2 −&nbsp;7i, y la parte real, −2, se queda. 2 −&nbsp;7i cambió los dos signos.</p></li>
+      <li><span class="worked-steps__label">El cuadrado no se reparte</span><p>(a +&nbsp;bi)<sup>2</sup> no es a<sup>2</sup> +&nbsp;b<sup>2</sup>: es un binomio
+        al cuadrado, como en <a href="./productos-notables.html#cuidadoProductos">Productos notables</a>:
+        <span class="expresion">(3 +&nbsp;2i)<sup>2</sup></span>&nbsp;=&nbsp;9 +&nbsp;12i +&nbsp;4i<sup>2</sup>&nbsp;=&nbsp;9 +&nbsp;12i −&nbsp;4&nbsp;=&nbsp;5 +&nbsp;12i. a<sup>2</sup> +&nbsp;b<sup>2</sup>&nbsp;=&nbsp;13 es otra
+        cuenta: el producto por el conjugado, <span class="expresion"><span class="cx-junto">(3 +&nbsp;2i)(3 −&nbsp;2i)</span>&nbsp;=&nbsp;13</span>.</p></li>
+      <li><span class="worked-steps__label">El residuo, no el cociente</span><p>
+        <span class="expresion">34&nbsp;=&nbsp;4&nbsp;·&nbsp;8 +&nbsp;2</span>: el cociente es 8 y el residuo, 2. Manda el residuo:
+        <span class="expresion">i<sup>34</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;=&nbsp;−1</span>, no i<sup>8</sup>&nbsp;=&nbsp;1.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Juntar raíces en una vale con positivos; con dos negativos, no.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">√−4&nbsp;·&nbsp;√−9&nbsp;=&nbsp;√36&nbsp;=&nbsp;6</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2i&nbsp;·&nbsp;3i&nbsp;=&nbsp;6i<sup>2</sup>&nbsp;=&nbsp;−6</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La parte imaginaria es un número real, sin la i.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>3 −&nbsp;5i</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−5i</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al restar, el menos va a las dos partes.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>(6 +&nbsp;i) −&nbsp;(2 −&nbsp;3i)</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">6 +&nbsp;i −&nbsp;2 −&nbsp;3i&nbsp;=&nbsp;4 −&nbsp;2i</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">6 +&nbsp;i −&nbsp;2 +&nbsp;3i&nbsp;=&nbsp;4 +&nbsp;4i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El conjugado cambia sólo el signo de la parte imaginaria.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>−2 +&nbsp;7i</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2 −&nbsp;7i</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−2 −&nbsp;7i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">(a +&nbsp;bi)<sup>2</sup> es un binomio al cuadrado.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>(3 +&nbsp;2i)<sup>2</sup></span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">9 +&nbsp;4&nbsp;=&nbsp;13</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">9 +&nbsp;12i +&nbsp;4i<sup>2</sup>&nbsp;=&nbsp;5 +&nbsp;12i</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En i<sup>n</sup> manda el residuo, no el cociente.</p>
+        <div class="tele-formulas cx-formulas-una">
+          <p><span>34&nbsp;=&nbsp;4&nbsp;·&nbsp;8 +&nbsp;2</span></p>
+        </div>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">i<sup>34</sup>&nbsp;=&nbsp;i<sup>8</sup>&nbsp;=&nbsp;1</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">i<sup>34</sup>&nbsp;=&nbsp;i<sup>2</sup>&nbsp;=&nbsp;−1</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosCx" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosCx">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: cada término por cada término, con i<sup>2</sup>&nbsp;=&nbsp;−1, y la fórmula general.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Multiplica <span class="expresion"><span class="cx-junto">(2 −&nbsp;5i)(3 +&nbsp;2i)</span></span> y
+          <span class="expresion"><span class="cx-junto">(2 −&nbsp;5i)(2 +&nbsp;5i)</span></span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>16 −&nbsp;11i</p>
+          <p>29</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Cada término por cada término</span><p>
+            <span class="expresion"><span class="cx-junto">(2 −&nbsp;5i)(3 +&nbsp;2i)</span></span>&nbsp;=&nbsp;6 +&nbsp;4i −&nbsp;15i −&nbsp;10i<sup>2</sup>.</p></li>
+          <li><span class="worked-steps__label cx-rotulo-formula">Cambia i<sup>2</sup> por −1</span><p>
+            <span class="expresion">−10i<sup>2</sup>&nbsp;=&nbsp;−10(−1)&nbsp;=&nbsp;10</span>.</p></li>
+          <li><span class="worked-steps__label">Junta los semejantes</span><p>Real:
+            <span class="expresion">6 +&nbsp;10&nbsp;=&nbsp;16</span>. Imaginaria: <span class="expresion">4i −&nbsp;15i&nbsp;=&nbsp;−11i</span>.
+            Queda <span class="expresion">16 −&nbsp;11i</span>.</p></li>
+          <li><span class="worked-steps__label">Por su conjugado</span><p>El conjugado de 2 −&nbsp;5i es 2 +&nbsp;5i.
+            <span class="expresion"><span class="cx-junto">(2 −&nbsp;5i)(2 +&nbsp;5i)</span></span>&nbsp;=&nbsp;4 +&nbsp;10i −&nbsp;10i −&nbsp;25i<sup>2</sup>&nbsp;=&nbsp;4 +&nbsp;25&nbsp;=&nbsp;29: los de en medio se
+            cancelan y queda un real, <span class="expresion">2<sup>2</sup> +&nbsp;5<sup>2</sup></span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong><span class="cx-junto">(2 −&nbsp;5i)(3 +&nbsp;2i)</span>&nbsp;=&nbsp;16 −&nbsp;11i y
+            <span class="cx-junto">(2 −&nbsp;5i)(2 +&nbsp;5i)</span>&nbsp;=&nbsp;29.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Resuelve <span class="expresion">x<sup>2</sup> +&nbsp;6x +&nbsp;13&nbsp;=&nbsp;0</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x&nbsp;=&nbsp;−3 ±&nbsp;2i</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los coeficientes</span><p>a&nbsp;=&nbsp;1, b&nbsp;=&nbsp;6 y
+            c&nbsp;=&nbsp;13.</p></li>
+          <li><span class="worked-steps__label">El discriminante</span><p>
+            <span class="expresion">b<sup>2</sup> −&nbsp;4ac&nbsp;=&nbsp;36 −&nbsp;52&nbsp;=&nbsp;−16</span>: es negativo, así que no hay solución real. Con la i,
+            <span class="expresion">√−16&nbsp;=&nbsp;4i</span>.</p></li>
+          <li><span class="worked-steps__label">La fórmula general</span><p>
+            <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6 ±&nbsp;4i</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;−3 ±&nbsp;2i</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>Con x&nbsp;=&nbsp;−3 +&nbsp;2i:
+            <span class="expresion">x<sup>2</sup>&nbsp;=&nbsp;9 −&nbsp;12i +&nbsp;4i<sup>2</sup>&nbsp;=&nbsp;5 −&nbsp;12i</span> y <span class="expresion">6x&nbsp;=&nbsp;−18 +&nbsp;12i</span>.
+            Entonces x<sup>2</sup> +&nbsp;6x +&nbsp;13&nbsp;=&nbsp;5 −&nbsp;12i −&nbsp;18 +&nbsp;12i +&nbsp;13&nbsp;=&nbsp;0.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>x&nbsp;=&nbsp;−3 +&nbsp;2i y x&nbsp;=&nbsp;−3 −&nbsp;2i</strong>, dos complejos
+            conjugados.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cx-ideas", "cx-suma", "cx-multiplica", "cx-potencias", "cx-raices"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>numeros-<wbr>complejos.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m4 0h5m1 0h1m2 0h2m1 0h1m1 0h4m1 0h7M4 5.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h3m1 0h3m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m4 0h1m2 0h1m2 0h3m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h5m1 0h2m1 0h2m6 0h2m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m1 0h4m1 0h2m1 0h4m1 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h1m1 0h1m4 0h2m3 0h5m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M13 11.5h1m1 0h4m1 0h1m2 0h5m1 0h2M4 12.5h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h2m4 0h7m1 0h1m4 0h1m2 0h1M4 13.5h1m1 0h2m1 0h1m2 0h2m2 0h2m1 0h1m3 0h2m3 0h2m2 0h3m3 0h1m1 0h1M4 14.5h1m1 0h2m2 0h3m3 0h3m2 0h1m1 0h3m2 0h2m3 0h5m1 0h2M5 15.5h1m5 0h4m4 0h1m1 0h2m1 0h3m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1M4 16.5h2m2 0h1m1 0h2m1 0h2m2 0h2m2 0h1m1 0h3m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2M4 17.5h2m1 0h1m1 0h1m2 0h1m4 0h2m1 0h3m1 0h1m1 0h1m1 0h2m2 0h3m4 0h2M4 18.5h3m3 0h1m2 0h2m1 0h2m4 0h1m2 0h1m2 0h3m1 0h2m1 0h1m2 0h1m1 0h1M5 19.5h3m3 0h2m1 0h1m2 0h1m2 0h4m1 0h1m2 0h3m1 0h3m1 0h1m2 0h2M8 20.5h1m1 0h2m1 0h3m1 0h4m1 0h1m2 0h1m1 0h3m2 0h3m2 0h1m1 0h2M4 21.5h1m3 0h2m2 0h2m1 0h1m2 0h6m1 0h2m1 0h1m3 0h1m1 0h2m4 0h1M5 22.5h2m2 0h3m3 0h1m1 0h1m1 0h2m9 0h1m1 0h1m2 0h2m1 0h3M4 23.5h2m1 0h1m3 0h1m2 0h1m1 0h3m1 0h4m1 0h1m1 0h4m4 0h1m3 0h1M4 24.5h4m2 0h7m1 0h4m2 0h2m2 0h2m3 0h2M7 25.5h1m3 0h4m1 0h2m4 0h1m1 0h2m4 0h1m1 0h4m1 0h1m1 0h2M6 26.5h1m2 0h2m1 0h1m3 0h1m3 0h2m4 0h1m1 0h2m2 0h4m2 0h3M5 27.5h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h3m2 0h1m1 0h1m3 0h4m3 0h1m2 0h1M5 28.5h1m2 0h3m4 0h4m4 0h3m2 0h2m3 0h2m2 0h1m1 0h2M6 29.5h2m1 0h1m2 0h1m1 0h2m2 0h2m1 0h1m1 0h3m2 0h2m2 0h3m2 0h1m1 0h2M4 30.5h1m1 0h1m1 0h3m2 0h3m1 0h1m5 0h2m3 0h1m4 0h1m1 0h6M5 31.5h3m1 0h1m3 0h2m4 0h1m1 0h1m2 0h6m1 0h3m5 0h1M4 32.5h1m1 0h2m1 0h2m1 0h1m2 0h2m4 0h1m1 0h3m1 0h3m2 0h6M12 33.5h2m1 0h2m3 0h3m1 0h3m1 0h1m2 0h2m3 0h2m1 0h2M4 34.5h7m3 0h4m4 0h1m8 0h2m1 0h1m1 0h2m1 0h2M4 35.5h1m5 0h1m2 0h1m1 0h1m2 0h5m2 0h1m1 0h4m1 0h1m3 0h2m1 0h1M4 36.5h1m1 0h3m1 0h1m1 0h7m1 0h1m1 0h1m1 0h2m2 0h2m2 0h6m2 0h1M4 37.5h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h5m1 0h1m2 0h1m1 0h1m4 0h3m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h4m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1m2 0h2M4 39.5h1m5 0h1m5 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h2m1 0h3m2 0h1M4 40.5h7m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m3 0h1m1 0h4m4 0h2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaCx">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaCx">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:numeros-complejos" data-modos='[
+      {"id":"suma","nombre":"Suma y resta","generadores":["cx-suma"]},
+      {"id":"multiplica","nombre":"Multiplica","generadores":["cx-multiplica"]},
+      {"id":"potencias","nombre":"Potencias de i","generadores":["cx-potencias"]},
+      {"id":"raices","nombre":"Raíces y ecuaciones","generadores":["cx-raices"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cx-ideas","cx-suma","cx-multiplica","cx-potencias","cx-raices"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-numeros-complejos.pdf?v=20261222" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/distancia-punto-recta.html">También esta semana: la distancia de un punto a una recta →</a>
+  </nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,282 @@
+/* La distancia de un punto a una recta: las dos escenas (el camino más corto y la circunferencia tangente), la raíz
+   con techo, la fórmula en su renglón, la tabla de Compara y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Las clases llevan el prefijo dpr-.
+   El color del nivel marca sólo lo que importa: el punto P, el segmento que se mide (PQ), el pie Q, la circunferencia
+   y lo que se lee. La cuadrícula, el marco, los ejes, la recta, la marca del ángulo recto y el radio que todavía no
+   llega van en los neutros: lo que es cada cosa se dice con texto. Los textos de las escenas van con la letra del
+   texto (IBM Plex Sans), que trae cifras claras, el ² y el signo menos: se leen igual al leer y en la tele. El tamaño
+   de cada texto lo pone la escena, según su acomodo (la lectura, el celular o la tele). */
+
+/* ---------- La raíz con su techo: abarca todo lo de adentro, como en La recta ---------- */
+.dpr-raiz { white-space: nowrap; }
+
+.dpr-raiz__dentro {
+  display: inline-block;
+  padding: .1em .08em 0 .06em;
+  border-top: .055em solid currentColor;
+  line-height: 1;
+}
+
+/* Con un exponente adentro, el techo queda más arriba que la punta del signo: el signo se estira hacia arriba,
+   desde su base, hasta tocarlo. */
+.dpr-raiz__signo { display: inline-block; }
+.dpr-raiz--alta > .dpr-raiz__signo {
+  transform: scaleY(1.17);
+  transform-origin: 50% 100%;
+}
+
+/* ---------- Las escenas ---------- */
+.dpr-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.dpr-escena-figura .dpr-escena { max-width: 100%; }
+
+.dpr-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.dpr-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.dpr-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.dpr-marca { fill: var(--color-text-secondary); }
+.dpr-nombre { fill: var(--color-text-secondary); font-style: italic; }
+
+/* La recta: el trazo neutro más fuerte de la escena. */
+.dpr-recta {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+/* El segmento de P al punto que recorre la recta: neutro mientras se mueve. */
+.dpr-segmento {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* PQ, la distancia: del color del nivel. */
+.dpr-pq {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* El radio que todavía no llega a la recta. */
+.dpr-radio {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.dpr-circulo {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+}
+
+/* La marca del ángulo recto en Q. */
+.dpr-angulo {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.1;
+  stroke-linejoin: miter;
+}
+
+.dpr-punto,
+.dpr-pie {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+/* El punto que recorre la recta: un anillo neutro. */
+.dpr-movil {
+  fill: var(--color-bg-page);
+  stroke: var(--color-text-primary);
+  stroke-width: 1.4;
+}
+
+.dpr-etiqueta { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* Lo que se lee. */
+.dpr-fila { fill: var(--color-text-primary); }
+.dpr-fila--meta { fill: var(--color-text-secondary); }
+.dpr-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como en la tele (leccion.css): con la raya del ancho del numerador,
+   15 sobre √(4² + (−3)²) quedaría con una rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- En la lectura ---------- */
+/* Una fracción o una raíz y el signo que la sigue («,», «:», «.») no se parten: el signo nunca empieza un renglón. */
+.dpr-junto { white-space: nowrap; }
+
+/* La fórmula de la distancia va en su propio renglón; si no cabe a lo ancho (el celular), se desplaza de lado ella
+   sola, sin partirse. Con la letra del texto, como en la tele. */
+.dpr-display {
+  display: block;
+  margin-block: var(--space-3);
+  font-family: var(--font-family-body);
+  font-style: normal;
+  font-size: var(--font-size-20);
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: .15em;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+.worked-steps .dpr-display { font-size: inherit; }
+
+/* En el planteo de un ejemplo, la recta y los puntos van con la letra del texto, como en la tele; si se parte, en
+   renglones parejos (el del triángulo no deja su último vértice solo abajo). */
+.ejemplo__planteo { text-wrap: balance; }
+.ejemplo__planteo .expresion { font-family: var(--font-family-body); }
+
+/* ---------- Lo que en la tele es pantalla propia ---------- */
+/* Al leer conserva el aire que llevaría solo. */
+.dpr-bloque { margin-top: var(--space-7); }
+
+/* ---------- La tabla de Compara ---------- */
+/* Tres columnas: el rótulo y las dos distancias, parejas. Cada cuenta, en un renglón: una fórmula partida a media
+   raíz no se lee. Los rótulos de las filas y las columnas son palabras: ni mayúsculas ni separación de rótulo. En el
+   celular, la tabla se desplaza de lado dentro de su recuadro, como las demás tablas. */
+.reference-table.dpr-tabla { min-width: 0; table-layout: fixed; }
+.dpr-tabla col.dpr-tabla__rotulo { width: 20%; }
+.dpr-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.dpr-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.dpr-tabla th,
+.dpr-tabla td { white-space: nowrap; }
+/* Los datos son dos piezas que no se parten, unidas por «y»: si no caben, bajan en la «y». Los rótulos de las columnas
+   son palabras: también bajan si no caben. */
+.dpr-tabla td.dpr-tabla__datos,
+.dpr-tabla thead th { white-space: normal; }
+.dpr-tabla td { color: var(--color-text-primary); font-family: var(--font-family-body); vertical-align: middle; }
+.dpr-tabla .fr { margin-block: .15em; }
+
+@media (max-width: 40rem) {
+  .reference-table.dpr-tabla { table-layout: auto; }
+}
+/* En el celular, menos aire a los lados de cada celda: así la tabla cabe sin desplazarse. */
+@media (max-width: 30rem) {
+  .dpr-tabla th,
+  .dpr-tabla td { padding-inline: var(--space-2) var(--space-1); }
+  .dpr-tabla tbody th { padding-inline: var(--space-1) var(--space-2); }
+}
+
+/* ---------- En la práctica ---------- */
+/* La ecuación de una circunferencia, como opción, no se parte. */
+.dpr-ecu { white-space: nowrap; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos, la tabla y los textos de las escenas van con la letra del texto (cifras sin adornos y el
+   signo menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .dpr-tabla,
+html[data-proyeccion] .es-proyectada .dpr-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: en la tele, cada escena se arma con su acomodo de la tele (escenas-distancia-punto-recta.js), más ancho y
+   con letra más grande, y ocupa todo el ancho con el alto que le deja el tope de las figuras de leccion.css. La escena
+   vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en las demás lecciones. */
+html[data-proyeccion] .es-proyectada .dpr-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.dpr-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.dpr-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; rótulo y fórmula, sin flecha; o antes → después, sin rótulo. */
+html[data-proyeccion] .es-proyectada .tele-formulas.dpr-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.dpr-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.dpr-formulas-flecha { grid-template-columns: repeat(3, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-formulas,
+html[data-proyeccion] .es-proyectada .tele-pizarron + .tele-formulas { margin-top: calc(var(--u) * .6); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de Compara: que se lea de lejos. Los rótulos de las columnas se quedan del tamaño de los demás rótulos.
+   En la tele, cada columna toma el ancho de lo que lleva y la envoltura no recorta: si con la letra grande la tabla no
+   cabe a lo ancho (en 1024 × 768), los datos bajan a dos renglones, partidos en la «y», y nada se desborda escondido
+   dentro del recuadro, donde el zoom de leccion.js no lo ve. */
+html[data-proyeccion] .es-proyectada .reference-table-wrap:has(> .dpr-tabla) { overflow: visible; }
+html[data-proyeccion] .es-proyectada .reference-table.dpr-tabla { width: auto; table-layout: auto; }
+html[data-proyeccion] .es-proyectada .dpr-tabla thead th { font-size: calc(var(--u) * 1.8); white-space: normal; }
+html[data-proyeccion] .es-proyectada .dpr-tabla tbody th { font-size: calc(var(--u) * 1.9); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .dpr-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.2;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+html[data-proyeccion] .es-proyectada .dpr-tabla td.dpr-tabla__datos { white-space: normal; }
+
+/* Los ejemplos: el planteo lleva puntos y una recta; un poco más grande que el de leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.2); }
+
+/* En el reto, el enunciado lleva un punto y una recta (o tres vértices): un poco más chico que un número solo, para
+   que la pregunta, las cuatro opciones y el porqué quepan. Una fracción apilada en las opciones mide casi dos
+   renglones: también un poco más chica. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto) { font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* Cuando las opciones son ecuaciones de la circunferencia, dos por renglón se parten: van en una sola columna, del
+   ancho de la pantalla, como en La circunferencia. Para que las cuatro quepan con la pregunta y el porqué sin que el
+   zoom achique todo, cada renglón es más bajo que el de dos columnas. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.dpr-ecu) {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: calc(var(--u) * .9);
+}
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.dpr-ecu) .reto__opcion {
+  min-height: calc(var(--u) * 4.6);
+  padding-block: calc(var(--u) * .5);
+}
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, 23√5/10, no apiladas a media frase. Lo que en
+   línea necesita paréntesis (un numerador o un denominador de varios términos o de varios factores) lo marca el
+   generador con dpr-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.dpr-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.dpr-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.dpr-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.dpr-p::after { content: ')'; }

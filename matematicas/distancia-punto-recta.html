@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La distancia de un punto a una recta · Matemáticas · Tercial</title>
+<meta name="description" content="La distancia de un punto a una recta: el camino más corto llega en perpendicular, la fórmula con la recta en la forma general, la distancia entre dos paralelas, la altura de un triángulo y el radio de una circunferencia tangente. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-distancia-punto-recta">
+<meta name="tercial:resource-title" content="La distancia de un punto a una recta">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="distancia-punto-recta">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./distancia-punto-recta.css?v=20261222">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-distancia-punto-recta.js?v=20261222"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-distancia-punto-recta.js?v=20261222"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 34 · Matemáticas</p>
+    <h1 class="hero__title">La distancia de un punto a una <em>recta</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>De un punto a una recta hay muchos caminos; la distancia es el más
+      corto, y llega en perpendicular. Aquí ves por qué se mide así, la fórmula, la recta en la forma general, la
+      distancia entre dos paralelas y sus usos: la altura de un triángulo y el radio de una circunferencia
+      tangente.</span><span data-solo-proyeccion>Por qué en perpendicular, la fórmula, la forma general, las paralelas,
+      la altura de un triángulo y el radio de una tangente.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 34</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/numeros-complejos.html">También esta semana: los números complejos</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaDpr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaDpr">
+        <span class="lesson-section__kicker">Idea central</span> El camino más corto
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">De un punto a una recta, el camino más corto llega en perpendicular.</p>
+      <div class="tele-formulas dpr-formulas-una">
+        <p><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠Ax<sub>1</sub> + By<sub>1</sub> + C|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></span></p>
+      </div>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">El más <em>corto</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>De un punto P a una recta se pueden trazar muchos segmentos, uno a cada punto de la recta. El más corto es el
+          que llega en perpendicular, formando un ángulo recto con ella, y su largo es la <strong>distancia del punto a
+          la recta</strong>. Cualquier otro segmento es la hipotenusa de un triángulo rectángulo que tiene a la
+          perpendicular como cateto, y la hipotenusa siempre es más larga que un cateto.</p>
+        <p>Para medirla no hace falta trazar la perpendicular. Con el punto P(x<sub>1</sub>,&nbsp;y<sub>1</sub>) y la recta en la forma general
+          <span class="expresion">Ax + By + C&nbsp;=&nbsp;0</span>, como en <a href="./recta.html#reglasEcuaciones">La recta</a>,
+          la distancia es</p>
+        <p class="dpr-display">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠Ax<sub>1</sub> + By<sub>1</sub> + C|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></p>
+        <p>Arriba se sustituye el punto en la ecuación, entre las barras del valor absoluto; abajo van sólo A y B.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura · 2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena dpr-observa" aria-labelledby="observaDpr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaDpr">
+        <span class="lesson-section__kicker">Observa</span> El camino más corto y la circunferencia tangente
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El punto P(−2,&nbsp;−1) y la recta
+      <span class="expresion">3x + 4y − 15&nbsp;=&nbsp;0</span>, en unos ejes con la misma escala. Primero, un punto recorre la
+      recta, unido a P con un segmento, y se lee cuánto mide el segmento.</p>
+    <figure class="leccion-figura dpr-escena-figura">
+      <svg class="escena-mate dpr-escena" data-escena-dpr="camino" viewBox="0 0 640 360" role="img" aria-labelledby="dprCaminoTitulo">
+        <title id="dprCaminoTitulo">El punto P(−2, −1) y la recta 3x + 4y − 15&nbsp;=&nbsp;0, en unos ejes con la misma escala. Un
+          punto recorre la recta, unido a P con un segmento: el segmento mide unos 8.6, baja hasta 5 al pasar por
+          Q(1, 3) y vuelve a subir. Al final regresa a Q: ahí el segmento PQ es perpendicular a la recta, y mide 5. Ésa
+          es la distancia.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>El más corto llega en perpendicular.</strong><span data-solo-lectura> Mientras el punto recorre la
+        recta, el segmento se acorta, mide 5 en Q(1,&nbsp;3), el pie de la perpendicular, y vuelve a crecer. La fórmula lo da
+        sin trazar nada: <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠3(−2) + 4(−1) − 15|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">25</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span>.</span><span data-solo-proyeccion>
+        Ahí mide 5.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="camino">Repetir la animación</button>
+    </div>
+
+    <div class="dpr-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, una circunferencia con centro en P que crece poco a poco.
+        Mientras su radio es menor que la distancia, no llega a la recta.</p>
+      <figure class="leccion-figura dpr-escena-figura">
+        <svg class="escena-mate dpr-escena" data-escena-dpr="tangente" viewBox="0 0 640 360" role="img" aria-labelledby="dprTangenteTitulo">
+          <title id="dprTangenteTitulo">El punto P(−2, −1) y la recta 3x + 4y − 15&nbsp;=&nbsp;0. Una circunferencia con centro en
+            P crece: con radio 2 le faltan 3 para llegar a la recta, y con radio 4 le falta 1. Con radio 5 la toca en un
+            solo punto, Q(1, 3), el pie de la perpendicular: el radio PQ es la distancia del centro a la recta. Su
+            ecuación es (x + 2)² + (y + 1)²&nbsp;=&nbsp;25.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Al tocarla, el radio es la distancia.</strong><span data-solo-lectura> Con radio 5, la circunferencia
+          toca la recta en un solo punto, Q(1,&nbsp;3), el mismo pie de la perpendicular: es tangente, y el radio PQ llega en
+          ángulo recto. Con un radio mayor, la cortaría en dos puntos. Su ecuación, como en
+          <a href="./circunferencia.html#reglasOrdinaria">La circunferencia</a>, es
+          <span class="expresion">(x + 2)<sup>2</sup> + (y + 1)<sup>2</sup>&nbsp;=&nbsp;25</span>.</span><span data-solo-proyeccion> Toca en
+          Q(1,&nbsp;3), con radio 5.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="tangente">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFormula" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFormula">
+        <span class="lesson-section__kicker">Reglas</span> La fórmula
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">P(−2,&nbsp;3) y 4x − 3y + 2&nbsp;=&nbsp;0:</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Arriba</p>
+          <p>|⁠4(−2) − 3(3) + 2|</p>
+          <p>= |⁠−15|&nbsp;=&nbsp;15</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Abajo</p>
+          <p><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup></span></span></p>
+          <p>= <span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</p>
+        </div>
+      </div>
+      <div class="tele-formulas dpr-formulas-una">
+        <p><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con el punto y la recta en la forma general, se sustituye y se
+      simplifica: arriba, el valor absoluto; abajo, la raíz.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La fórmula</span><p>Para el punto P(x<sub>1</sub>,&nbsp;y<sub>1</sub>) y la recta
+        <span class="expresion">Ax + By + C&nbsp;=&nbsp;0</span>:</p>
+        <p class="dpr-display">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠Ax<sub>1</sub> + By<sub>1</sub> + C|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></p>
+        <p>Las barras de arriba son el valor absoluto de <a href="./signos.html#ideaSignos">Operaciones con signos</a>:
+        la cuenta puede salir negativa, pero una distancia no. Abajo van sólo A y B, cada una al cuadrado, con su raíz:
+        ni C ni el punto.</p></li>
+      <li><span class="worked-steps__label">Con números</span><p>De P(−2,&nbsp;3) a <span class="expresion">4x − 3y + 2&nbsp;=&nbsp;0</span>.
+        Aquí <span class="expresion">A&nbsp;=&nbsp;4</span>, <span class="expresion">B&nbsp;=&nbsp;−3</span> y <span class="expresion">C&nbsp;=&nbsp;2</span>.
+        Arriba, <span class="expresion">|⁠4(−2) − 3(3) + 2|&nbsp;=&nbsp;|⁠−8 − 9 + 2|&nbsp;=&nbsp;|⁠−15|&nbsp;=&nbsp;15</span>. Abajo,
+        <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">16 + 9</span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</span>. Así,
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">Si la raíz no sale exacta</span><p>Se simplifica, como en
+        <a href="./potencias-radicales.html#reglasRadicales">Potencias y radicales</a>, y si queda abajo, se
+        racionaliza, como en <a href="./razones-trigonometricas.html#reglasNotables">Razones trigonométricas</a>. De
+        P(3,&nbsp;2) a <span class="expresion">x + y − 1&nbsp;=&nbsp;0</span>: arriba, <span class="expresion">|⁠3 + 2 − 1|&nbsp;=&nbsp;4</span>;
+        abajo, <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">1<sup>2</sup> + 1<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span>. Así,
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d"><span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>&nbsp;=&nbsp;2<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Primero, la forma general</span><p>La fórmula pide la recta igualada a 0,
+        como en <a href="./recta.html#reglasEcuaciones">La recta</a>. Si viene como
+        <span class="expresion">3x + 4y&nbsp;=&nbsp;10</span>, pasa el 10 al otro lado: <span class="expresion">3x + 4y − 10&nbsp;=&nbsp;0</span>,
+        así que <span class="expresion">C&nbsp;=&nbsp;−10</span>, no 10. De P(2,&nbsp;−4):
+        <span class="expresion">|⁠3(2) + 4(−4) − 10|&nbsp;=&nbsp;|⁠6 − 16 − 10|&nbsp;=&nbsp;|⁠−20|&nbsp;=&nbsp;20</span>, y
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">20</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;4</span>. Si multiplicas toda la ecuación por −1, queda
+        <span class="expresion">−3x − 4y + 10&nbsp;=&nbsp;0</span> y sale lo mismo: arriba,
+        <span class="expresion">|⁠−6 + 16 + 10|&nbsp;=&nbsp;20</span>, y abajo, otra vez 5.</p></li>
+      <li><span class="worked-steps__label">Si d&nbsp;=&nbsp;0</span><p>El punto cumple la ecuación: está sobre la recta. El
+        (2,&nbsp;1) está sobre <span class="expresion">3x + 4y − 10&nbsp;=&nbsp;0</span>, porque
+        <span class="expresion">3(2) + 4(1) − 10&nbsp;=&nbsp;0</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si abajo queda una raíz, se racionaliza.</p>
+        <div class="tele-formulas dpr-formulas-par">
+          <p><span class="tele-formulas__rotulo">Punto</span><span>P(3,&nbsp;2)</span></p>
+          <p><span class="tele-formulas__rotulo">Recta</span><span>x + y − 1&nbsp;=&nbsp;0</span></p>
+          <p><span class="tele-formulas__rotulo">Distancia</span><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d"><span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>&nbsp;=&nbsp;2<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero, todo de un lado, igualado a 0.</p>
+        <div class="tele-formulas dpr-formulas-flecha">
+          <p><span>3x + 4y&nbsp;=&nbsp;10</span><span class="tele-formulas__flecha">→</span><span>3x + 4y − 10&nbsp;=&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Así, C es −10.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Si d&nbsp;=&nbsp;0, el punto está sobre la recta.</p>
+        <div class="tele-formulas dpr-formulas-una">
+          <p><span>(2,&nbsp;1): 3(2) + 4(1) − 10&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPerpendicular" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPerpendicular">
+        <span class="lesson-section__kicker">Reglas</span> De dónde sale y las paralelas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La perpendicular por P(−2,&nbsp;−1) cruza 3x + 4y − 15&nbsp;=&nbsp;0 en Q:</p>
+      <div class="tele-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">La perpendicular</p>
+          <p>m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></p>
+          <p>4x − 3y + 5&nbsp;=&nbsp;0</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">El cruce</p>
+          <p>Q(1,&nbsp;3)</p>
+        </div>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La fórmula ahorra trazar la perpendicular, pero da lo mismo que
+      trazarla. Con los números de la escena: P(−2,&nbsp;−1) y <span class="expresion">3x + 4y − 15&nbsp;=&nbsp;0</span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La perpendicular por P</span><p>Al despejar,
+        <span class="expresion">4y&nbsp;=&nbsp;−3x + 15</span>: la recta tiene pendiente <span class="dpr-junto">−<span class="dpr-junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span>.</span></span>
+        Su perpendicular tiene la pendiente recíproca y con el signo contrario, <span class="dpr-junto"><span class="dpr-junto"><span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>,</span></span>
+        como en <a href="./recta.html#comparaRct">La recta</a>. Por P(−2,&nbsp;−1):
+        <span class="expresion">y + 1&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>(x + 2)</span>; por 3, <span class="expresion">3y + 3&nbsp;=&nbsp;4x + 8</span>,
+        o sea, <span class="expresion">4x − 3y + 5&nbsp;=&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">El cruce, Q</span><p>Q está en las dos rectas:
+        <span class="expresion">3x + 4y&nbsp;=&nbsp;15</span> y <span class="expresion">4x − 3y&nbsp;=&nbsp;−5</span>. Por eliminación,
+        como en <a href="./cuadraticas-sistemas.html#reglasSistemas">Ecuaciones de segundo grado y sistemas</a>: la
+        primera por 3 y la segunda por 4 dan <span class="expresion">9x + 12y&nbsp;=&nbsp;45</span> y
+        <span class="expresion">16x − 12y&nbsp;=&nbsp;−20</span>; al sumarlas, <span class="expresion">25x&nbsp;=&nbsp;25</span>, así que
+        <span class="expresion">x&nbsp;=&nbsp;1</span>, y con <span class="expresion">3(1) + 4y&nbsp;=&nbsp;15</span>,
+        <span class="expresion">y&nbsp;=&nbsp;3</span>. El pie de la perpendicular es Q(1,&nbsp;3).</p></li>
+      <li><span class="worked-steps__label">PQ, por los dos caminos</span><p>Con la distancia entre dos puntos de
+        <a href="./recta.html#reglasDistancia">La recta</a>:
+        <span class="expresion">PQ&nbsp;=&nbsp;<span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">(1 − (−2))<sup>2</sup> + (3 − (−1))<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</span>. Con la
+        fórmula: <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠3(−2) + 4(−1) − 15|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−25|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span>. Es
+        lo mismo: la fórmula da el largo de PQ sin buscar Q.</p></li>
+      <li><span class="worked-steps__label">Entre dos paralelas</span><p>Dos rectas paralelas están a la misma
+        distancia en todos sus puntos: basta tomar un punto de una y medir su distancia a la otra.
+        <span class="expresion">4x + 3y − 6&nbsp;=&nbsp;0</span> y <span class="expresion">4x + 3y + 9&nbsp;=&nbsp;0</span> son paralelas:
+        tienen la misma A y la misma B. Con <span class="expresion">x&nbsp;=&nbsp;0</span> en la primera,
+        <span class="expresion">3y&nbsp;=&nbsp;6</span> y <span class="expresion">y&nbsp;=&nbsp;2</span>: el punto (0,&nbsp;2) está en ella. Su
+        distancia a la segunda: <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠4(0) + 3(2) + 9|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">El atajo</span><p>Si las dos tienen la misma A y la misma B:</p>
+        <p class="dpr-display">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠C<sub>1</sub> − C<sub>2</sub>|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></p>
+        <p>Aquí, <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−6 − 9|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span>. Si no tienen la misma A y B,
+        primero multiplica una de las dos ecuaciones para igualarlas.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">PQ por los dos caminos:</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Dos puntos</p>
+            <p>PQ&nbsp;=&nbsp;<span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">3<sup>2</sup> + 4<sup>2</sup></span></span></p>
+            <p>= <span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La fórmula</p>
+            <p>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠3(−2) + 4(−1) − 15|</span><span class="fr__d">5</span></span></p>
+            <p>= <span class="fr"><span class="fr__n">25</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un punto de una, medido a la otra.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Paralelas</p>
+            <p>4x + 3y − 6&nbsp;=&nbsp;0</p>
+            <p>4x + 3y + 9&nbsp;=&nbsp;0</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">Desde (0,&nbsp;2)</p>
+            <p>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠4(0) + 3(2) + 9|</span><span class="fr__d">5</span></span></p>
+            <p>= <span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con la misma A y B, el atajo:</p>
+        <div class="tele-formulas dpr-formulas-una">
+          <p><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠C<sub>1</sub> − C<sub>2</sub>|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></span></p>
+          <p><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−6 − 9|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasUsos" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasUsos">
+        <span class="lesson-section__kicker">Reglas</span> Sus usos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La altura de un triángulo es la distancia del vértice a la recta del lado de
+        enfrente.</p>
+      <div class="tele-formulas dpr-formulas-una">
+        <p><span>Área&nbsp;=&nbsp;<span class="fr"><span class="fr__n">base · altura</span><span class="fr__d">2</span></span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La distancia de un punto a una recta resuelve dos problemas de
+      geometría: la altura de un triángulo y el radio de una circunferencia tangente.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La altura de un triángulo</span><p>La altura desde un vértice es la
+        distancia de ese vértice a la recta del lado de enfrente, la base. Para la base, la distancia entre dos puntos;
+        para la recta de la base, su ecuación, como en <a href="./recta.html#reglasEcuaciones">La recta</a>. Con la
+        base y la altura, el área es base por altura entre 2. Lo ves completo en el
+        <a href="#ejemplosDpr">segundo ejemplo</a>.</p></li>
+      <li><span class="worked-steps__label">El radio de una tangente</span><p>Si una circunferencia toca una recta en
+        un solo punto, la recta es tangente y el radio es la distancia del centro a la recta. Con centro (−2,&nbsp;−1),
+        tangente a <span class="expresion">3x + 4y − 15&nbsp;=&nbsp;0</span>, la recta de la escena:
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠3(−2) + 4(−1) − 15|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span>. Su ecuación, como en
+        <a href="./circunferencia.html#reglasOrdinaria">La circunferencia</a>, es
+        <span class="expresion">(x + 2)<sup>2</sup> + (y + 1)<sup>2</sup>&nbsp;=&nbsp;25</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Tangente: el radio es la distancia del centro a la recta.</p>
+        <div class="tele-formulas dpr-formulas-par">
+          <p><span class="tele-formulas__rotulo">Radio</span><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠3(−2) + 4(−1) − 15|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span></p>
+          <p><span class="tele-formulas__rotulo">Ecuación</span><span>(x + 2)<sup>2</sup> + (y + 1)<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        </div>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Con los complejos:</strong> la recta
+      <span class="expresion">5x + 12y − 26&nbsp;=&nbsp;0</span> lleva abajo
+      <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5<sup>2</sup> + 12<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25 + 144</span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">169</span></span>&nbsp;=&nbsp;13</span>, la misma cuenta de Pitágoras.
+      Su distancia al origen es <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠5(0) + 12(0) − 26|</span><span class="fr__d">13</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">26</span><span class="fr__d">13</span></span>&nbsp;=&nbsp;2</span>. Esa
+      raíz también da el módulo de 5 + 12i en <a href="../matematicas/numeros-complejos.html">Los números
+      complejos</a>: el complejo es el punto (5,&nbsp;12), a <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5<sup>2</sup> + 12<sup>2</sup></span></span>&nbsp;=&nbsp;13</span> del
+      origen.</p>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Abajo va la cuenta del módulo de un complejo.</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">La recta</p>
+            <p>5x + 12y − 26&nbsp;=&nbsp;0</p>
+            <p><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5<sup>2</sup> + 12<sup>2</sup></span></span>&nbsp;=&nbsp;13</p>
+          </div>
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">El complejo</p>
+            <p>5 + 12i</p>
+            <p><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5<sup>2</sup> + 12<sup>2</sup></span></span>&nbsp;=&nbsp;13</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaDpr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaDpr">
+        <span class="lesson-section__kicker">Compara</span> Dos puntos o un punto y una recta
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Las dos son distancias, pero piden datos distintos: la de
+      <a href="./recta.html#reglasDistancia">La recta</a> mide entre dos puntos; la de esta lección, de un punto a una
+      recta, sin buscar el pie de la perpendicular.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La distancia entre dos puntos y la de un punto a una recta" tabindex="0">
+      <table class="reference-table dpr-tabla">
+        <caption class="visually-hidden">Entre dos puntos, A(−1,&nbsp;2) y B(5,&nbsp;10): la raíz de 6² + 8², que es 10. De un
+          punto a una recta, P(2,&nbsp;3) y 4x − 3y + 11&nbsp;=&nbsp;0: el valor absoluto de 8 − 9 + 11 entre 5, que es 2</caption>
+        <colgroup><col class="dpr-tabla__rotulo"><col><col></colgroup>
+        <thead>
+          <tr><th scope="col"></th><th scope="col">Entre dos puntos</th><th scope="col">De un punto a una recta</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Datos</th><td class="dpr-tabla__datos"><span class="expresion">A(−1,&nbsp;2)</span> y <span class="expresion">B(5,&nbsp;10)</span></td><td class="dpr-tabla__datos"><span class="expresion">P(2,&nbsp;3)</span> y <span class="expresion">4x − 3y + 11&nbsp;=&nbsp;0</span></td></tr>
+          <tr><th scope="row">Fórmula</th><td><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">(x<sub>2</sub> − x<sub>1</sub>)<sup>2</sup> + (y<sub>2</sub> − y<sub>1</sub>)<sup>2</sup></span></span></td><td><span class="fr"><span class="fr__n">|⁠Ax<sub>1</sub> + By<sub>1</sub> + C|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">A<sup>2</sup> + B<sup>2</sup></span></span></span></span></td></tr>
+          <tr><th scope="row">Distancia</th><td><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">6<sup>2</sup> + 8<sup>2</sup></span></span>&nbsp;=&nbsp;10</td><td><span class="fr"><span class="fr__n">|⁠8 − 9 + 11|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Si ya conoces el pie Q, también puedes medir PQ con la de dos puntos,
+      como en las reglas; la fórmula te ahorra buscarlo. En la de dos puntos, el orden no importa porque todo va al
+      cuadrado; en la de la recta, el valor absoluto hace ese trabajo.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoDpr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoDpr">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con P(5,&nbsp;5) y 3x + 4y&nbsp;=&nbsp;10, C es −10:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠15 + 20 + 10|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;9</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠15 + 20 − 10|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span></p>
+      </div>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">El signo de C</span><p>Primero, la forma general. En
+        <span class="expresion">3x + 4y&nbsp;=&nbsp;10</span>, C es −10. Con P(5,&nbsp;5):
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠15 + 20 − 10|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">25</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;5</span>. Si pones C&nbsp;=&nbsp;10 sin pasarlo al
+        otro lado, sale <span class="expresion"><span class="fr"><span class="fr__n">|⁠15 + 20 + 10|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;9</span>, y ésa no es la distancia.</p></li>
+      <li><span class="worked-steps__label">B, con su signo</span><p>En <span class="expresion">2x − y + 5&nbsp;=&nbsp;0</span>,
+        B es −1, no 1. Con P(1,&nbsp;2): arriba, <span class="expresion">|⁠2(1) − 1(2) + 5|&nbsp;=&nbsp;|⁠2 − 2 + 5|&nbsp;=&nbsp;5</span>, no 9;
+        abajo, <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">2<sup>2</sup> + (−1)<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5</span></span></span>. Así,
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d"><span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5</span></span></span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">5</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Abajo, sólo A y B</span><p>C y el punto no van abajo. En
+        <span class="expresion">4x − 3y + 2&nbsp;=&nbsp;0</span>, abajo va
+        <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</span>: no
+        <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup> + 2<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">29</span></span></span>, ni 25, que es lo de adentro sin la
+        raíz.</p></li>
+      <li><span class="worked-steps__label">El valor absoluto</span><p>Arriba puede salir negativo: con P(−2,&nbsp;3) y
+        <span class="expresion">4x − 3y + 2&nbsp;=&nbsp;0</span> sale −15. La distancia es
+        <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−15|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span>, no −3.</p></li>
+      <li><span class="worked-steps__label">El atajo pide la misma A y B</span><p>
+        <span class="expresion">3x − 4y + 2&nbsp;=&nbsp;0</span> y <span class="expresion">6x − 8y − 1&nbsp;=&nbsp;0</span> son paralelas,
+        pero no tienen la misma A y B. Multiplica la primera por 2: <span class="expresion">6x − 8y + 4&nbsp;=&nbsp;0</span>.
+        Ahora sí, <span class="expresion">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠4 − (−1)|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">6<sup>2</sup> + (−8)<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">10</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>.
+        Con las C de antes, <span class="expresion"><span class="fr"><span class="fr__n">|⁠2 − (−1)|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span>, que no es la distancia.
+        Compruébalo con el punto (2,&nbsp;2) de la primera:
+        <span class="expresion"><span class="fr"><span class="fr__n">|⁠6(2) − 8(2) − 1|</span><span class="fr__d">10</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">10</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En 2x − y + 5&nbsp;=&nbsp;0, B es −1. Con P(1,&nbsp;2):</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">2(1) + 1(2) + 5&nbsp;=&nbsp;9</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">2(1) − 1(2) + 5&nbsp;=&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Abajo, sólo A y B: en 4x − 3y + 2&nbsp;=&nbsp;0,</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup> + 2<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">29</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup></span></span>&nbsp;=&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Una distancia nunca es negativa: el valor absoluto va arriba.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;−3</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−15|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con 3x − 4y + 2&nbsp;=&nbsp;0 y 6x − 8y − 1&nbsp;=&nbsp;0, iguala A y B.</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">|⁠2 − (−1)|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">5</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">|⁠4 − (−1)|</span><span class="fr__d">10</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosDpr" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosDpr">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: primero, la recta en la forma general; después, la fórmula.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">La distancia de P(1,&nbsp;−2) a la recta <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span>x + 1</span></h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>3x − 4y + 4&nbsp;=&nbsp;0</p>
+          <p>d&nbsp;=&nbsp;3</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La forma general</span><p>Por 4, <span class="expresion">4y&nbsp;=&nbsp;3x + 4</span>;
+            todo de un lado, <span class="expresion">3x − 4y + 4&nbsp;=&nbsp;0</span>. Así, <span class="expresion">A&nbsp;=&nbsp;3</span>,
+            <span class="expresion">B&nbsp;=&nbsp;−4</span> y <span class="expresion">C&nbsp;=&nbsp;4</span>.</p></li>
+          <li><span class="worked-steps__label">Arriba</span><p>
+            <span class="expresion">|⁠3(1) − 4(−2) + 4|&nbsp;=&nbsp;|⁠3 + 8 + 4|&nbsp;=&nbsp;15</span>.</p></li>
+          <li><span class="worked-steps__label">Abajo</span><p>
+            <span class="expresion"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">3<sup>2</sup> + (−4)<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">25</span></span>&nbsp;=&nbsp;5</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;3.</strong></p></li>
+          <li><span class="worked-steps__label">Compruébalo</span><p>La perpendicular por P tiene pendiente
+            <span class="dpr-junto">−<span class="dpr-junto"><span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>:</span></span> <span class="expresion">y + 2&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>(x − 1)</span>, o sea,
+            <span class="expresion">4x + 3y + 2&nbsp;=&nbsp;0</span>. Cruza la recta en
+            <span class="dpr-junto">Q(−<span class="dpr-junto"><span class="fr"><span class="fr__n">4</span><span class="fr__d">5</span></span>,</span> <span class="dpr-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">5</span></span>)</span>,</span> y
+            <span class="expresion">PQ<sup>2</sup>&nbsp;=&nbsp;(<span class="dpr-junto"><span class="fr"><span class="fr__n">9</span><span class="fr__d">5</span></span>)</span><sup>2</sup> + (<span class="dpr-junto"><span class="fr"><span class="fr__n">12</span><span class="fr__d">5</span></span>)</span><sup>2</sup>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">81 + 144</span><span class="fr__d">25</span></span>&nbsp;=&nbsp;9</span>, así que
+            <span class="expresion">PQ&nbsp;=&nbsp;3</span>. Lo mismo.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">La altura desde T y el área del triángulo R(−2,&nbsp;−3), S(4,&nbsp;5) y T(−5,&nbsp;3)</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>RS&nbsp;=&nbsp;10</p>
+          <p>h&nbsp;=&nbsp;6</p>
+          <p>Área&nbsp;=&nbsp;30</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La base</span><p>
+            <span class="expresion">RS&nbsp;=&nbsp;<span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">(4 − (−2))<sup>2</sup> + (5 − (−3))<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">6<sup>2</sup> + 8<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="dpr-raiz"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">100</span></span>&nbsp;=&nbsp;10</span>.</p></li>
+          <li><span class="worked-steps__label">La recta RS</span><p>Su pendiente es
+            <span class="expresion">m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5 − (−3)</span><span class="fr__d">4 − (−2)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">8</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>. Por R:
+            <span class="expresion">y + 3&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>(x + 2)</span>; por 3, <span class="expresion">3y + 9&nbsp;=&nbsp;4x + 8</span>,
+            o sea, <span class="expresion">4x − 3y − 1&nbsp;=&nbsp;0</span>. Compruébala con S:
+            <span class="expresion">16 − 15 − 1&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">La altura</span><p>La distancia de T(−5,&nbsp;3) a la recta RS:
+            <span class="expresion">h&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠4(−5) − 3(3) − 1|</span><span class="fr__d"><span class="dpr-raiz dpr-raiz--alta"><span class="dpr-raiz__signo">√</span><span class="dpr-raiz__dentro">4<sup>2</sup> + (−3)<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">|⁠−30|</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;6</span>.</p></li>
+          <li><span class="worked-steps__label">El área</span><p>
+            <span class="expresion">Área&nbsp;=&nbsp;<span class="fr"><span class="fr__n">base · altura</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">10 · 6</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;30</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>La altura desde T mide 6, y el área es
+            30.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["dpr-ideas", "dpr-distancia", "dpr-paralelas", "dpr-tangente"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>distancia-<wbr>punto-<wbr>recta.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m2 0h3m1 0h9m2 0h3m1 0h7M4 5.5h1m5 0h1m5 0h1m1 0h2m1 0h1m1 0h4m5 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h5m1 0h7m1 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h6m2 0h1m3 0h1m2 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m3 0h3m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h3m3 0h2m3 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m1 0h1m1 0h4m3 0h4m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h4m2 0h1m2 0h2m3 0h5m2 0h1m1 0h5m2 0h1M6 13.5h1m2 0h1m1 0h3m2 0h2m3 0h2m2 0h1m1 0h6m3 0h4M6 14.5h5m3 0h3m1 0h2m2 0h1m4 0h6m2 0h1M5 15.5h1m1 0h1m1 0h1m4 0h1m4 0h4m1 0h2m2 0h1m1 0h1m3 0h3m1 0h2M4 16.5h4m2 0h1m3 0h2m1 0h1m2 0h2m1 0h6m2 0h5m1 0h4M4 17.5h1m2 0h1m4 0h1m1 0h1m2 0h1m1 0h2m5 0h2m1 0h4m3 0h2M4 18.5h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m3 0h2m2 0h5M5 19.5h2m4 0h1m2 0h2m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h1m1 0h2m1 0h3M7 20.5h1m2 0h1m2 0h1m5 0h1m2 0h7m1 0h1m2 0h3m1 0h4M4 21.5h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m2 0h1m6 0h1m2 0h3m2 0h3m1 0h1M6 22.5h3m1 0h1m3 0h1m5 0h3m2 0h1m1 0h1m3 0h1m1 0h3m1 0h2M4 23.5h1m1 0h1m2 0h1m5 0h1m2 0h1m2 0h2m2 0h4m1 0h3m5 0h2M4 24.5h3m3 0h2m2 0h2m3 0h1m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M6 25.5h3m2 0h1m2 0h1m2 0h3m1 0h1m5 0h2m2 0h2m2 0h2M5 26.5h1m1 0h2m1 0h4m2 0h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h9M7 27.5h1m3 0h4m1 0h1m1 0h2m5 0h1m4 0h2m3 0h2m1 0h2M7 28.5h2m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m4 0h2m6 0h3m1 0h4M4 29.5h1m2 0h1m6 0h2m6 0h1m3 0h2m1 0h1m1 0h3m2 0h1M8 30.5h4m1 0h1m1 0h5m1 0h2m2 0h1m1 0h1m2 0h3m1 0h2m2 0h1M6 31.5h2m3 0h2m1 0h4m1 0h3m1 0h3m2 0h1m2 0h1m1 0h1m1 0h1m2 0h2M4 32.5h2m1 0h2m1 0h4m2 0h2m2 0h2m2 0h5m3 0h8M12 33.5h1m1 0h2m3 0h2m5 0h2m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h1m3 0h1m2 0h1m1 0h1m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m3 0h2m1 0h1m1 0h1m1 0h3m1 0h4m3 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h3m7 0h5m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h1m3 0h1m2 0h1m3 0h1m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h2m2 0h1m1 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m4 0h1m2 0h1m2 0h1m3 0h4m4 0h1m2 0h1m1 0h2M4 40.5h7m1 0h2m1 0h2m1 0h4m1 0h4m4 0h1m1 0h1m1 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaDpr">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaDpr">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:distancia-punto-recta" data-modos='[
+      {"id":"distancia","nombre":"Distancia","generadores":["dpr-distancia"]},
+      {"id":"paralelas","nombre":"Paralelas","generadores":["dpr-paralelas"]},
+      {"id":"altura","nombre":"Altura y área","generadores":["dpr-altura"]},
+      {"id":"tangente","nombre":"Tangente","generadores":["dpr-tangente"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["dpr-ideas","dpr-distancia","dpr-paralelas","dpr-altura","dpr-tangente"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-distancia-punto-recta.pdf?v=20261222" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em> · Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/numeros-complejos.html">También esta semana: los números complejos →</a>
+  </nav>
+</footer>
+</body>
+</html>

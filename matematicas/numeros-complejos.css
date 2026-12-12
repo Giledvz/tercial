@@ -1,0 +1,221 @@
+/* Los números complejos: las dos escenas (la vuelta de la i y la suma con flechas, en el plano complejo), la tabla de
+   Compara, las fórmulas de la tele y el porqué del reto. El molde de la lección vive en /assets/css/leccion.css.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el
+   prefijo cx-.
+   El color del nivel marca sólo la flecha que gira, la suma y lo que se lee de ella. La cuadrícula, el marco, los
+   ejes, la circunferencia punteada, los puntos y las dos flechas que se suman van en los neutros: lo que es cada cosa
+   se dice con texto. Los textos de las escenas van con la letra del texto (IBM Plex Sans), que trae cifras claras y
+   el signo menos: se leen igual al leer y en la tele. */
+
+/* ---------- Las escenas ---------- */
+.cx-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.cx-escena-figura .cx-escena { max-width: 100%; }
+
+.cx-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.cx-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+}
+
+.cx-marco {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1;
+}
+
+.cx-marca { fill: var(--color-text-secondary); font-size: 12.5px; }
+.cx-nombre { fill: var(--color-text-secondary); font-size: 13px; font-style: italic; }
+
+/* La circunferencia de radio 1, punteada: por donde pasa la punta de la flecha al girar. */
+.cx-circulo {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+.cx-marca-punto { fill: var(--color-text-secondary); stroke: none; }
+.cx-origen { fill: var(--color-text-primary); stroke: none; }
+
+.cx-etiqueta { fill: var(--color-text-primary); font-size: 15px; }
+.cx-etiqueta--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* Las flechas: una raya y su cabeza. La que gira y la suma, del color del nivel; las dos que se suman, en neutros
+   (la primera, más oscura); la sombra de la segunda, punteada y tenue. */
+.cx-flecha {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.cx-cabeza { fill: var(--color-text-primary); stroke: none; }
+
+.cx-flecha--dos { stroke: var(--color-text-secondary); }
+.cx-cabeza--dos { fill: var(--color-text-secondary); }
+
+.cx-flecha--sombra {
+  stroke: var(--color-text-meta);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.cx-cabeza--sombra { fill: var(--color-text-meta); }
+
+.cx-flecha--acento { stroke: var(--color-accent); stroke-width: 2.8; }
+.cx-cabeza--acento { fill: var(--color-accent); }
+
+/* El arco que marca el giro de un cuarto de vuelta, con su punta. */
+.cx-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.cx-arco-punta { fill: var(--color-accent); stroke: none; }
+
+.cx-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.4;
+}
+
+.cx-punto-neutro {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+/* Lo que se lee, del tamaño que aguanta el panel. */
+.cx-fila { fill: var(--color-text-primary); font-size: 16px; }
+.cx-fila--meta { fill: var(--color-text-secondary); font-size: 14px; }
+.cx-fila--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+
+/* En la tele, la escena se arma con su acomodo propio (escenas-numeros-complejos.js), más ancho: la letra, más grande. */
+.cx-escena[data-acomodo="tele"] .cx-fila { font-size: 24px; }
+.cx-escena[data-acomodo="tele"] .cx-fila--meta { font-size: 21px; }
+.cx-escena[data-acomodo="tele"] .cx-etiqueta { font-size: 22px; }
+.cx-escena[data-acomodo="tele"] .cx-marca { font-size: 17px; }
+.cx-escena[data-acomodo="tele"] .cx-nombre { font-size: 18px; }
+
+/* ---------- Las fracciones apiladas ---------- */
+/* La raya cubre lo más ancho, arriba o abajo, como ya lo hace la tele (leccion.css). Vale también para la práctica y
+   el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* ---------- En la lectura ---------- */
+/* Un producto de paréntesis, (2 − 5i)(3 + 2i), no se parte entre «)» y «(»; una fracción apilada y el signo que la
+   sigue tampoco. */
+.cx-junto { white-space: nowrap; }
+
+/* En el planteo de un ejemplo, la cuenta va con la letra del texto, como en la tele. */
+.ejemplo__planteo .expresion { font-family: var(--font-family-body); }
+
+/* Lo que en la tele es pantalla propia: al leer conserva el aire que llevaría solo. */
+.cx-bloque { margin-top: var(--space-7); }
+
+/* Un rótulo de los pasos con letras de fórmula («La forma a + bi», «Cambia i² por −1») no va en mayúsculas: «A + BI»
+   e «I²» cambiarían sus letras. */
+.worked-steps__label.cx-rotulo-formula { text-transform: none; }
+
+/* ---------- La tabla de Compara ---------- */
+/* Las columnas se llaman «Con x» y «Con i»: ni mayúsculas ni separación de rótulo, que cambiarían sus letras. Cada
+   paso, en su celda; una cuenta larga se parte sólo antes de un «+» o un «−». */
+.reference-table.cx-tabla { min-width: 0; table-layout: fixed; width: 100%; }
+.cx-tabla col.cx-tabla__rotulo { width: 24%; }
+.cx-tabla col.cx-tabla__cuenta { width: 38%; }
+.cx-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.cx-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.cx-tabla td { color: var(--color-text-primary); vertical-align: middle; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas van con la letra del texto (cifras sin adornos y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .cx-tabla,
+html[data-proyeccion] .es-proyectada .cx-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de las figuras (el general de leccion.css),
+   a escala. La escena vuelve a empezar cada vez que llega su pantalla, y el botón de repetir se proyecta. */
+html[data-proyeccion] .es-proyectada .cx-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.cx-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.cx-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón; rótulo y fórmula, sin flecha; o cuatro fórmulas por renglón (el ciclo de i). */
+html[data-proyeccion] .es-proyectada .tele-formulas.cx-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.cx-formulas-par { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.cx-formulas-cuatro {
+  grid-template-columns: repeat(4, auto);
+  column-gap: calc(var(--u) * 5);
+}
+
+/* Una fórmula antes de un «así no / así sí»: el problema, y abajo, las dos respuestas. */
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-top: calc(var(--u) * 2.4); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* El pizarrón de las potencias: la cuenta del residuo y la potencia, una por renglón, con la letra de las fórmulas. */
+html[data-proyeccion] .es-proyectada .cx-pizarron .tele-pizarron__columna > p:not(.tele-pizarron__rotulo) {
+  font-size: calc(var(--u) * 3.6);
+}
+
+/* La tabla de Compara: que se lea de lejos. Columnas de ancho fijo (el rótulo, angosto; las dos cuentas, iguales), y
+   cada cuenta se parte, si hace falta, sólo antes de un «+» o un «−» (los espacios duros de la página). */
+html[data-proyeccion] .es-proyectada .cx-tabla thead th { font-size: calc(var(--u) * 2); }
+html[data-proyeccion] .es-proyectada .cx-tabla tbody th { font-size: calc(var(--u) * 1.9); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .cx-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+/* Los ejemplos: el planteo es una cuenta; un poco más grande que el de leccion.css, para que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.4); }
+
+/* En el reto, una fracción apilada mide casi dos renglones: en las opciones va un poco más chica que un número solo,
+   para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* El porqué del reto es prosa: en la tele, sus fracciones van en línea, (−4 ± 6i)/2, no apiladas a media frase. Lo
+   que en línea necesita paréntesis (un numerador de varios términos) lo marca el generador con cx-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.cx-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.cx-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.cx-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.cx-p::after { content: ')'; }
