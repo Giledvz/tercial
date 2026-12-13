@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>La división de un segmento · Matemáticas · Tercial</title>
+<meta name="description" content="La división de un segmento: la razón en que un punto lo divide, la fórmula de sus coordenadas, el punto medio como caso especial, los puntos que lo parten en partes iguales, y cómo se encuentra un extremo o la razón. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-division-segmento">
+<meta name="tercial:resource-title" content="La división de un segmento">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="division-segmento">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./division-segmento.css?v=20261223">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-division-segmento.js?v=20261223"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-division-segmento.js?v=20261223"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 35&nbsp;·&nbsp;Matemáticas</p>
+    <h1 class="hero__title">La división de un <em>segmento</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Un punto parte un segmento en dos pedazos, y la razón compara sus
+      largos. Aquí ves la razón en que un punto divide un segmento, la fórmula que da sus coordenadas, el punto medio
+      como caso especial, los puntos que lo parten en partes iguales y cómo se encuentra un extremo o la
+      razón.</span><span data-solo-proyeccion>La razón, la fórmula, el punto medio, las partes iguales y el camino
+      al revés.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 35</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/rectas-notables.html">También esta semana: las rectas notables del triángulo</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaDs" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaDs">
+        <span class="lesson-section__kicker">Idea central</span> Dos pedazos y su razón
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un punto parte el segmento en dos pedazos. La razón compara sus largos.</p>
+      <div class="tele-formulas ds-formulas-una">
+        <p><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con ella, el punto sale con una fórmula, sin medir.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Un pedazo entre el <em>otro</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>El punto medio parte un segmento en dos pedazos iguales, como en <a href="./recta.html#reglasDistancia">La
+          recta</a>. Otro punto lo parte en pedazos de otro tamaño, por ejemplo uno el doble del otro: ésa es la
+          <strong>razón</strong>.</p>
+        <p>Si P está en el segmento de A a B, la razón en que P lo divide es <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span>:
+          el largo de A a P entre el de P a B. Con <span class="expresion">r&nbsp;=&nbsp;2</span>, de A a P hay el doble que de P
+          a B; con <span class="expresion">r&nbsp;=&nbsp;1</span>, lo mismo: P es el punto medio.</p>
+        <p>Con la razón, las coordenadas de P salen con una fórmula, sin medir nada. Es lo que sigue.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura&nbsp;·&nbsp;2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena ds-observa" aria-labelledby="observaDs" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaDs">
+        <span class="lesson-section__kicker">Observa</span> El punto que se desliza y los tres pedazos iguales
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Primero, un punto recorre el segmento de A<span class="ds-pt">(2,&nbsp;1)</span> a B<span class="ds-pt">(14,&nbsp;13)</span> y se
+      detiene cuando la razón vale <span class="ds-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>,</span> 1, 2 y 3. Luego, otro segmento se parte en tres pedazos iguales. Los dos
+      planos tienen la misma escala en los dos ejes.</p>
+    <figure class="leccion-figura ds-escena-figura">
+      <svg class="escena-mate ds-escena" data-escena-ds="desliza" viewBox="0 0 640 340" role="img" aria-labelledby="dsDeslizaTitulo">
+        <title id="dsDeslizaTitulo">El plano con la misma escala en los dos ejes y el segmento de A(2, 1) a B(14, 13). Un
+          punto P lo recorre y se detiene cuatro veces. En P(6, 5), AP mide 4 raíz de 2 y PB, 8 raíz de 2: la razón es un
+          medio. En P(8, 7), el punto medio, los dos miden 6 raíz de 2: la razón es 1. En P(10, 9), la razón es 2, y en
+          P(11, 10), 3. En cada parada, unas rayitas parten el segmento en pedazos iguales.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>La razón crece de A hacia B.</strong><span data-solo-lectura> En P<span class="ds-pt">(6,&nbsp;5)</span>, AP mide <span class="ds-raiz">4<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2</span></span> y PB,
+        <span class="ds-junto"><span class="ds-raiz">8<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2</span></span>:</span> AP es la mitad de PB, y <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>. En P<span class="ds-pt">(8,&nbsp;7)</span>, el punto medio, los
+        dos miden <span class="ds-junto"><span class="ds-raiz">6<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2</span></span>:</span> <span class="expresion">r&nbsp;=&nbsp;1</span>. En P<span class="ds-pt">(10,&nbsp;9)</span>, <span class="expresion">r&nbsp;=&nbsp;2</span>, y en
+        P<span class="ds-pt">(11,&nbsp;10)</span>, <span class="expresion">r&nbsp;=&nbsp;3</span>. Las rayitas parten el segmento en pedazos iguales: 1 y 2, 1 y 1,
+        2 y 1, 3 y 1. Al dividir, el <span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2</span></span> se cancela.</span><span data-solo-proyeccion>
+        En el punto medio, r&nbsp;=&nbsp;1.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="desliza">Repetir la animación</button>
+    </div>
+
+    <div class="ds-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, el segmento de A<span class="ds-pt">(2,&nbsp;7)</span> a B<span class="ds-pt">(11,&nbsp;1)</span> en tres partes iguales: de A a
+        B, la x avanza 9 y la y baja 6.</p>
+      <figure class="leccion-figura ds-escena-figura">
+        <svg class="escena-mate ds-escena" data-escena-ds="tercios" viewBox="0 0 640 300" role="img" aria-labelledby="dsTerciosTitulo">
+          <title id="dsTerciosTitulo">El plano con la misma escala en los dos ejes y el segmento de A(2, 7) a B(11, 1),
+            partido en tres pedazos iguales. De cada punto sale un escalón: 3 a la derecha y 2 hacia abajo. Así aparecen
+            P(5, 5), con razón un medio, y Q(8, 3), con razón 2. En el eje x, las marcas 2, 5, 8 y 11 van de 3 en 3; en el
+            eje y, 7, 5, 3 y 1 van de 2 en 2.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Cada pedazo avanza lo mismo: +3 en x y −2 en y.</strong><span data-solo-lectura> Un tercio de 9 es 3,
+          y un tercio de 6 es 2. De A<span class="ds-pt">(2,&nbsp;7)</span>, un pedazo lleva a P<span class="ds-pt">(5,&nbsp;5)</span>, y otro, a Q<span class="ds-pt">(8,&nbsp;3)</span>. P deja un pedazo antes y dos
+          después: <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>. Q deja dos antes y uno después:
+          <span class="expresion">r&nbsp;=&nbsp;2</span>.</span><span data-solo-proyeccion> P tiene r<span class="ds-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>,</span> y Q,
+          r&nbsp;=&nbsp;2.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="tercios">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasFormula" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasFormula">
+        <span class="lesson-section__kicker">Reglas</span> La razón y la fórmula
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La razón va del primer extremo al segundo:</p>
+      <div class="tele-formulas ds-formulas-una">
+        <p><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">A la mitad, r&nbsp;=&nbsp;1; si AP es el doble de PB, r&nbsp;=&nbsp;2.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La razón dice dónde está P en el segmento; la fórmula da sus
+      coordenadas.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La razón</span><p>P divide el segmento de A a B en la razón
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span>, contada del primer extremo hacia el segundo. Si P está a la
+        mitad, AP y PB miden lo mismo, y <span class="expresion">r&nbsp;=&nbsp;1</span>. Si de A a P hay el doble que de P a B,
+        <span class="expresion">r&nbsp;=&nbsp;2</span>; si hay la mitad, <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>. Si cambias
+        el orden y vas de B a A, la razón se voltea: r&nbsp;=&nbsp;2 se vuelve <span class="ds-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>.</span></p></li>
+      <li><span class="worked-steps__label">La fórmula</span><p>Con A<span class="ds-pt">(x<sub>1</sub>,&nbsp;y<sub>1</sub>)</span>,
+        B<span class="ds-pt">(x<sub>2</sub>,&nbsp;y<sub>2</sub>)</span> y la razón r, el punto P<span class="ds-pt">(x,&nbsp;y)</span> es
+        <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span>,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">y<sub>1</sub> +&nbsp;ry<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span>.</span></span>
+        Arriba, la r multiplica al segundo extremo; abajo va 1 +&nbsp;r. Con r&nbsp;=&nbsp;1 sale el punto medio de
+        <a href="./recta.html#reglasDistancia">La recta</a>: <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub></span><span class="fr__d">2</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Sin fracciones adentro</span><p>Si la razón se da como «m a n», es
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">m</span><span class="fr__d">n</span></span></span>. Conviene multiplicar arriba y abajo por n, y la fórmula queda sin
+        fracciones adentro:
+        <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">nx<sub>1</sub> +&nbsp;mx<sub>2</sub></span><span class="fr__d">m +&nbsp;n</span></span>,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">ny<sub>1</sub> +&nbsp;my<sub>2</sub></span><span class="fr__d">m +&nbsp;n</span></span>.</span></span>
+        Con «2 a 3», arriba va 3x<sub>1</sub> +&nbsp;2x<sub>2</sub> y abajo, 5.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>De A<span class="ds-pt">(1,&nbsp;−4)</span> a B<span class="ds-pt">(9,&nbsp;8)</span>, con r&nbsp;=&nbsp;3:
+        <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1 +&nbsp;3&nbsp;·&nbsp;9</span><span class="fr__d">1 +&nbsp;3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">28</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;7,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−4 +&nbsp;3&nbsp;·&nbsp;8</span><span class="fr__d">1 +&nbsp;3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">20</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;5.</span></span>
+        El punto es P<span class="ds-pt">(7,&nbsp;5)</span>.</p></li>
+      <li><span class="worked-steps__label">Se comprueba</span><p>Con la distancia entre dos puntos de
+        <a href="./recta.html#reglasDistancia">La recta</a>. De A a P, la x avanza 6 y la y, 9:
+        <span class="expresion">AP&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">6<sup>2</sup> +&nbsp;9<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">117</span></span>&nbsp;=&nbsp;<span class="ds-raiz">3<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">13</span></span></span>. De P a B, la x avanza 2 y la y, 3:
+        <span class="expresion">PB&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2<sup>2</sup> +&nbsp;3<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">13</span></span></span>. AP es el triple de PB: la razón es 3.</p></li>
+      <li><span class="worked-steps__label">En física</span><p>En un sube y baja con un peso en cada punta, el apoyo que
+        lo nivela parte la barra en la razón contraria a los pesos, porque las torcas se igualan, como en
+        <a href="../fisica/torca-hooke.html#reglasEquilibrio">La torca y la ley de Hooke</a>. En una barra de 3&nbsp;m con
+        20&nbsp;kg en A y 40&nbsp;kg en B, <span class="expresion">20&nbsp;·&nbsp;AP&nbsp;=&nbsp;40&nbsp;·&nbsp;PB</span>, así que
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">40</span><span class="fr__d">20</span></span>&nbsp;=&nbsp;2</span>: AP mide 2&nbsp;m y PB, 1&nbsp;m. El lado del más
+        pesado es el más corto.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con la razón, cada coordenada sale con su fórmula:</p>
+        <div class="tele-formulas ds-formulas-par">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">y<sub>1</sub> +&nbsp;ry<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De A<span class="ds-pt">(1,&nbsp;−4)</span> a B<span class="ds-pt">(9,&nbsp;8)</span>, con r&nbsp;=&nbsp;3:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1 +&nbsp;3&nbsp;·&nbsp;9</span><span class="fr__d">1 +&nbsp;3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">28</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;7</span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−4 +&nbsp;3&nbsp;·&nbsp;8</span><span class="fr__d">1 +&nbsp;3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">20</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;5</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se comprueba con las distancias:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>AP&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">6<sup>2</sup> +&nbsp;9<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz">3<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">13</span></span></span></p>
+          <p><span>PB&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2<sup>2</sup> +&nbsp;3<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">13</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">AP es el triple de PB: r&nbsp;=&nbsp;3.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un sube y baja, el apoyo parte la barra en la razón contraria a los pesos.</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>20&nbsp;·&nbsp;AP&nbsp;=&nbsp;40&nbsp;·&nbsp;PB</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El más pesado queda más cerca.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasPartes" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasPartes">
+        <span class="lesson-section__kicker">Reglas</span> En partes iguales
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Los dos puntos que parten un segmento en tres tienen estas razones:</p>
+      <div class="tele-formulas ds-formulas-par">
+        <p><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+        <p><span>r&nbsp;=&nbsp;2</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada pedazo avanza un tercio.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Para partir un segmento en partes iguales no hace falta otra fórmula: son
+      puntos con su razón.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">En tres</span><p>Los dos puntos que parten un segmento en tres partes iguales
+        tienen <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y <span class="expresion">r&nbsp;=&nbsp;2</span>: el más cercano a A
+        deja un pedazo antes y dos después; el otro, dos antes y uno después. Cada coordenada avanza un tercio de lo que
+        avanza de A a B.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>De A<span class="ds-pt">(−1,&nbsp;−4)</span> a B<span class="ds-pt">(5,&nbsp;5)</span>, la x avanza 6 y la y, 9: un
+        tercio es 2 en x y 3 en y. Los puntos son <span class="expresion">(−1 +&nbsp;2, −4 +&nbsp;3)&nbsp;=&nbsp;<span class="ds-pt">(1,&nbsp;−1)</span></span> y
+        <span class="expresion">(1 +&nbsp;2, −1 +&nbsp;3)&nbsp;=&nbsp;<span class="ds-pt">(3,&nbsp;2)</span></span>. Con la fórmula sale lo mismo: con «1 a 2»,
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2&nbsp;·&nbsp;(−1) +&nbsp;5</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;1</span>.</p></li>
+      <li><span class="worked-steps__label">En cuatro</span><p>Tres puntos lo parten en cuatro, con
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></span>, 1 y 3, y cada coordenada avanza un cuarto. De A<span class="ds-pt">(−2,&nbsp;−6)</span> a B<span class="ds-pt">(6,&nbsp;6)</span>,
+        un cuarto es 2 en x y 3 en y: los puntos son <span class="ds-pt">(0,&nbsp;−3)</span>, <span class="ds-pt">(2,&nbsp;0)</span> y <span class="ds-pt">(4,&nbsp;3)</span>. El de en medio, con r&nbsp;=&nbsp;1, es el punto
+        medio.</p></li>
+      <li><span class="worked-steps__label">El puente</span><p>En un triángulo, la mediana va de un vértice al punto
+        medio del lado de enfrente. El punto de la mediana con r&nbsp;=&nbsp;2, contada desde el vértice, es el
+        <strong>baricentro</strong>, y es el promedio de los tres vértices. Con A<span class="ds-pt">(−2,&nbsp;−1)</span>, B<span class="ds-pt">(1,&nbsp;7)</span> y C<span class="ds-pt">(7,&nbsp;3)</span>, el punto
+        medio de BC es M<span class="ds-pt">(4,&nbsp;5)</span>. De A a M con r&nbsp;=&nbsp;2,
+        <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−2 +&nbsp;2&nbsp;·&nbsp;4</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;2,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−1 +&nbsp;2&nbsp;·&nbsp;5</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">9</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;3:</span></span>
+        G<span class="ds-pt">(2,&nbsp;3)</span>. El promedio da lo mismo: <span class="expresion"><span class="fr"><span class="fr__n">−2 +&nbsp;1 +&nbsp;7</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;2</span> y
+        <span class="expresion"><span class="fr"><span class="fr__n">−1 +&nbsp;7 +&nbsp;3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;3</span>. En general, con M a la mitad de BC,
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;(x<sub>2</sub> +&nbsp;x<sub>3</sub>)</span><span class="fr__d">3</span></span></span>, porque
+        <span class="expresion">2&nbsp;·&nbsp;<span class="fr"><span class="fr__n">x<sub>2</sub> +&nbsp;x<sub>3</sub></span><span class="fr__d">2</span></span>&nbsp;=&nbsp;x<sub>2</sub> +&nbsp;x<sub>3</sub></span>. Lo ves completo en
+        <a href="../matematicas/rectas-notables.html">Las rectas notables del triángulo</a>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De A<span class="ds-pt">(−1,&nbsp;−4)</span> a B<span class="ds-pt">(5,&nbsp;5)</span>, cada pedazo avanza +2 en x y +3 en y:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>(−1 +&nbsp;2, −4 +&nbsp;3)&nbsp;=&nbsp;<span class="ds-pt">(1,&nbsp;−1)</span></span></p>
+          <p><span>(1 +&nbsp;2, −1 +&nbsp;3)&nbsp;=&nbsp;<span class="ds-pt">(3,&nbsp;2)</span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De A<span class="ds-pt">(−2,&nbsp;−6)</span> a B<span class="ds-pt">(6,&nbsp;6)</span>, en cuatro partes iguales:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span><span class="ds-pt">(0,&nbsp;−3)</span>, <span class="ds-pt">(2,&nbsp;0)</span> y <span class="ds-pt">(4,&nbsp;3)</span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con r<span class="ds-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>,</span> 1 y 3.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con r&nbsp;=&nbsp;2 en una mediana, desde el vértice, sale el baricentro:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub> +&nbsp;x<sub>3</sub></span><span class="fr__d">3</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con las y, igual: el promedio de los tres vértices.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasReves" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasReves">
+        <span class="lesson-section__kicker">Reglas</span> Al revés
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Con los tres puntos, la razón sale de las x:</p>
+      <div class="tele-formulas ds-formulas-una">
+        <p><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x −&nbsp;x<sub>1</sub></span><span class="fr__d">x<sub>2</sub> −&nbsp;x</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si el segmento es vertical, con las y.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La misma fórmula sirve al revés: con dos de los datos sale el
+      tercero.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La razón</span><p>Si conoces A, B y P, la razón es lo que avanza la x de A a
+        P entre lo que avanza de P a B: <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x −&nbsp;x<sub>1</sub></span><span class="fr__d">x<sub>2</sub> −&nbsp;x</span></span></span>.
+        Con las y sale lo mismo. Si el segmento es vertical, las x no cambian, y con ellas saldría
+        <span class="expresion"><span class="fr"><span class="fr__n">0</span><span class="fr__d">0</span></span></span>: se usan las y.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>P<span class="ds-pt">(5,&nbsp;1)</span> en el segmento de A<span class="ds-pt">(−1,&nbsp;−2)</span> a B<span class="ds-pt">(9,&nbsp;3)</span>:
+        <span class="ds-formula"><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5 −&nbsp;(−1)</span><span class="fr__d">9 −&nbsp;5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span>.</span></span>
+        Con las y, <span class="expresion"><span class="fr"><span class="fr__n">1 −&nbsp;(−2)</span><span class="fr__d">3 −&nbsp;1</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>. Con distancias,
+        <span class="expresion">AP&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">45</span></span>&nbsp;=&nbsp;<span class="ds-raiz">3<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span> y <span class="expresion">PB&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">20</span></span>&nbsp;=&nbsp;<span class="ds-raiz">2<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span>:
+        su cociente es <span class="ds-junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span>.</span></p></li>
+      <li><span class="worked-steps__label">El extremo</span><p>Si conoces un extremo, el punto y la razón, se despeja el
+        otro. Multiplica por 1 +&nbsp;r los dos lados de la fórmula,
+        <span class="expresion">(1 +&nbsp;r)x&nbsp;=&nbsp;x<sub>1</sub> +&nbsp;rx<sub>2</sub></span>, y despeja x<sub>2</sub> (o
+        x<sub>1</sub>). Con las y, igual.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">P<span class="ds-pt">(5,&nbsp;1)</span> en el segmento de A<span class="ds-pt">(−1,&nbsp;−2)</span> a B<span class="ds-pt">(9,&nbsp;3)</span>:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5 −&nbsp;(−1)</span><span class="fr__d">9 −&nbsp;5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Con las y sale lo mismo.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con el punto y la razón, se despeja el extremo que falta:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>(1 +&nbsp;r)x&nbsp;=&nbsp;x<sub>1</sub> +&nbsp;rx<sub>2</sub></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Igual con las y.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaDs" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaDs">
+        <span class="lesson-section__kicker">Compara</span> El punto medio y otra razón
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>El punto medio es el de la razón 1. Aquí van los dos en el mismo
+      segmento, de A<span class="ds-pt">(−5,&nbsp;1)</span> a B<span class="ds-pt">(7,&nbsp;−5)</span>; a la derecha, con r&nbsp;=&nbsp;2.</p>
+    <div class="reference-table-wrap" role="region" aria-label="El punto medio y un punto con otra razón, en el mismo segmento" tabindex="0">
+      <table class="reference-table ds-tabla">
+        <caption class="visually-hidden">El punto medio y el punto con razón 2 del segmento de A<span class="ds-pt">(−5,&nbsp;1)</span> a B<span class="ds-pt">(7,&nbsp;−5)</span>: su
+          razón, su fórmula, sus cuentas en x y en y, y el punto</caption>
+        <thead>
+          <tr><th scope="col" class="ds-tabla__rotulos"></th><th scope="col">El punto medio</th><th scope="col">Con otra razón</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">La razón</th><td><span>r&nbsp;=&nbsp;1:</span> <span>AP&nbsp;=&nbsp;PB</span></td><td><span>r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span></td></tr>
+          <tr><th scope="row">La fórmula</th><td><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub></span><span class="fr__d">2</span></span></span></td><td><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></td></tr>
+          <tr><th scope="row">En x</th><td><span><span class="fr"><span class="fr__n">−5 +&nbsp;7</span><span class="fr__d">2</span></span></span> <span>= 1</span></td><td><span><span class="fr"><span class="fr__n">−5 +&nbsp;2&nbsp;·&nbsp;7</span><span class="fr__d">1 +&nbsp;2</span></span></span> <span>= 3</span></td></tr>
+          <tr><th scope="row">En y</th><td><span><span class="fr"><span class="fr__n">1 +&nbsp;(−5)</span><span class="fr__d">2</span></span></span> <span>= −2</span></td><td><span><span class="fr"><span class="fr__n">1 +&nbsp;2&nbsp;·&nbsp;(−5)</span><span class="fr__d">1 +&nbsp;2</span></span></span> <span>= −3</span></td></tr>
+          <tr><th scope="row">El punto</th><td><span>M<span class="ds-pt">(1,&nbsp;−2)</span></span></td><td><span>P<span class="ds-pt">(3,&nbsp;−3)</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Con r&nbsp;=&nbsp;1, la fórmula de la derecha es la de la izquierda: abajo,
+      1 +&nbsp;1&nbsp;=&nbsp;2. P<span class="ds-pt">(3,&nbsp;−3)</span> queda más cerca de B: <span class="expresion">AP&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">80</span></span>&nbsp;=&nbsp;<span class="ds-raiz">4<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span> y
+      <span class="expresion">PB&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">20</span></span>&nbsp;=&nbsp;<span class="ds-raiz">2<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span>, la mitad.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>De A<span class="ds-pt">(−5,&nbsp;1)</span> a B<span class="ds-pt">(7,&nbsp;−5)</span>; a la derecha, con r&nbsp;=&nbsp;2.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoDs" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoDs">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un pedazo entre el otro, no entre el todo:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">AB</span></span></span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Con r&nbsp;=&nbsp;2, AP es <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span> de AB.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Un pedazo entre el otro</span><p>La razón es <span class="ds-junto"><span class="fr"><span class="fr__n">AP</span><span class="fr__d">PB</span></span>,</span> un pedazo entre el
+        otro, no <span class="ds-junto"><span class="fr"><span class="fr__n">AP</span><span class="fr__d">AB</span></span>,</span> un pedazo entre el todo. Con r&nbsp;=&nbsp;2, AP es el doble de PB, así que AP es <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span> de AB,
+        no el doble.</p></li>
+      <li><span class="worked-steps__label">El segundo extremo</span><p>En la fórmula, la r multiplica a la coordenada del
+        segundo extremo: x<sub>1</sub> +&nbsp;rx<sub>2</sub>, no rx<sub>1</sub> +&nbsp;x<sub>2</sub>. Si la pones con A, sale el
+        punto de la razón volteada.</p></li>
+      <li><span class="worked-steps__label">Lo de abajo</span><p>Abajo va 1 +&nbsp;r, no 2: el 2 es sólo del punto medio,
+        con r&nbsp;=&nbsp;1. Con r&nbsp;=&nbsp;3, abajo va 4.</p></li>
+      <li><span class="worked-steps__label">Los tercios</span><p>Los puntos que parten en tres tienen
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y <span class="expresion">r&nbsp;=&nbsp;2</span>, no <span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> y <span class="ds-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>:</span>
+        un tercio y dos tercios son las fracciones del camino, AP entre AB.</p></li>
+      <li><span class="worked-steps__label">El orden</span><p>Si cambias el orden de los extremos, la razón se voltea.
+        P<span class="ds-pt">(10,&nbsp;9)</span> divide el segmento de A<span class="ds-pt">(2,&nbsp;1)</span> a B<span class="ds-pt">(14,&nbsp;13)</span> con r&nbsp;=&nbsp;2, y el de B a A, con
+        <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Cada signo cuenta</span><p>Con coordenadas negativas, cada signo cuenta: van
+        entre paréntesis. De A<span class="ds-pt">(−6,&nbsp;4)</span> a B<span class="ds-pt">(−3,&nbsp;−2)</span>, con r&nbsp;=&nbsp;2,
+        <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6 +&nbsp;2&nbsp;·&nbsp;(−3)</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−12</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;−4,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4 +&nbsp;2&nbsp;·&nbsp;(−2)</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">0</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;0:</span></span>
+        P<span class="ds-pt">(−4,&nbsp;0)</span>. Si pierdes el signo del −3, sale <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6 +&nbsp;2&nbsp;·&nbsp;3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;0</span>, y está
+        mal.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La r multiplica al segundo extremo:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">rx<sub>1</sub> +&nbsp;x<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Abajo va 1 +&nbsp;r, no 2:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;rx<sub>2</sub></span><span class="fr__d">1 +&nbsp;r</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En tres partes iguales:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span> y r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> y r&nbsp;=&nbsp;2</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Al cambiar el orden, la razón se voltea:</p>
+        <div class="tele-formulas ds-formulas-una">
+          <p><span>De A a B: r&nbsp;=&nbsp;2</span></p>
+          <p><span>De B a A: r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada signo cuenta. De A<span class="ds-pt">(−6,&nbsp;4)</span> a B<span class="ds-pt">(−3,&nbsp;−2)</span>, con r&nbsp;=&nbsp;2:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6 +&nbsp;2&nbsp;·&nbsp;3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−6 +&nbsp;2&nbsp;·&nbsp;(−3)</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;−4</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosDs" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosDs">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: la razón, la fórmula y la comprobación.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Encuentra el punto que divide el segmento de A<span class="ds-pt">(−4,&nbsp;3)</span> a B<span class="ds-pt">(6,&nbsp;−2)</span> en razón 2 a 3.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>P<span class="ds-pt">(0,&nbsp;1)</span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La razón</span><p>2 a 3 es <span class="expresion">r&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></span>.
+            Multiplica arriba y abajo por 3: <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3x<sub>1</sub> +&nbsp;2x<sub>2</sub></span><span class="fr__d">2 +&nbsp;3</span></span></span>,
+            y lo mismo con las y.</p></li>
+          <li><span class="worked-steps__label ds-rotulo">En x</span><p>
+            <span class="ds-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3&nbsp;·&nbsp;(−4) +&nbsp;2&nbsp;·&nbsp;6</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−12 +&nbsp;12</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;0.</span></span></p></li>
+          <li><span class="worked-steps__label ds-rotulo">En y</span><p>
+            <span class="ds-formula"><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3&nbsp;·&nbsp;3 +&nbsp;2&nbsp;·&nbsp;(−2)</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">9 −&nbsp;4</span><span class="fr__d">5</span></span>&nbsp;=&nbsp;1.</span></span></p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>De A a P, la x avanza 4 y la y baja 2:
+            <span class="expresion">AP&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">4<sup>2</sup> +&nbsp;2<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">20</span></span>&nbsp;=&nbsp;<span class="ds-raiz">2<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span>. De P a B, la x avanza 6 y la y
+            baja 3: <span class="expresion">PB&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">6<sup>2</sup> +&nbsp;3<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">45</span></span>&nbsp;=&nbsp;<span class="ds-raiz">3<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span>. Su cociente es
+            <span class="ds-junto"><span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>,</span> la razón.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>El punto es P<span class="ds-pt">(0,&nbsp;1)</span>.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">P<span class="ds-pt">(1,&nbsp;2)</span> divide el segmento de A<span class="ds-pt">(−3,&nbsp;4)</span> a B con r&nbsp;=&nbsp;2. Encuentra B.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>B<span class="ds-pt">(3,&nbsp;1)</span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Multiplica</span><p>Con <span class="expresion">(1 +&nbsp;r)x&nbsp;=&nbsp;x<sub>1</sub> +&nbsp;rx<sub>2</sub></span>
+            y r&nbsp;=&nbsp;2: en x, <span class="expresion">3&nbsp;·&nbsp;1&nbsp;=&nbsp;−3 +&nbsp;2x<sub>2</sub></span>; en y,
+            <span class="expresion">3&nbsp;·&nbsp;2&nbsp;=&nbsp;4 +&nbsp;2y<sub>2</sub></span>.</p></li>
+          <li><span class="worked-steps__label">Despeja</span><p><span class="expresion">2x<sub>2</sub>&nbsp;=&nbsp;3 −&nbsp;(−3)&nbsp;=&nbsp;6</span>,
+            así que x<sub>2</sub>&nbsp;=&nbsp;3; <span class="expresion">2y<sub>2</sub>&nbsp;=&nbsp;6 −&nbsp;4&nbsp;=&nbsp;2</span>, así que
+            y<sub>2</sub>&nbsp;=&nbsp;1.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>
+            <span class="expresion">AP&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">4<sup>2</sup> +&nbsp;2<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">20</span></span>&nbsp;=&nbsp;<span class="ds-raiz">2<span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span> y
+            <span class="expresion">PB&nbsp;=&nbsp;<span class="ds-raiz ds-raiz--alta"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">2<sup>2</sup> +&nbsp;1<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="ds-raiz"><span class="ds-raiz__signo">√</span><span class="ds-raiz__dentro">5</span></span></span>: AP es el doble de PB, y r&nbsp;=&nbsp;2.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>El extremo es B<span class="ds-pt">(3,&nbsp;1)</span>.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["ds-razon", "ds-reves", "ds-partes", "ds-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>division-<wbr>segmento.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m8 0h1m1 0h3m1 0h1m2 0h3m1 0h7M4 5.5h1m5 0h1m2 0h2m1 0h3m2 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h3m2 0h1m1 0h2m5 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h7m1 0h2m1 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h4m1 0h1m1 0h4m7 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m2 0h2m7 0h2m1 0h1m4 0h1M4 12.5h1m3 0h1m1 0h5m1 0h1m3 0h1m3 0h2m1 0h1m2 0h2m1 0h5m2 0h1M6 13.5h1m4 0h2m4 0h2m2 0h3m1 0h1m1 0h1m1 0h4m3 0h4M6 14.5h1m2 0h3m1 0h1m2 0h2m1 0h1m2 0h2m3 0h1m1 0h3m3 0h1M7 15.5h2m2 0h1m1 0h1m1 0h3m1 0h7m2 0h1m1 0h3m1 0h3m1 0h2M4 16.5h1m1 0h1m3 0h1m2 0h1m4 0h1m1 0h2m2 0h5m2 0h5m1 0h4M4 17.5h3m6 0h1m1 0h2m2 0h2m4 0h3m2 0h3m3 0h2M4 18.5h1m2 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h1m2 0h1m2 0h1m2 0h3m2 0h5M4 19.5h4m1 0h1m2 0h1m1 0h1m3 0h1m2 0h2m2 0h2m1 0h1m1 0h1m2 0h1m1 0h2m1 0h3M4 20.5h1m2 0h2m1 0h1m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4m4 0h3m1 0h4M5 21.5h1m1 0h2m2 0h1m8 0h1m2 0h2m1 0h2m3 0h2m2 0h3m1 0h1M4 22.5h3m3 0h1m2 0h1m1 0h1m1 0h2m1 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m1 0h1m1 0h1m2 0h1m4 0h1m1 0h1m2 0h2m2 0h4m1 0h1m1 0h1m5 0h2M4 24.5h1m1 0h3m1 0h1m1 0h2m1 0h5m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M4 25.5h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h2m1 0h1m5 0h3m1 0h2m2 0h2M7 26.5h1m2 0h1m3 0h2m2 0h3m1 0h1m1 0h4m1 0h1m1 0h8M7 27.5h1m3 0h2m1 0h2m3 0h1m5 0h2m3 0h2m3 0h2m1 0h2M4 28.5h2m1 0h1m2 0h2m3 0h1m1 0h2m1 0h1m3 0h3m1 0h1m3 0h4m1 0h4M4 29.5h3m5 0h3m1 0h1m5 0h2m3 0h1m1 0h5m2 0h1M6 30.5h1m1 0h1m1 0h2m2 0h1m1 0h4m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m2 0h1M6 31.5h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h3m1 0h1m2 0h2M4 32.5h2m1 0h6m1 0h1m1 0h2m2 0h2m2 0h5m2 0h8M12 33.5h2m4 0h3m5 0h2m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h1m6 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h1m1 0h1m1 0h3m1 0h3m1 0h4m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h5m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m2 0h2m2 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m4 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m3 0h1m2 0h2m2 0h1m1 0h4m1 0h1m2 0h1m4 0h1m1 0h2M4 40.5h7m1 0h1m1 0h1m1 0h1m2 0h3m1 0h4m4 0h1m3 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaDs">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaDs">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:division-segmento" data-modos='[
+      {"id":"razon","nombre":"Con la razón","generadores":["ds-razon"]},
+      {"id":"reves","nombre":"Al revés","generadores":["ds-reves"]},
+      {"id":"partes","nombre":"En partes iguales","generadores":["ds-partes"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["ds-ideas","ds-razon","ds-reves","ds-partes"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-division-segmento.pdf?v=20261223" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/rectas-notables.html">También esta semana: las rectas notables del triángulo →</a>
+  </nav>
+</footer>
+</body>
+</html>

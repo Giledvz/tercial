@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Las rectas notables del triángulo · Matemáticas · Tercial</title>
+<meta name="description" content="Las rectas notables del triángulo: la mediana, la mediatriz y la altura, sus ecuaciones con coordenadas, y los tres puntos donde se cruzan: el baricentro, el circuncentro y el ortocentro. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-rectas-notables">
+<meta name="tercial:resource-title" content="Las rectas notables del triángulo">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="rectas-notables">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./rectas-notables.css?v=20261223">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-rectas-notables.js?v=20261223"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-rectas-notables.js?v=20261223"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 35&nbsp;·&nbsp;Matemáticas</p>
+    <h1 class="hero__title">Las rectas notables del <em>triángulo</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>En un triángulo, de cada vértice o de cada lado sale una recta
+      especial: la mediana, la mediatriz o la altura. Aquí ves sus ecuaciones y los tres puntos donde se cruzan: el
+      baricentro, el circuncentro y el ortocentro.</span><span data-solo-proyeccion>La mediana, la mediatriz y la
+      altura, sus ecuaciones y los tres puntos donde se cruzan.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 35</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/division-segmento.html">También esta semana: la división de un segmento</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaRn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaRn">
+        <span class="lesson-section__kicker">Idea central</span> Tres rectas y sus cruces
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las tres rectas de cada tipo se cruzan en un punto:</p>
+      <div class="tele-formulas rn-formulas-tres">
+        <p><span>mediana</span><span class="tele-formulas__flecha">→</span><span>baricentro</span></p>
+        <p><span>mediatriz</span><span class="tele-formulas__flecha">→</span><span>circuncentro</span></p>
+        <p><span>altura</span><span class="tele-formulas__flecha">→</span><span>ortocentro</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada recta es una ecuación; cada cruce, un sistema.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Una recta por cada <em>vértice</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En un triángulo, de cada vértice o de cada lado sale una recta especial. La <strong>mediana</strong> va de
+          un vértice al punto medio del lado de enfrente. La <strong>mediatriz</strong> de un lado es perpendicular a
+          él y pasa por su punto medio. La <strong>altura</strong> sale de un vértice y es perpendicular al lado de
+          enfrente.</p>
+        <p>Cada triángulo tiene tres de cada una, y las tres de cada tipo se cruzan en un mismo punto: las medianas, en
+          el <strong>baricentro</strong>; las mediatrices, en el <strong>circuncentro</strong>; las alturas, en el
+          <strong>ortocentro</strong>.</p>
+        <p>Con coordenadas, cada recta es una ecuación, como en <a href="./recta.html#reglasEcuaciones">La recta</a>,
+          y cada cruce es un sistema de dos ecuaciones. Los vértices son A<span class="rn-pt">(x<sub>1</sub>,&nbsp;y<sub>1</sub>)</span>,
+          B<span class="rn-pt">(x<sub>2</sub>,&nbsp;y<sub>2</sub>)</span> y C<span class="rn-pt">(x<sub>3</sub>,&nbsp;y<sub>3</sub>)</span>; los centros, G, O y H.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura&nbsp;·&nbsp;2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena rn-observa" aria-labelledby="observaRn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaRn">
+        <span class="lesson-section__kicker">Observa</span> Las tres que se cruzan y el triángulo que se deforma
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Primero, en el triángulo A<span class="rn-pt">(−3,&nbsp;−2)</span>, B<span class="rn-pt">(1,&nbsp;6)</span>, C<span class="rn-pt">(6,&nbsp;1)</span> aparecen las
+      medianas, una por una; luego, las mediatrices, con la circunferencia que pasa por los tres vértices, y luego, las
+      alturas. Después, un vértice se mueve y los centros lo siguen. Los dos planos tienen la misma escala en los dos
+      ejes.</p>
+    <figure class="leccion-figura rn-escena-figura">
+      <svg class="escena-mate rn-escena" data-escena-rn="cruces" viewBox="0 0 640 348" role="img" aria-labelledby="rnCrucesTitulo">
+        <title id="rnCrucesTitulo">El plano con la misma escala en los dos ejes y el triángulo A(−3, −2), B(1, 6),
+          C(6, 1). Primero aparecen las tres medianas, una por una, de cada vértice al punto medio del lado de enfrente:
+          se cruzan en G, el baricentro, en cuatro tercios y cinco tercios. Luego, las tres mediatrices, perpendiculares
+          a cada lado por su punto medio, con su ángulo recto: se cruzan en O(1, 1), el circuncentro, y la circunferencia
+          de centro O y radio 5 pasa por los tres vértices. Luego, las tres alturas, de cada vértice al lado de enfrente,
+          en ángulo recto, hasta sus pies (3, 4), (3, 0) y (0, 4): se cruzan en H(2, 3), el ortocentro. Al final quedan
+          los tres centros.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>Las tres de cada tipo se cruzan en un punto.</strong><span data-solo-lectura> Las medianas se cruzan
+        en <span class="rn-pt">G(<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>,&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span>)</span>; las mediatrices, en O<span class="rn-pt">(1,&nbsp;1)</span>, que está a 5 de los tres
+        vértices, y las alturas, en H<span class="rn-pt">(2,&nbsp;3)</span>. Cada recta aparece con lo que la define: el punto medio, el ángulo recto o
+        los dos.</span><span data-solo-proyeccion> Medianas, mediatrices y alturas: G, O y H.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="cruces">Repetir la animación</button>
+    </div>
+
+    <div class="rn-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, A<span class="rn-pt">(−4,&nbsp;0)</span> y B<span class="rn-pt">(4,&nbsp;0)</span> quedan fijos y C recorre la recta
+        y&nbsp;=&nbsp;4: de C<span class="rn-pt">(3,&nbsp;4)</span> a C<span class="rn-pt">(4,&nbsp;4)</span> y a C<span class="rn-pt">(6,&nbsp;4)</span>.</p>
+      <figure class="leccion-figura rn-escena-figura">
+        <svg class="escena-mate rn-escena" data-escena-rn="deforma" viewBox="0 0 640 340" role="img" aria-labelledby="rnDeformaTitulo">
+          <title id="rnDeformaTitulo">El plano con la misma escala en los dos ejes. A(−4, 0) y B(4, 0) quedan fijos y C
+            recorre la recta y igual a 4. Con C(3, 4), el triángulo es acutángulo y los tres centros quedan adentro: G en
+            1 y cuatro tercios, O en 0 y nueve octavos, H en 3 y siete cuartos. C avanza despacio a (4, 4): el ángulo en B
+            es recto, H llega a B y O queda en el punto medio de AC, (0, 2). C sigue a (6, 4): el ángulo en B es obtuso;
+            G, en 2 y cuatro tercios, sigue adentro; O, en 0 y nueve medios, queda arriba, afuera, y H(6, −5), abajo. Al
+            final se trazan las tres alturas: las de A y de C llegan a la prolongación punteada de su lado, en ángulo
+            recto, y las tres se cruzan en H, afuera.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>Si el triángulo se vuelve obtusángulo, O y H salen.</strong><span data-solo-lectura> Con C<span class="rn-pt">(3,&nbsp;4)</span>, el
+          triángulo es acutángulo y los tres centros quedan adentro. Con C<span class="rn-pt">(4,&nbsp;4)</span>, el ángulo en B es recto: H es B, y O es
+          el punto medio de AC, <span class="rn-pt">(0,&nbsp;2)</span>. Con C<span class="rn-pt">(6,&nbsp;4)</span>, el ángulo en B es obtuso: <span class="rn-pt">O(0,&nbsp;<span class="fr"><span class="fr__n">9</span><span class="fr__d">2</span></span>)</span>
+          queda arriba y H<span class="rn-pt">(6,&nbsp;−5)</span>, abajo; <span class="rn-pt">G(2,&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>)</span> sigue adentro. Las alturas de
+          A y de C llegan a la prolongación de su lado.</span><span data-solo-proyeccion> G siempre queda
+          adentro.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="deforma">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasMediana" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasMediana">
+        <span class="lesson-section__kicker">Reglas</span> La mediana y el baricentro
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La mediana va de un vértice al punto medio del lado de enfrente.</p>
+      <p class="tele-idea__apoyo">Su ecuación sale con dos puntos: el vértice y el punto medio.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Cada vértice tiene su mediana, y las tres se cruzan en el baricentro.
+      Aquí, con el triángulo de la escena: A<span class="rn-pt">(−3,&nbsp;−2)</span>, B<span class="rn-pt">(1,&nbsp;6)</span> y C<span class="rn-pt">(6,&nbsp;1)</span>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La mediana</span><p>La mediana que sale de un vértice va al punto medio
+        del lado de enfrente. Cada triángulo tiene tres, una por vértice. Su ecuación sale con dos puntos, el vértice y
+        el punto medio, como en <a href="./recta.html#reglasEcuaciones">La recta</a>.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>La mediana que sale de C<span class="rn-pt">(6,&nbsp;1)</span> llega al punto medio
+        de AB:
+        <span class="rn-formula"><span>(<span class="fr"><span class="fr__n">−3 +&nbsp;1</span><span class="fr__d">2</span></span>,&nbsp;<span class="fr"><span class="fr__n">−2 +&nbsp;6</span><span class="fr__d">2</span></span>)&nbsp;=&nbsp;<span class="rn-pt">(−1,&nbsp;2)</span>.</span></span>
+        Su pendiente y su ecuación, con el punto C:
+        <span class="rn-formula"><span>m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2 −&nbsp;1</span><span class="fr__d">−1 −&nbsp;6</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">7</span></span>,</span><span>y −&nbsp;1&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">7</span></span>(x −&nbsp;6).</span></span>
+        Por 7, <span class="expresion">7y −&nbsp;7&nbsp;=&nbsp;−x +&nbsp;6</span>, o sea, <span class="expresion">x +&nbsp;7y −&nbsp;13&nbsp;=&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">El baricentro</span><p>Las tres medianas se cruzan en un punto, el
+        <strong>baricentro</strong>, G. Es el promedio de los tres vértices:
+        <span class="rn-formula"><span>G&nbsp;=&nbsp;(<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub> +&nbsp;x<sub>3</sub></span><span class="fr__d">3</span></span>,&nbsp;<span class="fr"><span class="fr__n">y<sub>1</sub> +&nbsp;y<sub>2</sub> +&nbsp;y<sub>3</sub></span><span class="fr__d">3</span></span>).</span></span>
+        En el ejemplo,
+        <span class="rn-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−3 +&nbsp;1 +&nbsp;6</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−2 +&nbsp;6 +&nbsp;1</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span>:</span></span>
+        <span class="rn-pt">G(<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>,&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span>)</span>. Está en la mediana de C:
+        <span class="rn-formula"><span><span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span> +&nbsp;7&nbsp;·&nbsp;<span class="fr"><span class="fr__n">5</span><span class="fr__d">3</span></span> −&nbsp;13&nbsp;=&nbsp;<span class="fr"><span class="fr__n">39</span><span class="fr__d">3</span></span> −&nbsp;13&nbsp;=&nbsp;0.</span></span></p></li>
+      <li><span class="worked-steps__label">Dos tercios</span><p>El baricentro parte cada mediana en razón 2, contada
+        desde el vértice: de C a G hay el doble que de G al punto medio. De C<span class="rn-pt">(6,&nbsp;1)</span> a G, la x baja
+        <span class="expresion">6 −&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">14</span><span class="fr__d">3</span></span></span>; de G a <span class="rn-pt">(−1,&nbsp;2)</span>, baja
+        <span class="expresion"><span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span> −&nbsp;(−1)&nbsp;=&nbsp;<span class="fr"><span class="fr__n">7</span><span class="fr__d">3</span></span></span>, la mitad. G está a dos tercios de la mediana,
+        contados desde el vértice.</p></li>
+      <li><span class="worked-steps__label">El puente</span><p>Es la fórmula de
+        <a href="../matematicas/division-segmento.html#reglasFormula">La división de un segmento</a> con r&nbsp;=&nbsp;2. Con
+        A<span class="rn-pt">(5,&nbsp;1)</span>, B<span class="rn-pt">(2,&nbsp;6)</span> y C<span class="rn-pt">(−4,&nbsp;2)</span>, el punto medio de BC es M<span class="rn-pt">(−1,&nbsp;4)</span>. De A a M, con r&nbsp;=&nbsp;2,
+        <span class="rn-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5 +&nbsp;2&nbsp;·&nbsp;(−1)</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;1,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1 +&nbsp;2&nbsp;·&nbsp;4</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">9</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;3:</span></span>
+        G<span class="rn-pt">(1,&nbsp;3)</span>. El promedio da lo mismo: <span class="expresion"><span class="fr"><span class="fr__n">5 +&nbsp;2 −&nbsp;4</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;1</span> y
+        <span class="expresion"><span class="fr"><span class="fr__n">1 +&nbsp;6 +&nbsp;2</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;3</span>.</p></li>
+      <li><span class="worked-steps__label">En un lápiz</span><p>Si recortas el triángulo en cartón, se equilibra en
+        la punta de un lápiz puesta en el baricentro: es su centro de gravedad.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La mediana de C va al punto medio de AB, <span class="rn-pt">(−1,&nbsp;2)</span>:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2 −&nbsp;1</span><span class="fr__d">−1 −&nbsp;6</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">7</span></span></span></p>
+          <p><span>x +&nbsp;7y −&nbsp;13&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las medianas se cruzan en el baricentro:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>G&nbsp;=&nbsp;(<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub> +&nbsp;x<sub>3</sub></span><span class="fr__d">3</span></span>,&nbsp;<span class="fr"><span class="fr__n">y<sub>1</sub> +&nbsp;y<sub>2</sub> +&nbsp;y<sub>3</sub></span><span class="fr__d">3</span></span>)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Ahí se equilibra un triángulo de cartón.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con r&nbsp;=&nbsp;2, de A<span class="rn-pt">(5,&nbsp;1)</span> a M<span class="rn-pt">(−1,&nbsp;4)</span>:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5 +&nbsp;2&nbsp;·&nbsp;(−1)</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;1</span></p>
+          <p><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1 +&nbsp;2&nbsp;·&nbsp;4</span><span class="fr__d">1 +&nbsp;2</span></span>&nbsp;=&nbsp;3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">G<span class="rn-pt">(1,&nbsp;3)</span>: el baricentro.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasMediatriz" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasMediatriz">
+        <span class="lesson-section__kicker">Reglas</span> La mediatriz y la altura
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La mediatriz es perpendicular a un lado y pasa por su punto medio.</p>
+      <div class="tele-formulas rn-formulas-rotulo">
+        <p><span class="tele-formulas__rotulo">Su pendiente</span><span>−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada uno de sus puntos está a la misma distancia de los extremos.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Las dos son perpendiculares a un lado: la mediatriz pasa por su punto
+      medio y la altura, por el vértice de enfrente.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La perpendicular</span><p>Dos rectas son perpendiculares si el producto de
+        sus pendientes es −1, como en <a href="./recta.html#comparaRct">La recta</a>. Si un lado tiene pendiente m, su
+        perpendicular tiene pendiente <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>: la inversa con el signo cambiado. A 2 le
+        toca <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, y a <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></span>, 3.</p></li>
+      <li><span class="worked-steps__label">La mediatriz</span><p>La <strong>mediatriz</strong> de un lado es
+        perpendicular a él y pasa por su punto medio. En el triángulo de arriba, AB va de A<span class="rn-pt">(−3,&nbsp;−2)</span> a B<span class="rn-pt">(1,&nbsp;6)</span>: su punto
+        medio es <span class="rn-pt">(−1,&nbsp;2)</span> y su pendiente,
+        <span class="rn-formula"><span>m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6 −&nbsp;(−2)</span><span class="fr__d">1 −&nbsp;(−3)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">8</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;2.</span></span>
+        La mediatriz tiene pendiente <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y pasa por <span class="rn-pt">(−1,&nbsp;2)</span>:
+        <span class="rn-formula"><span>y −&nbsp;2&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x +&nbsp;1).</span></span>
+        Por 2, <span class="expresion">2y −&nbsp;4&nbsp;=&nbsp;−x −&nbsp;1</span>, o sea, <span class="expresion">x +&nbsp;2y −&nbsp;3&nbsp;=&nbsp;0</span>.</p></li>
+      <li><span class="worked-steps__label">Parte igual</span><p>Cada punto de la mediatriz está a la misma distancia
+        de los dos extremos del lado. El punto <span class="rn-pt">(−3,&nbsp;3)</span> está en ella, porque <span class="expresion">−3 +&nbsp;2&nbsp;·&nbsp;3 −&nbsp;3&nbsp;=&nbsp;0</span>.
+        Con la distancia de <a href="./recta.html#reglasDistancia">La recta</a>, está a
+        <span class="expresion"><span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">0<sup>2</sup> +&nbsp;5<sup>2</sup></span></span>&nbsp;=&nbsp;5</span> de A y a <span class="expresion"><span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">4<sup>2</sup> +&nbsp;3<sup>2</sup></span></span>&nbsp;=&nbsp;5</span>
+        de B. La perpendicular por el punto medio de A<span class="rn-pt">(2,&nbsp;2)</span> y B<span class="rn-pt">(10,&nbsp;8)</span>, en la escena de
+        <a href="./recta.html#observaRct">La recta</a>, es la mediatriz de ese segmento.</p></li>
+      <li><span class="worked-steps__label">El circuncentro</span><p>Las tres mediatrices se cruzan en el
+        <strong>circuncentro</strong>, O. Como está en las tres, queda a la misma distancia de los tres vértices: es el
+        centro de la circunferencia que pasa por ellos, como en <a href="./circunferencia.html#reglasOrdinaria">La
+        circunferencia</a>. En el triángulo de arriba, O<span class="rn-pt">(1,&nbsp;1)</span> está a 5 de cada vértice, y la circunferencia es
+        <span class="expresion">(x −&nbsp;1)<sup>2</sup> +&nbsp;(y −&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;25</span>.</p></li>
+      <li><span class="worked-steps__label">La altura</span><p>La <strong>altura</strong> sale de un vértice y es
+        perpendicular al lado de enfrente, o a su prolongación si cae afuera. La de C es perpendicular a AB, de
+        pendiente 2: tiene pendiente <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y pasa por C<span class="rn-pt">(6,&nbsp;1)</span>,
+        <span class="rn-formula"><span>y −&nbsp;1&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x −&nbsp;6).</span></span>
+        Por 2, <span class="expresion">2y −&nbsp;2&nbsp;=&nbsp;−x +&nbsp;6</span>, o sea, <span class="expresion">x +&nbsp;2y −&nbsp;8&nbsp;=&nbsp;0</span>.
+        Toca AB en su pie, <span class="rn-pt">(0,&nbsp;4)</span>. Es paralela a la mediatriz de AB: las dos son perpendiculares al mismo lado.</p></li>
+      <li><span class="worked-steps__label">Su largo</span><p>El largo de la altura es la distancia del vértice a la
+        recta del lado de enfrente, como en <a href="./distancia-punto-recta.html#reglasUsos">La distancia de un punto a
+        una recta</a>. La recta AB es <span class="expresion">2x −&nbsp;y +&nbsp;4&nbsp;=&nbsp;0</span>, y desde C<span class="rn-pt">(6,&nbsp;1)</span>,
+        <span class="rn-formula"><span>d&nbsp;=&nbsp;<span class="fr"><span class="fr__n">&#124;&#8288;2&nbsp;·&nbsp;6 −&nbsp;1 +&nbsp;4&#124;</span><span class="fr__d"><span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">2<sup>2</sup> +&nbsp;1<sup>2</sup></span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">15</span><span class="fr__d"><span class="rn-raiz"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">5</span></span></span></span>&nbsp;=&nbsp;<span class="rn-raiz">3<span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">5</span></span>.</span></span>
+        Lo mismo mide de C a su pie, <span class="rn-pt">(0,&nbsp;4)</span>: <span class="expresion"><span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">6<sup>2</sup> +&nbsp;3<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="rn-raiz"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">45</span></span>&nbsp;=&nbsp;<span class="rn-raiz">3<span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">5</span></span></span>.</p></li>
+      <li><span class="worked-steps__label">Un lado horizontal</span><p>Si un lado es horizontal, su perpendicular es
+        vertical: su ecuación sólo lleva x. Si es vertical, la perpendicular es horizontal y sólo lleva y. En el triángulo
+        A<span class="rn-pt">(−4,&nbsp;0)</span>, B<span class="rn-pt">(4,&nbsp;0)</span>, C<span class="rn-pt">(3,&nbsp;4)</span> de la segunda escena, AB es horizontal: su mediatriz es
+        <span class="expresion">x&nbsp;=&nbsp;0</span>, y la altura de C, <span class="expresion">x&nbsp;=&nbsp;3</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La mediatriz de AB pasa por <span class="rn-pt">(−1,&nbsp;2)</span>:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>m<sub>AB</sub>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6 −&nbsp;(−2)</span><span class="fr__d">1 −&nbsp;(−3)</span></span>&nbsp;=&nbsp;2</span></p>
+          <p><span>y −&nbsp;2&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x +&nbsp;1)</span></p>
+          <p><span>x +&nbsp;2y −&nbsp;3&nbsp;=&nbsp;0</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Las mediatrices se cruzan en el circuncentro, O:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>OA&nbsp;=&nbsp;OB&nbsp;=&nbsp;OC&nbsp;=&nbsp;5</span></p>
+          <p><span>(x −&nbsp;1)<sup>2</sup> +&nbsp;(y −&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;25</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es el centro de la circunferencia por los tres vértices.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La altura sale de un vértice y es perpendicular al lado de enfrente.</p>
+        <p class="tele-idea__apoyo">Si cae afuera, llega a la prolongación del lado.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La altura de C es perpendicular a AB:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>y −&nbsp;1&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x −&nbsp;6)</span></p>
+          <p><span>x +&nbsp;2y −&nbsp;8&nbsp;=&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Es paralela a la mediatriz de AB.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con A<span class="rn-pt">(−4,&nbsp;0)</span>, B<span class="rn-pt">(4,&nbsp;0)</span> y C<span class="rn-pt">(3,&nbsp;4)</span>, AB es horizontal:</p>
+        <div class="tele-formulas rn-formulas-rotulo">
+          <p><span class="tele-formulas__rotulo">Mediatriz de AB</span><span>x&nbsp;=&nbsp;0</span></p>
+          <p><span class="tele-formulas__rotulo">Altura de C</span><span>x&nbsp;=&nbsp;3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Su perpendicular es vertical.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasCruces" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasCruces">
+        <span class="lesson-section__kicker">Reglas</span> Los cruces y dónde quedan
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Bastan dos rectas: su cruce es un sistema. Las alturas de B y de C:</p>
+      <div class="tele-formulas rn-formulas-una">
+        <p><span><span class="rn-sistema"><span class="rn-llave" aria-hidden="true"><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="rn-sistema__ecs"><span class="rn-ec">3x +&nbsp;y −&nbsp;9&nbsp;=&nbsp;0</span><span class="rn-ec">x +&nbsp;2y −&nbsp;8&nbsp;=&nbsp;0</span></span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Se comprueba en la tercera.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con coordenadas, cada centro es el cruce de dos rectas: un sistema de dos
+      ecuaciones.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Bastan dos</span><p>Las tres rectas de cada tipo pasan por el mismo punto:
+        para encontrarlo, bastan dos. Se resuelve el sistema de sus ecuaciones, como en
+        <a href="./cuadraticas-sistemas.html#reglasSistemas">los sistemas de 2&nbsp;×&nbsp;2</a>, y se comprueba en la
+        tercera.</p></li>
+      <li><span class="worked-steps__label">El ortocentro</span><p>En el triángulo de arriba, la altura de B es
+        perpendicular a CA, de pendiente <span class="rn-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span>:</span> tiene pendiente −3 y pasa por B<span class="rn-pt">(1,&nbsp;6)</span>, así que es
+        <span class="expresion">3x +&nbsp;y −&nbsp;9&nbsp;=&nbsp;0</span>. Con la de C:
+        <span class="rn-display"><span class="rn-sistema"><span class="rn-llave" aria-hidden="true"><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="rn-sistema__ecs"><span class="rn-ec">3x +&nbsp;y −&nbsp;9&nbsp;=&nbsp;0</span><span class="rn-ec">x +&nbsp;2y −&nbsp;8&nbsp;=&nbsp;0</span></span></span></span>
+        De la primera, <span class="expresion">y&nbsp;=&nbsp;9 −&nbsp;3x</span>. En la segunda,
+        <span class="expresion">x +&nbsp;2(9 −&nbsp;3x) −&nbsp;8&nbsp;=&nbsp;0</span>, o sea, <span class="expresion">−5x +&nbsp;10&nbsp;=&nbsp;0</span>:
+        x&nbsp;=&nbsp;2; luego, <span class="expresion">y&nbsp;=&nbsp;9 −&nbsp;6&nbsp;=&nbsp;3</span>. El ortocentro es H<span class="rn-pt">(2,&nbsp;3)</span>.</p></li>
+      <li><span class="worked-steps__label">Se comprueba</span><p>La altura de A es perpendicular a BC, de pendiente
+        −1: tiene pendiente 1 y pasa por A<span class="rn-pt">(−3,&nbsp;−2)</span>, así que es <span class="expresion">x −&nbsp;y +&nbsp;1&nbsp;=&nbsp;0</span>. Con H<span class="rn-pt">(2,&nbsp;3)</span>:
+        <span class="expresion">2 −&nbsp;3 +&nbsp;1&nbsp;=&nbsp;0</span>. Las tres alturas pasan por H.</p></li>
+      <li><span class="worked-steps__label">Dónde quedan</span><p>El baricentro queda siempre adentro del triángulo.
+        En un triángulo <strong>acutángulo</strong>, con sus tres ángulos agudos, como el de arriba, el circuncentro y el
+        ortocentro también. En uno <strong>rectángulo</strong>, el ortocentro es el vértice del ángulo recto y el
+        circuncentro, el punto medio de la hipotenusa. En uno <strong>obtusángulo</strong>, con un ángulo de más de 90°,
+        los dos quedan afuera.</p></li>
+      <li><span class="worked-steps__label">Un rectángulo</span><p>Con A<span class="rn-pt">(−2,&nbsp;1)</span>, B<span class="rn-pt">(2,&nbsp;3)</span> y C<span class="rn-pt">(4,&nbsp;−1)</span>, AB tiene pendiente
+        <span class="expresion"><span class="fr"><span class="fr__n">2</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y BC, <span class="expresion"><span class="fr"><span class="fr__n">−4</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;−2</span>. Su
+        producto es −1: el ángulo recto está en B. El ortocentro es B<span class="rn-pt">(2,&nbsp;3)</span>, porque los dos catetos ya son alturas, y el
+        circuncentro es el punto medio de la hipotenusa AC, <span class="rn-pt">(1,&nbsp;0)</span>, a <span class="rn-raiz"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">10</span></span> de los tres vértices.</p></li>
+      <li><span class="worked-steps__label">Un obtusángulo</span><p>En la segunda escena, con A<span class="rn-pt">(−4,&nbsp;0)</span>, B<span class="rn-pt">(4,&nbsp;0)</span> y
+        C<span class="rn-pt">(6,&nbsp;4)</span>, el ángulo en B es obtuso: <span class="rn-pt">O(0,&nbsp;<span class="fr"><span class="fr__n">9</span><span class="fr__d">2</span></span>)</span> queda arriba del triángulo y
+        H<span class="rn-pt">(6,&nbsp;−5)</span>, abajo. No es un error de cuentas.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">De la primera, y&nbsp;=&nbsp;9 −&nbsp;3x. En la segunda:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>x +&nbsp;2(9 −&nbsp;3x) −&nbsp;8&nbsp;=&nbsp;0</span></p>
+          <p><span>−5x +&nbsp;10&nbsp;=&nbsp;0</span></p>
+          <p><span>x&nbsp;=&nbsp;2</span></p>
+          <p><span>y&nbsp;=&nbsp;9 −&nbsp;3&nbsp;·&nbsp;2&nbsp;=&nbsp;3</span></p>
+        </div>
+        <p class="tele-idea__apoyo">El ortocentro es H<span class="rn-pt">(2,&nbsp;3)</span>.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Se comprueba en la altura de A:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>x −&nbsp;y +&nbsp;1&nbsp;=&nbsp;0</span></p>
+          <p><span>2 −&nbsp;3 +&nbsp;1&nbsp;=&nbsp;0</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Las tres alturas pasan por H.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El baricentro, siempre adentro. El circuncentro y el ortocentro:</p>
+        <div class="tele-formulas rn-formulas-rotulo rn-formulas-texto">
+          <p><span class="tele-formulas__rotulo">Acutángulo</span><span>adentro</span></p>
+          <p><span class="tele-formulas__rotulo">Rectángulo</span><span>H, el vértice del ángulo recto</span></p>
+          <p><span class="tele-formulas__rotulo"></span><span>O, el punto medio de la hipotenusa</span></p>
+          <p><span class="tele-formulas__rotulo">Obtusángulo</span><span>afuera</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con A<span class="rn-pt">(−2,&nbsp;1)</span>, B<span class="rn-pt">(2,&nbsp;3)</span> y C<span class="rn-pt">(4,&nbsp;−1)</span>:</p>
+        <div class="tele-formulas rn-formulas-una">
+          <p><span>m<sub>AB</sub>&nbsp;·&nbsp;m<sub>BC</sub>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>&nbsp;·&nbsp;(−2)&nbsp;=&nbsp;−1</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Recto en B: H es B, y O es <span class="rn-pt">(1,&nbsp;0)</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaRn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaRn">
+        <span class="lesson-section__kicker">Compara</span> Las tres rectas
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Las tres salen de un triángulo, pero cada una tiene lo suyo: de dónde
+      sale, por dónde pasa y si es perpendicular.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La mediana, la mediatriz y la altura, lado a lado" tabindex="0">
+      <table class="reference-table rn-tabla">
+        <caption class="visually-hidden">La mediana, la mediatriz y la altura: de dónde sale cada una, por dónde pasa, si
+          es perpendicular, cómo sale su pendiente y en qué centro se cruzan</caption>
+        <thead>
+          <tr><th scope="col" class="rn-tabla__rotulos"></th><th scope="col">La mediana</th><th scope="col">La mediatriz</th><th scope="col">La altura</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sale de</th><td>un vértice</td><td>un lado</td><td>un vértice</td></tr>
+          <tr><th scope="row">Pasa por</th><td>el punto medio de enfrente</td><td>el punto medio del lado</td><td>el vértice</td></tr>
+          <tr><th scope="row">¿Perpen&shy;dicular?</th><td>no, en general</td><td>sí</td><td>sí</td></tr>
+          <tr><th scope="row">Su pendiente</th><td>con dos puntos</td><td><span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span></td><td><span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span></td></tr>
+          <tr><th scope="row">Se cruzan en</th><td>G, el baricentro</td><td>O, el circuncentro</td><td>H, el ortocentro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>En la tabla, m es la pendiente del lado al que la recta es
+      perpendicular. La mediatriz de un lado y la altura que le llega son paralelas, porque las dos son perpendiculares a
+      él. Sólo coinciden si el triángulo es isósceles, con los dos lados de ese vértice iguales; entonces también
+      coinciden con la mediana.</p>
+    <p class="tele-idea__apoyo" data-solo-proyeccion>m: la pendiente del lado al que es perpendicular.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoRn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoRn">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La pendiente perpendicular es la inversa con el signo cambiado:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">−m o <span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">A <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span> le toca <span class="rn-junto">−<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span>.</span></p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La mediana</span><p>La mediana va al punto medio, pero en general no es
+        perpendicular al lado. En el triángulo de arriba, la de C llega a <span class="rn-pt">(−1,&nbsp;2)</span> con pendiente
+        <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">7</span></span></span>, y AB tiene pendiente 2: su producto es
+        <span class="expresion">−<span class="fr"><span class="fr__n">2</span><span class="fr__d">7</span></span></span>, no −1.</p></li>
+      <li><span class="worked-steps__label">La mediatriz</span><p>La mediatriz es perpendicular y pasa por el punto
+        medio, pero en general no por el vértice de enfrente. La de AB, <span class="expresion">x +&nbsp;2y −&nbsp;3&nbsp;=&nbsp;0</span>, no
+        pasa por C<span class="rn-pt">(6,&nbsp;1)</span>: <span class="expresion">6 +&nbsp;2 −&nbsp;3&nbsp;=&nbsp;5</span>, no 0.</p></li>
+      <li><span class="worked-steps__label">La altura</span><p>La altura pasa por el vértice y es perpendicular, pero en
+        general no llega al punto medio. La de C toca AB en <span class="rn-pt">(0,&nbsp;4)</span>, no en su punto medio, <span class="rn-pt">(−1,&nbsp;2)</span>.</p></li>
+      <li><span class="worked-steps__label">La pendiente</span><p>La perpendicular tiene pendiente
+        <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>: la inversa con el signo cambiado. A <span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span> le toca
+        <span class="expresion">−<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>, no <span class="expresion">−<span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span></span> (sólo el signo) ni
+        <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span> (sólo la inversa). Su producto es −1:
+        <span class="expresion"><span class="fr"><span class="fr__n">2</span><span class="fr__d">3</span></span>&nbsp;·&nbsp;(−<span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span>)&nbsp;=&nbsp;−1</span>.</p></li>
+      <li><span class="worked-steps__label">Los tres vértices</span><p>El baricentro es el promedio de los tres
+        vértices: se suman las tres x y se divide entre 3. Con dos, <span class="expresion"><span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub></span><span class="fr__d">2</span></span></span>,
+        sale el punto medio de un lado.</p></li>
+      <li><span class="worked-steps__label">Desde el vértice</span><p>La razón 2 se cuenta desde el vértice: del vértice
+        a G hay el doble que de G al punto medio, no al revés. G queda a dos tercios de la mediana, contados desde el
+        vértice.</p></li>
+      <li><span class="worked-steps__label">Afuera</span><p>En un triángulo obtusángulo, el circuncentro y el
+        ortocentro quedan afuera. No es un error de cuentas: con A<span class="rn-pt">(−4,&nbsp;0)</span>, B<span class="rn-pt">(4,&nbsp;0)</span> y C<span class="rn-pt">(6,&nbsp;4)</span>, de la escena, el ortocentro
+        es H<span class="rn-pt">(6,&nbsp;−5)</span>.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La mediatriz va por el punto medio; la altura, por el vértice.</p>
+        <p class="tele-idea__apoyo">Las dos son perpendiculares al lado; la mediana, en general, no.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El baricentro es el promedio de los tres vértices:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub></span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">x<sub>1</sub> +&nbsp;x<sub>2</sub> +&nbsp;x<sub>3</sub></span><span class="fr__d">3</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La razón 2 se cuenta desde el vértice:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">GM&nbsp;=&nbsp;2&nbsp;·&nbsp;AG</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">AG&nbsp;=&nbsp;2&nbsp;·&nbsp;GM</span></p>
+        </div>
+        <p class="tele-idea__apoyo">G queda a dos tercios de la mediana, desde el vértice.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En un triángulo obtusángulo, O y H quedan afuera.</p>
+        <p class="tele-idea__apoyo">No es un error de cuentas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosRn" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosRn">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: la recta, el cruce y la comprobación.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Con A<span class="rn-pt">(−3,&nbsp;4)</span>, B<span class="rn-pt">(1,&nbsp;5)</span> y C<span class="rn-pt">(5,&nbsp;−3)</span>, encuentra la ecuación de la mediana que sale de A
+          y el baricentro G. Comprueba que G parte la mediana en razón 2.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>x +&nbsp;2y −&nbsp;5&nbsp;=&nbsp;0 y G<span class="rn-pt">(1,&nbsp;2)</span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El punto medio</span><p>La mediana que sale de A va al punto medio de BC,
+            M: <span class="expresion">(<span class="fr"><span class="fr__n">1 +&nbsp;5</span><span class="fr__d">2</span></span>,&nbsp;<span class="fr"><span class="fr__n">5 +&nbsp;(−3)</span><span class="fr__d">2</span></span>)&nbsp;=&nbsp;<span class="rn-pt">(3,&nbsp;1)</span></span>.</p></li>
+          <li><span class="worked-steps__label">La pendiente</span><p>De A<span class="rn-pt">(−3,&nbsp;4)</span> a M<span class="rn-pt">(3,&nbsp;1)</span>:
+            <span class="expresion">m&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1 −&nbsp;4</span><span class="fr__d">3 −&nbsp;(−3)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−3</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">La ecuación</span><p>Con el punto A:
+            <span class="rn-formula"><span>y −&nbsp;4&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x +&nbsp;3).</span></span>
+            Por 2, <span class="expresion">2y −&nbsp;8&nbsp;=&nbsp;−x −&nbsp;3</span>, o sea, <span class="expresion">x +&nbsp;2y −&nbsp;5&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">El baricentro</span><p>
+            <span class="rn-formula"><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">−3 +&nbsp;1 +&nbsp;5</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;1,</span><span>y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4 +&nbsp;5 +&nbsp;(−3)</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">6</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;2:</span></span>
+            G<span class="rn-pt">(1,&nbsp;2)</span>. Está en la mediana: <span class="expresion">1 +&nbsp;2&nbsp;·&nbsp;2 −&nbsp;5&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">La razón</span><p>De A<span class="rn-pt">(−3,&nbsp;4)</span> a G<span class="rn-pt">(1,&nbsp;2)</span>, la x avanza 4 y la y baja 2:
+            <span class="expresion">AG&nbsp;=&nbsp;<span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">4<sup>2</sup> +&nbsp;2<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="rn-raiz"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">20</span></span>&nbsp;=&nbsp;<span class="rn-raiz">2<span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">5</span></span></span>. De G a M<span class="rn-pt">(3,&nbsp;1)</span>, la x avanza 2 y la
+            y baja 1: <span class="expresion">GM&nbsp;=&nbsp;<span class="rn-raiz rn-raiz--alta"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">2<sup>2</sup> +&nbsp;1<sup>2</sup></span></span>&nbsp;=&nbsp;<span class="rn-raiz"><span class="rn-raiz__signo">√</span><span class="rn-raiz__dentro">5</span></span></span>. AG es el doble de GM: la razón es
+            2.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>La mediana es <span class="expresion">x +&nbsp;2y −&nbsp;5&nbsp;=&nbsp;0</span> y el baricentro,
+            G<span class="rn-pt">(1,&nbsp;2)</span>.</strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Encuentra el circuncentro del triángulo A<span class="rn-pt">(−6,&nbsp;−2)</span>, B<span class="rn-pt">(0,&nbsp;6)</span>, C<span class="rn-pt">(6,&nbsp;−6)</span> y la ecuación
+          de la circunferencia que pasa por sus tres vértices.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>O<span class="rn-pt">(1,&nbsp;−1)</span> y (x −&nbsp;1)<sup>2</sup> +&nbsp;(y +&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;50</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La mediatriz de BC</span><p>Su punto medio es
+            <span class="expresion">(<span class="fr"><span class="fr__n">0 +&nbsp;6</span><span class="fr__d">2</span></span>,&nbsp;<span class="fr"><span class="fr__n">6 +&nbsp;(−6)</span><span class="fr__d">2</span></span>)&nbsp;=&nbsp;<span class="rn-pt">(3,&nbsp;0)</span></span>, y BC tiene pendiente
+            <span class="expresion"><span class="fr"><span class="fr__n">−6 −&nbsp;6</span><span class="fr__d">6 −&nbsp;0</span></span>&nbsp;=&nbsp;−2</span>. La mediatriz tiene pendiente <span class="rn-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>:</span>
+            <span class="expresion">y&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x −&nbsp;3)</span>, o sea, <span class="expresion">x −&nbsp;2y −&nbsp;3&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">La mediatriz de CA</span><p>Su punto medio es
+            <span class="expresion">(<span class="fr"><span class="fr__n">6 +&nbsp;(−6)</span><span class="fr__d">2</span></span>,&nbsp;<span class="fr"><span class="fr__n">−6 +&nbsp;(−2)</span><span class="fr__d">2</span></span>)&nbsp;=&nbsp;<span class="rn-pt">(0,&nbsp;−4)</span></span>, y CA tiene pendiente
+            <span class="expresion"><span class="fr"><span class="fr__n">−6 −&nbsp;(−2)</span><span class="fr__d">6 −&nbsp;(−6)</span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">3</span></span></span>. La mediatriz tiene pendiente 3:
+            <span class="expresion">y +&nbsp;4&nbsp;=&nbsp;3x</span>, o sea, <span class="expresion">3x −&nbsp;y −&nbsp;4&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">El sistema</span><p>
+            <span class="rn-display"><span class="rn-sistema"><span class="rn-llave" aria-hidden="true"><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M9.2 .8C6.4 .8 5 2.3 5 5.2V8"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__pico" viewBox="0 0 10 14"><path d="M5 0V2.4C5 5.4 3.5 7 .9 7C3.5 7 5 8.6 5 11.6V14"/></svg><span class="rn-llave__palo"></span><svg class="rn-llave__punta" viewBox="0 0 10 8"><path d="M5 0V2.8C5 5.7 6.4 7.2 9.2 7.2"/></svg></span><span class="rn-sistema__ecs"><span class="rn-ec">x −&nbsp;2y −&nbsp;3&nbsp;=&nbsp;0</span><span class="rn-ec">3x −&nbsp;y −&nbsp;4&nbsp;=&nbsp;0</span></span></span></span>
+            De la segunda, <span class="expresion">y&nbsp;=&nbsp;3x −&nbsp;4</span>. En la primera,
+            <span class="expresion">x −&nbsp;2(3x −&nbsp;4) −&nbsp;3&nbsp;=&nbsp;0</span>, o sea, <span class="expresion">−5x +&nbsp;5&nbsp;=&nbsp;0</span>: x&nbsp;=&nbsp;1;
+            luego, <span class="expresion">y&nbsp;=&nbsp;3 −&nbsp;4&nbsp;=&nbsp;−1</span>. El circuncentro es O<span class="rn-pt">(1,&nbsp;−1)</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>AB tiene pendiente
+            <span class="expresion"><span class="fr"><span class="fr__n">6 −&nbsp;(−2)</span><span class="fr__d">0 −&nbsp;(−6)</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">4</span><span class="fr__d">3</span></span></span>, así que su mediatriz pasa por su punto
+            medio, <span class="rn-pt">(−3,&nbsp;2)</span>, con pendiente <span class="expresion">−<span class="fr"><span class="fr__n">3</span><span class="fr__d">4</span></span></span>: es
+            <span class="expresion">3x +&nbsp;4y +&nbsp;1&nbsp;=&nbsp;0</span>. Con O: <span class="expresion">3 −&nbsp;4 +&nbsp;1&nbsp;=&nbsp;0</span>.</p></li>
+          <li><span class="worked-steps__label">La circunferencia</span><p>El radio es lo que mide de O a cualquier
+            vértice. De O a C<span class="rn-pt">(6,&nbsp;−6)</span>, la x avanza 5 y la y baja 5: <span class="expresion">r<sup>2</sup>&nbsp;=&nbsp;5<sup>2</sup> +&nbsp;5<sup>2</sup>&nbsp;=&nbsp;50</span>. De O
+            a A y de O a B, también: <span class="expresion">7<sup>2</sup> +&nbsp;1<sup>2</sup>&nbsp;=&nbsp;50</span>. La circunferencia es
+            <span class="expresion">(x −&nbsp;1)<sup>2</sup> +&nbsp;(y +&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;50</span>.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>El circuncentro es O<span class="rn-pt">(1,&nbsp;−1)</span> y la circunferencia,
+            <span class="expresion">(x −&nbsp;1)<sup>2</sup> +&nbsp;(y +&nbsp;1)<sup>2</sup>&nbsp;=&nbsp;50</span>.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["rn-mediana", "rn-mediatriz", "rn-altura", "rn-centros", "rn-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>rectas-<wbr>notables.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m4 0h2m1 0h2m1 0h5m2 0h3m1 0h7M4 5.5h1m5 0h1m2 0h2m1 0h3m1 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h4m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m3 0h1m2 0h2m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h6m1 0h2m9 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m7 0h1m3 0h4m4 0h1M4 12.5h1m3 0h1m1 0h9m1 0h1m3 0h5m2 0h1m1 0h5m2 0h1M4 13.5h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h3m1 0h1m1 0h5m1 0h1m2 0h4M4 14.5h1m1 0h1m3 0h1m3 0h4m1 0h1m2 0h2m3 0h5m3 0h1M4 15.5h3m1 0h2m5 0h1m1 0h1m1 0h7m4 0h1m1 0h1m1 0h3m1 0h2M9 16.5h2m2 0h3m4 0h2m2 0h3m1 0h1m3 0h4m1 0h4M4 17.5h1m1 0h1m1 0h1m2 0h1m1 0h4m1 0h3m5 0h2m2 0h3m3 0h2M4 18.5h1m2 0h1m2 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h5m1 0h5M6 19.5h1m4 0h2m4 0h2m2 0h2m2 0h2m1 0h1m1 0h1m2 0h4m1 0h3M5 20.5h1m1 0h5m7 0h1m2 0h2m1 0h3m4 0h4m1 0h4M9 21.5h1m2 0h2m1 0h2m1 0h1m1 0h1m2 0h2m2 0h1m3 0h2m2 0h3m1 0h1M4 22.5h1m1 0h1m2 0h2m2 0h1m2 0h2m2 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m1 0h1m2 0h1m2 0h3m1 0h1m1 0h1m2 0h2m2 0h4m1 0h3m5 0h2M9 24.5h5m1 0h3m1 0h1m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M5 25.5h1m3 0h1m1 0h3m2 0h4m1 0h1m5 0h3m1 0h2m2 0h2M4 26.5h1m2 0h4m1 0h1m3 0h5m1 0h1m1 0h1m2 0h1m2 0h3m2 0h4M5 27.5h1m1 0h1m5 0h2m3 0h2m5 0h2m4 0h1m3 0h2m1 0h2M6 28.5h1m3 0h2m2 0h2m4 0h1m3 0h1m3 0h1m4 0h3m1 0h4M4 29.5h1m3 0h2m2 0h1m4 0h1m4 0h2m3 0h1m1 0h4m3 0h1M7 30.5h4m2 0h1m3 0h3m1 0h3m1 0h1m1 0h1m2 0h3m1 0h2m2 0h1M7 31.5h1m1 0h1m6 0h1m2 0h3m1 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h3M4 32.5h2m1 0h1m1 0h4m3 0h3m1 0h2m2 0h5m3 0h9M12 33.5h4m1 0h1m1 0h2m4 0h3m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h3m2 0h3m1 0h1m2 0h1m2 0h2m3 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m3 0h1m1 0h1m1 0h2m1 0h3m2 0h3m1 0h1m1 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h1m4 0h1m4 0h2m2 0h1m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m2 0h2m2 0h1m2 0h2m2 0h1m1 0h2m4 0h3m2 0h1M4 39.5h1m5 0h1m2 0h1m1 0h1m1 0h2m2 0h1m3 0h2m6 0h1m2 0h1m1 0h2M4 40.5h7m1 0h1m2 0h3m1 0h3m1 0h4m4 0h1m1 0h1m1 0h1m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaRn">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaRn">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:rectas-notables" data-modos='[
+      {"id":"mediana","nombre":"La mediana","generadores":["rn-mediana"]},
+      {"id":"mediatriz","nombre":"La mediatriz","generadores":["rn-mediatriz"]},
+      {"id":"altura","nombre":"La altura","generadores":["rn-altura"]},
+      {"id":"centros","nombre":"Los centros","generadores":["rn-centros"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["rn-ideas","rn-mediana","rn-mediatriz","rn-altura","rn-centros"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-rectas-notables.pdf?v=20261223" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/division-segmento.html">También esta semana: la división de un segmento →</a>
+  </nav>
+</footer>
+</body>
+</html>
