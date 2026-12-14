@@ -1,0 +1,74 @@
+/* Martillo y circuito de «Metales, no metales y metaloides»
+   (escenas-tabla.js): el color del azufre y la lupa del circuito. Sólo la
+   carga esa lección, después de quimica-material.css. */
+
+/* El azufre va amarillo, su color real. La paleta no trae un amarillo, así
+   que es un token de material nuevo, --e-amarillo-azufre, junto a los de
+   .escena--propiedad: como el cobre sale del óxido de la paleta
+   (--cat-coral), el azufre sale de la mostaza (--cat-amber) llevada hacia su
+   amarillo. El borde y los átomos de atrás de la lupa salen de los mismos
+   dos. Reemplaza al crema que trae quimica-material.css para el azufre.
+   Dentro de la lupa, el fondo lleva un poco del color del material. */
+.escena--propiedad {
+  --e-amarillo-azufre: #f2d65a;
+  --e-azufre: var(--e-amarillo-azufre);
+  --e-azufre-borde: var(--cat-amber);
+  --e-azufre-atras: var(--cat-amber);
+  --e-lupa-cobre: var(--crema-300);
+  --e-lupa-azufre: var(--crema-300);
+  --e-lupa-enlace: var(--crema-800);
+}
+
+[data-theme="dark"] .escena--propiedad {
+  --e-azufre: var(--e-amarillo-azufre);
+  --e-azufre-borde: var(--cat-amber);
+}
+
+@supports (color: color-mix(in oklab, red, blue)) {
+  .escena--propiedad {
+    --e-azufre: color-mix(in oklab, var(--cat-amber) 20%, var(--e-amarillo-azufre));
+    --e-azufre-borde: color-mix(in oklab, var(--cat-amber) 82%, var(--e-paper));
+    --e-azufre-atras: color-mix(in oklab, var(--cat-amber) 42%, var(--e-amarillo-azufre));
+    --e-lupa-cobre: color-mix(in oklab, var(--e-cobre) 13%, var(--e-paper));
+    --e-lupa-azufre: color-mix(in oklab, var(--e-azufre) 22%, var(--e-paper));
+    --e-lupa-enlace: color-mix(in oklab, var(--e-ink) 45%, var(--e-paper));
+  }
+
+  [data-theme="dark"] .escena--propiedad {
+    --e-azufre: color-mix(in oklab, var(--cat-amber) 50%, var(--e-amarillo-azufre));
+    --e-azufre-borde: color-mix(in oklab, var(--cat-amber) 55%, var(--e-paper));
+    --e-azufre-atras: color-mix(in oklab, var(--cat-amber) 62%, var(--e-paper));
+    --e-lupa-cobre: color-mix(in oklab, var(--e-cobre) 26%, var(--e-paper));
+    --e-lupa-azufre: color-mix(in oklab, var(--e-azufre) 14%, var(--e-paper));
+    --e-lupa-enlace: color-mix(in oklab, var(--e-ink) 55%, var(--e-paper));
+  }
+}
+
+/* La lupa del circuito: el marco, la marca en la barra y las guías son los
+   de las otras lupas (escena__zoom-borde, escena__lupa-marca y
+   escena__lupa-guia). */
+.escena__lupa-fondo--cobre { fill: var(--e-lupa-cobre); }
+.escena__lupa-fondo--azufre { fill: var(--e-lupa-azufre); }
+
+.escena__lupa-s {
+  fill: var(--e-azufre);
+  stroke: var(--e-azufre-borde);
+  stroke-width: .9;
+}
+
+.escena__lupa-s--atras { fill: var(--e-azufre-atras); }
+
+.escena__lupa-enlace {
+  stroke: var(--e-lupa-enlace);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.escena__lupa-par { fill: var(--e-electron); }
+
+/* Al leer, el circuito lleva la lupa debajo y sale alto: que quepa completo
+   en la pantalla. En la tele, la lupa no va y manda leccion.css. */
+html:not([data-proyeccion]) .escena--circuito {
+  max-height: 40rem;
+  max-height: min(78svh, 40rem);
+}

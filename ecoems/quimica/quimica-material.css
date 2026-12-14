@@ -1659,6 +1659,63 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* La fusión lleva su curva: el encabezado va arriba y, debajo, la escena y la
+   curva lado a lado. Las columnas guardan la proporción de los dibujos (410 y
+   260 de ancho, 200 de alto los dos): así comparten escala y el 0 °C del
+   termómetro queda a la altura del 0 °C de la curva. */
+.transformation-example--curva {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.transformation-example--curva .transformation-example__conclusion {
+  grid-column: 1;
+}
+
+.escena-modelo--curva {
+  display: grid;
+  grid-template-columns: minmax(0, 410fr) minmax(0, 260fr);
+  align-items: start;
+}
+
+.transformation-example__nota {
+  color: var(--color-text-meta);
+  font-size: var(--font-size-13);
+  line-height: var(--line-height-relaxed);
+}
+
+/* En pantallas angostas, la curva va debajo y con la misma escala que la escena. */
+@media (max-width: 34rem) {
+  .escena-modelo--curva {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-3);
+  }
+
+  .escena-modelo--curva .escena--curva {
+    width: 63.4%;
+    justify-self: center;
+  }
+}
+
+/* En la tele, la fusión con su curva llena su pantalla y la reacción pasa a la
+   siguiente, con el título de la sección arriba, en pequeño: juntas, las
+   etiquetas de los dibujos no se leerían desde el fondo del salón. La escena y
+   la curva conservan la misma escala. */
+html[data-proyeccion] .es-proyectada .transformation-sequence--curva { grid-template-columns: minmax(0, 1fr); }
+
+html[data-proyeccion] .es-proyectada .escena-modelo--curva {
+  grid-template-columns: minmax(0, 410fr) minmax(0, 260fr);
+  width: min(100%, calc(var(--u) * 86));
+}
+
+html[data-proyeccion] .es-proyectada .escena-modelo--curva svg[viewBox] {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .transformation-example.es-proyectada .transformation-example__kicker { margin-bottom: calc(var(--u) * .6); font-size: calc(var(--u) * 1.2); }
+html[data-proyeccion] .transformation-example.es-proyectada .transformation-example__title { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .transformation-example.es-proyectada svg[viewBox] { width: 100%; height: calc(var(--u) * 26); }
+
 .change-comparison-table-wrap {
   overflow-x: auto;
   margin-top: var(--space-6);
@@ -2714,6 +2771,32 @@
 .escena__marca-cero {
   stroke: var(--color-text-meta);
   stroke-width: 1.5;
+}
+
+.escena__curva-eje {
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.escena__curva-cero {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.escena__curva-trazo {
+  stroke: var(--color-text-secondary);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.escena__curva-punto { fill: var(--color-accent); }
+
+.escena .escena__curva-texto {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
 }
 
 .escena__lectura {

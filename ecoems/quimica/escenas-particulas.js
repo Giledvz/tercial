@@ -211,141 +211,348 @@
     };
   }
 
-  /* ---------------- 2 · Fusión y solidificación del agua ---------------- */
+  /* ---------------- 2 · Fusión y solidificación del agua ----------------
+     Calor constante: 100 g de hielo reciben 100 J cada segundo y después los
+     pierden al mismo ritmo. La escena va 30 veces más rápido que la realidad;
+     la curva de junto lleva el tiempo real, en minutos.
+       hielo  −40 → 0 °C    2.1 J/g·°C × 40 °C  =  84 J/g    84 s →  2.8 s
+       fusión               334 J/g                          334 s → 11.1 s
+       agua     0 → 80 °C   4.18 J/g·°C × 80 °C ≈ 334 J/g   334 s → 11.1 s
+     y lo mismo al revés al enfriar. Con calor constante, la temperatura cambia
+     a ritmo parejo; el hielo sube el doble de rápido que el agua, y el
+     termómetro se queda en 0 °C hasta que la última molécula se funde o se
+     congela.
+
+     El hielo es el «hielo cuadrado», el modelo plano del hielo: cada molécula
+     tiene cuatro vecinas y entre cada par hay un solo hidrógeno (las reglas
+     del hielo). Así, cada molécula forma cuatro puentes: da dos con sus
+     hidrógenos y recibe dos en su oxígeno. Para que los dos hidrógenos queden
+     en ángulo, cada fila los apunta hacia un lado (→ o ←) y cada columna hacia
+     arriba o hacia abajo.
+
+     Lugar: en el hielo, cada molécula ocupa una celda de CELDA × CELDA; en el
+     agua, 9 % menos. El hielo flota en el agua que se va formando: se funde de
+     abajo hacia arriba y se congela de arriba hacia abajo, empezando junto al
+     vidrio.
+
+     Choques: cada molécula es un disco de radio 15 que contiene sus tres
+     átomos (el hidrógeno llega a 14.84 del centro). Los discos nunca se
+     enciman, así que ningún átomo toca a otro de otra molécula; la marcada
+     lleva un disco mayor, para que su anillo tampoco toque a nadie. */
   function fusion(svg) {
     const layer = svg.querySelector('[data-capa="moleculas"]');
     const bondLayer = svg.querySelector('[data-capa="puentes"]');
     const column = svg.querySelector('[data-termometro]');
     const reading = svg.querySelector('[data-lectura]');
     const stateLabel = svg.querySelector('[data-proceso]');
-    const box = { left: 140, right: 360, top: 70, bottom: 222 };
-    const rows = 3, cols = 6, R = 12;
-    const rand = random(51);
-    const duration = 14;
+    const curve = svg.parentElement ? svg.parentElement.querySelector('[data-curva-fusion]') : null;
 
+    // Vaso: los discos van de LEFT a RIGHT y hasta PISO. FONDO es la base del
+    // hielo entero; desde ahí se mide el lugar que ocupan hielo y agua.
+    const LEFT = 140, RIGHT = 360, WIDTH = RIGHT - LEFT, FONDO = 222, PISO = 223;
+    const COLS = 6, ROWS = 3, N = COLS * ROWS;
+    const CELDA = WIDTH / COLS;
+    const EN_AGUA = CELDA * CELDA / 1.09;
+    const R = 15, R_MARCADA = 16.6, MARCADA = 8;
+
+    // Tiempos (escena, en segundos): 100 g a 100 J/s es 1 s real por cada J/g.
+    const RAPIDEZ = 30, BAJA = -40, ALTA = 80;
+    const JOULES = [2.1 * -BAJA, 334, 4.18 * ALTA];
+    const marks = [1.5];
+    [...JOULES, ...JOULES.slice().reverse()].forEach(e => marks.push(marks[marks.length - 1] + e / RAPIDEZ));
+    const [t0, t1, t2, t3, t4, t5, t6] = marks;
+    const duration = t6 + 3;
+    const realMinutes = time => clamp(time - t0, 0, t6 - t0) * RAPIDEZ / 60;
+
+    function temperature(time) {
+      if (time < t1) return mix(BAJA, 0, clamp((time - t0) / (t1 - t0)));
+      if (time < t2) return 0;
+      if (time < t3) return mix(0, ALTA, (time - t2) / (t3 - t2));
+      if (time < t4) return mix(ALTA, 0, (time - t3) / (t4 - t3));
+      if (time < t5) return 0;
+      return mix(0, BAJA, clamp((time - t5) / (t6 - t5)));
+    }
+    // Moléculas líquidas, con fracción: el calor funde (o congela) parejo.
+    const liquidAt = time => time < t1 ? 0 : time < t2 ? N * (time - t1) / (t2 - t1)
+      : time < t4 ? N : time < t5 ? N * (t5 - time) / (t5 - t4) : 0;
+
+    // Base de la fila de abajo del hielo con n moléculas líquidas: el agua
+    // ocupa EN_AGUA por molécula (abajo y en las celdas que ya dejó el hielo)
+    // y el hielo flota encima.
+    function latticeBottom(n) {
+      const k = Math.min(ROWS - 1, Math.floor(n / COLS));
+      const j = n - k * COLS;
+      return FONDO - (COLS * k * EN_AGUA - j * (CELDA * CELDA - EN_AGUA)) / WIDTH + k * CELDA;
+    }
+
+    const FILAS = [1, -1, -1];
+    const COLUMNAS = [-1, 1, 1, -1, -1, 1];
     const sites = [];
-    for (let r = 0; r < rows; r += 1) {
-      for (let c = 0; c < cols; c += 1) {
-        sites.push({
-          x: box.left + 22 + c * 33 + (r % 2) * 16.5,
-          y: box.bottom - 14 - r * 29,
-          angle: (r + c) % 2 ? 28 : -28,
-          r, c
-        });
+    for (let r = 0; r < ROWS; r += 1) {
+      for (let c = 0; c < COLS; c += 1) {
+        sites.push({ r, c, x: LEFT + CELDA * (c + .5), angle: Math.atan2(FILAS[r], -COLUMNAS[c]) * 180 / Math.PI });
       }
     }
-    const order = sites.map((s, i) => ({ i, score: s.r * 10 + Math.abs(s.c - 2.5 - (s.r % 2) * .5) }))
-      .sort((a, b) => b.score - a.score).map(o => o.i);
-    const meltAt = [], freezeAt = [];
-    order.forEach((index, k) => {
-      meltAt[index] = 3.3 + k * (2.6 / sites.length);
-      freezeAt[index] = 8.9 + (sites.length - 1 - k) * (2.6 / sites.length);
-    });
+    const inward = [0, 5, 1, 4, 2, 3];
+    const meltOrder = [0, 1, 2].flatMap(r => inward.map(c => r * COLS + c));
+    const freezeOrder = [2, 1, 0].flatMap(r => inward.map(c => r * COLS + c));
+    const meltAt = meltOrder.map((_, k) => t1 + (k + 1) * (t2 - t1) / N);
+    // Cada una debe estar en el hielo 0.15 s antes de su turno en la cuenta del
+    // calor: así la última ya se congeló cuando el termómetro empieza a bajar.
+    const lockAt = freezeOrder.map((_, k) => t4 + (k + 1) * (t5 - t4) / N - .15);
+    const glideAt = lockAt.map(time => Math.max(t4, time - 1.05));
 
     const bonds = [];
-    sites.forEach((a, i) => sites.forEach((b, j) => {
-      if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 37) {
-        bonds.push({ i, j, line: make('path', { class: 'escena__puente' }, bondLayer) });
-      }
-    }));
+    sites.forEach((site, i) => {
+      if (site.c < COLS - 1) bonds.push({ a: i, b: i + 1 });
+      if (site.r < ROWS - 1) bonds.push({ a: i, b: i + COLS });
+    });
+    bonds.forEach(bond => { bond.line = make('path', { class: 'escena__puente' }, bondLayer); });
 
-    const tracked = 8;
+    const rand = random(51);
     const molecules = sites.map((site, i) => {
       const g = make('g', {}, layer);
-      if (i === tracked) make('circle', { r: 15.5, class: 'escena__anillo' }, g);
+      if (i === MARCADA) make('circle', { r: 15.5, class: 'escena__anillo' }, g);
       make('circle', { cx: -8, cy: -6.4, r: 4.6, class: 'escena__hidrogeno' }, g);
       make('circle', { cx: 8, cy: -6.4, r: 4.6, class: 'escena__hidrogeno' }, g);
       make('circle', { r: 8.6, class: 'escena__oxigeno' }, g);
-      return {
-        g, site, x: site.x, y: site.y, vx: 0, vy: 0, r: R,
-        angle: site.angle, spin: 0, fixed: true, state: 'hielo',
-        f: 6 + rand() * 3, p: rand() * 6.28, q: rand() * 6.28,
-        fromX: 0, fromY: 0, fromAngle: 0, glide: 0
-      };
+      return { g, r: i === MARCADA ? R_MARCADA : R, f: 5 + rand() * 3, p: rand() * 6.28, q: rand() * 6.28 };
     });
+    const occupant = [];
 
-    let t = 0;
-    function temperature(time) {
-      if (time < 1.5) return -10;
-      if (time < 3.3) return mix(-10, 0, smooth((time - 1.5) / 1.8));
-      if (time < 6) return 0;
-      if (time < 7.6) return mix(0, 16, smooth((time - 6) / 1.6));
-      if (time < 8.1) return 16;
-      if (time < 8.9) return mix(16, 0, smooth((time - 8.1) / .8));
-      if (time < 11.6) return 0;
-      if (time < 13) return mix(0, -10, smooth((time - 11.6) / 1.4));
-      return -10;
+    // En el hielo, cada molécula vibra en su lugar; a 0 °C, ±1 de vaivén y ±4° de giro.
+    function place(m, site, bottom, heat) {
+      const s = sites[site], w = clock * m.f;
+      return {
+        x: s.x + heat * Math.sin(w + m.p),
+        y: bottom - CELDA * (s.r + .5) + heat * Math.sin(w * 1.13 + m.q),
+        angle: s.angle + 4 * heat * Math.sin(w * .8 + m.q)
+      };
     }
 
-    function stepTo(time, dt) {
-      const heat = clamp((temperature(time) + 10) / 10);
-      for (const [i, m] of molecules.entries()) {
-        if (m.state === 'hielo' && time >= meltAt[i] && time < freezeAt[i] && time < 8) {
-          m.state = 'liquido'; m.fixed = false;
-          m.vx = (rand() - .5) * 40; m.vy = -10 - rand() * 20; m.spin = (rand() - .5) * 200;
-        } else if (m.state === 'liquido' && time >= freezeAt[i]) {
-          m.state = 'congelando'; m.fixed = true; m.glide = 0;
-          m.fromX = m.x; m.fromY = m.y; m.fromAngle = m.angle;
-        }
+    let t, clock, cycle, nextMelt, nextGlide, nextLock, noise;
+    function reset() {
+      t = 0; clock = 0; cycle = 0; nextMelt = 0; nextGlide = 0; nextLock = 0;
+      noise = random(52);
+      const bottom = latticeBottom(0), heat = Math.sqrt((BAJA + 273.15) / 273.15);
+      molecules.forEach((m, i) => {
+        Object.assign(m, { state: 'hielo', site: i, vx: 0, vy: 0, spin: 0, due: false }, place(m, i, bottom, heat));
+        occupant[i] = i;
+      });
+    }
+
+    function release(site) {
+      const m = molecules[occupant[site]];
+      occupant[site] = -1;
+      m.state = 'liquido';
+      m.vx = (noise() - .5) * 30; m.vy = (noise() - .5) * 30; m.spin = (noise() - .5) * 160;
+    }
+    // La que se congela es la molécula líquida más cercana a su lugar; llega
+    // girando poco a poco hasta quedar como pide el hielo.
+    function assign(k, bottom) {
+      const site = freezeOrder[k], s = sites[site];
+      const y = bottom - CELDA * (s.r + .5);
+      let best = null, near = Infinity;
+      for (const m of molecules) {
+        if (m.state !== 'liquido') continue;
+        const d = Math.hypot(m.x - s.x, m.y - y);
+        if (d < near) { near = d; best = m; }
       }
-      const h = 1 / 240;
-      for (let s = 0; s < Math.round(dt / h); s += 1) {
-        for (const m of molecules) {
-          if (m.state === 'hielo') {
-            const amp = .7 + 1.9 * heat;
-            m.x = m.site.x + amp * Math.sin((time + s * h) * m.f + m.p);
-            m.y = m.site.y + amp * Math.sin((time + s * h) * m.f * 1.13 + m.q);
-            m.angle = m.site.angle + amp * 2.2 * Math.sin((time + s * h) * m.f * .8 + m.q);
-          } else if (m.state === 'congelando') {
-            m.glide = Math.min(1, m.glide + h / .7);
-            const e = smooth(m.glide);
-            m.x = mix(m.fromX, m.site.x, e); m.y = mix(m.fromY, m.site.y, e);
-            m.angle = mix(m.fromAngle, m.site.angle, e);
-            if (m.glide >= 1) m.state = 'hielo';
-          } else {
-            m.spin += (rand() - .5) * 3000 * h; m.spin *= 1 - 2 * h;
-            m.angle += m.spin * h;
+      best.state = 'llegando'; best.site = site; best.start = glideAt[k]; best.end = lockAt[k];
+      best.from = s.angle + ((((best.angle - s.angle) % 360) + 540) % 360) - 180;
+    }
+    // Le toca congelarse: queda en el hielo en cuanto llega a su lugar (si
+    // otra le estorba, la empuja con más fuerza; nunca brinca).
+    function due(k) {
+      molecules.find(m => m.state === 'llegando' && m.site === freezeOrder[k]).due = true;
+    }
+    function lock(m) {
+      m.state = 'hielo'; m.due = false;
+      occupant[m.site] = molecules.indexOf(m);
+    }
+
+    // Separa los discos que se enciman (el hielo no se mueve; la que llega empuja más).
+    const weight = m => m.state === 'hielo' ? 0 : m.state === 'llegando' ? .15 : 1;
+    function separate(surface) {
+      for (let pass = 0; pass < 60; pass += 1) {
+        let worst = 0;
+        for (let i = 0; i < N; i += 1) {
+          const a = molecules[i], wa = weight(a);
+          for (let j = i + 1; j < N; j += 1) {
+            const b = molecules[j], wb = weight(b);
+            if (!(wa + wb)) continue;
+            const dx = b.x - a.x, dy = b.y - a.y, min = a.r + b.r, d2 = dx * dx + dy * dy;
+            if (d2 >= min * min) continue;
+            const d = Math.sqrt(d2);
+            const nx = d > 1e-9 ? dx / d : 1, ny = d > 1e-9 ? dy / d : 0;
+            const over = min - d, share = over / (wa + wb);
+            worst = Math.max(worst, over);
+            a.x -= nx * share * wa; a.y -= ny * share * wa;
+            b.x += nx * share * wb; b.y += ny * share * wb;
           }
         }
-        liquidStep(molecules, box, h, rand, { gravity: 520, agitation: 5600, cohesion: 1000, damping: 1.3 });
+        for (const m of molecules) {
+          if (m.state === 'hielo') continue;
+          const x = clamp(m.x, LEFT + m.r, RIGHT - m.r), y = clamp(m.y, surface + m.r, PISO - m.r);
+          worst = Math.max(worst, Math.abs(x - m.x), Math.abs(y - m.y));
+          m.x = x; m.y = y;
+        }
+        if (worst < 1e-6) break;
       }
     }
 
-    function draw() {
+    // Un paso de 1/240 s. En el agua, cada molécula recibe empujones al azar y
+    // se frena (más rápido con más temperatura: la rapidez va con la raíz de
+    // la temperatura absoluta).
+    const H = 1 / 240, KICK = 2 * Math.sqrt(3 * H), TOPE = 90;
+    const PULL = (2 * Math.PI * 1.5) ** 2, BRAKE = 4 * Math.PI * 1.5;
+    function step() {
+      const time = t;
+      const bottom = latticeBottom(liquidAt(time)), surface = bottom - ROWS * CELDA;
+      while (nextMelt < N && meltAt[nextMelt] <= time) release(meltOrder[nextMelt++]);
+      while (nextGlide < N && glideAt[nextGlide] <= time) assign(nextGlide++, bottom);
+      while (nextLock < N && lockAt[nextLock] <= time) due(nextLock++);
+      const heat = Math.sqrt((temperature(time) + 273.15) / 273.15);
+      for (const m of molecules) {
+        m.px = m.x; m.py = m.y;
+        if (m.state === 'hielo') {
+          Object.assign(m, place(m, m.site, bottom, heat));
+          continue;
+        }
+        if (m.state === 'llegando') {
+          const goal = place(m, m.site, bottom, heat);
+          const e = clamp((time - m.start) / (m.end - m.start));
+          const jiggle = 40 * heat * (1 - e), force = m.due ? 4 : 1;
+          m.vx += (PULL * force * force * (goal.x - m.x) - BRAKE * force * m.vx) * H + (noise() - .5) * KICK * jiggle;
+          m.vy += (PULL * force * force * (goal.y - m.y) - BRAKE * force * m.vy) * H + (noise() - .5) * KICK * jiggle;
+          m.angle = mix(m.from, goal.angle, smooth(e));
+        } else {
+          m.vx += -2.5 * m.vx * H + (noise() - .5) * KICK * 40 * heat;
+          m.vy += -2.5 * m.vy * H + (noise() - .5) * KICK * 40 * heat;
+          m.spin += -3 * m.spin * H + (noise() - .5) * KICK * 260 * heat;
+          m.angle += m.spin * H;
+        }
+        m.x += m.vx * H; m.y += m.vy * H;
+      }
+      separate(surface);
+      for (const m of molecules) {
+        if (m.state === 'hielo') continue;
+        m.vx = (m.x - m.px) / H; m.vy = (m.y - m.py) / H;
+        const speed = Math.hypot(m.vx, m.vy);
+        if (speed > TOPE) { m.vx *= TOPE / speed; m.vy *= TOPE / speed; }
+        if (m.due) {
+          const goal = place(m, m.site, bottom, heat);
+          if (Math.hypot(goal.x - m.x, goal.y - m.y) < .5) lock(m);
+        }
+      }
+      t += H; clock += H;
+      if (t >= duration - 1e-9) { t -= duration; cycle += 1; nextMelt = 0; nextGlide = 0; nextLock = 0; }
+    }
+
+    // El termómetro y la curva comparten escala: 1.1 unidades por °C, el 0 °C en y = 154.
+    const yOf = temp => 154 - 1.1 * temp;
+    const chart = curve ? fusionCurve(curve, {
+      yOf, total: realMinutes(t6),
+      vertices: marks.map(time => [realMinutes(time), temperature(time)]),
+      labels: [[t0, 'hielo'], [t1, 'se funde'], [t2, 'agua'], [t4, 'se congela'], [t5, 'hielo']]
+    }) : null;
+
+    function draw(complete) {
       for (const m of molecules) {
         m.g.setAttribute('transform', `translate(${round(m.x)} ${round(m.y)}) rotate(${round(m.angle)})`);
       }
-      for (const b of bonds) {
-        const a = molecules[b.i], c = molecules[b.j];
-        const both = a.state === 'hielo' && c.state === 'hielo';
-        b.line.setAttribute('d', both ? `M${round(a.x)} ${round(a.y)}L${round(c.x)} ${round(c.y)}` : '');
+      for (const bond of bonds) {
+        const a = occupant[bond.a], b = occupant[bond.b];
+        bond.line.setAttribute('d', a >= 0 && b >= 0
+          ? `M${round(molecules[a].x)} ${round(molecules[a].y)}L${round(molecules[b].x)} ${round(molecules[b].y)}` : '');
       }
       const temp = temperature(t);
-      column.setAttribute('y', round(208 - (temp + 15) * 3.6));
-      column.setAttribute('height', round((temp + 15) * 3.6));
+      column.setAttribute('y', round(yOf(temp)));
+      column.setAttribute('height', round(208 - yOf(temp)));
       reading.textContent = `${Math.round(temp)} °C`.replace('-', '−');
-      const heating = t < 7.6, cooling = t >= 8.1 && t < 13;
-      stateLabel.textContent = heating && t >= 1.5 ? 'calentando' : cooling ? 'enfriando' : '';
+      stateLabel.textContent = t >= t0 && t < t3 ? 'calentando' : t >= t3 && t < t6 ? 'enfriando' : '';
+      if (chart) chart(realMinutes(t), temp, t, complete ? 0 : cycle, complete);
     }
 
-    draw();
+    reset();
+    draw(false);
+    // En la tele, el ciclo empieza desde el hielo cada vez que llega su pantalla.
+    const slide = svg.closest('[data-diapositiva]');
+    if (slide) slide.addEventListener('tercial:diapositiva', () => {
+      if (svg.hasAttribute('data-quieta')) return;
+      reset();
+      draw(false);
+    });
     return {
       update(dt) {
-        const next = t + dt;
-        if (next >= duration) {
-          stepTo(t, duration - t);
-          t = next - duration;
-        } else {
-          stepTo(t, dt);
-          t = next;
-        }
-        draw();
+        for (let s = Math.round(dt / H); s > 0; s -= 1) step();
+        draw(false);
       },
+      // Fijo: a media fusión, con el hielo flotando en su agua y la curva entera.
       still() {
-        while (t < 4.7) { stepTo(t, 1 / 60); t += 1 / 60; }
-        draw();
+        reset();
+        const until = (t1 + t2) / 2;
+        while (t < until) step();
+        draw(true);
         stateLabel.textContent = 'fundiéndose';
       }
+    };
+  }
+
+  /* La curva de calentamiento: temperatura contra tiempo real, con la escala
+     del termómetro. Los ejes, sus números y los nombres de cada tramo son
+     fijos; el trazo y el punto avanzan con la escena. Al volver a empezar, la
+     curva anterior se desvanece mientras el hielo espera en −40 °C. */
+  function fusionCurve(svg, { yOf, total, vertices, labels }) {
+    const X0 = 44, X1 = 250;
+    const xOf = minutes => X0 + 6 + minutes * (X1 - X0 - 6) / total;
+    const add = (tag, attrs, text) => {
+      const node = make(tag, attrs, svg);
+      if (text != null) node.textContent = text;
+      return node;
+    };
+    add('path', { class: 'escena__curva-cero', d: `M${X0} ${yOf(0)}H${X1}` });
+    add('path', { class: 'escena__curva-eje', d: `M${X0} ${yOf(90)}V${yOf(-50)}H${X1}` });
+    [-40, 0, 40, 80].forEach(temp => {
+      add('path', { class: 'escena__curva-eje', d: `M${X0 - 4} ${yOf(temp)}H${X0}` });
+      add('text', { class: 'escena__curva-texto', x: X0 - 7, y: yOf(temp) + 4, 'text-anchor': 'end' }, String(temp).replace('-', '−'));
+    });
+    [0, 5, 10, 15, 20, 25].forEach(minutes => {
+      add('path', { class: 'escena__curva-eje', d: `M${round(xOf(minutes))} ${yOf(-50)}V${yOf(-50) + 4}` });
+      add('text', { class: 'escena__curva-texto', x: round(xOf(minutes)), y: yOf(-50) + 13, 'text-anchor': 'middle' }, String(minutes));
+    });
+    add('text', { class: 'escena__curva-texto', x: 6, y: 47 }, 'Temperatura (°C)');
+    add('text', { class: 'escena__curva-texto', x: 6, y: 233 }, '100 g · 100 J/s');
+    add('text', { class: 'escena__curva-texto', x: X1, y: 233, 'text-anchor': 'end' }, 'Tiempo (min)');
+
+    const pathOf = points => points.length > 1
+      ? 'M' + points.map(([m, temp]) => `${round(xOf(m))} ${round(yOf(temp))}`).join('L') : '';
+    // Los nombres de las mesetas van debajo: arriba chocarían con las rampas del agua.
+    const [first, ice, , peak, , freeze, last] = vertices;
+    const spots = [
+      [xOf(first[0]) + 8, yOf(first[1]), 'start'],
+      [xOf(ice[0]) + 4, yOf(0) + 17, 'start'],
+      [xOf(peak[0]), yOf(peak[1]) - 9, 'middle'],
+      [xOf(freeze[0]) - 4, yOf(0) + 17, 'end'],
+      [xOf(last[0]) - 8, yOf(last[1]), 'end']
+    ];
+    const names = labels.map(([at, text], i) => ({
+      at, node: add('text', { class: 'escena__etiqueta', x: round(spots[i][0]), y: round(spots[i][1]), 'text-anchor': spots[i][2] }, text)
+    }));
+    const before = add('path', { class: 'escena__curva-trazo' });
+    const trace = add('path', { class: 'escena__curva-trazo' });
+    const dot = add('circle', { class: 'escena__curva-punto', r: 4.5 });
+
+    return (minutes, temp, time, cycle, complete) => {
+      const done = vertices.filter(v => v[0] < minutes - 1e-9);
+      done.push([minutes, temp]);
+      trace.setAttribute('d', pathOf(complete ? vertices : done));
+      const fading = cycle > 0 && !complete ? 1 - smooth(time / .6) : 0;
+      before.setAttribute('d', fading > 0 ? pathOf(vertices) : '');
+      before.setAttribute('opacity', round(fading));
+      dot.setAttribute('cx', round(xOf(minutes)));
+      dot.setAttribute('cy', round(yOf(temp)));
+      names.forEach(name => name.node.setAttribute('opacity', complete ? 1 : round(Math.max(fading, smooth((time - name.at) / .4)))));
     };
   }
 
