@@ -10,8 +10,8 @@
  * palabras, así que se escriben más chicas que una operación.
  *
  * Con data-tanda="10" la práctica va por tandas, como en Química: al terminar se ve
- * la calificación y los ejercicios que fallaste con su respuesta, y se puede pedir
- * otra tanda. Se guarda la mejor tanda.
+ * la calificación y los ejercicios que fallaste, cada uno con lo que se pedía y su
+ * respuesta, y se puede pedir otra tanda. Se guarda la mejor tanda.
  *
  * Marcado:
  *   <div data-sin-fin data-clave="matematicas:signos"
@@ -30,6 +30,13 @@
   }
   function guardar(clave, valor) {
     try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (_) {}
+  }
+  // Lo que se pide es texto (en la tarjeta va con textContent): en el resumen se escapa igual.
+  function escapa(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function quePide(ejercicio) {
+    return (ejercicio.meta && ejercicio.meta.ask) ? ejercicio.meta.ask : '¿Cuánto es?';
   }
 
   function iniciar(raiz) {
@@ -117,7 +124,7 @@
       tarjeta.hidden = false;
       zonaResumen.hidden = true;
       botonOtro.textContent = 'Otro ejercicio →';
-      zonaPregunta.textContent = (ejercicio.meta && ejercicio.meta.ask) ? ejercicio.meta.ask + ':' : '¿Cuánto es?';
+      zonaPregunta.textContent = (ejercicio.meta && ejercicio.meta.ask) ? quePide(ejercicio) + ':' : quePide(ejercicio);
       zonaEnunciado.innerHTML = ejercicio.enunciado;
       var esTexto = !!(ejercicio.meta && ejercicio.meta.texto);
       zonaEnunciado.classList.toggle('sin-fin__enunciado--texto', esTexto);
@@ -158,7 +165,7 @@
         zonaVeredicto.innerHTML = '<p><strong>Correcto.</strong>' + (estado.racha >= 3 ? ' Llevas ' + estado.racha + ' seguidos.' : '') + '</p>';
       } else {
         estado.racha = 0;
-        estado.fallas.push({ enunciado: ejercicio.enunciado, correcta: M.tex(ejercicio.correcta) });
+        estado.fallas.push({ pide: quePide(ejercicio), enunciado: ejercicio.enunciado, correcta: M.tex(ejercicio.correcta) });
         botones[i].classList.add('es-elegida');
         zonaVeredicto.className = 'sin-fin__veredicto es-revisa';
         zonaVeredicto.innerHTML = '<p><strong>Revisa.</strong> ' + (elegida.err || 'Ese resultado no es.') + '</p>';
@@ -182,8 +189,12 @@
         '<p class="sin-fin__pregunta">Tanda terminada</p>' +
         '<p class="sin-fin__resultado"><strong>' + estado.bien + '</strong> de ' + tamanoTanda + ' bien</p>' +
         (estado.fallas.length
-          ? '<p class="sin-fin__repasa">Repasa éstos:</p><ol class="sin-fin__fallas">' + estado.fallas.map(function (f) {
-              return '<li><span class="sin-fin__falla">' + f.enunciado + '</span> <span class="sin-fin__flecha" aria-hidden="true">→</span> <strong>' + f.correcta + '</strong></li>';
+          ? '<p class="sin-fin__repasa">Repasa éstos:</p><ol class="sin-fin__fallas">' + estado.fallas.map(function (f, k) {
+              // Arriba, lo que se pedía, con la misma letra que en la tarjeta: «−9 − 4i → −9 + 4i» solo no dice que era el
+              // conjugado. Sólo cuando cambia: diez «Multiplica» seguidos serían ruido.
+              var pide = (k === 0 || estado.fallas[k - 1].pide !== f.pide) ? '<p class="sin-fin__pregunta">' + escapa(f.pide) + '</p>' : '';
+              return '<li>' + pide +
+                '<span class="sin-fin__falla">' + f.enunciado + '</span> <span class="sin-fin__flecha" aria-hidden="true">→</span> <strong>' + f.correcta + '</strong></li>';
             }).join('') + '</ol>'
           : '<p class="sin-fin__repasa">Todos bien. Sube de nivel o cambia de tema.</p>') +
         '<div class="sin-fin__acciones"><button class="practice-action" type="button" data-otra-tanda>Otra tanda →</button></div>';
