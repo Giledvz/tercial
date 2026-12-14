@@ -2992,6 +2992,243 @@ html[data-proyeccion] .transformation-example.es-proyectada svg[viewBox] { width
   stroke-linecap: round;
 }
 
+/* El hielo que se derrite, con números (hielo.js): la viñeta «Fusión» de
+   Estados de agregación y «Punto de fusión» de Propiedades de la materia.
+   El hielo es translúcido, con su centro turbio y blanco, y el agua brilla
+   en sus orillas. Todo sale de la paleta de las escenas; el terracota sólo
+   marca el termómetro mientras el hielo se derrite a 0 °C. Las medidas van
+   en unidades del dibujo: la viñeta mide 240 de ancho y la de los
+   termómetros, 600. */
+.escena--hielo {
+  --hielo-agua: var(--e-charco);
+  --hielo-agua-canto: var(--e-hielo-lado);
+  --hielo-columna: var(--e-tapa);
+  --hielo-sombra: var(--e-plato);
+}
+
+@supports (color: color-mix(in oklab, red, blue)) {
+  .escena--hielo {
+    --hielo-columna: color-mix(in oklab, var(--e-ink) 68%, var(--e-paper));
+    --hielo-sombra: color-mix(in oklab, var(--e-ink) 9%, var(--e-paper));
+  }
+
+  [data-theme="dark"] .escena--hielo {
+    --hielo-columna: color-mix(in oklab, var(--e-ink) 37%, var(--e-paper));
+    --hielo-sombra: color-mix(in oklab, black 28%, var(--e-paper));
+  }
+}
+
+.escena--hielo .hielo__texto,
+.escena--hielo .hielo__reloj,
+.escena--hielo .hielo__lectura {
+  fill: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  letter-spacing: .04em;
+}
+
+.escena--hielo .hielo__reloj,
+.escena--hielo .hielo__lectura {
+  fill: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.escena--hielo .hielo__lectura.is-key { fill: var(--color-accent); }
+
+.escena--hielo-plato .hielo__reloj { font-size: 10px; }
+.escena--hielo-punto .hielo__texto { font-size: 14px; }
+.escena--hielo-punto .hielo__reloj { font-size: 17px; }
+.escena--hielo-punto .hielo__lectura { font-size: 16px; }
+
+/* Cada rótulo de los termómetros tiene versión larga y corta. En el
+   celular y en la tele las letras crecen y van los rótulos cortos. */
+.escena--hielo .hielo__corto { display: none; }
+
+@media (max-width: 760px) {
+  .escena--hielo-punto .hielo__texto { font-size: 20px; }
+  .escena--hielo-punto .hielo__texto--chico { font-size: 18px; }
+  .escena--hielo-punto .hielo__reloj { font-size: 24px; }
+  .escena--hielo-punto .hielo__lectura { font-size: 22px; }
+  .escena--hielo .hielo__largo { display: none; }
+  .escena--hielo .hielo__corto { display: inline; }
+}
+
+html[data-proyeccion] .es-proyectada .escena--hielo-punto .hielo__texto { font-size: 20px; }
+html[data-proyeccion] .es-proyectada .escena--hielo-punto .hielo__texto--chico { font-size: 18px; }
+html[data-proyeccion] .es-proyectada .escena--hielo-punto .hielo__reloj { font-size: 24px; }
+html[data-proyeccion] .es-proyectada .escena--hielo-punto .hielo__lectura { font-size: 22px; }
+html[data-proyeccion] .es-proyectada .escena--hielo .hielo__largo { display: none; }
+html[data-proyeccion] .es-proyectada .escena--hielo .hielo__corto { display: inline; }
+
+/* Hielo: cuerpo translúcido, centro turbio y blanco, brillo de agua. */
+.hielo__tono-luz { stop-color: var(--e-hielo-cara); }
+.hielo__tono-medio { stop-color: var(--e-hielo); }
+.hielo__tono-sombra { stop-color: var(--e-hielo-lado); }
+
+.hielo__cuerpo { fill-opacity: .85; }
+.hielo__nucleo { fill: var(--e-brillo); opacity: .9; }
+.hielo__arriba { fill: var(--e-hielo-cara); fill-opacity: .55; }
+.hielo__frente { fill: var(--e-brillo); fill-opacity: .08; }
+.hielo__lado { fill: var(--e-hielo-lado); fill-opacity: .35; }
+.hielo__escarcha { fill: var(--e-escarcha); fill-opacity: .9; }
+.hielo__sumergido { fill: var(--hielo-agua); fill-opacity: .5; }
+
+.hielo__borde {
+  fill: none;
+  stroke: var(--e-hielo-lado);
+  stroke-width: .6;
+  stroke-linejoin: round;
+}
+
+.hielo__brillo {
+  fill: none;
+  stroke: var(--e-brillo);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hielo__brillo--fino { stroke-width: .7; }
+
+/* Las burbujas: blancas con un filo oscuro, como se ven en el hielo. */
+.hielo__burbuja,
+.hielo__burbuja-suelta {
+  fill: var(--e-brillo);
+  stroke: var(--e-hielo-lado);
+  stroke-width: .3;
+  stroke-opacity: .6;
+}
+
+.hielo__burbuja-suelta { fill-opacity: .5; }
+
+/* Gotas que escurren: agua clara con su reflejo, no puntos oscuros. */
+.hielo__gota-cuerpo {
+  fill: var(--e-brillo);
+  fill-opacity: .75;
+  stroke: var(--e-hielo-lado);
+  stroke-width: .25;
+}
+
+.hielo__gota-luz { fill: var(--e-brillo); }
+
+.hielo__gota-rastro {
+  fill: none;
+  stroke: var(--e-brillo);
+  stroke-width: .5;
+  stroke-linecap: round;
+  opacity: .55;
+}
+
+.hielo__menisco {
+  fill: none;
+  stroke: var(--e-brillo);
+  stroke-width: .8;
+  stroke-linecap: round;
+}
+
+/* En la escena de los termómetros el dibujo es más grande: líneas más gruesas. */
+.escena--hielo-punto .hielo__borde { stroke-width: 1.1; }
+.escena--hielo-punto .hielo__brillo { stroke-width: 1.8; }
+.escena--hielo-punto .hielo__brillo--fino { stroke-width: 1.2; }
+.escena--hielo-punto .hielo__burbuja,
+.escena--hielo-punto .hielo__burbuja-suelta { stroke-width: .5; }
+.escena--hielo-punto .hielo__gota-cuerpo { stroke-width: .45; }
+.escena--hielo-punto .hielo__gota-rastro { stroke-width: .9; }
+.escena--hielo-punto .hielo__menisco { stroke-width: 1.4; }
+
+/* Plato y charco */
+.hielo__plato { fill: var(--e-plato); }
+.hielo__plato-canto { fill: var(--e-hielo-lado); fill-opacity: .55; }
+
+.hielo__plato-hondo {
+  fill: var(--e-plato);
+  stroke: var(--e-hielo-lado);
+  stroke-width: .4;
+  stroke-opacity: .6;
+}
+
+.hielo__charco { fill: var(--hielo-agua); }
+.hielo__charco-canto { fill: var(--hielo-agua-canto); fill-opacity: .45; }
+
+.hielo__charco-orilla {
+  fill: none;
+  stroke: var(--e-brillo);
+  stroke-width: .8;
+  stroke-opacity: .85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-theme="dark"] .hielo__charco-orilla { stroke-opacity: .55; }
+
+/* Recipientes de vidrio, agua y termómetros */
+.hielo__sombra { fill: var(--hielo-sombra); }
+.hielo__vidrio { fill: var(--e-vidrio-relleno); }
+
+.hielo__vidrio-fondo {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.hielo__vidrio-boca,
+.hielo__vidrio-frente {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hielo__vidrio-boca { stroke: var(--color-border); }
+
+.hielo__vidrio-reflejo {
+  fill: none;
+  stroke: var(--e-brillo);
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: .7;
+}
+
+.hielo__agua { fill: var(--hielo-agua); fill-opacity: .8; }
+.hielo__agua-sup { fill: var(--e-brillo); fill-opacity: .3; }
+
+.hielo__agujero {
+  fill: var(--e-hielo-lado);
+  fill-opacity: .7;
+}
+
+.hielo__termo-tubo {
+  fill: var(--e-paper);
+  fill-opacity: .7;
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+}
+
+.hielo__termo-columna,
+.hielo__termo-bulbo { fill: var(--hielo-columna); }
+
+.hielo__termo-columna.is-key,
+.hielo__termo-bulbo.is-key { fill: var(--color-accent); }
+
+.hielo__guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+
+/* «Punto de fusión» lleva los controles de las diagonales (las mismas clases
+   diagonal-tool__…): al leer, debajo del dibujo; en la tele, el botón y la
+   barra debajo del dibujo y los pasos en la columna del texto, uno debajo de
+   otro. */
+.property-scene .hielo-controles { margin-top: var(--space-2); }
+
+html[data-proyeccion] .es-proyectada .hielo-pasos {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 /* ============================================================
    Tema 2 · Estructura del átomo
    El terracota marca la carga positiva: núcleo, protones, partículas

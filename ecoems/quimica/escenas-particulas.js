@@ -834,94 +834,28 @@
     return { s: 0, opacity: smooth((t - resetAt) / (inEnd - resetAt)) };
   }
 
-  function setRect(node, x, y, width, height, rx) {
-    node.setAttribute('x', round(x));
-    node.setAttribute('y', round(y));
-    node.setAttribute('width', round(Math.max(0, width)));
-    node.setAttribute('height', round(Math.max(0, height)));
-    node.setAttribute('rx', round(Math.max(0, rx)));
-  }
-
-  // Mancha irregular: el centro blanco y turbio de un hielo de congelador.
-  const cloudLobes = [1, .82, 1.1, .9, 1.05, .84, 1.12, .93];
-  function cloud(cx, cy, rx, ry) {
-    const points = cloudLobes.map((k, i) => {
-      const a = i / cloudLobes.length * Math.PI * 2;
-      return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
-    });
-    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    const start = mid(points[points.length - 1], points[0]);
-    return `M${round(start[0])} ${round(start[1])}` + points.map((p, i) => {
-      const m = mid(p, points[(i + 1) % points.length]);
-      return `Q${round(p[0])} ${round(p[1])} ${round(m[0])} ${round(m[1])}`;
-    }).join('') + 'Z';
-  }
-
-  // Cubo de hielo en tres cuartos que se redondea y se aplana al derretirse.
-  function iceCube(group) {
-    const side = group.querySelector('[data-ice-side]');
-    const top = group.querySelector('[data-ice-top]');
-    const front = group.querySelector('[data-ice-front]');
-    const core = group.querySelector('[data-ice-core]');
-    const bubbles = [...group.querySelectorAll('[data-ice-bubble]')];
-    const edge = group.querySelector('[data-ice-edge]');
-    const bubbleAt = [[.36, .4, .045], [.6, .52, .036], [.46, .68, .028]];
-    return (cx, base, size, melted) => {
-      const s = size * Math.cbrt(Math.max(0, 1 - melted));
-      if (s <= .8) {
-        [side, top, edge, core].forEach(node => node.setAttribute('d', ''));
-        front.setAttribute('width', 0);
-        bubbles.forEach(node => node.setAttribute('r', 0));
-        return null;
-      }
-      const flat = 1 - .6 * melted;
-      const dx = s * .3 * flat, dy = s * .22 * flat;
-      const x0 = cx - (s + dx) / 2, y0 = base - s;
-      const rx = Math.min(s / 2, 1.2 + .16 * size * melted);
-      const faces = round(1 - .75 * melted);
-      setRect(front, x0, y0, s, s, rx);
-      top.setAttribute('d', `M${round(x0 + rx * .6)} ${round(y0)}L${round(x0 + dx + rx * .6)} ${round(y0 - dy)}H${round(x0 + s + dx - rx * .3)}L${round(x0 + s)} ${round(y0)}Z`);
-      side.setAttribute('d', `M${round(x0 + s)} ${round(y0)}L${round(x0 + s + dx)} ${round(y0 - dy)}V${round(base - dy - rx * .5)}L${round(x0 + s)} ${round(base)}Z`);
-      top.setAttribute('opacity', faces);
-      side.setAttribute('opacity', faces);
-      core.setAttribute('d', cloud(x0 + s * .5, y0 + s * .52, s * .27, s * .24));
-      core.setAttribute('opacity', round(.8 * (1 - .5 * melted)));
-      bubbles.forEach((node, i) => {
-        const [bx, by, br] = bubbleAt[i];
-        node.setAttribute('cx', round(x0 + s * bx));
-        node.setAttribute('cy', round(y0 + s * by));
-        node.setAttribute('r', round(s > 8 ? s * br : 0));
-      });
-      edge.setAttribute('d', `M${round(x0 + rx)} ${round(y0 + .8)}H${round(x0 + s - rx * .4)}M${round(x0 + .8)} ${round(y0 + rx)}V${round(y0 + s * .72)}`);
-      edge.setAttribute('opacity', round(1 - melted));
-      return { x0, s };
-    };
-  }
-
   const vignettes = {
-    // Fusión: el cubo se encoge, se redondea, gotea y forma un charco.
+    // Fusión: un cubo de hielo de 3 cm se derrite en un plato, con números
+    // (hielo.js): primero se redondea, luego se achica, escurre y su charco
+    // crece; el último pedazo flota. Cámara rápida ×600, con su reloj.
     fusion(svg) {
-      const moving = svg.querySelector('[data-c-mov]');
-      const drawIce = iceCube(svg.querySelector('[data-hielo]'));
-      const puddle = svg.querySelector('[data-charco]');
-      const drops = Array.from({ length: 3 }, () => make('circle', { class: 'escena__gota', r: 0 }, svg.querySelector('[data-gotas]')));
-      const base = 132, size = 58, cx = 120;
-      function render(t) {
-        const { s, opacity } = cycle(t, 7, 7.5, 8.2);
-        const melted = smooth((s - .5) / 5.8);
-        const cube = drawIce(cx, base, size, melted);
-        puddle.setAttribute('rx', round(melted > 0 ? 8 + 62 * Math.sqrt(melted) : 0));
-        puddle.setAttribute('ry', round(melted > 0 ? 1.4 + 3.4 * Math.sqrt(melted) : 0));
-        drops.forEach((drop, i) => {
-          const phase = (s * .7 + i / 3) % 1;
-          if (!cube) { drop.setAttribute('r', 0); return; }
-          drop.setAttribute('cx', round(cube.x0 + cube.s * [.22, .62, .86][i]));
-          drop.setAttribute('cy', round(base - cube.s + cube.s * (.25 + .72 * easeIn(phase))));
-          drop.setAttribute('r', melted > .05 && melted < .9 ? 1.7 : 0);
-        });
-        moving.setAttribute('opacity', round(opacity));
-      }
-      return { render, duration: 8.2, still: 3.4 };
+      if (!window.TercialHielo) return null;
+      const scene = window.TercialHielo.plato(svg);
+      // En la tele, el cubo empieza entero cada vez que llega su pantalla.
+      let from = 0, last = 0;
+      // El cuadro fijo (movimiento reducido) no se recorre.
+      const render = t => {
+        last = t;
+        const shift = svg.hasAttribute('data-quieta') ? 0 : from;
+        scene.render((t - shift + scene.duracion) % scene.duracion);
+      };
+      const slide = svg.closest('[data-diapositiva]');
+      if (slide) slide.addEventListener('tercial:diapositiva', () => {
+        if (svg.hasAttribute('data-quieta')) return;
+        from = last;
+        render(last);
+      });
+      return { render, duration: scene.duracion, still: scene.quieto };
     },
 
     // Solidificación: la vela se apaga; la cera líquida deja de brillar y se detiene.
@@ -1231,6 +1165,7 @@
 
   function cambio(svg) {
     const vignette = vignettes[svg.dataset.tipo](svg);
+    if (!vignette) return { update() {}, still() {} };
     let t = 0;
     vignette.render(0);
     return {

@@ -2,7 +2,9 @@
    inflamabilidad, punto de fusión, punto de ebullición y reactividad con ácidos.
    Cada escena es una función render(t) sin estado: dibuja el instante t del
    ciclo. Así el movimiento reducido muestra un fotograma fijo exacto y la
-   pausa fuera de pantalla sólo detiene el reloj de esa escena.
+   pausa fuera de pantalla sólo detiene el reloj de esa escena. «Punto de
+   fusión» (dibujada por hielo.js) lleva además controles para dar clase y
+   su propio tiempo: se reproduce una vez y se queda en el final.
    En ambas el volumen del metal se conserva: lo que pierde de grosor lo gana
    en extensión (lámina: a lo ancho y a lo largo; alambre: sólo a lo largo).
    El terracota marca lo que hay que mirar: lo nuevo que aparece (óxido, flama,
@@ -461,106 +463,261 @@
     return { render, duration, still: 5.2 };
   }
 
-  /* Cubo de hielo en tres cuartos: frente, cara superior y costado, con el
-     centro escarchado de los hielos de congelador, burbujas atrapadas y
-     aristas brillantes. Al derretirse se redondea y se aplana. */
-  // Mancha irregular: el centro blanco y turbio de un hielo de congelador.
-  const cloudLobes = [1, .82, 1.1, .9, 1.05, .84, 1.12, .93];
-  function cloud(cx, cy, rx, ry) {
-    const points = cloudLobes.map((k, i) => {
-      const a = i / cloudLobes.length * Math.PI * 2;
-      return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k];
-    });
-    const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-    const start = mid(points[points.length - 1], points[0]);
-    return `M${round(start[0])} ${round(start[1])}` + points.map((p, i) => {
-      const m = mid(p, points[(i + 1) % points.length]);
-      return `Q${round(p[0])} ${round(p[1])} ${round(m[0])} ${round(m[1])}`;
-    }).join('') + 'Z';
-  }
-
-  function iceCube(group) {
-    const side = group.querySelector('[data-ice-side]');
-    const top = group.querySelector('[data-ice-top]');
-    const front = group.querySelector('[data-ice-front]');
-    const core = group.querySelector('[data-ice-core]');
-    const bubbles = [...group.querySelectorAll('[data-ice-bubble]')];
-    const edge = group.querySelector('[data-ice-edge]');
-    const bubbleAt = [[.36, .4, .045], [.6, .52, .036], [.46, .68, .028]];
-    return (cx, base, size, melted) => {
-      const s = size * Math.cbrt(Math.max(0, 1 - melted));
-      if (s <= .8) {
-        [side, top, edge, core].forEach(node => node.setAttribute('d', ''));
-        front.setAttribute('width', 0);
-        bubbles.forEach(node => node.setAttribute('r', 0));
-        return;
-      }
-      const flat = 1 - .6 * melted;
-      const dx = s * .3 * flat, dy = s * .22 * flat;
-      const x0 = cx - (s + dx) / 2, y0 = base - s;
-      const rx = Math.min(s / 2, 1.2 + .16 * size * melted);
-      const faces = round(1 - .75 * melted);
-      front.setAttribute('x', round(x0)); front.setAttribute('y', round(y0));
-      front.setAttribute('width', round(s)); front.setAttribute('height', round(s));
-      front.setAttribute('rx', round(rx));
-      top.setAttribute('d', `M${round(x0 + rx * .6)} ${round(y0)}L${round(x0 + dx + rx * .6)} ${round(y0 - dy)}H${round(x0 + s + dx - rx * .3)}L${round(x0 + s)} ${round(y0)}Z`);
-      side.setAttribute('d', `M${round(x0 + s)} ${round(y0)}L${round(x0 + s + dx)} ${round(y0 - dy)}V${round(base - dy - rx * .5)}L${round(x0 + s)} ${round(base)}Z`);
-      top.setAttribute('opacity', faces);
-      side.setAttribute('opacity', faces);
-      core.setAttribute('d', cloud(x0 + s * .5, y0 + s * .52, s * .25, s * .22));
-      core.setAttribute('opacity', round(.75 * (1 - .5 * melted)));
-      bubbles.forEach((node, i) => {
-        const [bx, by, br] = bubbleAt[i];
-        node.setAttribute('cx', round(x0 + s * bx)); node.setAttribute('cy', round(y0 + s * by));
-        node.setAttribute('r', round(s > 8 ? s * br : 0));
-      });
-      edge.setAttribute('d', `M${round(x0 + rx)} ${round(y0 + .8)}H${round(x0 + s - rx * .4)}M${round(x0 + .8)} ${round(y0 + rx)}V${round(y0 + s * .72)}`);
-      edge.setAttribute('opacity', round(1 - melted));
-    };
-  }
-
-  /* ---------- Punto de fusión: mucho y poco hielo se derriten a 0 °C ---------- */
+  /* ---------- Punto de fusión: mucho y poco hielo se derriten a 0 °C ----------
+     La escena, con números, está en hielo.js. Lleva controles para dar clase,
+     iguales a los de las diagonales (las mismas clases diagonal-tool__… de
+     quimica-material.css): botón (Reproducir, Pausa, Repetir), barra de
+     tiempo con una marca donde empieza cada paso y la lista de pasos. Se
+     reproduce una vez cuando se ve por primera vez y se queda en el final.
+     Con teclado, en la barra ↑ y → avanzan un segundo, ↓ y ← regresan uno,
+     Re Pág y Av Pág saltan de paso; en los pasos, ↑ y ↓ cambian de paso. En
+     la tele, ← y → siguen cambiando de pantalla fuera de la barra, y la
+     escena vuelve a empezar cada vez que llega su pantalla. Al leer, la
+     escena va dentro del resumen del ejercicio: tocar los controles no abre
+     ni cierra la respuesta. */
   function createMelting(element) {
-    const moving = element.querySelector('[data-fu-moving]');
-    const yOf = temperature => 236 - (temperature + 15) * 3.4;
-    const samples = [
-      { cx: 166, size: 72, top: [95, 255], bottom: [105, 245], water: 15, warm: 2.8, melt: 8.8, end: 8, after: 1.8 },
-      { cx: 425, size: 34, top: [370, 480], bottom: [378, 472], water: 5, warm: 1.6, melt: 4.6, end: 16, after: 2.6 }
-    ].map((sample, key) => {
-      return {
-        ...sample,
-        drawIce: iceCube(element.querySelector(`[data-ice="${key}"]`)),
-        waterNode: element.querySelector(`[data-water="${key}"]`),
-        show: thermometer(element, key, 246, yOf)
-      };
+    const svg = element.querySelector('svg');
+    if (!window.TercialHielo || !svg) return null;
+    const scene = window.TercialHielo.punto(svg);
+    const { duracion: duration, pasos: steps } = scene;
+    const limit = time => Math.max(0, Math.min(duration, time));
+    const seconds = value => `${value.toFixed(1)} s`;
+
+    const controls = document.createElement('div');
+    controls.className = 'diagonal-tool__controles hielo-controles';
+    controls.innerHTML = `
+      <div class="diagonal-tool__transporte">
+        <button class="diagonal-tool__boton" type="button" data-hielo-boton>Reproducir</button>
+        <div class="diagonal-tool__barra" role="slider" tabindex="0" aria-label="Momento de la escena" aria-valuemin="0" aria-valuemax="${duration.toFixed(2)}" data-hielo-barra>
+          <span class="diagonal-tool__riel" aria-hidden="true">
+            <span class="diagonal-tool__hecho" data-hielo-hecho></span>
+            <span class="diagonal-tool__marcas">${steps.slice(1).map(step => `<span class="diagonal-tool__marca" style="left:${(step.t / duration * 100).toFixed(3)}%"></span>`).join('')}</span>
+            <span class="diagonal-tool__perilla" data-hielo-perilla></span>
+          </span>
+        </div>
+        <span class="diagonal-tool__reloj" aria-hidden="true" data-hielo-reloj></span>
+      </div>
+      <input type="hidden" data-hielo-tiempo>
+      <p class="visually-hidden" aria-live="polite" data-hielo-vivo></p>`;
+    svg.after(controls);
+    const button = controls.querySelector('[data-hielo-boton]');
+    const bar = controls.querySelector('[data-hielo-barra]');
+    const rail = controls.querySelector('.diagonal-tool__riel');
+    const filledBar = controls.querySelector('[data-hielo-hecho]');
+    const knob = controls.querySelector('[data-hielo-perilla]');
+    const clock = controls.querySelector('[data-hielo-reloj]');
+    const shared = controls.querySelector('[data-hielo-tiempo]');
+    const live = controls.querySelector('[data-hielo-vivo]');
+
+    // Los pasos: en la tele tienen su lugar en la pantalla; al leer, van debajo de la barra.
+    let list = element.querySelector('[data-hielo-pasos]');
+    if (!list) {
+      list = document.createElement('ol');
+      list.className = 'diagonal-tool__pasos';
+      controls.firstElementChild.after(list);
+    }
+    list.setAttribute('aria-label', 'Pasos de la escena');
+    const stepButtons = steps.map((step, i) => {
+      const item = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diagonal-tool__paso';
+      b.tabIndex = -1;
+      b.innerHTML = `<span class="diagonal-tool__paso-n">${i + 1}</span><span class="diagonal-tool__paso-punto" aria-hidden="true">·</span><span></span>`;
+      b.lastElementChild.textContent = step.corto;
+      b.addEventListener('click', () => goToStep(i, false));
+      b.addEventListener('keydown', event => stepKey(event, i));
+      item.appendChild(b);
+      list.appendChild(item);
+      return b;
     });
-    const duration = 13;
 
-    const temperatureOf = (sample, s) => s < sample.warm
-      ? mix(-12, 0, smooth((s - .4) / (sample.warm - .4)))
-      : s < sample.melt ? 0 : mix(0, sample.end, smooth((s - sample.melt) / sample.after));
-    const wallX = (sample, side, y) => {
-      const k = (260 - y) / 24;
-      return side === 0 ? mix(sample.bottom[0], sample.top[0], k) : mix(sample.bottom[1], sample.top[1], k);
+    // Dentro del resumen del ejercicio, un toque en los controles no abre la respuesta.
+    [controls, list].forEach(node => node.addEventListener('click', event => event.preventDefault()));
+
+    let t = 0, playing = false, seen = false, currentStep = -1, sending = false;
+    const stepAt = time => {
+      let found = 0;
+      steps.forEach((step, i) => { if (time >= step.t - 1e-9) found = i; });
+      return found;
     };
+    const stepText = i => `Paso ${i + 1}: ${steps[i].corto}`;
 
-    function render(t) {
-      const { s, opacity } = cycle(t, 11.6, 12.1, 12.8);
-      for (const sample of samples) {
-        const melted = clamp((s - sample.warm) / (sample.melt - sample.warm));
-        sample.drawIce(sample.cx, 258, sample.size, melted);
-        const level = 258 - sample.water * melted;
-        sample.waterNode.setAttribute('d', melted > 0
-          ? `M${round(wallX(sample, 0, level))} ${round(level)}H${round(wallX(sample, 1, level))}L${round(wallX(sample, 1, 258))} 258H${round(wallX(sample, 0, 258))}Z`
-          : '');
-        sample.show(temperatureOf(sample, s), melted > 0 && melted < 1);
-      }
-      moving.setAttribute('opacity', round(opacity));
-      const meltingNow = samples.filter(sample => s >= sample.warm && s < sample.melt).length;
-      element.dataset.scenePhase = meltingNow === 2 ? 'ambos-a-0' : meltingNow ? 'derritiendo' : s < 1 ? 'hielo' : 'agua';
+    // Con movimiento reducido no hay animación que reproducir: quedan la barra y los pasos.
+    function labelButton() {
+      button.hidden = reducedMotion.matches;
+      button.textContent = playing ? 'Pausa' : t >= duration - 1e-9 ? 'Repetir' : 'Reproducir';
     }
 
-    return { render, duration, still: 3.6 };
+    // Dibuja el instante t: la escena, la barra, el reloj y el paso actual.
+    function draw() {
+      scene.render(t);
+      const fraction = clamp(t / duration);
+      filledBar.style.width = `${(fraction * 100).toFixed(3)}%`;
+      knob.style.left = `${(fraction * 100).toFixed(3)}%`;
+      clock.textContent = `${seconds(t)} de ${seconds(duration)}`;
+      const step = stepAt(t);
+      bar.setAttribute('aria-valuenow', t.toFixed(2));
+      bar.setAttribute('aria-valuetext', `${seconds(t)} de ${seconds(duration)}, ${scene.reloj(t)} de tiempo real · ${stepText(step)}`);
+      if (step !== currentStep) {
+        currentStep = step;
+        stepButtons.forEach((b, i) => {
+          b.classList.toggle('es-pendiente', i > step);
+          b.tabIndex = i === step ? 0 : -1;
+          if (i === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+        });
+      }
+    }
+
+    function go(time) {
+      t = limit(time);
+      draw();
+      labelButton();
+    }
+
+    function play() {
+      if (reducedMotion.matches) return;
+      if (t >= duration - 1e-9) t = 0;
+      playing = true;
+      draw();
+      labelButton();
+      schedule();
+    }
+
+    function pause() {
+      playing = false;
+      labelButton();
+    }
+
+    // Con la tele conectada (espejo.js), la otra ventana copia los toques; el
+    // instante exacto viaja en este campo oculto, como el valor de un control.
+    // Va sin redondear: un paso empieza en un instante cualquiera (7.9531… s) y,
+    // redondeado, la tele marcaría todavía el paso anterior.
+    function share() {
+      shared.value = `${t} ${playing ? 1 : 0}`;
+      sending = true;
+      shared.dispatchEvent(new Event('input', { bubbles: true }));
+      sending = false;
+    }
+    shared.addEventListener('input', () => {
+      if (sending) return;
+      const [time, moving] = shared.value.split(' ');
+      seen = true;
+      t = limit(Number(time) || 0);
+      playing = moving === '1' && !reducedMotion.matches && t < duration;
+      draw();
+      labelButton();
+      if (playing) schedule();
+    });
+
+    function goToStep(i, focus) {
+      seen = true;
+      go(steps[i].t);
+      if (focus) stepButtons[i].focus();
+      live.textContent = `${stepText(i)}. ${steps[i].texto}`;
+      if (playing) schedule();
+      share();
+    }
+
+    function stepKey(event, i) {
+      const last = steps.length - 1;
+      let target = null;
+      if (event.key === 'ArrowDown') target = Math.min(last, i + 1);
+      else if (event.key === 'ArrowUp') target = Math.max(0, i - 1);
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = last;
+      else return;
+      event.preventDefault();
+      goToStep(target, true);
+    }
+
+    button.addEventListener('click', () => {
+      seen = true;
+      if (playing) pause(); else play();
+      share();
+    });
+
+    bar.addEventListener('keydown', event => {
+      const eps = 1e-6;
+      let target = null;
+      switch (event.key) {
+        case 'ArrowRight': case 'ArrowUp': target = t + 1; break;
+        case 'ArrowLeft': case 'ArrowDown': target = t - 1; break;
+        case 'PageUp': target = (steps.find(step => step.t > t + eps) || { t: duration }).t; break;
+        case 'PageDown': target = ([...steps].reverse().find(step => step.t < t - eps) || { t: 0 }).t; break;
+        case 'Home': target = 0; break;
+        case 'End': target = duration; break;
+        // La barra no tiene nada que hacer con Intro o Espacio; dentro del resumen, tampoco abren la respuesta.
+        case 'Enter': case ' ': event.preventDefault(); return;
+        default: return;
+      }
+      event.preventDefault();
+      seen = true;
+      pause();
+      go(target);
+      share();
+    });
+
+    // La barra se toca o se arrastra en cualquier punto. Con el ratón o el dedo
+    // no se queda con el foco: así ← y → siguen cambiando de pantalla en la tele.
+    const timeAt = event => {
+      const box = rail.getBoundingClientRect();
+      return clamp((event.clientX - box.left) / box.width) * duration;
+    };
+    let dragging = null;
+    bar.addEventListener('pointerdown', event => {
+      if (event.button !== 0) return;
+      if (document.activeElement !== bar) event.preventDefault();
+      dragging = event.pointerId;
+      bar.setPointerCapture(event.pointerId);
+      bar.classList.add('es-arrastrada');
+      seen = true;
+      pause();
+      go(timeAt(event));
+      share();
+    });
+    bar.addEventListener('pointermove', event => {
+      if (event.pointerId !== dragging) return;
+      go(timeAt(event));
+      share();
+    });
+    const release = event => {
+      if (event.pointerId !== dragging) return;
+      dragging = null;
+      bar.classList.remove('es-arrastrada');
+    };
+    bar.addEventListener('pointerup', release);
+    bar.addEventListener('pointercancel', release);
+
+    // En la tele, la escena empieza desde el congelador cada vez que llega su pantalla.
+    const slide = element.closest('[data-diapositiva]');
+    if (slide) slide.addEventListener('tercial:diapositiva', () => {
+      if (reducedMotion.matches) return;
+      seen = true;
+      t = 0;
+      play();
+    });
+
+    return {
+      watch: svg,
+      // La primera vez que se ve, se reproduce; luego avanza sólo si está en marcha.
+      update(dt) {
+        if (!seen) { seen = true; play(); return; }
+        if (!playing) return;
+        t = Math.min(duration, t + dt);
+        if (t >= duration) playing = false;
+        draw();
+        labelButton();
+      },
+      // Movimiento reducido: el cuadro fijo, 25 minutos después de que se acaba el hielo chico.
+      motion(reduced) {
+        playing = false;
+        seen = reduced;
+        t = reduced ? scene.quieto : 0;
+        draw();
+        labelButton();
+      }
+    };
   }
 
   /* ---------- Punto de ebullición: mucha y poca agua hierven a 100 °C ---------- */
@@ -689,9 +846,12 @@
     ebullicion: createBoiling,
     acido: createAcid
   };
+  // Una escena es { render, duration, still } (su ciclo lo lleva este reloj) o, si
+  // tiene controles, { update(dt), motion(reducido), watch } (lleva su propio tiempo).
   const scenes = elements
     .filter(element => factories[element.dataset.propertyScene])
-    .map(element => ({ element, ...factories[element.dataset.propertyScene](element), elapsed: 0, visible: false }));
+    .map(element => ({ element, ...factories[element.dataset.propertyScene](element), elapsed: 0, visible: false }))
+    .filter(scene => scene.render || scene.update);
 
   let frame = 0;
   let previousTimestamp = 0;
@@ -709,6 +869,7 @@
     previousTimestamp = timestamp;
     for (const scene of scenes) {
       if (!scene.visible) continue;
+      if (scene.update) { scene.update(delta); continue; }
       scene.elapsed = (scene.elapsed + delta) % scene.duration;
       scene.render(scene.elapsed);
     }
@@ -730,10 +891,10 @@
       scene.elapsed = 0;
       if (reducedMotion.matches) {
         scene.element.dataset.sceneStill = '';
-        scene.render(scene.still);
+        if (scene.motion) scene.motion(true); else scene.render(scene.still);
       } else {
         delete scene.element.dataset.sceneStill;
-        scene.render(0);
+        if (scene.motion) scene.motion(false); else scene.render(0);
       }
     }
     schedule();
@@ -742,13 +903,13 @@
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
-        const scene = scenes.find(candidate => candidate.element === entry.target);
+        const scene = scenes.find(candidate => (candidate.watch || candidate.element) === entry.target);
         if (scene) scene.visible = entry.isIntersecting;
       }
       if (!scenes.some(scene => scene.visible)) stop();
       schedule();
     }, { threshold: .15 });
-    scenes.forEach(scene => observer.observe(scene.element));
+    scenes.forEach(scene => observer.observe(scene.watch || scene.element));
   } else {
     scenes.forEach(scene => { scene.visible = true; });
   }
