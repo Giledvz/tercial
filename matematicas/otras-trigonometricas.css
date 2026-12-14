@@ -1,0 +1,408 @@
+/* Las otras funciones trigonométricas: las dos escenas (la tangente en el círculo y la onda que se recorre), las cuatro
+   gráficas fijas (la tangente, la cotangente, la secante con el coseno y la cosecante con el seno), las cuentas que no
+   se parten, la tabla de Compara y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el
+   prefijo ot-.
+   El color del nivel marca sólo lo que se mira: la gráfica que se dibuja, el tramo de la recta que mide la tangente, el
+   punto que gira y el punto donde empieza la onda. El círculo, el radio, la curva de la que sale cada función, las
+   asíntotas, la cuadrícula y los ejes van en los neutros: lo que es cada cosa se dice con texto. Los textos de las
+   escenas y de las figuras van con la letra del texto (IBM Plex Sans), que trae cifras claras, la π y el signo menos;
+   la escena les da su tamaño (por eso aquí no lo lleva ninguna clase de texto de la escena). */
+
+/* ---------- Las escenas ---------- */
+.ot-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ot-escena-figura .ot-escena { max-width: 100%; }
+
+.ot-rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.ot-marco {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.ot-eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.ot-marca { fill: var(--color-text-secondary); }
+.ot-marca rect { fill: var(--color-text-secondary); stroke: none; }
+.ot-grados { fill: var(--color-text-meta); }
+
+.ot-circulo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.6;
+}
+
+/* La recta x = 1: entera, en tinta; el tramo que mide la tangente va encima, en el color del nivel. */
+.ot-recta {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+}
+
+/* Las asíntotas: punteadas, más marcadas que la cuadrícula. */
+.ot-asintota {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+  stroke-dasharray: 6 4;
+}
+
+.ot-curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* y = sen x, la de antes de recorrerse: se queda, punteada, para comparar. */
+.ot-curva--tenue {
+  stroke: var(--color-text-meta);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+/* El radio alargado hasta la recta x = 1. */
+.ot-alarga {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.ot-radio {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ot-barra {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* La línea que lleva la altura del corte a la gráfica. */
+.ot-guia {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.ot-centro { fill: var(--color-text-primary); stroke: none; }
+
+.ot-corte {
+  fill: var(--color-bg-page);
+  stroke: var(--color-accent);
+  stroke-width: 1.6;
+}
+
+.ot-punto {
+  fill: var(--color-accent);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.5;
+}
+
+/* Dónde empieza la onda: una raya punteada hasta la llave del periodo. */
+.ot-inicio {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+}
+
+.ot-llave {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+}
+
+/* Los letreros que una línea cruza llevan un borde del color del fondo. */
+.ot-fondo {
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ot-nombre { fill: var(--color-text-secondary); }
+
+/* Lo que se lee en vivo: el ángulo y el valor, o la onda y dónde empieza. */
+.ot-lectura {
+  fill: var(--color-text-primary);
+  paint-order: stroke;
+  stroke: var(--color-bg-page);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.ot-lectura--acento {
+  fill: var(--color-accent);
+  font-weight: var(--font-weight-medium);
+}
+
+.ot-nota { fill: var(--color-text-secondary); }
+
+.ot-bloque { margin-top: var(--space-7); }
+
+/* ---------- Las gráficas fijas ---------- */
+.ot-fig {
+  display: block;
+  width: 100%;
+  max-width: 18rem;
+  height: auto;
+  overflow: visible;
+}
+
+.ot-fig text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.ot-fig__eje {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.2;
+}
+
+.ot-fig__rejilla {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: .8;
+  stroke-dasharray: 2 3;
+}
+
+.ot-fig__asintota {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+
+.ot-fig__curva {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* La curva de la que sale la secante o la cosecante: en tinta, más delgada. */
+.ot-fig__curva--tinta {
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.4;
+}
+
+.ot-fig__punto {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 1.2;
+}
+
+.ot-fig__punto--acento { fill: var(--color-accent); }
+
+.ot-fig__nombre { fill: var(--color-text-secondary); font-size: 12px; }
+.ot-fig__marca { fill: var(--color-text-secondary); font-size: 11px; }
+.ot-fig__marca rect { fill: var(--color-text-secondary); stroke: none; }
+.ot-fig__grados { fill: var(--color-text-meta); font-size: 10px; }
+
+/* Una pantalla anidada (la cotangente, la cosecante, un valor, el puente) toma aire al leer. */
+.ot-pantalla { margin-top: var(--space-5); }
+.ot-pantalla > .leccion-figura + .worked-steps,
+[data-diapositiva] > .leccion-figura + .worked-steps { margin-top: var(--space-5); }
+
+/* ---------- Lo que no se parte ---------- */
+/* La raya de la fracción mide lo que el más largo de sus dos renglones, no sólo el numerador: con «1» arriba y
+   «cos x» abajo, quedaría una rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* Un intervalo nunca se parte entre sus dos números; una fracción no se separa del «=» de antes ni del signo que la
+   sigue (Chrome parte el renglón justo antes de una fracción apilada, que es una caja en línea); una ecuación o un valor
+   con raíz de la práctica no se parten a la mitad. */
+.ot-pt,
+.ot-junto,
+.ot-ecu,
+.ot-raiz { white-space: nowrap; }
+
+/* La raíz con su techo: abarca todo lo de adentro (la pieza de rectas-notables.css y de algebra-funciones.css). El
+   signo y el techo son cajas en línea, y antes de una caja el navegador puede partir el renglón aunque la separe un
+   espacio duro: con una unión de palabras (U+2060) al principio de la raíz, ese corte queda adentro de la pieza. */
+.ot-raiz::before { content: '\2060'; }
+.ot-raiz__signo { display: inline-block; }
+.ot-raiz__dentro {
+  display: inline-block;
+  padding: .1em .08em 0 .06em;
+  border-top: .055em solid currentColor;
+  line-height: 1;
+}
+
+/* Una cuenta con fracciones no se parte nunca. Va en su propio renglón y, si no cabe (a 390 px, dos juntas), baja una
+   debajo de otra; si una sola no cabe, se desplaza ella, sin mover la página. */
+.ot-formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  max-width: 100%;
+  margin-block: var(--space-3);
+  overflow-x: auto;
+}
+
+.ot-formula > span { white-space: nowrap; }
+p.ot-formula { margin-block: var(--space-4); }
+
+/* ---------- La práctica en el celular ---------- */
+/* Una onda con todos sus números no se parte: y = −6 cos(2x/3 − 5π/6) − 4, con la letra del enunciado en el celular
+   (32 px), mide 349 px, y la columna, 286 a 360, 301 a 375 y 316 a 390 (ot-anchos.mjs lo mide). Debajo de 416 px, la
+   ecuación del enunciado baja a 28 px, y debajo de 384, a 25.6 px: así la más ancha cabe en su columna. */
+@media (max-width: 26rem) {
+  .sin-fin__enunciado .ot-ecu { font-size: .875em; }
+}
+
+@media (max-width: 24rem) {
+  .sin-fin__enunciado .ot-ecu { font-size: .8em; }
+}
+
+/* ---------- La tabla de Compara ---------- */
+/* Cinco columnas: el rótulo y las cuatro funciones, parejas. Los nombres de las funciones van con la letra del texto,
+   sin mayúsculas (tan x, no TAN X), y los rótulos de las filas, sin mayúsculas ni separación de rótulo, como en las
+   otras tablas de Matemáticas. En el celular, cada columna toma el ancho de lo que lleva, la letra baja un poco y las
+   celdas van con menos aire a los lados: así la tabla cabe a 390 px sin desplazarse (ot-tabla.mjs lo mide). */
+.reference-table.ot-tabla { min-width: 0; table-layout: fixed; }
+.ot-tabla .ot-tabla__rotulos { width: 20%; }
+
+@media (max-width: 40rem) {
+  .reference-table.ot-tabla { table-layout: auto; }
+}
+
+@media (max-width: 30rem) {
+  .ot-tabla { font-size: .86em; }
+  .ot-tabla th,
+  .ot-tabla td { padding-inline: var(--space-2) var(--space-1); }
+  .ot-tabla tbody th { padding-inline: 0 var(--space-2); }
+}
+
+.ot-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ot-tabla thead th {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-16);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ot-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.ot-tabla td {
+  color: var(--color-text-primary);
+  text-align: center;
+  vertical-align: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.ot-tabla .fr { margin-block: .15em; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas, con la letra de las cuentas (cifras claras y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .ot-tabla,
+html[data-proyeccion] .es-proyectada .ot-escena text,
+html[data-proyeccion] .es-proyectada .ot-fig text { font-family: var(--tele-cuenta); }
+
+/* Observa: cada escena ocupa todo el ancho que le deja el tope de alto de leccion.css, a escala. La escena vuelve a
+   empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en las demás lecciones. */
+html[data-proyeccion] .es-proyectada .ot-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.ot-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.ot-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Las gráficas fijas miden lo que su pantalla, no los rem de la lectura: llegan al tope de alto de leccion.css (34u). */
+html[data-proyeccion] .es-proyectada .ot-fig { max-width: none; }
+html[data-proyeccion] .es-proyectada .ot-fig--tan,
+html[data-proyeccion] .es-proyectada .ot-fig--cot { width: calc(var(--u) * 39); }
+html[data-proyeccion] .es-proyectada .ot-fig--sec,
+html[data-proyeccion] .es-proyectada .ot-fig--csc { width: calc(var(--u) * 36.5); }
+
+/* Una fórmula por renglón; tres columnas (fórmula → periodo, sin rótulo), o rótulo y fórmula, no las cuatro columnas
+   fijas de leccion.css. */
+html[data-proyeccion] .es-proyectada .tele-formulas.ot-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.ot-formulas-tres { grid-template-columns: repeat(3, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas.ot-formulas-rotulo { grid-template-columns: repeat(2, auto); }
+
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-idea__apoyo,
+html[data-proyeccion] .es-proyectada .tele-pizarron + .tele-idea__apoyo { margin-top: calc(var(--u) * 2); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de Compara: que se lea desde el fondo del salón. En la tele, cada columna toma el ancho de lo que lleva y la
+   envoltura no recorta: si con la letra grande la tabla no cabe a lo ancho, una celda baja de renglón, y nada se
+   desborda escondido dentro del recuadro, donde el zoom de leccion.js no lo ve. */
+html[data-proyeccion] .es-proyectada .reference-table-wrap:has(> .ot-tabla) { overflow: visible; }
+html[data-proyeccion] .es-proyectada .reference-table.ot-tabla { width: auto; table-layout: auto; }
+html[data-proyeccion] .es-proyectada .ot-tabla thead th { font-size: calc(var(--u) * 2.5); }
+html[data-proyeccion] .es-proyectada .ot-tabla th,
+html[data-proyeccion] .es-proyectada .ot-tabla td { padding: calc(var(--u) * .7) calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .ot-tabla .fr { margin-block: 0; }
+/* Los rótulos de las filas, en un renglón: las celdas de las funciones son las que se parten. */
+html[data-proyeccion] .es-proyectada .ot-tabla tbody th { font-size: calc(var(--u) * 2.2); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .ot-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+/* El planteo de los ejemplos, que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.2); }
+
+/* En el reto, una fracción apilada mide casi dos renglones: en las opciones va un poco más chica que un número solo,
+   para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* En el porqué del reto, las fracciones van en línea (a/b): apiladas, rompen el renglón. Lo que en línea necesita
+   paréntesis (una suma o una función arriba o abajo) lo marca el generador con ot-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.ot-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.ot-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.ot-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.ot-p::after { content: ')'; }

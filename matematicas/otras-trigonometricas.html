@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Las otras funciones trigonométricas · Matemáticas · Tercial</title>
+<meta name="description" content="La tangente, la cotangente, la secante y la cosecante como funciones: sus gráficas, sus asíntotas, sus periodos y sus valores exactos, y el desfase de las gráficas del seno y el coseno. Con práctica sin fin.">
+<meta name="tercial:resource-id" content="matematicas-otras-trigonometricas">
+<meta name="tercial:resource-title" content="Las otras funciones trigonométricas">
+<meta name="tercial:subject" content="matematicas">
+<meta name="tercial:topic" content="otras-trigonometricas">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto', n = null;
+    try {
+      p = localStorage.getItem('tercial-theme-pref') || 'auto';
+      n = localStorage.getItem('tercial-nivel');
+    } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+    // La lección sirve a prepa y a universidad: toma el color del nivel desde el que se llegó.
+    if (n === 'prepa' || n === 'uni') r.setAttribute('data-nivel', n);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./otras-trigonometricas.css?v=20261224">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-otras-trigonometricas.js?v=20261224"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-otras-trigonometricas.js?v=20261224"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Semana 36&nbsp;·&nbsp;Matemáticas</p>
+    <h1 class="hero__title">Las otras funciones <em>trigonométricas</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>El seno y el coseno tienen cuatro compañeras: la tangente, la
+      cotangente, la secante y la cosecante. Aquí las ves como funciones, con sus gráficas, sus asíntotas y sus
+      periodos, y ves el desfase de las gráficas del seno y el coseno: cómo se recorre una onda.</span><span
+      data-solo-proyeccion>La tangente, la cotangente, la secante y la cosecante: sus gráficas, sus asíntotas y sus
+      periodos. Y el desfase.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="./index.html">← Matemáticas</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Semana 36</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <a href="../matematicas/radicales-letras.html">También esta semana: los radicales con letras</a>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section aria-labelledby="ideaOt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaOt">
+        <span class="lesson-section__kicker">Idea central</span> Cuatro que salen de dos
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Las cuatro salen del seno y el coseno:</p>
+      <div class="tele-formulas ot-formulas-rotulo">
+        <p><span class="tele-formulas__rotulo">Tangente</span><span>tan&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">sen&nbsp;x</span><span class="fr__d">cos&nbsp;x</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Secante</span><span>sec&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">cos&nbsp;x</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Si lo de abajo vale 0, hay asíntota.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Cuatro fracciones del seno y el <em>coseno</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>En <a href="./razones-trigonometricas.html#reglasRazones">Razones trigonométricas</a> viste las seis razones
+          de un triángulo rectángulo, y en <a href="./funciones-trigonometricas.html">Funciones trigonométricas</a>, el
+          seno y el coseno como funciones de cualquier ángulo. Las otras cuatro salen de ellas dos:</p>
+        <p class="ot-formula"><span>tan&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">sen&nbsp;x</span><span class="fr__d">cos&nbsp;x</span></span>,</span><span>cot&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">cos&nbsp;x</span><span class="fr__d">sen&nbsp;x</span></span>,</span><span>sec&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">cos&nbsp;x</span></span>,</span><span>csc&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">sen&nbsp;x</span></span>.</span></p>
+        <p>Una fracción no existe si lo de abajo vale 0. Donde el coseno vale 0, como en 90°, la tangente y la secante
+          no existen, y cerca de ahí, sus gráficas suben o bajan sin fin, pegadas a una recta vertical que nunca tocan.
+          Esa recta es una <strong>asíntota</strong>, como las de <a href="./continuidad.html#reglasTipos">La
+          continuidad</a>. Donde el seno vale 0, pasa lo mismo con la cotangente y la cosecante.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura&nbsp;·&nbsp;2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="leccion-escena ot-observa" aria-labelledby="observaOt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaOt">
+        <span class="lesson-section__kicker">Observa</span> La tangente en el círculo y la onda que se recorre
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un punto gira en el círculo de radio 1. Su radio, alargado, corta la
+      recta vertical x&nbsp;=&nbsp;1 a la altura tan&nbsp;θ, y esa altura se lleva a la gráfica de y&nbsp;=&nbsp;tan&nbsp;x, de 0 a 2π. En el II y
+      el III, el radio se alarga hacia atrás, por el centro. Los dos lados van con la misma escala.</p>
+    <figure class="leccion-figura ot-escena-figura">
+      <svg class="escena-mate ot-escena" data-escena-ot="tangente" viewBox="0 0 640 314" role="img" aria-labelledby="otTangenteTitulo">
+        <title id="otTangenteTitulo">A la izquierda, el círculo de radio 1 con sus ejes y la recta vertical x igual a
+          1; a la derecha, el plano de la gráfica de y igual a tangente de x, de 0 a 2 pi, de menos 3 a 3, con la misma
+          escala. Un punto gira en el círculo y su radio, alargado, corta la recta x igual a 1 a la altura tangente de
+          theta; esa altura se lleva a la gráfica. En 45 grados, el corte está en 1. En 70 grados, ya vale casi 2.75, y
+          sigue subiendo sin fin. En 90 grados, el radio queda paralelo a la recta y no la corta: aparece la asíntota
+          punteada x igual a pi medios. En 135 grados, el corte aparece desde abajo, en menos 1; en 180 grados vale 0,
+          y en 225 grados vale 1 otra vez. En 270 grados aparece la otra asíntota, 3 pi medios. Al final quedan tres
+          ramas, y cada una sube: el periodo es pi.</title>
+      </svg>
+    </figure>
+    <div class="leccion-texto">
+      <p><strong>En 90°, el radio no corta la recta: ahí está la asíntota.</strong><span data-solo-lectura> En 45°,
+        el corte está a la altura 1: tan&nbsp;45°&nbsp;=&nbsp;1. En 70° ya vale casi 2.75, y sigue subiendo sin fin. Pasado 90°, el
+        corte aparece desde abajo: tan&nbsp;135°&nbsp;=&nbsp;−1. En 225° vale 1 otra vez, como en 45°: la tangente se repite cada
+        π.</span><span data-solo-proyeccion> Se repite cada π.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="tangente">Repetir la animación</button>
+    </div>
+
+    <div class="ot-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Ahora, la onda <span class="expresion">y&nbsp;=&nbsp;sen(x −&nbsp;c)</span> se
+        recorre sobre la de y&nbsp;=&nbsp;sen&nbsp;x, que queda punteada. Una marca señala dónde empieza y una llave mide su
+        periodo.</p>
+      <figure class="leccion-figura ot-escena-figura">
+        <svg class="escena-mate ot-escena" data-escena-ot="desfase" viewBox="0 0 640 282" role="img" aria-labelledby="otDesfaseTitulo">
+          <title id="otDesfaseTitulo">La onda y igual a seno de x menos c sobre la de y igual a seno de x, punteada, de
+            menos pi medios a 3 pi, con la misma escala en los dos ejes. Una marca señala dónde empieza la onda y una
+            llave arriba mide su periodo, 2 pi. Con c igual a pi cuartos, pi medios y pi, la onda se recorre a la
+            derecha y empieza en x igual a c; no cambia de alto ni de ancho. Al final, con x más pi medios, empieza en
+            menos pi medios: se recorrió a la izquierda y queda el coseno.</title>
+        </svg>
+      </figure>
+      <div class="leccion-texto">
+        <p><strong>La onda se recorre, pero no cambia de alto ni de ancho.</strong><span data-solo-lectura> Empieza
+          donde lo de adentro vale 0: en <span class="expresion">y&nbsp;=&nbsp;sen(x −&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span>)</span>, en
+          <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>; con <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y con π, más a la derecha. Su amplitud sigue
+          siendo 1 y su periodo, 2π. Al final, con <span class="expresion">x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>, empieza en
+          <span class="expresion">−<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>: se recorrió a la izquierda y es el coseno.</span><span
+          data-solo-proyeccion> Empieza donde lo de adentro vale 0.</span></p>
+      </div>
+      <div class="practice-actions">
+        <button class="practice-action" type="button" data-repetir="desfase">Repetir la animación</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasTangente" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasTangente">
+        <span class="lesson-section__kicker">Reglas</span> La tangente y la cotangente
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">y&nbsp;=&nbsp;tan&nbsp;x, de 0 a 2π:</p>
+      <div class="tele-formulas ot-formulas-rotulo">
+        <p><span class="tele-formulas__rotulo">Ceros</span><span>0, π y 2π</span></p>
+        <p><span class="tele-formulas__rotulo">Asíntotas</span><span><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Periodo</span><span>π</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Cada rama sube.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La gráfica de y&nbsp;=&nbsp;tan&nbsp;x, de 0 a 2π. La tangente es el seno entre el
+      coseno, y cada parte de su gráfica sale de ahí.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="ot-fig ot-fig--tan" viewBox="0 0 290 252" role="img" aria-label="La gráfica de y igual a tangente de x, de 0 a 2 pi, con marcas en pi medios, pi, 3 pi medios y 2 pi (90, 180, 270 y 360 grados), y dos rectas punteadas, sus asíntotas, en pi medios y en 3 pi medios. Sale de 0 y sube sin fin junto a la asíntota de pi medios, sin tocarla. Del otro lado, la rama viene de abajo, pasa por 0 en pi y sube junto a la asíntota de 3 pi medios. La última viene de abajo y llega a 0 en 2 pi. Cada rama sube."><path class="ot-fig__rejilla" d="M40 78H266.19"/><path class="ot-fig__rejilla" d="M40 150H266.19"/><path class="ot-fig__rejilla" d="M153.1 24V204"/><path class="ot-fig__rejilla" d="M266.19 24V204"/><path class="ot-fig__eje" d="M34 114H278.19M40 16V212"/><text x="34" y="82" class="ot-fig__marca" text-anchor="end">1</text><text x="34" y="154" class="ot-fig__marca" text-anchor="end">−1</text><path class="ot-fig__asintota" d="M96.55 24V204"/><path class="ot-fig__asintota" d="M209.65 24V204"/><path class="ot-fig__curva" d="M40 114L40.48 113.52L40.95 113.05L41.43 112.57L41.9 112.09L42.38 111.62L42.86 111.14L43.33 110.66L43.81 110.18L44.29 109.69L44.76 109.21L45.24 108.73L45.71 108.24L46.19 107.75L46.67 107.26L47.14 106.76L47.62 106.27L48.09 105.77L48.57 105.26L49.05 104.76L49.52 104.25L50 103.74L50.47 103.22L50.95 102.7L51.43 102.17L51.9 101.64L52.38 101.11L52.86 100.57L53.33 100.02L53.81 99.47L54.28 98.92L54.76 98.35L55.24 97.78L55.71 97.21L56.19 96.62L56.66 96.03L57.14 95.44L57.62 94.83L58.09 94.21L58.57 93.59L59.04 92.95L59.52 92.31L60 91.66L60.47 90.99L60.95 90.32L61.43 89.63L61.9 88.93L62.38 88.21L62.85 87.49L63.33 86.74L63.81 85.99L64.28 85.21L64.76 84.43L65.23 83.62L65.71 82.79L66.19 81.95L66.66 81.09L67.14 80.2L67.61 79.3L68.09 78.37L68.57 77.41L69.04 76.43L69.52 75.42L70 74.38L70.47 73.31L70.95 72.21L71.42 71.08L71.9 69.91L72.38 68.7L72.85 67.45L73.33 66.15L73.8 64.81L74.28 63.42L74.76 61.98L75.23 60.48L75.71 58.92L76.18 57.3L76.66 55.6L77.14 53.84L77.61 51.99L78.09 50.06L78.57 48.03L79.04 45.9L79.52 43.67L79.99 41.31L80.47 38.83L80.95 36.2L81.42 33.43L81.9 30.48L82.37 27.34L82.85 24"/><path class="ot-fig__curva" d="M110.25 204L111.2 197.52L112.15 191.8L113.1 186.69L114.06 182.1L115.01 177.94L115.96 174.16L116.91 170.7L117.86 167.52L118.82 164.58L119.77 161.85L120.72 159.3L121.67 156.92L122.63 154.69L123.58 152.58L124.53 150.59L125.48 148.7L126.43 146.91L127.39 145.21L128.34 143.57L129.29 142.01L130.24 140.51L131.2 139.07L132.15 137.68L133.1 136.34L134.05 135.05L135 133.79L135.96 132.56L136.91 131.38L137.86 130.22L138.81 129.08L139.77 127.98L140.72 126.89L141.67 125.83L142.62 124.78L143.58 123.75L144.53 122.74L145.48 121.73L146.43 120.74L147.38 119.76L148.34 118.79L149.29 117.82L150.24 116.86L151.19 115.91L152.15 114.95L153.1 114L154.05 113.05L155 112.09L155.95 111.14L156.91 110.18L157.86 109.21L158.81 108.24L159.76 107.26L160.72 106.27L161.67 105.26L162.62 104.25L163.57 103.22L164.52 102.17L165.48 101.11L166.43 100.02L167.38 98.92L168.33 97.78L169.29 96.62L170.24 95.44L171.19 94.21L172.14 92.95L173.09 91.66L174.05 90.32L175 88.93L175.95 87.49L176.9 85.99L177.86 84.43L178.81 82.79L179.76 81.09L180.71 79.3L181.66 77.41L182.62 75.42L183.57 73.31L184.52 71.08L185.47 68.7L186.43 66.15L187.38 63.42L188.33 60.48L189.28 57.3L190.23 53.84L191.19 50.06L192.14 45.9L193.09 41.31L194.04 36.2L195 30.48L195.95 24"/><path class="ot-fig__curva" d="M223.34 204L223.82 200.66L224.3 197.52L224.77 194.57L225.25 191.8L225.72 189.17L226.2 186.69L226.68 184.33L227.15 182.1L227.63 179.97L228.11 177.94L228.58 176.01L229.06 174.16L229.53 172.4L230.01 170.7L230.49 169.08L230.96 167.52L231.44 166.02L231.91 164.58L232.39 163.19L232.87 161.85L233.34 160.55L233.82 159.3L234.29 158.09L234.77 156.92L235.25 155.79L235.72 154.69L236.2 153.62L236.68 152.58L237.15 151.57L237.63 150.59L238.1 149.63L238.58 148.7L239.06 147.8L239.53 146.91L240.01 146.05L240.48 145.21L240.96 144.38L241.44 143.57L241.91 142.79L242.39 142.01L242.86 141.26L243.34 140.51L243.82 139.79L244.29 139.07L244.77 138.37L245.25 137.68L245.72 137.01L246.2 136.34L246.67 135.69L247.15 135.05L247.63 134.41L248.1 133.79L248.58 133.17L249.05 132.56L249.53 131.97L250.01 131.38L250.48 130.79L250.96 130.22L251.44 129.65L251.91 129.08L252.39 128.53L252.86 127.98L253.34 127.43L253.82 126.89L254.29 126.36L254.77 125.83L255.24 125.3L255.72 124.78L256.2 124.26L256.67 123.75L257.15 123.24L257.62 122.74L258.1 122.23L258.58 121.73L259.05 121.24L259.53 120.74L260.01 120.25L260.48 119.76L260.96 119.27L261.43 118.79L261.91 118.31L262.39 117.82L262.86 117.34L263.34 116.86L263.81 116.38L264.29 115.91L264.77 115.43L265.24 114.95L265.72 114.48L266.19 114"/><circle class="ot-fig__punto" cx="40" cy="114" r="2.8"/><circle class="ot-fig__punto" cx="153.1" cy="114" r="2.8"/><circle class="ot-fig__punto" cx="266.19" cy="114" r="2.8"/><text x="48" y="14" class="ot-fig__nombre">y = tan x</text><g class="ot-fig__marca ot-fig__fr"><text x="96.55" y="219.4" text-anchor="middle">π</text><rect x="91.53" y="221.55" width="10.04" height="0.9"/><text x="96.55" y="233.12" text-anchor="middle">2</text></g><text x="96.55" y="246" class="ot-fig__grados" text-anchor="middle">90°</text><text x="153.1" y="228" class="ot-fig__marca" text-anchor="middle">π</text><text x="153.1" y="246" class="ot-fig__grados" text-anchor="middle">180°</text><g class="ot-fig__marca ot-fig__fr"><text x="209.65" y="219.4" text-anchor="middle">3π</text><rect x="201.11" y="221.55" width="17.08" height="0.9"/><text x="209.65" y="233.12" text-anchor="middle">2</text></g><text x="209.65" y="246" class="ot-fig__grados" text-anchor="middle">270°</text><text x="266.19" y="228" class="ot-fig__marca" text-anchor="middle">2π</text><text x="266.19" y="246" class="ot-fig__grados" text-anchor="middle">360°</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Los ceros</span><p>Una fracción vale 0 donde lo de arriba vale 0. La
+        tangente vale 0 donde el seno vale 0: en 0, π y 2π.</p></li>
+      <li><span class="worked-steps__label">Las asíntotas</span><p>Donde el coseno vale 0, en <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y
+        <span class="ot-junto"><span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>,</span> la tangente no existe. Cerca de ahí, el coseno se acerca a 0 y la tangente crece sin fin, hacia
+        arriba o hacia abajo: la gráfica se pega a una recta vertical, punteada, que nunca cruza. Ésa es su
+        <strong>asíntota</strong>.</p></li>
+      <li><span class="worked-steps__label">Sube</span><p>Entre dos asíntotas, la gráfica es una <strong>rama</strong>
+        que siempre sube: viene de abajo sin fin y se va arriba sin fin. Por eso su rango son todos los números
+        reales.</p></li>
+      <li><span class="worked-steps__label">Periodo π</span><p>Media vuelta después, el seno y el coseno tienen el
+        signo cambiado, y su división queda igual. Las ramas se repiten cada π: la tangente tiene <strong>periodo
+        π</strong>, no 2π. Por eso tan&nbsp;225°&nbsp;=&nbsp;tan&nbsp;45°&nbsp;=&nbsp;1.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Media vuelta después, el seno y el coseno cambian de signo.</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>tan&nbsp;225°&nbsp;=&nbsp;tan&nbsp;45°&nbsp;=&nbsp;1</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Su periodo es π, no 2π.</p>
+      </div>
+    </div>
+    <div class="ot-pantalla" data-diapositiva="dos" data-figura="compacta">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">y&nbsp;=&nbsp;cot&nbsp;x es al revés:</p>
+        <div class="tele-formulas ot-formulas-rotulo">
+          <p><span class="tele-formulas__rotulo">Ceros</span><span><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Asíntotas</span><span>0, π y 2π</span></p>
+          <p><span class="tele-formulas__rotulo">Periodo</span><span>π</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Cada rama baja.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="ot-fig ot-fig--cot" viewBox="0 0 290 252" role="img" aria-label="La gráfica de y igual a cotangente de x, de 0 a 2 pi, con marcas en pi medios, pi, 3 pi medios y 2 pi (90, 180, 270 y 360 grados), y rectas punteadas, sus asíntotas, en pi y en 2 pi; el eje vertical también es asíntota. La primera rama baja desde arriba, junto al eje, pasa por 0 en pi medios y baja sin fin junto a la asíntota de pi. La segunda vuelve a bajar desde arriba y pasa por 0 en 3 pi medios. Cada rama baja."><path class="ot-fig__rejilla" d="M40 78H266.19"/><path class="ot-fig__rejilla" d="M40 150H266.19"/><path class="ot-fig__rejilla" d="M96.55 24V204"/><path class="ot-fig__rejilla" d="M209.65 24V204"/><path class="ot-fig__eje" d="M34 114H278.19M40 16V212"/><text x="34" y="82" class="ot-fig__marca" text-anchor="end">1</text><text x="34" y="154" class="ot-fig__marca" text-anchor="end">−1</text><path class="ot-fig__asintota" d="M153.1 24V204"/><path class="ot-fig__asintota" d="M266.19 24V204"/><path class="ot-fig__curva" d="M53.7 24L54.65 30.48L55.6 36.2L56.55 41.31L57.51 45.9L58.46 50.06L59.41 53.84L60.36 57.3L61.32 60.48L62.27 63.42L63.22 66.15L64.17 68.7L65.13 71.08L66.08 73.31L67.03 75.42L67.98 77.41L68.93 79.3L69.89 81.09L70.84 82.79L71.79 84.43L72.74 85.99L73.7 87.49L74.65 88.93L75.6 90.32L76.55 91.66L77.5 92.95L78.46 94.21L79.41 95.44L80.36 96.62L81.31 97.78L82.27 98.92L83.22 100.02L84.17 101.11L85.12 102.17L86.07 103.22L87.03 104.25L87.98 105.26L88.93 106.27L89.88 107.26L90.84 108.24L91.79 109.21L92.74 110.18L93.69 111.14L94.64 112.09L95.6 113.05L96.55 114L97.5 114.95L98.45 115.91L99.41 116.86L100.36 117.82L101.31 118.79L102.26 119.76L103.21 120.74L104.17 121.73L105.12 122.74L106.07 123.75L107.02 124.78L107.98 125.83L108.93 126.89L109.88 127.98L110.83 129.08L111.78 130.22L112.74 131.38L113.69 132.56L114.64 133.79L115.59 135.05L116.55 136.34L117.5 137.68L118.45 139.07L119.4 140.51L120.35 142.01L121.31 143.57L122.26 145.21L123.21 146.91L124.16 148.7L125.12 150.59L126.07 152.58L127.02 154.69L127.97 156.92L128.92 159.3L129.88 161.85L130.83 164.58L131.78 167.52L132.73 170.7L133.69 174.16L134.64 177.94L135.59 182.1L136.54 186.69L137.49 191.8L138.45 197.52L139.4 204"/><path class="ot-fig__curva" d="M166.8 24L167.75 30.48L168.7 36.2L169.65 41.31L170.6 45.9L171.56 50.06L172.51 53.84L173.46 57.3L174.41 60.48L175.37 63.42L176.32 66.15L177.27 68.7L178.22 71.08L179.17 73.31L180.13 75.42L181.08 77.41L182.03 79.3L182.98 81.09L183.94 82.79L184.89 84.43L185.84 85.99L186.79 87.49L187.74 88.93L188.7 90.32L189.65 91.66L190.6 92.95L191.55 94.21L192.51 95.44L193.46 96.62L194.41 97.78L195.36 98.92L196.31 100.02L197.27 101.11L198.22 102.17L199.17 103.22L200.12 104.25L201.08 105.26L202.03 106.27L202.98 107.26L203.93 108.24L204.88 109.21L205.84 110.18L206.79 111.14L207.74 112.09L208.69 113.05L209.65 114L210.6 114.95L211.55 115.91L212.5 116.86L213.45 117.82L214.41 118.79L215.36 119.76L216.31 120.74L217.26 121.73L218.22 122.74L219.17 123.75L220.12 124.78L221.07 125.83L222.03 126.89L222.98 127.98L223.93 129.08L224.88 130.22L225.83 131.38L226.79 132.56L227.74 133.79L228.69 135.05L229.64 136.34L230.6 137.68L231.55 139.07L232.5 140.51L233.45 142.01L234.4 143.57L235.36 145.21L236.31 146.91L237.26 148.7L238.21 150.59L239.17 152.58L240.12 154.69L241.07 156.92L242.02 159.3L242.97 161.85L243.93 164.58L244.88 167.52L245.83 170.7L246.78 174.16L247.74 177.94L248.69 182.1L249.64 186.69L250.59 191.8L251.54 197.52L252.5 204"/><circle class="ot-fig__punto" cx="96.55" cy="114" r="2.8"/><circle class="ot-fig__punto" cx="209.65" cy="114" r="2.8"/><text x="48" y="14" class="ot-fig__nombre">y = cot x</text><g class="ot-fig__marca ot-fig__fr"><text x="96.55" y="219.4" text-anchor="middle">π</text><rect x="91.53" y="221.55" width="10.04" height="0.9"/><text x="96.55" y="233.12" text-anchor="middle">2</text></g><text x="96.55" y="246" class="ot-fig__grados" text-anchor="middle">90°</text><text x="153.1" y="228" class="ot-fig__marca" text-anchor="middle">π</text><text x="153.1" y="246" class="ot-fig__grados" text-anchor="middle">180°</text><g class="ot-fig__marca ot-fig__fr"><text x="209.65" y="219.4" text-anchor="middle">3π</text><rect x="201.11" y="221.55" width="17.08" height="0.9"/><text x="209.65" y="233.12" text-anchor="middle">2</text></g><text x="209.65" y="246" class="ot-fig__grados" text-anchor="middle">270°</text><text x="266.19" y="228" class="ot-fig__marca" text-anchor="middle">2π</text><text x="266.19" y="246" class="ot-fig__grados" text-anchor="middle">360°</text></svg></figure>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">La cotangente</span><p>La cotangente es al revés,
+          <span class="expresion"><span class="fr"><span class="fr__n">cos&nbsp;x</span><span class="fr__d">sen&nbsp;x</span></span></span>. Vale 0 donde el coseno vale 0, en <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y
+          <span class="ot-junto"><span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>,</span> y tiene asíntotas donde el seno vale 0, en 0, π y 2π: la del 0 es el eje vertical. También tiene
+          periodo π, y su rango son todos los reales, pero cada rama <strong>baja</strong>.</p></li>
+      </ol>
+    </div>
+    <div class="ot-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">tan&nbsp;135°</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En el II</p>
+            <p>referencia&nbsp;=&nbsp;180° −&nbsp;135°&nbsp;=&nbsp;45°</p>
+            <p>tan&nbsp;135°&nbsp;=&nbsp;−tan&nbsp;45°</p>
+            <p>tan&nbsp;135°&nbsp;=&nbsp;−1</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">En el II, la tangente es negativa.</p>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Los signos</span><p>El signo de la tangente sale de los del seno y el
+          coseno, como en <a href="./funciones-trigonometricas.html#reglasCirculo">Funciones trigonométricas</a>: en el
+          I y el III tienen el mismo signo, y la tangente es positiva; en el II y el IV, es negativa. 135° está en el
+          II, con referencia <span class="expresion">180° −&nbsp;135°&nbsp;=&nbsp;45°</span>: tan&nbsp;135°&nbsp;=&nbsp;−tan&nbsp;45°&nbsp;=&nbsp;−1.</p></li>
+        <li><span class="worked-steps__label">No existe</span><p>En 90°, el seno vale 1 y el coseno, 0: la tangente
+          sería uno entre cero, y entre 0 no se divide. tan&nbsp;90° <strong>no existe</strong>: no es 0 ni infinito. Lo
+          mismo pasa en 270°.</p></li>
+      </ol>
+    </div>
+    <div class="ot-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Sin raíz abajo, como en Los radicales con letras:</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>cot&nbsp;60°&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">tan&nbsp;60°</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span></span></p>
+          <p><span><span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span>&nbsp;·&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span><span class="fr__d">3</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Se multiplica arriba y abajo por <span class="ot-junto"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span>.</span></p>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">El puente</span><p>Un valor exacto se escribe sin raíz abajo, como en
+          <a href="./razones-trigonometricas.html#reglasNotables">Razones trigonométricas</a>. La cotangente de 60° es
+          uno entre la tangente:
+          <span class="ot-formula"><span>cot&nbsp;60°&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d">tan&nbsp;60°</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span>.</span></span>
+          Para quitar la raíz de abajo, se multiplica arriba y abajo por <span class="ot-junto"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span>:</span>
+          <span class="ot-formula"><span><span class="fr"><span class="fr__n">1</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span>&nbsp;·&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">3</span></span></span><span class="fr__d">3</span></span>.</span></span>
+          Es lo que haces en <a href="../matematicas/radicales-letras.html">Los radicales con letras</a>:
+          racionalizar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasSecante" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasSecante">
+        <span class="lesson-section__kicker">Reglas</span> La secante y la cosecante
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La secante es 1 entre el coseno:</p>
+      <div class="tele-formulas ot-formulas-rotulo">
+        <p><span class="tele-formulas__rotulo">Se tocan</span><span>0, π y 2π</span></p>
+        <p><span class="tele-formulas__rotulo">Asíntotas</span><span><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span></span></p>
+        <p><span class="tele-formulas__rotulo">Periodo</span><span>2π</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Nunca vale entre −1 y 1.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La gráfica de y&nbsp;=&nbsp;sec&nbsp;x con la del coseno, más delgada, de 0 a 2π. Cada
+      altura de la secante es 1 entre la del coseno.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg class="ot-fig ot-fig--sec" viewBox="0 0 290 268" role="img" aria-label="La gráfica de y igual a secante de x con la de y igual a coseno de x, más delgada, de 0 a 2 pi, con marcas en pi medios, pi, 3 pi medios y 2 pi (90, 180, 270 y 360 grados), y dos rectas punteadas, las asíntotas, en pi medios y en 3 pi medios, donde el coseno vale 0. La secante empieza en 1, donde toca al coseno, y sube sin fin junto a la asíntota. Entre las dos asíntotas abre hacia abajo y toca al coseno en menos 1, en pi. Luego vuelve a bajar desde arriba y toca al coseno en 1, en 2 pi. Nunca pasa entre menos 1 y 1."><path class="ot-fig__rejilla" d="M40 94H266.19"/><path class="ot-fig__rejilla" d="M40 166H266.19"/><path class="ot-fig__rejilla" d="M153.1 40V220"/><path class="ot-fig__rejilla" d="M266.19 40V220"/><path class="ot-fig__eje" d="M34 130H278.19M40 32V228"/><text x="34" y="98" class="ot-fig__marca" text-anchor="end">1</text><text x="34" y="170" class="ot-fig__marca" text-anchor="end">−1</text><path class="ot-fig__asintota" d="M96.55 40V220"/><path class="ot-fig__asintota" d="M209.65 40V220"/><path class="ot-fig__curva ot-fig__curva--tinta" d="M40 94L41.88 94.05L43.77 94.2L45.65 94.44L47.54 94.79L49.42 95.23L51.31 95.76L53.19 96.39L55.08 97.11L56.96 97.92L58.85 98.82L60.73 99.81L62.62 100.88L64.5 102.02L66.39 103.25L68.27 104.54L70.16 105.91L72.04 107.34L73.93 108.84L75.81 110.39L77.7 112L79.58 113.66L81.47 115.36L83.35 117.1L85.24 118.88L87.12 120.68L89.01 122.52L90.89 124.37L92.78 126.24L94.66 128.12L96.55 130L98.43 131.88L100.32 133.76L102.2 135.63L104.09 137.48L105.97 139.32L107.86 141.12L109.74 142.9L111.63 144.64L113.51 146.34L115.4 148L117.28 149.61L119.17 151.16L121.05 152.66L122.94 154.09L124.82 155.46L126.71 156.75L128.59 157.98L130.48 159.12L132.36 160.19L134.25 161.18L136.13 162.08L138.02 162.89L139.9 163.61L141.79 164.24L143.67 164.77L145.56 165.21L147.44 165.56L149.33 165.8L151.21 165.95L153.1 166L154.98 165.95L156.87 165.8L158.75 165.56L160.64 165.21L162.52 164.77L164.41 164.24L166.29 163.61L168.18 162.89L170.06 162.08L171.95 161.18L173.83 160.19L175.72 159.12L177.6 157.98L179.49 156.75L181.37 155.46L183.26 154.09L185.14 152.66L187.03 151.16L188.91 149.61L190.8 148L192.68 146.34L194.57 144.64L196.45 142.9L198.34 141.12L200.22 139.32L202.11 137.48L203.99 135.63L205.88 133.76L207.76 131.88L209.65 130L211.53 128.12L213.42 126.24L215.3 124.37L217.19 122.52L219.07 120.68L220.96 118.88L222.84 117.1L224.73 115.36L226.61 113.66L228.5 112L230.38 110.39L232.27 108.84L234.15 107.34L236.04 105.91L237.92 104.54L239.81 103.25L241.69 102.02L243.58 100.88L245.46 99.81L247.35 98.82L249.23 97.92L251.12 97.11L253 96.39L254.88 95.76L256.77 95.23L258.65 94.79L260.54 94.44L262.42 94.2L264.31 94.05L266.19 94"/><path class="ot-fig__curva" d="M40 94L40.46 94L40.93 93.99L41.39 93.97L41.85 93.95L42.32 93.93L42.78 93.89L43.25 93.85L43.71 93.81L44.17 93.76L44.64 93.7L45.1 93.64L45.56 93.57L46.03 93.49L46.49 93.41L46.96 93.32L47.42 93.22L47.88 93.12L48.35 93.01L48.81 92.89L49.27 92.77L49.74 92.64L50.2 92.5L50.67 92.36L51.13 92.21L51.59 92.05L52.06 91.88L52.52 91.71L52.98 91.52L53.45 91.33L53.91 91.13L54.38 90.93L54.84 90.71L55.3 90.48L55.77 90.25L56.23 90L56.69 89.75L57.16 89.49L57.62 89.21L58.08 88.93L58.55 88.63L59.01 88.32L59.48 88L59.94 87.67L60.4 87.33L60.87 86.97L61.33 86.6L61.79 86.22L62.26 85.82L62.72 85.41L63.19 84.98L63.65 84.54L64.11 84.08L64.58 83.6L65.04 83.11L65.5 82.59L65.97 82.06L66.43 81.51L66.9 80.93L67.36 80.33L67.82 79.72L68.29 79.07L68.75 78.4L69.21 77.71L69.68 76.98L70.14 76.23L70.6 75.44L71.07 74.63L71.53 73.78L72 72.89L72.46 71.96L72.92 71L73.39 69.99L73.85 68.94L74.31 67.83L74.78 66.68L75.24 65.47L75.71 64.21L76.17 62.88L76.63 61.48L77.1 60.02L77.56 58.48L78.02 56.85L78.49 55.14L78.95 53.33L79.42 51.42L79.88 49.4L80.34 47.26L80.81 44.99L81.27 42.57L81.73 40"/><path class="ot-fig__curva" d="M111.36 220L112.29 215.01L113.22 210.6L114.15 206.67L115.07 203.15L116 199.98L116.93 197.12L117.86 194.53L118.78 192.17L119.71 190.01L120.64 188.04L121.56 186.22L122.49 184.56L123.42 183.02L124.35 181.6L125.27 180.28L126.2 179.07L127.13 177.94L128.06 176.89L128.98 175.92L129.91 175.02L130.84 174.18L131.77 173.4L132.69 172.67L133.62 172L134.55 171.37L135.48 170.79L136.4 170.25L137.33 169.75L138.26 169.29L139.19 168.87L140.11 168.48L141.04 168.12L141.97 167.79L142.9 167.5L143.82 167.23L144.75 166.99L145.68 166.78L146.61 166.59L147.53 166.43L148.46 166.3L149.39 166.19L150.32 166.11L151.24 166.05L152.17 166.01L153.1 166L154.02 166.01L154.95 166.05L155.88 166.11L156.81 166.19L157.73 166.3L158.66 166.43L159.59 166.59L160.52 166.78L161.44 166.99L162.37 167.23L163.3 167.5L164.23 167.79L165.15 168.12L166.08 168.48L167.01 168.87L167.94 169.29L168.86 169.75L169.79 170.25L170.72 170.79L171.65 171.37L172.57 172L173.5 172.67L174.43 173.4L175.36 174.18L176.28 175.02L177.21 175.92L178.14 176.89L179.07 177.94L179.99 179.07L180.92 180.28L181.85 181.6L182.77 183.02L183.7 184.56L184.63 186.22L185.56 188.04L186.48 190.01L187.41 192.17L188.34 194.53L189.27 197.12L190.19 199.98L191.12 203.15L192.05 206.67L192.98 210.6L193.9 215.01L194.83 220"/><path class="ot-fig__curva" d="M224.46 40L224.92 42.57L225.39 44.99L225.85 47.26L226.32 49.4L226.78 51.42L227.24 53.33L227.71 55.14L228.17 56.85L228.63 58.48L229.1 60.02L229.56 61.48L230.03 62.88L230.49 64.21L230.95 65.47L231.42 66.68L231.88 67.83L232.34 68.94L232.81 69.99L233.27 71L233.73 71.96L234.2 72.89L234.66 73.78L235.13 74.63L235.59 75.44L236.05 76.23L236.52 76.98L236.98 77.71L237.44 78.4L237.91 79.07L238.37 79.72L238.84 80.33L239.3 80.93L239.76 81.51L240.23 82.06L240.69 82.59L241.15 83.11L241.62 83.6L242.08 84.08L242.55 84.54L243.01 84.98L243.47 85.41L243.94 85.82L244.4 86.22L244.86 86.6L245.33 86.97L245.79 87.33L246.26 87.67L246.72 88L247.18 88.32L247.65 88.63L248.11 88.93L248.57 89.21L249.04 89.49L249.5 89.75L249.96 90L250.43 90.25L250.89 90.48L251.36 90.71L251.82 90.93L252.28 91.13L252.75 91.33L253.21 91.52L253.67 91.71L254.14 91.88L254.6 92.05L255.07 92.21L255.53 92.36L255.99 92.5L256.46 92.64L256.92 92.77L257.38 92.89L257.85 93.01L258.31 93.12L258.78 93.22L259.24 93.32L259.7 93.41L260.17 93.49L260.63 93.57L261.09 93.64L261.56 93.7L262.02 93.76L262.48 93.81L262.95 93.85L263.41 93.89L263.88 93.93L264.34 93.95L264.8 93.97L265.27 93.99L265.73 94L266.19 94"/><circle class="ot-fig__punto ot-fig__punto--acento" cx="40" cy="94" r="2.8"/><circle class="ot-fig__punto ot-fig__punto--acento" cx="153.1" cy="166" r="2.8"/><circle class="ot-fig__punto ot-fig__punto--acento" cx="266.19" cy="94" r="2.8"/><path class="ot-fig__curva" d="M48 10h16"/><text x="70" y="14" class="ot-fig__nombre">y = sec x</text><path class="ot-fig__curva ot-fig__curva--tinta" d="M48 26h16"/><text x="70" y="30" class="ot-fig__nombre">y = cos x</text><g class="ot-fig__marca ot-fig__fr"><text x="96.55" y="235.4" text-anchor="middle">π</text><rect x="91.53" y="237.55" width="10.04" height="0.9"/><text x="96.55" y="249.12" text-anchor="middle">2</text></g><text x="96.55" y="262" class="ot-fig__grados" text-anchor="middle">90°</text><text x="153.1" y="244" class="ot-fig__marca" text-anchor="middle">π</text><text x="153.1" y="262" class="ot-fig__grados" text-anchor="middle">180°</text><g class="ot-fig__marca ot-fig__fr"><text x="209.65" y="235.4" text-anchor="middle">3π</text><rect x="201.11" y="237.55" width="17.08" height="0.9"/><text x="209.65" y="249.12" text-anchor="middle">2</text></g><text x="209.65" y="262" class="ot-fig__grados" text-anchor="middle">270°</text><text x="266.19" y="244" class="ot-fig__marca" text-anchor="middle">2π</text><text x="266.19" y="262" class="ot-fig__grados" text-anchor="middle">360°</text></svg></figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Se tocan</span><p>Donde el coseno vale 1, la secante vale 1 entre 1, o
+        sea, 1; donde vale −1, la secante vale −1. Ahí las dos gráficas se tocan: en 0, π y 2π.</p></li>
+      <li><span class="worked-steps__label">Se dispara</span><p>Donde el coseno vale <span class="ot-junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>,</span> en <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span>,</span> la
+        secante vale 2. Si el coseno se acerca a 0, la secante crece sin fin, y donde vale 0, en <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y
+        <span class="ot-junto"><span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>,</span> la secante no existe: ahí están sus asíntotas.</p></li>
+      <li><span class="worked-steps__label">Nunca entre −1 y 1</span><p>El coseno vale entre −1 y 1, así que uno
+        entre el coseno nunca vale entre −1 y 1: el rango de la secante es y&nbsp;≤&nbsp;−1 o y&nbsp;≥&nbsp;1. Por eso nunca vale 0 ni
+        cruza el eje.</p></li>
+      <li><span class="worked-steps__label">Periodo 2π</span><p>La secante se repite cuando el coseno se repite: tiene
+        <strong>periodo 2π</strong>, como el seno y el coseno. Sus ramas abren hacia arriba donde el coseno es positivo,
+        y hacia abajo donde es negativo.</p></li>
+    </ol>
+    <div class="ot-pantalla" data-diapositiva="dos" data-figura="compacta">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La cosecante es 1 entre el seno:</p>
+        <div class="tele-formulas ot-formulas-rotulo">
+          <p><span class="tele-formulas__rotulo">Se tocan</span><span><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span></span></p>
+          <p><span class="tele-formulas__rotulo">Asíntotas</span><span>0, π y 2π</span></p>
+          <p><span class="tele-formulas__rotulo">Periodo</span><span>2π</span></p>
+        </div>
+        <p class="tele-idea__apoyo">Nunca vale entre −1 y 1.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg class="ot-fig ot-fig--csc" viewBox="0 0 290 268" role="img" aria-label="La gráfica de y igual a cosecante de x con la de y igual a seno de x, más delgada, de 0 a 2 pi, con marcas en pi medios, pi, 3 pi medios y 2 pi (90, 180, 270 y 360 grados), y rectas punteadas, las asíntotas, en pi y en 2 pi, donde el seno vale 0; el eje vertical también es asíntota. Entre 0 y pi, la cosecante abre hacia arriba y toca al seno en 1, en pi medios. Entre pi y 2 pi, abre hacia abajo y lo toca en menos 1, en 3 pi medios. Nunca pasa entre menos 1 y 1."><path class="ot-fig__rejilla" d="M40 94H266.19"/><path class="ot-fig__rejilla" d="M40 166H266.19"/><path class="ot-fig__rejilla" d="M96.55 40V220"/><path class="ot-fig__rejilla" d="M209.65 40V220"/><path class="ot-fig__eje" d="M34 130H278.19M40 32V228"/><text x="34" y="98" class="ot-fig__marca" text-anchor="end">1</text><text x="34" y="170" class="ot-fig__marca" text-anchor="end">−1</text><path class="ot-fig__asintota" d="M153.1 40V220"/><path class="ot-fig__asintota" d="M266.19 40V220"/><path class="ot-fig__curva ot-fig__curva--tinta" d="M40 130L41.88 128.12L43.77 126.24L45.65 124.37L47.54 122.52L49.42 120.68L51.31 118.88L53.19 117.1L55.08 115.36L56.96 113.66L58.85 112L60.73 110.39L62.62 108.84L64.5 107.34L66.39 105.91L68.27 104.54L70.16 103.25L72.04 102.02L73.93 100.88L75.81 99.81L77.7 98.82L79.58 97.92L81.47 97.11L83.35 96.39L85.24 95.76L87.12 95.23L89.01 94.79L90.89 94.44L92.78 94.2L94.66 94.05L96.55 94L98.43 94.05L100.32 94.2L102.2 94.44L104.09 94.79L105.97 95.23L107.86 95.76L109.74 96.39L111.63 97.11L113.51 97.92L115.4 98.82L117.28 99.81L119.17 100.88L121.05 102.02L122.94 103.25L124.82 104.54L126.71 105.91L128.59 107.34L130.48 108.84L132.36 110.39L134.25 112L136.13 113.66L138.02 115.36L139.9 117.1L141.79 118.88L143.67 120.68L145.56 122.52L147.44 124.37L149.33 126.24L151.21 128.12L153.1 130L154.98 131.88L156.87 133.76L158.75 135.63L160.64 137.48L162.52 139.32L164.41 141.12L166.29 142.9L168.18 144.64L170.06 146.34L171.95 148L173.83 149.61L175.72 151.16L177.6 152.66L179.49 154.09L181.37 155.46L183.26 156.75L185.14 157.98L187.03 159.12L188.91 160.19L190.8 161.18L192.68 162.08L194.57 162.89L196.45 163.61L198.34 164.24L200.22 164.77L202.11 165.21L203.99 165.56L205.88 165.8L207.76 165.95L209.65 166L211.53 165.95L213.42 165.8L215.3 165.56L217.19 165.21L219.07 164.77L220.96 164.24L222.84 163.61L224.73 162.89L226.61 162.08L228.5 161.18L230.38 160.19L232.27 159.12L234.15 157.98L236.04 156.75L237.92 155.46L239.81 154.09L241.69 152.66L243.58 151.16L245.46 149.61L247.35 148L249.23 146.34L251.12 144.64L253 142.9L254.88 141.12L256.77 139.32L258.65 137.48L260.54 135.63L262.42 133.76L264.31 131.88L266.19 130"/><path class="ot-fig__curva" d="M54.81 40L55.74 44.99L56.67 49.4L57.6 53.33L58.52 56.85L59.45 60.02L60.38 62.88L61.31 65.47L62.23 67.83L63.16 69.99L64.09 71.96L65.02 73.78L65.94 75.44L66.87 76.98L67.8 78.4L68.73 79.72L69.65 80.93L70.58 82.06L71.51 83.11L72.44 84.08L73.36 84.98L74.29 85.82L75.22 86.6L76.15 87.33L77.07 88L78 88.63L78.93 89.21L79.86 89.75L80.78 90.25L81.71 90.71L82.64 91.13L83.56 91.52L84.49 91.88L85.42 92.21L86.35 92.5L87.27 92.77L88.2 93.01L89.13 93.22L90.06 93.41L90.98 93.57L91.91 93.7L92.84 93.81L93.77 93.89L94.69 93.95L95.62 93.99L96.55 94L97.48 93.99L98.4 93.95L99.33 93.89L100.26 93.81L101.19 93.7L102.11 93.57L103.04 93.41L103.97 93.22L104.9 93.01L105.82 92.77L106.75 92.5L107.68 92.21L108.61 91.88L109.53 91.52L110.46 91.13L111.39 90.71L112.31 90.25L113.24 89.75L114.17 89.21L115.1 88.63L116.02 88L116.95 87.33L117.88 86.6L118.81 85.82L119.73 84.98L120.66 84.08L121.59 83.11L122.52 82.06L123.44 80.93L124.37 79.72L125.3 78.4L126.23 76.98L127.15 75.44L128.08 73.78L129.01 71.96L129.94 69.99L130.86 67.83L131.79 65.47L132.72 62.88L133.65 60.02L134.57 56.85L135.5 53.33L136.43 49.4L137.36 44.99L138.28 40"/><path class="ot-fig__curva" d="M167.91 220L168.84 215.01L169.77 210.6L170.69 206.67L171.62 203.15L172.55 199.98L173.48 197.12L174.4 194.53L175.33 192.17L176.26 190.01L177.19 188.04L178.11 186.22L179.04 184.56L179.97 183.02L180.9 181.6L181.82 180.28L182.75 179.07L183.68 177.94L184.61 176.89L185.53 175.92L186.46 175.02L187.39 174.18L188.32 173.4L189.24 172.67L190.17 172L191.1 171.37L192.02 170.79L192.95 170.25L193.88 169.75L194.81 169.29L195.73 168.87L196.66 168.48L197.59 168.12L198.52 167.79L199.44 167.5L200.37 167.23L201.3 166.99L202.23 166.78L203.15 166.59L204.08 166.43L205.01 166.3L205.94 166.19L206.86 166.11L207.79 166.05L208.72 166.01L209.65 166L210.57 166.01L211.5 166.05L212.43 166.11L213.36 166.19L214.28 166.3L215.21 166.43L216.14 166.59L217.07 166.78L217.99 166.99L218.92 167.23L219.85 167.5L220.78 167.79L221.7 168.12L222.63 168.48L223.56 168.87L224.48 169.29L225.41 169.75L226.34 170.25L227.27 170.79L228.19 171.37L229.12 172L230.05 172.67L230.98 173.4L231.9 174.18L232.83 175.02L233.76 175.92L234.69 176.89L235.61 177.94L236.54 179.07L237.47 180.28L238.4 181.6L239.32 183.02L240.25 184.56L241.18 186.22L242.11 188.04L243.03 190.01L243.96 192.17L244.89 194.53L245.82 197.12L246.74 199.98L247.67 203.15L248.6 206.67L249.53 210.6L250.45 215.01L251.38 220"/><circle class="ot-fig__punto ot-fig__punto--acento" cx="96.55" cy="94" r="2.8"/><circle class="ot-fig__punto ot-fig__punto--acento" cx="209.65" cy="166" r="2.8"/><path class="ot-fig__curva" d="M48 10h16"/><text x="70" y="14" class="ot-fig__nombre">y = csc x</text><path class="ot-fig__curva ot-fig__curva--tinta" d="M48 26h16"/><text x="70" y="30" class="ot-fig__nombre">y = sen x</text><g class="ot-fig__marca ot-fig__fr"><text x="96.55" y="235.4" text-anchor="middle">π</text><rect x="91.53" y="237.55" width="10.04" height="0.9"/><text x="96.55" y="249.12" text-anchor="middle">2</text></g><text x="96.55" y="262" class="ot-fig__grados" text-anchor="middle">90°</text><text x="153.1" y="244" class="ot-fig__marca" text-anchor="middle">π</text><text x="153.1" y="262" class="ot-fig__grados" text-anchor="middle">180°</text><g class="ot-fig__marca ot-fig__fr"><text x="209.65" y="235.4" text-anchor="middle">3π</text><rect x="201.11" y="237.55" width="17.08" height="0.9"/><text x="209.65" y="249.12" text-anchor="middle">2</text></g><text x="209.65" y="262" class="ot-fig__grados" text-anchor="middle">270°</text><text x="266.19" y="244" class="ot-fig__marca" text-anchor="middle">2π</text><text x="266.19" y="262" class="ot-fig__grados" text-anchor="middle">360°</text></svg></figure>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">La cosecante</span><p>La cosecante es
+          <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">sen&nbsp;x</span></span></span>: hace con el seno lo que la secante con el coseno. Toca al seno
+          en <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>,</span> donde vale 1, y en <span class="ot-junto"><span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>,</span> donde vale −1, y tiene asíntotas donde el seno vale 0, en 0, π
+          y 2π. También tiene periodo 2π y el mismo rango, y tampoco vale 0.</p></li>
+      </ol>
+    </div>
+    <div class="ot-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">sec&nbsp;120°</p>
+        <div class="tele-pizarron">
+          <div class="tele-pizarron__columna">
+            <p class="tele-pizarron__rotulo">En el II</p>
+            <p>referencia&nbsp;=&nbsp;180° −&nbsp;120°&nbsp;=&nbsp;60°</p>
+            <p>cos&nbsp;120°&nbsp;=&nbsp;−cos&nbsp;60°&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
+            <p>sec&nbsp;120°&nbsp;=&nbsp;−2</p>
+          </div>
+        </div>
+        <p class="tele-idea__apoyo">El recíproco de <span class="ot-junto">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> es −2.</p>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Los valores</span><p>Para un valor exacto, busca el coseno o el seno del
+          ángulo, con el signo de su cuadrante, y voltéalo. 120° está en el II, con referencia 60°, y ahí el coseno es
+          negativo: cos&nbsp;120°&nbsp;=&nbsp;−cos&nbsp;60°<span class="ot-junto">&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>.</span> Su recíproco es −2: sec&nbsp;120°&nbsp;=&nbsp;−2. La secante lleva el signo del
+          coseno, y la cosecante, el del seno.</p></li>
+        <li><span class="worked-steps__label">Sin raíz abajo</span><p>Como sen&nbsp;45°<span class="ot-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>,</span> la cosecante es su
+          recíproco: csc&nbsp;45°<span class="ot-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>.</span> Sin raíz abajo,
+          <span class="ot-formula"><span><span class="fr"><span class="fr__n">2</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>&nbsp;·&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz">2<span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>&nbsp;=&nbsp;<span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span>.</span></span></p></li>
+      </ol>
+    </div>
+    <div class="ot-pantalla" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Con un número adentro, el periodo se divide entre él:</p>
+        <div class="tele-formulas ot-formulas-tres">
+          <p><span>y&nbsp;=&nbsp;tan(Bx)</span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">π</span><span class="fr__d">B</span></span></span></p>
+          <p><span>y&nbsp;=&nbsp;sec(Bx)</span><span class="tele-formulas__flecha">→</span><span><span class="fr"><span class="fr__n">2π</span><span class="fr__d">B</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La cotangente y la cosecante, igual.</p>
+      </div>
+      <ol class="worked-steps" data-solo-lectura>
+        <li><span class="worked-steps__label">Con un número adentro</span><p>En
+          <span class="expresion">y&nbsp;=&nbsp;tan(2x)</span>, el ángulo es 2x: la gráfica hace lo mismo que la de y&nbsp;=&nbsp;tan&nbsp;x,
+          pero el doble de rápido. Su periodo es <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>,</span> la mitad de π. Su primera asíntota está donde lo de adentro
+          vale <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>:</span> <span class="expresion">2x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>, o sea, <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>,
+          y las siguientes, cada <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p></li>
+        <li><span class="worked-steps__label">En general</span><p>Las gráficas de
+          <span class="expresion">y&nbsp;=&nbsp;tan(Bx)</span> y <span class="expresion">y&nbsp;=&nbsp;cot(Bx)</span> tienen periodo
+          <span class="expresion"><span class="fr"><span class="fr__n">π</span><span class="fr__d">B</span></span></span>, y las de <span class="expresion">y&nbsp;=&nbsp;sec(Bx)</span> y
+          <span class="expresion">y&nbsp;=&nbsp;csc(Bx)</span>, <span class="expresion"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">B</span></span></span>, como el seno y el
+          coseno en <a href="./funciones-trigonometricas.html#reglasAmplitud">Funciones trigonométricas</a>. Aquí B es
+          positivo.</p></li>
+      </ol>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En y&nbsp;=&nbsp;tan(2x), la primera asíntota:</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>2x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span></p>
+          <p><span>x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">Su periodo es <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>:</span> hay una asíntota cada <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasDesfase" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasDesfase">
+        <span class="lesson-section__kicker">Reglas</span> El desfase
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El desfase: la onda empieza donde lo de adentro vale 0.</p>
+      <div class="tele-formulas ot-formulas-una">
+        <p><span>Bx +&nbsp;C&nbsp;=&nbsp;0</span></p>
+        <p><span>x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">C</span><span class="fr__d">B</span></span></span></p>
+      </div>
+      <p class="tele-idea__apoyo">Positivo, a la derecha; negativo, a la izquierda.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>En <span class="expresion">y&nbsp;=&nbsp;A&nbsp;sen(Bx +&nbsp;C)</span> y en
+      <span class="expresion">y&nbsp;=&nbsp;A&nbsp;cos(Bx +&nbsp;C)</span>, con B positivo, el número C recorre la onda a la derecha o a la
+      izquierda. Ese recorrido es el <strong>desfase</strong>.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Dónde empieza</span><p>La onda de y&nbsp;=&nbsp;sen&nbsp;x empieza en x&nbsp;=&nbsp;0, donde lo de
+        adentro vale 0. Con un número sumado adentro, también empieza donde lo de adentro vale 0:
+        <span class="expresion">Bx +&nbsp;C&nbsp;=&nbsp;0</span>, o sea, <span class="expresion">x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">C</span><span class="fr__d">B</span></span></span>. Ése es el
+        desfase.</p></li>
+      <li><span class="worked-steps__label">La dirección</span><p>Si el desfase sale positivo, la onda se recorre a la
+        derecha; si sale negativo, a la izquierda. En <span class="expresion">y&nbsp;=&nbsp;sen(x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>)</span>,
+        <span class="expresion">x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;0</span> da <span class="expresion">x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span></span>: la onda
+        se recorre <span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span> a la izquierda.</p></li>
+      <li><span class="worked-steps__label">Entre B</span><p>Si hay un número adentro, se divide entre él. En
+        <span class="expresion">y&nbsp;=&nbsp;cos(2x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>)</span>, <span class="expresion">2x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;0</span> da
+        <span class="expresion">2x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>, o sea, <span class="expresion">x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>: la onda
+        se recorre <span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span> a la izquierda, no <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p></li>
+      <li><span class="worked-steps__label">Lo que no cambia</span><p>El desfase sólo recorre la onda: la amplitud
+        sigue siendo |A| y el periodo, <span class="expresion"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">B</span></span></span>, como en
+        <a href="./funciones-trigonometricas.html#reglasAmplitud">Funciones trigonométricas</a>. Con el coseno,
+        igual.</p></li>
+      <li><span class="worked-steps__label">El coseno</span><p>En <a href="./funciones-trigonometricas.html#comparaFtr">Funciones
+        trigonométricas</a> viste que el coseno es el seno recorrido un cuarto de vuelta. Ahora tiene nombre:
+        <span class="expresion">cos&nbsp;x&nbsp;=&nbsp;sen(x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>)</span>, un desfase de <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> a la izquierda.</p></li>
+      <li><span class="worked-steps__label">Un número afuera</span><p>Si se suma un número afuera,
+        <span class="expresion">y&nbsp;=&nbsp;A&nbsp;sen(Bx +&nbsp;C) +&nbsp;D</span>, la onda se mueve D unidades hacia arriba, o hacia abajo
+        si D es negativo: su centro queda en y&nbsp;=&nbsp;D, y su rango va de D −&nbsp;|A| a D +&nbsp;|A|.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En y&nbsp;=&nbsp;sen(x +&nbsp;<span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>)</span>:</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>&nbsp;=&nbsp;0</span></p>
+          <p><span>x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo"><span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span> a la izquierda. La amplitud y el periodo no cambian.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En y&nbsp;=&nbsp;cos(2x +&nbsp;<span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>)</span>, se divide entre 2:</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>2x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;0</span></p>
+          <p><span>2x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span></p>
+          <p><span>x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo"><span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span> a la izquierda, no <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">El coseno es el seno recorrido <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> a la izquierda:</p>
+        <div class="tele-formulas ot-formulas-una">
+          <p><span>cos&nbsp;x&nbsp;=&nbsp;sen(x +&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>)</span></p>
+        </div>
+        <p class="tele-idea__apoyo">x +&nbsp;<span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>&nbsp;=&nbsp;0</span> da x<span class="ot-junto">&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Un número sumado afuera sube o baja la onda:</p>
+        <div class="tele-formulas ot-formulas-rotulo">
+          <p><span class="tele-formulas__rotulo">Centro</span><span>y&nbsp;=&nbsp;D</span></p>
+          <p><span class="tele-formulas__rotulo">Rango</span><span>de D −&nbsp;|A| a D +&nbsp;|A|</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="comparaOt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaOt">
+        <span class="lesson-section__kicker">Compara</span> Las cuatro funciones
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Las cuatro, lado a lado: de qué salen, dónde tienen sus asíntotas, su
+      periodo, su rango y dónde valen 0.</p>
+    <div class="reference-table-wrap" role="region" aria-label="La tangente, la cotangente, la secante y la cosecante, lado a lado" tabindex="0">
+      <table class="reference-table ot-tabla">
+        <caption class="visually-hidden">La tangente, la cotangente, la secante y la cosecante: de qué salen, dónde
+          tienen sus asíntotas, su periodo, su rango y dónde valen 0</caption>
+        <thead>
+          <tr><th scope="col" class="ot-tabla__rotulos"></th><th scope="col">tan&nbsp;x</th><th scope="col">cot&nbsp;x</th><th scope="col">sec&nbsp;x</th><th scope="col">csc&nbsp;x</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Sale de</th><td><span class="fr"><span class="fr__n">sen&nbsp;x</span><span class="fr__d">cos&nbsp;x</span></span></td><td><span class="fr"><span class="fr__n">cos&nbsp;x</span><span class="fr__d">sen&nbsp;x</span></span></td><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">cos&nbsp;x</span></span></td><td><span class="fr"><span class="fr__n">1</span><span class="fr__d">sen&nbsp;x</span></span></td></tr>
+          <tr><th scope="row">Asíntotas en</th><td><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>, …</td><td>0, π, 2π, …</td><td><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>, …</td><td>0, π, 2π, …</td></tr>
+          <tr><th scope="row">Periodo</th><td>π</td><td>π</td><td>2π</td><td>2π</td></tr>
+          <tr><th scope="row">Rango</th><td>todos los reales</td><td>todos los reales</td><td>y&nbsp;≤&nbsp;−1 o y&nbsp;≥&nbsp;1</td><td>y&nbsp;≤&nbsp;−1 o y&nbsp;≥&nbsp;1</td></tr>
+          <tr><th scope="row">Vale 0 en</th><td>0, π, 2π, …</td><td><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span>, …</td><td>nunca</td><td>nunca</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="editorial-note" data-solo-lectura>Los puntos suspensivos dicen que la lista sigue, cada π, hacia los dos
+      lados. Con un número adentro, como en <span class="expresion">y&nbsp;=&nbsp;tan(Bx)</span>, el periodo se divide entre
+      B.</p>
+  </section>
+
+  <section aria-labelledby="cuidadoOt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoOt">
+        <span class="lesson-section__kicker">Cuidado</span> Las trampas
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La tangente y la cotangente se repiten cada π:</p>
+      <div class="tele-contraste">
+        <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">periodo 2π</span></p>
+        <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">periodo π</span></p>
+      </div>
+      <p class="tele-idea__apoyo">La secante y la cosecante, cada 2π.</p>
+    </div>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Periodo π</span><p>La tangente y la cotangente se repiten cada π, no cada
+        2π: tan&nbsp;225°&nbsp;=&nbsp;tan&nbsp;45°. La secante y la cosecante, cada 2π: sec&nbsp;180°&nbsp;=&nbsp;−1, pero sec&nbsp;0°&nbsp;=&nbsp;1.</p></li>
+      <li><span class="worked-steps__label">Su pareja</span><p>La secante es uno entre el <strong>coseno</strong>, y
+        la cosecante, uno entre el <strong>seno</strong>: no al revés, aunque el «co» de cosecante haga pensar en el
+        coseno.</p></li>
+      <li><span class="worked-steps__label">Seno entre coseno</span><p>La tangente es
+        <span class="expresion"><span class="fr"><span class="fr__n">sen&nbsp;x</span><span class="fr__d">cos&nbsp;x</span></span></span>, no <span class="expresion"><span class="fr"><span class="fr__n">cos&nbsp;x</span><span class="fr__d">sen&nbsp;x</span></span></span>: ésa
+        es la cotangente. Por eso la tangente no existe donde el coseno vale 0, y la cotangente, donde el seno vale
+        0.</p></li>
+      <li><span class="worked-steps__label">No existe</span><p>Donde hay asíntota, la función no existe. tan&nbsp;90° no
+        vale 0: el 0 está abajo, en el coseno, y entre 0 no se divide. Tampoco vale «infinito»: cerca de 90°, la
+        gráfica sube sin fin, pero no llega a ningún número.</p></li>
+      <li><span class="worked-steps__label">No es cos de 1 entre x</span><p>sec&nbsp;x es
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">cos&nbsp;x</span></span></span>: uno entre el coseno de x. No es
+        <span class="expresion">cos(<span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span>)</span>, el coseno de uno entre x, ni el arco coseno, la función que
+        deshace al coseno.</p></li>
+      <li><span class="worked-steps__label">El signo se voltea</span><p>En el desfase, el signo se voltea.
+        <span class="expresion">y&nbsp;=&nbsp;sen(x −&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span>)</span> empieza donde
+        <span class="expresion">x −&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span>&nbsp;=&nbsp;0</span>, en <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span></span>: va a la
+        <strong>derecha</strong>, aunque lleve un «−». Con un «+», va a la izquierda.</p></li>
+      <li><span class="worked-steps__label">Entre B</span><p>En <span class="expresion">y&nbsp;=&nbsp;sen(2x −&nbsp;π)</span>, el
+        desfase no es π: <span class="expresion">2x −&nbsp;π&nbsp;=&nbsp;0</span> da 2x&nbsp;=&nbsp;π, o sea,
+        <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>. Se divide entre B.</p></li>
+      <li><span class="worked-steps__label">El cuadrante</span><p>Cada valor lleva el signo de su cuadrante. 210° está
+        en el III, donde el seno es negativo: csc&nbsp;210°&nbsp;=&nbsp;−csc&nbsp;30°&nbsp;=&nbsp;−2, no 2.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La secante es 1 entre el coseno:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">1</span><span class="fr__d">sen&nbsp;x</span></span> o cos <span class="fr"><span class="fr__n">1</span><span class="fr__d">x</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">1</span><span class="fr__d">cos&nbsp;x</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">La cosecante es 1 entre el seno.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">La tangente es seno entre coseno:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">tan&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">cos&nbsp;x</span><span class="fr__d">sen&nbsp;x</span></span></span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">tan&nbsp;x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">sen&nbsp;x</span><span class="fr__d">cos&nbsp;x</span></span></span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Donde hay asíntota, no existe:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">tan&nbsp;90°&nbsp;=&nbsp;0</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">tan&nbsp;90° no existe</span></p>
+        </div>
+        <p class="tele-idea__apoyo">No es 0 ni infinito.</p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En y&nbsp;=&nbsp;sen(x −&nbsp;<span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span>)</span>, la onda empieza en x<span class="ot-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span>:</span></p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> a la izquierda</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien"><span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> a la derecha</span></p>
+        </div>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">En y&nbsp;=&nbsp;sen(2x −&nbsp;π), se divide entre 2:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">desfase π</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">desfase <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span></p>
+        </div>
+        <p class="tele-idea__apoyo">2x −&nbsp;π&nbsp;=&nbsp;0 da x<span class="ot-junto">&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>.</span></p>
+      </div>
+    </div>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Cada signo, el de su cuadrante. csc&nbsp;210°, en el III:</p>
+        <div class="tele-contraste">
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">csc&nbsp;210°&nbsp;=&nbsp;2</span></p>
+          <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">csc&nbsp;210°&nbsp;=&nbsp;−2</span></p>
+        </div>
+        <p class="tele-idea__apoyo">En el III, el seno es negativo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ejemplosOt" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosOt">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: la gráfica de una secante y una onda con desfase.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">Para <span class="expresion">y&nbsp;=&nbsp;sec(3x)</span>, encuentra su periodo y, entre 0
+          y π, sus asíntotas y dónde vale 1 y −1. ¿Cuánto vale en <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Periodo <span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span>; asíntotas: <span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>, <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>, <span class="fr"><span class="fr__n">5π</span><span class="fr__d">6</span></span></p>
+          <p>y&nbsp;=&nbsp;1 en 0 y <span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span></p>
+          <p>y&nbsp;=&nbsp;−1 en <span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> y π</p>
+          <p>En <span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span>: −<span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">El periodo</span><p>La secante tiene periodo 2π; con 3 adentro, se
+            divide entre 3: <span class="expresion"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span></span>.</p></li>
+          <li><span class="worked-steps__label">Las asíntotas</span><p>Están donde
+            <span class="expresion">cos(3x)&nbsp;=&nbsp;0</span>: donde lo de adentro vale <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>,</span> <span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span> o
+            <span class="ot-junto"><span class="fr"><span class="fr__n">5π</span><span class="fr__d">2</span></span>.</span> Con <span class="expresion">3x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>, <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span></span>;
+            con <span class="expresion">3x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3π</span><span class="fr__d">2</span></span></span>, <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span></span>, y con
+            <span class="expresion">3x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5π</span><span class="fr__d">2</span></span></span>, <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">5π</span><span class="fr__d">6</span></span></span>. La
+            siguiente, <span class="ot-junto"><span class="fr"><span class="fr__n">7π</span><span class="fr__d">6</span></span>,</span> ya pasa de π.</p></li>
+          <li><span class="worked-steps__label">Dónde vale 1 y −1</span><p>Vale 1 donde el coseno vale 1: 3x&nbsp;=&nbsp;0 o
+            3x&nbsp;=&nbsp;2π, o sea, x&nbsp;=&nbsp;0 o <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span></span>. Vale −1 donde el coseno vale −1:
+            3x&nbsp;=&nbsp;π o 3x&nbsp;=&nbsp;3π, o sea, <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span></span> o x&nbsp;=&nbsp;π.</p></li>
+          <li><span class="worked-steps__label">El valor</span><p>En <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>,
+            lo de adentro vale <span class="expresion">3&nbsp;·&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span>&nbsp;=&nbsp;<span class="fr"><span class="fr__n">3π</span><span class="fr__d">4</span></span></span>, o sea, 135°, en el II, con
+            referencia 45°. Ahí el coseno es negativo: cos&nbsp;135°<span class="ot-junto">&nbsp;=&nbsp;−<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>,</span> y su recíproco es
+            <span class="ot-junto">−<span class="fr"><span class="fr__n">2</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>.</span> Sin raíz abajo,
+            <span class="ot-formula"><span>−<span class="fr"><span class="fr__n">2</span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>&nbsp;·&nbsp;<span class="fr"><span class="fr__n"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d"><span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span></span>&nbsp;=&nbsp;−<span class="fr"><span class="fr__n"><span class="ot-raiz">2<span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span></span><span class="fr__d">2</span></span>&nbsp;=&nbsp;−<span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span>.</span></span>
+            Cae entre las asíntotas <span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span> y <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span>,</span> en una rama que abre hacia abajo.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Periodo <span class="ot-junto"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span>;</span> asíntotas en
+            <span class="ot-junto"><span class="fr"><span class="fr__n">π</span><span class="fr__d">6</span></span>,</span> <span class="fr"><span class="fr__n">π</span><span class="fr__d">2</span></span> y <span class="ot-junto"><span class="fr"><span class="fr__n">5π</span><span class="fr__d">6</span></span>;</span> vale 1 en 0 y <span class="ot-junto"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span>,</span> y −1 en <span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> y π. En
+            <span class="expresion">x&nbsp;=&nbsp;<span class="fr"><span class="fr__n">π</span><span class="fr__d">4</span></span></span>, vale <span class="ot-junto">−<span class="ot-raiz"><span class="ot-raiz__signo">√</span><span class="ot-raiz__dentro">2</span></span>.</span></strong></p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">De <span class="expresion">y&nbsp;=&nbsp;2&nbsp;cos(3x +&nbsp;π) −&nbsp;1</span>, encuentra la amplitud,
+          el periodo, el desfase con su dirección y el rango.</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>Amplitud 2; periodo <span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span></p>
+          <p>Desfase: <span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> a la izquierda</p>
+          <p>Rango <span class="ot-pt">[−3,&nbsp;1]</span></p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Los números</span><p>A&nbsp;=&nbsp;2, B&nbsp;=&nbsp;3, C&nbsp;=&nbsp;π y D&nbsp;=&nbsp;−1.</p></li>
+          <li><span class="worked-steps__label">Amplitud y periodo</span><p>La amplitud es |A|&nbsp;=&nbsp;2 y el periodo,
+            <span class="expresion"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span></span>: el desfase no los cambia.</p></li>
+          <li><span class="worked-steps__label">El desfase</span><p>Lo de adentro vale 0:
+            <span class="expresion">3x +&nbsp;π&nbsp;=&nbsp;0</span>, o sea, 3x&nbsp;=&nbsp;−π y <span class="expresion">x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span></span>.
+            Sale negativo: la onda se recorre <span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> a la izquierda.</p></li>
+          <li><span class="worked-steps__label">El rango</span><p>El centro queda en y&nbsp;=&nbsp;−1, y la onda sube y baja 2:
+            el rango va de <span class="expresion">−1 −&nbsp;2&nbsp;=&nbsp;−3</span> a <span class="expresion">−1 +&nbsp;2&nbsp;=&nbsp;1</span>, o sea, <span class="ot-pt">[−3,&nbsp;1]</span>.</p></li>
+          <li><span class="worked-steps__label">Comprueba</span><p>En <span class="expresion">x&nbsp;=&nbsp;−<span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span></span>,
+            lo de adentro vale 0 y cos&nbsp;0&nbsp;=&nbsp;1: <span class="expresion">y&nbsp;=&nbsp;2&nbsp;·&nbsp;1 −&nbsp;1&nbsp;=&nbsp;1</span>, lo más alto. Ahí empieza la onda.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>Amplitud 2, periodo <span class="ot-junto"><span class="fr"><span class="fr__n">2π</span><span class="fr__d">3</span></span>,</span> desfase de
+            <span class="fr"><span class="fr__n">π</span><span class="fr__d">3</span></span> a la izquierda y rango <span class="ot-pt">[−3,&nbsp;1]</span>.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["ot-valores", "ot-graficas", "ot-desfase", "ot-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Escanea el código con tu celular: se abre el PDF con los ejercicios de tarea.</p>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>otras-<wbr>trigonometricas.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h3m2 0h1m2 0h2m3 0h2m1 0h2m1 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h1m2 0h4m4 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m4 0h5m6 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h5m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h3m1 0h4m1 0h1m7 0h1m1 0h1m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h2m2 0h4m1 0h2m1 0h2m2 0h1M4 12.5h1m1 0h5m2 0h1m2 0h3m1 0h1m2 0h1m2 0h2m1 0h2m1 0h1m1 0h5M5 13.5h1m1 0h1m1 0h1m4 0h2m3 0h1m1 0h4m2 0h1m4 0h1m2 0h1m2 0h2M4 14.5h1m5 0h1m1 0h1m3 0h1m1 0h4m4 0h1m2 0h7m2 0h3M4 15.5h2m1 0h2m2 0h1m3 0h2m2 0h1m4 0h3m3 0h4m1 0h2m3 0h1M4 16.5h1m1 0h1m3 0h5m3 0h4m4 0h1m1 0h3m1 0h3m1 0h1m1 0h3M5 17.5h2m4 0h1m1 0h2m2 0h2m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1M6 18.5h1m1 0h4m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h3m2 0h1M4 19.5h1m1 0h1m4 0h1m1 0h1m2 0h1m3 0h1m4 0h3m2 0h1m1 0h2m1 0h2M4 20.5h1m1 0h6m1 0h2m3 0h1m3 0h1m3 0h6m1 0h2m1 0h1m1 0h3M4 21.5h3m1 0h2m3 0h2m1 0h1m2 0h2m2 0h3m1 0h1m1 0h1m3 0h1m5 0h1M4 22.5h1m2 0h1m1 0h2m1 0h1m2 0h1m9 0h2m4 0h2m2 0h1m1 0h1m1 0h2M8 23.5h1m3 0h1m1 0h2m2 0h1m1 0h1m4 0h1m4 0h1m2 0h2m5 0h1M4 24.5h1m2 0h1m2 0h5m2 0h2m2 0h1m4 0h9m1 0h3M5 25.5h1m2 0h1m3 0h1m1 0h1m6 0h1m1 0h3m1 0h2m1 0h1m1 0h1m4 0h1M7 26.5h2m1 0h4m1 0h1m1 0h3m1 0h1m2 0h1m3 0h4m1 0h5m1 0h2M7 27.5h2m2 0h5m3 0h4m2 0h4m1 0h3m1 0h3m3 0h1M4 28.5h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h7m1 0h1m1 0h3M4 29.5h1m2 0h1m4 0h2m3 0h1m1 0h1m2 0h4m1 0h1m4 0h2m1 0h1m1 0h1M4 30.5h1m2 0h1m2 0h2m1 0h2m2 0h4m4 0h2m3 0h4m1 0h1m3 0h2M4 31.5h1m2 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h6m3 0h1m2 0h2m4 0h1M4 32.5h1m1 0h1m1 0h1m1 0h2m4 0h1m1 0h4m1 0h1m2 0h11m1 0h2M12 33.5h4m2 0h1m1 0h1m2 0h5m1 0h1m1 0h2m3 0h2M4 34.5h7m2 0h1m1 0h1m3 0h2m1 0h1m1 0h2m3 0h2m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h2m2 0h1m1 0h3m2 0h1m1 0h2m3 0h1m1 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h2m2 0h1m3 0h1m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m2 0h1m1 0h3m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m3 0h1m1 0h1m3 0h1m8 0h4M4 39.5h1m5 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h1m2 0h3m2 0h2m4 0h2m1 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaOt">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaOt">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <p class="section-intro">Elige qué practicar y el nivel. Cada tanda trae 10 ejercicios nuevos; las opciones
+      falsas son errores de verdad: si eliges una, te dice cuál fue y te enseña los pasos.</p>
+    <div data-sin-fin data-tanda="10" data-clave="matematicas:otras-trigonometricas" data-modos='[
+      {"id":"valores","nombre":"Los valores","generadores":["ot-valores"]},
+      {"id":"graficas","nombre":"Las gráficas","generadores":["ot-graficas"]},
+      {"id":"desfase","nombre":"El desfase","generadores":["ot-desfase"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["ot-ideas","ot-valores","ot-graficas","ot-desfase"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../output/pdf/tarea-otras-trigonometricas.pdf?v=20261224" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Matemáticas</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="./index.html">Índice de Matemáticas</a>
+    <a href="../matematicas/radicales-letras.html">También esta semana: los radicales con letras →</a>
+  </nav>
+</footer>
+</body>
+</html>

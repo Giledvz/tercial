@@ -1,0 +1,264 @@
+/* Los radicales con letras: las dos escenas (los pares que salen de la raíz y el conjugado que la borra), la raíz con
+   su techo, las fórmulas que no se parten, la tabla de Compara y su letra en la tele. El molde de la lección vive en
+   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Las clases llevan el prefijo rl-.
+   El color del nivel marca sólo lo que importa en cada paso: el par que sale, el producto que se está haciendo, los
+   dos que se cancelan y el conjugado. Las demás fichas, los signos de la raíz y los letreros van en los neutros: lo
+   que es cada cosa se dice con texto. Los textos de las escenas van con la letra del texto (IBM Plex Sans), que trae
+   cifras claras y el signo menos; la escena acomoda las piezas con los anchos de esa letra y les da su tamaño (por
+   eso aquí no lo lleva ninguna clase de texto de la escena). Ni Plex ni Fraunces traen √: la escena lo dibuja. */
+
+/* ---------- Las escenas ---------- */
+.rl-escena text {
+  font-family: var(--font-family-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-escena-figura .rl-escena { max-width: 100%; }
+
+/* Una ficha: un factor del radicando. Las letras, como en el texto: derechas. */
+.rl-ficha {
+  fill: var(--color-bg-raised);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.2;
+}
+
+.rl-ficha--acento {
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+}
+
+.rl-ficha__valor { fill: var(--color-text-primary); }
+.rl-ficha__valor--acento { fill: var(--color-accent); }
+
+/* El signo de la raíz y su techo: un solo trazo, del color del texto. */
+.rl-signo {
+  fill: none;
+  stroke: var(--color-text-primary);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rl-signo--acento { stroke: var(--color-accent); }
+
+/* La llave abajo de cada par, el arco que une los dos factores de un producto y la llave de los que se cancelan. */
+.rl-llave {
+  fill: none;
+  stroke: var(--color-text-meta);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rl-arco {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rl-llave--acento { stroke: var(--color-accent); }
+
+.rl-raya {
+  fill: none;
+  stroke: var(--color-text-primary);
+}
+
+.rl-raya--acento { stroke: var(--color-accent); }
+
+.rl-letrero { fill: var(--color-text-primary); }
+.rl-letrero--acento { fill: var(--color-accent); }
+.rl-letrero--meta { fill: var(--color-text-secondary); }
+
+/* ---------- La raíz con su techo: abarca todo lo de adentro, como en El álgebra de funciones ---------- */
+.rl-raiz { white-space: nowrap; }
+/* El signo y el techo son cajas en línea, y antes de una caja el navegador puede partir el renglón aunque la separe
+   un espacio duro. Con una unión de palabras (U+2060) al principio de la raíz, ese corte queda adentro de la pieza
+   que no se parte. El coeficiente va adentro de la pieza: una raíz nunca se separa de él. */
+.rl-raiz::before { content: '\2060'; }
+
+.rl-raiz__dentro {
+  display: inline-block;
+  padding: .1em .08em 0 .06em;
+  border-top: .055em solid currentColor;
+  line-height: 1;
+}
+
+/* Con un exponente adentro, el techo queda más arriba que la punta del signo: el signo se estira hacia arriba, desde
+   su base, hasta tocarlo. */
+.rl-raiz__signo { display: inline-block; }
+.rl-raiz--alta > .rl-raiz__signo {
+  transform: scaleY(1.17);
+  transform-origin: 50% 100%;
+}
+
+/* La raíz cúbica. IBM Plex no trae √ ni ∛, y el ∛ de la letra de respaldo es más bajito que su √: su punta se
+   quedaba un tercio de letra abajo del techo. El ∛ se queda en el texto (para leer y copiar), pero sin tinta, y encima
+   se dibuja el mismo √ de las cuadradas, pegado al techo, con su índice 3 arriba del gancho. */
+.rl-raiz--cubica > .rl-raiz__signo {
+  position: relative;
+  margin-left: .08em;
+  -webkit-text-fill-color: transparent;
+}
+
+.rl-raiz--cubica > .rl-raiz__signo::after,
+.rl-raiz--cubica > .rl-raiz__signo::before {
+  position: absolute;
+  -webkit-text-fill-color: currentColor;
+}
+
+.rl-raiz--cubica > .rl-raiz__signo::after {
+  content: '√';
+  right: 0;
+  bottom: 0;
+}
+
+.rl-raiz--cubica > .rl-raiz__signo::before {
+  content: '3';
+  left: .3em;
+  top: .6em;
+  font-size: .45em;
+  line-height: 1;
+}
+
+/* En la práctica, el enunciado va en Fraunces y a 40 px, y su exponente sube más el techo de una raíz alta: con el
+   estirón general, el √ quedaba unos 2 px abajo del techo a 1280. Ahí se estira un poco más. */
+.sin-fin__enunciado .rl-raiz--alta > .rl-raiz__signo { transform: scaleY(1.22); }
+
+/* ---------- Lo que no se parte ---------- */
+/* La raya de la fracción mide lo que el más largo de sus dos renglones, no sólo el numerador: con un número arriba y
+   una suma abajo, quedaría una rayita. Vale también para la práctica y el reto de esta página. */
+.fr { align-items: stretch; text-align: center; }
+
+/* Una fracción o una raíz no se separa del «=» de antes ni del signo que la sigue (Chrome parte el renglón justo antes
+   de una caja en línea), y un paréntesis con una suma adentro no se parte. */
+.rl-junto,
+.rl-par { white-space: nowrap; }
+
+/* Una cuenta con fracciones o raíces que no cabe en el renglón va en el suyo y no se parte nunca. Si son dos, la
+   segunda baja cuando no caben juntas; si una sola no cabe (a 390 px), se desplaza ella, sin mover la página. */
+.rl-formula {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  max-width: 100%;
+  margin-block: var(--space-3);
+  overflow-x: auto;
+}
+
+.rl-formula > span { white-space: nowrap; }
+
+.rl-bloque { margin-top: var(--space-7); }
+
+/* ---------- La práctica en el celular ---------- */
+/* Una raíz con su cuenta no se parte, y su «=» no empieza ni acaba un renglón: a 360 px, la más larga de los pasos y
+   de las explicaciones («2m√176m⁵n⁵ = 2m√16m⁴n⁴ · 11mn.», 272 px) no cabía en su columna (265 y 268 px). Debajo de
+   390 px, como en La división de un segmento, la letra de los pasos y de las explicaciones baja un poco
+   (rl-anchos.mjs lo mide). */
+@media (max-width: 24.25rem) {
+  .sin-fin__veredicto p,
+  .sin-fin__pasos ol { font-size: .9em; }
+}
+
+/* ---------- La tabla de Compara ---------- */
+/* Tres columnas: el rótulo y las dos maneras, parejas (como la de La división de un segmento). Los rótulos de las
+   filas van sin mayúsculas ni separación de rótulo. Cada cuenta, sin partirse a media fracción; si una celda no cabe,
+   se parte antes de un «=». En el celular, cada columna toma el ancho de lo que lleva y, si no cabe, la tabla se
+   desplaza de lado dentro de su recuadro. */
+.reference-table.rl-tabla { min-width: 0; table-layout: fixed; }
+.rl-tabla .rl-tabla__rotulos { width: 22%; }
+
+@media (max-width: 40rem) {
+  .reference-table.rl-tabla { table-layout: auto; }
+}
+
+@media (max-width: 30rem) {
+  .rl-tabla th,
+  .rl-tabla td { padding-inline: var(--space-2) var(--space-1); }
+  .rl-tabla tbody th { padding-inline: var(--space-1) var(--space-2); }
+}
+
+.rl-tabla th {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.rl-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  vertical-align: middle;
+}
+
+.rl-tabla td { color: var(--color-text-primary); vertical-align: middle; }
+.rl-tabla td > span { white-space: nowrap; }
+.rl-tabla .fr { margin-block: .15em; }
+
+/* ---------- En la tele ---------- */
+/* Las cuentas, los planteos y los textos de las escenas, con la letra de las cuentas (cifras claras y el signo
+   menos), como las piezas de la tele en leccion.css. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo,
+html[data-proyeccion] .es-proyectada .reto__enunciado,
+html[data-proyeccion] .es-proyectada .reto__valor,
+html[data-proyeccion] .es-proyectada .section-intro,
+html[data-proyeccion] .es-proyectada .tele-respuesta,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo,
+html[data-proyeccion] .es-proyectada .leccion-texto,
+html[data-proyeccion] .es-proyectada .rl-tabla,
+html[data-proyeccion] .es-proyectada .rl-escena text { font-family: var(--tele-cuenta); }
+
+/* Observa: la escena ocupa todo el ancho que le deja el tope de alto de leccion.css, a escala. La escena vuelve a
+   empezar cada vez que llega su pantalla, y el botón de repetir se proyecta, como en las demás lecciones. */
+html[data-proyeccion] .es-proyectada .rl-escena {
+  width: 100%;
+  height: auto;
+}
+
+html[data-proyeccion] .es-proyectada.rl-observa .leccion-texto p,
+html[data-proyeccion] .es-proyectada.rl-bloque .leccion-texto p { font-size: calc(var(--u) * 2); }
+
+/* Una fórmula por renglón o con su rótulo, no las cuatro columnas fijas de leccion.css. */
+html[data-proyeccion] .es-proyectada .tele-formulas.rl-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .tele-formulas.rl-formulas-tres { grid-template-columns: repeat(3, auto); font-size: calc(var(--u) * 3.2); }
+html[data-proyeccion] .es-proyectada .tele-formulas.rl-formulas-rotulo { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas + .tele-idea__apoyo { margin-top: calc(var(--u) * 2); }
+
+/* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
+html[data-proyeccion] .es-proyectada .tele-idea__frase,
+html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* La tabla de Compara: que se lea de lejos, como la de Torca y la ley de Hooke. En la tele, cada columna toma el ancho
+   de lo que lleva y la envoltura no recorta: si con la letra grande la tabla no cabe a lo ancho, una cuenta baja en su
+   «=», y nada se desborda escondido dentro del recuadro, donde el zoom de leccion.js no lo ve. */
+html[data-proyeccion] .es-proyectada .reference-table-wrap:has(> .rl-tabla) { overflow: visible; }
+html[data-proyeccion] .es-proyectada .reference-table.rl-tabla { width: auto; table-layout: auto; }
+html[data-proyeccion] .es-proyectada .rl-tabla thead th { font-size: calc(var(--u) * 2); white-space: normal; }
+html[data-proyeccion] .es-proyectada .rl-tabla th,
+html[data-proyeccion] .es-proyectada .rl-tabla td { padding-block: calc(var(--u) * .6); }
+html[data-proyeccion] .es-proyectada .rl-tabla .fr { margin-block: 0; }
+html[data-proyeccion] .es-proyectada .rl-tabla tbody th { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .rl-tabla td {
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.2;
+  white-space: normal;
+}
+
+/* El planteo de los ejemplos, que se lea de lejos. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.2); }
+
+/* En el reto, una fracción apilada mide casi dos renglones: en el enunciado y en las opciones va un poco más chica que
+   un número solo, para que la pregunta, las cuatro opciones y el porqué quepan. */
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+
+/* En el porqué del reto, las fracciones van en línea (a/b): apiladas, rompen el renglón. Lo que en línea necesita
+   paréntesis (una suma arriba o abajo) lo marca el generador con rl-p. */
+html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.rl-p::before { content: '('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__n.rl-p::after { content: ')'; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.rl-p::before { content: '/('; }
+html[data-proyeccion] .es-proyectada .reto__porque .fr__d.rl-p::after { content: ')'; }
