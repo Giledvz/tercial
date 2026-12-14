@@ -1018,7 +1018,8 @@ function constructor(svg) {
 /* ---------------- 8 · Regla de las diagonales ----------------
    Llena los subniveles en orden de energía creciente, siguiendo las flechas
    diagonales. Al terminar, resalta el nivel más alto (periodo) y los
-   electrones de valencia. */
+   electrones de valencia. Lleva controles para dar clase: pausa, barra de
+   tiempo y pasos numerados. */
 const ORDEN = ['1s', '2s', '2p', '3s', '3p', '4s', '3d', '4p', '5s', '4d', '5p', '6s', '4f', '5d', '6p', '7s', '5f', '6d', '7p'];
 const CAPACIDAD = { s: 2, p: 6, d: 10, f: 14 };
 const EXCEPCIONES = new Set([24, 29, 41, 42, 44, 45, 46, 47, 57, 58, 64, 78, 79, 89, 90, 91, 92, 93, 96, 103]);
@@ -1055,24 +1056,29 @@ function diagonales(svg) {
   const levelsSvg = root.querySelector('[data-diagonal-levels]');
   const live = root.querySelector('[data-diagonal-live]');
   const kernelOut = root.querySelector('[data-diagonal-kernel]');
-  const X0 = 32, DX = 78, Y0 = 26, DY = 44;
+  // Retícula: una columna por tipo de subnivel y un renglón por nivel. Cada
+  // subnivel lleva su etiqueta arriba y sus huecos abajo, alineados a la
+  // izquierda; la flecha pasa entre la etiqueta y los huecos sin tocar ninguno
+  // de los dos (holgura medida: 3 unidades o más, también con la flecha activa).
+  const X0 = 28, DX = 74, Y0 = 26, DY = 44;
+  const ETIQUETA = -7, HUECOS = 14, PRIMER_HUECO = -5.6, ENTRE_HUECOS = 5.2, ANCLA = 5.3;
   const center = sub => [X0 + 'spdf'.indexOf(sub[1]) * DX, Y0 + (Number(sub[0]) - 1) * DY];
   const rows = [['1s'], ['2s', '2p'], ['3s', '3p', '3d'], ['4s', '4p', '4d', '4f'], ['5s', '5p', '5d', '5f'], ['6s', '6p', '6d'], ['7s', '7p']];
 
-  const band = make('rect', { x: 4, width: 312, height: 38, rx: 4, class: 'escena__fila-periodo', opacity: 0 }, svg);
+  const band = make('rect', { x: 2, width: 316, height: 42, rx: 4, class: 'escena__fila-periodo', opacity: 0 }, svg);
 
-  // Flechas diagonales: unen los subniveles con la misma suma n + l.
+  // Flechas diagonales: unen los subniveles con la misma suma n + l. Cada una
+  // pasa por el punto (x + ANCLA, y) de sus subniveles.
   const diagonals = new Map();
+  const len = Math.hypot(DX, DY), ex = -DX / len, ey = DY / len;
   for (let m = 1; m <= 8; m += 1) {
     const members = rows.flat().filter(sub => Number(sub[0]) + 'spdf'.indexOf(sub[1]) === m)
       .sort((a, b) => Number(a[0]) - Number(b[0]));
     if (!members.length) continue;
     const [x1, y1] = center(members[0]);
     const [x2, y2] = center(members[members.length - 1]);
-    const ux = -DX, uy = DY, len = Math.hypot(ux, uy);
-    const ex = ux / len, ey = uy / len;
-    const sx = x1 - ex * 26, sy = y1 - ey * 26 + 3;
-    const tx = x2 + ex * 30, ty = y2 + ey * 30 + 3;
+    const sx = x1 + ANCLA - ex * 26, sy = y1 - ey * 26;
+    const tx = x2 + ANCLA + ex * 30, ty = y2 + ey * 30;
     const g = make('g', { class: 'escena__diagonal' }, svg);
     make('path', { d: `M${round(sx)} ${round(sy)}L${round(tx)} ${round(ty)}` }, g);
     const ang = Math.atan2(ey, ex);
@@ -1081,18 +1087,18 @@ function diagonales(svg) {
     members.forEach(sub => diagonals.set(sub, g));
   }
 
-  // Subniveles: etiqueta y un hueco por cada electrón que cabe.
+  // Subniveles: etiqueta y un hueco por cada electrón que cabe. La etiqueta se
+  // ancla por la izquierda para que no se recorra cuando aparece su exponente.
   const cells = new Map();
   rows.flat().forEach(sub => {
     const [cx, cy] = center(sub);
     const cap = CAPACIDAD[sub[1]];
-    const label = text(svg, cx, cy - 3, '', 'escena__subnivel', { 'text-anchor': 'middle' });
+    const label = text(svg, cx - 9.6, cy + ETIQUETA, '', 'escena__subnivel', { 'text-anchor': 'start' });
     const name = make('tspan', {}, label);
     name.textContent = sub;
     const count = make('tspan', { class: 'escena__subnivel-cuenta', dy: -7 }, label);
-    const gap = 5.2;
     const slots = Array.from({ length: cap }, (_, i) => make('circle', {
-      cx: round(cx + (i - (cap - 1) / 2) * gap), cy: cy + 11, r: 2, class: 'escena__hueco'
+      cx: round(cx + PRIMER_HUECO + i * ENTRE_HUECOS), cy: cy + HUECOS, r: 2, class: 'escena__hueco'
     }, svg));
     cells.set(sub, { label, count, slots, cap });
   });
@@ -1100,8 +1106,6 @@ function diagonales(svg) {
   const picker = elementPicker(root, 11, () => start(true));
 
   let state = null;
-  let playing = false;
-  let progress = 0;
 
   // Ritmo del llenado: una pausa breve cuando la flecha llega a cada
   // subnivel y después sus electrones, uno a uno. Si el elemento tiene
@@ -1115,7 +1119,19 @@ function diagonales(svg) {
     const raw = result.terms.length * PAUSA + z * POR_ELECTRON;
     const k = raw < MINIMO ? Math.min(MINIMO / raw, 3) : Math.min(1, LIMITE / raw);
     const short = abreviada(z);
-    state = { z, element, result, gas: short.gas, short: short.terms, pause: PAUSA * k, per: POR_ELECTRON * k, duration: raw * k };
+    const pause = PAUSA * k, per = POR_ELECTRON * k;
+    // Cada paso es un subnivel: empieza cuando la flecha llega a él y termina
+    // con su último electrón. Los eventos son los instantes en que algo cambia.
+    const steps = [], events = [0];
+    let time = 0;
+    result.terms.forEach(term => {
+      const begin = time;
+      time += pause;
+      for (let j = 1; j <= term.n; j += 1) events.push(time + j * per);
+      time += term.n * per;
+      steps.push({ t: begin, term });
+    });
+    state = { z, element, result, gas: short.gas, short: short.terms, pause, per, duration: raw * k, steps, events };
   }
 
   // Electrones colocados tras `elapsed` segundos de animación.
@@ -1184,7 +1200,7 @@ function diagonales(svg) {
       : '&nbsp;';
     countOut.textContent = `${Math.min(electronsPlaced, z)} de ${z} ${z === 1 ? 'electrón colocado' : 'electrones colocados'}`;
     band.setAttribute('opacity', done ? 1 : 0);
-    if (done) band.setAttribute('y', Y0 + (result.period - 1) * DY - 21);
+    if (done) band.setAttribute('y', Y0 + (result.period - 1) * DY - 24);
     root.classList.toggle('is-done', done);
   }
 
@@ -1227,47 +1243,256 @@ function diagonales(svg) {
       `Periodo ${periodOut.textContent}. Valencia ${valenceOut.textContent}. Familia ${familyOut.textContent}.`;
   }
 
+  /* ---------- Controles para dar clase ----------
+     Botón (Reproducir, Pausa, Repetir), barra de tiempo con una marca donde
+     empieza cada subnivel y la lista de pasos, uno por subnivel. El dibujo
+     depende sólo del instante t: se puede pausar, mover la barra o saltar a
+     un paso, y cada instante sale igual. Con teclado, en la barra ↑ y →
+     avanzan un electrón, ↓ y ← regresan uno, Re Pág y Av Pág saltan un
+     subnivel; en los pasos, ↑ y ↓ cambian de subnivel. En la tele, ← y →
+     siguen cambiando de pantalla fuera de la barra. */
+  const controls = document.createElement('div');
+  controls.className = 'diagonal-tool__controles';
+  controls.innerHTML = `
+    <div class="diagonal-tool__transporte">
+      <button class="diagonal-tool__boton" type="button" data-diagonal-boton>Reproducir</button>
+      <div class="diagonal-tool__barra" role="slider" tabindex="0" aria-label="Momento de la animación" aria-valuemin="0" data-diagonal-barra>
+        <span class="diagonal-tool__riel" aria-hidden="true">
+          <span class="diagonal-tool__hecho" data-diagonal-hecho></span>
+          <span class="diagonal-tool__marcas" data-diagonal-marcas></span>
+          <span class="diagonal-tool__perilla" data-diagonal-perilla></span>
+        </span>
+      </div>
+      <span class="diagonal-tool__reloj" aria-hidden="true" data-diagonal-reloj></span>
+    </div>
+    <ol class="diagonal-tool__pasos" aria-label="Pasos: un subnivel en cada uno" data-diagonal-pasos></ol>
+    <input type="hidden" data-diagonal-tiempo>`;
+  // Al leer, los controles van debajo de la figura y del resultado; en la tele,
+  // dentro de la figura, debajo del diagrama, para que el texto quepa a su lado.
+  const figure = root.querySelector('.diagonal-tool__figure');
+  const result = root.querySelector('.diagonal-tool__result');
+  const place = () => {
+    const projecting = document.documentElement.hasAttribute('data-proyeccion');
+    if (projecting && controls.parentElement !== figure) figure.appendChild(controls);
+    else if (!projecting && controls.nextElementSibling !== result) result.before(controls);
+  };
+  place();
+  new MutationObserver(place).observe(document.documentElement, { attributes: true, attributeFilter: ['data-proyeccion'] });
+  const button = controls.querySelector('[data-diagonal-boton]');
+  const bar = controls.querySelector('[data-diagonal-barra]');
+  const rail = controls.querySelector('.diagonal-tool__riel');
+  const filledBar = controls.querySelector('[data-diagonal-hecho]');
+  const ticks = controls.querySelector('[data-diagonal-marcas]');
+  const knob = controls.querySelector('[data-diagonal-perilla]');
+  const clock = controls.querySelector('[data-diagonal-reloj]');
+  const list = controls.querySelector('[data-diagonal-pasos]');
+  const shared = controls.querySelector('[data-diagonal-tiempo]');
+  const seconds = value => `${value.toFixed(1)} s`;
+
+  let stepButtons = [];
+  let t = 0, playing = false, seen = false, currentStep = -1, announced = false, sending = false;
+
+  const stepAt = time => {
+    let found = 0;
+    state.steps.forEach((step, i) => { if (time >= step.t - 1e-9) found = i; });
+    return found;
+  };
+  const stepText = i => `Paso ${i + 1}: ${state.steps[i].term.sub}${sup(state.steps[i].term.n)}`;
+
+  function buildSteps() {
+    list.innerHTML = '';
+    stepButtons = state.steps.map((step, i) => {
+      const item = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'diagonal-tool__paso';
+      b.tabIndex = -1;
+      b.innerHTML = `<span class="diagonal-tool__paso-n">${i + 1}</span><span class="diagonal-tool__paso-punto" aria-hidden="true">·</span>` +
+        `<span>${step.term.sub}<span class="diagonal-tool__paso-e">${sup(step.term.n)}</span></span>`;
+      b.addEventListener('click', () => goToStep(i, false));
+      b.addEventListener('keydown', event => stepKey(event, i));
+      item.appendChild(b);
+      list.appendChild(item);
+      return b;
+    });
+    ticks.innerHTML = state.steps.slice(1)
+      .map(step => `<span class="diagonal-tool__marca" style="left:${(step.t / state.duration * 100).toFixed(3)}%"></span>`).join('');
+    bar.setAttribute('aria-valuemax', state.duration.toFixed(2));
+    currentStep = -1;
+  }
+
+  // Con movimiento reducido no hay animación que reproducir: quedan la barra y los pasos.
+  function labelButton() {
+    button.hidden = reducedMotion.matches;
+    button.textContent = playing ? 'Pausa' : t >= state.duration - 1e-9 ? 'Repetir' : 'Reproducir';
+  }
+
+  // Dibuja el instante t: el diagrama, la barra, el reloj y el paso actual.
+  // Mientras no termina, el resumen se queda oculto (is-playing).
+  function draw() {
+    const done = t >= state.duration - 1e-9;
+    render(done ? state.z : placedAt(t));
+    root.classList.toggle('is-playing', !done);
+    const fraction = state.duration ? clamp(t / state.duration) : 1;
+    filledBar.style.width = `${(fraction * 100).toFixed(3)}%`;
+    knob.style.left = `${(fraction * 100).toFixed(3)}%`;
+    clock.textContent = `${seconds(t)} de ${seconds(state.duration)}`;
+    const step = stepAt(t);
+    bar.setAttribute('aria-valuenow', t.toFixed(2));
+    bar.setAttribute('aria-valuetext', `${seconds(t)} de ${seconds(state.duration)} · ${stepText(step)}`);
+    if (step !== currentStep) {
+      currentStep = step;
+      stepButtons.forEach((b, i) => {
+        b.classList.toggle('es-pendiente', i > step);
+        b.tabIndex = i === step ? 0 : -1;
+        if (i === step) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+    }
+    if (done && !announced) { announced = true; announce(); }
+    if (!done) announced = false;
+  }
+
+  function go(time) {
+    t = clamp(time, 0, state.duration);
+    draw();
+    labelButton();
+  }
+
+  function play() {
+    if (reducedMotion.matches) return;
+    if (t >= state.duration - 1e-9) t = 0;
+    playing = true;
+    draw();
+    labelButton();
+    wake();
+  }
+
+  function pause() {
+    playing = false;
+    labelButton();
+  }
+
+  // Con la tele conectada (espejo.js), la otra ventana copia los toques; el
+  // instante exacto viaja en este campo oculto, como el valor de un control.
+  function share() {
+    shared.value = `${t.toFixed(3)} ${playing ? 1 : 0}`;
+    sending = true;
+    shared.dispatchEvent(new Event('input', { bubbles: true }));
+    sending = false;
+  }
+  shared.addEventListener('input', () => {
+    if (sending) return;
+    const [time, moving] = shared.value.split(' ');
+    t = clamp(Number(time) || 0, 0, state.duration);
+    playing = moving === '1' && !reducedMotion.matches && t < state.duration;
+    draw();
+    labelButton();
+    if (playing) wake();
+  });
+
+  function goToStep(i, focus) {
+    go(state.steps[i].t);
+    if (focus) stepButtons[i].focus();
+    if (live) live.textContent = stepText(i);
+    if (playing) wake();
+    share();
+  }
+
+  function stepKey(event, i) {
+    const last = state.steps.length - 1;
+    let target = null;
+    if (event.key === 'ArrowDown') target = Math.min(last, i + 1);
+    else if (event.key === 'ArrowUp') target = Math.max(0, i - 1);
+    else if (event.key === 'Home') target = 0;
+    else if (event.key === 'End') target = last;
+    else return;
+    event.preventDefault();
+    goToStep(target, true);
+  }
+
+  button.addEventListener('click', () => {
+    if (playing) pause(); else play();
+    share();
+  });
+
+  bar.addEventListener('keydown', event => {
+    const { events, steps, duration } = state;
+    const eps = 1e-6;
+    let target = null;
+    switch (event.key) {
+      case 'ArrowRight': case 'ArrowUp': target = events.find(e => e > t + eps) ?? duration; break;
+      case 'ArrowLeft': case 'ArrowDown': target = [...events].reverse().find(e => e < t - eps) ?? 0; break;
+      case 'PageUp': target = (steps.find(s => s.t > t + eps) || { t: duration }).t; break;
+      case 'PageDown': target = ([...steps].reverse().find(s => s.t < t - eps) || { t: 0 }).t; break;
+      case 'Home': target = 0; break;
+      case 'End': target = duration; break;
+      default: return;
+    }
+    event.preventDefault();
+    pause();
+    go(target);
+    share();
+  });
+
+  // La barra se toca o se arrastra en cualquier punto. Con el ratón o el dedo
+  // no se queda con el foco: así ← y → siguen cambiando de pantalla en la tele.
+  const timeAt = event => {
+    const box = rail.getBoundingClientRect();
+    return clamp((event.clientX - box.left) / box.width) * state.duration;
+  };
+  let dragging = null;
+  bar.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    if (document.activeElement !== bar) event.preventDefault();
+    dragging = event.pointerId;
+    bar.setPointerCapture(event.pointerId);
+    bar.classList.add('es-arrastrada');
+    pause();
+    go(timeAt(event));
+    share();
+  });
+  bar.addEventListener('pointermove', event => {
+    if (event.pointerId !== dragging) return;
+    go(timeAt(event));
+    share();
+  });
+  const release = event => {
+    if (event.pointerId !== dragging) return;
+    dragging = null;
+    bar.classList.remove('es-arrastrada');
+  };
+  bar.addEventListener('pointerup', release);
+  bar.addEventListener('pointercancel', release);
+
   function start(animate) {
     prepare(picker.value);
     summary();
-    if (animate && !reducedMotion.matches) {
-      playing = true;
-      progress = 0;
-      root.classList.add('is-playing');
-      render(0);
-      wake();
-    } else {
-      playing = false;
-      progress = state.duration;
-      root.classList.remove('is-playing');
-      render(state.z);
-      announce();
-    }
+    buildSteps();
+    announced = false;
+    const moving = animate && !reducedMotion.matches;
+    t = moving ? 0 : state.duration;
+    playing = moving;
+    draw();
+    labelButton();
+    if (moving) wake();
   }
 
-  root.querySelectorAll('[data-diagonal-step]').forEach(button => {
-    button.addEventListener('click', () => {
-      picker.set(clamp(picker.value + Number(button.dataset.diagonalStep), 1, ELEMENTOS.length));
+  root.querySelectorAll('[data-diagonal-step]').forEach(stepButton => {
+    stepButton.addEventListener('click', () => {
+      picker.set(clamp(picker.value + Number(stepButton.dataset.diagonalStep), 1, ELEMENTOS.length));
       start(true);
     });
   });
-  root.querySelector('[data-diagonal-replay]').addEventListener('click', () => start(true));
 
-  let seen = false;
   start(false);
   return {
     update(dt) {
       if (!seen) { seen = true; start(true); return; }
       if (!playing) return;
-      progress += dt;
-      if (progress >= state.duration) {
-        playing = false;
-        root.classList.remove('is-playing');
-        render(state.z);
-        announce();
-        return;
-      }
-      render(placedAt(progress));
+      t = Math.min(state.duration, t + dt);
+      if (t >= state.duration) playing = false;
+      draw();
+      labelButton();
     },
     still() { seen = true; start(false); }
   };
