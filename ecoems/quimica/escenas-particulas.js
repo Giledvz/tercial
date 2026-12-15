@@ -69,35 +69,95 @@
     if (p.y > box.bottom - p.r) { p.y = box.bottom - p.r; p.vy = -Math.abs(p.vy) * restitution; }
   }
 
-  /* Líquido: gravedad, agitación térmica, choques casi inelásticos y una
-     atracción corta que mantiene unidas a las partículas vecinas. */
-  function liquidStep(particles, box, h, rand, options) {
-    const { gravity = 900, agitation = 2600, cohesion = 1400, damping = 1.6 } = options || {};
-    for (const p of particles) {
-      if (p.fixed) continue;
-      p.vx += (rand() - .5) * 2 * agitation * h;
-      p.vy += ((rand() - .5) * 2 * agitation + gravity) * h;
-      p.vx *= 1 - damping * h; p.vy *= 1 - damping * h;
-    }
-    for (let i = 0; i < particles.length; i += 1) {
-      for (let j = i + 1; j < particles.length; j += 1) {
-        const a = particles[i], b = particles[j];
-        const dx = b.x - a.x, dy = b.y - a.y;
-        const d = Math.hypot(dx, dy);
-        const contact = a.r + b.r;
-        if (d <= contact || d > contact * 1.3) continue;
-        const pull = cohesion * h * (1 - (d - contact) / (contact * .3));
-        const nx = dx / d, ny = dy / d;
-        if (!a.fixed) { a.vx += nx * pull; a.vy += ny * pull; }
-        if (!b.fixed) { b.vx -= nx * pull; b.vy -= ny * pull; }
+  /* Líquido: las partículas se quedan en el fondo, se tocan y se deslizan
+     unas sobre otras, sin salirse. Lo logran cinco cosas:
+     · la gravedad y una atracción corta entre vecinas;
+     · la presión: por columnas, donde la superficie queda más alta empuja
+       hacia donde queda más baja, y la superficie se mantiene casi plana;
+     · una corriente lenta dentro del líquido, suma de remolinos que no
+       aprietan ni separan, que hace resbalar a unas sobre otras. Es nula
+       en la superficie y en el fondo, así que no levanta a ninguna;
+     · la agitación térmica, que sólo empuja a las que tienen vecinas
+       alrededor: la que queda arriba, casi sola, no sale disparada;
+     · choques casi inelásticos, resueltos diez veces por paso junto con el
+       vidrio, para que ninguna se encime ni lo atraviese.
+     Para que no se acomoden en una red, como el sólido, cada partícula choca
+     con un radio hasta 10 % mayor que el que se dibuja.
+     scale es el radio dibujado entre 6 (el del frasco): las longitudes, las
+     velocidades y las aceleraciones crecen con él y el ritmo es el mismo.
+     surface es la altura de la superficie, donde la corriente se apaga.
+     La gravedad y la atracción son suaves a propósito: con más, el líquido
+     se atora como arena y pasa segundos enteros sin moverse.
+     Con el frasco (60 min de reloj, un cuadro cada 50 ms): ninguna sube a la
+     mitad de arriba; la más alejada queda a 4.4 de su vecina más cercana y
+     sólo en 3 de cada 1,000 cuadros alguna pasa de 1.5; los encimados no
+     pasan de 0.05; en 3 % de los cuadros la superficie tiene una columna 30
+     más alta que otra; nunca pasa más de 1 s sin que alguna avance 1, y en
+     3 s cada una avanza 25 en promedio (12 por segundo; el gas va a 95–145). */
+  function liquid(particles, box, { surface, scale = 1, seed }) {
+    const rand = random(seed), wave = random(seed + 1);
+    const gravity = 150 * scale, agitation = 800 * scale, cohesion = 225 * scale;
+    const drag = 8, damping = 1.3, W = box.right - box.left;
+    const columns = Math.max(2, Math.round(W / (12 * scale))), cw = W / columns, pressure = 2 * gravity;
+    const modes = [[1, 1], [2, 1], [3, 1], [1, 2], [2, 2], [4, 1]].map(([m, n]) => ({
+      m, n, w: .4 * (.6 + .8 * wave()), phase: wave() * 6.283,
+      a: 2250 * scale * scale * (wave() < .5 ? -1 : 1) / (m * m + n * n)
+    }));
+    let time = 0;
+    return h => {
+      time += h;
+      const H = box.bottom - surface;
+      for (const p of particles) {
+        let near = 0;
+        for (const q of particles) if (q !== p && Math.hypot(q.x - p.x, q.y - p.y) < (p.r + q.r) * 1.3) near += 1;
+        p.heat = agitation * clamp((near - 1) / 3);
       }
-    }
-    for (const p of particles) {
-      if (p.fixed) continue;
-      p.x += p.vx * h; p.y += p.vy * h;
-    }
-    collide(particles, .15);
-    for (const p of particles) if (!p.fixed) walls(p, box, .2);
+      // Presión: la superficie, por columnas, empuja de donde está alta hacia donde está baja.
+      const tops = new Array(columns).fill(box.bottom);
+      for (const p of particles) {
+        const col = clamp(Math.floor((p.x - box.left) / cw), 0, columns - 1);
+        tops[col] = Math.min(tops[col], p.y - p.r);
+      }
+      const level = tops.map((y, c) => (tops[Math.max(0, c - 1)] + 2 * y + tops[Math.min(columns - 1, c + 1)]) / 4);
+      for (const p of particles) {
+        // Corriente: ψ = Σ a·cos(ωt + φ)·sen(mπX)·sen(nπY)·sen(πY); u = ∂ψ/∂y, v = −∂ψ/∂x.
+        const X = (p.x - box.left) / W, Y = (p.y - surface) / H;
+        let u = 0, v = 0;
+        if (Y > 0 && Y < 1) {
+          const sY = Math.sin(Math.PI * Y), cY = Math.cos(Math.PI * Y);
+          for (const k of modes) {
+            const c = k.a * Math.cos(k.w * time + k.phase), sn = Math.sin(k.n * Math.PI * Y);
+            u += c * Math.sin(k.m * Math.PI * X) * (Math.PI / H) * (k.n * Math.cos(k.n * Math.PI * Y) * sY + sn * cY);
+            v -= c * (k.m * Math.PI / W) * Math.cos(k.m * Math.PI * X) * sn * sY;
+          }
+        }
+        p.vx += drag * (u - p.vx) * h;
+        p.vy += drag * (v - p.vy) * h;
+        const col = clamp(Math.floor((p.x - box.left) / cw - .5), 0, columns - 2);
+        p.vx += pressure * (level[col + 1] - level[col]) / cw * h;
+        p.vx += (rand() - .5) * 2 * p.heat * h;
+        p.vy += ((rand() - .5) * 2 * p.heat + gravity) * h;
+        p.vx *= 1 - damping * h; p.vy *= 1 - damping * h;
+      }
+      for (let i = 0; i < particles.length; i += 1) {
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const a = particles[i], b = particles[j];
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const d = Math.hypot(dx, dy);
+          const contact = a.r + b.r;
+          if (d <= contact || d > contact * 1.3) continue;
+          const pull = cohesion * h * (1 - (d - contact) / (contact * .3));
+          const nx = dx / d, ny = dy / d;
+          a.vx += nx * pull; a.vy += ny * pull;
+          b.vx -= nx * pull; b.vy -= ny * pull;
+        }
+      }
+      for (const p of particles) { p.x += p.vx * h; p.y += p.vy * h; }
+      for (let pass = 0; pass < 10; pass += 1) {
+        collide(particles, .15);
+        for (const p of particles) walls(p, box, .2);
+      }
+    };
   }
 
   function gasStep(particles, box, h) {
@@ -163,16 +223,15 @@
       };
       seconds = 1.2;
     } else if (kind === 'liquido') {
-      const rand = random(23);
+      // Líquido: se tocan y resbalan unas sobre otras, en el fondo.
       particles = Array.from({ length: N }, (_, i) => ({
         x: cx - half + R + 1 + (i % 6) * 12.4,
         y: bottom - R - Math.floor(i / 6) * 12.4,
-        vx: 0, vy: 0, r: R
+        vx: 0, vy: 0, r: R + .6 * ((i * .618034) % 1)
       }));
+      const step = liquid(particles, box, { surface: 168, seed: 23 });
       advance = dt => {
-        for (let s = 0; s < Math.round(dt * 240); s += 1) {
-          liquidStep(particles, box, 1 / 240, rand, { gravity: 380, agitation: 6800, cohesion: 800, damping: 1.3 });
-        }
+        for (let s = 0; s < Math.round(dt * 240); s += 1) step(1 / 240);
       };
       seconds = 3;
     } else {
@@ -1128,40 +1187,68 @@
       return { render, duration: 8.8, still: 6.8 };
     },
 
-    // Licuefacción: el pistón comprime el gas hasta que sus partículas forman un líquido.
+    // Licuefacción: el pistón comprime el gas hasta que sus partículas forman
+    // un líquido, que queda abajo y se mueve como el del frasco.
     licuefaccion(svg) {
       const moving = svg.querySelector('[data-c-mov]');
       const piston = svg.querySelector('[data-piston]');
-      const liquid = svg.querySelector('[data-liquido]');
+      const liquidTint = svg.querySelector('[data-liquido]');
       const pressure = svg.querySelector('[data-presion]');
-      const rand = random(53);
-      const tri = x => { const m = ((x % 2) + 2) % 2; return m < 1 ? m : 2 - m; };
-      const particles = Array.from({ length: 24 }, (_, i) => ({
-        node: make('circle', { class: 'escena__particula', r: 3.4 }, svg.querySelector('[data-particulas]')),
-        u: rand() * 2, v: rand() * 2,
-        du: (.25 + rand() * .3) * (rand() < .5 ? -1 : 1), dv: (.3 + rand() * .3) * (rand() < .5 ? -1 : 1),
-        tx: 91.4 + (i % 8) * 7.6, ty: 128.6 - Math.floor(i / 8) * 7.2, phase: rand() * 6.28
-      }));
+      const { frames, count, pistonAt } = licuefaccionCuadros();
+      const nodes = Array.from({ length: count }, () =>
+        make('circle', { class: 'escena__particula', r: 3.4 }, svg.querySelector('[data-particulas]')));
       function render(t) {
         const { s, opacity } = cycle(t, 7, 7.5, 8.2);
-        const press = smooth((s - 1) / 3.6);
-        const py = mix(30, 100, press);
-        const condense = smooth((s - 3.8) / 1.5);
-        const top = py + 8 + 3.4, bottom = 128.6;
-        piston.setAttribute('transform', `translate(0 ${round(py)})`);
-        for (const p of particles) {
-          const gx = 91.4 + tri(p.u + p.du * s) * 53.2;
-          const gy = top + tri(p.v + p.dv * s) * Math.max(0, bottom - top);
-          p.node.setAttribute('cx', round(mix(gx, p.tx + .5 * Math.sin(s * 9 + p.phase), condense)));
-          p.node.setAttribute('cy', round(mix(gy, p.ty + .4 * Math.sin(s * 7 + p.phase), condense)));
-        }
-        liquid.setAttribute('opacity', round(.9 * condense));
+        const f = Math.min(frames.length - 1, Math.round(s * 120));
+        piston.setAttribute('transform', `translate(0 ${round(pistonAt(s))})`);
+        nodes.forEach((node, i) => {
+          node.setAttribute('cx', round(frames[f][2 * i]));
+          node.setAttribute('cy', round(frames[f][2 * i + 1]));
+        });
+        liquidTint.setAttribute('opacity', round(.9 * smooth((s - 3.8) / 1.5)));
         pressure.setAttribute('opacity', round(opacity * smooth((s - .8) / .4) * (1 - smooth((s - 4.8) / .5))));
         moving.setAttribute('opacity', round(opacity));
       }
-      return { render, duration: 8.2, still: 4.6 };
+      return { render, duration: 8.2, still: 4.8 };
     }
   };
+
+  /* Licuefacción, cuadro por cuadro (120 por segundo, de s = 0 a 7.5). Hasta
+     s = 3.8 es un gas: 24 partículas que chocan sin perder energía dentro del
+     cilindro, mientras el émbolo baja (de s = 1 a 4.6). Desde ahí se vuelven
+     líquido con el mismo modelo del frasco, a la escala de estas partículas
+     (radio 3.4): caen, se juntan en el fondo y se deslizan. Se calcula una
+     sola vez, así que cada vuelta es igual y el cuadro fijo es uno de ellos. */
+  function licuefaccionCuadros() {
+    const R = 3.4, scale = R / 6, count = 24;
+    const pistonAt = s => mix(30, 100, smooth((s - 1) / 3.6));
+    const box = { left: 88, right: 152, top: pistonAt(0) + 8, bottom: 132 };
+    const rand = random(53);
+    const particles = [];
+    while (particles.length < count) {
+      const r = R + .6 * scale * ((particles.length * .618034) % 1);
+      const p = { x: box.left + r + rand() * (box.right - box.left - 2 * r), y: box.top + r + rand() * (box.bottom - box.top - 2 * r), r };
+      if (particles.some(q => Math.hypot(q.x - p.x, q.y - p.y) < q.r + p.r + 1)) continue;
+      const angle = rand() * Math.PI * 2, speed = 55 + rand() * 30;
+      p.vx = Math.cos(angle) * speed; p.vy = Math.sin(angle) * speed;
+      particles.push(p);
+    }
+    const step = liquid(particles, box, { surface: 114, scale, seed: 53 });
+    const frames = [];
+    for (let n = 0; n <= 7.5 * 240; n += 1) {
+      if (n % 2 === 0) frames.push(particles.flatMap(p => [p.x, p.y]));
+      const s = (n + 1) / 240;
+      box.top = pistonAt(s) + 8;
+      if (s <= 3.8) {
+        for (const p of particles) { p.x += p.vx / 240; p.y += p.vy / 240; }
+        for (let pass = 0; pass < 4; pass += 1) {
+          collide(particles, 1);
+          for (const p of particles) walls(p, box, 1);
+        }
+      } else step(1 / 240);
+    }
+    return { frames, count, pistonAt };
+  }
 
   function cambio(svg) {
     const vignette = vignettes[svg.dataset.tipo](svg);

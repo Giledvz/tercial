@@ -342,18 +342,26 @@ function thomson(svg) {
    trayectorias del acercamiento se calculan con una repulsión eléctrica de
    corto alcance; cuando una partícula pasa muy cerca, el núcleo pulsa. Cada
    partícula del acercamiento sale del experimento con el ángulo que obtuvo
-   ahí. Los desvíos y los rebotes están exagerados para que se vean. */
+   ahí. Los desvíos y los rebotes están exagerados para que se vean, y un
+   rótulo debajo de los contadores lo dice: en el experimento real rebotaba
+   1 de cada 8,000. */
 function rutherford(svg) {
   // Dos composiciones: horizontal (pantallas anchas) y vertical (teléfonos).
+  // «lámina de oro» va donde no pasa ninguna partícula: abajo a la izquierda
+  // de la lámina en la horizontal y, en la vertical, en el cono de la lupa,
+  // justo debajo de la pantalla (junto a la lámina pasan el rebote, el desvío
+  // hacia arriba y las guías de la lupa).
   const vertical = svg.dataset.layout === 'vertical';
   const G = vertical ? {
     F: { x: 140, y: 78 }, RING: 48, Z: { x: 120, y: 262, s: 72 / 66 }, SOURCE_X: 50, sourceX: 14,
     guides: [[135, 83, 52.3, 237.4], [145, 83, 187.7, 237.4]], foil: 20,
-    foilLabel: { x: 131, y: [60, 70], anchor: 'end' }, id: 'rutherfordZoomVertical', counters: 'lista'
+    foilLabel: { x: 132, y: [150, 160], anchor: 'middle' }, id: 'rutherfordZoomVertical', counters: 'lista',
+    note: { x: 120, y: [370, 383], anchor: 'middle', lines: ['rebotes exagerados', 'real: 1 de cada 8,000'] }
   } : {
     F: { x: 124, y: 92 }, RING: 54, Z: { x: 282, y: 92, s: 70 / 66 }, SOURCE_X: 46, sourceX: 10,
-    guides: [[126.5, 85.5, 272, 23], [126.5, 98.5, 272, 161]], foil: 25,
-    foilLabel: { x: 124, y: [130, 140], anchor: 'middle' }, id: 'rutherfordZoom', counters: 'columnas'
+    guides: [[126.5, 85.5, 272, 23], [126.5, 98.5, 272, 161]], foil: 12,
+    foilLabel: { x: 104.8, y: [113.5, 123.5], anchor: 'middle' }, id: 'rutherfordZoom', counters: 'columnas',
+    note: { x: 26.9, y: [211], anchor: 'start', lines: ['rebotes exagerados · real: 1 de cada 8,000'] }
   };
   const { F, RING, Z, SOURCE_X } = G;
   const R0 = 66;
@@ -384,7 +392,7 @@ function rutherford(svg) {
   // Fuente de plomo con su canal.
   make('rect', { x: G.sourceX, y: F.y - 11, width: 34, height: 22, rx: 2, class: 'escena__plomo' }, svg);
   make('rect', { x: G.sourceX + 26, y: F.y - 2.2, width: 8, height: 4.4, class: 'escena__plomo-canal' }, svg);
-  text(svg, G.sourceX + 17, F.y + 25, 'fuente α', 'escena__clave escena__clave--chica', { 'text-anchor': 'middle' });
+  text(svg, G.sourceX, F.y + 25, 'fuente α', 'escena__clave escena__clave--chica');
   make('path', { d: `M${SOURCE_X + 2} ${F.y}H${F.x - 4}`, class: 'escena__haz' }, svg);
 
   // Lámina de oro: una hoja delgada de metal, con canto y brillo.
@@ -425,8 +433,12 @@ function rutherford(svg) {
     } else {
       const y = F.y + 52 + i * 17;
       text(svg, 6, y, words, 'escena__clave escena__clave--chica');
-      counterNodes[key] = text(svg, 92, y, '0', 'escena__lectura escena__lectura--chica', { 'text-anchor': 'end' });
+      counterNodes[key] = text(svg, 86, y, '0', 'escena__lectura escena__lectura--chica', { 'text-anchor': 'end' });
     }
+  });
+  // Lo que se ve está exagerado: el rótulo dice cuántos rebotan de verdad.
+  G.note.lines.forEach((line, i) => {
+    text(svg, G.note.x, G.note.y[i], line, 'escena__clave escena__clave--chica', { 'text-anchor': G.note.anchor });
   });
 
   const marks = make('g', {}, svg);
@@ -1848,68 +1860,50 @@ function cajas(svg) {
 }
 
 /* ---------------- 12 · Isótopos del hidrógeno ----------------
-   Tres átomos de hidrógeno con un protón cada uno. Los neutrones llegan uno
-   por uno: el protio se queda sin neutrones, el deuterio recibe uno y el
-   tritio dos. La masa crece; el elemento sigue siendo hidrógeno. */
+   Tres átomos de hidrógeno con un protón y un electrón cada uno: el protio
+   no tiene neutrones, el deuterio tiene uno y el tritio dos. Cada núcleo
+   está completo desde el principio, así que el nombre y la notación de cada
+   átomo siempre corresponden al núcleo que se ve; sólo giran los
+   electrones. La masa crece; el elemento sigue siendo hidrógeno. */
 function isotopos(svg) {
   const ATOMS = [
-    { x: 62, name: 'protio', mass: 1 },
-    { x: 180, name: 'deuterio', mass: 2 },
-    { x: 298, name: 'tritio', mass: 3 }
+    { x: 62, name: 'protio', neutrons: 0 },
+    { x: 180, name: 'deuterio', neutrons: 1 },
+    { x: 298, name: 'tritio', neutrons: 2 }
   ];
-  const Y = 66, ORBIT = 36, CYCLE = 9;
-  const arrivals = [[1, 0, 1.2], [2, 0, 2.6], [2, 1, 4.0]];  // [átomo, neutrón, tiempo]
+  const Y = 66, ORBIT = 36;
+  // Posiciones dentro del núcleo según cuántos nucleones hay; la primera es la del protón.
+  const SLOTS = { 1: [[0, 0]], 2: [[-3.6, 0], [3.6, 0]], 3: [[-3.4, 2.4], [3.4, 2.4], [0, -3.6]] };
+  const at = (x, y) => `translate(${round(x)} ${round(y)})`;
   const atoms = ATOMS.map((atom, i) => {
     make('circle', { cx: atom.x, cy: Y, r: ORBIT, class: 'escena__orbita' }, svg);
     const nucleus = make('g', {}, svg);
-    const proton = sphere(nucleus, 6.6, 'escena__proton');
-    const neutrons = [];
+    const slots = SLOTS[1 + atom.neutrons];
+    slots.slice(1).forEach(([dx, dy]) => {
+      sphere(nucleus, 6.6, 'escena__neutron').setAttribute('transform', at(atom.x + dx, Y + dy));
+    });
+    // El protón va al frente: es el que decide que sea hidrógeno.
+    sphere(nucleus, 6.6, 'escena__proton').setAttribute('transform', at(atom.x + slots[0][0], Y + slots[0][1]));
     const electron = sphere(svg, 4.4, 'escena__electron');
+    const mass = 1 + atom.neutrons;
     text(svg, atom.x, Y + ORBIT + 22, atom.name, 'escena__etiqueta', { 'text-anchor': 'middle' });
-    const formula = text(svg, atom.x, Y + ORBIT + 40, '', 'escena__lectura escena__lectura--chica', { 'text-anchor': 'middle' });
-    const counts = text(svg, atom.x, Y + ORBIT + 56, '', 'escena__clave escena__clave--chica', { 'text-anchor': 'middle' });
-    return { ...atom, nucleus, proton, neutrons, electron, formula, counts, phase: i * 2.1 };
+    text(svg, atom.x, Y + ORBIT + 40, `${'¹²³'[mass - 1]}H · A = ${mass}`, 'escena__lectura escena__lectura--chica', { 'text-anchor': 'middle' });
+    text(svg, atom.x, Y + ORBIT + 56, `1 p⁺ · ${atom.neutrons} n⁰`, 'escena__clave escena__clave--chica', { 'text-anchor': 'middle' });
+    return { x: atom.x, electron, phase: i * 2.1 };
   });
-  arrivals.forEach(([a]) => {
-    atoms[a].neutrons.push(sphere(atoms[a].nucleus, 6.6, 'escena__neutron'));
-  });
-  // El protón va al frente: es el que decide que sea hidrógeno.
-  atoms.forEach(atom => atom.nucleus.appendChild(atom.proton));
-  // Posiciones dentro del núcleo según cuántos nucleones hay.
-  const SLOTS = { 1: [[0, 0]], 2: [[-3.6, 0], [3.6, 0]], 3: [[-3.4, 2.4], [3.4, 2.4], [0, -3.6]] };
 
-  function render(t, clock) {
-    const { s, opacity } = cycle(t, CYCLE - .7, CYCLE - .3, CYCLE);
-    atoms.forEach((atom, a) => {
-      const a0 = clock * 1.4 + atom.phase;
-      atom.electron.setAttribute('transform', `translate(${round(atom.x + Math.cos(a0) * ORBIT)} ${round(Y + Math.sin(a0) * ORBIT)})`);
-      let inside = 0;
-      const flights = atom.neutrons.map((node, k) => {
-        const [, , at] = arrivals.filter(([ia]) => ia === a)[k];
-        const p = smooth(span(s, at - .8, at));
-        if (p >= 1) inside += 1;
-        return { node, p };
-      });
-      const total = 1 + flights.filter(f => f.p > 0).length;
-      const slots = SLOTS[Math.max(1, total)];
-      atom.proton.setAttribute('transform', `translate(${round(atom.x + slots[0][0])} ${round(Y + slots[0][1])})`);
-      flights.forEach((f, k) => {
-        const [tx, ty] = slots[Math.min(slots.length - 1, k + 1)];
-        const sx = atom.x + 70, sy = Y - 70;
-        f.node.setAttribute('transform', `translate(${round(mix(sx, atom.x + tx, f.p))} ${round(mix(sy, Y + ty, f.p))})`);
-        f.node.setAttribute('opacity', round(f.p > 0 ? opacity : 0));
-      });
-      const mass = 1 + inside;
-      atom.formula.textContent = `${'¹²³'[mass - 1]}H · A = ${mass}`;
-      atom.counts.textContent = `1 p⁺ · ${inside} n⁰`;
+  function render(clock) {
+    atoms.forEach(atom => {
+      const a = clock * 1.4 + atom.phase;
+      atom.electron.setAttribute('transform', at(atom.x + Math.cos(a) * ORBIT, Y + Math.sin(a) * ORBIT));
     });
   }
 
-  let t = 0, clock = 0;
-  render(0, 0);
+  let clock = 0;
+  render(0);
   return {
-    update(dt) { clock += dt; t = (t + dt) % CYCLE; render(t, clock); },
-    still() { render(6, .5); }
+    update(dt) { clock += dt; render(clock); },
+    still() { render(.5); }
   };
 }
 
