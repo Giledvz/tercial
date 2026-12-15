@@ -18,7 +18,8 @@
    0.8 m sobre ese punto: cos θ0 = 1 − 0.8/2.5 = 0.68, θ0 ≈ 47.2°. Es un péndulo de verdad: se integra
    θ'' = −(g/L) sen θ con Runge-Kutta de orden 4 en pasos de 1 ms (no es una onda con otro periodo; el
    periodo sale ≈ 3.29 s, más que 2π√(L/g) ≈ 3.14 s, por la amplitud). Se guarda un periodo y se repite.
-   Cámara lenta pareja: 2 veces más despacio. Barras: E_p = mgh con h = L(1 − cos θ) y E_c = mv²/2 con
+   Cámara lenta pareja: 2 veces más despacio, y lo dice un rótulo, como en Fluidos y Conversiones
+   (también con fricción). Barras: E_p = mgh con h = L(1 − cos θ) y E_c = mv²/2 con
    v = L|ω|; E_m = 200 J (25 × 10 × 0.8) en cada cuadro. El niño, el asiento y la cadena giran juntos
    alrededor del gancho: la cadena no cambia de largo.
 
@@ -358,6 +359,8 @@ function escenaColumpio(svg, conFriccion) {
   const brazo = make('g', { class: 'energia-nino' }, gira);
   make('path', { class: 'energia-nino__brazo', d: linea([NI.HOMBRO, NI.CODO, NI.MANO]) }, brazo);
   const lee = conFriccion ? null : lectura(svg);
+  // «cámara lenta»: arriba a la derecha; en el columpio sin fricción, abajo de su lectura.
+  texto({ class: 'energia-nota', x: 430, y: conFriccion ? 22 : 62, 'text-anchor': 'end' }, svg, 'cámara lenta');
   const bar = conFriccion ? barras(svg, 292, 26, 12, true, false, CO.E0) : barras(svg, 300, 30, 16, false, true, CO.E0);
   const fin = conFriccion ? CO.PAUSA + FR.T / CO.LENTO : Infinity;
   const quieto = conFriccion ? fin : 0;

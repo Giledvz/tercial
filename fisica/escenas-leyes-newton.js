@@ -13,7 +13,8 @@
    Cada segundo, la orilla de atrás de cada carrito deja una marca en el piso. Las flechas de fuerza
    salen del carrito que recibe la fuerza, del lado hacia el que empuja, y su largo es proporcional a
    la fuerza; si la fuerza es casi 0, no se dibujan. Nada lleva regla en metros: las distancias se
-   miden en u, una unidad de la pista.
+   miden en u, una unidad de la pista. Las tres van en cámara lenta y lo dice un rótulo, como en
+   Fluidos y Conversiones: inercia y proporción, a 0.6 s de física por segundo, parejo.
 
    ---------------- Inercia: sin fuerza y con fuerza ----------------
    Dos pistas. Arriba, un carrito que ya venía rodando a 2 u/s entra por la izquierda y nadie lo
@@ -34,8 +35,10 @@
    que vuelve a su largo y deja de tocar al de la derecha. Como la fuerza es la misma y m_A = ½ m_B,
    a cada instante a_A = 2a_B: el centro de masa no se mueve (m_A x_A = m_B x_B) y salen a 2 u/s y
    1 u/s (m_A v_A = m_B v_B). Desde que se separan, una marca cada segundo: las del solo quedan al
-   doble de distancia. El empujón va en cámara muy lenta (0.07 s de física por segundo), sin
-   detenerse; luego, 0.6.
+   doble de distancia. Cada fase tiene su cámara lenta, pareja, y el rótulo dice cuál: el empujón,
+   15 veces más despacio (0.3 s de física duran 4.5 s); cuando el resorte los suelta, la imagen se
+   detiene un momento, el rótulo cambia y siguen 2 veces más despacio. Sin rampas entre una y otra:
+   un ritmo que sube poco a poco haría parecer que los carritos aceleran después de soltarse.
 
    Las tres escenas se comprueban al cargar (ver «Se comprueba al cargar»). */
 
@@ -163,7 +166,7 @@ const pxPr = u => PR.X0 + u * PR.S;
 /* ================================================================
    Reacción: dos carritos se empujan (viewBox 440 × 132)
    ================================================================ */
-const RE = { PISO: 112, MASAS: [1, 2], VREL: 3, TAU: 0.3, T: 3, LC: 12, F_MAX: 30, PAUSA: 1.2, LENTO: 0.07, RITMO: 0.6, RAMPA: 0.4, S: 31.5 };
+const RE = { PISO: 112, MASAS: [1, 2], VREL: 3, TAU: 0.3, T: 3, LC: 12, F_MAX: 30, PAUSA: 1.2, LENTO: 15, DESPUES: 2, CAMBIO: 0.9, S: 31.5 };
 const W_RE = Math.PI / (2 * RE.TAU);                            // ω del resorte (rad/s)
 const S_MAX = RE.VREL / W_RE;                                   // u que se abre el resorte hasta soltarse
 const FRAC_A = RE.MASAS[1] / (RE.MASAS[0] + RE.MASAS[1]);       // 2/3: lo que le toca al de menos masa
@@ -181,29 +184,27 @@ const XB0 = XA0 + RE.LC;                                        // orilla de atr
 const xA = t => XA0 - FRAC_A * sRel(t) * RE.S;                  // px
 const xB = t => XB0 + FRAC_B * sRel(t) * RE.S;
 const RE_FIN_T = RE.TAU + RE.T;
-// El ritmo: muy lento mientras empuja el resorte, y sube suave hasta 0.6 cuando se sueltan.
-function ritmoRe(t) {
-  if (t < RE.TAU) return RE.LENTO;
-  const u = (t - RE.TAU) / RE.RAMPA;
-  return u >= 1 ? RE.RITMO : RE.LENTO + (RE.RITMO - RE.LENTO) * (1 - Math.cos(Math.PI * u)) / 2;
-}
-// El reloj que corresponde a cada instante de la física, integrado una vez (d reloj = d t ÷ ritmo).
-const PASOS_RE = 3300, RELOJ_RE = [0];
-for (let i = 1; i <= PASOS_RE; i++) RELOJ_RE.push(RELOJ_RE[i - 1] + RE_FIN_T / PASOS_RE / ritmoRe((i - 0.5) / PASOS_RE * RE_FIN_T));
-const RE_FIN_MOV = RE.PAUSA + RELOJ_RE[PASOS_RE];
+// Dos fases, cada una con su cámara lenta pareja: el empujón, RE.LENTO veces más despacio; al
+// soltarse (t = τ), la imagen se detiene RE.CAMBIO s y sigue RE.DESPUES veces más despacio.
+const RE_EMPUJON = RE.TAU * RE.LENTO;                           // s de reloj que dura el empujón (4.5)
+const RE_SIGUE = RE.PAUSA + RE_EMPUJON + RE.CAMBIO;             // cuando vuelve a moverse
+const RE_FIN_MOV = RE_SIGUE + RE.T * RE.DESPUES;
 const RE_FIN = RE_FIN_MOV + 1;
 function fisicaRe(reloj) {
   const r = reloj - RE.PAUSA;
   if (r <= 0) return 0;
-  if (r >= RELOJ_RE[PASOS_RE]) return RE_FIN_T;
-  let lo = 0, hi = PASOS_RE;
-  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (RELOJ_RE[mid] <= r) lo = mid; else hi = mid; }
-  return (lo + (r - RELOJ_RE[lo]) / (RELOJ_RE[hi] - RELOJ_RE[lo])) / PASOS_RE * RE_FIN_T;
+  if (r <= RE_EMPUJON) return r / RE.LENTO;
+  if (reloj <= RE_SIGUE) return RE.TAU;
+  return Math.min(RE.TAU + (reloj - RE_SIGUE) / RE.DESPUES, RE_FIN_T);
 }
-const relojRe = t => {
-  const k = clamp(t / RE_FIN_T, 0, 1) * PASOS_RE, i = Math.floor(k);
-  return RE.PAUSA + (i >= PASOS_RE ? RELOJ_RE[PASOS_RE] : RELOJ_RE[i] + (k - i) * (RELOJ_RE[i + 1] - RELOJ_RE[i]));
-};
+// En qué momento del reloj pasa el segundo t (en t = τ, cuando la imagen se detiene).
+const relojRe = t => (t <= RE.TAU ? RE.PAUSA + Math.max(t, 0) * RE.LENTO : RE_SIGUE + (Math.min(t, RE_FIN_T) - RE.TAU) * RE.DESPUES);
+// El rótulo de cada fase; a la mitad de la pausa, cambia (se apaga y se vuelve a encender).
+const veces = n => 'cámara lenta: ' + n + ' veces más despacio';
+function rotuloRe(reloj) {
+  const u = (reloj - (RE.PAUSA + RE_EMPUJON)) / RE.CAMBIO;
+  return { txt: veces(u < 0.5 ? RE.LENTO : RE.DESPUES), op: u <= 0 || u >= 1 ? 1 : Math.abs(Math.cos(Math.PI * u)) };
+}
 
 /* ---------------- Se comprueba al cargar ---------------- */
 {
@@ -240,7 +241,10 @@ const relojRe = t => {
   if (!casi(RE.MASAS[0] * vA, RE.MASAS[1] * vB) || !casi(vA, 2) || !casi(vB, 1)) throw new Error('reacción: no salen a 2 y 1 u/s');
   if (xA(RE_FIN_T) - LARGO < 4 || xB(RE_FIN_T) + LARGO > 436) throw new Error('reacción: un carrito se sale');
   if (XA0 - LARGO - SEPARA - RE.F_MAX < 2 || XB0 + LARGO + SEPARA + RE.F_MAX > 438) throw new Error('reacción: una flecha se sale');
-  if (!casi(relojRe(fisicaRe(5)), 5, 1e-3)) throw new Error('reacción: el reloj no se invierte');
+  for (const r of [1.5, 3, 5, RE_SIGUE + 0.5, RE_SIGUE + 3, RE_FIN_MOV - 0.1]) if (!casi(relojRe(fisicaRe(r)), r, 1e-9)) throw new Error('reacción: el reloj no se invierte');
+  // Cada fase, pareja: la física avanza lo mismo en cada décima de segundo de reloj de la fase.
+  for (const [a, b, k] of [[RE.PAUSA, RE.PAUSA + RE_EMPUJON, RE.LENTO], [RE_SIGUE, RE_FIN_MOV, RE.DESPUES]])
+    for (let r = a; r + 0.1 <= b + 1e-9; r += 0.1) if (!casi((fisicaRe(r + 0.1) - fisicaRe(r)) * k, 0.1, 1e-9)) throw new Error('reacción: una fase no es pareja');
 }
 
 /* ================================================================
@@ -255,6 +259,7 @@ function inercia(svg) {
   texto({ x: 16, y: IN.PISOS[1] - 22, class: 'newton-carril' }, fondo, 'Con una fuerza constante');
   // La lectura del tiempo, a la derecha del nombre de la pista de arriba: el carrito pasa por debajo.
   const lectura = texto({ x: 424, y: IN.PISOS[0] - 22, class: 'newton-lectura', 'text-anchor': 'end', opacity: 0 }, svg, '');
+  texto({ x: 356, y: IN.PISOS[0] - 22, class: 'newton-nota', 'text-anchor': 'end' }, svg, 'cámara lenta');
 
   const capa = make('g', {}, svg);
   const marcas = [[], []], tramos = [[], []];
@@ -319,6 +324,7 @@ function proporcion(svg) {
   // Lo que sale, en la columna de los nombres, debajo de cada uno.
   const resultados = PR.RESULTADOS.map((r, i) => texto({ x: 14, y: PR.PISOS[i] + 14, class: 'newton-resultado', opacity: 0 }, svg, r));
   const lectura = texto({ x: 14, y: 22, class: 'newton-lectura' }, svg, '');
+  texto({ x: 426, y: 22, class: 'newton-nota', 'text-anchor': 'end' }, svg, 'cámara lenta');
 
   const capa = make('g', {}, svg);
   const marcas = PR.AS.map((_, i) => {
@@ -387,10 +393,14 @@ function reaccion(svg) {
   const fA = texto({ class: 'newton-fuerza', 'text-anchor': 'middle', opacity: 0 }, svg, 'F');
   const fB = texto({ class: 'newton-fuerza', 'text-anchor': 'middle', opacity: 0 }, svg, 'F');
   const Y_RES = RE.PISO - Y_FUERZA, VUELTAS = 6, AMPLITUD = 1.3;
+  const rotulo = texto({ x: 430, y: 18, class: 'newton-nota', 'text-anchor': 'end' }, svg, '');
 
   let t = 0;
   function draw(reloj) {
     const tv = fisicaRe(reloj);
+    const ro = rotuloRe(reloj);
+    if (rotulo.textContent !== ro.txt) rotulo.textContent = ro.txt;
+    set(rotulo, { opacity: r2(ro.op) });
     const a = xA(tv), b = xB(tv);
     // El solo va hacia la izquierda: su orilla de atrás (la derecha) está en a.
     solo.pon(a - LARGO, RE.PISO, a - XA0);

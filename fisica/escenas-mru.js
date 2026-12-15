@@ -15,8 +15,9 @@
    a 1, 3, 5, 7 y 9 m. A los 5 s los dos van en x = 25 m, uno al lado del otro: la misma rapidez
    media, pero sólo uno va en MRU. La imagen se congela al final, como una pausa: nadie frena.
    El auto es el de Gráficas I: 4.0 m de largo, 1.8 m de ancho, ejes a 1.25 m y 1.3 m del centro.
-   El movimiento va en cámara lenta (0.6 s de física por segundo) y con pausas entre los pasos:
-   primero se mueven y se dibuja la gráfica; luego aparecen los letreros de la gráfica. */
+   El movimiento va en cámara lenta (0.6 s de física por segundo), y lo dice un rótulo junto al reloj,
+   como en Conversiones; con pausas entre los pasos: primero se mueven y se dibuja la gráfica; luego
+   aparecen los letreros de la gráfica. */
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -173,6 +174,7 @@ function marcas(svg) {
   const autoB = dibujaAuto(svg, 'auto mru-auto--gris');
   const autoA = dibujaAuto(svg, 'auto');
   const lectura = make('text', { x: xT(T), y: 22, class: 'mru-lectura', 'text-anchor': 'end' }, svg);
+  make('text', { x: 360, y: 22, class: 'mru-nota', 'text-anchor': 'end' }, svg).textContent = 'cámara lenta';
 
   let t = 0;
 

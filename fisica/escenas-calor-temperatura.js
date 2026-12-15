@@ -6,8 +6,10 @@
 
    ---------------- El equilibrio ----------------
    Un bloque de hierro de 500 g (C_e = 0.11 cal/(g·°C), de la tabla de Gil) sale del agua hirviendo, a
-   100 °C, y baja colgado de un hilo a un vaso de precipitados con 550 g de agua a 23 °C. Cada uno
-   tiene su termómetro. El hierro cede 55 cal por cada grado que baja; el agua gana 550 por cada grado
+   100 °C, y baja colgado de un hilo a un vaso de precipitados con 550 g de agua a 23 °C. Un termómetro
+   de dos sondas mide a los dos, y cada lectura es la de lo que toca su sonda: la del hierro va metida
+   en un agujerito del bloque (su cable sube pegado al hilo) y la del agua cuelga del borde del vaso,
+   con la punta dentro del agua, junto a la pared. El hierro cede 55 cal por cada grado que baja; el agua gana 550 por cada grado
    que sube: 55 (100 − T_e) = 550 (T_e − 23), así que T_e = 30 °C, exacta. Lo que cede uno es, en cada
    cuadro, lo que gana el otro: con D = T_hierro − T_agua, T_hierro = T_e + D · 550/605 y
    T_agua = T_e − D · 55/605, así que 55 (100 − T_hierro) = 550 (T_agua − 23) siempre; y como D nunca
@@ -23,12 +25,15 @@
 
    ---------------- El mismo calor ----------------
    100 g de agua en un vaso y 100 g de hierro, a 20 °C, sobre dos lamparillas iguales: las dos llamas
-   les dan el mismo calor cada segundo, hasta 1,100 cal a cada uno. ΔT = Q/(m C_e): el agua sube
+   les dan el mismo calor cada segundo, hasta 1,100 cal a cada uno. El mismo termómetro de dos sondas:
+   una cuelga del borde del vaso, con la punta en el agua; la otra va metida en el cubito de hierro. ΔT = Q/(m C_e): el agua sube
    1,100/100 = 11 °C, hasta 31 °C, y el hierro 1,100/11 = 100 °C, hasta 120 °C: 1/0.11 ≈ 9 veces más.
    Las flechas de la llama miden lo mismo en las dos (el mismo calor cada segundo).
 
-   Los termómetros van a escala: la columna sube 1.75 px por grado (equilibrio, de 0 °C a 100 °C) o
-   1.25 px por grado (el mismo calor, de 0 °C a 140 °C), y marca lo que dice su número. Todo se
+   La pantalla del termómetro tiene una barra por sonda, a escala: sube 1.75 px por grado (equilibrio,
+   de 0 °C a 100 °C) o 1.25 px por grado (el mismo calor, de 0 °C a 140 °C), y marca lo que dice su
+   número. Los cables cuelgan sin cruzarse con nada; las sondas no tocan el vaso, el bloque ni las
+   flechas (ver «Se comprueba al cargar» y scratch/rigor-fisica). Todo se
    comprueba al cargar (ver «Se comprueba al cargar»). */
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -167,25 +172,32 @@ const PRUEBA = (() => {
    Las piezas del dibujo
    ================================================================ */
 const MESA = 284;
-// Un termómetro: tubo, bulbo y columna. y(T) = y0 − k T. Marca de 20 en 20 (o de 10 en 10) del lado
-// que se le pida. Devuelve pon(T).
+// El termómetro de dos sondas: una caja sobre la mesa, de LECTOR.x1 a LECTOR.x2, con una barra por sonda
+// en su pantalla (las dos barras, a la misma escala) y una toma por cable en su costado izquierdo.
+const LECTOR = { x1: 206, x2: 332, arriba: 24, nombres: 266 };
+function caja(svg, tomas) {
+  const g = make('g', {}, svg);
+  make('rect', { class: 'calor-lector', x: LECTOR.x1, y: LECTOR.arriba, width: LECTOR.x2 - LECTOR.x1, height: MESA - LECTOR.arriba, rx: 8 }, g);
+  for (const y of tomas) make('rect', { class: 'calor-lector__toma', x: LECTOR.x1 - 3.5, y: y - 4, width: 4, height: 8, rx: .8 }, g);
+}
+// La barra de una sonda: y(T) = y0 − k T, de 0 °C a tope. Devuelve pon(T).
 function termometro(svg, x, y0, k, tope, nombre) {
   const g = make('g', { class: 'calor-termometro' }, svg);
-  const yTope = y0 - k * tope - 12, yBulbo = y0 + 18;
-  make('rect', { class: 'calor-termometro__tubo', x: x - 5.5, y: yTope, width: 11, height: yBulbo - yTope, rx: 5.5 }, g);
-  make('circle', { class: 'calor-termometro__tubo', cx: x, cy: yBulbo, r: 9.5 }, g);
-  make('circle', { class: 'calor-termometro__bulbo', cx: x, cy: yBulbo, r: 6.5 }, g);
-  const col = make('rect', { class: 'calor-termometro__columna', x: x - 2, y: y0, width: 4, height: yBulbo - y0 }, g);
+  const yTope = y0 - k * tope - 12, yBase = y0 + 6;
+  make('rect', { class: 'calor-termometro__tubo', x: x - 5.5, y: yTope, width: 11, height: yBase - yTope, rx: 5.5 }, g);
+  const col = make('rect', { class: 'calor-termometro__columna', x: x - 2, y: y0, width: 4, height: 3.5 }, g);
   const lectura = texto({ class: 'calor-lectura', x, y: yTope - 8, 'text-anchor': 'middle' }, g, '');
-  texto({ class: 'calor-nombre', x, y: MESA, 'text-anchor': 'middle' }, g, nombre);
+  texto({ class: 'calor-nombre', x, y: LECTOR.nombres, 'text-anchor': 'middle' }, g, nombre);
   return {
     pon(t) {
       const y = y0 - k * t;
-      set(col, { y, height: yBulbo - y });
+      set(col, { y, height: y0 + 3.5 - y });
       lectura.textContent = grados(t);
     }
   };
 }
+// La punta de una sonda: un tubito de metal de 3.5 px de grueso, de y1 a y2.
+const punta = (g, x, y1, y2) => make('rect', { class: 'calor-sonda__punta', x: x - 1.75, y: y1, width: 3.5, height: y2 - y1, rx: 1.75 }, g);
 // La escala compartida entre dos termómetros: rayitas en cada tubo y los números en medio.
 function escala(svg, x1, x2, y0, k, tope, cada) {
   const g = make('g', { class: 'calor-escala' }, svg);
@@ -238,20 +250,30 @@ const SE = 12.5;                                     // px por cm
 const XV = 102.5, YF = MESA - 3;                     // el centro del vaso y su fondo por dentro
 const yDeCm = h => YF - h * SE;
 const TE_Y0 = 240, TE_K = 1.75;                      // los termómetros: 0 °C en y = 240, 1.75 px por grado
-const XH = 238, XA = 298;                            // el termómetro del hierro y el del agua
+const XH = 238, XA = 298;                            // las barras del hierro y del agua
+// Las sondas: la del hierro, metida en el bloque a 6 px de su centro (su cable sube junto al hilo); la del
+// agua, colgada del borde derecho del vaso, con la punta en el agua a 5 px de la pared.
+const XS_H = XV + 6, XS_A = 160, TOMAS_EQ = [40, 160];
 function escenaEquilibrio(svg) {
   const fondo = make('g', {}, svg);
-  make('path', { class: 'calor-mesa', d: `M0,${MESA}H215` }, fondo);
+  make('path', { class: 'calor-mesa', d: `M0,${MESA}H${LECTOR.x2 + 2}` }, fondo);
   const anchoV = EQ.D * SE, altoV = EQ.H * SE, a = EQ.LADO * SE;
   // El agua de atrás, el bloque, el agua de adelante (translúcida) y su superficie.
   const aguaAtras = make('rect', { class: 'calor-agua', x: XV - anchoV / 2, y: 0, width: anchoV, height: 0 }, svg);
   const hilo = make('path', { class: 'calor-hilo', d: 'M0,0' }, svg);
+  const cableH = make('path', { class: 'calor-sonda', d: 'M0,0' }, svg);
   const bloque = make('g', {}, svg);
   make('rect', { class: 'calor-metal', x: -a / 2, y: -a, width: a, height: a, rx: 1.2 }, bloque);
   make('path', { class: 'calor-metal__luz', d: `M${r2(-a / 2 + 1.5)},${r2(-1.5)}V${r2(-a + 1.5)}H${r2(a / 2 - 1.5)}` }, bloque);
   make('path', { class: 'calor-metal__sombra', d: `M${r2(a / 2 - 1.5)},${r2(-a + 3)}V${r2(-1.5)}H${r2(-a / 2 + 3)}` }, bloque);
   make('path', { class: 'calor-metal__brillo', d: `M${r2(-a / 2 + 6)},${r2(-a + 6)}l9,0M${r2(-a / 2 + 6)},${r2(-a + 6)}l0,6` }, bloque);
   make('circle', { class: 'calor-argolla', cx: 0, cy: r2(-a - 2.5), r: 2.5 }, bloque);
+  punta(bloque, XS_H - XV, r2(-a - 6), r2(-a));
+  // La sonda del agua: su punta, en el agua; el cable sube junto a la pared, pasa por el borde y cuelga
+  // hasta su toma. Va antes del agua de adelante, para que se vea dentro.
+  const sondaA = make('g', {}, svg);
+  make('path', { class: 'calor-sonda', d: `M${XS_A},250V120Q${XS_A},114.5 ${XV + anchoV / 2},114.5Q170,114.5 170,121C170,146 180,${TOMAS_EQ[1]} ${LECTOR.x1 - 3.5},${TOMAS_EQ[1]}` }, sondaA);
+  punta(sondaA, XS_A, 250, 266);
   const aguaFrente = make('rect', { class: 'calor-agua calor-agua--frente', x: XV - anchoV / 2, y: 0, width: anchoV, height: 0 }, svg);
   const superficie = make('path', { class: 'calor-agua__superficie', d: 'M0,0' }, svg);
   // El vaso, encima de todo.
@@ -260,8 +282,10 @@ function escenaEquilibrio(svg) {
   const flechas = make('g', { class: 'calor-flechas' }, svg);
   const fIzq = flecha(flechas), fDer = flecha(flechas);
   const rotulo = texto({ class: 'calor-rotulo', x: 0, y: 0, 'text-anchor': 'middle', opacity: 0 }, flechas, 'calor');
-  const LMAX = (anchoV - a) / 2 - 8;
-  // Los termómetros, su escala y la línea de T_e.
+  // Las flechas llegan hasta 3 px antes de la sonda del agua.
+  const LMAX = (anchoV - a) / 2 - 13;
+  // El termómetro: su caja, su escala, la línea de T_e y una barra por sonda.
+  caja(svg, TOMAS_EQ);
   escala(svg, XH, XA, TE_Y0, TE_K, 100, 20);
   const yTe = TE_Y0 - TE_K * EQ.TE;
   make('path', { class: 'calor-guia', d: `M${XH - 12},${r2(yTe)}H${XA + 12}` }, svg);
@@ -282,6 +306,8 @@ function escenaEquilibrio(svg) {
     set(superficie, { d: `M${r2(XV - anchoV / 2)},${r2(yAgua)}H${r2(XV + anchoV / 2)}` });
     set(bloque, { transform: `translate(${XV} ${r2(yBase)})` });
     set(hilo, { d: `M${XV},-2V${r2(yBase - a - 5)}` });
+    // El cable de la sonda del hierro sube pegado al hilo, se dobla arriba y cuelga hasta su toma.
+    set(cableH, { d: `M${XS_H},${r2(yBase - a - 6)}V28Q${XS_H},16 ${XS_H + 12},16C150,16 178,${TOMAS_EQ[0]} ${LECTOR.x1 - 3.5},${TOMAS_EQ[0]}` });
     // Las flechas, a media altura de lo sumergido.
     const L = LMAX * e.flujo / EQ.FLUJO_MAX;
     const ySub = (Math.max(yBase - a, yAgua) + yBase) / 2;
@@ -298,7 +324,7 @@ function escenaEquilibrio(svg) {
 /* ---------------- El mismo calor ---------------- */
 const SM = 10;                                       // px por cm
 const MC_Y0 = 240, MC_K = 1.25;                      // 0 °C en y = 240, 1.25 px por grado
-const XTA = 245, XTH = 305;
+const XTA = 238, XTH = 298, TOMAS_MC = [84, 136];
 // Una lamparilla de alcohol con su tripié y su rejilla: x, el centro. Devuelve la llama y la flecha.
 function estufa(g, x) {
   const base = MESA, alto = 4 * SM, ancho = 6 * SM;
@@ -316,12 +342,17 @@ function estufa(g, x) {
 }
 function escenaMismoCalor(svg) {
   const fondo = make('g', {}, svg);
-  make('path', { class: 'calor-mesa', d: `M0,${MESA}H205` }, fondo);
+  make('path', { class: 'calor-mesa', d: `M0,${MESA}H${LECTOR.x2 + 2}` }, fondo);
   const XAG = 55, XFE = 150;
   const eA = estufa(fondo, XAG), eH = estufa(fondo, XFE);
   // El agua: un vaso de 5.5 cm por dentro con 100 cm³: 4.21 cm de agua.
   const anchoV = 5.5 * SM, altoV = 7 * SM, yF = eA.yRejilla - 4.5;
   const hAgua = MC.M / (Math.PI * 2.75 * 2.75);
+  // La sonda del agua cuelga del borde derecho del vaso, con la punta en el agua a 5 px de la pared; su cable
+  // cuelga hasta la toma. Va antes del agua, para que se vea dentro.
+  const xs = XAG + anchoV / 2 - 5, yB = r2(yF - altoV);
+  make('path', { class: 'calor-sonda', d: `M${xs},138V${yB + 3.5}Q${xs},${yB - 3.5} ${XAG + anchoV / 2},${yB - 3.5}Q${xs + 10},${yB - 3.5} ${xs + 10},${yB + 3.5}C${xs + 12.5},110 180,100 ${LECTOR.x1 - 3.5},${TOMAS_MC[0]}` }, fondo);
+  punta(fondo, xs, 138, 154);
   make('rect', { class: 'calor-agua', x: XAG - anchoV / 2, y: r2(yF - hAgua * SM), width: anchoV, height: r2(hAgua * SM) }, fondo);
   make('path', { class: 'calor-agua__superficie', d: `M${XAG - anchoV / 2},${r2(yF - hAgua * SM)}H${XAG + anchoV / 2}` }, fondo);
   vaso(fondo, XAG, anchoV, altoV, yF);
@@ -331,11 +362,15 @@ function escenaMismoCalor(svg) {
   make('rect', { class: 'calor-metal', x: -a / 2, y: -a, width: a, height: a, rx: 1 }, bloque);
   make('path', { class: 'calor-metal__luz', d: `M${r2(-a / 2 + 1.2)},${r2(-1.2)}V${r2(-a + 1.2)}H${r2(a / 2 - 1.2)}` }, bloque);
   make('path', { class: 'calor-metal__sombra', d: `M${r2(a / 2 - 1.2)},${r2(-a + 2.4)}V${r2(-1.2)}H${r2(-a / 2 + 2.4)}` }, bloque);
+  // La sonda del hierro, metida en un agujerito del cubito; su cable sube, se dobla y cuelga hasta su toma.
+  punta(bloque, 0, r2(-a - 6), r2(-a));
+  make('path', { class: 'calor-sonda', d: `M${XFE},${r2(yR - a - 6)}V126Q${XFE},117 ${XFE + 9},117C180,117 186,${TOMAS_MC[1]} ${LECTOR.x1 - 3.5},${TOMAS_MC[1]}` }, fondo);
   // Las flechas de calor, de la llama a la rejilla: miden lo mismo en las dos.
   const flechas = make('g', { class: 'calor-flechas' }, svg);
   const fA = flecha(flechas), fH = flecha(flechas);
   const LMAX = (eA.yLlama - 31) - (eA.yRejilla + 4);
-  // Los termómetros y su escala, de 0 °C a 140 °C.
+  // El termómetro: su caja, su escala, de 0 °C a 140 °C, y una barra por sonda.
+  caja(svg, TOMAS_MC);
   escala(svg, XTA, XTH, MC_Y0, MC_K, 140, 20);
   const tA = termometro(svg, XTA, MC_Y0, MC_K, 140, 'agua');
   const tH = termometro(svg, XTH, MC_Y0, MC_K, 140, 'hierro');

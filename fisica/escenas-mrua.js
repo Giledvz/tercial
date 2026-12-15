@@ -12,8 +12,8 @@
    que entre marca y marca hay 1, 3, 5 y 7 m. Sus llantas giran sin patinar: el ángulo que giran es
    lo que avanzó entre el radio (ω = v/r). La v–t es una recta de pendiente 2 m/s²; la x–t, una
    parábola (una Bézier cuadrática exacta: el control está donde se cruzan sus tangentes).
-   Va en cámara lenta (0.6 s de física por segundo), con una pausa al principio y otra antes de
-   cada letrero. La imagen se congela al final, como una pausa: nadie frena.
+   Va en cámara lenta (0.6 s de física por segundo), y lo dice un rótulo en el renglón del reloj,
+   como en Conversiones; con una pausa al principio y otra antes de cada letrero. La imagen se congela al final, como una pausa: nadie frena.
 
    ---------------- Una pelota hacia arriba ----------------
    Una persona (1.70 m) lanza hacia arriba una pelota de 22 cm a 10 m/s y la vuelve a atrapar.
@@ -21,9 +21,12 @@
    v = 10 − 10t. Sube 1 s, se detiene 5 m arriba y vuelve a la mano a 10 m/s, hacia abajo, a los
    2 s. La regla de la izquierda y la gráfica h–t de la derecha tienen la misma escala (38 px por
    metro): la pelota y su punto de la gráfica van siempre a la misma altura, unidos por una guía.
-   La h–t también es una Bézier exacta (control en t/2, 5t). Cámara lenta de 0.4, y cerca de lo
-   más alto todavía más lenta (hasta 0.08): la pelota nunca se queda quieta, así que v = 0 dura
-   sólo un instante, como dice la lección. Al final aparece el vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
+   La h–t también es una Bézier exacta (control en t/2, 5t). Cámara lenta pareja, 0.4 s de física
+   por segundo, de principio a fin, y lo dice un rótulo: la pelota frena y acelera siempre igual
+   (a = −10 m/s²), así que arriba no se queda flotando; v = 0 dura sólo un instante, como dice la
+   lección. La lectura avanza de décima en décima de segundo y h y v salen de ese mismo t: los tres
+   números son de un mismo instante (t = 1.5 s, h = 3.75 m, v = −5.0 m/s). Al final aparece el
+   vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -170,6 +173,7 @@ function carrito(svg) {
   const lecturaT = make('tspan', {}, lectura);
   const lecturaX = make('tspan', { dx: 16 }, lectura);
   const lecturaV = make('tspan', { dx: 16 }, lectura);
+  texto({ x: 426, y: 20, class: 'mrua-nota', 'text-anchor': 'end' }, svg, 'cámara lenta');
   const flecha = make('g', { class: 'mrua-flecha' }, svg);
   const flechaCuerpo = make('path', { class: 'pista__flecha', d: 'M0,0' }, flecha);
   const flechaPunta = make('path', { class: 'pista__flecha-punta', d: 'M0,0' }, flecha);
@@ -281,30 +285,18 @@ const REGLA = 40;                              // x de la regla
 const AXP = 168, TSP = 116;                    // la gráfica: t = 0 en AXP, 116 px por segundo
 const H_GRAF = 5.5;                            // m: hasta dónde llega el eje h de la gráfica
 const tP = t => AXP + t * TSP;
+// Cámara lenta pareja: 0.4 s de física por cada segundo de la escena, todo el vuelo (el mismo factor
+// arriba que abajo: un ritmo que cambia haría parecer que la pelota flota arriba).
 const RITMO_P = 0.4, PAUSA_P = 1.0, POR_MS_P = 3;
-// Cerca de lo más alto (0.18 s de física a cada lado) el ritmo baja suave hasta 0.08 y vuelve a subir.
-const RITMO_ARRIBA = 0.08, ANCHO_ARRIBA = 0.18;
-function ritmoP(t) {
-  const u = Math.abs(t - T_ARRIBA) / ANCHO_ARRIBA;
-  return u >= 1 ? RITMO_P : RITMO_P - (RITMO_P - RITMO_ARRIBA) * (1 + Math.cos(Math.PI * u)) / 2;
-}
-// El reloj que corresponde a cada instante de la física, integrado una vez (d reloj = d t ÷ ritmo).
-const PASOS_P = 2000, RELOJ_P = [0];
-for (let i = 1; i <= PASOS_P; i++) RELOJ_P.push(RELOJ_P[i - 1] + T_AIRE / PASOS_P / ritmoP((i - 0.5) / PASOS_P * T_AIRE));
-const SUBE_FIN = PAUSA_P + RELOJ_P[PASOS_P / 2];   // T_ARRIBA es justo la mitad del vuelo
+const SUBE_FIN = PAUSA_P + T_ARRIBA / RITMO_P;
 const BAJA_INICIO = SUBE_FIN;
-const BAJA_FIN = PAUSA_P + RELOJ_P[PASOS_P];
+const BAJA_FIN = PAUSA_P + T_AIRE / RITMO_P;
 const LETRERO_VERTICE = BAJA_FIN + 0.7;
 const FIN_P = LETRERO_VERTICE + 0.8;
-// Del reloj de la escena al tiempo de la física: sube, pasa despacio por lo más alto y baja.
-function fisicaP(reloj) {
-  const r = reloj - PAUSA_P;
-  if (r <= 0) return 0;
-  if (r >= RELOJ_P[PASOS_P]) return T_AIRE;
-  let lo = 0, hi = PASOS_P;
-  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (RELOJ_P[m] <= r) lo = m; else hi = m; }
-  return (lo + (r - RELOJ_P[lo]) / (RELOJ_P[hi] - RELOJ_P[lo])) / PASOS_P * T_AIRE;
-}
+// Del reloj de la escena al tiempo de la física.
+const fisicaP = reloj => clamp((reloj - PAUSA_P) * RITMO_P, 0, T_AIRE);
+// La lectura, de décima en décima de segundo (el 1e-9, para que 0.3 / 0.1 no quede en 2.999…).
+const decimaP = tv => Math.floor(tv * 10 + 1e-9) / 10;
 
 // La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso.
 // Mide 1.70 m; el brazo de enfrente, arriba, sostiene la pelota sobre la palma.
@@ -422,6 +414,7 @@ function pelota(svg) {
   const lecturaT = make('tspan', {}, lectura);
   const lecturaH = make('tspan', { dx: 16 }, lectura);
   const lecturaV = make('tspan', { dx: 16 }, lectura);
+  texto({ x: 438, y: 38, class: 'mrua-nota', 'text-anchor': 'end' }, svg, 'cámara lenta');
 
   let t = 0;
 
@@ -449,9 +442,11 @@ function pelota(svg) {
     set(arriba, { opacity: enArriba });
     set(fantasma, { opacity: reloj > BAJA_INICIO ? suave((reloj - BAJA_INICIO) / 0.4) * 0.3 : 0 });
     set(vertice, { opacity: suave((reloj - LETRERO_VERTICE) / 0.6) });
-    lecturaT.textContent = 't = ' + tv.toFixed(1) + NB + 's';
-    lecturaH.textContent = 'h = ' + uno(h) + NB + 'm';
-    lecturaV.textContent = 'v = ' + conSigno(v) + NB + 'm/s';
+    // t, de décima en décima; h y v, de ese mismo t: h sale exacta con dos decimales y v con uno.
+    const tl = decimaP(tv);
+    lecturaT.textContent = 't = ' + tl.toFixed(1) + NB + 's';
+    lecturaH.textContent = 'h = ' + hP(tl).toFixed(2) + NB + 'm';
+    lecturaV.textContent = 'v = ' + conSigno(vP(tl)) + NB + 'm/s';
   }
 
   function empieza(animar) {

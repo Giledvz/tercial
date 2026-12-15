@@ -11,7 +11,9 @@
      calor, 5 van a la energía interna y 2 al trabajo. Aquí nR = PV/T = 120 kPa × 3 L / 300 K = 1.2 J/K, así que cada
      100 K son W = 120 J, ΔU = 300 J y Q = 420 J. A la derecha, la gráfica de P contra V (el rectángulo bajo la recta de
      120 kPa mide W: 26 px por litro y 0.8 px por kPa) y tres barras, a 6 J por px: Q, ΔU y W, con W pegada al final de
-     ΔU, para que se vea que juntas miden lo que Q.
+     ΔU, para que se vea que juntas miden lo que Q. El termómetro es de escuadra: entra por la pared derecha, abajo
+     (por arriba no puede: el émbolo se mueve), con el bulbo dentro del aire, y sube por fuera, donde se lee. Así mide
+     el aire que toca.
    · La máquina térmica («maquina»): una fuente caliente a 500 K (227 °C), la máquina y una fuente fría a 300 K (27 °C).
      La máquina toma Q_c = 1,000 J, hace W = 300 J y tira Q_f = 700 J: Q_c = W + Q_f. El ancho de cada flecha es
      proporcional a sus joules, a 0.06 px por joule: 60, 18 y 42 px (60 = 18 + 42), y su punta va en el sentido en que
@@ -21,7 +23,10 @@
    ---------------- Cómo se mueven las partículas ----------------
    Como en Los gases ideales: discos de 3 px de radio, de la misma masa, con choques elásticos entre ellos y contra las
    paredes; cada choque se resuelve en el instante exacto en que se tocan, así que nada atraviesa nada ni se enciman.
-   En las paredes y el fondo rebotan con el mismo ángulo con que llegan. El émbolo sólo sube: la partícula que lo
+   En las paredes y el fondo rebotan con el mismo ángulo con que llegan. El termómetro, dentro del aire, es un círculo
+   (el bulbo) y una franja (el tubo, hasta la pared): en el bulbo rebotan como en un espejo curvo (se invierte su
+   velocidad a lo largo de la línea que une los centros) y en el tubo, como en el fondo; ninguna empieza encima de él.
+   El émbolo sólo sube: la partícula que lo
    alcanza rebota como en una pared quieta. Al final de cada paso, la suma de los cuadrados de las velocidades se
    ajusta a la que pide la temperatura (proporcional a los kelvin): al calentar, todas las velocidades crecen en la
    misma proporción, así que la rapidez va con la raíz de los kelvin (a 500 K, √(5/3) ≈ 1.29 veces la de 300 K). El
@@ -82,13 +87,34 @@ const C = {
   N: 24,                    // las partículas: siempre las mismas
   H: 1 / 240,               // el paso de la simulación, en s
   VRMS: 50,                 // a 300 K, la rapidez cuadrática media, en px/s
-  TERMO: { x: 184, bulbo: 252, r: 8, cero: 236, porGrado: 0.5, tope: 84, ancho: 10 },
+  // El termómetro en escuadra: de pie en x (por fuera), acostado en y (cruza la pared), con el bulbo en bulboX
+  // (dentro del aire) y el doblez de radio curva; 0 °C en cero y porGrado px por grado.
+  TERMO: { x: 184, y: 246, bulboX: 156, r: 6.5, curva: 9, cero: 236, porGrado: 0.5, tope: 84, ancho: 10 },
   PARRILLA: { x0: 52, x1: 188, y0: 267, y1: 291 },
   GRAF: { ox: 296, oy: 150, sx: 26, sy: 0.8, finV: 466, finP: 22 },   // V en L, P en kPa
   BARRAS: { x0: 336, porJ: 1 / 6, filas: [203, 229, 255], alto: 14, rotulo: 330 }
 };
 const cara = V => C.PISO - C.LITRO * V;               // la cara de abajo del émbolo con V litros
 const yTermo = gradosC => C.TERMO.cero - C.TERMO.porGrado * gradosC;
+// Lo que ocupa el termómetro dentro del aire, para los choques: el bulbo y el tubo, con el medio grueso de su borde
+// (1.5 px), más el radio de la partícula. DB: distancia del centro del bulbo; DW: del eje del tubo.
+const TB = { cx: C.TERMO.bulboX, cy: C.TERMO.y, DB: C.TERMO.r + 0.75 + C.RP, DW: C.TERMO.ancho / 2 + 0.75 + C.RP };
+TB.DB2 = TB.DB * TB.DB;
+// ¿Una partícula con centro en (px, py) toca el termómetro (o queda a menos de m px)?
+const tocaTermo = (px, py, m = 0) => Math.hypot(px - TB.cx, py - TB.cy) < TB.DB + m || (px >= TB.cx && Math.abs(py - TB.cy) < TB.DW + m);
+// Cuánto tiene que alejarse del eje del termómetro, hacia arriba o hacia abajo, una partícula en px.
+const holguraTermo = px => Math.max(px >= TB.cx ? TB.DW : 0, Math.abs(px - TB.cx) < TB.DB ? Math.sqrt(TB.DB2 - (px - TB.cx) ** 2) : 0);
+// El contorno del tubo en escuadra (sin el bulbo) y el de su columna, de medio ancho h, hasta la altura yt.
+function tuboEscuadra(tm) {
+  const w = tm.ancho / 2, R = tm.curva, xe = tm.x, ye = tm.y;
+  return `M${tm.bulboX},${ye - w}H${xe - R}A${R - w},${R - w} 0 0 0 ${xe - w},${ye - R}V${tm.tope + w}` +
+    `A${w},${w} 0 0 1 ${xe + w},${tm.tope + w}V${ye - R}A${R + w},${R + w} 0 0 1 ${xe - R},${ye + w}H${tm.bulboX}Z`;
+}
+function columnaEscuadra(tm, yt, h = 2) {
+  const R = tm.curva, xe = tm.x, ye = tm.y;
+  return `M${tm.bulboX},${ye - h}H${xe - R}A${R - h},${R - h} 0 0 0 ${xe - h},${ye - R}V${r2(yt)}H${xe + h}` +
+    `V${ye - R}A${R + h},${R + h} 0 0 1 ${xe - R},${ye + h}H${tm.bulboX}Z`;
+}
 const xV = V => C.GRAF.ox + C.GRAF.sx * V;
 const yP = P => C.GRAF.oy - C.GRAF.sy * P;
 
@@ -147,6 +173,8 @@ function nuevoEstado() {
     const col = i % 4, fila = (i - col) / 4;
     x[i] = C.X0 + cx * col + m + (cx - 2 * m) * az();
     y[i] = cara(3) + cy * fila + m + (cy - 2 * m) * az();
+    // La que caería encima del termómetro se baja (o se sube) lo justo para no tocarlo, y 1 px más.
+    if (tocaTermo(x[i], y[i], 1)) y[i] = TB.cy + (y[i] >= TB.cy ? 1 : -1) * (holguraTermo(x[i]) + 1);
   }
   const rap = CUANTILES.slice();
   for (let i = rap.length - 1; i > 0; i--) { const j = Math.floor(az() * (i + 1)); [rap[i], rap[j]] = [rap[j], rap[i]]; }
@@ -156,7 +184,7 @@ function nuevoEstado() {
     vx[i] = signo * rap[i] * (1 - s * s) / d;
     vy[i] = signo * rap[i] * 2 * s / d;
   }
-  const e = { k: 0, x, y, vx, vy, maxVueltas: 0, golpesEmbolo: 0, impulsoEmbolo: 0, golpesPared: 0, choques: 0 };
+  const e = { k: 0, x, y, vx, vy, maxVueltas: 0, golpesEmbolo: 0, impulsoEmbolo: 0, golpesPared: 0, choques: 0, golpesTermo: 0 };
   ajusta(e, A.T(0));
   return e;
 }
@@ -184,6 +212,14 @@ function paso(e) {
       if (vy[i] > 0) { c = (fondo - y[i]) / vy[i]; if (c < dt) { dt = c; tipo = 2; a = i; } }
       const rel = vy[i] - u;
       if (rel < 0) { c = (techo - y[i]) / rel; if (c < dt) { dt = c; tipo = 3; a = i; } }
+      // El termómetro: el bulbo (tipo 5) y las caras de arriba y de abajo del tubo, del bulbo a la pared (tipo 6).
+      const ex = x[i] - TB.cx, ey = y[i] - TB.cy, eb = ex * vx[i] + ey * vy[i];
+      if (eb < 0) {
+        const ev = vx[i] * vx[i] + vy[i] * vy[i], ec = ex * ex + ey * ey - TB.DB2, ed = eb * eb - ev * ec;
+        if (ed >= 0) { c = ec <= 0 ? 0 : (-eb - Math.sqrt(ed)) / ev; if (c < dt) { dt = c; tipo = 5; a = i; } }
+      }
+      if (vy[i] > 0 && ey <= -TB.DW + 1e-6) { c = (-TB.DW - ey) / vy[i]; if (x[i] + vx[i] * c >= TB.cx && c < dt) { dt = c; tipo = 6; a = i; } }
+      else if (vy[i] < 0 && ey >= TB.DW - 1e-6) { c = (TB.DW - ey) / vy[i]; if (x[i] + vx[i] * c >= TB.cx && c < dt) { dt = c; tipo = 6; a = i; } }
       for (let j = i + 1; j < n; j++) {
         const dx = x[j] - x[i], dy = y[j] - y[i], wx = vx[j] - vx[i], wy = vy[j] - vy[i];
         const bb = dx * wx + dy * wy;
@@ -201,6 +237,12 @@ function paso(e) {
     if (tipo === 1) { vx[a] = -vx[a]; e.golpesPared++; }
     else if (tipo === 2) { vy[a] = -vy[a]; e.golpesPared++; }
     else if (tipo === 3) { e.impulsoEmbolo -= 2 * vy[a]; vy[a] = -vy[a]; e.golpesEmbolo++; }   // el émbolo sube: rebota como en una pared quieta
+    else if (tipo === 5) {
+      // En el bulbo: se invierte la componente de la velocidad sobre la línea que une los centros.
+      const dx = x[a] - TB.cx, dy = y[a] - TB.cy, d = Math.sqrt(dx * dx + dy * dy), nx = dx / d, ny = dy / d;
+      const p = vx[a] * nx + vy[a] * ny;
+      vx[a] -= 2 * p * nx; vy[a] -= 2 * p * ny; e.golpesTermo++;
+    } else if (tipo === 6) { vy[a] = -vy[a]; e.golpesTermo++; }
     else {
       // Choque elástico entre dos de la misma masa: intercambian la componente de su velocidad sobre la línea
       // que une sus centros (que en el choque mide 2 radios).
@@ -327,11 +369,12 @@ function dibujaCalor(svg) {
   let d = '';
   for (let k = 0; k <= 11; k++) { const yk = C.PISO - 18 * k; d += `M${k % 2 ? 57 : 53},${yk}H${C.X0 - C.PARED}`; }
   make('path', { class: 'lt-marca', d }, g);
-  // El termómetro, pegado a la pared: su tubo, su bulbo y la columna; una marca cada 50 °C.
+  // El termómetro en escuadra: el bulbo dentro del aire, el tubo cruza la pared y sube por fuera; la columna sale
+  // del bulbo y sube con la temperatura; una marca cada 50 °C.
   const tm = C.TERMO, w = tm.ancho;
-  make('rect', { class: 'lt-termo-tubo', x: tm.x - w / 2, y: tm.tope, width: w, height: tm.bulbo - tm.tope, rx: w / 2 }, g);
-  make('circle', { class: 'lt-termo-bulbo', cx: tm.x, cy: tm.bulbo, r: tm.r }, g);
-  const columna = make('rect', { class: 'lt-termo-columna', x: tm.x - 2, y: tm.bulbo - 20, width: 4, height: 20 }, g);
+  make('path', { class: 'lt-termo-tubo', d: tuboEscuadra(tm) }, g);
+  make('circle', { class: 'lt-termo-bulbo', cx: tm.bulboX, cy: tm.y, r: tm.r }, g);
+  const columna = make('path', { class: 'lt-termo-columna', d: columnaEscuadra(tm, yTermo(27)) }, g);
   let dt = '';
   for (let k = 0; k <= 6; k++) { const yk = yTermo(50 * k); dt += `M${tm.x + w / 2 + 1},${yk}H${tm.x + w / 2 + 6}`; }
   make('path', { class: 'lt-marca', d: dt }, g);
@@ -379,8 +422,7 @@ function escenaCalor(svg) {
     const tk = e.k * C.H, T = A.T(tk), V = volumen(T), en = energia(T), yc = cara(V);
     p.puntos.forEach((c, i) => set(c, { cx: e.x[i], cy: e.y[i] }));
     p.embolo.setAttribute('transform', `translate(0 ${r2(yc)})`);
-    const yt = yTermo(T - 273);
-    set(p.columna, { y: yt, height: C.TERMO.bulbo - yt });
+    set(p.columna, { d: columnaEscuadra(C.TERMO, yTermo(T - 273)) });
     set(p.brillo, { opacity: r2(parrilla(tk)) });
     set(p.area, { width: xV(V) - xV(3) });
     set(p.recta, { d: `M${xV(3)},${yP(P_KPA)}H${r2(xV(V))}` });
@@ -464,7 +506,8 @@ function piezasA(t) {
     caja(C.X0 - m, C.BORDE, C.X0, C.PISO + m, 'pared'), caja(C.X1, C.BORDE, C.X1 + m, C.PISO + m, 'pared'), caja(C.X0 - m, C.PISO, C.X1 + m, C.PISO + m, 'fondo'),
     caja(C.X0, yc, C.X1, C.PISO, 'gas'),
     caja(53, C.PISO - 18 * 11, C.X0 - m, C.PISO, 'escala'),
-    caja(tm.x - tm.r, tm.tope, tm.x + tm.ancho / 2 + 6, tm.bulbo + tm.r, 'termómetro'),
+    caja(tm.x - tm.ancho / 2, tm.tope, tm.x + tm.ancho / 2 + 6, tm.y + tm.ancho / 2, 'termómetro'),
+    caja(tm.bulboX - tm.r, tm.y - tm.r, tm.x, tm.y + tm.r, 'bulbo del termómetro'),
     caja(pr.x0, pr.y0, pr.x1, pr.y1, 'parrilla'),
     caja(C.X0, arriba, C.X1, yc, 'émbolo'), caja(ps.x, arriba - ps.alto, ps.x + ps.ancho, arriba, 'pesa'),
     caja(pe.x, arriba - ps.alto - pe.alto, pe.x + pe.ancho, arriba - ps.alto, 'perilla'),
@@ -528,6 +571,7 @@ const PRUEBA = (() => {
   const e = nuevoEstado();
   for (let i = 0; i < C.N; i++) {
     if (e.x[i] < C.X0 + C.RP || e.x[i] > C.X1 - C.RP || e.y[i] < cara(3) + C.RP || e.y[i] > C.PISO - C.RP) error('una partícula empieza fuera');
+    if (tocaTermo(e.x[i], e.y[i])) error('una partícula empieza encima del termómetro');
     for (let j = i + 1; j < C.N; j++) if (Math.hypot(e.x[j] - e.x[i], e.y[j] - e.y[i]) < 2 * C.RP + 1) error('dos partículas empiezan encimadas');
   }
   // La máquina: las flechas miden sus joules, la energía cuadra y la eficiencia queda debajo de la de Carnot.
