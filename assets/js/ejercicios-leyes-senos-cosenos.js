@@ -660,6 +660,7 @@
       if (s[0] + s[1] <= s[2] || s[0] + s[2] <= s[1] || s[1] + s[2] <= s[0]) return null;
       if (rectangulo(s[0] * s[0], s[1] * s[1], s[2] * s[2])) return null;
       if (s[0] === s[1] && s[1] === s[2]) return null;
+      if (formulas && s[0] === s[2]) return null; // con dos lados iguales, la fórmula del otro ángulo daría lo mismo
       enun = 'En el triángulo ABC conoces ' + N.x + ' = ' + s[0] + ', ' + N.y + ' = ' + s[1] + ' y ' + N.z + ' = ' + s[2] + '. ¿Qué usas para encontrar ' + N.X + '?';
       porque = 'Con los tres lados, cualquier ángulo sale despejando la ley de cosenos.';
       if (!formulas) {

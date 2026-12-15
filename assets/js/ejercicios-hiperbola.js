@@ -537,7 +537,7 @@
       enun = centroTxt + ', vértice ' + pto('V', V[0], V[1]) + ' y asíntotas de pendiente ± ' + mn + '/' + md;
       pasos = ['Del centro al vértice, a = ' + a + ', con el eje transverso ' + nombreEje(o) + '.',
         o === 'h' ? 'En la horizontal, la pendiente es b/a: b = ' + mn + '/' + md + ' · ' + a + ' = ' + b + '.'
-          : 'En la vertical, la pendiente es a/b: b = a ÷ ' + mn + '/' + md + ' = ' + a + ' · ' + md + '/' + mn + ' = ' + b + '.', bajo];
+          : 'En la vertical, la pendiente es a/b: b = a ÷ (' + mn + '/' + md + ') = ' + a + ' · ' + md + '/' + mn + ' = ' + b + '.', bajo];
       // La pendiente al revés: b sale entero sólo a veces.
       var bMal = o === 'h' ? a * md / mn : a * mn / md;
       if (bMal === Math.round(bMal) && bMal !== b) fijas.push({ val: vOrd(o, h, k, a2, bMal * bMal), err: 'En la ' + nombreEje(o) + ', la pendiente es ' + (o === 'h' ? 'b/a' : 'a/b') + ', no al revés: b = ' + b + '.' + plano(pasos) });

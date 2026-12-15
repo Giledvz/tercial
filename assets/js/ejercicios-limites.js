@@ -924,10 +924,10 @@
       if (!Number.isInteger(del) || del % 10 !== 0) return null;
       var recta = pol([b, m]);
       enun = '<span class="lim-junto">' + lim(a) + ' (' + recta + ') = ' + num(L) + '</span>, con ' + gr('ε') + ' = ' + dec(eps);
-      ask = 'La delta que lo garantiza';
+      ask = 'La delta más grande que lo garantiza';
       correcta = valDec(del);
       pasos = ['|f(x) − ' + par(L) + '| = |' + recta + ' − ' + par(L) + '| = ' + Math.abs(m) + '|' + fac(a) + '|.',
-        'Para que eso sea menor que ' + gr('ε') + ', basta |' + fac(a) + '| &lt; ' + gr('ε') + '/' + Math.abs(m) + ': ' + gr('δ') + ' = ' + dec(eps) + '/' + Math.abs(m) + ' = ' + negritas(dec(del)) + '.'];
+        'Eso es menor que ' + gr('ε') + ' justo cuando |' + fac(a) + '| &lt; ' + gr('ε') + '/' + Math.abs(m) + ': la ' + gr('δ') + ' más grande es ' + dec(eps) + '/' + Math.abs(m) + ' = ' + negritas(dec(del)) + '.'];
       tail = cola(pasos);
       fijas.push({ val: valDec(eps * Math.abs(m)), err: 'La pendiente estira las distancias: se divide ' + gr('ε') + ' entre ' + Math.abs(m) + ', no se multiplica.' + tail });
       otras.push({ val: valDec(eps), err: 'Con pendiente ' + num(m) + ', f(x) se mueve ' + Math.abs(m) + ' veces lo que x: ' + gr('δ') + ' tiene que ser más chica que ' + gr('ε') + '.' + tail });
@@ -936,7 +936,7 @@
       if (Number.isInteger(vuelta) && vuelta <= 400 * 10000) otras.push({ val: valDec(vuelta), err: 'La volteaste: ' + gr('δ') + ' = ' + gr('ε') + '/' + Math.abs(m) + '.' + tail });
       if (L !== 0 && Math.abs(L) !== Math.abs(m) && Number.isInteger(eps / Math.abs(L))) otras.push({ val: valDec(eps / Math.abs(L)), err: 'Se divide entre la pendiente, ' + Math.abs(m) + ', no entre el límite, ' + num(L) + '.' + tail });
       if (b !== 0 && Math.abs(b) !== Math.abs(m) && Math.abs(b) !== 1 && Number.isInteger(eps / Math.abs(b))) otras.push({ val: valDec(eps / Math.abs(b)), err: 'Se divide entre la pendiente, ' + Math.abs(m) + ', no entre la ordenada, ' + num(b) + '.' + tail });
-      if (Number.isInteger(eps / (2 * Math.abs(m)))) respaldo.push({ val: valDec(eps / (2 * Math.abs(m))), err: 'Basta ' + gr('ε') + '/' + Math.abs(m) + ': no hay que partirla a la mitad.' + tail });
+      if (Number.isInteger(eps / (2 * Math.abs(m)))) respaldo.push({ val: valDec(eps / (2 * Math.abs(m))), err: 'Ésa también lo garantiza, pero no es la más grande: basta ' + gr('ε') + '/' + Math.abs(m) + ', sin partirla a la mitad.' + tail });
       respaldo.push({ val: valDec(eps + Math.abs(m) * 10000), err: 'Se divide ' + gr('ε') + ' entre la pendiente, no se suma.' + tail });
       claves = ['δ|' + plano(recta) + '|' + a];
       datos.m = m; datos.b = b; datos.a = a; datos.L = L; datos.eps = eps; datos.del = del;
