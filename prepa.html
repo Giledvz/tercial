@@ -45,7 +45,16 @@
   @media (min-width: 1024px) {
     .home-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--space-7); align-items: start; }
     /* el riel arranca a la altura del eyebrow del hero ("NIVEL SUPERIOR…") */
-    .home-grid__rail { margin-top: 80px; position: sticky; top: var(--space-5); }
+    .home-grid__rail { margin-top: 80px; }
+  }
+  /* Al bajar, el título «Calendario …» se va con la página y el calendario se
+     queda fijo justo debajo del menú. Antes se quedaba fijo todo el riel a 20 px
+     del borde, y el título quedaba detrás de las palabras del menú. Para que el
+     calendario pueda quedarse fijo, el riel ocupa todo el alto de la columna. */
+  @media (min-width: 1024px) {
+    .home-grid__rail { align-self: stretch; }
+    .home-grid__rail > .cal-rail { height: 100%; }
+    .cal-rail > .cal-embed { position: sticky; top: calc(var(--site-nav-alto, 4.0625rem) + var(--space-5)); }
   }
   /* Calendario en el riel: acento del nivel = terracota (prepa). */
   #calendario { --nivel: var(--accent-terracota); margin-top: 0; }
