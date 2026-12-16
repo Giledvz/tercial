@@ -130,6 +130,210 @@
 }
 
 
+/* ------------------------------------------------------------
+   4.1b — Menú por materias (2026-12-15): botón «Materias», botón
+   «Menú» del celular y el panel. El nivel lo decide site-nav.js.
+   ------------------------------------------------------------ */
+
+/* ---------- Botón «Materias» en la barra: se ve como los demás enlaces ---------- */
+.site-nav__materias {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 0 var(--space-1);
+  background: none;
+  border: 0;
+  border-bottom: var(--border-medium) solid transparent;
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--motion-fast) var(--motion-ease-standard),
+    border-color var(--motion-fast) var(--motion-ease-standard);
+}
+.site-nav__materias.is-current {
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent);
+}
+.site-nav__materias[aria-expanded="true"] { color: var(--color-text-primary); }
+.site-nav__chevron {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  transition: rotate var(--motion-base) var(--motion-ease-standard);
+}
+.site-nav__materias[aria-expanded="true"] .site-nav__chevron { rotate: 180deg; }
+
+/* ---------- Botón «Menú» (sólo celular) ---------- */
+.site-nav__theme { margin-left: auto; }   /* en el celular, tema y menú juntos a la derecha */
+.site-nav__menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: var(--space-7);
+  padding: 0 var(--space-2);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-14);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+.site-nav__menu svg { width: var(--icon-size-lg); height: var(--icon-size-lg); }
+.site-nav__icono-cerrar,
+.site-nav.is-open .site-nav__icono-menu { display: none; }
+.site-nav.is-open .site-nav__icono-cerrar { display: block; }
+@media (min-width: 760px) {
+  .site-nav__menu { display: none; }
+}
+
+/* ---------- Panel ---------- */
+.site-nav__panel {
+  position: absolute;
+  top: 100%;
+  right: var(--space-7);
+  width: min(42rem, calc(100% - 2 * var(--space-7)));
+  margin-top: var(--space-2);
+  padding: var(--space-6) var(--space-7) var(--space-7);
+  background: var(--color-bg-raised);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 44px -28px color-mix(in srgb, var(--color-text-primary) 40%, transparent);
+  transition: opacity var(--motion-base) var(--motion-ease-standard), translate var(--motion-base) var(--motion-ease-standard);
+}
+.site-nav__panel[hidden] { display: none; }
+@starting-style {
+  .site-nav__panel { opacity: 0; translate: 0 -6px; }
+}
+
+.site-nav__grupos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+.site-nav__nivel {
+  display: inline-flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-text-meta);
+  text-decoration: none;
+}
+.site-nav__materias-lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav__materia {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+}
+.site-nav__materia-nombre {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-18);
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  transition: color var(--motion-fast) var(--motion-ease-standard);
+}
+.site-nav__materia-pista {
+  font-size: var(--font-size-13);
+  line-height: 1.35;
+  color: var(--color-text-meta);
+}
+.site-nav__materia[aria-current="page"] .site-nav__materia-nombre { color: var(--color-accent); }
+.site-nav__materia:focus-visible,
+.site-nav__nivel:focus-visible,
+.site-nav__materias:focus-visible,
+.site-nav__menu:focus-visible {
+  outline: var(--border-medium) solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Con nivel escogido: una sola columna de nivel, con sus materias en dos columnas, y la línea para cambiarse. */
+.site-nav__panel--un-nivel { width: min(36rem, calc(100% - 2 * var(--space-7))); }
+.site-nav__panel--un-nivel .site-nav__grupos { grid-template-columns: minmax(0, 1fr); }
+.site-nav__panel--un-nivel .site-nav__materias-lista {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-7);
+}
+.site-nav__cambiar {
+  margin: var(--space-5) 0 0;
+  font-size: var(--font-size-13);
+  color: var(--color-text-meta);
+}
+.site-nav__cambiar a {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.site-nav__cambiar a:focus-visible {
+  outline: var(--border-medium) solid var(--color-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Inicio, Exámenes, Tarjetas y Notas: en la compu ya están en la barra; en el celular van al final del panel. */
+.site-nav__mas { display: none; }
+
+@media (hover: hover) {
+  .site-nav__materias:hover { color: var(--color-text-primary); border-bottom-color: var(--color-border); }
+  .site-nav__materias.is-current:hover { border-bottom-color: var(--color-accent); }
+  .site-nav__menu:hover { background-color: var(--color-bg-hover); }
+  .site-nav__materia:hover .site-nav__materia-nombre,
+  .site-nav__nivel:hover { color: var(--color-accent); }
+  .site-nav__mas a:hover { color: var(--color-text-primary); }
+  .site-nav__cambiar a:hover { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ---------- Celular: el panel ocupa todo lo ancho, debajo de la barra ---------- */
+@media (max-width: 759.98px) {
+  .site-nav__panel {
+    left: 0;
+    right: 0;
+    width: auto;
+    margin-top: 0;
+    max-height: calc(100dvh - 3.75rem);
+    overflow-y: auto;
+    padding: var(--space-5) var(--space-5) var(--space-7);
+    background: var(--color-bg-page);
+    border-width: 0 0 var(--border-thin);
+    border-radius: 0;
+  }
+  .site-nav__grupos { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .site-nav__panel--un-nivel .site-nav__materias-lista { grid-template-columns: minmax(0, 1fr); }
+  .site-nav__mas {
+    display: grid;
+    margin: var(--space-6) 0 0;
+    padding: var(--space-3) 0 0;
+    list-style: none;
+    border-top: var(--border-thin) solid var(--color-border);
+  }
+  .site-nav__mas a {
+    display: block;
+    padding-block: var(--space-3);
+    font-size: var(--font-size-15);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__panel, .site-nav__chevron { transition: none; }
+}
+
 /* ============================================================
    4.2 — Hero header
    ============================================================ */
