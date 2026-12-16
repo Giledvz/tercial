@@ -226,11 +226,11 @@
       ['el minuto', 'El minuto se escribe min; aquí m es la masa.'],
       ['la aceleración', 'La aceleración es la a.']],
       p: [v('F') + ' = ' + v('m') + '·' + v('a') + ': fuerza = masa × aceleración.', v('m') + ' es <b>la masa, en kg</b>; el metro es la m que acompaña a un número: 5 m.'] },
-    { n: 2, e: 'En ' + v('P') + ' = ' + v('m') + '·' + v('g') + ', el peso de un cuerpo, ¿qué es la ' + v('g') + '?', c: 'la gravedad, 9.8 m/s²', f: [
+    { n: 2, e: 'En ' + v('P') + ' = ' + v('m') + '·' + v('g') + ', el peso de un cuerpo, ¿qué es la ' + v('g') + '?', c: 'la gravedad, 10 m/s²', f: [
       ['el gramo', 'Aquí g va en cursiva: es una magnitud, la aceleración de la gravedad. El gramo es la g que acompaña a un número: 250 g.'],
       ['la masa', 'La masa es la m.'],
       ['el peso', 'El peso es la P: masa × gravedad.']],
-      p: ['En una fórmula, la letra en cursiva es una magnitud.', v('g') + ' es <b>la gravedad, 9.8 m/s²</b>; el gramo es la g de 250 g.'] },
+      p: ['En una fórmula, la letra en cursiva es una magnitud.', v('g') + ' es <b>la gravedad, 10 m/s²</b>; el gramo es la g de 250 g.'] },
     { n: 2, e: 'En ' + v('E') + ' = ' + v('m') + '·' + v('g') + '·' + v('h') + ', la masa va en kg, ' + v('g') + ' en m/s² y la altura ' + v('h') + ' en m. ¿Qué unidad tiene ' + v('E') + '?', c: 'kg·m²/s² = J', f: [
       ['m³/s²', 'Tomaste la m de masa como metro: la masa va en kg.'],
       ['kg·g·m', 'Aquí g no es el gramo: es la gravedad, en m/s².'],

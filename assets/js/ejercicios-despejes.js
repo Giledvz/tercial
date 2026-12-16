@@ -312,9 +312,9 @@
   var ASTROS = [
     { lugar: 'la Luna', g: 1.6, ts: [3, 5] },
     { lugar: 'Marte', g: 3.7, ts: [2, 4] },
-    { lugar: 'la Tierra', g: 9.8, ts: [2, 3] }
+    { lugar: 'la Tierra', g: 10, ts: [2, 3] }
   ];
-  var G = 9.8;
+  var G = 10;
 
   function u(x) { return NB + x; }
 
@@ -425,7 +425,7 @@
       var tt = azar([2, 3, 4, 5]), hh = G * tt * tt / 2;
       return { datos: { h: hh, g: G }, unidades: { h: 'm', g: 'm/s²' }, unidad: 's', cuenta: 'm ÷ (m/s²) = s², y su raíz, s',
         mal: { u: 'm', err: 'Buscas un tiempo: √(m ÷ (m/s²)) = √(s²) = s.' },
-        enunciado: 'Una piedra se suelta desde ' + fmt(hh) + u('m') + ' de altura. Sin contar el aire y con g = 9.8' + u('m/s²') + ', ¿cuánto tarda en llegar al suelo?' };
+        enunciado: 'Una piedra se suelta desde ' + fmt(hh) + u('m') + ' de altura. Sin contar el aire y con g = 10' + u('m/s²') + ', ¿cuánto tarda en llegar al suelo?' };
     },
     'caida-g': function () {
       var as = azar(ASTROS), tt = azar(as.ts), hh = as.g * tt * tt / 2;
@@ -437,13 +437,13 @@
       var mm = azar([1, 2, 5]), hh = azar([2, 3, 5, 10, 20]), e = mm * G * hh;
       return { datos: { Ep: e, m: mm, g: G }, unidades: { Ep: 'J', m: 'kg', g: 'm/s²' }, unidad: 'm', cuenta: 'J ÷ (kg × m/s²) = J ÷ N = m',
         mal: { u: 'J', err: 'Buscas una altura: J ÷ (kg × m/s²) = J ÷ N = m.' },
-        enunciado: 'Una maceta de ' + mm + u('kg') + ' tiene ' + fmt(e) + u('J') + ' de energía potencial respecto al suelo. Con g = 9.8' + u('m/s²') + ', ¿a qué altura está?' };
+        enunciado: 'Una maceta de ' + mm + u('kg') + ' tiene ' + fmt(e) + u('J') + ' de energía potencial respecto al suelo. Con g = 10' + u('m/s²') + ', ¿a qué altura está?' };
     },
     'potencial-m': function () {
       var mm = azar([1, 2, 5, 10]), hh = azar([2, 5, 10, 20]), e = mm * G * hh;
       return { datos: { Ep: e, g: G, h: hh }, unidades: { Ep: 'J', g: 'm/s²', h: 'm' }, unidad: 'kg', cuenta: 'J ÷ (m/s² × m) = kg',
         mal: { u: 'N', err: 'La masa va en kilogramos: J ÷ (m/s² × m) = kg.' },
-        enunciado: 'Una caja subida a ' + hh + u('m') + ' de altura tiene ' + fmt(e) + u('J') + ' de energía potencial. Con g = 9.8' + u('m/s²') + ', ¿qué masa tiene?' };
+        enunciado: 'Una caja subida a ' + hh + u('m') + ' de altura tiene ' + fmt(e) + u('J') + ' de energía potencial. Con g = 10' + u('m/s²') + ', ¿qué masa tiene?' };
     }
   };
 
