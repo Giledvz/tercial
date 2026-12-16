@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="es" data-nivel="prepa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La mitosis · Biología ECOEMS · Tercial</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Una célula animada fase por fase, con la cuenta de cromosomas y cromátidas, la diferencia con la meiosis y un reto de 4 preguntas.">
+<meta name="tercial:resource-id" content="ecoems-biologia-mitosis">
+<meta name="tercial:resource-title" content="La mitosis">
+<meta name="tercial:subject" content="biologia">
+<meta name="tercial:kind" content="lesson">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<script src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/site-nav.js"></script>
+<style>
+  body { background: var(--color-bg-page); }
+  .pagina { max-width: 70rem; margin: 0 auto; padding: var(--space-9) var(--space-6) var(--space-12); }
+  .kicker, .etiqueta {
+    font-family: var(--font-family-mono); font-size: var(--font-size-12);
+    letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-meta); margin: 0;
+  }
+  h1 {
+    font-family: var(--font-family-display); font-weight: var(--font-weight-medium);
+    font-size: clamp(2.25rem, 5vw, 3rem); line-height: var(--line-height-snug);
+    letter-spacing: -0.01em; margin: var(--space-3) 0 var(--space-5); max-width: 19ch;
+  }
+  .entrada { font-size: var(--font-size-20); line-height: var(--line-height-base); color: var(--color-text-secondary); max-width: 38rem; margin: 0; }
+  h2 {
+    font-family: var(--font-family-display); font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-32); line-height: var(--line-height-heading); margin: 0 0 var(--space-3);
+  }
+  .seccion { margin-top: var(--space-11); }
+  .explica { color: var(--color-text-secondary); max-width: 42rem; margin: 0 0 var(--space-4); }
+  .nota { font-size: var(--font-size-14); color: var(--color-text-meta); max-width: 42rem; margin: var(--space-3) 0 0; }
+  .nota b { color: var(--color-text-secondary); }
+
+  /* ---------- Preguntas (gancho y reto) ---------- */
+  .gancho {
+    margin-top: var(--space-9); max-width: 46rem;
+    background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border-subtle);
+    border-radius: var(--radius-lg); padding: var(--space-7);
+  }
+  .pregunta {
+    font-family: var(--font-family-display); font-size: var(--font-size-24);
+    line-height: var(--line-height-heading); margin: var(--space-2) 0 var(--space-5);
+  }
+  .opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 46rem; }
+  .opcion {
+    display: flex; align-items: baseline; gap: var(--space-3); width: 100%;
+    text-align: left; font: inherit; font-size: var(--font-size-16); color: var(--color-text-primary);
+    background: var(--color-bg-page); border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .reto .opcion { background: var(--color-bg-raised); }
+  .opcion .letra { font-family: var(--font-family-mono); font-size: var(--font-size-13); color: var(--color-text-meta); }
+  .opcion .marca { margin-left: auto; font-family: var(--font-family-mono); font-size: var(--font-size-14); }
+  @media (hover: hover) {
+    .opciones:not([data-respondida]) .opcion:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); }
+  }
+  .opcion:focus-visible, .boton:focus-visible, .paso:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .opciones[data-respondida] .opcion { cursor: default; }
+  .opciones[data-respondida] .opcion:not(.es-ok):not(.es-err) { opacity: .5; }
+  .opcion.es-ok { border-color: var(--color-state-ok); background: var(--color-state-ok-bg); }
+  .opcion.es-ok .marca { color: var(--color-state-ok); }
+  .opcion.es-err { border-color: var(--color-state-err); background: var(--color-state-err-bg); }
+  .opcion.es-err .marca { color: var(--color-state-err); }
+  .retro { margin: var(--space-4) 0 0; color: var(--color-text-secondary); max-width: 42rem; }
+  .retro b { color: var(--color-text-primary); }
+
+  /* ---------- La célula ---------- */
+  .visor { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: var(--space-8); align-items: start; margin-top: var(--space-6); }
+  .lienzo svg { display: block; width: 100%; height: auto; max-width: 46rem; }
+  .leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; font-size: var(--font-size-14); color: var(--color-text-secondary); }
+  .leyenda span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .muestra { display: inline-block; width: 1.5rem; height: .45rem; border-radius: 99px; }
+  .muestra.oscuro { background: var(--ink-900); }
+  .muestra.terracota { background: var(--accent-terracota); }
+  .mandos { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .boton {
+    font: inherit; font-size: var(--font-size-15); color: var(--color-text-primary); min-width: 6.5rem;
+    background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md); padding: 8px 16px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .boton[disabled] { opacity: .45; cursor: default; }
+  @media (hover: hover) { .boton:not([disabled]):hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); } }
+
+  .fases { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-7); margin: var(--space-6) 0 0; padding: 0; }
+  .fases .grupo-nombre { display: block; margin-bottom: 4px; }
+  .grupo-pasos { display: flex; flex-wrap: wrap; gap: 2px var(--space-4); }
+  .paso {
+    font: inherit; font-size: var(--font-size-15); color: var(--color-text-secondary);
+    background: none; border: 0; padding: 4px 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .paso[aria-current="step"] { color: var(--accent-terracota); font-weight: 600; }
+  @media (hover: hover) { .paso:not([aria-current]):hover { color: var(--color-text-primary); } }
+
+  .panel { padding-top: var(--space-2); }
+  .fase-nombre {
+    font-family: var(--font-family-display); font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-32); line-height: var(--line-height-heading); margin: var(--space-1) 0 var(--space-3);
+  }
+  .fase-texto { margin: 0; color: var(--color-text-secondary); }
+  .cuenta { margin-top: var(--space-7); }
+  .cuenta-donde { margin: var(--space-1) 0 var(--space-2); font-size: var(--font-size-14); color: var(--color-text-secondary); }
+  .cuenta table { width: 100%; border-collapse: collapse; }
+  .cuenta th, .cuenta td { padding: 5px 0; text-align: right; vertical-align: baseline; }
+  .cuenta thead th { font-family: var(--font-family-mono); font-size: var(--font-size-12); font-weight: 400; letter-spacing: .04em; color: var(--color-text-meta); }
+  .cuenta tbody th { text-align: left; font-weight: 400; font-size: var(--font-size-14); color: var(--color-text-secondary); padding-right: var(--space-3); }
+  .cuenta td { font-family: var(--font-family-mono); font-size: var(--font-size-20); color: var(--color-text-primary); white-space: nowrap; padding-left: var(--space-4); }
+  .cuenta thead th { padding-left: var(--space-4); line-height: 1.3; }
+  .cuenta td.cambio { color: var(--accent-terracota); }
+
+  #celula { stroke: none; stroke-width: 1; }  /* base.css pone trazo a los íconos; aquí cada pieza trae el suyo */
+  .citoplasma { fill: var(--ink-100); fill-opacity: .3; stroke: var(--ink-700); stroke-width: 2.2; stroke-linejoin: round; }
+  .nucleo { fill: var(--ink-100); fill-opacity: .55; stroke: var(--ink-500); stroke-width: 1.8; }
+  .nucleolo { fill: var(--ink-300); }
+  .hilo { fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .cromatida { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .oscuro { stroke: var(--ink-900); }
+  .terracota { stroke: var(--accent-terracota); }
+  .fibra { stroke: var(--ink-500); stroke-width: 1; stroke-linecap: round; }
+  .placa { stroke: var(--ink-700); stroke-width: 1.4; stroke-dasharray: 6 6; }
+  .centriolo { fill: var(--ink-700); }
+  .halo-centro { fill: var(--ink-300); fill-opacity: .55; }
+  .etq { font-family: var(--font-family-body); fill: var(--ink-900); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--color-bg-page); stroke-linejoin: round; }
+  .guia { stroke: var(--ink-500); }
+  .guia-punto { fill: var(--ink-900); }
+
+  /* ---------- Mitosis y meiosis ---------- */
+  .comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); margin-top: var(--space-6); max-width: 58rem; }
+  .lado h3 { font-family: var(--font-family-display); font-weight: var(--font-weight-medium); font-size: var(--font-size-24); margin: 0 0 var(--space-3); }
+  .lado svg { display: block; width: 100%; max-width: 22rem; height: auto; stroke: none; }
+  .lado ul { margin: var(--space-4) 0 0; padding: 0; color: var(--color-text-secondary); }
+  .lado li + li { margin-top: var(--space-1); }
+  .mini-celula { fill: var(--ink-100); fill-opacity: .3; stroke: var(--ink-700); stroke-width: 1.6; }
+  .mini-num { font-family: var(--font-family-mono); font-size: 17px; fill: var(--ink-900); text-anchor: middle; dominant-baseline: central; }
+  .mini-flecha { stroke: var(--ink-500); stroke-width: 1.4; fill: none; }
+  .mini-punta { fill: var(--ink-500); }
+
+  /* ---------- Reto ---------- */
+  .reactivo + .reactivo { margin-top: var(--space-8); }
+  .reactivo-pregunta {
+    font-family: var(--font-family-display); font-size: var(--font-size-20);
+    line-height: var(--line-height-heading); margin: 0 0 var(--space-4);
+  }
+  .reactivo-pregunta .num { font-family: var(--font-family-mono); font-size: var(--font-size-14); color: var(--color-text-meta); margin-right: var(--space-2); }
+  .reto-total { margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-20); }
+
+  .pie { margin-top: var(--space-11); font-size: var(--font-size-13); color: var(--color-text-meta); }
+
+  @media (max-width: 899px) {
+    .visor { grid-template-columns: 1fr; gap: 0; }
+    .lienzo, .panel { display: contents; }
+    .lienzo svg { order: 1; }
+    .leyenda { order: 2; }
+    .mandos { order: 3; margin-top: var(--space-4); }
+    #fase-grupo { order: 4; margin-top: var(--space-6); }
+    .fase-nombre { order: 5; }
+    .cuenta { order: 6; margin-top: var(--space-2); }
+    .fase-texto { order: 7; margin-top: var(--space-5); }
+    .fases { order: 8; }
+  }
+  @media (max-width: 640px) {
+    .pagina { padding: var(--space-7) var(--space-5) var(--space-10); }
+    h2 { font-size: var(--font-size-24); }
+    .gancho { padding: var(--space-5); }
+    .pregunta { font-size: var(--font-size-20); }
+    .opciones { grid-template-columns: 1fr; }
+    .seccion { margin-top: var(--space-10); }
+    .comparar { grid-template-columns: 1fr; gap: var(--space-7); }
+    .fase-nombre { font-size: var(--font-size-24); }
+    .cuenta { margin-top: var(--space-5); }
+  }
+</style>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="pagina">
+
+  <header>
+    <p class="kicker"><a href="/tercial/prepa.html#biologia">← Prepa</a> · Biología</p>
+    <h1>La mitosis: de una célula, dos iguales</h1>
+    <p class="entrada">Así creces y así sanan tus heridas: una célula copia todo su material genético y luego se parte en dos células idénticas a ella.</p>
+  </header>
+
+  <section class="gancho" aria-labelledby="t-gancho">
+    <p class="etiqueta" id="t-gancho">Antes de empezar</p>
+    <p class="pregunta">Una célula de tu piel tiene 46 cromosomas y se divide en dos. ¿Cuántos cromosomas tiene cada célula nueva?</p>
+    <div class="opciones">
+      <button type="button" class="opcion" data-nota="Parece lógico, pero eso lo hace la meiosis, la que forma óvulos y espermatozoides. Una célula de la piel se divide por mitosis."><span class="letra">A</span>23: se reparten a la mitad</button>
+      <button type="button" class="opcion" data-ok data-nota="Cada célula nueva recibe los 46 completos: primero la célula copió todo su ADN, y así alcanza para las dos."><span class="letra">B</span>46</button>
+      <button type="button" class="opcion" data-nota="Por un momento sí hay 92, justo antes de partirse, pero se reparten mitad y mitad."><span class="letra">C</span>92: el doble</button>
+      <button type="button" class="opcion" data-nota="La cuenta sí cambia por el camino, y abajo la vas a ver fase por fase, pero al terminar cada hija queda igual que la madre."><span class="letra">D</span>Depende de la fase</button>
+    </div>
+    <p class="retro" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-pasos">
+    <h2 id="t-pasos">La mitosis, paso a paso</h2>
+    <p class="explica">Esta célula de dibujo tiene sólo 4 cromosomas: un par largo y un par corto. Avanza con «Siguiente» y fíjate en la cuenta.</p>
+    <div class="visor">
+      <div class="lienzo">
+        <svg id="celula" viewBox="0 0 760 520" role="img" aria-label="Dibujo de una célula animal en la fase G1"></svg>
+        <p class="leyenda">
+          <span>Cromosomas:</span>
+          <span><i class="muestra oscuro"></i>de la mamá</span>
+          <span><i class="muestra terracota"></i>del papá</span>
+        </p>
+        <div class="mandos">
+          <button type="button" class="boton" id="anterior">Anterior</button>
+          <button type="button" class="boton" id="siguiente">Siguiente</button>
+          <button type="button" class="boton" id="todo">Ver todo</button>
+        </div>
+        <ol class="fases" aria-label="Fases">
+          <li><span class="etiqueta grupo-nombre">Interfase</span>
+            <span class="grupo-pasos">
+              <button type="button" class="paso" data-k="0">G1</button>
+              <button type="button" class="paso" data-k="1">S</button>
+              <button type="button" class="paso" data-k="2">G2</button>
+            </span></li>
+          <li><span class="etiqueta grupo-nombre">Fase M</span>
+            <span class="grupo-pasos">
+              <button type="button" class="paso" data-k="3">Profase</button>
+              <button type="button" class="paso" data-k="4">Metafase</button>
+              <button type="button" class="paso" data-k="5">Anafase</button>
+              <button type="button" class="paso" data-k="6">Telofase</button>
+              <button type="button" class="paso" data-k="7">Citocinesis</button>
+            </span></li>
+        </ol>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="etiqueta" id="fase-grupo"></p>
+        <h3 class="fase-nombre" id="fase-nombre"></h3>
+        <p class="fase-texto" id="fase-texto"></p>
+        <div class="cuenta">
+          <p class="etiqueta">La cuenta</p>
+          <p class="cuenta-donde" id="cuenta-donde"></p>
+          <table>
+            <thead><tr><th></th><th scope="col">Dibujo</th><th scope="col">Célula humana</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cromosomas</th><td id="c0"></td><td id="c2"></td></tr>
+              <tr><th scope="row">Cromátidas</th><td id="c1"></td><td id="c3"></td></tr>
+            </tbody>
+          </table>
+          <p class="nota" id="cuenta-nota"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-meiosis">
+    <h2 id="t-meiosis">Mitosis no es meiosis</h2>
+    <p class="explica">Las dos reparten cromosomas, pero para cosas distintas, y en el examen las cruzan a propósito.</p>
+    <div class="comparar">
+      <div class="lado">
+        <h3>Mitosis</h3>
+        <svg viewBox="0 0 330 120" role="img" aria-label="Una célula con 46 cromosomas da dos células con 46">
+          <circle class="mini-celula" cx="48" cy="60" r="34"/><text class="mini-num" x="48" y="60">46</text>
+          <path class="mini-flecha" d="M94 60 H142"/><path class="mini-punta" d="M150 60 l-10 -5 v10 z"/>
+          <circle class="mini-celula" cx="200" cy="60" r="34"/><text class="mini-num" x="200" y="60">46</text>
+          <circle class="mini-celula" cx="282" cy="60" r="34"/><text class="mini-num" x="282" y="60">46</text>
+        </svg>
+        <ul>
+          <li>Una sola división.</li>
+          <li>Dos células idénticas a la madre.</li>
+          <li>46 cromosomas cada una: diploides (2n).</li>
+          <li>Sirve para crecer y reparar: piel, hueso, heridas.</li>
+        </ul>
+      </div>
+      <div class="lado">
+        <h3>Meiosis</h3>
+        <svg viewBox="0 0 330 120" role="img" aria-label="Una célula con 46 cromosomas da cuatro células con 23">
+          <circle class="mini-celula" cx="48" cy="60" r="34"/><text class="mini-num" x="48" y="60">46</text>
+          <path class="mini-flecha" d="M94 60 H134"/><path class="mini-punta" d="M142 60 l-10 -5 v10 z"/>
+          <circle class="mini-celula" cx="180" cy="34" r="24"/><text class="mini-num" x="180" y="34">23</text>
+          <circle class="mini-celula" cx="238" cy="34" r="24"/><text class="mini-num" x="238" y="34">23</text>
+          <circle class="mini-celula" cx="180" cy="88" r="24"/><text class="mini-num" x="180" y="88">23</text>
+          <circle class="mini-celula" cx="238" cy="88" r="24"/><text class="mini-num" x="238" y="88">23</text>
+        </svg>
+        <ul>
+          <li>Dos divisiones seguidas.</li>
+          <li>Cuatro células distintas entre sí.</li>
+          <li>23 cromosomas cada una: haploides (n).</li>
+          <li>Sirve para formar óvulos y espermatozoides.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota"><b>Ojo:</b> la mitosis copia lo que haya. Si una célula haploide (23) se divide por mitosis, sus hijas quedan con 23.</p>
+  </section>
+
+  <section class="seccion reto" aria-labelledby="t-reto">
+    <h2 id="t-reto">Reto relámpago</h2>
+    <p class="explica">Cuatro preguntas. Toca una opción.</p>
+
+    <div class="reactivo">
+      <p class="reactivo-pregunta"><span class="num">1</span>¿En qué fase de la mitosis se separan las cromátidas hermanas?</p>
+      <div class="opciones">
+        <button type="button" class="opcion" data-nota="En profase aparecen los cromosomas y se deshace la envoltura del núcleo."><span class="letra">A</span>Profase</button>
+        <button type="button" class="opcion" data-nota="En metafase se alinean en el centro, todavía unidas."><span class="letra">B</span>Metafase</button>
+        <button type="button" class="opcion" data-ok data-nota="En anafase las fibras del huso las jalan hacia polos opuestos."><span class="letra">C</span>Anafase</button>
+        <button type="button" class="opcion" data-nota="En telofase ya llegaron a los polos y se forman los núcleos nuevos."><span class="letra">D</span>Telofase</button>
+      </div>
+      <p class="retro" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="reactivo">
+      <p class="reactivo-pregunta"><span class="num">2</span>¿Cuál es el orden de las fases de la mitosis?</p>
+      <div class="opciones">
+        <button type="button" class="opcion" data-nota="Antes de separarse, los cromosomas tienen que alinearse."><span class="letra">A</span>Profase, anafase, metafase, telofase</button>
+        <button type="button" class="opcion" data-nota="Primero tienen que aparecer los cromosomas: eso es la profase."><span class="letra">B</span>Metafase, profase, telofase, anafase</button>
+        <button type="button" class="opcion" data-ok data-nota="PRO-ME-ANA-TELO: aparecen, se alinean, se separan y llegan a los polos."><span class="letra">C</span>Profase, metafase, anafase, telofase</button>
+        <button type="button" class="opcion" data-nota="La anafase separa lo que la metafase alineó: no puede ir primero."><span class="letra">D</span>Anafase, profase, metafase, telofase</button>
+      </div>
+      <p class="retro" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="reactivo">
+      <p class="reactivo-pregunta"><span class="num">3</span>¿En qué fase del ciclo celular se copia el ADN?</p>
+      <div class="opciones">
+        <button type="button" class="opcion" data-nota="En G1 la célula crece; todavía no copia su ADN."><span class="letra">A</span>G1</button>
+        <button type="button" class="opcion" data-ok data-nota="S es de síntesis: cada cromosoma queda con dos cromátidas hermanas."><span class="letra">B</span>S</button>
+        <button type="button" class="opcion" data-nota="En G2 el ADN ya está copiado: la célula revisa y se prepara."><span class="letra">C</span>G2</button>
+        <button type="button" class="opcion" data-nota="En metafase todo está copiado desde antes: sólo se alinea."><span class="letra">D</span>Metafase</button>
+      </div>
+      <p class="retro" aria-live="polite" hidden></p>
+    </div>
+
+    <div class="reactivo">
+      <p class="reactivo-pregunta"><span class="num">4</span>Una célula humana está en metafase. ¿Cuántas cromátidas tiene en total?</p>
+      <div class="opciones">
+        <button type="button" class="opcion" data-nota="23 cromosomas tiene un óvulo o un espermatozoide."><span class="letra">A</span>23</button>
+        <button type="button" class="opcion" data-nota="46 son los cromosomas, y cada uno trae dos cromátidas."><span class="letra">B</span>46</button>
+        <button type="button" class="opcion" data-ok data-nota="46 cromosomas con 2 cromátidas cada uno: 92."><span class="letra">C</span>92</button>
+        <button type="button" class="opcion" data-nota="Eso sería copiar dos veces, y la fase S copia una sola vez."><span class="letra">D</span>184</button>
+      </div>
+      <p class="retro" aria-live="polite" hidden></p>
+    </div>
+
+    <p class="reto-total" aria-live="polite" hidden></p>
+  </section>
+
+  <p class="pie">Tercial · Biología</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---- Preguntas: una oportunidad, se marca la buena y se explica ---- */
+  function responde(grupo, boton) {
+    if (grupo.hasAttribute('data-respondida')) return;
+    grupo.setAttribute('data-respondida', '');
+    var buena = grupo.querySelector('.opcion[data-ok]');
+    var acierto = boton === buena;
+    boton.classList.add(acierto ? 'es-ok' : 'es-err');
+    boton.insertAdjacentHTML('beforeend', '<span class="marca">' + (acierto ? '✓' : '✗') + '</span>');
+    if (!acierto) {
+      buena.classList.add('es-ok');
+      buena.insertAdjacentHTML('beforeend', '<span class="marca">✓</span>');
+    }
+    grupo.querySelectorAll('.opcion').forEach(function (o) { o.setAttribute('aria-disabled', 'true'); });
+    var retro = grupo.parentElement.querySelector('.retro');
+    var letra = buena.querySelector('.letra').textContent;
+    retro.innerHTML = acierto
+      ? '<b>¡Eso!</b> ' + buena.dataset.nota
+      : '<b>No.</b> ' + boton.dataset.nota + ' La respuesta es la ' + letra + '. ' + buena.dataset.nota;
+    retro.hidden = false;
+    cuentaReto();
+  }
+  document.querySelectorAll('.opciones').forEach(function (grupo) {
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('.opcion');
+      if (b) responde(grupo, b);
+    });
+  });
+  function cuentaReto() {
+    var grupos = document.querySelectorAll('.reto .opciones');
+    var hechas = document.querySelectorAll('.reto .opciones[data-respondida]').length;
+    if (hechas < grupos.length) return;
+    var bien = document.querySelectorAll('.reto .opciones[data-respondida] .opcion[data-ok].es-ok').length
+             - document.querySelectorAll('.reto .opciones[data-respondida] .es-err').length;
+    var total = document.querySelector('.reto-total');
+    total.textContent = 'Te salieron ' + bien + ' de ' + grupos.length + '.';
+    total.hidden = false;
+  }
+
+  /* =====================================================================
+     La célula. Todo sale de estado(t), con t de 0 (G1) a 7 (citocinesis):
+     el dibujo de cada instante depende sólo de t.
+     ===================================================================== */
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('celula');
+  var CX = 380, CY = 260, ZOOM = 1.15;
+  var FASES = [
+    { grupo: 'Interfase', nombre: 'Fase G1',
+      texto: 'La célula crece y hace su trabajo. Su ADN está suelto en el núcleo, en hilos de cromatina: cada cromosoma es un solo hilo.',
+      donde: 'En la célula', cuenta: ['4', '4', '46', '46'], cambio: [],
+      nota: 'Cada cromosoma tiene una sola cromátida.' },
+    { grupo: 'Interfase', nombre: 'Fase S',
+      texto: 'Se copia el ADN: junto a cada hilo se forma otro idéntico. Ahora cada cromosoma tiene dos cromátidas hermanas. El centrosoma también se duplica.',
+      donde: 'En la célula', cuenta: ['4', '8', '46', '92'], cambio: [1, 3],
+      nota: 'Se duplicaron las cromátidas, no los cromosomas: cada cromosoma ahora trae dos.' },
+    { grupo: 'Interfase', nombre: 'Fase G2',
+      texto: 'La célula sigue creciendo y revisa que la copia haya salido bien. Ya tiene todo doble, lista para repartir.',
+      donde: 'En la célula', cuenta: ['4', '8', '46', '92'], cambio: [],
+      nota: 'Igual que en S: cada cromosoma con sus dos cromátidas.' },
+    { grupo: 'Mitosis · 1 de 4', nombre: 'Profase',
+      texto: 'La cromatina se enrolla y se ven los cromosomas en forma de X: dos cromátidas hermanas unidas por el centrómero. La envoltura del núcleo se deshace y los centrosomas se van a los polos, formando el huso mitótico.',
+      donde: 'En la célula', cuenta: ['4', '8', '46', '92'], cambio: [],
+      nota: 'Los mismos números: sólo cambió la forma, y ahora se ven.' },
+    { grupo: 'Mitosis · 2 de 4', nombre: 'Metafase',
+      texto: 'Las fibras del huso se pegan a cada cromosoma desde los dos polos y los alinean en el centro, en la placa ecuatorial.',
+      donde: 'En la célula', cuenta: ['4', '8', '46', '92'], cambio: [],
+      nota: 'Todavía unidas: cada cromosoma con sus dos cromátidas.' },
+    { grupo: 'Mitosis · 3 de 4', nombre: 'Anafase',
+      texto: 'Las cromátidas hermanas se separan y las fibras del huso las jalan hacia polos opuestos. Al separarse, cada cromátida ya cuenta como un cromosoma.',
+      donde: 'En la célula', cuenta: ['8', '8', '92', '92'], cambio: [0, 2],
+      nota: 'Cada cromátida suelta cuenta como cromosoma.' },
+    { grupo: 'Mitosis · 4 de 4', nombre: 'Telofase',
+      texto: 'A cada polo llega un juego completo. Alrededor de cada juego se forma una envoltura nueva, los cromosomas se desenrollan y el huso desaparece: hay dos núcleos.',
+      donde: 'En la célula, que ya tiene dos núcleos', cuenta: ['4 + 4', '4 + 4', '46 + 46', '46 + 46'], cambio: [],
+      nota: 'Un juego completo en cada núcleo.' },
+    { grupo: 'Fase M · al final', nombre: 'Citocinesis',
+      texto: 'La membrana se estrangula por la mitad y el citoplasma se divide. Quedan dos células hijas idénticas a la madre.',
+      donde: 'En cada célula hija', cuenta: ['4', '4', '46', '46'], cambio: [0, 1, 2, 3],
+      nota: 'Cada hija queda igual que la madre en G1.' }
+  ];
+
+  // Cromosomas del dibujo: brazo corto p y largo q; posición en profase y en metafase;
+  // su hilo de cromatina en la interfase (una curva enredada alrededor de su lugar).
+  var CROMS = [
+    { tono: 'oscuro', p: 15, q: 26, pro: [-27, -24], psi: 28, met: -68, col: 0, tel: -28,
+      hilo: { A: 17, B: 15, f: [1.5, 2.5, 3.5], ph: [0.3, 1.1, 2.0] } },
+    { tono: 'terracota', p: 10, q: 14, pro: [28, -22], psi: -38, met: -20, col: 1, tel: -18,
+      hilo: { A: 12, B: 11, f: [1.5, 2.5, 4.5], ph: [1.7, 0.4, 0.9] } },
+    { tono: 'oscuro', p: 10, q: 14, pro: [-25, 28], psi: 52, met: 16, col: 0, tel: 14,
+      hilo: { A: 12, B: 11, f: [2.5, 1.5, 3.5], ph: [2.4, 0.2, 1.3] } },
+    { tono: 'terracota', p: 15, q: 26, pro: [25, 25], psi: -12, met: 57, col: 1, tel: 16,
+      hilo: { A: 17, B: 15, f: [2.5, 1.5, 4.5], ph: [0.9, 2.2, 0.5] } }
+  ];
+  var DELTA = 4, GROSOR = 8;                         // media separación de hermanas; grosor de cromátida
+  var RA  = [140, 144, 150, 150, 150, 150, 150, 150]; // radio de un círculo de la misma área que la célula
+  var RHO = [0, 0, 0, 0, 0.35, 0.62, 0.86, 1];        // qué tanto se estira y se estrangula
+  var RN  = [64, 67, 70, 70, 70, 70, 70, 70];          // núcleo de la madre
+  var R_HIJA = 150 / Math.SQRT2, SEP_HIJAS = 6;        // cada hija con la mitad del área
+
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function lerp(a, b, u) { return a + (b - a) * u; }
+  function lerp2(p, q, u) { return [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; }
+  function suave(u) { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }
+  function tramo(u, a, b) { return suave((u - a) / (b - a)); }
+  function curva(u) { u = clamp(u, 0, 1); return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+  function seg(t) { var i = Math.min(6, Math.floor(t)); return { i: i, u: t - i, e: curva(t - i) }; }
+  function kf(t, arr) { var s = seg(t); return lerp(arr[s.i], arr[s.i + 1], s.e); }
+  function norm(v) { var m = Math.hypot(v[0], v[1]) || 1; return [v[0] / m, v[1] / m]; }
+  function rad(g) { return g * Math.PI / 180; }
+  function pol(r, g) { return [r * Math.cos(rad(g)), r * Math.sin(rad(g))]; }
+  function f1(n) { return n.toFixed(1); }
+  function pt(p) { return f1(p[0]) + ' ' + f1(p[1]); }
+
+  /* ---- La membrana: óvalos de Cassini (los puntos cuyo producto de distancias a dos focos es fijo).
+     De círculo pasan a cacahuate y, al juntarse la cintura, a dos células. ---- */
+  var M_RAMA = 40, SS = [];
+  for (var j = 0; j < M_RAMA; j++) SS.push((1 - Math.cos(Math.PI * j / (M_RAMA - 1))) / 2);
+  function rama(rho) {   // rama de arriba a la derecha, b = 1, c = rho: de la cintura (x = 0) a la punta
+    var pts = [], k;
+    if (rho < 1e-3) {
+      for (k = 0; k < M_RAMA; k++) { var a = Math.PI / 2 * SS[k]; pts.push([Math.sin(a), Math.cos(a)]); }
+      return pts;
+    }
+    var c = rho, r1a = 1, r1b = Math.sqrt(1 + c * c) - c;
+    for (k = 0; k < M_RAMA; k++) {
+      var r1 = lerp(r1a, r1b, SS[k]), r2 = 1 / r1, x = (r2 * r2 - r1 * r1) / (4 * c);
+      pts.push([x, Math.sqrt(Math.max(0, r1 * r1 - (x - c) * (x - c)))]);
+    }
+    return pts;
+  }
+  function forma(rho, ra) {     // la rama escalada para que el área sea la de un círculo de radio ra
+    var U = rama(rho), A = 0;
+    for (var k = 1; k < U.length; k++) A += (U[k][0] - U[k - 1][0]) * (U[k][1] + U[k - 1][1]) / 2;
+    var s = Math.sqrt(Math.PI * ra * ra / (4 * A));
+    return { U: U.map(function (p) { return [p[0] * s, p[1] * s]; }), xmax: s * U[U.length - 1][0], cintura: s * U[0][1] };
+  }
+  function contornoUno(U) {     // una sola célula: un solo contorno cerrado
+    var pts = [], k;
+    for (k = 0; k < U.length; k++) pts.push([U[k][0], -U[k][1]]);
+    for (k = U.length - 2; k >= 0; k--) pts.push([U[k][0], U[k][1]]);
+    for (k = 1; k < U.length; k++) pts.push([-U[k][0], U[k][1]]);
+    for (k = U.length - 2; k >= 1; k--) pts.push([-U[k][0], -U[k][1]]);
+    return [pts];
+  }
+  function contornoDos(U, g) {  // dos células (o dos lóbulos que se tocan en un punto)
+    var der = [], izq = [], k;
+    for (k = 0; k < U.length; k++) der.push([U[k][0] + g, -U[k][1]]);
+    for (k = U.length - 2; k >= 1; k--) der.push([U[k][0] + g, U[k][1]]);
+    der.forEach(function (p) { izq.push([-p[0], p[1]]); });
+    return [der, izq.reverse()];
+  }
+  function membrana(t) {
+    if (t <= 6) {
+      var F = forma(kf(t, RHO), kf(t, RA));
+      return { contornos: contornoUno(F.U), xmax: F.xmax, cintura: F.cintura };
+    }
+    var u = t - 6, rho = lerp(RHO[6], 1, tramo(u, 0, 0.45));
+    var G = forma(rho, RA[7]);
+    if (rho < 0.9995) return { contornos: contornoUno(G.U), xmax: G.xmax, cintura: G.cintura };
+    var w = tramo(u, 0.45, 0.85), g = SEP_HIJAS * tramo(u, 0.85, 1);
+    var U = G.U.map(function (p, k) {   // los lóbulos se redondean en dos círculos que se tocan en el centro
+      var a = Math.PI * SS[k], q = [R_HIJA - R_HIJA * Math.cos(a), R_HIJA * Math.sin(a)];
+      return lerp2(p, q, w);
+    });
+    return { contornos: contornoDos(U, g), xmax: U[U.length - 1][0] + g, cintura: 0 };
+  }
+  var POLO = [];   // dónde quedan los polos en cada fase de la mitosis (80% de la media anchura)
+  for (var kk = 0; kk <= 7; kk++) POLO.push(0.8 * forma(RHO[Math.min(kk, 6)], RA[kk]).xmax);
+  function polo(t) { return 0.8 * forma(kf(t, RHO), kf(t, RA)).xmax; }
+
+  /* ---- Centrosomas ---- */
+  var CEN_A = [pol(96, -62), pol(98, -72), pol(102, -74)];
+  var CEN_B = [pol(96, -62), pol(98, -50), pol(102, -48)];
+  var HIJA_A = [-(R_HIJA + SEP_HIJAS) - 42, -58];
+  function centrosomas(t) {
+    var A, B, e;
+    if (t <= 2) {
+      var i = Math.min(1, Math.floor(t)); e = curva(t - i);
+      A = lerp2(CEN_A[i], CEN_A[i + 1], e); B = lerp2(CEN_B[i], CEN_B[i + 1], e);
+    } else if (t <= 3) {   // rodean el núcleo hacia los polos, sin cruzarlo
+      e = curva(t - 2);
+      var rA = lerp(102, POLO[3], e);
+      A = pol(rA, lerp(-74, -180, e)); B = pol(rA, lerp(-48, 0, e));
+    } else if (t <= 6) { var X = polo(t); A = [-X, 0]; B = [X, 0]; }
+    else { A = lerp2([-POLO[6], 0], HIJA_A, curva(t - 6)); B = [-A[0], A[1]]; }
+    return { A: A, B: B, opB: t < 1 ? tramo(t, 0.15, 0.7) : 1 };
+  }
+
+  /* ---- Núcleos ---- */
+  function nucleoHija(t, lado) {   // centro, radio y qué tan formada está la envoltura
+    var N6 = [lado * (POLO[6] - 70), 0], N7 = [lado * (R_HIJA + SEP_HIJAS), 4];
+    if (t <= 6) return { c: N6, r: 52, op: tramo(t, 5.45, 6), frag: 1 - 0.55 * tramo(t, 5.6, 6) };
+    var e = curva(t - 6);
+    return { c: lerp2(N6, N7, e), r: lerp(52, 48, e), op: 1, frag: 0.45 * (1 - tramo(t - 6, 0.15, 0.7)) };
+  }
+
+  /* ---- Cromátidas: centrómero, hacia dónde jala su polo (u), ángulo de los brazos (beta) ---- */
+  function unidas(M, psi, lado, beta) {
+    var e = [Math.cos(rad(psi)), Math.sin(rad(psi))];
+    return { cen: [M[0] + lado * DELTA * e[0], M[1] + lado * DELTA * e[1]], u: [lado * e[0], lado * e[1]], beta: beta };
+  }
+  function telofaseEn(ch, lado) {
+    var N6x = lado * (POLO[6] - 70);
+    return [ch.col === 0 ? N6x + lado * 20 : N6x - lado * 10, ch.tel];
+  }
+  function cromatida(ch, lado, t, cA, cB) {
+    var poloP = lado < 0 ? cA : cB, st, x5 = lado * 0.55 * POLO[5], y5 = 0.82 * ch.met, v, e;
+    if (t <= 3) st = unidas(ch.pro, ch.psi, lado, 14);
+    else if (t <= 4) {
+      // Los largos van primero a las orillas; los cortos esperan, suben o bajan a su altura y luego entran al centro.
+      var v3 = t - 3, M;
+      if (ch.q > 20) { e = curva(v3 / 0.7); M = lerp2(ch.pro, [0, ch.met], e); }
+      else {
+        e = curva((v3 - 0.3) / 0.7);
+        M = [lerp(ch.pro[0], 0, curva((v3 - 0.42) / 0.58)), lerp(ch.pro[1], ch.met, curva((v3 - 0.3) / 0.45))];
+      }
+      st = unidas(M, lerp(ch.psi, 0, e), lado, lerp(14, 12, e));
+    } else if (t <= 5) {
+      v = t - 4; e = curva(v);
+      var cen = lerp2([lado * DELTA, ch.met], [x5, y5], e);
+      var d = Math.max(0, Math.abs(cen[0]) - DELTA);       // los brazos se arrastran según cuánto ya se separaron
+      var rumbo = norm(lerp2([lado, 0], norm([poloP[0] - cen[0], poloP[1] - cen[1]]), tramo(d, 20, 60)));
+      st = { cen: cen, u: rumbo, beta: 12 - 70 * suave(d / 40) };
+    } else if (t <= 6) {
+      v = t - 5; e = curva(v);
+      var T = telofaseEn(ch, lado), u5 = norm([lado * POLO[5] - x5, -y5]);
+      st = { cen: [lerp(x5, T[0], tramo(v, 0, 0.65)), lerp(y5, T[1], tramo(v, 0.25, 1))],
+             u: norm(lerp2(u5, [lado, 0], e)), beta: lerp(-58, -38, e) };
+    } else {
+      var T6 = telofaseEn(ch, lado), N = nucleoHija(t, lado);
+      st = { cen: [T6[0] + N.c[0] - lado * (POLO[6] - 70), T6[1] + N.c[1]], u: [lado, 0], beta: -38 };
+    }
+    var w = [lado * -st.u[1], lado * st.u[0]], b = rad(st.beta), cb = Math.cos(b), sb = Math.sin(b);
+    st.pEnd = [st.cen[0] - w[0] * ch.p * cb + st.u[0] * ch.p * sb, st.cen[1] - w[1] * ch.p * cb + st.u[1] * ch.p * sb];
+    st.qEnd = [st.cen[0] + w[0] * ch.q * cb + st.u[0] * ch.q * sb, st.cen[1] + w[1] * ch.q * cb + st.u[1] * ch.q * sb];
+    st.op = t < 3 ? tramo(t, 2.3, 2.85) : t <= 6 ? 1 : 1 - tramo(t, 6.1, 6.6);
+    return st;
+  }
+
+  /* ---- Todo el estado en el instante t ---- */
+  function estado(t) {
+    t = clamp(t, 0, 7);
+    var s = { t: t }, c = centrosomas(t);
+    s.mem = membrana(t); s.cA = c.A; s.cB = c.B; s.opB = c.opB;
+    s.rn = kf(t, RN);
+    s.envMadre = 1 - tramo(t, 3, 3.55);          // la envoltura se rompe en pedacitos y desaparece
+    s.fragMadre = tramo(t, 2.25, 3);
+    s.nucleolo = 1 - tramo(t, 2.3, 2.95);
+    s.hilosMadre = 1 - tramo(t, 2.35, 2.9);
+    s.copia = tramo(t, 0.12, 0.9);               // cuánto de cada hilo ya se copió
+    s.hijas = [nucleoHija(t, -1), nucleoHija(t, 1)];
+    s.hilosHijas = t <= 6 ? 0 : tramo(t - 6, 0.25, 0.75);
+    s.nucleoloHijas = t <= 6 ? 0 : tramo(t - 6, 0.55, 1);
+    s.cromatidas = [];
+    CROMS.forEach(function (ch, i) {
+      [-1, 1].forEach(function (lado) {
+        var st = cromatida(ch, lado, t, c.A, c.B);
+        st.ch = i; st.lado = lado; st.tono = ch.tono;
+        s.cromatidas.push(st);
+      });
+    });
+    s.fibCin = t < 3.25 ? 0 : t <= 5 ? tramo(t, 3.25, 3.9) : 1 - tramo(t, 5.4, 6);
+    s.fibPol = t < 2.7 ? 0 : t <= 3 ? 0.45 * tramo(t, 2.7, 3) : t <= 5 ? lerp(0.45, 0.9, tramo(t, 3, 3.6)) : 0.9 * (1 - tramo(t, 5.5, 6));
+    s.aster = t < 2.6 ? 0 : t <= 6 ? tramo(t, 2.6, 3) : 1 - tramo(t, 6, 6.5);
+    s.placa = Math.max(0, 1 - Math.abs(t - 4) / 0.45);
+    return s;
+  }
+
+  /* ---- Dibujo ---- */
+  function el(tag, at, padre) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in at) n.setAttribute(k, at[k]);
+    (padre || svg).appendChild(n);
+    return n;
+  }
+  function curvaSuave(pts) {   // Catmull-Rom a Bézier, para que el hilo se vea como hilo
+    var d = 'M' + pt(pts[0]);
+    for (var i = 0; i < pts.length - 1; i++) {
+      var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      d += ' C' + pt([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]) + ' ' +
+           pt([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]) + ' ' + pt(p2);
+    }
+    return d;
+  }
+  function azar(semilla) { var x = semilla; return function () { x = (x * 16807) % 2147483647; return (x - 1) / 2147483646; }; }
+  var HILOS = CROMS.map(function (ch, i) {   // un hilo largo que serpentea dentro de su zona del núcleo
+    var r = azar(4111 + 977 * i), largo = ch.q > 20 ? 170 : 105, paso = 3, R = ch.q > 20 ? 21 : 14.5;
+    var x = ch.pro[0], y = ch.pro[1], th = r() * 2 * Math.PI, giro = 0, pts = [[x, y]];
+    for (var k = 0; k < largo / paso; k++) {
+      giro = 0.78 * giro + (r() - 0.5) * 0.8;
+      var dx = x - ch.pro[0], dy = y - ch.pro[1], dist = Math.hypot(dx, dy);
+      if (dist > R * 0.7) {
+        var dentro = Math.atan2(-dy, -dx), dif = Math.atan2(Math.sin(dentro - th), Math.cos(dentro - th));
+        giro += dif * 0.3 * dist / R;
+      }
+      th += giro; x += paso * Math.cos(th); y += paso * Math.sin(th);
+      pts.push([x, y]);
+    }
+    return pts;
+  });
+  function puntosHilo(ch) { return HILOS[CROMS.indexOf(ch)]; }
+
+  var g = el('g', { transform: 'translate(' + CX + ' ' + CY + ') scale(' + ZOOM + ')' });
+  var celula = el('path', { 'class': 'citoplasma' }, g);
+  var nucMadre = el('circle', { 'class': 'nucleo', cx: 0, cy: 0 }, g);
+  var nucleolo = el('circle', { 'class': 'nucleolo', r: 9 }, g);
+  var nucHijas = [0, 1].map(function () { return { n: el('circle', { 'class': 'nucleo' }, g), o: el('circle', { 'class': 'nucleolo', r: 5.5 }, g) }; });
+  var gFib = el('g', {}, g);
+  var fibCin = [], fibPol = [], aster = [];
+  for (var a1 = 0; a1 < 8; a1++) fibCin.push(el('line', { 'class': 'fibra' }, gFib));
+  for (var a2 = 0; a2 < 4; a2++) fibPol.push(el('path', { 'class': 'fibra', fill: 'none' }, gFib));
+  for (var a3 = 0; a3 < 10; a3++) aster.push(el('line', { 'class': 'fibra' }, gFib));
+  var placa = el('line', { 'class': 'placa', x1: 0, x2: 0, y1: -104, y2: 104 }, g);
+  var gHilosMadre = el('g', {}, g), hilos = [], copias = [];
+  var gHijas = [el('g', {}, g), el('g', {}, g)];
+  CROMS.forEach(function (ch) {
+    var pts = puntosHilo(ch), d = curvaSuave(pts), dc = curvaSuave(pts.map(function (p) { return [p[0] + 2.6, p[1] - 2.6]; }));
+    hilos.push(el('path', { 'class': 'hilo ' + ch.tono, d: d }, gHilosMadre));
+    copias.push(el('path', { 'class': 'hilo ' + ch.tono, d: dc, pathLength: 1, 'stroke-dasharray': '1 1' }, gHilosMadre));
+    gHijas.forEach(function (gh) { el('path', { 'class': 'hilo ' + ch.tono, d: d }, gh); });
+  });
+  var cromas = [];
+  for (var a4 = 0; a4 < 8; a4++) cromas.push(el('path', { 'class': 'cromatida ' + CROMS[a4 >> 1].tono, 'stroke-width': GROSOR }, g));
+  function centrosoma() {
+    var c = el('g', {}, g);
+    el('circle', { 'class': 'halo-centro', r: 9 }, c);
+    el('rect', { 'class': 'centriolo', x: -5.5, y: -1.8, width: 11, height: 3.6, rx: 1.2 }, c);
+    el('rect', { 'class': 'centriolo', x: -1.8, y: -5.5, width: 3.6, height: 11, rx: 1.2, transform: 'translate(3 2)' }, c);
+    return c;
+  }
+  var centA = centrosoma(), centB = centrosoma();
+  var gEtq = el('g', {}, g);
+
+  function linea(n, p, q, op) {
+    n.setAttribute('x1', f1(p[0])); n.setAttribute('y1', f1(p[1]));
+    n.setAttribute('x2', f1(q[0])); n.setAttribute('y2', f1(q[1]));
+    n.style.opacity = op;
+  }
+  function dibuja(t) {
+    var s = estado(t), k;
+    celula.setAttribute('d', s.mem.contornos.map(function (c) { return 'M' + c.map(pt).join(' L') + ' Z'; }).join(' '));
+    // Núcleo de la madre: la envoltura se rompe en pedacitos
+    nucMadre.setAttribute('r', f1(s.rn));
+    var circ = 2 * Math.PI * s.rn, piezas = 26, largo = circ / piezas;
+    nucMadre.setAttribute('stroke-dasharray', s.fragMadre > 0 ? f1(largo * (1 - 0.62 * s.fragMadre)) + ' ' + f1(largo * 0.62 * s.fragMadre) : 'none');
+    nucMadre.style.opacity = s.envMadre;
+    nucMadre.style.fillOpacity = 0.55 * (1 - s.fragMadre);
+    nucleolo.setAttribute('cx', '0'); nucleolo.setAttribute('cy', f1(2 * s.rn / 70));
+    nucleolo.style.opacity = s.nucleolo;
+    gHilosMadre.setAttribute('transform', 'scale(' + (s.rn / 70).toFixed(4) + ')');
+    gHilosMadre.style.opacity = s.hilosMadre;
+    copias.forEach(function (c) { c.setAttribute('stroke-dashoffset', (1 - s.copia).toFixed(3)); c.style.opacity = s.copia > 0.001 ? 1 : 0; });
+    // Núcleos de las hijas
+    s.hijas.forEach(function (N, i) {
+      var n = nucHijas[i].n, cc = 2 * Math.PI * N.r, lg = cc / 22;
+      n.setAttribute('cx', f1(N.c[0])); n.setAttribute('cy', f1(N.c[1])); n.setAttribute('r', f1(N.r));
+      n.setAttribute('stroke-dasharray', N.frag > 0.01 ? f1(lg * (1 - 0.6 * N.frag)) + ' ' + f1(lg * 0.6 * N.frag) : 'none');
+      n.style.opacity = N.op;
+      n.style.fillOpacity = 0.55 * (1 - N.frag);
+      nucHijas[i].o.setAttribute('cx', f1(N.c[0])); nucHijas[i].o.setAttribute('cy', f1(N.c[1] + 1.2));
+      nucHijas[i].o.style.opacity = s.nucleoloHijas;
+      gHijas[i].setAttribute('transform', 'translate(' + pt(N.c) + ') scale(0.6)');
+      gHijas[i].style.opacity = s.hilosHijas;
+    });
+    // Huso: fibras a cada centrómero, fibras polares y ásteres
+    s.cromatidas.forEach(function (c, i) { linea(fibCin[i], c.lado < 0 ? s.cA : s.cB, c.cen, s.fibCin * 0.85); });
+    var AB = [s.cB[0] - s.cA[0], s.cB[1] - s.cA[1]], lAB = Math.hypot(AB[0], AB[1]), nAB = norm([-AB[1], AB[0]]);
+    var mAB = lerp2(s.cA, s.cB, 0.5);
+    [-0.44, -0.2, 0.2, 0.44].forEach(function (k, j) {   // fibras polares: de polo a polo, abiertas como huso
+      var c = [mAB[0] + nAB[0] * k * lAB, mAB[1] + nAB[1] * k * lAB];
+      fibPol[j].setAttribute('d', 'M' + pt(s.cA) + ' Q' + pt(c) + ' ' + pt(s.cB));
+      fibPol[j].style.opacity = s.fibPol * 0.7;
+    });
+    [s.cA, s.cB].forEach(function (P, i) {
+      var fuera = norm(P), base = Math.atan2(fuera[1], fuera[0]);
+      [-56, -28, 0, 28, 56].forEach(function (gr, j) {
+        var a = base + rad(gr);
+        linea(aster[i * 5 + j], [P[0] + 9 * Math.cos(a), P[1] + 9 * Math.sin(a)], [P[0] + 24 * Math.cos(a), P[1] + 24 * Math.sin(a)], s.aster * 0.8);
+      });
+    });
+    placa.style.opacity = s.placa * 0.8;
+    // Cromátidas
+    s.cromatidas.forEach(function (c, i) {
+      cromas[i].setAttribute('d', 'M' + pt(c.pEnd) + ' L' + pt(c.cen) + ' L' + pt(c.qEnd));
+      cromas[i].style.opacity = c.op;
+    });
+    centA.setAttribute('transform', 'translate(' + pt(s.cA) + ')');
+    centB.setAttribute('transform', 'translate(' + pt(s.cB) + ') rotate(35)');
+    centB.style.opacity = s.opB;
+    etiquetas(s);
+  }
+
+  /* ---- Rótulos: sólo en la imagen quieta de cada fase, arriba o abajo de la célula ---- */
+  var LUGAR = { si: [-190, -204], sc: [0, -204], sd: [190, -204], ii: [-190, 205], ic: [0, 205], id: [190, 205] };
+  function puntoHilo(i, cual) {   // el punto más a la izquierda (o derecha) del hilo i, en la escala del núcleo
+    var pts = puntosHilo(CROMS[i]), m = pts[0];
+    pts.forEach(function (p) { if (cual === 'izq' ? p[0] < m[0] : p[0] > m[0]) m = p; });
+    return m;
+  }
+  var ROTULOS = [
+    [{ t: 'núcleo', en: 'si', a: function (s) { return pol(s.rn, -128); } },
+     { t: 'cromatina', en: 'ii', a: function (s) { var p = puntoHilo(2, 'izq'); return [p[0] * s.rn / 70, p[1] * s.rn / 70]; } },
+     { t: 'centrosoma', en: 'sd', a: function (s) { return s.cA; } },
+     { t: 'membrana', en: 'id', a: function () { return pol(RA[0], 48); } }],
+    [{ t: 'cada hilo se copia', en: 'ii', a: function (s) { var p = puntoHilo(2, 'izq'); return [(p[0] + 2.6) * s.rn / 70, (p[1] - 2.6) * s.rn / 70]; } },
+     { t: 'el centrosoma también', en: 'sd', a: function (s) { return s.cB; } }],
+    [{ t: 'dos centrosomas', en: 'sd', a: function (s) { return lerp2(s.cA, s.cB, 0.5); } }],
+    [{ t: 'cromosoma en X', en: 'si', a: function (s) { return s.cromatidas[0].cen; } },
+     { t: 'la envoltura se deshace', en: 'ii', a: function (s) { return pol(s.rn, 132); } },
+     { t: 'centrosoma', en: 'sd', a: function (s) { return s.cB; } }],
+    [{ t: 'placa ecuatorial', en: 'sc', a: function () { return [0, -104]; } },
+     { t: 'centrómero', en: 'si', a: function (s) { return lerp2(s.cromatidas[0].cen, s.cromatidas[1].cen, 0.5); } },
+     { t: 'huso mitótico', en: 'id', a: function (s) { return lerp2(s.cB, s.cromatidas[7].cen, 0.45); } }],
+    [{ t: 'cromátidas hermanas', en: 'sc', a: function (s) { return [s.cromatidas[0].pEnd, s.cromatidas[1].pEnd]; } }],
+    [{ t: 'dos núcleos', en: 'sc', a: function (s) { return s.hijas.map(function (N) { return [N.c[0], N.c[1] - N.r]; }); } },
+     { t: 'la membrana se estrangula', en: 'ic', a: function (s) { return [0, s.mem.cintura]; } }],
+    [{ t: 'dos células hijas', en: 'sc', a: function () { return [[-(R_HIJA + SEP_HIJAS), -R_HIJA], [R_HIJA + SEP_HIJAS, -R_HIJA]]; } }]
+  ];
+  var gruposRot = ROTULOS.map(function (lista, k) {
+    var s = estado(k);
+    return lista.map(function (r) {
+      var anclas = r.a(s);
+      if (typeof anclas[0] === 'number') anclas = [anclas];
+      var o = { r: r, anclas: anclas, lineas: [], puntos: [] };
+      anclas.forEach(function () {
+        o.lineas.push(el('line', { 'class': 'guia' }, gEtq));
+        o.puntos.push(el('circle', { 'class': 'guia-punto' }, gEtq));
+      });
+      o.texto = el('text', { 'class': 'etq' }, gEtq);
+      o.texto.textContent = r.t;
+      return o;
+    });
+  });
+  var escala = 1;
+  function letras() {
+    var w = svg.getBoundingClientRect().width || 760;
+    escala = w / 760 * ZOOM;
+    var fs = (w < 520 ? 12 : 13.5) / escala;
+    gruposRot.forEach(function (lista) {
+      lista.forEach(function (o) {
+        var L = LUGAR[o.r.en];
+        o.texto.setAttribute('font-size', f1(fs)); o.texto.setAttribute('stroke-width', f1(3.5 / escala));
+        o.texto.setAttribute('x', L[0]); o.texto.setAttribute('y', L[1]);
+        var arriba = L[1] < 0, y0 = L[1] + (arriba ? 1 : -1) * (fs * 0.62 + 3 / escala);
+        o.anclas.forEach(function (A, j) {
+          linea(o.lineas[j], [L[0] + (o.anclas.length > 1 ? (j ? 1 : -1) * fs * 1.2 : 0), y0], A, 1);
+          o.lineas[j].setAttribute('stroke-width', f1(1 / escala));
+          o.puntos[j].setAttribute('cx', f1(A[0])); o.puntos[j].setAttribute('cy', f1(A[1]));
+          o.puntos[j].setAttribute('r', f1(2.6 / escala));
+        });
+      });
+    });
+  }
+  function etiquetas(s) {
+    gruposRot.forEach(function (lista, k) {
+      var op = clamp(1 - Math.abs(s.t - k) / 0.1, 0, 1);
+      lista.forEach(function (o) {
+        [o.texto].concat(o.lineas, o.puntos).forEach(function (n) { n.style.opacity = op; n.style.display = op > 0 ? '' : 'none'; });
+      });
+    });
+  }
+
+  /* ---- Mandos: paso a paso, con calma ---- */
+  var t = 0, meta = 0, anim = null, todo = false, espera = null;
+  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bAnt = document.getElementById('anterior'), bSig = document.getElementById('siguiente'), bTodo = document.getElementById('todo');
+  var pasos = [].slice.call(document.querySelectorAll('.paso'));
+  function panel(k) {
+    var F = FASES[k];
+    document.getElementById('fase-grupo').textContent = F.grupo;
+    document.getElementById('fase-nombre').textContent = F.nombre;
+    document.getElementById('fase-texto').textContent = F.texto;
+    document.getElementById('cuenta-donde').textContent = F.donde;
+    document.getElementById('cuenta-nota').textContent = F.nota;
+    F.cuenta.forEach(function (v, i) {
+      var td = document.getElementById('c' + i);
+      td.textContent = v;
+      td.classList.toggle('cambio', F.cambio.indexOf(i) >= 0);
+    });
+    pasos.forEach(function (b) {
+      if (+b.dataset.k === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    bAnt.disabled = k === 0; bSig.disabled = k === 7;
+    svg.setAttribute('aria-label', 'Dibujo de una célula animal. ' + F.nombre + ': ' + F.texto);
+  }
+  function irA(k) {
+    clearTimeout(espera);
+    meta = clamp(k, 0, 7);
+    panel(meta);
+    cancelAnimationFrame(anim);
+    if (reducido) { t = meta; dibuja(t); alLlegar(); return; }
+    var desde = t, salto = Math.abs(meta - desde), dur = salto <= 1 ? 2600 * Math.max(salto, 0.35) : Math.min(5200, 1400 * salto), t0 = null;
+    function cuadro(ts) {
+      if (t0 === null) t0 = ts;
+      var f = dur ? Math.min(1, (ts - t0) / dur) : 1;
+      t = desde + (meta - desde) * f;
+      dibuja(t);
+      if (f < 1) anim = requestAnimationFrame(cuadro); else { anim = null; alLlegar(); }
+    }
+    anim = requestAnimationFrame(cuadro);
+  }
+  function alLlegar() {
+    if (!todo) return;
+    if (meta >= 7) { pararTodo(); return; }
+    espera = setTimeout(function () { irA(meta + 1); }, 2200);
+  }
+  function pararTodo() { todo = false; bTodo.textContent = 'Ver todo'; clearTimeout(espera); }
+  bAnt.addEventListener('click', function () { pararTodo(); irA(meta - 1); });
+  bSig.addEventListener('click', function () { pararTodo(); irA(meta + 1); });
+  bTodo.addEventListener('click', function () {
+    if (todo) { pararTodo(); return; }
+    todo = true; bTodo.textContent = 'Pausa';
+    if (meta >= 7) { cancelAnimationFrame(anim); t = 0; meta = 0; panel(0); dibuja(0); espera = setTimeout(function () { irA(1); }, 1200); }
+    else irA(meta + 1);
+  });
+  pasos.forEach(function (b) { b.addEventListener('click', function () { pararTodo(); irA(+b.dataset.k); }); });
+  document.addEventListener('keydown', function (e) {
+    if (e.target.closest && e.target.closest('input, textarea, select')) return;
+    var r = svg.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.key === 'ArrowRight' && meta < 7) { pararTodo(); irA(meta + 1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' && meta > 0) { pararTodo(); irA(meta - 1); e.preventDefault(); }
+  });
+
+  letras(); panel(0); dibuja(0);
+  if (window.ResizeObserver) new ResizeObserver(function () { letras(); dibuja(t); }).observe(svg);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { letras(); dibuja(t); });
+
+  // Para revisar el dibujo desde afuera
+  window.__mitosis = { pon: function (x, k) { pararTodo(); cancelAnimationFrame(anim); t = x; meta = k === undefined ? Math.round(x) : k; panel(meta); dibuja(x); }, estado: estado };
+})();
+</script>
+</body>
+</html>

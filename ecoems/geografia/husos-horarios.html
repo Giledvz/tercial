@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="es" data-nivel="prepa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los husos horarios · Geografía ECOEMS · Tercial</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Por qué no es la misma hora en todas partes: la Tierra vista desde el polo, 15° por hora, la línea de cambio de fecha y práctica sin fin.">
+<meta name="tercial:resource-id" content="ecoems-geografia-husos-horarios">
+<meta name="tercial:resource-title" content="Los husos horarios">
+<meta name="tercial:subject" content="geografia">
+<meta name="tercial:kind" content="lesson">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<script src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/site-nav.js"></script>
+<script src="tierra-polar.js"></script>
+<style>
+  body { background: var(--color-bg-page); }
+  .pagina { max-width: 70rem; margin: 0 auto; padding: var(--space-9) var(--space-6) var(--space-12); }
+  .kicker, .etiqueta {
+    font-family: var(--font-family-mono); font-size: var(--font-size-12);
+    letter-spacing: .08em; text-transform: uppercase; color: var(--color-text-meta); margin: 0;
+  }
+  h1 {
+    font-family: var(--font-family-display); font-weight: var(--font-weight-medium);
+    font-size: clamp(2.25rem, 5vw, 3rem); line-height: var(--line-height-snug);
+    letter-spacing: -0.01em; margin: var(--space-3) 0 var(--space-5); max-width: 19ch;
+  }
+  .entrada { font-size: var(--font-size-20); line-height: var(--line-height-base); color: var(--color-text-secondary); max-width: 38rem; margin: 0; }
+  h2 {
+    font-family: var(--font-family-display); font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-32); line-height: var(--line-height-heading); margin: 0 0 var(--space-3);
+  }
+  .seccion { margin-top: var(--space-11); }
+  .explica { color: var(--color-text-secondary); max-width: 42rem; margin: 0 0 var(--space-4); }
+  .nota { font-size: var(--font-size-14); color: var(--color-text-meta); max-width: 42rem; margin: var(--space-3) 0 0; }
+  .nota b { color: var(--color-text-secondary); }
+
+  /* ---------- Preguntas ---------- */
+  .gancho {
+    margin-top: var(--space-9); max-width: 46rem;
+    background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border-subtle);
+    border-radius: var(--radius-lg); padding: var(--space-7);
+  }
+  .pregunta {
+    font-family: var(--font-family-display); font-size: var(--font-size-24);
+    line-height: var(--line-height-heading); margin: var(--space-2) 0 var(--space-5);
+  }
+  .opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 46rem; }
+  .opcion {
+    display: flex; align-items: baseline; gap: var(--space-3); width: 100%;
+    text-align: left; font: inherit; font-size: var(--font-size-16); color: var(--color-text-primary);
+    background: var(--color-bg-page); border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .practica .opcion { background: var(--color-bg-raised); }
+  .opcion .letra { font-family: var(--font-family-mono); font-size: var(--font-size-13); color: var(--color-text-meta); }
+  .opcion .marca { margin-left: auto; font-family: var(--font-family-mono); font-size: var(--font-size-14); }
+  @media (hover: hover) {
+    .opciones:not([data-respondida]) .opcion:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); }
+  }
+  .opcion:focus-visible, .boton:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .opciones[data-respondida] .opcion { cursor: default; }
+  .opciones[data-respondida] .opcion:not(.es-ok):not(.es-err) { opacity: .5; }
+  .opcion.es-ok { border-color: var(--color-state-ok); background: var(--color-state-ok-bg); }
+  .opcion.es-ok .marca { color: var(--color-state-ok); }
+  .opcion.es-err { border-color: var(--color-state-err); background: var(--color-state-err-bg); }
+  .opcion.es-err .marca { color: var(--color-state-err); }
+  .retro { margin: var(--space-4) 0 0; color: var(--color-text-secondary); max-width: 42rem; }
+  .retro b { color: var(--color-text-primary); }
+
+  /* ---------- El reloj ---------- */
+  .reloj { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space-8); align-items: start; margin-top: var(--space-6); }
+  .reloj svg { display: block; width: 100%; height: auto; max-width: 44rem; touch-action: pan-y; }
+  .mandos { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
+  .boton {
+    font: inherit; font-size: var(--font-size-15); color: var(--color-text-primary); min-width: 6.5rem;
+    background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius-md); padding: 8px 16px; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  @media (hover: hover) { .boton:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); } }
+  .deslizador { flex: 1 1 16rem; display: grid; gap: 6px; }
+  .deslizador label { font-family: var(--font-family-mono); font-size: var(--font-size-12); letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-meta); }
+  .deslizador label output { color: var(--color-text-primary); letter-spacing: .02em; text-transform: none; font-size: var(--font-size-14); margin-left: 6px; }
+  .deslizador input { width: 100%; accent-color: var(--accent-terracota); }
+
+  .lectura { padding-top: var(--space-2); }
+  .lectura dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-4); }
+  .lectura dl div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline; }
+  .lectura dt { font-size: var(--font-size-15); line-height: 1.35; }
+  .lectura dt small { display: block; font-family: var(--font-family-mono); font-size: var(--font-size-12); color: var(--color-text-meta); }
+  .lectura dd { margin: 0; text-align: right; font-family: var(--font-family-mono); font-size: var(--font-size-18); }
+  .lectura dd small { display: block; font-size: var(--font-size-12); color: var(--color-text-secondary); }
+  .lectura .es-resalte dt, .lectura .es-resalte dd { color: var(--accent-terracota); }
+  .lectura .es-resalte dd small { color: var(--accent-terracota); }
+
+  #reloj-svg { stroke: none; stroke-width: 1; }  /* base.css pone trazo a los íconos; aquí cada línea trae el suyo */
+  .mar { fill: var(--color-bg-raised); }
+  .tierra { fill: var(--ink-100); }
+  .meridiano { stroke: var(--ink-300); stroke-width: .7; opacity: .6; }
+  .meridiano-0 { stroke: var(--ink-700); stroke-width: 1.5; }
+  .linea-fecha { stroke: var(--ink-900); stroke-width: 1.8; stroke-dasharray: 7 5; }
+  .noche { fill: var(--ink-900); opacity: .32; }
+  .dia-nuevo { fill: var(--accent-terracota); opacity: .13; }
+  .borde { fill: none; stroke: var(--ink-500); stroke-width: 1.2; }
+  .aro-marca { stroke: var(--ink-500); stroke-width: 1; }
+  .aro-num { font-family: var(--font-family-mono); fill: var(--ink-700); text-anchor: middle; dominant-baseline: central; }
+  .aro-num.fuerte { fill: var(--ink-900); font-weight: 500; }
+  .aro-palabra { font-family: var(--font-family-mono); fill: var(--color-text-meta); text-anchor: middle; letter-spacing: .06em; }
+  .etq { paint-order: stroke; stroke: var(--color-bg-raised); stroke-linejoin: round; text-anchor: middle; dominant-baseline: central; }
+  .etq-meridiano { font-family: var(--font-family-mono); fill: var(--ink-700); }
+  .etq-ciudad { font-family: var(--font-family-body); font-weight: 500; fill: var(--ink-900); }
+  .etq-dia { font-family: var(--font-family-display); font-style: italic; fill: var(--ink-900); }
+  .etq-fecha { font-family: var(--font-family-mono); fill: var(--ink-900); }
+  .ciudad { fill: var(--ink-900); stroke: var(--color-bg-raised); stroke-width: 1.5; }
+  .resalte { stroke: var(--accent-terracota); stroke-width: 2.6; stroke-linecap: round; }
+  .resalte-punto { fill: var(--accent-terracota); }
+  .etq-resalte { font-family: var(--font-family-mono); fill: var(--accent-terracota); font-weight: 500; }
+  .sol { fill: var(--accent-terracota); }
+  .rayo { stroke: var(--accent-terracota); stroke-width: 2; stroke-linecap: round; }
+  .giro { fill: none; stroke: var(--ink-900); stroke-width: 1.6; }
+  .giro-punta { fill: var(--ink-900); }
+
+  /* ---------- La regla y la fecha ---------- */
+  .pasos-regla { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+  .pasos-regla .num { font-family: var(--font-family-mono); font-size: var(--font-size-13); color: var(--color-text-meta); }
+  .pasos-regla .dice { font-family: var(--font-family-display); font-size: var(--font-size-24); line-height: var(--line-height-heading); margin: var(--space-1) 0 var(--space-2); }
+  .pasos-regla p { margin: 0; color: var(--color-text-secondary); }
+  .ejemplo {
+    margin-top: var(--space-7); max-width: 46rem; background: var(--color-bg-raised);
+    border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); padding: var(--space-6);
+  }
+  .ejemplo p { margin: var(--space-2) 0 0; }
+  .ejemplo ol { margin: var(--space-3) 0 0; padding-left: 1.25rem; color: var(--color-text-secondary); }
+  .ejemplo li + li { margin-top: var(--space-1); }
+  .cuenta { font-family: var(--font-family-mono); font-size: var(--font-size-15); color: var(--color-text-primary); white-space: nowrap; }
+
+  /* ---------- Práctica ---------- */
+  .practica { max-width: 46rem; }
+  .practica-enunciado { font-family: var(--font-family-display); font-size: var(--font-size-20); line-height: var(--line-height-heading); margin: 0 0 var(--space-4); }
+  .pasos { margin: var(--space-3) 0 0; padding-left: 1.25rem; color: var(--color-text-secondary); }
+  .pasos li + li { margin-top: var(--space-1); }
+  .practica-mandos { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+  .practica-cuenta { margin: var(--space-5) 0 0; font-size: var(--font-size-14); color: var(--color-text-meta); }
+
+  .pie { margin-top: var(--space-11); font-size: var(--font-size-13); color: var(--color-text-meta); }
+
+  @media (max-width: 899px) {
+    .reloj { grid-template-columns: 1fr; gap: var(--space-6); }
+    .pasos-regla { grid-template-columns: 1fr; gap: var(--space-5); }
+  }
+  @media (max-width: 640px) {
+    .pagina { padding: var(--space-7) var(--space-5) var(--space-10); }
+    h2 { font-size: var(--font-size-24); }
+    .gancho { padding: var(--space-5); }
+    .pregunta { font-size: var(--font-size-20); }
+    .opciones { grid-template-columns: 1fr; }
+    .seccion { margin-top: var(--space-10); }
+    .ejemplo { padding: var(--space-5); }
+  }
+</style>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="pagina">
+
+  <header>
+    <p class="kicker"><a href="/tercial/prepa.html#geografia">← Prepa</a> · Geografía</p>
+    <h1>Los husos horarios: por qué no es la misma hora en todas partes</h1>
+    <p class="entrada">La Tierra da una vuelta completa cada 24 horas. Por eso el Sol no sale al mismo tiempo en todos lados, y cada lugar tiene su hora.</p>
+  </header>
+
+  <section class="gancho" aria-labelledby="t-gancho">
+    <p class="etiqueta" id="t-gancho">Antes de empezar</p>
+    <p class="pregunta">Cuando en la Ciudad de México es lunes a mediodía, ¿qué es en Tokio?</p>
+    <div class="opciones">
+      <button type="button" class="opcion" data-nota="Eso pasaría si toda la Tierra tuviera la misma hora."><span class="letra">A</span>Lunes a mediodía</button>
+      <button type="button" class="opcion" data-nota="Vas bien: Tokio va adelante, pero mucho más de lo que crees."><span class="letra">B</span>Lunes en la noche</button>
+      <button type="button" class="opcion" data-ok data-nota="En Tokio son las 3 de la madrugada del martes: su hora va 15 horas adelante de la de la Ciudad de México. Tokio está tan al este que el día le empieza mucho antes."><span class="letra">C</span>Martes de madrugada</button>
+      <button type="button" class="opcion" data-nota="Al revés: Tokio está al este, así que va adelante, no atrás."><span class="letra">D</span>Domingo en la noche</button>
+    </div>
+    <p class="retro" aria-live="polite" hidden></p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-reloj">
+    <h2 id="t-reloj">La Tierra vista desde arriba del Polo Norte</h2>
+    <p class="explica">Desde ahí, la Tierra gira en contra de las manecillas del reloj. El Sol alumbra un lado: donde la Tierra mira al Sol es mediodía, y del lado contrario, medianoche. El aro de afuera no gira: cada meridiano marca ahí su hora.</p>
+    <div class="reloj">
+      <div>
+        <svg id="reloj-svg" viewBox="0 0 740 660" role="img" aria-label="La Tierra vista desde el Polo Norte, girando dentro de un aro de 24 horas, con el Sol a la derecha"></svg>
+        <div class="mandos">
+          <button type="button" class="boton" id="girar">Girar</button>
+          <div class="deslizador">
+            <label for="hora-utc">Hora en Greenwich <output id="hora-utc-txt" for="hora-utc"></output></label>
+            <input type="range" id="hora-utc" min="0" max="23.75" step="0.25" value="18">
+          </div>
+        </div>
+      </div>
+      <div class="lectura" aria-live="polite">
+        <p class="etiqueta">Hora de su huso</p>
+        <dl id="lectura"></dl>
+        <p class="nota">La franja terracota es donde ya es el día siguiente: va de la medianoche a la línea de cambio de fecha.</p>
+      </div>
+    </div>
+    <p class="nota"><b>Ojo:</b> los husos marcan la hora teórica, y cada país escoge su hora oficial. La Ciudad de México está a 99° O, pero usa la hora del huso de 90° O. Desde 2022, en casi todo México ya no hay horario de verano. Para simplificar, la luz se dibuja como en un equinoccio: medio mundo de día y medio de noche.</p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-regla">
+    <h2 id="t-regla">La regla: 15° son una hora</h2>
+    <ol class="pasos-regla">
+      <li><span class="num">1</span><p class="dice">360° ÷ 24 h = 15°</p><p>En una hora, la Tierra gira 15°. Por eso hay 24 husos, uno cada 15°.</p></li>
+      <li><span class="num">2</span><p class="dice">Este suma, oeste resta</p><p>Hacia el este, el Sol llega antes: la hora va adelante. Hacia el oeste, va atrás.</p></li>
+      <li><span class="num">3</span><p class="dice">Pasa de 24, cambia el día</p><p>Si te pasas de 24, es el día siguiente. Si quedas abajo de 0, sumas 24 y es el día anterior.</p></li>
+    </ol>
+    <div class="ejemplo">
+      <p class="etiqueta">Ejemplo</p>
+      <p>En Greenwich (0°) son las 20:00 del lunes. ¿Qué hora es en Tijuana (120° O)?</p>
+      <ol>
+        <li><span class="cuenta">120° ÷ 15° = 8</span> horas de diferencia.</li>
+        <li>Tijuana está al oeste: se restan. <span class="cuenta">20 − 8 = 12</span>.</li>
+        <li>Son las 12:00 del lunes. No cambia el día: no te pasaste de 24 ni quedaste abajo de 0.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-fecha">
+    <h2 id="t-fecha">La línea internacional de cambio de fecha</h2>
+    <p class="explica">Si le dieras la vuelta al mundo hacia el este, sumarías una hora cada 15°: al completar la vuelta llevarías 24 horas de más, ¡un día entero! Para que eso no pase existe la línea de cambio de fecha, que sigue más o menos el meridiano de 180° y se desvía para no partir países.</p>
+    <p class="explica">Al cruzarla hacia el este se resta un día; hacia el oeste, se suma un día. La hora no cambia.</p>
+    <p class="nota">En el reloj de arriba, pon la hora de Greenwich en 12:00: la medianoche cae justo en la línea y, por ese instante, todo el mundo tiene la misma fecha.</p>
+  </section>
+
+  <section class="seccion" aria-labelledby="t-practica">
+    <h2 id="t-practica">Práctica sin fin</h2>
+    <p class="explica">Cada vez sale un problema nuevo, como los del examen.</p>
+    <div class="practica">
+      <p class="practica-enunciado" id="enunciado"></p>
+      <div class="opciones" id="practica-opciones"></div>
+      <div id="practica-retro" hidden>
+        <p class="retro" id="practica-veredicto"></p>
+        <ol class="pasos" id="practica-pasos"></ol>
+        <div class="practica-mandos">
+          <button type="button" class="boton" id="otro">Otro problema</button>
+          <button type="button" class="boton" id="ver-reloj">Míralo en el reloj</button>
+        </div>
+      </div>
+      <p class="practica-cuenta" id="practica-cuenta"></p>
+    </div>
+  </section>
+
+  <p class="pie">Tercial · Geografía · mapa: Natural Earth</p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var CX = 330, CY = 330, R = 250, R_ARO = 286;
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var LUGARES = [
+    { nombre: 'Londres', lat: 51.51, lon: -0.13, huso: 0, txt: 'huso de 0°' },
+    { nombre: 'Nueva York', lat: 40.71, lon: -74.01, huso: -75, txt: 'huso de 75° O' },
+    { nombre: 'Ciudad de México', lat: 19.43, lon: -99.13, huso: -90, txt: 'huso de 90° O' },
+    { nombre: 'Tokio', lat: 35.68, lon: 139.69, huso: 135, txt: 'huso de 135° E' }
+  ];
+  var est = { utc: 18, dia: 1, resalta: null, girando: false };
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function hhmm(h) { var m = Math.floor(h * 60 + 1e-6); return pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60); }
+  function mod(a, n) { return ((a % n) + n) % n; }
+  function lonTxt(lon) {
+    if (lon === 0) return '0°';
+    if (Math.abs(lon) === 180) return '180°';
+    return Math.abs(lon) + '° ' + (lon > 0 ? 'E' : 'O');
+  }
+  // Hora y día en un meridiano de huso: lo que manda es la hora de Greenwich.
+  function horaEn(lonHuso, utc, dia) {
+    var total = utc + lonHuso / 15, d = Math.floor(total / 24);
+    return { h: total - 24 * d, dia: mod(dia + d, 7) };
+  }
+
+  /* ================= El reloj ================= */
+  var svg = document.getElementById('reloj-svg');
+  function el(tag, attrs, padre) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (padre) padre.appendChild(e);
+    return e;
+  }
+  function punto(r, grados) { var t = grados * Math.PI / 180; return [CX + r * Math.cos(t), CY - r * Math.sin(t)]; }
+  function giro() { return mod(15 * est.utc + 180, 360); }  // grados, en contra de las manecillas
+
+  var defs = el('defs', {}, svg);
+  var clip = el('clipPath', { id: 'disco' }, defs);
+  el('circle', { cx: 0, cy: 0, r: R }, clip);
+  var punta = el('marker', { id: 'punta-giro', viewBox: '0 0 10 10', refX: 5, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' }, defs);
+  el('path', { d: 'M0,0 L10,5 L0,10 z', 'class': 'giro-punta' }, punta);
+
+  // Lo que gira con la Tierra
+  var gGira = el('g', {}, svg);
+  var gTierra = el('g', { transform: 'translate(' + CX + ' ' + CY + ')', 'clip-path': 'url(#disco)' }, gGira);
+  el('circle', { cx: 0, cy: 0, r: R, 'class': 'mar' }, gTierra);
+  el('path', { d: window.TIERRA_POLAR || '', 'class': 'tierra' }, gTierra);
+  for (var lon = -165; lon <= 180; lon += 15) {
+    var t = lon * Math.PI / 180;
+    el('line', {
+      x1: 0, y1: 0, x2: (R * Math.cos(t)).toFixed(1), y2: (-R * Math.sin(t)).toFixed(1),
+      'class': lon === 0 ? 'meridiano meridiano-0' : lon === 180 ? 'linea-fecha' : 'meridiano'
+    }, gTierra);
+  }
+  // Lo que no gira: el día nuevo, la noche, el borde, el aro, el Sol
+  var cunia = el('path', { 'class': 'dia-nuevo' }, svg);
+  el('path', { d: 'M' + CX + ' ' + (CY - R) + ' A' + R + ' ' + R + ' 0 0 0 ' + CX + ' ' + (CY + R) + ' Z', 'class': 'noche' }, svg);
+  el('circle', { cx: CX, cy: CY, r: R, 'class': 'borde' }, svg);
+  var gAro = el('g', {}, svg);
+  var numsAro = [];
+  for (var h = 0; h < 24; h++) {
+    var ang = 180 + 15 * h, a1 = punto(R + 6, ang), a2 = punto(R + (h % 6 === 0 ? 18 : 12), ang);
+    el('line', { x1: a1[0].toFixed(1), y1: a1[1].toFixed(1), x2: a2[0].toFixed(1), y2: a2[1].toFixed(1), 'class': 'aro-marca' }, gAro);
+    var p = punto(R_ARO + (h % 6 === 0 ? 8 : 0), ang);
+    var n = el('text', { x: p[0].toFixed(1), y: p[1].toFixed(1), 'class': 'aro-num' + (h % 6 === 0 ? ' fuerte' : '') }, gAro);
+    n.textContent = h % 6 === 0 ? pad(h) + ':00' : String(h);
+    numsAro.push(n);
+  }
+  var palMedianoche = el('text', { x: CX - R_ARO + 14, y: CY + 30, 'class': 'aro-palabra' }, gAro);
+  palMedianoche.textContent = 'medianoche';
+  var palMediodia = el('text', { x: CX + R_ARO - 14, y: CY + 30, 'class': 'aro-palabra' }, gAro);
+  palMediodia.textContent = 'mediodía';
+  el('circle', { cx: 700, cy: CY, r: 20, 'class': 'sol' }, svg);
+  for (var k = 0; k < 8; k++) {
+    var q = k * 45 * Math.PI / 180;
+    el('line', { x1: (700 + 27 * Math.cos(q)).toFixed(1), y1: (CY + 27 * Math.sin(q)).toFixed(1), x2: (700 + 35 * Math.cos(q)).toFixed(1), y2: (CY + 35 * Math.sin(q)).toFixed(1), 'class': 'rayo' }, svg);
+  }
+  var palSol = el('text', { x: 700, y: CY + 58, 'class': 'aro-palabra' }, svg);
+  palSol.textContent = 'Sol';
+  // Flecha del giro, alrededor del polo
+  var g1 = punto(30, 300), g2 = punto(30, 60);
+  el('path', { d: 'M' + g2[0].toFixed(1) + ' ' + g2[1].toFixed(1) + ' A30 30 0 1 0 ' + g1[0].toFixed(1) + ' ' + g1[1].toFixed(1), 'class': 'giro', 'marker-end': 'url(#punta-giro)' }, svg);
+  el('circle', { cx: CX, cy: CY, r: 3, 'class': 'ciudad' }, svg);
+
+  // Etiquetas que se mueven pero se leen derechas
+  var gEtq = el('g', {}, svg);
+  var etqMer = [];
+  for (var m = -165; m <= 180; m += 15) {
+    etqMer.push({ lon: m, nodo: el('text', { 'class': 'etq etq-meridiano' }, gEtq) });
+    etqMer[etqMer.length - 1].nodo.textContent = lonTxt(m);
+  }
+  var etqFecha = el('text', { 'class': 'etq etq-fecha' }, gEtq);
+  etqFecha.textContent = 'cambio de fecha';
+  var nodosLugar = LUGARES.map(function (l) {
+    var c = el('circle', { r: 4, 'class': 'ciudad' }, gEtq);
+    var t = el('text', { 'class': 'etq etq-ciudad' }, gEtq);
+    t.textContent = l.nombre;
+    return { c: c, t: t };
+  });
+  var resLinea = el('line', { 'class': 'resalte' }, gEtq);
+  var resPunto = el('circle', { r: 5, 'class': 'resalte-punto' }, gEtq);
+  var resEtq = el('text', { 'class': 'etq etq-resalte' }, gEtq);
+  var etqDia = [el('text', { 'class': 'etq etq-dia' }, gEtq), el('text', { 'class': 'etq etq-dia' }, gEtq)];
+
+  var escala = 1;   // px de pantalla por unidad del dibujo
+  function letras() {
+    var w = svg.getBoundingClientRect().width || 740, angosto = w < 520;
+    escala = w / 740;
+    var f = function (px) { return (px / escala).toFixed(1); };
+    numsAro.forEach(function (n) { n.setAttribute('font-size', f(angosto ? 9 : n.classList.contains('fuerte') ? 12 : 11)); });
+    [palMedianoche, palMediodia].forEach(function (t) { t.setAttribute('font-size', f(11)); t.style.display = angosto ? 'none' : ''; });
+    palSol.setAttribute('font-size', f(angosto ? 9 : 11));
+    etqMer.forEach(function (e) {
+      e.nodo.setAttribute('font-size', f(angosto ? 9 : 10));
+      e.nodo.setAttribute('stroke-width', f(3));
+      e.ver = !(angosto && mod(e.lon, 45) !== 0);
+    });
+    etqFecha.setAttribute('font-size', f(angosto ? 9 : 10)); etqFecha.setAttribute('stroke-width', f(3));
+    nodosLugar.forEach(function (n, i) {
+      n.t.setAttribute('font-size', f(angosto ? 10 : 12)); n.t.setAttribute('stroke-width', f(3.5)); n.c.setAttribute('r', f(3.5));
+      n.t.textContent = angosto && LUGARES[i].nombre === 'Ciudad de México' ? 'CDMX' : LUGARES[i].nombre;
+    });
+    resEtq.setAttribute('font-size', f(angosto ? 10 : 12)); resEtq.setAttribute('stroke-width', f(3.5));
+    etqDia.forEach(function (t) { t.dataset.base = f(angosto ? 14 : 17); t.setAttribute('font-size', t.dataset.base); t.setAttribute('stroke-width', f(4)); });
+    palMedianoche.setAttribute('y', CY + 14 + 16 / escala);
+    palMediodia.setAttribute('y', CY + 14 + 16 / escala);
+  }
+
+  var lectura = document.getElementById('lectura');
+  var deslizador = document.getElementById('hora-utc');
+  var deslizadorTxt = document.getElementById('hora-utc-txt');
+
+  // Cajas de los rótulos, para que no se encimen
+  function caja(n, pad) {
+    var b = n.getBBox(), q = (pad || 0) / escala;
+    return { x0: b.x - q, y0: b.y - q, x1: b.x + b.width + q, y1: b.y + b.height + q };
+  }
+  function encima(c, obst) {   // cuánta área de c queda tapada por los obstáculos
+    return obst.reduce(function (t, b) {
+      var w = Math.min(c.x1, b.x1) - Math.max(c.x0, b.x0), h = Math.min(c.y1, b.y1) - Math.max(c.y0, b.y0);
+      return t + (w > 0 && h > 0 ? w * h : 0);
+    }, 0);
+  }
+  function libre(c, obst) { return encima(c, obst) === 0; }
+  // Prueba lugares en orden y deja el rótulo en el primero libre; si ninguno lo está, donde menos tape.
+  function acomoda(nodo, lugares, obst) {
+    var mejor = null, menor = Infinity;
+    for (var k = 0; k < lugares.length; k++) {
+      nodo.setAttribute('x', lugares[k][0].toFixed(1)); nodo.setAttribute('y', lugares[k][1].toFixed(1));
+      var t = encima(caja(nodo, 2), obst);
+      if (t === 0) return true;
+      if (t < menor) { menor = t; mejor = lugares[k]; }
+    }
+    nodo.setAttribute('x', mejor[0].toFixed(1)); nodo.setAttribute('y', mejor[1].toFixed(1));
+    return false;
+  }
+
+  // El nombre del día busca un lugar dentro de su franja y del disco donde no tape otro rótulo.
+  // Devuelve el lugar y cuánto tapa (0 si quedó libre).
+  function lugarDia(nodo, ang, sector, obst) {
+    var e = escala, mejor = null;
+    var giros = sector > 80 ? [0, -0.25, 0.25, -0.5, 0.5] : [0, -0.2, 0.2, -0.4, 0.4], radios = [0.6, 0.45, 0.75, 0.3, 0.88];
+    var base = +nodo.dataset.base, tamanos = [base, base * 0.8];   // si no cabe, prueba un poco más chico
+    for (var t = 0; t < tamanos.length; t++) {
+      nodo.setAttribute('font-size', tamanos[t].toFixed(1));
+      var bb = nodo.getBBox(), wd = bb.width + 8 / e, hd = bb.height + 4 / e;
+      for (var g = 0; g < giros.length; g++) {
+        for (var k = 0; k < radios.length; k++) {
+          var p = punto(R * radios[k], ang + giros[g] * sector / 2);
+          var c = { x0: p[0] - wd / 2, x1: p[0] + wd / 2, y0: p[1] - hd / 2, y1: p[1] + hd / 2 };
+          var dentro = [[c.x0, c.y0], [c.x1, c.y0], [c.x0, c.y1], [c.x1, c.y1]].every(function (q) { return Math.hypot(q[0] - CX, q[1] - CY) < R - 4 / e; });
+          if (!dentro) continue;
+          var tapa = encima(c, obst);
+          if (tapa === 0) return { p: p, tapa: 0 };
+          if (!mejor || tapa < mejor.tapa) mejor = { p: p, tapa: tapa, tam: tamanos[t] };
+        }
+      }
+    }
+    if (mejor) nodo.setAttribute('font-size', mejor.tam.toFixed(1));
+    return mejor || { p: punto(R * 0.45, ang), tapa: Infinity };
+  }
+
+  function dibuja() {
+    var a = giro();
+    gGira.setAttribute('transform', 'rotate(' + (-a).toFixed(2) + ' ' + CX + ' ' + CY + ')');
+    // Día nuevo: de la medianoche (izquierda) hacia el este hasta la línea de cambio de fecha
+    var barrido = a, tarde = est.utc < 12 ? est.dia : mod(est.dia + 1, 7), antes = mod(tarde - 1, 7);
+    if (barrido < 0.05) cunia.setAttribute('d', '');
+    else {
+      var b1 = punto(R, 180), b2 = punto(R, 180 + barrido);
+      cunia.setAttribute('d', 'M' + CX + ' ' + CY + ' L' + b1[0].toFixed(1) + ' ' + b1[1].toFixed(1) +
+        ' A' + R + ' ' + R + ' 0 ' + (barrido > 180 ? 1 : 0) + ' 0 ' + b2[0].toFixed(1) + ' ' + b2[1].toFixed(1) + ' Z');
+    }
+    // Rótulos por prioridad: el aro de horas no se mueve; luego ciudades, meridiano resaltado,
+    // cambio de fecha y días buscan hueco; los grados de los meridianos se esconden donde estorben.
+    var aro = numsAro.concat([palMedianoche, palMediodia, palSol])
+      .filter(function (n) { return n.style.display !== 'none'; }).map(function (n) { return caja(n, 1); });
+    var d13 = 13 / escala, q = 4.5 / escala, puntos = [], nombres = [];
+    LUGARES.forEach(function (l, i) {
+      var p = punto(R * (90 - l.lat) / 90, l.lon + a);
+      nodosLugar[i].p = p;
+      nodosLugar[i].c.setAttribute('cx', p[0].toFixed(1)); nodosLugar[i].c.setAttribute('cy', p[1].toFixed(1));
+      puntos.push({ x0: p[0] - q, y0: p[1] - q, x1: p[0] + q, y1: p[1] + q });
+    });
+    nodosLugar.forEach(function (n, i) {   // arriba de su punto; si estorba, abajo o a un lado
+      var p = n.p, w = n.t.getBBox().width / 2 + 9 / escala;
+      var otros = puntos.filter(function (b, j) { return j !== i; });
+      acomoda(n.t, [[p[0], p[1] - d13], [p[0], p[1] + d13], [p[0] + w, p[1]], [p[0] - w, p[1]]], otros.concat(nombres, aro));
+      nombres.push(caja(n.t, 3));
+    });
+    var fijos = puntos.concat(nombres);
+    var vis = est.resalta !== null;
+    [resLinea, resPunto, resEtq].forEach(function (n) { n.style.display = vis ? '' : 'none'; });
+    if (vis) {
+      var q2 = punto(R + 12, est.resalta + a), q3 = punto(R + 2, est.resalta + a);
+      resLinea.setAttribute('x1', CX); resLinea.setAttribute('y1', CY);
+      resLinea.setAttribute('x2', q2[0].toFixed(1)); resLinea.setAttribute('y2', q2[1].toFixed(1));
+      resPunto.setAttribute('cx', q3[0].toFixed(1)); resPunto.setAttribute('cy', q3[1].toFixed(1));
+      resEtq.textContent = lonTxt(est.resalta);
+      var lugaresRes = [];   // junto a su línea; si no cabe, encima de ella, donde van los grados
+      [0.5, 0.38, 0.62, 0.28, 0.72].forEach(function (k) {
+        [7, -7].forEach(function (o) { lugaresRes.push(punto(R * k, est.resalta + a + o * 0.5 / k)); });
+      });
+      [16, 34, 52].forEach(function (d) { lugaresRes.push(punto(R - d, est.resalta + a)); });
+      if (acomoda(resEtq, lugaresRes, fijos.concat(aro))) fijos.push(caja(resEtq, 2));
+      else resEtq.style.display = 'none';   // no cabe: basta la línea roja y la lectura de abajo
+    }
+    var lugaresFecha = [];
+    [0.62, 0.48, 0.76, 0.36, 0.86].forEach(function (k) {
+      [7, -7].forEach(function (o) { lugaresFecha.push(punto(R * k, 180 + a + o * 0.62 / k)); });
+    });
+    acomoda(etqFecha, lugaresFecha, fijos.concat(aro));
+    fijos.push(caja(etqFecha, 2));
+    etqMer.forEach(function (e) {
+      var p = punto(R - 16, e.lon + a);
+      e.nodo.setAttribute('x', p[0].toFixed(1)); e.nodo.setAttribute('y', p[1].toFixed(1));
+      e.nodo.style.display = e.ver && !(vis && mod(e.lon - est.resalta, 360) === 0) ? '' : 'none';
+    });
+    var grados = etqMer.filter(function (e) { return e.nodo.style.display !== 'none'; }).map(function (e) { return caja(e.nodo, 2); });
+    [[tarde, 180 + barrido / 2, barrido], [antes, 180 + barrido + (360 - barrido) / 2, 360 - barrido]].forEach(function (d, i) {
+      etqDia[i].textContent = DIAS[d[0]];
+      etqDia[i].style.display = d[2] < 28 ? 'none' : '';
+      if (d[2] < 28) return;
+      var r = lugarDia(etqDia[i], d[1], d[2], fijos.concat(grados));   // primero sin tapar ni los grados
+      if (r.tapa > 0) r = lugarDia(etqDia[i], d[1], d[2], fijos);
+      var p = r.p;
+      etqDia[i].setAttribute('x', p[0].toFixed(1)); etqDia[i].setAttribute('y', p[1].toFixed(1));
+      fijos.push(caja(etqDia[i], 2));
+    });
+    etqMer.forEach(function (e) {
+      if (e.nodo.style.display !== 'none' && !libre(caja(e.nodo, 1), fijos.concat(aro))) e.nodo.style.display = 'none';
+    });
+    // Lectura
+    var filas = [];
+    if (vis) {
+      var hr = horaEn(est.resalta, est.utc, est.dia);
+      filas.push('<div class="es-resalte"><dt>' + lonTxt(est.resalta) + '<small>el meridiano resaltado</small></dt><dd>' + hhmm(hr.h) + '<small>' + DIAS[hr.dia] + '</small></dd></div>');
+    }
+    LUGARES.forEach(function (l) {
+      var x = horaEn(l.huso, est.utc, est.dia);
+      filas.push('<div><dt>' + l.nombre + '<small>' + l.txt + '</small></dt><dd>' + hhmm(x.h) + '<small>' + DIAS[x.dia] + '</small></dd></div>');
+    });
+    lectura.innerHTML = filas.join('');
+    deslizador.value = String(Math.round(est.utc * 4) / 4);
+    deslizadorTxt.textContent = DIAS[est.dia] + ' ' + hhmm(est.utc);
+  }
+
+  // Girar y deslizar
+  var boton = document.getElementById('girar'), ultimo = null;
+  function paso(ts) {
+    if (!est.girando) return;
+    if (ultimo !== null) {
+      est.utc += (ts - ultimo) / 1500;   // una hora cada 1.5 s
+      if (est.utc >= 24) { est.utc -= 24; est.dia = mod(est.dia + 1, 7); }
+      dibuja();
+    }
+    ultimo = ts;
+    requestAnimationFrame(paso);
+  }
+  function detener() { est.girando = false; ultimo = null; boton.textContent = 'Girar'; }
+  boton.addEventListener('click', function () {
+    if (est.girando) { detener(); return; }
+    est.girando = true; boton.textContent = 'Pausa'; requestAnimationFrame(paso);
+  });
+  deslizador.addEventListener('input', function () { detener(); est.utc = parseFloat(deslizador.value); dibuja(); });
+
+  if (window.ResizeObserver) new ResizeObserver(function () { letras(); dibuja(); }).observe(svg);
+  letras(); dibuja();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { letras(); dibuja(); });
+
+  /* ================= Gancho ================= */
+  document.querySelectorAll('.gancho .opciones').forEach(function (grupo) {
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('.opcion');
+      if (!b || grupo.hasAttribute('data-respondida')) return;
+      grupo.setAttribute('data-respondida', '');
+      var buena = grupo.querySelector('.opcion[data-ok]'), acierto = b === buena;
+      marca(b, acierto); if (!acierto) marca(buena, true);
+      var retro = grupo.parentElement.querySelector('.retro');
+      retro.innerHTML = acierto ? '<b>¡Eso!</b> ' + buena.dataset.nota
+        : '<b>No.</b> ' + b.dataset.nota + ' La respuesta es la ' + buena.querySelector('.letra').textContent + '. ' + buena.dataset.nota;
+      retro.hidden = false;
+    });
+  });
+  function marca(boton, bien) {
+    boton.classList.add(bien ? 'es-ok' : 'es-err');
+    boton.insertAdjacentHTML('beforeend', '<span class="marca">' + (bien ? '✓' : '✗') + '</span>');
+    boton.setAttribute('aria-disabled', 'true');
+  }
+
+  /* ================= Práctica sin fin ================= */
+  var GRADOS = [15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165];
+  function azar(n) { return Math.floor(Math.random() * n); }
+  function elige(a) { return a[azar(a.length)]; }
+  function mueve(h, dia, delta) { var t = h + delta, d = Math.floor(t / 24); return { h: t - 24 * d, dia: mod(dia + d, 7) }; }
+  function txt(r) { return pad(Math.round(r.h)) + ':00 del ' + DIAS[r.dia]; }
+  function lado(lon) { return lon > 0 ? 'este' : 'oeste'; }
+  function num(n) { return n < 0 ? '−' + Math.abs(n) : String(n); }
+  function cambioDia(h0, delta, r, dia0) {
+    var t = h0 + delta;
+    if (t >= 24) return 'Te pasas de 24: <span class="cuenta">' + num(t) + ' − 24 = ' + Math.round(r.h) + '</span>. Ya es el día siguiente, ' + DIAS[r.dia] + '.';
+    if (t < 0) return 'Quedas abajo de 0: <span class="cuenta">' + num(t) + ' + 24 = ' + Math.round(r.h) + '</span>. Todavía es el día anterior, ' + DIAS[r.dia] + '.';
+    return 'No te pasas de 24 ni quedas abajo de 0: sigue siendo ' + DIAS[dia0] + '.';
+  }
+
+  function problemaGreenwich() {
+    var h0 = azar(24), d0 = azar(7), X = elige(GRADOS), lon = Math.random() < 0.5 ? X : -X, n = X / 15, delta = lon > 0 ? n : -n;
+    var ok = mueve(h0, d0, delta), uno = Math.random() < 0.5 ? 1 : -1;
+    return {
+      enunciado: 'En Greenwich (0°) son las ' + pad(h0) + ':00 del ' + DIAS[d0] + '. ¿Qué hora y día es en un lugar a ' + lonTxt(lon) + '?',
+      ok: ok, utc: h0, dia: d0, resalta: lon,
+      malas: [
+        { r: mueve(h0, d0, -delta), err: 'Fuiste al revés: el lugar está al ' + lado(lon) + ', así que se ' + (lon > 0 ? 'suman' : 'restan') + ' las horas.' },
+        { r: { h: ok.h, dia: ok.dia === d0 ? mod(d0 + (lon > 0 ? 1 : -1), 7) : d0 }, err: ok.dia === d0 ? 'La hora está bien, pero el día no cambia.' : 'La hora está bien, pero cambia el día.' },
+        { r: mueve(h0, d0, delta + uno), err: 'Revisa la división: ' + X + '° ÷ 15° = ' + n + ' horas.' },
+        { r: mueve(h0, d0, delta - uno), err: 'Revisa la división: ' + X + '° ÷ 15° = ' + n + ' horas.' },
+        { r: mueve(h0, d0, delta + 2 * uno), err: 'Revisa la división: ' + X + '° ÷ 15° = ' + n + ' horas.' }
+      ],
+      pasos: [
+        'Diferencia: <span class="cuenta">' + X + '° ÷ 15° = ' + n + '</span> horas.',
+        'El lugar está al ' + lado(lon) + ': se ' + (lon > 0 ? 'suman' : 'restan') + '. <span class="cuenta">' + h0 + (lon > 0 ? ' + ' : ' − ') + n + ' = ' + num(h0 + delta) + '</span>.',
+        cambioDia(h0, delta, ok, d0),
+        'Son las <b>' + txt(ok) + '</b>.'
+      ]
+    };
+  }
+
+  function problemaDosLugares() {
+    var a = elige(GRADOS) * (Math.random() < 0.5 ? 1 : -1), b;
+    do { b = elige(GRADOS) * (Math.random() < 0.5 ? 1 : -1); } while (b === a);
+    var hA = azar(24), dA = azar(7), mismoLado = (a > 0) === (b > 0);
+    var grados = Math.abs(b - a), n = grados / 15, delta = (b - a) / 15, ok = mueve(hA, dA, delta);
+    var otraResta = mismoLado ? (Math.abs(a) + Math.abs(b)) / 15 : Math.abs(Math.abs(a) - Math.abs(b)) / 15;
+    var paso1 = mismoLado
+      ? 'Los dos están al ' + lado(a) + ': se restan los grados. <span class="cuenta">' + Math.max(Math.abs(a), Math.abs(b)) + '° − ' + Math.min(Math.abs(a), Math.abs(b)) + '° = ' + grados + '°</span>.'
+      : 'Uno está al este y otro al oeste: se suman los grados. <span class="cuenta">' + Math.abs(a) + '° + ' + Math.abs(b) + '° = ' + grados + '°</span>.';
+    var malas = [
+      { r: mueve(hA, dA, -delta), err: 'Fuiste al revés: el segundo lugar está al ' + (b > a ? 'este' : 'oeste') + ' del primero.' },
+      { r: { h: ok.h, dia: ok.dia === dA ? mod(dA + (delta > 0 ? 1 : -1), 7) : dA }, err: ok.dia === dA ? 'La hora está bien, pero el día no cambia.' : 'La hora está bien, pero cambia el día.' },
+      { r: mueve(hA, dA, (delta > 0 ? 1 : -1) * otraResta), err: mismoLado ? 'Si están del mismo lado, los grados se restan, no se suman.' : 'Si están de lados distintos, los grados se suman, no se restan.' },
+      { r: mueve(hA, dA, delta + 1), err: 'Revisa la división: ' + grados + '° ÷ 15° = ' + n + ' horas.' },
+      { r: mueve(hA, dA, delta - 1), err: 'Revisa la división: ' + grados + '° ÷ 15° = ' + n + ' horas.' }
+    ];
+    return {
+      enunciado: 'En un lugar a ' + lonTxt(a) + ' son las ' + pad(hA) + ':00 del ' + DIAS[dA] + '. ¿Qué hora y día es en un lugar a ' + lonTxt(b) + '?',
+      ok: ok, utc: mod(hA - a / 15, 24), dia: mod(dA + Math.floor((hA - a / 15) / 24), 7), resalta: b,
+      malas: malas,
+      pasos: [
+        paso1,
+        '<span class="cuenta">' + grados + '° ÷ 15° = ' + n + '</span> horas de diferencia.',
+        'El segundo lugar está al ' + (b > a ? 'este' : 'oeste') + ' del primero: se ' + (b > a ? 'suman' : 'restan') + '. <span class="cuenta">' + hA + (b > a ? ' + ' : ' − ') + n + ' = ' + num(hA + delta) + '</span>.',
+        cambioDia(hA, delta, ok, dA),
+        'Son las <b>' + txt(ok) + '</b>.'
+      ]
+    };
+  }
+
+  function problemaFecha() {
+    var h = azar(24), d = azar(7), alEste = Math.random() < 0.5, ok = { h: h, dia: mod(d + (alEste ? -1 : 1), 7) };
+    return {
+      enunciado: 'Un barco cruza la línea internacional de cambio de fecha hacia el ' + (alEste ? 'este (de Asia hacia América)' : 'oeste (de América hacia Asia)') + ' el ' + DIAS[d] + ' a las ' + pad(h) + ':00. Del otro lado, ¿qué día y hora es?',
+      ok: ok, utc: null, resalta: null,
+      malas: [
+        { r: { h: h, dia: mod(d + (alEste ? 1 : -1), 7) }, err: 'Al revés: hacia el ' + (alEste ? 'este se resta' : 'oeste se suma') + ' un día.' },
+        { r: { h: h, dia: d }, err: 'Al cruzar la línea sí cambia el día.' },
+        { r: { h: mod(h + 12, 24), dia: d }, err: 'La hora no cambia: lo que cambia es el día.' }
+      ],
+      pasos: [
+        'Al cruzar la línea hacia el ' + (alEste ? 'este se resta' : 'oeste se suma') + ' un día.',
+        'La hora no cambia: siguen siendo las ' + pad(h) + ':00.',
+        'Es <b>' + txt(ok) + '</b>.'
+      ]
+    };
+  }
+
+  var actual = null, hechos = 0, buenos = 0;
+  var enunciado = document.getElementById('enunciado'), opciones = document.getElementById('practica-opciones');
+  var retroP = document.getElementById('practica-retro'), veredicto = document.getElementById('practica-veredicto');
+  var pasosP = document.getElementById('practica-pasos'), cuenta = document.getElementById('practica-cuenta');
+  var verReloj = document.getElementById('ver-reloj');
+
+  function nuevo() {
+    var gen = elige([problemaGreenwich, problemaGreenwich, problemaDosLugares, problemaDosLugares, problemaFecha]);
+    actual = gen();
+    var vistos = {}, lista = [{ r: actual.ok, ok: true }];
+    vistos[txt(actual.ok)] = 1;
+    actual.malas.forEach(function (m) {
+      if (lista.length < 4 && !vistos[txt(m.r)]) { vistos[txt(m.r)] = 1; lista.push(m); }
+    });
+    while (lista.length < 4) {   // relleno por si algún error coincidió con otro
+      var extra = { r: mueve(actual.ok.h, actual.ok.dia, (lista.length + 1) * (Math.random() < 0.5 ? 1 : -1)), err: 'Revisa la cuenta de horas.' };
+      if (!vistos[txt(extra.r)]) { vistos[txt(extra.r)] = 1; lista.push(extra); }
+    }
+    for (var i = lista.length - 1; i > 0; i--) { var j = azar(i + 1), tmp = lista[i]; lista[i] = lista[j]; lista[j] = tmp; }
+    enunciado.textContent = actual.enunciado;
+    opciones.removeAttribute('data-respondida');
+    opciones.innerHTML = '';
+    lista.forEach(function (o, k) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opcion';
+      b.innerHTML = '<span class="letra">' + 'ABCD'[k] + '</span>' + txt(o.r);
+      b._dato = o;
+      opciones.appendChild(b);
+    });
+    retroP.hidden = true;
+    verReloj.hidden = actual.utc === null;
+  }
+  opciones.addEventListener('click', function (e) {
+    var b = e.target.closest('.opcion');
+    if (!b || opciones.hasAttribute('data-respondida')) return;
+    opciones.setAttribute('data-respondida', '');
+    var acierto = !!b._dato.ok;
+    marca(b, acierto);
+    var buena = [].filter.call(opciones.children, function (o) { return o._dato.ok; })[0];
+    if (!acierto) marca(buena, true);
+    hechos++; if (acierto) buenos++;
+    veredicto.innerHTML = acierto ? '<b>¡Eso!</b>' : '<b>No.</b> ' + b._dato.err + ' La respuesta es la ' + buena.querySelector('.letra').textContent + '.';
+    pasosP.innerHTML = actual.pasos.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+    retroP.hidden = false;
+    cuenta.textContent = 'Llevas ' + buenos + ' de ' + hechos + '.';
+  });
+  document.getElementById('otro').addEventListener('click', nuevo);
+  verReloj.addEventListener('click', function () {
+    if (!actual || actual.utc === null) return;
+    detener();
+    est.utc = actual.utc; est.dia = actual.dia; est.resalta = actual.resalta;
+    dibuja();
+    document.getElementById('t-reloj').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  nuevo();
+
+  // Para revisar a mano: window.__husos.pon(utc, dia, resalta)
+  window.__husos = { pon: function (u, d, r) { detener(); est.utc = u; est.dia = d; est.resalta = r === undefined ? null : r; dibuja(); }, gen: { problemaGreenwich: problemaGreenwich, problemaDosLugares: problemaDosLugares, problemaFecha: problemaFecha }, horaEn: horaEn };
+})();
+</script>
+</body>
+</html>
