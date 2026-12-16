@@ -56,6 +56,12 @@
   .cal__cell--none  { color: var(--st-none-fg); }
   .cal__cell--out   { color: var(--st-out-fg); }
   .cal__cell--empty { }
+  /* Hoy: anillo de tinta por dentro (outline con offset negativo, para que el
+     iframe no lo recorte en la última columna). El relleno empieza a 3px, debajo
+     del anillo, y deja un filo de la hoja alrededor: así el anillo se lee igual
+     sobre cualquier color y no se asoma ningún hilo en las esquinas. */
+  .cal__cell--hoy { padding: 3px; background-clip: content-box; outline: 2px solid var(--cal-ink); outline-offset: -4px; }
+  .cal__cell--hoy.cal__cell--out { color: var(--cal-ink); }
   .cal__legend { display: flex; flex-wrap: wrap; gap: 11px 15px; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--cal-line); }
   .cal__leg { display: inline-flex; align-items: center; gap: 6px; font: 400 10.5px 'IBM Plex Sans'; color: var(--cal-muted); }
   .cal__sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
@@ -99,9 +105,14 @@
   var DOW = ['D','L','M','M','J','V','S'];
   var TAG = { class:'', ext:'Ases.+', ases:'', sus:'', sim:'Simul.' };
 
-  var month = START.m; // arranca en el mes de inicio
+  // Abre en el mes de hoy y marca el día (antes arrancaba siempre en marzo).
+  // ‹ › cruzan de año; fuera de YEAR no hay curso y todo sale «out».
+  var HOY = new Date();
+  var year = HOY.getFullYear();
+  var month = HOY.getMonth() + 1;
 
   function inRange(m, d) {
+    if (year !== YEAR) return false;
     var t = m * 100 + d, a = START.m * 100 + START.d, b = END.m * 100 + END.d;
     return t >= a && t <= b;
   }
@@ -109,21 +120,21 @@
     var key = m + '-' + d;
     if (!inRange(m, d)) return 'out';
     if (SUS.has(key)) return 'sus';
-    var dow = new Date(YEAR, m - 1, d).getDay();
+    var dow = new Date(year, m - 1, d).getDay();
     var weekend = dow === 0 || dow === 6;
     if (weekend) return SIM.has(key) ? 'sim' : 'class';
     return EXT.has(key) ? 'ext' : 'ases';
   }
   function render() {
     document.getElementById('monthName').textContent = MONTHS[month - 1];
-    document.getElementById('year').textContent = YEAR;
+    document.getElementById('year').textContent = year;
     var grid = document.getElementById('grid');
     grid.innerHTML = '';
     DOW.forEach(function (d) {
       var el = document.createElement('div'); el.className = 'cal__dow'; el.textContent = d; grid.appendChild(el);
     });
-    var first = new Date(YEAR, month - 1, 1).getDay();
-    var days = new Date(YEAR, month, 0).getDate();
+    var first = new Date(year, month - 1, 1).getDay();
+    var days = new Date(year, month, 0).getDate();
     for (var i = 0; i < first; i++) {
       var e = document.createElement('div'); e.className = 'cal__cell cal__cell--empty'; grid.appendChild(e);
     }
@@ -132,12 +143,17 @@
       var cell = document.createElement('div');
       cell.className = 'cal__cell cal__cell--' + st;
       cell.textContent = day;
+      if (year === HOY.getFullYear() && month === HOY.getMonth() + 1 && day === HOY.getDate()) {
+        cell.className += ' cal__cell--hoy';
+        cell.setAttribute('aria-current', 'date');
+        cell.title = 'Hoy';
+      }
       if (TAG[st]) { var s = document.createElement('small'); s.textContent = TAG[st]; cell.appendChild(s); }
       grid.appendChild(cell);
     }
   }
-  document.getElementById('prev').onclick = function () { month = month === 1 ? 12 : month - 1; render(); };
-  document.getElementById('next').onclick = function () { month = month === 12 ? 1 : month + 1; render(); };
+  document.getElementById('prev').onclick = function () { if (month === 1) { month = 12; year--; } else { month--; } render(); };
+  document.getElementById('next').onclick = function () { if (month === 12) { month = 1; year++; } else { month++; } render(); };
   document.getElementById('theme').onclick = function () {
     var h = document.documentElement;
     h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');

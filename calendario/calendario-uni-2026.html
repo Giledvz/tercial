@@ -56,6 +56,12 @@
   .cal__cell--none  { color: var(--st-none-fg); }
   .cal__cell--out   { color: var(--st-out-fg); }
   .cal__cell--empty { }
+  /* Hoy: anillo de tinta por dentro (outline con offset negativo, para que el
+     iframe no lo recorte en la última columna). El relleno empieza a 3px, debajo
+     del anillo, y deja un filo de la hoja alrededor: así el anillo se lee igual
+     sobre cualquier color y no se asoma ningún hilo en las esquinas. */
+  .cal__cell--hoy { padding: 3px; background-clip: content-box; outline: 2px solid var(--cal-ink); outline-offset: -4px; }
+  .cal__cell--hoy.cal__cell--out { color: var(--cal-ink); }
   .cal__legend { display: flex; flex-wrap: wrap; gap: 11px 15px; padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--cal-line); }
   .cal__leg { display: inline-flex; align-items: center; gap: 6px; font: 400 10.5px 'IBM Plex Sans'; color: var(--cal-muted); }
   .cal__sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
@@ -89,7 +95,9 @@
   //  · Entre semana (lun/mar/vie) de ago–dic: asesoría.
   //  · Fines de semana: suspensión (dentro del semestre ago–dic).
   //  · Receso: 18 de diciembre – 5 de enero.
-  var year = 2026;                                // avanza/retrocede al cruzar diciembre↔enero
+  // Abre en el mes de hoy y marca el día (antes arrancaba siempre en agosto de 2026).
+  var HOY = new Date();
+  var year = HOY.getFullYear();                   // avanza/retrocede al cruzar diciembre↔enero
   var CLASE_DOW = { 3: 1, 4: 1 };                 // miércoles(3) y jueves(4)
   var CLASE_MESES = { 8: 1, 9: 1, 10: 1, 11: 1, 12: 1 }; // agosto–diciembre
 
@@ -97,7 +105,7 @@
   var DOW = ['D','L','M','M','J','V','S'];
   var TAG = { class:'', ext:'Ases.+', ases:'', sus:'', sim:'Simul.' };
 
-  var month = 8; // arranca en agosto (inicio de clases)
+  var month = HOY.getMonth() + 1;
 
   function enReceso(m, d) { return (m === 12 && d >= 18) || (m === 1 && d <= 5); } // 18 dic – 5 ene
   function stateOf(m, d) {
@@ -126,6 +134,11 @@
       var cell = document.createElement('div');
       cell.className = 'cal__cell cal__cell--' + st;
       cell.textContent = day;
+      if (year === HOY.getFullYear() && month === HOY.getMonth() + 1 && day === HOY.getDate()) {
+        cell.className += ' cal__cell--hoy';
+        cell.setAttribute('aria-current', 'date');
+        cell.title = 'Hoy';
+      }
       if (TAG[st]) { var s = document.createElement('small'); s.textContent = TAG[st]; cell.appendChild(s); }
       grid.appendChild(cell);
     }
