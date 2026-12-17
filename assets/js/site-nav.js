@@ -63,7 +63,7 @@
       { nombre: 'Física', pista: 'de la cinemática a la física moderna', href: HOME + 'prepa.html#fisica', test: esFisica },
       { nombre: 'Química', pista: 'materia, átomo y reacciones', href: HOME + 'ecoems/quimica/',
         test: (p, ruta) => ruta.includes('/ecoems/quimica/') },
-      { nombre: 'Biología', pista: 'la mitosis', href: HOME + 'ecoems/biologia/mitosis.html',
+      { nombre: 'Biología', pista: 'la mitosis y la cadena alimenticia', href: HOME + 'prepa.html#biologia',
         test: (p, ruta) => ruta.includes('/ecoems/biologia/') },
       { nombre: 'Geografía', pista: 'los husos horarios', href: HOME + 'ecoems/geografia/husos-horarios.html',
         test: (p, ruta) => ruta.includes('/ecoems/geografia/') },
