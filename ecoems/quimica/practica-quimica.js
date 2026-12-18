@@ -109,12 +109,15 @@
       return index;
     }
 
-    function setActive(index) {
+    // Con el mouse sólo se resalta: si además se recorriera la lista, la
+    // fila siguiente quedaría bajo el cursor y la lista correría sola.
+    function setActive(index, scroll) {
       if (!rows.length) return;
       active = Math.max(0, Math.min(rows.length - 1, index));
       rows.forEach(function (row, i) { row.classList.toggle('is-active', i === active); });
       list.setAttribute('aria-activedescendant', rows[active].id);
       var row = rows[active];
+      if (scroll === false) return;
       if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop - 4;
       else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight) {
         list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight + 4;
@@ -208,7 +211,7 @@
     list.addEventListener('pointermove', function (event) {
       if (event.pointerType !== 'mouse') return;
       var row = event.target.closest('[role="option"]');
-      if (row) setActive(Number(row.getAttribute('data-index')));
+      if (row) setActive(Number(row.getAttribute('data-index')), false);
     });
     list.addEventListener('focusout', function (event) {
       if (!wrap.contains(event.relatedTarget)) close(false);

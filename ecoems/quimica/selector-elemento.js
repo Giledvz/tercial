@@ -65,7 +65,10 @@ export function elementPicker(root, initial, onPick) {
     else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }
 
-  function setActive(z, center) {
+  // Con el mouse sólo se resalta: si además se recorriera la lista, el
+  // siguiente elemento quedaría bajo el cursor y la lista correría sola
+  // hasta el final.
+  function setActive(z, center, scroll = true) {
     const previous = options.get(active);
     if (previous) previous.classList.remove('is-active');
     active = z;
@@ -73,7 +76,7 @@ export function elementPicker(root, initial, onPick) {
     if (!option) { search.removeAttribute('aria-activedescendant'); return; }
     option.classList.add('is-active');
     search.setAttribute('aria-activedescendant', option.id);
-    reveal(option, center);
+    if (scroll) reveal(option, center);
   }
 
   // Qué tan bien coincide un elemento con lo escrito: el símbolo o el número
@@ -163,7 +166,7 @@ export function elementPicker(root, initial, onPick) {
   });
   list.addEventListener('pointermove', event => {
     const option = event.target.closest('[role="option"]');
-    if (option && Number(option.dataset.z) !== active && event.pointerType === 'mouse') setActive(Number(option.dataset.z), false);
+    if (option && Number(option.dataset.z) !== active && event.pointerType === 'mouse') setActive(Number(option.dataset.z), false, false);
   });
   document.addEventListener('pointerdown', event => {
     if (!panel.hidden && !wrap.contains(event.target)) close(false);
