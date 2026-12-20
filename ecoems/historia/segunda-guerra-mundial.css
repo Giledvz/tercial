@@ -1,0 +1,380 @@
+/* La Segunda Guerra Mundial (Historia universal): la pregunta de entrada, la crisis y sus dos respuestas, los regímenes, la
+   expansión, la escena con una línea por país, las etapas, las dos secciones sobrias, la tabla y su letra en la tele. El molde de
+   la lección vive en /assets/css/leccion.css y la lección pareja es primera-guerra-mundial.css, con las mismas piezas.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el prefijo sg-.
+   En prepa el único acento es el terracota: en la escena codifica a los Aliados; el Eje va en los neutros de la tinta. Los
+   retratos y las banderas son recortes de papel con fondo transparente y no cambian en el modo oscuro. */
+
+.sg-gancho img,
+.sg-regimen__cara img,
+.sg-ficha__retrato > img { display: block; width: 100%; height: auto; }
+
+.sg-junto { white-space: nowrap; }
+.sg-bloque { margin-top: var(--space-7); }
+
+.sg-bloque__titulo {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+}
+
+.sg-apoyo { margin: var(--space-5) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); line-height: var(--line-height-base); }
+.sg-apoyo strong { color: var(--color-text-primary); }
+
+/* Las banderas: grabado y recorte de papel, como los retratos. Van pegadas al nombre del país. */
+main img.sg-bandera { display: inline-block; width: auto; height: 1.3em; margin: 0 .34em 0 -.06em; vertical-align: -.3em; }
+main .sg-junto > img.sg-bandera { margin-left: .06em; }
+
+/* ---------- La pregunta de entrada ---------- */
+.sg-gancho__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.sg-opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-16);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sg-opcion__letra {
+  color: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-13);
+}
+
+@media (hover: hover) {
+  .sg-opcion:hover:not(:disabled) { border-color: var(--color-accent); }
+}
+
+.sg-opcion:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.sg-opcion:disabled { cursor: default; }
+
+/* Las marcas de la respuesta son de la lectura: en la tele, la respuesta la trae la flecha. */
+html:not([data-proyeccion]) .sg-gancho[data-respondida] .sg-opcion:not([data-correcta]):not(.es-elegida) { opacity: .5; }
+
+html:not([data-proyeccion]) .sg-gancho[data-respondida] .sg-opcion[data-correcta],
+html[data-proyeccion] .sg-gancho:has(.sg-gancho__zona.es-revelado) .sg-opcion[data-correcta] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+html:not([data-proyeccion]) .sg-gancho[data-respondida] .sg-opcion[data-correcta] .sg-opcion__letra,
+html[data-proyeccion] .sg-gancho:has(.sg-gancho__zona.es-revelado) .sg-opcion[data-correcta] .sg-opcion__letra { color: var(--color-accent); }
+
+html:not([data-proyeccion]) .sg-gancho .sg-opcion.es-elegida:not([data-correcta]) {
+  color: var(--color-text-meta);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Sin responder no se ve. Sin JavaScript (no hay data-lista) se ve desde el principio. */
+html:not([data-proyeccion]) .sg-gancho[data-lista]:not([data-respondida]) .sg-gancho__respuesta { display: none; }
+
+.sg-gancho__respuesta { display: grid; grid-template-columns: 17rem minmax(0, 1fr); align-items: center; column-gap: var(--space-6); margin: var(--space-6) 0 0; }
+.sg-gancho__caras { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.sg-gancho__caras p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-15); line-height: 1.35; text-align: center; }
+.sg-gancho__caras strong { display: block; color: var(--color-text-primary); }
+.sg-gancho__respuesta figcaption { color: var(--color-text-primary); font-size: var(--font-size-18); line-height: var(--line-height-base); }
+
+/* ---------- Las fechas, en lista. Sin flechas: las fechas ya dan el orden ---------- */
+.sg-cadena,
+.sg-marco,
+.sg-ficha {
+  padding: var(--space-6);
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-raised);
+}
+
+.sg-fechas { display: grid; align-content: start; row-gap: var(--space-5); margin: 0; padding: 0; list-style: none; }
+.sg-fechas li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: var(--space-4); align-items: baseline; }
+
+.sg-fechas__fecha,
+.sg-hechos dt { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); line-height: 1.35; }
+
+.sg-fechas p,
+.sg-salida p,
+.sg-hechos dd { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-16); line-height: var(--line-height-base); }
+.sg-fechas strong,
+.sg-salida strong,
+.sg-hechos strong { color: var(--color-text-primary); }
+
+/* La crisis y sus dos respuestas */
+.sg-salidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-7); margin-top: var(--space-6); padding-left: calc(7rem + var(--space-4)); }
+.sg-salida .sg-salida__donde { color: var(--color-text-meta); font-size: var(--font-size-15); }
+
+.sg-salida .sg-salida__nombre {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-24);
+  line-height: 1.15;
+}
+
+.sg-salida__nombre em { color: inherit; }
+
+/* Los cuatro rasgos */
+.sg-rasgos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-7); margin: 0; }
+.sg-rasgos dt { color: var(--color-text-primary); font-size: var(--font-size-18); font-weight: var(--font-weight-semibold); line-height: 1.35; }
+.sg-rasgos dd { margin: var(--space-1) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); line-height: var(--line-height-base); }
+
+/* ---------- Los tres regímenes ---------- */
+.sg-regimenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+.sg-regimen__cara { display: grid; align-items: center; justify-items: center; height: 10.5rem; }
+.sg-regimen__cara img { width: 7rem; }
+
+.sg-regimen__nombre {
+  margin: var(--space-4) 0 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.sg-regimen p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); line-height: 1.45; text-align: center; }
+.sg-regimen strong { color: var(--color-text-primary); }
+.sg-regimen .sg-regimen__quien { color: var(--color-text-primary); }
+.sg-regimen__desde { display: block; color: var(--color-text-meta); font-size: var(--font-size-15); }
+
+/* ---------- La escena: una línea por país ---------- */
+.sg-escena { display: block; width: 100%; height: auto; }
+.sg-escena text { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-body); font-variant-numeric: tabular-nums; }
+.sg-escena .sg-texto--fuerte { fill: var(--color-text-primary); font-weight: 600; }
+.sg-escena .sg-texto--aliados { fill: var(--color-accent); font-weight: 600; }
+.sg-escena .sg-texto--meta { fill: var(--color-text-meta); }
+
+.sg-linea--aliados { fill: var(--color-accent); stroke: none; }
+.sg-linea--eje { fill: var(--ink-300); stroke: none; }
+.sg-raya--aliados { fill: none; stroke: var(--color-accent); }
+.sg-raya--eje { fill: none; stroke: var(--ink-300); }
+.sg-corte { fill: none; stroke: var(--color-text-primary); }
+.sg-marca { fill: none; stroke: var(--color-border-strong); stroke-width: 1; }
+
+.sg-hitos { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: var(--space-3); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+.sg-hitos p { margin: 0; color: var(--color-text-primary); font-size: var(--font-size-15); line-height: 1.35; }
+.sg-hitos .sg-hitos__fecha { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); }
+
+.leccion-figura .sg-figura__pie { margin-top: var(--space-4); }
+
+/* ---------- Las etapas ---------- */
+.sg-etapa__cabeza .eyebrow { margin: 0; }
+
+.sg-etapa__nombre {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-32);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.15;
+}
+
+.sg-ficha {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: 'retrato cabeza' 'retrato hechos';
+  gap: var(--space-4) var(--space-6);
+}
+
+.sg-ficha + .sg-ficha,
+.sg-ficha + .sg-sobrio { margin-top: var(--space-5); }
+.sg-ficha__retrato { grid-area: retrato; margin: 0; }
+
+.sg-ficha__retrato figcaption {
+  margin-top: var(--space-1);
+  color: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-11);
+  line-height: 1.35;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+.sg-ficha .sg-etapa__cabeza { grid-area: cabeza; }
+.sg-ficha .sg-hechos { grid-area: hechos; }
+
+.sg-hechos { display: grid; align-content: start; gap: var(--space-3); margin: 0; }
+.sg-hechos > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); column-gap: var(--space-4); align-items: baseline; }
+.sg-hechos__clave dt { color: var(--color-text-primary); }
+
+/* ---------- Hiroshima y Nagasaki, y el Holocausto: sólo texto ---------- */
+.sg-sobrio > p { max-width: 38rem; margin: 0; color: var(--color-text-primary); font-size: var(--font-size-18); line-height: var(--line-height-base); }
+.sg-sobrio > * + p { margin-top: var(--space-4); }
+.sg-sobrio--bomba { padding: var(--space-6); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-bg-raised); }
+
+/* ---------- La tabla ---------- */
+.reference-table.sg-tabla { min-width: 0; }
+.sg-tabla tbody th {
+  color: var(--color-text-primary);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-15);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (max-width: 40rem) {
+  .sg-gancho__opciones { gap: var(--space-2); }
+  .sg-gancho__respuesta { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-4); }
+  .sg-gancho__caras { max-width: 15rem; }
+  .sg-gancho__respuesta figcaption { font-size: var(--font-size-16); }
+
+  .sg-cadena,
+  .sg-marco,
+  .sg-ficha,
+  .sg-sobrio--bomba { padding: var(--space-5); }
+  .sg-fechas li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .sg-salidas { grid-template-columns: minmax(0, 1fr); padding-left: 0; }
+  .sg-rasgos { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+
+  /* Cada régimen, en renglón: la cara a la izquierda. */
+  .sg-regimenes { grid-template-columns: minmax(0, 1fr); }
+  .sg-regimen { display: grid; grid-template-columns: 6rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--space-4); align-items: start; }
+  .sg-regimen__cara { grid-row: 1 / -1; height: auto; align-self: center; }
+  .sg-regimen__cara img,
+  .sg-regimen__nombre { margin-top: 0; }
+  .sg-regimen__nombre,
+  .sg-regimen p { text-align: left; }
+
+  .sg-hitos { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .sg-hitos li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: var(--space-3); align-items: baseline; }
+
+  .sg-ficha { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-areas: 'retrato cabeza' 'hechos hechos'; column-gap: var(--space-4); }
+  .sg-etapa__nombre { font-size: var(--font-size-24); }
+  .sg-hechos > div { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+
+}
+
+@media (max-width: 36rem) {
+  /* La tabla se apila y pierde su encabezado: cada celda dice de qué guerra habla. */
+  .reference-table.sg-tabla td { display: block; margin: var(--space-3) 0 0; }
+  .sg-tabla td::before { content: 'Después de la Primera'; display: block; margin-bottom: 2px; color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); line-height: 1.35; }
+  .sg-tabla td:last-child::before { content: 'Después de la Segunda'; }
+}
+
+/* ================= En la tele ================= */
+/* --b es la unidad de la tele, pero sigue al ancho en una pantalla 4:3: así lo que va en columnas siempre cabe. */
+html[data-proyeccion] .es-proyectada { --b: min(var(--u), .975vw); }
+html[data-proyeccion] .es-proyectada .sg-bloque,
+html[data-proyeccion] .es-proyectada.sg-bloque { margin-top: 0; }
+html[data-proyeccion] .es-proyectada .sg-bloque__titulo,
+html[data-proyeccion] .es-proyectada.sg-bloque .sg-bloque__titulo { margin: 0; font-size: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .sg-apoyo { margin: 0; font-size: calc(var(--b) * 2.5); line-height: 1.3; }
+
+/* La pregunta */
+html[data-proyeccion] .es-proyectada.sg-gancho .section-header__title { font-size: calc(var(--b) * 3); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada.sg-gancho { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada .sg-gancho__opciones { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1.2); margin-top: 0; }
+
+html[data-proyeccion] .es-proyectada .sg-opcion {
+  gap: calc(var(--u) * 1.4);
+  min-height: calc(var(--u) * 6);
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.6);
+  font-size: calc(var(--u) * 2.4);
+  cursor: default;
+}
+
+html[data-proyeccion] .es-proyectada .sg-opcion__letra { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .sg-gancho__respuesta { grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * 2); margin: 0; }
+html[data-proyeccion] .es-proyectada .sg-gancho__caras { grid-template-columns: repeat(2, calc(var(--b) * 15.5)); justify-content: center; gap: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .sg-gancho__caras p { margin-top: calc(var(--u) * .6); font-size: calc(var(--b) * 2); line-height: 1.25; }
+
+html[data-proyeccion] .es-proyectada .sg-gancho__respuesta figcaption {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--tele-cuenta);
+  font-size: calc(var(--b) * 2.4);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: center;
+  text-transform: none;
+}
+
+/* La idea central: tres renglones, del problema a la guerra. */
+html[data-proyeccion] .es-proyectada .sg-idea-tele { grid-template-columns: auto auto; align-items: baseline; row-gap: calc(var(--u) * 2.2); font-size: calc(var(--b) * 3.6); }
+
+/* Las fechas, en lista */
+html[data-proyeccion] .es-proyectada .sg-cadena,
+html[data-proyeccion] .es-proyectada .sg-marco { padding: 0; border: 0; border-radius: 0; background: none; }
+html[data-proyeccion] .es-proyectada .sg-fechas { row-gap: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .sg-fechas li { grid-template-columns: calc(var(--b) * 16) minmax(0, 1fr); column-gap: calc(var(--b) * 2); }
+html[data-proyeccion] .es-proyectada .sg-fechas__fecha { font-size: calc(var(--b) * 2); }
+html[data-proyeccion] .es-proyectada .sg-fechas p { color: var(--color-text-primary); font-size: calc(var(--b) * 3.2); line-height: 1.2; }
+
+/* La crisis y sus dos respuestas */
+html[data-proyeccion] .es-proyectada .sg-cadena .sg-fechas { row-gap: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .sg-cadena .sg-fechas li { grid-template-columns: calc(var(--b) * 12) minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada .sg-salidas { gap: calc(var(--b) * 4); margin-top: calc(var(--u) * 4); padding-left: calc(var(--b) * 14); }
+html[data-proyeccion] .es-proyectada .sg-salida .sg-salida__donde { font-size: calc(var(--b) * 2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .sg-salida .sg-salida__nombre { margin: calc(var(--u) * .6) 0 calc(var(--u) * 1); font-size: calc(var(--b) * 3.8); }
+html[data-proyeccion] .es-proyectada .sg-salida p { color: var(--color-text-primary); font-size: calc(var(--b) * 2.5); line-height: 1.3; }
+
+/* Los cuatro rasgos */
+html[data-proyeccion] .es-proyectada .sg-rasgos { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .sg-rasgos dt { font-size: calc(var(--b) * 4); font-weight: var(--font-weight-regular, 400); line-height: 1.15; }
+
+/* Los tres regímenes */
+html[data-proyeccion] .es-proyectada .sg-regimenes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .sg-regimen { display: block; }
+html[data-proyeccion] .es-proyectada .sg-regimen__cara { height: calc(var(--u) * 19); }
+html[data-proyeccion] .es-proyectada .sg-regimen__cara img { width: calc(var(--u) * 12.6); }
+html[data-proyeccion] .es-proyectada .sg-regimen__nombre { margin-top: calc(var(--u) * 1); font-size: calc(var(--b) * 3.6); text-align: center; }
+html[data-proyeccion] .es-proyectada .sg-regimen p { margin-top: calc(var(--u) * .6); font-size: calc(var(--b) * 2.3); line-height: 1.25; text-align: center; }
+html[data-proyeccion] .es-proyectada .sg-regimen__desde { font-size: calc(var(--b) * 1.9); }
+
+/* La escena, a todo lo ancho, y sus siete años abajo. */
+html[data-proyeccion] .es-proyectada .sg-figura { width: 100%; }
+html[data-proyeccion] .es-proyectada .sg-escena { max-height: none; }
+html[data-proyeccion] .es-proyectada .sg-hitos { grid-template-columns: repeat(7, auto); justify-content: space-between; column-gap: calc(var(--b) * 1.2); margin-top: calc(var(--u) * 1.2); }
+html[data-proyeccion] .es-proyectada .sg-hitos p { font-size: calc(var(--b) * 1.7); line-height: 1.25; white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .sg-hitos .sg-hitos__fecha { font-size: calc(var(--b) * 1.5); }
+
+/* Las etapas */
+html[data-proyeccion] .es-proyectada .sg-etapa__nombre { margin: calc(var(--u) * .4) 0 0; font-size: calc(var(--u) * 4.2); }
+html[data-proyeccion] .es-proyectada.sg-ficha { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: 'retrato cabeza' 'retrato hechos'; column-gap: calc(var(--u) * 5); row-gap: calc(var(--u) * 3); border-radius: 0; }
+html[data-proyeccion] .es-proyectada .sg-ficha__retrato { align-self: center; }
+html[data-proyeccion] .es-proyectada .sg-ficha__retrato > img { width: calc(var(--u) * 26); }
+html[data-proyeccion] .es-proyectada .sg-ficha__retrato figcaption { margin-top: calc(var(--u) * .4); font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada.sg-ficha .sg-etapa__cabeza { align-self: end; }
+
+html[data-proyeccion] .es-proyectada .sg-hechos { gap: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .sg-hechos > div { grid-template-columns: calc(var(--b) * 13) minmax(0, 1fr); column-gap: calc(var(--b) * 1.6); }
+html[data-proyeccion] .es-proyectada .sg-hechos dt { font-size: calc(var(--b) * 1.8); }
+html[data-proyeccion] .es-proyectada .sg-hechos dd { color: var(--color-text-primary); font-size: calc(var(--b) * 2.8); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .sg-hechos--deja { gap: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .sg-hechos--deja > div { grid-template-columns: calc(var(--b) * 19) minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada .sg-hechos--deja dt { font-family: var(--tele-cuenta); font-size: calc(var(--b) * 2.2); }
+html[data-proyeccion] .es-proyectada .sg-hechos--deja dd { font-size: calc(var(--b) * 3.1); }
+
+/* Las dos sobrias: todo a la vez, sin pasos. */
+html[data-proyeccion] .es-proyectada.sg-sobrio { border: 0; border-radius: 0; background: none; }
+html[data-proyeccion] .es-proyectada.sg-sobrio > p { max-width: calc(var(--b) * 76); margin: 0; font-size: calc(var(--b) * 3.2); line-height: 1.35; }
+
+/* La tabla */
+html[data-proyeccion] .es-proyectada .sg-tabla { width: 100%; }
+html[data-proyeccion] .es-proyectada .sg-tabla thead th { font-size: calc(var(--b) * 1.4); }
+html[data-proyeccion] .es-proyectada .sg-tabla tbody th,
+html[data-proyeccion] .es-proyectada .sg-tabla td { padding-block: calc(var(--b) * 2); font-size: calc(var(--b) * 2.6); line-height: 1.3; }
+
+/* Tres confusiones: dos cosas distintas por renglón. */
+html[data-proyeccion] .es-proyectada .sg-pares { display: grid; row-gap: calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada .sg-pares > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--b) * 4); }
+html[data-proyeccion] .es-proyectada .sg-pares p { margin: 0; color: var(--color-text-secondary); font-size: calc(var(--b) * 2.6); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .sg-pares strong { display: block; color: var(--color-text-primary); font-family: var(--tele-cuenta); font-size: calc(var(--b) * 3.4); font-weight: var(--font-weight-semibold); line-height: 1.2; }

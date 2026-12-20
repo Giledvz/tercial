@@ -67,7 +67,7 @@
         test: (p, ruta) => ruta.includes('/ecoems/biologia/') },
       { nombre: 'Geografía', pista: 'los husos horarios', href: HOME + 'ecoems/geografia/husos-horarios.html',
         test: (p, ruta) => ruta.includes('/ecoems/geografia/') },
-      { nombre: 'Historia', pista: 'los planes, de 1871 a 1920', href: HOME + 'ecoems/historia/planes.html',
+      { nombre: 'Historia', pista: 'los planes y la Segunda Guerra Mundial', href: HOME + 'prepa.html#historia',
         test: (p, ruta) => ruta.includes('/ecoems/historia/') }
     ] },
     { id: 'uni', nombre: 'Uni · UNAM', corto: 'uni', materias: [
