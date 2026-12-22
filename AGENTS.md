@@ -71,10 +71,14 @@ El detalle está en `design/design-system.md` § 4.6.
 
 ## Botón del panel del profesor
 
-Está en el hero de `aula.html`, `aula-uni.html` y `uni.html`. Apunta al **nombre de
-red** de la Mac de Gil (`Mac-mini-de-Gil.local`), no a su IP: el servidor de exámenes
-es local y la IP cambia con el DHCP. No lo sustituyas por una IP.
+Está en el hero de `aula.html`, `aula-uni.html` y `uni.html`. Apunta a la **IP** que la
+Mac de Gil tiene en su red local, porque ahí corre el servidor de exámenes. No la
+sustituyas por el nombre de red (`Mac-mini-de-Gil.local`): se probó el 07/08/2026 y el
+botón se quedaba colgado (commit df2de3d).
 
-Va relleno del color del nivel, que es una excepción **a prueba** a la regla de
-contención de acentos del sistema de diseño; está documentada en el § 4.6 y no debe
-"corregirse" a contorno sin decisión de Gil.
+Esa IP la reparte el módem y puede cambiar. Si el botón deja de abrir, corrígela en las
+tres páginas a la vez.
+
+Va relleno del color del nivel. Es una excepción a la regla de contención de acentos del
+sistema de diseño, **confirmada por Gil el 21/12/2026**; está documentada en el § 4.6 y
+no debe "corregirse" a contorno sin decisión de Gil.

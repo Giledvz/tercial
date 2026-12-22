@@ -506,7 +506,7 @@ Web component que se renderiza (Light DOM — el elemento `<site-nav>` mismo rec
 
 **Qué NO hacer.** Botones gigantes "rounded-full". Tres botones primary en la misma vista (rompe jerarquía).
 
-**Botón teñido por nivel — `--nivel` (excepción a prueba).**
+**Botón teñido por nivel — `--nivel` (excepción aprobada).**
 
 ```html
 <html data-nivel="prepa">…
@@ -521,14 +521,13 @@ en `--crema-100`, que hace de contraste en los dos temas igual que en `.btn--pri
 
 > ⚠️ **`.btn--nivel-solido` va contra la regla de contención de acentos** del § 2.2: el
 > terracota está listado para tags, marginalia y énfasis puntual, no como relleno de
-> botón. Se aprobó **a prueba el 07/08/26** para el botón del panel del profesor en
-> `aula.html`, con un argumento concreto: ese botón existe para que la mamá de Gil lo
+> botón. Se puso **a prueba el 07/08/26** en el botón del panel del profesor y **Gil lo
+> confirmó el 21/12/26**, con un argumento concreto: ese botón existe para que su mamá lo
 > encuentre sin preguntar, y la variante de contorno (`.btn--nivel`) corría el riesgo
 > de pasar desapercibida — que es justo el problema que el botón resuelve.
 >
-> **No es un descuido: no lo "corrijas" a contorno.** Si al usarlo se decide volver a
-> `.btn--nivel`, hay que quitar también esta nota. Está pendiente de confirmarse con
-> Gil.
+> **No es un descuido: no lo "corrijas" a contorno.** Si algún día Gil decide volver a
+> `.btn--nivel`, hay que quitar también esta nota.
 
 ### 4.7 Input, select, textarea
 
