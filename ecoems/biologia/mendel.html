@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-nivel="prepa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mendel y la herencia · Biología · Tercial</title>
+<meta name="description" content="Mendel y la herencia: genotipo y fenotipo, dominante y recesivo, el cuadro de Punnett con cruzas interactivas, los gametos de dos rasgos, las tres leyes, la dominancia incompleta y la herencia ligada al sexo. Para el ECOEMS y el examen de la UNAM, con práctica sin fin.">
+<meta name="tercial:resource-id" content="ecoems-biologia-mendel">
+<meta name="tercial:resource-title" content="Mendel y la herencia">
+<meta name="tercial:subject" content="biologia">
+<meta name="tercial:topic" content="mendel">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto';
+    try { p = localStorage.getItem('tercial-theme-pref') || 'auto'; } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./mendel.css?v=20261221">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-mendel.js?v=20261221"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-mendel.js?v=20261221"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Biología&nbsp;·&nbsp;Aprende y practica</p>
+    <h1 class="hero__title">Mendel y la <em>herencia</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>Cómo pasan los rasgos de padres a hijos y cómo calcular cuántos salen de cada uno.
+      Sirve para el ECOEMS y para el examen de la UNAM.</span><span data-solo-proyeccion>Cómo pasan los rasgos de padres a hijos y
+      cómo calcular cuántos salen de cada uno.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="/tercial/prepa.html#biologia">← Prepa</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Biología</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Para el ECOEMS y la UNAM</span>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section class="mnd-gancho" aria-labelledby="preguntaMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="preguntaMnd">
+        <span class="lesson-section__kicker">Antes de empezar</span> Mendel cruza un chícharo de semilla amarilla con uno de semilla
+        verde, los dos de línea pura. ¿De qué color salen los hijos?
+      </h2>
+    </header>
+    <div class="mnd-gancho__padres"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla"><span class="mnd-signo" aria-label="con">×</span><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="Semilla verde"></div>
+    <p class="mnd-gancho__linea"><strong>De línea pura:</strong> generación tras generación, dan lo mismo.</p>
+    <div class="mnd-gancho__opciones" role="group" aria-labelledby="preguntaMnd">
+      <button class="mnd-opcion" type="button"><span class="mnd-opcion__letra" aria-hidden="true">A</span><span>Verde amarillento: se mezclan</span></button>
+      <button class="mnd-opcion" type="button"><span class="mnd-opcion__letra" aria-hidden="true">B</span><span>Mitad amarillas y mitad verdes</span></button>
+      <button class="mnd-opcion" type="button" data-correcta><span class="mnd-opcion__letra" aria-hidden="true">C</span><span>Todas amarillas</span></button>
+      <button class="mnd-opcion" type="button"><span class="mnd-opcion__letra" aria-hidden="true">D</span><span>Todas verdes</span></button>
+    </div>
+    <div class="mnd-gancho__zona" data-revela aria-live="polite">
+      <div class="mnd-gancho__respuesta">
+        <div class="mnd-gancho__hijos"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Cuatro semillas amarillas"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt=""><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt=""><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt=""></div>
+        <p><strong>Todas amarillas.</strong> Y el verde no se perdió: vuelve en los nietos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mnd-idea" aria-labelledby="ideaMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMnd">
+        <span class="lesson-section__kicker">Idea central</span> Lo que se nota y lo que se lleva
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Cada rasgo viaja en dos copias: una de cada progenitor.</p>
+      <p class="tele-idea__apoyo">Si son distintas, una puede tapar a la otra.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">Dos copias de cada <em>rasgo</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>Cada rasgo viaja en <strong>dos copias</strong>, una de cada progenitor. Si las dos son distintas, una puede
+          <strong>tapar</strong> a la otra.</p>
+        <p>Por eso, en cada semilla hay dos cosas que mirar: el color que se nota y las dos letras que lleva. Ésta se ve amarilla, y
+          también lleva la copia del verde.</p>
+      </div>
+    </article>
+    <div class="mnd-clave">
+      <p class="mnd-clave__que">Lo que se nota</p>
+      <img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla">
+      <p class="mnd-clave__que">Lo que lleva</p>
+      <div class="mnd-clave__letras">
+        <p><span class="gen">A</span><span data-solo-lectura>de un progenitor</span></p>
+        <p><span class="gen mnd-oculta">a</span><span data-solo-lectura>del otro</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mnd-mendel" aria-labelledby="mendelMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="mendelMnd">
+        <span class="lesson-section__kicker">Quién fue</span> Un monje que contó chícharos
+      </h2>
+    </header>
+    <div class="mnd-mendel__retrato"><img src="./img/mendel-retrato.webp" width="360" height="540" alt="Gregor Mendel (ilustración)" loading="lazy"><p>Gregor Mendel, 1822–1884</p></div>
+    <div class="mnd-mendel__texto">
+      <p><span data-solo-lectura><strong>Gregor Mendel</strong> era un monje agustino. En el jardín de su monasterio, en Brno, hoy República
+        Checa, cultivó unas <strong>28,000 plantas</strong> de chícharo entre 1856 y 1863. Los chícharos se fecundan solos, y él podía
+        cruzar a mano los que quisiera.</span><span data-solo-proyeccion>En Brno, hoy República Checa, cultivó unas 28,000 plantas de
+        chícharo.</span></p>
+      <div class="mnd-porques">
+        <h3 class="mnd-porques__titulo">Por qué le salió</h3>
+        <dl>
+          <div data-revela><dt>Línea pura</dt><dd data-solo-lectura>Empezó con plantas que, generación tras generación, dan lo mismo.</dd></div>
+          <div data-revela><dt>Un rasgo a la vez</dt><dd data-solo-lectura>El color por un lado y la forma por otro.</dd></div>
+          <div data-revela><dt>Contó miles</dt><dd data-solo-lectura>No sólo vio qué salía: contó cuántos salían de cada uno.</dd></div>
+        </dl>
+      </div>
+      <div class="mnd-mendel__caso" data-revela><p><span data-solo-lectura>Presentó sus resultados en 1865 y los publicó en 1866. <strong>Casi nadie
+        le hizo caso hasta 1900</strong>, cuando otros científicos llegaron a lo mismo. Él ya había muerto.</span><span
+        data-solo-proyeccion>Casi nadie le hizo caso hasta 1900.</span></p></div>
+    </div>
+  </section>
+
+  <section class="mnd-siete" aria-labelledby="sieteMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="sieteMnd">
+        <span class="lesson-section__kicker">Los siete rasgos</span> Cada rasgo, en dos versiones
+      </h2>
+    </header>
+    <p class="mnd-siete__leyenda"><span data-solo-lectura>Arriba, la versión <strong>dominante</strong>, la que tapa. Abajo, la
+      <strong>recesiva</strong>, la que queda tapada.</span></p>
+    <div class="mnd-siete__lamina">
+      <p class="mnd-rotulo mnd-siete__fila" aria-hidden="true">Dominante</p>
+      <p class="mnd-rotulo mnd-siete__fila" aria-hidden="true">Recesivo</p>
+      <ul class="mnd-rasgos">
+      <li>
+        <h3>Color de la semilla</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="" loading="lazy"></span><span class="mnd-rasgos__que">amarilla</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="" loading="lazy"></span><span class="mnd-rasgos__que">verde</span></p>
+      </li>
+      <li>
+        <h3>Color de la vaina</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-vaina-verde.webp" width="396" height="366" alt="" loading="lazy"></span><span class="mnd-rasgos__que">verde</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-vaina-amarilla.webp" width="406" height="361" alt="" loading="lazy"></span><span class="mnd-rasgos__que">amarilla</span></p>
+      </li>
+      <li>
+        <h3>Textura de la semilla</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="" loading="lazy"></span><span class="mnd-rasgos__que">lisa</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-semilla-rugosa-amarilla.webp" width="270" height="258" alt="" loading="lazy"></span><span class="mnd-rasgos__que">rugosa</span></p>
+      </li>
+      <li>
+        <h3>Forma de la vaina</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-vaina-verde.webp" width="396" height="366" alt="" loading="lazy"></span><span class="mnd-rasgos__que">inflada</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-vaina-constrenida.webp" width="405" height="360" alt="" loading="lazy"></span><span class="mnd-rasgos__que">constreñida</span></p>
+      </li>
+      <li>
+        <h3>Color de la flor</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-flor-morada.webp" width="353" height="356" alt="" loading="lazy"></span><span class="mnd-rasgos__que">morada</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto"><img src="./img/mendel-flor-blanca.webp" width="329" height="348" alt="" loading="lazy"></span><span class="mnd-rasgos__que">blanca</span></p>
+      </li>
+      <li>
+        <h3>Posición de las flores</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto mnd-planta"><img src="./img/mendel-flores-axiales.webp" width="353" height="675" alt="" loading="lazy"></span><span class="mnd-rasgos__que">axiales</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto mnd-planta"><img src="./img/mendel-flores-terminales.webp" width="362" height="683" alt="" loading="lazy"></span><span class="mnd-rasgos__que">terminales</span></p>
+      </li>
+      <li>
+        <h3>Altura del tallo</h3>
+        <p><span class="visually-hidden">Dominante:</span> <span class="mnd-rasgos__foto mnd-planta"><img src="./img/mendel-planta-alta.webp" width="351" height="746" alt="" loading="lazy"></span><span class="mnd-rasgos__que">alto</span></p>
+        <p><span class="visually-hidden">Recesivo:</span> <span class="mnd-rasgos__foto mnd-planta"><img src="./img/mendel-planta-enana.webp" width="312" height="435" alt="" loading="lazy" style="--k:.583"></span><span class="mnd-rasgos__que">enano</span></p>
+      </li>
+      </ul>
+    </div>
+    <p class="mnd-nota" data-solo-lectura>Las flores axiales van a lo largo del tallo; las terminales, en la punta.</p>
+  </section>
+
+  <section aria-labelledby="palabrasMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="palabrasMnd">
+        <span class="lesson-section__kicker">Las palabras</span> Lo que más preguntan
+      </h2>
+    </header>
+    <div class="mnd-glosario">
+      <div><h3>Gen</h3><p>Un pedazo de ADN con la información de un rasgo.</p><p class="mnd-glosario__ve">color de la semilla</p></div>
+      <div><h3>Alelo</h3><p>Cada versión de un gen.</p><p class="mnd-glosario__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">A</span></span><span class="mnd-ser"><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="Semilla verde" loading="lazy"><span class="gen">a</span></span></p></div>
+      <div><h3>Gameto</h3><p><span data-solo-lectura>La célula sexual. En las plantas va en el polen y en el óvulo. Lleva <strong>una sola copia</strong> de
+        cada gen. Aquí va en un círculo.</span><span data-solo-proyeccion>La célula sexual. Lleva una sola copia.</span></p><p
+        class="mnd-glosario__ve"><span class="mnd-gameto gen">A</span><span class="mnd-gameto gen">a</span></p></div>
+    </div>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <div class="mnd-pareja">
+        <div class="mnd-palabra">
+          <h3>Dominante</h3>
+          <div class="mnd-palabra__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">Aa</span></span></div>
+          <div data-revela><p>Se nota con <strong>una sola copia</strong>.<span data-solo-lectura> Se escribe con mayúscula: <span class="gen">A</span>.</span></p></div>
+        </div>
+        <div class="mnd-palabra">
+          <h3>Recesivo</h3>
+          <div class="mnd-palabra__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="Semilla verde" loading="lazy"><span class="gen">aa</span></span></div>
+          <div data-revela><p>Sólo se nota <strong>con las dos</strong>.<span data-solo-lectura> Se escribe con minúscula: <span class="gen">a</span>.</span></p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <div class="mnd-pareja">
+        <div class="mnd-palabra">
+          <h3>Homocigoto</h3>
+          <div class="mnd-palabra__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">AA</span></span><span class="mnd-ser"><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="Semilla verde" loading="lazy"><span class="gen">aa</span></span></div>
+          <div data-revela><p>Sus dos alelos son <strong>iguales</strong>.<span data-solo-lectura> <span class="gen">AA</span> es homocigoto dominante; <span class="gen">aa</span>,
+            homocigoto recesivo.</span></p></div>
+        </div>
+        <div class="mnd-palabra">
+          <h3>Heterocigoto</h3>
+          <div class="mnd-palabra__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">Aa</span></span></div>
+          <div data-revela><p>Sus dos alelos son <strong>distintos</strong>.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <div class="mnd-pareja">
+        <div class="mnd-palabra">
+          <h3>Genotipo</h3>
+          <div class="mnd-palabra__ve"><span class="gen mnd-letras">Aa</span></div>
+          <div data-revela><p>Los alelos que <strong>tiene</strong>.</p></div>
+        </div>
+        <div class="mnd-palabra">
+          <h3>Fenotipo</h3>
+          <div class="mnd-palabra__ve"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"></div>
+          <div data-revela><p>Lo que se <strong>nota</strong>: amarilla.<span data-solo-lectura> También es fenotipo lo que se mide, como el tipo de
+            sangre.</span></p></div>
+        </div>
+      </div>
+      <div class="mnd-mismo" data-revela>
+        <div><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">AA</span></span><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">Aa</span></span><p><strong>Mismo fenotipo</strong>, distinto genotipo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mnd-observa" aria-labelledby="observaMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaMnd">
+        <span class="lesson-section__kicker">Observa</span> Tres generaciones
+      </h2>
+    </header>
+    <figure class="leccion-figura mnd-figura">
+      <svg class="mnd-escena" data-escena-mnd="generaciones" viewBox="0 0 696 452" role="img" aria-labelledby="mndEscenaTitulo">
+        <title id="mndEscenaTitulo">Tres generaciones de chícharos. Los padres: una semilla amarilla, A A, y una verde, a a. Cada una pone una letra en su
+          gameto. Los hijos: todos A a y amarillos. Cada uno puede dar A o a. Los nietos: 16 semillas, 12 amarillas y 4 verdes. La cuenta de Mendel: 6,022
+          amarillas y 2,001 verdes.</title>
+      </svg>
+    </figure>
+    <ol class="mnd-pasos" data-pasos-mnd aria-live="polite">
+      <li><span data-solo-lectura>Una amarilla y una verde, las dos de línea pura: <span class="gen">AA</span> y <span class="gen">aa</span>.</span><span data-solo-proyeccion>Dos
+        líneas puras: <span class="gen">AA</span>&nbsp;y&nbsp;<span class="gen">aa</span>.</span></li>
+      <li><span data-solo-lectura>Cada gameto lleva una sola letra. La amarilla sólo puede dar <span class="gen">A</span>; la verde, sólo <span
+        class="gen mnd-oculta">a</span>.</span><span data-solo-proyeccion>Cada gameto lleva una sola letra.</span></li>
+      <li><span data-solo-lectura>Las dos letras se juntan. Todas las semillas son <span class="gen">Aa</span> y salen <strong>amarillas</strong>. El verde no se ve, pero
+        sigue ahí, en la <span class="gen mnd-oculta">a</span>.</span><span data-solo-proyeccion>Todas amarillas. El verde sigue ahí, en la <span
+        class="gen mnd-oculta">a</span>.</span></li>
+      <li><span data-solo-lectura>Ahora se cruzan dos de esas hijas. Cada una puede dar <span class="gen">A</span> o <span class="gen mnd-oculta">a</span>, la mitad de las
+        veces cada letra. ¿Volverá el verde?</span><span data-solo-proyeccion>Cada una puede dar <span class="gen">A</span> o <span
+        class="gen mnd-oculta">a</span>. ¿Vuelve el verde?</span></li>
+      <li><span data-solo-lectura><strong>Vuelve el verde.</strong> De estas 16 semillas, 12 salen amarillas y 4 verdes: las que juntaron dos <span
+        class="gen mnd-oculta">a</span>.</span><span data-solo-proyeccion>Vuelve el verde: <span class="mnd-junto">12 amarillas</span> y <span class="mnd-junto">4 verdes</span>.</span></li>
+      <li><span data-solo-lectura>Mendel contó miles: <strong>6,022 amarillas</strong> y <strong>2,001 verdes</strong>. Por cada verde salen casi
+        exactamente tres amarillas: <strong>3&nbsp;:&nbsp;1</strong>.</span><span class="mnd-pasos__cuenta" data-solo-proyeccion>Mendel contó
+        <strong>6,022</strong> amarillas y <strong>2,001</strong> verdes: <strong class="mnd-pasos__razon">3&nbsp;:&nbsp;1</strong></span></li>
+    </ol>
+    <div class="practice-actions mnd-mandos" data-solo-lectura>
+      <button class="practice-action" type="button" data-atras-mnd>Anterior</button>
+      <button class="practice-action" type="button" data-adelante-mnd>Siguiente</button>
+      <span class="mnd-mandos__cuenta" data-cuenta-mnd>1 de 6</span>
+    </div>
+
+    <div class="mnd-bloque" data-solo-lectura>
+      <h3 class="mnd-bloque__titulo">Con los otros rasgos salió casi lo mismo</h3>
+      <table class="mnd-conteo">
+        <caption class="visually-hidden">Lo que contó Mendel en los nietos, por rasgo</caption>
+        <thead><tr><th scope="col"><span class="visually-hidden">Rasgo</span></th><th scope="col">Dominante</th><th scope="col">Recesivo</th><th scope="col">Son</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Textura</th><td>5,474 lisas</td><td>1,850 rugosas</td><td>2.96&nbsp;:&nbsp;1</td></tr>
+          <tr><th scope="row">Flor</th><td>705 moradas</td><td>224 blancas</td><td>3.15&nbsp;:&nbsp;1</td></tr>
+          <tr><th scope="row">Tallo</th><td>787 altos</td><td>277 enanos</td><td>2.84&nbsp;:&nbsp;1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mnd-cruza" aria-labelledby="cruzaMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cruzaMnd">
+        <span class="lesson-section__kicker">El cuadro de Punnett</span> Cruza tú
+      </h2>
+    </header>
+    <p class="mnd-intro" data-solo-lectura>En el <strong>cuadro de Punnett</strong>, los gametos de un progenitor van arriba y los del otro, a un
+      lado. En cada casilla se juntan las dos letras de un hijo.</p>
+    <div class="mnd-mesa" data-mesa data-abre>
+      <ul class="mnd-retos" aria-label="Tres retos">
+        <li data-reto-mnd="escondido"><span class="mnd-retos__marca" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1 6.5-7"/></svg></span><span data-reto-texto>Dos moradas que tengan hijas blancas</span><span class="mnd-retos__cruza" data-reto-cruza></span></li>
+        <li data-reto-mnd="mitad"><span class="mnd-retos__marca" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1 6.5-7"/></svg></span><span data-reto-texto>Mitad y mitad</span><span class="mnd-retos__cruza" data-reto-cruza></span></li>
+        <li data-reto-mnd="ninguna"><span class="mnd-retos__marca" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1 6.5-7"/></svg></span><span data-reto-texto>Todas moradas, pero ninguna de línea pura</span><span class="mnd-retos__cruza" data-reto-cruza></span></li>
+      </ul>
+      <div class="pastillas mnd-mesa__rasgos" role="group" aria-label="El rasgo">
+        <button class="pastilla" type="button" data-rasgo="semilla" aria-pressed="false">Semilla</button>
+        <button class="pastilla" type="button" data-rasgo="textura" aria-pressed="false">Textura</button>
+        <button class="pastilla" type="button" data-rasgo="flor" aria-pressed="true">Flor</button>
+        <button class="pastilla" type="button" data-rasgo="tallo" aria-pressed="false">Tallo</button>
+      </div>
+      <div class="mnd-tablero" data-tablero></div>
+      <div class="mnd-salida" data-salida aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <noscript><p class="editorial-note">Hace falta JavaScript para hacer las cruzas.</p></noscript>
+
+    <div class="mnd-resuelve" data-diapositiva="una" data-solo-proyeccion data-cruza="tallo Tt Tt">
+      <div class="mnd-resuelve__pregunta">
+        <p class="mnd-rotulo">En tu cuaderno</p>
+        <div class="mnd-suma"><span class="mnd-ser"><img src="./img/mendel-planta-alta.webp" width="351" height="746" alt="Planta de tallo alto" loading="lazy"><span class="gen">Tt</span></span><span class="mnd-signo" aria-label="con">×</span><span class="mnd-ser"><img src="./img/mendel-planta-alta.webp" width="351" height="746" alt="Planta de tallo alto" loading="lazy"><span class="gen">Tt</span></span></div>
+        <p class="mnd-resuelve__que">¿Qué porcentaje sale de tallo enano?</p>
+        <div class="tele-respuesta" data-revela><p data-fenotipos></p></div>
+      </div>
+      <div class="mnd-resuelve__cuadro" data-cuadro></div>
+    </div>
+    <div class="mnd-resuelve" data-diapositiva="una" data-solo-proyeccion data-cruza="flor Mm mm">
+      <div class="mnd-resuelve__pregunta">
+        <p class="mnd-rotulo">En tu cuaderno</p>
+        <div class="mnd-suma"><span class="mnd-ser"><img src="./img/mendel-flor-morada.webp" width="353" height="356" alt="Flor morada" loading="lazy"><span class="gen">Mm</span></span><span class="mnd-signo" aria-label="con">×</span><span class="mnd-ser"><img src="./img/mendel-flor-blanca.webp" width="329" height="348" alt="Flor blanca" loading="lazy"><span class="gen">mm</span></span></div>
+        <p class="mnd-resuelve__que">¿Qué porcentaje sale de flor blanca?</p>
+        <div class="tele-respuesta" data-revela><p data-fenotipos></p></div>
+      </div>
+      <div class="mnd-resuelve__cuadro" data-cuadro></div>
+    </div>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <h3 class="mnd-bloque__titulo">Cuatro cruzas que hay que reconocer</h3>
+      <ul class="mnd-tipos">
+        <li data-cruza="semilla AA aa"><h4><span class="gen">AA × aa</span></h4><div data-cuadro></div><p class="mnd-tipos__sale" data-fenotipos></p>
+          <p class="mnd-tipos__pista" data-solo-lectura>Dos líneas puras distintas: todas iguales.</p></li>
+        <li data-cruza="semilla Aa Aa"><h4><span class="gen">Aa × Aa</span></h4><div data-cuadro></div><p class="mnd-tipos__sale" data-fenotipos></p>
+          <p class="mnd-tipos__pista" data-solo-lectura>Dos heterocigotas: 3&nbsp;:&nbsp;1.</p></li>
+        <li data-cruza="semilla Aa aa"><h4><span class="gen">Aa × aa</span></h4><div data-cuadro></div><p class="mnd-tipos__sale" data-fenotipos></p>
+          <p class="mnd-tipos__pista" data-solo-lectura>Una heterocigota con una recesiva: mitad y mitad.</p></li>
+        <li data-cruza="semilla AA Aa"><h4><span class="gen">AA × Aa</span></h4><div data-cuadro></div><p class="mnd-tipos__sale" data-fenotipos></p>
+          <p class="mnd-tipos__pista" data-solo-lectura>Con una <span class="gen">AA</span>, el recesivo no aparece.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mnd-dos" aria-labelledby="dosMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="dosMnd">
+        <span class="lesson-section__kicker">Dos rasgos a la vez</span> ¿Qué gametos da una planta <span class="gen">AaBb</span>?
+      </h2>
+    </header>
+    <div class="mnd-dos__planta">
+      <span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">AaBb</span></span>
+      <div class="mnd-dos__letras">
+        <p><span class="mnd-rotulo">Color</span> <span class="gen">A</span> amarilla, <span class="gen">a</span> verde</p>
+        <p><span class="mnd-rotulo">Textura</span> <span class="gen">B</span> lisa, <span class="gen">b</span> rugosa</p>
+      </div>
+    </div>
+    <svg class="mnd-ramas" data-ramas="AaBb" viewBox="0 0 230 238" role="img" aria-label="La A se junta con la B y con la b: gametos AB y Ab. La a, igual: aB y ab."><g data-revela><g data-rama="0"></g></g><g data-revela><g data-rama="1"></g></g></svg>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">La regla</span><p>Cada gameto lleva <strong>una letra de cada par</strong>: una del color y una de la
+        textura.</p></li>
+      <li><span class="worked-steps__label">Con la <span class="gen">A</span></span><p>Tomo la <span class="gen">A</span> con cada una del otro par: <span class="gen">AB</span> y <span class="gen">Ab</span>.</p></li>
+      <li><span class="worked-steps__label">Con la <span class="gen">a</span></span><p>Luego la <span class="gen">a</span>: <span class="gen">aB</span> y <span class="gen">ab</span>.</p></li>
+      <li><span class="worked-steps__label">Cuántos</span><p>2 opciones por 2 opciones: <span class="expresion">2 × 2 = 4</span> gametos distintos, en partes
+        iguales. Si un par es de letras iguales, no da a escoger: <span class="gen">AABb</span> da sólo dos, <span class="gen">AB</span> y <span class="gen">Ab</span>.</p></li>
+    </ol>
+    <div class="mnd-dos__cuantos" data-solo-proyeccion data-revela><p><span class="mnd-junto">2 × 2 = 4 gametos:</span> <span class="mnd-junto">una letra de cada par</span></p></div>
+    <div class="mnd-asino" data-revela><p><span class="mnd-asino__marca">Así no</span> <span class="mnd-asino__mal"><span class="mnd-gameto gen">Aa</span><span class="mnd-gameto gen">Bb</span></span> <span
+      data-solo-lectura>Llevan las dos letras de un par y ninguna del otro.</span><span data-solo-proyeccion>Son dos letras del mismo par.</span></p></div>
+
+    <div class="mnd-bloque mnd-dieciseis" data-diapositiva="una" data-cruza-dos="AaBb AaBb">
+      <h3 class="mnd-bloque__titulo"><span class="gen">AaBb × AaBb</span>, en 16 casillas</h3>
+      <div class="mnd-dieciseis__cuadro" data-cuadro></div>
+      <div class="mnd-dieciseis__cuenta" data-revela>
+        <table class="mnd-cuenta">
+          <caption class="visually-hidden">Cuántas salen de cada una, de 16, y cuántas contó Mendel</caption>
+          <thead><tr><th scope="col"><span class="visually-hidden">Semilla</span></th><th scope="col">De 16</th><th scope="col">Mendel contó</th></tr></thead>
+          <tbody data-cuenta-dos></tbody>
+        </table>
+      </div>
+      <p class="mnd-dieciseis__razon"><span data-solo-lectura>La proporción es <strong class="mnd-junto" data-razon></strong>. De 556 semillas, a
+        Mendel le salió casi eso.</span></p>
+    </div>
+  </section>
+
+  <section aria-labelledby="leyesMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="leyesMnd">
+        <span class="lesson-section__kicker">Las leyes de Mendel</span> Tres leyes que ya viste
+      </h2>
+    </header>
+    <ol class="mnd-leyes">
+      <li>
+        <div><h3>1. Uniformidad</h3><p><span data-solo-lectura>Si cruzas dos líneas puras distintas, todos los hijos salen <strong>iguales entre
+          sí</strong>. También se llama ley de la dominancia.</span><span data-solo-proyeccion>De dos líneas puras, todos los hijos salen iguales.</span></p></div>
+        <div class="mnd-leyes__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">AA</span></span><span class="mnd-signo" aria-label="con">×</span><span class="mnd-ser"><img src="./img/mendel-semilla-verde.webp" width="256" height="254" alt="Semilla verde" loading="lazy"><span class="gen">aa</span></span><span class="mnd-signo" aria-label="da">→</span><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">Aa</span></span></div>
+      </li>
+      <li data-revela>
+        <div><h3>2. Segregación</h3><p><span data-solo-lectura>Los dos alelos <strong>se separan</strong> al formar los gametos: a cada gameto le toca
+          uno.</span><span data-solo-proyeccion>Los alelos se separan: uno en cada gameto.</span></p></div>
+        <div class="mnd-leyes__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">Aa</span></span><span class="mnd-signo" aria-label="da">→</span><span class="mnd-gameto gen">A</span><span class="mnd-gameto gen">a</span></div>
+      </li>
+      <li data-revela>
+        <div><h3>3. Segregación independiente</h3><p><span data-solo-lectura>Los alelos de un rasgo se reparten <strong>sin importar</strong> los del otro.
+          Vale cuando los genes están en cromosomas distintos.</span><span data-solo-proyeccion>Un rasgo se reparte sin importar el otro.</span></p></div>
+        <div class="mnd-leyes__ve"><span class="mnd-ser"><img src="./img/mendel-semilla-amarilla.webp" width="258" height="251" alt="Semilla amarilla" loading="lazy"><span class="gen">AaBb</span></span><span class="mnd-signo" aria-label="da">→</span><span class="mnd-gameto gen">AB</span><span class="mnd-gameto gen">Ab</span><span class="mnd-gameto gen">aB</span><span class="mnd-gameto gen">ab</span></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="mnd-maravilla" aria-labelledby="maravillaMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="maravillaMnd">
+        <span class="lesson-section__kicker">Cuando ninguno tapa al otro</span> Una maravilla roja con una blanca, ¿de qué color sale?
+      </h2>
+    </header>
+    <div class="mnd-maravilla__f1">
+      <span class="mnd-ser"><img src="./img/mendel-maravilla-roja.webp" width="489" height="542" alt="Maravilla roja" loading="lazy"><span class="gen">RR</span></span><span class="mnd-signo" aria-label="con">×</span><span class="mnd-ser"><img src="./img/mendel-maravilla-blanca.webp" width="489" height="543" alt="Maravilla blanca" loading="lazy"><span class="gen">BB</span></span>
+      <span class="mnd-maravilla__rosa" data-revela><span class="mnd-signo" aria-label="da">→</span><span class="mnd-ser"><img src="./img/mendel-maravilla-rosa.webp" width="489" height="542" alt="Maravilla rosa" loading="lazy"><span class="gen">RB</span></span></span>
+    </div>
+    <div class="mnd-maravilla__que">
+      <p data-solo-lectura><strong>Rosa: sale intermedio.</strong> En la maravilla (<em>Mirabilis jalapa</em>, o dondiego de noche) ningún alelo tapa al otro. Es la
+        <strong>dominancia incompleta</strong>. Aquí <span class="gen">R</span> es roja y <span class="gen">B</span>, blanca: las dos van en mayúscula, porque ninguna es recesiva.</p>
+      <p data-solo-lectura>Las copias no se mezclan. Al cruzar dos rosas, vuelven la roja y la blanca:</p>
+    </div>
+    <div class="mnd-maravilla__f2" data-cruza="maravilla RB RB" data-revela>
+      <div data-cuadro></div>
+      <p class="mnd-maravilla__sale"><span class="gen mnd-maravilla__cruza">RB × RB</span><strong class="mnd-razon" data-razon></strong> <span data-fenotipos></span></p>
+    </div>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <h3 class="mnd-bloque__titulo" data-solo-lectura>Se mezcla el color, o se notan los dos</h3>
+      <div class="mnd-pareja">
+        <div class="mnd-palabra">
+          <h4>Dominancia incompleta</h4>
+          <div class="mnd-palabra__ve"><span class="mnd-ser"><img src="./img/mendel-maravilla-rosa.webp" width="489" height="542" alt="Maravilla rosa" loading="lazy"><span class="gen">RB</span></span></div>
+          <div><p>Ni roja ni blanca: <strong>intermedia</strong>.</p></div>
+        </div>
+        <div class="mnd-palabra">
+          <h4>Codominancia</h4>
+          <div class="mnd-palabra__ve"><svg class="mnd-globulo" viewBox="0 0 200 200" role="img" aria-label="Un glóbulo rojo con marcas A y marcas B"><circle cx="100" cy="100" r="58"/><circle class="mnd-globulo__centro" cx="100" cy="100" r="26"/><path d="M100.0 42.0L100.0 31.0"/><text class="gen" x="100.0" y="24.5" text-anchor="middle" font-size="22">A</text><path d="M141.0 59.0L148.8 51.2"/><text class="gen" x="158.7" y="48.8" text-anchor="middle" font-size="22">B</text><path d="M158.0 100.0L169.0 100.0"/><text class="gen" x="183.0" y="107.5" text-anchor="middle" font-size="22">A</text><path d="M141.0 141.0L148.8 148.8"/><text class="gen" x="158.7" y="166.2" text-anchor="middle" font-size="22">B</text><path d="M100.0 158.0L100.0 169.0"/><text class="gen" x="100.0" y="190.5" text-anchor="middle" font-size="22">A</text><path d="M59.0 141.0L51.2 148.8"/><text class="gen" x="41.3" y="166.2" text-anchor="middle" font-size="22">B</text><path d="M42.0 100.0L31.0 100.0"/><text class="gen" x="17.0" y="107.5" text-anchor="middle" font-size="22">A</text><path d="M59.0 59.0L51.2 51.2"/><text class="gen" x="41.3" y="48.8" text-anchor="middle" font-size="22">B</text></svg></div>
+          <div data-revela><p>Sangre tipo AB: se notan <strong>los dos</strong>.<span data-solo-lectura> Los glóbulos rojos llevan A y B, sin mezclarse.</span></p></div>
+        </div>
+      </div>
+      <p class="mnd-nota mnd-nota--ojo"><span data-solo-lectura><strong>En el examen:</strong> algunos le dicen «codominante» al caso de las flores rosas. Aunque
+        lo llamen así, los hijos de una roja y una blanca salen rosas.</span><span data-solo-proyeccion>Algunos exámenes le
+        dicen «codominante» al caso de las rosas.</span></p>
+    </div>
+  </section>
+
+  <section class="mnd-sexo" aria-labelledby="sexoMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="sexoMnd">
+        <span class="lesson-section__kicker">Herencia ligada al sexo</span> ¿Por qué la hemofilia es más común en hombres?
+      </h2>
+    </header>
+    <div class="mnd-sexo__texto" data-solo-lectura>
+      <p>Con <strong>hemofilia</strong>, la sangre tarda mucho en coagular. Se debe a un alelo <strong>recesivo</strong> que va en el cromosoma X: se escribe
+        <span class="gen">X<sup>h</sup></span>. Sin él, <span class="gen">X<sup>H</sup></span>.</p>
+      <p>Las mujeres son <span class="gen">XX</span>: necesitan los dos. Con uno solo son <strong>portadoras</strong>: no presentan la hemofilia y pueden heredarla. Los
+        hombres son <span class="gen">XY</span>: tienen un solo X, y <strong>con uno basta</strong>.</p>
+    </div>
+    <div class="mnd-gente">
+      <p class="mnd-rotulo">Mujeres</p>
+      <p class="mnd-persona" data-persona="XHXH"><span data-letras></span><span>no portadora</span></p>
+      <p class="mnd-persona" data-persona="XHXh"><span data-letras></span><span>portadora</span></p>
+      <p class="mnd-persona" data-persona="XhXh"><span data-letras></span><span>con hemofilia</span></p>
+      <p class="mnd-rotulo">Hombres</p>
+      <p class="mnd-persona" data-persona="XHY"><span data-letras></span><span>sin hemofilia</span></p>
+      <p class="mnd-persona" data-persona="XhY"><span data-letras></span><span>con hemofilia</span></p>
+    </div>
+    <div class="mnd-sexo__basta" data-solo-proyeccion data-revela><p>Ella necesita dos <span class="gen">X<sup>h</sup></span>. A él le basta uno.</p></div>
+    <p class="mnd-nota" data-solo-lectura>El <strong>daltonismo</strong> rojo-verde, que cueste distinguir el rojo del verde, se hereda igual:
+      <span class="gen">X<sup>D</sup></span> y <span class="gen">X<sup>d</sup></span>.</p>
+
+    <div class="mnd-bloque" data-diapositiva="una">
+      <h3 class="mnd-bloque__titulo">¿A quién se la heredan?</h3>
+      <div class="mnd-familias">
+        <figure class="mnd-familia" data-familia-caja>
+          <figcaption>El padre tiene hemofilia</figcaption>
+          <svg data-familia="XhY XHXH" viewBox="0 0 340 186" role="img" aria-labelledby="mndFamilia1"><title id="mndFamilia1">Árbol familiar</title><g data-capa="padres"></g><g data-revela><g data-capa="hijos"></g></g></svg>
+          <dl><div><dt>Hijas</dt><dd data-hijas></dd></div><div><dt>Hijos</dt><dd data-hijos></dd></div></dl>
+          <p data-solo-lectura>Un padre <strong>nunca</strong> le hereda la hemofilia a un hijo varón: a él le da el <span class="gen">Y</span>.</p>
+        </figure>
+        <figure class="mnd-familia" data-familia-caja>
+          <figcaption>La madre es portadora</figcaption>
+          <svg data-familia="XHY XHXh" viewBox="0 0 340 186" role="img" aria-labelledby="mndFamilia2"><title id="mndFamilia2">Árbol familiar</title><g data-capa="padres"></g><g data-revela><g data-capa="hijos"></g></g></svg>
+          <dl><div><dt>Hijas</dt><dd data-hijas></dd></div><div><dt>Hijos</dt><dd data-hijos></dd></div></dl>
+          <p data-solo-lectura>A un hijo varón, el X siempre le llega <strong>de su madre</strong>.</p>
+        </figure>
+      </div>
+      <ul class="mnd-leyenda" aria-label="Cómo se lee">
+        <li data-persona="XHXH">mujer</li>
+        <li data-persona="XHY">hombre</li>
+        <li data-persona="XHXh">portadora</li>
+        <li data-persona="XhY">con hemofilia</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mnd-cuidado" aria-labelledby="cuidadoMnd" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cuidadoMnd">
+        <span class="lesson-section__kicker">Cuidado</span> Tres confusiones
+      </h2>
+    </header>
+    <div class="mnd-ojos" data-solo-proyeccion>
+      <div><h3>Dominante no es más común</h3><p>Seis dedos: dominante, y casi nadie los tiene</p></div>
+      <div data-revela><h3>3&nbsp;:&nbsp;1 es probabilidad</h3><p>De cuatro semillas pueden salir cuatro amarillas</p></div>
+      <div data-revela><h3>¿<span class="gen">AA</span> o <span class="gen">Aa</span>?</h3><p>Crúzala con una <span class="gen">aa</span>: si sale una verde, era <span class="gen">Aa</span></p></div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>«Dominante» no quiere decir «más común» ni «mejor».</strong> Tener seis dedos en una mano suele deberse a un
+      alelo dominante, y muy poca gente los tiene.</p>
+    <p class="editorial-note" data-solo-lectura><strong>3&nbsp;:&nbsp;1 es probabilidad, no reparto.</strong> De cuatro semillas pueden salir cuatro amarillas. Con miles, la
+      cuenta se acerca a 3&nbsp;:&nbsp;1.</p>
+    <p class="editorial-note" data-solo-lectura><strong>Una amarilla no dice si es <span class="gen">AA</span> o <span class="gen">Aa</span>.</strong> Para saberlo se cruza con una verde,
+      <span class="gen">aa</span>: si sale alguna verde, era <span class="gen">Aa</span>. Es la <strong>cruza de prueba</strong>.</p>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mendel-palabras", "mendel-cruza", "mendel-gametos", "mendel-sexo"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>mendel.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m2 0h2m3 0h1m1 0h3m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h6m3 0h2m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m6 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h2m3 0h4m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m2 0h1m3 0h2m1 0h3m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m7 0h2m6 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m2 0h2m4 0h1m2 0h1m1 0h2M4 13.5h1m4 0h1m2 0h1m1 0h4m2 0h8m2 0h2m1 0h2m1 0h1M6 14.5h3m1 0h3m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h8m2 0h1M6 15.5h1m2 0h1m3 0h1m1 0h1m7 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M4 16.5h4m1 0h2m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m1 0h2M5 17.5h1m1 0h3m1 0h1m5 0h4m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2M5 18.5h2m3 0h1m4 0h2m3 0h7m3 0h1m1 0h3M5 19.5h3m1 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h2m3 0h3m1 0h2M5 20.5h2m2 0h5m2 0h2m4 0h4m1 0h1m1 0h2m1 0h3M7 21.5h3m2 0h1m1 0h6m4 0h1m1 0h5m1 0h2m1 0h2M4 22.5h3m2 0h2m1 0h1m3 0h4m5 0h1m2 0h2m1 0h2m1 0h2M4 23.5h3m1 0h2m1 0h2m3 0h2m2 0h2m4 0h3m1 0h1m1 0h1m2 0h2M4 24.5h1m1 0h1m1 0h3m4 0h2m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h2m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h4m2 0h2m2 0h1m2 0h1m2 0h1M7 26.5h1m2 0h7m4 0h1m3 0h3m1 0h2m3 0h3M5 27.5h1m1 0h2m3 0h2m5 0h1m2 0h2m2 0h1m3 0h4M4 28.5h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h6m1 0h2M12 29.5h1m2 0h1m1 0h5m1 0h1m3 0h2m3 0h2M4 30.5h7m1 0h3m3 0h1m3 0h7m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h2m2 0h1m3 0h1m4 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m2 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m2 0h7m2 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h1m1 0h2m1 0h1m1 0h3m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h3m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMnd">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMnd">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <div data-sin-fin data-tanda="10" data-clave="biologia:mendel" data-modos='[
+      {"id":"palabras","nombre":"Palabras clave","generadores":["mendel-palabras"]},
+      {"id":"cruza","nombre":"Cruzas","generadores":["mendel-cruza"]},
+      {"id":"gametos","nombre":"Gametos","generadores":["mendel-gametos"]},
+      {"id":"intermedio","nombre":"Sin dominante","generadores":["mendel-intermedio"]},
+      {"id":"sexo","nombre":"Ligada al sexo","generadores":["mendel-sexo"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mendel-palabras","mendel-cruza","mendel-gametos","mendel-intermedio","mendel-sexo"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../../output/pdf/tarea-mendel.pdf?v=20261221" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Biología</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="/tercial/prepa.html#biologia">← Prepa</a>
+  </nav>
+</footer>
+</body>
+</html>

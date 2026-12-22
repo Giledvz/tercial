@@ -1,0 +1,780 @@
+/* Mendel y la herencia (Biología): los genotipos y los gametos, la pregunta de entrada, los siete rasgos, las palabras en
+   parejas, la escena de las tres generaciones, «Cruza tú», los cuadros de Punnett, los gametos de dos rasgos, las leyes, las
+   maravillas, los árboles familiares y su letra en la tele. El molde de la lección vive en /assets/css/leccion.css.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Las clases llevan el prefijo mnd-,
+   salvo .gen, que también usan la práctica y el reto.
+
+   Toda la lección se lee con una pieza, el individuo (.mnd-ser): arriba, lo que se nota, en imagen; abajo, lo que lleva, en
+   letras. Un gameto (.mnd-gameto) es una letra en un círculo. Su tamaño sale de una sola medida, --img, que pone cada lugar.
+   El color es de las imágenes: la interfaz va en tinta y papel, con el terracota como único acento. En la escena y en los
+   árboles, el terracota sigue a la copia escondida: la «a» del verde y la «h» de la hemofilia. */
+
+/* ---------- Genotipos y gametos ---------- */
+.gen {
+  font-family: var(--font-family-mono);
+  font-style: normal;
+  font-weight: 500;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* Sólo en los de HTML: en un <text> de svg, el tamaño lo pone su atributo. */
+span.gen { font-size: .96em; }
+:is(h2, h3) > span.gen { font-size: .84em; }
+.gen sup { margin-left: .03em; font-size: .78em; line-height: 0; vertical-align: .45em; }
+svg .gen { fill: var(--color-text-primary); stroke: none; }
+.gen.mnd-oculta,
+.mnd-oculta { color: var(--color-accent); }
+svg .mnd-oculta,
+svg .gen.mnd-oculta { fill: var(--color-accent); }
+
+.mnd-gameto {
+  display: inline-grid;
+  place-items: center;
+  width: 2.15em;
+  height: 2.15em;
+  border: 1.5px solid var(--color-text-meta);
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.mnd-ser {
+  display: inline-grid;
+  grid-template-rows: var(--img) auto;
+  justify-items: center;
+  align-items: end;
+  row-gap: calc(var(--img) * .06);
+}
+
+.mnd-ser > img { width: auto; max-width: none; height: calc(var(--img) * var(--k, 1)); }
+.mnd-ser > .gen { color: var(--color-text-primary); font-size: max(.8125rem, calc(var(--img) * .28)); line-height: 1.15; }
+
+.mnd-junto { white-space: nowrap; }
+.mnd-signo { color: var(--color-text-meta); font-family: var(--font-family-body); line-height: 1; }
+.mnd-bloque { margin-top: var(--space-8); }
+
+.mnd-bloque__titulo {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-24);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+}
+
+.mnd-rotulo {
+  margin: 0;
+  color: var(--color-text-meta);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-12);
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.mnd-nota { max-width: 38rem; margin: var(--space-5) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-15); line-height: var(--line-height-base); }
+
+/* ---------- El cuadro de Punnett ---------- */
+.mnd-cuadro {
+  --celda: 5rem;
+  --gam: max(2.1rem, calc(var(--celda) * .42));
+  --img: calc(var(--celda) * .6);
+  border-collapse: collapse;
+  line-height: 1;
+}
+
+.mnd-cuadro td,
+.mnd-cuadro th { padding: 0; font-weight: inherit; text-align: center; vertical-align: middle; }
+.mnd-cuadro thead td,
+.mnd-cuadro tbody th { width: var(--gam); }
+.mnd-cuadro tbody th { text-align: left; }
+.mnd-cuadro thead th { width: var(--celda); height: var(--gam); vertical-align: top; }
+.mnd-cuadro tbody td { width: var(--celda); height: var(--celda); border: 1px solid var(--color-border); background: var(--color-bg-raised); }
+.mnd-cuadro .mnd-ser { vertical-align: middle; }
+.mnd-cuadro .mnd-gameto { font-size: max(.8125rem, calc(var(--celda) * .165)); }
+
+/* La casilla de «Cruza tú» y la de las 16, para que en cada celular el cuadro llene el ancho sin salirse. Va por escalones y no
+   en vw: una captura de la página completa mueve el ancho de la ventana y las casillas se encogían. */
+main { --celda-mesa: 8.25rem; --celda-dos: 5.4rem; }
+@media (max-width: 429px) { main { --celda-mesa: 7.7rem; --celda-dos: 5.2rem; } }
+@media (max-width: 411px) { main { --celda-mesa: 7.2rem; --celda-dos: 4.9rem; } }
+@media (max-width: 389px) { main { --celda-mesa: 6.85rem; --celda-dos: 4.65rem; } }
+@media (max-width: 374px) { main { --celda-mesa: 6.5rem; --celda-dos: 4.4rem; } }
+@media (max-width: 359px) { main { --celda-mesa: 5.55rem; --celda-dos: 3.8rem; } }
+
+/* ---------- La pregunta de entrada ---------- */
+.mnd-gancho img { width: auto; height: var(--img); }
+.mnd-gancho__padres { --img: 8.5rem; display: flex; align-items: center; justify-content: center; gap: var(--space-6); }
+.mnd-gancho__padres .mnd-signo { font-size: var(--font-size-32); }
+.mnd-gancho__linea { margin: var(--space-5) 0 0; font-size: var(--font-size-16); text-align: center; }
+
+.mnd-gancho__opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.mnd-opcion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 3.5rem;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-thin) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-16);
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mnd-opcion__letra { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); }
+
+@media (hover: hover) {
+  .mnd-opcion:hover:not(:disabled) { border-color: var(--color-accent); }
+}
+
+.mnd-opcion:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.mnd-opcion:disabled { cursor: default; }
+
+/* Las marcas de la respuesta son de la lectura: en la tele, la respuesta la trae la flecha. */
+html:not([data-proyeccion]) .mnd-gancho[data-respondida] .mnd-opcion:not([data-correcta]):not(.es-elegida) { opacity: .5; }
+
+html:not([data-proyeccion]) .mnd-gancho[data-respondida] .mnd-opcion[data-correcta],
+html[data-proyeccion] .mnd-gancho:has(.mnd-gancho__zona.es-revelado) .mnd-opcion[data-correcta] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+html:not([data-proyeccion]) .mnd-gancho[data-respondida] .mnd-opcion[data-correcta] .mnd-opcion__letra,
+html[data-proyeccion] .mnd-gancho:has(.mnd-gancho__zona.es-revelado) .mnd-opcion[data-correcta] .mnd-opcion__letra { color: var(--color-accent); }
+
+html:not([data-proyeccion]) .mnd-gancho .mnd-opcion.es-elegida:not([data-correcta]) {
+  color: var(--color-text-meta);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Sin responder no se ve. Sin JavaScript (no hay data-lista) se ve desde el principio. */
+html:not([data-proyeccion]) .mnd-gancho[data-lista]:not([data-respondida]) .mnd-gancho__respuesta { display: none; }
+.mnd-gancho__respuesta { display: grid; justify-items: center; row-gap: var(--space-4); margin-top: var(--space-6); }
+.mnd-gancho__hijos { --img: 4rem; display: flex; gap: var(--space-3); }
+.mnd-gancho__respuesta p { margin: 0; color: var(--color-text-primary); font-size: var(--font-size-18); line-height: var(--line-height-base); text-align: center; }
+
+/* ---------- La idea central: la clave para leer un individuo ---------- */
+.mnd-clave {
+  --img: 9rem;
+  display: grid;
+  grid-template-columns: auto minmax(var(--img), max-content);
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4) var(--space-5);
+  margin-top: var(--space-7);
+}
+
+.mnd-clave > img { width: auto; height: var(--img); justify-self: center; }
+.mnd-clave > img,
+.mnd-clave__letras { grid-column: 2; }
+.mnd-clave__que { grid-column: 1; margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-16); line-height: 1.35; text-align: right; }
+.mnd-clave__letras { display: flex; justify-content: center; gap: var(--space-6); }
+.mnd-clave__letras p { display: grid; justify-items: center; width: 6.5rem; margin: 0 -.9rem; color: var(--color-text-meta); font-size: var(--font-size-13); line-height: 1.3; text-align: center; }
+.mnd-clave__letras .gen { color: var(--color-text-primary); font-size: var(--font-size-48); line-height: 1; }
+.mnd-clave__letras .gen.mnd-oculta { color: var(--color-accent); }
+
+@media (min-width: 45rem) {
+  .mnd-idea { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-7); }
+  .mnd-idea > .section-header { grid-column: 1 / -1; }
+  .mnd-clave { margin-top: 0; }
+}
+
+/* ---------- Mendel ---------- */
+.mnd-mendel__retrato img { width: 100%; height: auto; }
+.mnd-mendel__retrato p { margin: var(--space-2) 0 0; color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-12); line-height: 1.35; text-align: center; }
+.mnd-mendel__texto { display: grid; align-content: start; gap: var(--space-5); }
+.mnd-mendel__texto p { margin: 0; line-height: var(--line-height-base); }
+.mnd-porques__titulo { margin: 0 0 var(--space-3); font-size: var(--font-size-20); }
+.mnd-porques dl { display: grid; gap: var(--space-3); margin: 0; }
+.mnd-porques dl > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: var(--space-4); align-items: baseline; }
+.mnd-porques dt { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); line-height: 1.35; }
+.mnd-porques dd { margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-15); line-height: var(--line-height-base); }
+
+@media (min-width: 45rem) {
+  .mnd-mendel { display: grid; grid-template-columns: 12rem minmax(0, 1fr); column-gap: var(--space-7); }
+  .mnd-mendel > .section-header { grid-column: 1 / -1; }
+}
+
+/* ---------- Los siete rasgos: el dominante arriba y el recesivo abajo ---------- */
+.mnd-siete__leyenda { max-width: 38rem; margin: 0; }
+.mnd-siete__fila { display: none; }
+
+.mnd-rasgos {
+  --foto: 4.4rem;
+  --alto: 7.6rem;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-2);
+  margin: var(--space-6) 0 0;
+}
+
+.mnd-rasgos li { display: grid; grid-template-rows: 2.7em auto auto; row-gap: var(--space-3); min-width: 0; font-size: var(--font-size-13); }
+.mnd-rasgos h3 { align-self: end; margin: 0; color: var(--color-text-primary); font-family: var(--font-family-body); font-size: inherit; font-weight: var(--font-weight-semibold); letter-spacing: 0; line-height: 1.3; text-align: center; text-wrap: balance; }
+.mnd-rasgos p { display: grid; justify-items: center; row-gap: var(--space-1); margin: 0; }
+.mnd-rasgos__foto { display: grid; place-items: center; height: var(--alto); }
+.mnd-rasgos__foto img { width: auto; max-width: 100%; height: var(--foto); object-fit: contain; }
+.mnd-rasgos__foto.mnd-planta { align-items: end; }
+.mnd-rasgos__foto.mnd-planta img { height: calc(var(--alto) * var(--k, 1)); }
+.mnd-rasgos__que { color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: 1.3; }
+
+/* ---------- Las palabras ---------- */
+.mnd-glosario { display: grid; gap: var(--space-4); margin: 0; }
+.mnd-glosario > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr) 10rem; column-gap: var(--space-5); align-items: center; }
+.mnd-glosario h3 { margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-24); font-weight: var(--font-weight-regular); line-height: 1.2; }
+.mnd-glosario p { margin: 0; color: var(--color-text-secondary); line-height: var(--line-height-base); }
+.mnd-glosario .mnd-glosario__ve { --img: 2.6rem; display: flex; align-items: center; gap: var(--space-4); }
+
+/* Las dos comparten renglones: nombre con nombre, imagen con imagen y frase con frase. */
+.mnd-pareja { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-5); }
+.mnd-palabra { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; justify-items: center; text-align: center; }
+.mnd-palabra h3,
+.mnd-palabra h4 { margin: 0; font-family: var(--font-family-display); font-size: var(--font-size-24); font-weight: var(--font-weight-medium); line-height: 1.2; }
+.mnd-palabra__ve { --img: 6.5rem; display: flex; justify-content: center; gap: var(--space-5); margin: var(--space-4) 0; }
+.mnd-palabra__ve > img { width: auto; height: var(--img); }
+.mnd-palabra p { max-width: 19rem; margin: 0; line-height: var(--line-height-base); }
+
+/* El genotipo es sólo las letras; el fenotipo, sólo lo que se ve. Las letras ocupan el lugar de la semilla. */
+.gen.mnd-letras { display: grid; place-items: center; height: var(--img); font-size: calc(var(--img) * .62); line-height: 1; }
+.mnd-mismo { margin-top: var(--space-6); }
+.mnd-mismo > div { --img: 3.6rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-3) var(--space-4); }
+.mnd-mismo p { margin: 0 0 0 var(--space-2); font-size: var(--font-size-18); line-height: 1.35; }
+
+/* ---------- Tres generaciones ---------- */
+.mnd-escena { display: block; width: 100%; height: auto; }
+.mnd-escena text:not(.gen) { stroke: none; font-family: var(--font-family-body); font-variant-numeric: tabular-nums; }
+.mnd-gen__nombre { fill: var(--color-text-primary); font-weight: 600; }
+.mnd-gen__quien { fill: var(--color-text-meta); font-weight: 400; }
+.mnd-gen__por { fill: var(--color-text-meta); }
+.mnd-gen__cuenta { fill: var(--color-text-primary); font-weight: 600; }
+.mnd-circulo { fill: none; stroke: var(--color-text-meta); stroke-width: 1.5; }
+.mnd-hueco { fill: none; stroke: var(--color-text-meta); stroke-width: 1.2; stroke-dasharray: 3 4; }
+
+/* La barra partida: el dominante, en tinta; el recesivo, en papel. */
+.mnd-parte--0 { fill: var(--ink-700); stroke: none; }
+.mnd-parte--1 { fill: var(--crema-600); stroke: none; }
+
+.mnd-pasos { margin: var(--space-5) 0 0; }
+.mnd-pasos[data-lista] { display: grid; }
+.mnd-pasos[data-lista] > li { grid-area: 1 / 1; }
+.mnd-pasos[data-lista] > li:not(.es-actual) { visibility: hidden; }
+.mnd-pasos li { max-width: 40rem; color: var(--color-text-secondary); font-size: var(--font-size-18); line-height: var(--line-height-base); }
+.mnd-pasos .gen { color: var(--color-text-primary); }
+.mnd-pasos .gen.mnd-oculta { color: var(--color-accent); }
+.mnd-mandos { align-items: baseline; margin-top: var(--space-3); }
+.mnd-mandos__cuenta { margin-left: auto; color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); }
+
+.mnd-conteo,
+.mnd-cuenta { width: 100%; border-collapse: collapse; color: var(--color-text-secondary); font-variant-numeric: tabular-nums; line-height: 1.4; }
+.mnd-conteo th,
+.mnd-conteo td,
+.mnd-cuenta th,
+.mnd-cuenta td { padding: var(--space-2) var(--space-3) var(--space-2) 0; font-weight: inherit; text-align: left; }
+.mnd-conteo thead th,
+.mnd-cuenta thead th { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-12); }
+.mnd-conteo tbody th { color: var(--color-text-primary); font-weight: var(--font-weight-semibold); }
+.mnd-conteo td:last-child { color: var(--color-text-primary); white-space: nowrap; }
+
+/* ---------- «Cruza tú» ----------
+   El tablero: un progenitor arriba, sobre las columnas que llenan sus gametos; el otro a la izquierda, junto a sus renglones. */
+.mnd-intro { max-width: 40rem; margin: 0 0 var(--space-6); line-height: var(--line-height-base); }
+.mnd-mesa { display: grid; gap: var(--space-5); }
+.mnd-mesa__rasgos { margin: 0; }
+
+.mnd-tablero {
+  --celda: var(--celda-mesa);
+  --op: calc(var(--celda) * .6667 - .3rem);
+  display: grid;
+  grid-template-columns: var(--op) auto;
+  gap: .4rem .5rem;
+  justify-content: start;
+}
+
+.mnd-tablero .mnd-cuadro { --celda: inherit; --gam: 2.4rem; grid-area: 2 / 2; }
+.mnd-tablero .mnd-gameto { font-size: 1rem; }
+.mnd-tablero__por { display: grid; grid-area: 1 / 1; place-items: center; margin: 1.1rem 0 0; color: var(--color-text-meta); font-size: calc(var(--celda) * .3); line-height: 1; }
+.mnd-progenitor { display: grid; }
+.mnd-progenitor--arriba { grid-area: 1 / 2; row-gap: .3rem; padding-left: 2.4rem; }
+.mnd-progenitor--lado { grid-area: 2 / 1; grid-template-rows: 2.4rem auto; }
+.mnd-progenitor--lado > .mnd-rotulo { align-self: end; padding-bottom: .4rem; }
+.mnd-progenitor__opciones { display: grid; gap: .45rem; }
+.mnd-progenitor--arriba .mnd-progenitor__opciones { grid-template-columns: repeat(3, var(--op)); }
+.mnd-progenitor--lado .mnd-progenitor__opciones { grid-template-rows: repeat(3, var(--op)); }
+
+.mnd-progenitor__opcion {
+  --img: calc(var(--op) * .56);
+  display: grid;
+  place-items: center;
+  width: var(--op);
+  height: var(--op);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mnd-progenitor__opcion[aria-pressed="true"] { border-color: var(--color-accent); background: var(--color-bg-raised); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.mnd-progenitor__opcion:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+
+@media (hover: hover) {
+  .mnd-progenitor__opcion[aria-pressed="false"]:hover { border-color: var(--color-border-strong); }
+}
+
+/* El único movimiento: la letra del gameto sale de su par (el script mide desde dónde); las del hijo entran a su casilla, una
+   desde arriba y otra desde la izquierda, sin pasar por las demás; al juntarse, se ve cómo salió. */
+.mnd-letra { display: inline-block; }
+.mnd-tablero .mnd-ser .mnd-letra { --o: 0; }
+.mnd-tablero .mnd-ser .mnd-letra--arriba { --dy: calc(var(--celda) * -.62); }
+.mnd-tablero .mnd-ser .mnd-letra--lado { --dx: calc(var(--celda) * -.36); }
+
+@keyframes mnd-llega { from { transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s, 1)); opacity: var(--o, 1); } 35% { opacity: 1; } }
+@keyframes mnd-se-nota { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mnd-gameto.es-nuevo .mnd-letra { position: relative; z-index: 1; animation: mnd-llega .4s cubic-bezier(.4, 0, .2, 1) both; }
+  .mnd-ser.es-nuevo .mnd-letra { animation: mnd-llega .45s cubic-bezier(.4, 0, .2, 1) .32s both; }
+  .mnd-ser.es-nuevo > img { animation: mnd-se-nota .25s linear .74s both; }
+}
+
+/* Lo que sale: la cruza, la barra partida y los genotipos. */
+.mnd-salida { display: grid; align-content: start; gap: var(--space-3); }
+.mnd-salida p { margin: 0; }
+.mnd-salida__cruza { color: var(--color-text-primary); font-size: var(--font-size-24); line-height: 1.2; }
+.mnd-barra { --tramo: .8rem; --corte: 2px; display: grid; }
+.mnd-barra__parte { display: grid; grid-template-rows: auto auto var(--tramo); justify-items: start; align-items: end; row-gap: var(--space-2); }
+.mnd-barra__parte > img { width: auto; height: calc(2.6rem * var(--k, 1)); }
+.mnd-barra__parte p { display: grid; color: var(--color-text-secondary); font-size: var(--font-size-15); line-height: 1.25; }
+.mnd-barra__parte strong { font-size: var(--font-size-24); font-variant-numeric: tabular-nums; line-height: 1.1; white-space: nowrap; }
+/* Cada cuarto de la barra es una casilla: --n, las de esta parte. */
+.mnd-barra__tramo { --tinta: var(--ink-700); width: 100%; height: 100%; background: linear-gradient(to right, var(--tinta) calc(100% - var(--corte)), transparent 0) 0 0 / calc(100% / var(--n)) 100%; }
+.mnd-barra__parte[data-nota="1"] .mnd-barra__tramo { --tinta: var(--crema-600); }
+.mnd-salida__genotipos { color: var(--color-text-secondary); font-size: var(--font-size-15); line-height: 1.5; }
+
+/* Los tres retos: se marcan solos, con la cruza que los logró. */
+.mnd-retos { display: grid; align-content: start; gap: var(--space-3); margin: 0; }
+.mnd-retos li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 3.75rem; column-gap: var(--space-3); align-items: start; color: var(--color-text-primary); font-size: var(--font-size-16); line-height: 1.35; }
+.mnd-retos [data-reto-texto] { text-wrap: balance; }
+.mnd-retos__marca { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; margin-top: .05rem; border: 1.5px solid var(--color-text-meta); border-radius: var(--radius-sm); }
+.mnd-retos__marca svg { width: 100%; height: 100%; fill: none; stroke: var(--color-bg-page); stroke-width: 2.2; visibility: hidden; }
+.es-logrado .mnd-retos__marca { border-color: var(--color-accent); background: var(--color-accent); }
+.es-logrado .mnd-retos__marca svg { visibility: visible; }
+.mnd-retos__cruza { color: var(--color-accent); font-size: var(--font-size-14); line-height: 1.55; text-align: right; }
+
+@media (min-width: 45rem) {
+  .mnd-mesa { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'rasgos rasgos' 'tablero retos' 'tablero salida'; grid-template-rows: auto auto 1fr; column-gap: var(--space-6); }
+  .mnd-mesa__rasgos { grid-area: rasgos; }
+  .mnd-tablero { grid-area: tablero; }
+  .mnd-retos { grid-area: retos; padding-top: 1.4rem; }
+  .mnd-salida { grid-area: salida; align-content: end; }
+}
+
+/* ---------- Las cuatro cruzas ---------- */
+.mnd-tipos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); margin: 0; }
+.mnd-tipos li { min-width: 0; }
+.mnd-tipos h4 { margin: 0 0 var(--space-2); font-size: var(--font-size-20); line-height: 1.2; }
+.mnd-tipos .mnd-cuadro { --celda: 3.7rem; --gam: 1.95rem; }
+.mnd-tipos .mnd-cuadro .mnd-gameto { font-size: .75rem; }
+.mnd-tipos p { margin: var(--space-3) 0 0; font-size: var(--font-size-15); line-height: 1.4; }
+.mnd-tipos .mnd-tipos__sale { color: var(--color-text-primary); }
+.mnd-tipos .mnd-tipos__pista { margin-top: var(--space-1); }
+
+/* ---------- Dos rasgos ---------- */
+.mnd-dos__planta { --img: 5.5rem; display: flex; align-items: center; gap: var(--space-5); }
+.mnd-dos__letras p { margin: 0; font-size: var(--font-size-16); line-height: 1.7; }
+.mnd-dos__letras .mnd-rotulo { display: inline-block; min-width: 5.2rem; }
+.mnd-ramas { display: block; width: 100%; max-width: 14.4rem; height: auto; margin: var(--space-5) 0 0; }
+.mnd-ramas__linea { fill: none; stroke: var(--color-text-meta); stroke-width: 1.5; }
+.mnd-asino { margin-top: var(--space-5); }
+.mnd-asino p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin: 0; line-height: 1.4; }
+.mnd-asino__marca { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-12); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+.mnd-asino__mal { display: inline-flex; gap: var(--space-2); }
+.mnd-asino__mal .mnd-gameto { border-style: dashed; color: var(--color-text-meta); }
+
+@media (min-width: 45rem) {
+  .mnd-dos { display: grid; grid-template-columns: 14.4rem minmax(0, 1fr); column-gap: var(--space-8); }
+  .mnd-dos > :not(.mnd-ramas):not(.worked-steps) { grid-column: 1 / -1; }
+  .mnd-dos > .worked-steps { margin-top: var(--space-5); }
+}
+
+.mnd-dieciseis .mnd-cuadro { --celda: var(--celda-dos); --gam: 2.1rem; --img: calc(var(--celda) * .56); }
+.mnd-dieciseis .mnd-cuadro .mnd-gameto { font-size: .8125rem; }
+.mnd-dieciseis__cuenta { margin-top: var(--space-5); }
+.mnd-cuenta__que { display: flex; align-items: center; gap: var(--space-3); }
+.mnd-cuenta__que img { width: auto; height: 2.1rem; }
+.mnd-cuenta tbody th { color: var(--color-text-primary); }
+.mnd-cuenta .mnd-cuenta__salen { color: var(--color-text-primary); font-size: var(--font-size-24); font-weight: var(--font-weight-semibold); line-height: 1.1; }
+.mnd-dieciseis__razon { margin: var(--space-4) 0 0; }
+
+@media (min-width: 45rem) {
+  .mnd-dieciseis { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-7); }
+  .mnd-dieciseis > .mnd-bloque__titulo { grid-column: 1 / -1; }
+  .mnd-dieciseis__cuadro { grid-row: 2 / span 2; }
+  .mnd-dieciseis__cuenta { margin-top: 0; align-self: end; }
+}
+
+/* ---------- Las tres leyes ---------- */
+.mnd-leyes { display: grid; gap: var(--space-6); margin: 0; }
+.mnd-leyes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-6); }
+.mnd-leyes h3 { margin: 0 0 var(--space-1); font-size: var(--font-size-20); }
+.mnd-leyes p { margin: 0; line-height: var(--line-height-base); }
+.mnd-leyes__ve { --img: 3rem; display: flex; align-items: center; gap: var(--space-2); }
+.mnd-leyes__ve .mnd-gameto { font-size: var(--font-size-14); }
+
+/* ---------- Las maravillas ---------- */
+.mnd-maravilla__f1 { --img: 8rem; display: flex; align-items: center; justify-content: center; gap: var(--space-5); }
+.mnd-maravilla__f1 > .mnd-signo,
+.mnd-maravilla__rosa > .mnd-signo { font-size: var(--font-size-24); }
+.mnd-maravilla__rosa { display: flex; align-items: center; gap: var(--space-5); }
+.mnd-maravilla__que { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+.mnd-maravilla__que p { max-width: 40rem; margin: 0; line-height: var(--line-height-base); }
+.mnd-maravilla__f2 { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-7); margin-top: var(--space-5); }
+.mnd-maravilla__f2 .mnd-cuadro { --celda: 6.4rem; --img: calc(var(--celda) * .64); }
+.mnd-maravilla__sale { margin: 0; line-height: 1.5; }
+.mnd-maravilla__cruza { display: block; font-size: var(--font-size-18); }
+.mnd-razon { display: block; font-size: var(--font-size-32); line-height: 1.2; white-space: nowrap; }
+.mnd-maravilla__sale .mnd-razon + span strong { font-weight: var(--font-weight-semibold); }
+
+.mnd-globulo { width: auto; height: calc(var(--img) * 1.3); }
+.mnd-globulo circle { fill: var(--color-bg-raised); stroke: var(--ink-700); stroke-width: 2; }
+.mnd-globulo .mnd-globulo__centro { fill: none; stroke: var(--color-text-meta); }
+.mnd-globulo path { fill: none; stroke: var(--ink-700); stroke-width: 2; }
+
+/* ---------- Ligada al sexo ---------- */
+.mnd-sexo__texto { display: grid; gap: var(--space-3); }
+.mnd-sexo__texto p { max-width: 40rem; margin: 0; line-height: var(--line-height-base); }
+.mnd-simbolo__fondo { fill: var(--color-bg-page); stroke: none; }
+.mnd-simbolo__lleno { fill: var(--color-accent); stroke: none; }
+.mnd-simbolo__borde { fill: none; stroke: var(--ink-700); stroke-width: 1.8; }
+
+.mnd-gente { display: grid; grid-template-columns: 5.5rem repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--space-5) var(--space-3); margin-top: var(--space-6); }
+.mnd-gente .mnd-rotulo { grid-column: 1; }
+.mnd-persona { display: grid; justify-items: center; row-gap: 2px; margin: 0; color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: 1.3; text-align: center; }
+.mnd-persona .gen { color: var(--color-text-primary); font-size: var(--font-size-18); line-height: 1.5; }
+.mnd-persona__simbolo { width: 3rem; height: 3rem; }
+
+.mnd-familias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); }
+.mnd-familia { margin: 0; }
+.mnd-familia figcaption { margin-bottom: var(--space-4); color: var(--color-text-primary); font-size: var(--font-size-18); font-weight: var(--font-weight-semibold); line-height: 1.3; text-align: center; }
+.mnd-familia svg { display: block; width: 100%; max-width: 21.5rem; height: auto; margin-inline: auto; }
+.mnd-familia__linea { fill: none; stroke: var(--ink-700); stroke-width: 1.5; }
+.mnd-familia__rol { fill: var(--color-text-meta); stroke: none; font-family: var(--font-family-body); }
+/* Cada grupo, debajo de los suyos: las hijas a la izquierda y los hijos a la derecha. */
+.mnd-familia dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 21.5rem; margin: var(--space-2) auto 0; font-size: var(--font-size-15); line-height: 1.4; text-align: center; }
+.mnd-familia dt { color: var(--color-text-secondary); font-weight: var(--font-weight-regular); }
+.mnd-familia dd { margin: 0; color: var(--color-text-primary); }
+.mnd-familia p { margin: var(--space-3) 0 0; line-height: var(--line-height-base); }
+
+.mnd-leyenda { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-6) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-14); }
+.mnd-leyenda li { display: flex; align-items: center; gap: var(--space-2); }
+.mnd-leyenda .mnd-persona__simbolo { width: 1.4rem; height: 1.4rem; }
+
+.mnd-cuidado .editorial-note { font-size: var(--font-size-15); }
+
+/* ---------- En el celular ---------- */
+@media (max-width: 44.99rem) {
+  /* La mesa, lo más junta que se pueda: que el resultado se vea al tocar. */
+  .mnd-mesa { row-gap: var(--space-4); }
+  .mnd-retos,
+  .mnd-salida { gap: var(--space-2); }
+  .mnd-barra__parte { grid-template-rows: auto var(--tramo); }
+  .mnd-barra__parte > img { display: none; }
+  .mnd-gancho__padres { --img: 7rem; }
+  .mnd-gancho__opciones { gap: var(--space-2); }
+  .mnd-mendel__retrato { float: left; width: 7.5rem; margin: .3rem var(--space-4) var(--space-2) 0; }
+  .mnd-mendel__texto { display: block; align-content: normal; } /* con «start», el texto no rodea al retrato */
+  .mnd-mendel__texto > * + * { clear: both; margin-top: var(--space-5); }
+  .mnd-rasgos { --foto: 3.5rem; --alto: 5.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mnd-rasgos li { font-size: var(--font-size-12); }
+  .mnd-rasgos__que { font-size: var(--font-size-13); }
+  .mnd-glosario > div { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-1); }
+  .mnd-glosario p:not(.mnd-glosario__ve) { grid-column: 1 / -1; grid-row: 2; }
+  .mnd-tipos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mnd-leyes li { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .mnd-familias { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 30rem) {
+  .mnd-gancho__opciones { grid-template-columns: minmax(0, 1fr); }
+  .mnd-opcion { min-height: 3rem; }
+  .mnd-clave { --img: 7.5rem; grid-template-columns: 6.2rem minmax(0, 1fr); }
+  .mnd-palabra__ve { --img: 4.6rem; gap: var(--space-3); }
+  .mnd-palabra h3,
+  .mnd-palabra h4 { font-size: var(--font-size-20); }
+  .mnd-palabra p { font-size: var(--font-size-15); }
+  .mnd-pareja { column-gap: var(--space-4); }
+  .mnd-conteo { font-size: var(--font-size-14); }
+  .mnd-maravilla__f1 { --img: 5.6rem; gap: var(--space-3); }
+  .mnd-maravilla__rosa { gap: var(--space-3); }
+  .mnd-gente { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mnd-gente .mnd-rotulo { grid-column: 1 / -1; }
+}
+
+@media (max-width: 389px) {
+  .mnd-palabra__ve { --img: 4rem; }
+  .mnd-rasgos { column-gap: var(--space-1); }
+}
+
+@media (max-width: 359px) {
+  .mnd-rasgos__que { font-size: var(--font-size-12); }
+  .mnd-palabra__ve { --img: 3.4rem; }
+  .mnd-palabra h3,
+  .mnd-palabra h4 { font-size: var(--font-size-18); }
+  .mnd-maravilla__f1 { --img: 5rem; }
+}
+
+/* ================= En la tele =================
+   leccion.css les pone 2u y 1.45 a todos los p, li, td y th proyectados: cada pieza con otra medida lleva aquí su regla.
+   --b es la unidad de la tele, pero sigue al ancho en una pantalla 4:3: así lo que va en columnas siempre cabe. */
+html[data-proyeccion] .es-proyectada { --b: min(var(--u), .975vw); }
+html[data-proyeccion] .es-proyectada .mnd-bloque,
+html[data-proyeccion] .es-proyectada.mnd-bloque { margin-top: 0; }
+html[data-proyeccion] .es-proyectada .mnd-bloque__titulo { margin: 0; font-size: calc(var(--b) * 3.8); }
+html[data-proyeccion] .es-proyectada[class*="mnd-"] .section-header__title { text-wrap: balance; }
+html[data-proyeccion] .es-proyectada .mnd-rotulo { font-size: calc(var(--b) * 1.5); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-signo { font-size: calc(var(--b) * 4); }
+html[data-proyeccion] .es-proyectada .mnd-suma { display: flex; align-items: center; gap: calc(var(--b) * 2.4); }
+
+/* La pregunta */
+html[data-proyeccion] .es-proyectada.mnd-gancho {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'cabeza cabeza' 'linea padres' 'opciones padres' 'opciones zona';
+  column-gap: calc(var(--b) * 5);
+}
+
+html[data-proyeccion] .es-proyectada.mnd-gancho > .section-header { grid-area: cabeza; }
+html[data-proyeccion] .es-proyectada.mnd-gancho .section-header__title { font-size: calc(var(--b) * 3.1); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-gancho__padres { --img: calc(var(--b) * 15); grid-area: padres; gap: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .mnd-gancho__linea { grid-area: linea; margin: 0; font-size: calc(var(--b) * 2); line-height: 1.35; text-align: left; }
+html[data-proyeccion] .es-proyectada .mnd-gancho__opciones { grid-area: opciones; grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 1.2); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-gancho__zona { grid-area: zona; align-self: end; }
+
+html[data-proyeccion] .es-proyectada .mnd-opcion {
+  gap: calc(var(--u) * 1.4);
+  min-height: calc(var(--u) * 6);
+  padding: calc(var(--u) * 1) calc(var(--u) * 1.6);
+  font-size: calc(var(--b) * 2.4);
+  cursor: default;
+}
+
+html[data-proyeccion] .es-proyectada .mnd-opcion__letra { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .mnd-gancho__respuesta { row-gap: calc(var(--u) * 1.2); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-gancho__hijos { --img: calc(var(--b) * 6.6); gap: calc(var(--b) * 1.4); }
+html[data-proyeccion] .es-proyectada .mnd-gancho__respuesta p { font-size: calc(var(--b) * 2.4); line-height: 1.35; }
+
+/* La idea central */
+html[data-proyeccion] .es-proyectada.mnd-idea { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: calc(var(--b) * 5); }
+html[data-proyeccion] .es-proyectada.mnd-idea > .section-header { grid-column: 1; align-self: end; }
+html[data-proyeccion] .es-proyectada.mnd-idea > .tele-idea { align-self: start; margin-top: calc(var(--u) * 2); }
+html[data-proyeccion] .es-proyectada.mnd-idea .tele-idea__frase { font-size: calc(var(--b) * 3.8); line-height: 1.25; text-wrap: balance; }
+html[data-proyeccion] .es-proyectada.mnd-idea .tele-idea__apoyo { font-size: calc(var(--b) * 2.6); line-height: 1.35; text-wrap: balance; }
+html[data-proyeccion] .es-proyectada .mnd-clave { --img: calc(var(--b) * 21); grid-column: 2; grid-row: 1 / span 2; gap: calc(var(--b) * 2.4) calc(var(--b) * 2.4); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-clave__que { font-size: calc(var(--b) * 2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-clave__letras { gap: calc(var(--b) * 4); }
+html[data-proyeccion] .es-proyectada .mnd-clave__letras p { width: calc(var(--b) * 10); margin: 0 calc(var(--b) * -1); font-size: calc(var(--b) * 1.7); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .mnd-clave__letras .gen { font-size: calc(var(--b) * 8.6); }
+
+/* Mendel: el retrato del alto de la tele */
+html[data-proyeccion] .es-proyectada.mnd-mendel { grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--b) * 6); }
+html[data-proyeccion] .es-proyectada.mnd-mendel > .section-header { grid-column: 2; align-self: end; }
+html[data-proyeccion] .es-proyectada .mnd-mendel__retrato { grid-column: 1; grid-row: 1 / span 2; width: calc(var(--b) * 26); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-mendel__retrato p { margin-top: calc(var(--u) * .6); font-size: calc(var(--b) * 1.5); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-mendel__texto { display: grid; gap: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .mnd-mendel__texto > * { margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-mendel__texto p { font-size: calc(var(--b) * 2.5); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .mnd-porques__titulo { margin: 0 0 calc(var(--u) * 1.2); font-size: calc(var(--b) * 2.4); }
+html[data-proyeccion] .es-proyectada .mnd-porques dl { gap: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada .mnd-porques dl > div { display: block; }
+html[data-proyeccion] .es-proyectada .mnd-porques dt { font-size: calc(var(--b) * 3.6); font-weight: var(--font-weight-medium); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-mendel__caso p { color: var(--color-text-primary); font-size: calc(var(--b) * 2.9); }
+
+/* Los siete rasgos */
+html[data-proyeccion] .es-proyectada .mnd-siete__leyenda { display: none; }
+html[data-proyeccion] .es-proyectada .mnd-siete__lamina { --foto: calc(var(--b) * 8.2); --alto: calc(var(--b) * 12.6); --nombre: calc(var(--b) * 4.8); --renglon: calc(var(--b) * 16); display: grid; grid-template-columns: calc(var(--b) * 10) minmax(0, 1fr); grid-template-rows: var(--nombre) var(--renglon) var(--renglon); }
+html[data-proyeccion] .es-proyectada .mnd-siete__fila { display: grid; align-items: center; grid-column: 1; height: var(--alto); }
+html[data-proyeccion] .es-proyectada .mnd-siete__fila:first-child { grid-row: 2; }
+html[data-proyeccion] .es-proyectada .mnd-siete__fila + .mnd-siete__fila { grid-row: 3; }
+html[data-proyeccion] .es-proyectada .mnd-rasgos { --foto: inherit; --alto: inherit; grid-area: 1 / 2 / 4 / 3; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: calc(var(--b) * .8); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-rasgos li { grid-template-rows: var(--nombre) var(--renglon) var(--renglon); row-gap: 0; font-size: calc(var(--b) * 1.7); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-rasgos h3 { padding-bottom: calc(var(--b) * .8); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .mnd-rasgos p { align-content: start; row-gap: calc(var(--b) * .3); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-rasgos__que { font-size: calc(var(--b) * 1.9); line-height: 1.2; }
+
+/* Las palabras */
+html[data-proyeccion] .es-proyectada .mnd-glosario { gap: calc(var(--u) * 3.4); }
+html[data-proyeccion] .es-proyectada .mnd-glosario > div { grid-template-columns: calc(var(--b) * 17) minmax(0, 1fr) calc(var(--b) * 20); column-gap: calc(var(--b) * 2); }
+html[data-proyeccion] .es-proyectada .mnd-glosario h3 { font-size: calc(var(--b) * 4.4); }
+html[data-proyeccion] .es-proyectada .mnd-glosario p { grid-column: auto; grid-row: auto; color: var(--color-text-primary); font-size: calc(var(--b) * 2.6); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-glosario p.mnd-glosario__ve { --img: calc(var(--b) * 6.4); gap: calc(var(--b) * 2); color: var(--color-text-secondary); font-size: calc(var(--b) * 2.3); }
+html[data-proyeccion] .es-proyectada .mnd-glosario__ve .mnd-gameto { font-size: calc(var(--b) * 2.9); }
+
+html[data-proyeccion] .es-proyectada .mnd-pareja { column-gap: calc(var(--b) * 4); }
+html[data-proyeccion] .es-proyectada .mnd-palabra h3 { font-size: calc(var(--b) * 4.6); line-height: 1.1; }
+html[data-proyeccion] .es-proyectada .mnd-palabra h4 { font-size: calc(var(--b) * 3.7); line-height: 1.1; }
+html[data-proyeccion] .es-proyectada .mnd-palabra__ve { --img: calc(var(--b) * 15.5); gap: calc(var(--b) * 3.6); margin: calc(var(--u) * 2) 0 calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .mnd-palabra p { max-width: none; color: var(--color-text-primary); font-size: calc(var(--b) * 2.8); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada:has(.mnd-mismo) .mnd-palabra__ve { --img: calc(var(--b) * 11); margin-block: calc(var(--u) * 1.2); }
+html[data-proyeccion] .es-proyectada .mnd-mismo { margin-top: calc(var(--u) * .6); }
+html[data-proyeccion] .es-proyectada .mnd-mismo > div { --img: calc(var(--b) * 8); gap: calc(var(--b) * 2.4); }
+html[data-proyeccion] .es-proyectada .mnd-mismo p { margin-left: calc(var(--b) * 1.4); color: var(--color-text-primary); font-size: calc(var(--b) * 3); line-height: 1.3; }
+
+/* La escena, del alto de la tele; el paso, a su izquierda */
+html[data-proyeccion] .es-proyectada.mnd-observa { grid-template-columns: minmax(0, .46fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-content: stretch; column-gap: calc(var(--b) * 3.5); }
+html[data-proyeccion] .es-proyectada.mnd-observa > .section-header { grid-column: 1; }
+html[data-proyeccion] .es-proyectada .mnd-figura { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+html[data-proyeccion] .es-proyectada svg.mnd-escena { max-height: calc(var(--u) * 45); }
+html[data-proyeccion] .es-proyectada .mnd-escena .mnd-circulo { stroke-width: 2.2; }
+html[data-proyeccion] .es-proyectada .mnd-escena .mnd-hueco { stroke-width: 1.8; }
+html[data-proyeccion] .es-proyectada .mnd-pasos { align-self: start; margin: calc(var(--u) * 3) 0 0; }
+html[data-proyeccion] .es-proyectada .mnd-pasos li { color: var(--color-text-primary); font-size: calc(var(--b) * 3); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-pasos__cuenta strong { display: block; font-size: calc(var(--b) * 5.4); font-variant-numeric: tabular-nums; line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .mnd-pasos__cuenta .mnd-pasos__razon { margin-top: calc(var(--u) * 1); color: var(--color-accent); }
+
+/* «Cruza tú»: el tablero a la derecha, del alto de la tele; a la izquierda, los retos, el rasgo y lo que sale */
+html[data-proyeccion] .es-proyectada.mnd-cruza { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(var(--b) * 5); row-gap: calc(var(--u) * 1.7); }
+html[data-proyeccion] .es-proyectada .mnd-mesa { display: contents; }
+html[data-proyeccion] .es-proyectada.mnd-cruza > .section-header,
+html[data-proyeccion] .es-proyectada .mnd-mesa > :not(.mnd-tablero) { grid-area: auto; grid-column: 1; padding: 0; }
+
+html[data-proyeccion] .es-proyectada .mnd-tablero {
+  --celda: calc(var(--b) * 14.4);
+  --op: calc(var(--celda) * .6667 - var(--b) * .5);
+  grid-area: 1 / 2 / span 4;
+  align-self: center;
+  gap: calc(var(--b) * .7);
+}
+
+html[data-proyeccion] .es-proyectada .mnd-tablero .mnd-cuadro { --celda: inherit; --gam: calc(var(--b) * 4.6); }
+html[data-proyeccion] .es-proyectada .mnd-tablero .mnd-gameto { font-size: calc(var(--b) * 1.95); }
+html[data-proyeccion] .es-proyectada .mnd-tablero__por { margin: calc(var(--b) * 2) 0 0; font-size: calc(var(--b) * 4.4); line-height: 1; }
+html[data-proyeccion] .es-proyectada .mnd-progenitor--arriba { row-gap: calc(var(--b) * .4); padding-left: calc(var(--b) * 4.6); }
+html[data-proyeccion] .es-proyectada .mnd-progenitor--lado { grid-template-rows: calc(var(--b) * 4.6) auto; }
+html[data-proyeccion] .es-proyectada .mnd-progenitor--lado > .mnd-rotulo { padding-bottom: calc(var(--b) * .6); }
+html[data-proyeccion] .es-proyectada .mnd-progenitor__opciones { gap: calc(var(--b) * .75); }
+html[data-proyeccion] .es-proyectada .mnd-progenitor__opcion[aria-pressed="true"] { box-shadow: inset 0 0 0 max(1px, calc(var(--b) * .16)) var(--color-accent); }
+
+html[data-proyeccion] .es-proyectada .mnd-retos { gap: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada .mnd-retos li { grid-template-columns: calc(var(--b) * 2.4) minmax(0, 1fr) calc(var(--b) * 9); column-gap: calc(var(--b) * 1.2); font-size: calc(var(--b) * 2.2); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .mnd-retos__marca { width: calc(var(--b) * 2.4); height: calc(var(--b) * 2.4); margin-top: calc(var(--b) * .15); border-width: max(1.5px, calc(var(--b) * .14)); }
+html[data-proyeccion] .es-proyectada .mnd-retos__cruza { font-size: calc(var(--b) * 2); line-height: 1.4; }
+html[data-proyeccion] .es-proyectada .mnd-mesa__rasgos { gap: calc(var(--b) * .8); }
+html[data-proyeccion] .es-proyectada .mnd-mesa__rasgos .pastilla { min-height: calc(var(--b) * 4.4); padding: 0 calc(var(--b) * 1.7); font-size: calc(var(--b) * 1.9); }
+
+html[data-proyeccion] .es-proyectada .mnd-salida { gap: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada .mnd-salida .mnd-salida__cruza { font-size: calc(var(--b) * 3.4); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .mnd-barra { --tramo: calc(var(--b) * 1.6); --corte: max(2px, calc(var(--b) * .16)); }
+html[data-proyeccion] .es-proyectada .mnd-barra__parte { grid-template-rows: auto var(--tramo); row-gap: calc(var(--u) * .7); }
+html[data-proyeccion] .es-proyectada .mnd-barra__parte > img { display: none; }
+html[data-proyeccion] .es-proyectada .mnd-barra__parte p { font-size: calc(var(--b) * 2.1); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-barra__parte strong { font-size: calc(var(--b) * 4.4); line-height: 1.05; }
+html[data-proyeccion] .es-proyectada .mnd-salida .mnd-salida__genotipos { font-size: calc(var(--b) * 1.9); line-height: 1.3; }
+
+/* «En tu cuaderno»: la cruza y el cuadro vacío; con →, se llena */
+html[data-proyeccion] .es-proyectada.mnd-resuelve { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: calc(var(--b) * 6); }
+html[data-proyeccion] .es-proyectada .mnd-resuelve__pregunta { display: grid; row-gap: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .mnd-resuelve .mnd-suma,
+html[data-proyeccion] .es-proyectada .mnd-resuelve__pregunta .mnd-suma { --img: calc(var(--b) * 13); }
+html[data-proyeccion] .es-proyectada .mnd-resuelve__que { margin: 0; color: var(--color-text-primary); font-size: calc(var(--b) * 3); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-resuelve__pregunta .tele-respuesta { margin-top: 0; }
+html[data-proyeccion] .es-proyectada .mnd-resuelve__cuadro .mnd-cuadro { --celda: calc(var(--b) * 15); --gam: calc(var(--b) * 5.4); }
+html[data-proyeccion] .es-proyectada .mnd-resuelve__cuadro .mnd-gameto { font-size: calc(var(--b) * 2.2); }
+html[data-proyeccion] .es-proyectada.mnd-resuelve:not(:has(.es-revelado)) .mnd-cuadro :is(.mnd-ser, .mnd-gameto) { visibility: hidden; }
+
+/* Las cuatro cruzas */
+html[data-proyeccion] .es-proyectada .mnd-tipos { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: calc(var(--b) * 1.2); }
+html[data-proyeccion] .es-proyectada .mnd-tipos h4 { margin: 0 0 calc(var(--u) * 1.4); font-size: calc(var(--b) * 3.4); }
+html[data-proyeccion] .es-proyectada .mnd-tipos .mnd-cuadro { --celda: calc(var(--b) * 8.4); --gam: calc(var(--b) * 3.5); }
+html[data-proyeccion] .es-proyectada .mnd-tipos .mnd-cuadro .mnd-gameto { font-size: calc(var(--b) * 1.4); }
+html[data-proyeccion] .es-proyectada .mnd-tipos .mnd-tipos__sale { margin: calc(var(--u) * 1.4) 0 0; font-size: calc(var(--b) * 2.3); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .mnd-tipos .mnd-junto { display: block; }
+html[data-proyeccion] .es-proyectada .mnd-tipos .mnd-y { display: none; }
+
+/* Dos rasgos */
+html[data-proyeccion] .es-proyectada.mnd-dos { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(var(--b) * 5); align-items: center; }
+html[data-proyeccion] .es-proyectada.mnd-dos > :not(.mnd-ramas) { grid-column: 1; margin: 0; }
+html[data-proyeccion] .es-proyectada.mnd-dos > .section-header { grid-column: 1 / -1; }
+html[data-proyeccion] .es-proyectada.mnd-dos > .mnd-ramas { grid-column: 2; grid-row: 2 / span 3; width: auto; max-width: none; height: calc(var(--u) * 36); max-height: none; margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-dos__planta { --img: calc(var(--b) * 12); gap: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .mnd-dos__letras p { font-size: calc(var(--b) * 2.4); line-height: 1.5; }
+html[data-proyeccion] .es-proyectada .mnd-dos__letras .mnd-rotulo { display: block; margin-top: calc(var(--u) * .6); }
+html[data-proyeccion] .es-proyectada .mnd-dos__cuantos p { margin: 0; color: var(--color-text-primary); font-family: var(--tele-cuenta); font-size: calc(var(--b) * 2.8); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-asino p { gap: calc(var(--b) * 1.6); font-size: calc(var(--b) * 2.2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-asino__marca { font-size: calc(var(--b) * 1.5); }
+html[data-proyeccion] .es-proyectada .mnd-asino__mal { gap: calc(var(--b) * 1); font-size: calc(var(--b) * 2.4); }
+
+html[data-proyeccion] .es-proyectada.mnd-dieciseis { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: calc(var(--b) * 5); }
+html[data-proyeccion] .es-proyectada.mnd-dieciseis > .mnd-bloque__titulo { grid-column: 2; font-size: calc(var(--b) * 3.2); }
+html[data-proyeccion] .es-proyectada .mnd-dieciseis__cuadro { grid-column: 1; grid-row: 2 / span 3; }
+html[data-proyeccion] .es-proyectada .mnd-dieciseis__cuadro .mnd-cuadro { --celda: calc(var(--b) * 9); --gam: calc(var(--b) * 3.8); }
+html[data-proyeccion] .es-proyectada .mnd-dieciseis__cuadro .mnd-gameto { font-size: calc(var(--b) * 1.5); }
+html[data-proyeccion] .es-proyectada .mnd-dieciseis__cuenta { margin: 0; align-self: center; }
+html[data-proyeccion] .es-proyectada .mnd-dieciseis__razon { display: none; }
+html[data-proyeccion] .es-proyectada .mnd-cuenta th,
+html[data-proyeccion] .es-proyectada .mnd-cuenta td { padding: calc(var(--b) * .7) calc(var(--b) * 1.4) calc(var(--b) * .7) 0; font-size: calc(var(--b) * 2.4); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-cuenta thead th { font-size: calc(var(--b) * 1.4); }
+html[data-proyeccion] .es-proyectada .mnd-cuenta__que { gap: calc(var(--b) * 1.2); }
+html[data-proyeccion] .es-proyectada .mnd-cuenta__que img { height: calc(var(--b) * 4.6); }
+html[data-proyeccion] .es-proyectada .mnd-cuenta .mnd-cuenta__salen { font-size: calc(var(--b) * 4.6); line-height: 1; }
+
+/* Las tres leyes */
+html[data-proyeccion] .es-proyectada .mnd-leyes { gap: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .mnd-leyes li { grid-template-columns: minmax(0, 1fr) auto; column-gap: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .mnd-leyes h3 { margin: 0 0 calc(var(--u) * .5); font-size: calc(var(--b) * 3); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .mnd-leyes p { font-size: calc(var(--b) * 2.3); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-leyes__ve { --img: calc(var(--b) * 7); gap: calc(var(--b) * 1.2); }
+html[data-proyeccion] .es-proyectada .mnd-leyes__ve .mnd-signo { font-size: calc(var(--b) * 2.8); }
+html[data-proyeccion] .es-proyectada .mnd-leyes__ve .mnd-gameto { font-size: calc(var(--b) * 2.1); }
+
+/* Las maravillas */
+html[data-proyeccion] .es-proyectada.mnd-maravilla { grid-template-columns: auto minmax(0, 1fr); column-gap: calc(var(--b) * 5); align-items: center; }
+html[data-proyeccion] .es-proyectada.mnd-maravilla > .section-header { grid-column: 1 / -1; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__f1 { --img: calc(var(--b) * 12.5); gap: calc(var(--b) * 1); justify-content: start; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__f1 .mnd-signo { font-size: calc(var(--b) * 3); }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__rosa { display: flex; gap: calc(var(--b) * 1); }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__que { grid-column: 1; margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__que p { color: var(--color-text-primary); font-size: calc(var(--b) * 2.6); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__f2 { display: grid; justify-items: start; grid-column: 2; grid-row: 2 / span 2; row-gap: calc(var(--u) * 1.4); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__f2 .mnd-cuadro { --celda: calc(var(--b) * 12); --gam: calc(var(--b) * 4.4); }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__f2 .mnd-gameto { font-size: calc(var(--b) * 1.9); }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__sale { font-size: calc(var(--b) * 2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-maravilla__cruza { font-size: calc(var(--b) * 2.4); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-razon { font-size: calc(var(--b) * 3.6); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .mnd-nota--ojo { max-width: none; margin: 0; font-size: calc(var(--b) * 2); line-height: 1.35; text-align: center; }
+
+/* Ligada al sexo */
+html[data-proyeccion] .es-proyectada .mnd-gente { grid-template-columns: calc(var(--b) * 13) repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 2.4) calc(var(--b) * 2); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-gente .mnd-rotulo { grid-column: 1; }
+html[data-proyeccion] .es-proyectada .mnd-gente .mnd-persona { row-gap: calc(var(--u) * .3); font-size: calc(var(--b) * 2); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .mnd-gente .mnd-persona .gen { font-size: calc(var(--b) * 3.2); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .mnd-gente .mnd-persona__simbolo { width: calc(var(--b) * 7.4); height: calc(var(--b) * 7.4); }
+html[data-proyeccion] .es-proyectada .mnd-sexo__basta p { margin: 0; color: var(--color-text-primary); font-size: calc(var(--b) * 3); line-height: 1.3; }
+
+/* Las dos familias, a lo ancho; la leyenda, arriba a la derecha, junto al título. */
+html[data-proyeccion] .es-proyectada:has(> .mnd-familias) { grid-template-columns: minmax(0, 1fr) auto; row-gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada:has(> .mnd-familias) > .pantalla-contexto { grid-row: 1; }
+html[data-proyeccion] .es-proyectada:has(> .mnd-familias) > .mnd-bloque__titulo { grid-row: 2; }
+html[data-proyeccion] .es-proyectada .mnd-familias { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--b) * 5); }
+html[data-proyeccion] .es-proyectada .mnd-familia figcaption { margin: 0 0 calc(var(--u) * 1); font-size: calc(var(--b) * 2.6); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .mnd-familia svg { width: calc(var(--b) * 40); max-width: 100%; max-height: none; }
+html[data-proyeccion] .es-proyectada .mnd-familia dl { width: calc(var(--b) * 40); max-width: 100%; margin: calc(var(--u) * .6) auto 0; font-size: calc(var(--b) * 2.1); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada .mnd-familia:not(:has(.es-revelado)) dl { visibility: hidden; }
+html[data-proyeccion] .es-proyectada .mnd-leyenda { display: grid; grid-area: 1 / 2 / span 2; grid-template-columns: auto auto; align-self: start; gap: calc(var(--b) * 1) calc(var(--b) * 3); margin: 0; }
+html[data-proyeccion] .es-proyectada .mnd-leyenda li { gap: calc(var(--b) * 1); font-size: calc(var(--b) * 1.9); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada .mnd-leyenda .mnd-persona__simbolo { width: calc(var(--b) * 2.8); height: calc(var(--b) * 2.8); }
+
+/* Tres confusiones */
+html[data-proyeccion] .es-proyectada .mnd-ojos { display: grid; row-gap: calc(var(--u) * 3.6); }
+html[data-proyeccion] .es-proyectada .mnd-ojos p { margin: 0; font-size: calc(var(--b) * 2.6); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .mnd-ojos h3 { margin: 0; font-family: var(--font-family-body); font-size: calc(var(--b) * 3.6); font-weight: var(--font-weight-semibold); line-height: 1.25; }
