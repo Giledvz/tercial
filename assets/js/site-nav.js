@@ -63,9 +63,9 @@
       { nombre: 'Física', pista: 'de la cinemática a la física moderna', href: HOME + 'prepa.html#fisica', test: esFisica },
       { nombre: 'Química', pista: 'materia, átomo y reacciones', href: HOME + 'ecoems/quimica/',
         test: (p, ruta) => ruta.includes('/ecoems/quimica/') },
-      { nombre: 'Biología', pista: 'la mitosis, Mendel y la cadena alimenticia', href: HOME + 'prepa.html#biologia',
+      { nombre: 'Biología', pista: 'mitosis y meiosis, Mendel y la cadena alimenticia', href: HOME + 'prepa.html#biologia',
         test: (p, ruta) => ruta.includes('/ecoems/biologia/') },
-      { nombre: 'Geografía', pista: 'los husos horarios', href: HOME + 'ecoems/geografia/husos-horarios.html',
+      { nombre: 'Geografía', pista: 'mapas, coordenadas y husos horarios', href: HOME + 'prepa.html#geografia',
         test: (p, ruta) => ruta.includes('/ecoems/geografia/') },
       { nombre: 'Historia', pista: 'los planes y la Segunda Guerra Mundial', href: HOME + 'prepa.html#historia',
         test: (p, ruta) => ruta.includes('/ecoems/historia/') }

@@ -157,6 +157,9 @@
   function avanza(direccion) {
     var pasos = diapositivas[actual].__pasos;
     if (pasos && (direccion > 0 ? pasos.siguiente() : pasos.anterior())) { avisa('paso', { n: actual, dir: direccion }); return; }
+    // En la primera o la última pantalla no hay a dónde ir: volver a llegar a la misma la
+    // reiniciaría (el reto relámpago, si es la última, empezaría otra vez).
+    if (actual + direccion < 0 || actual + direccion > diapositivas.length - 1) return;
     ir(actual + direccion, direccion);
   }
 

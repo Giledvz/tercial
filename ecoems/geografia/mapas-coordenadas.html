@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light" data-nivel="prepa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mapas y coordenadas · Geografía · Tercial</title>
+<meta name="description" content="El espacio geográfico y sus componentes, las categorías de análisis, la latitud y la longitud, las partes de un mapa, la escala y las proyecciones, con un juego para encontrar ciudades en el mapa. Para el ECOEMS y el examen de la UNAM, con práctica sin fin.">
+<meta name="tercial:resource-id" content="ecoems-geografia-mapas-coordenadas">
+<meta name="tercial:resource-title" content="Mapas y coordenadas">
+<meta name="tercial:subject" content="geografia">
+<meta name="tercial:topic" content="mapas-coordenadas">
+<meta name="tercial:kind" content="lesson">
+
+<script>
+  (function () {
+    var p = 'auto';
+    try { p = localStorage.getItem('tercial-theme-pref') || 'auto'; } catch (_) {}
+    var d = p === 'auto'
+      ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+      : p;
+    var r = document.documentElement;
+    r.setAttribute('data-theme', d);
+    r.setAttribute('data-theme-pref', p);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/tercial/assets/css/tokens.css">
+<link rel="stylesheet" href="/tercial/assets/css/base.css">
+<link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="./mapas-coordenadas.css?v=20261222">
+<link rel="stylesheet" href="./mapas-coordenadas-piezas.css?v=20261222">
+<script defer src="/tercial/assets/js/theme.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-mapas-coordenadas.js?v=20261222"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
+<script type="module" src="./escenas-mapas-coordenadas.js?v=20261222"></script>
+<script type="module" src="./escenas-mapas-piezas.js?v=20261222"></script>
+</head>
+<body>
+
+<site-nav></site-nav>
+
+<main class="container container--base">
+  <header class="hero" data-diapositiva="portada">
+    <p class="eyebrow">Geografía&nbsp;·&nbsp;Lección 1 de 11&nbsp;·&nbsp;Aprende y practica</p>
+    <h1 class="hero__title">Mapas y <em>coordenadas</em></h1>
+    <p class="hero__lede"><span data-solo-lectura>La Geografía estudia dónde pasan las cosas y por qué pasan ahí. Para
+      decir dónde bastan dos líneas que se cruzan: la latitud y la longitud. Sirve para el ECOEMS y para el examen de la
+      UNAM.</span><span data-solo-proyeccion>El
+      espacio geográfico, las coordenadas, la escala y las proyecciones.</span></p>
+    <nav class="material-meta" aria-label="Navegación del material">
+      <a class="material-meta__back" href="/tercial/prepa.html#geografia">← Prepa</a>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Geografía</span>
+      <span class="material-meta__divider" aria-hidden="true">·</span>
+      <span>Para el ECOEMS y la UNAM</span>
+    </nav>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
+  </header>
+
+  <section class="mc-gancho" aria-labelledby="ganchoMc" data-diapositiva="dos" data-figura="amplia" data-pieza-mc="groenlandia">
+    <p class="eyebrow">Antes de empezar</p>
+    <p class="mc-gancho__pregunta" id="ganchoMc">¿Cuántas Groenlandias caben en África?</p>
+    <div class="mc-opciones">
+      <button type="button" class="mc-opcion"><span class="letra">A</span>1</button>
+      <button type="button" class="mc-opcion"><span class="letra">B</span>3</button>
+      <button type="button" class="mc-opcion"><span class="letra">C</span>7</button>
+      <button type="button" class="mc-opcion" data-ok><span class="letra">D</span>14</button>
+    </div>
+    <p class="mc-gancho__respuesta" aria-live="polite" hidden><b>Caben 14.</b> África mide 30 millones de km² y Groenlandia, 2.2
+      millones. Este mapa agranda lo que está cerca de los polos.</p>
+    <figure class="leccion-figura" data-lado="figura">
+      <svg class="mc-mapa" viewBox="0 0 360 255" role="img" aria-label="El mundo en la proyección de Mercator. Groenlandia, en terracota, se ve casi tan grande como África. Al contestar, Groenlandia viaja a África y se achica: cabe unas 14 veces."></svg>
+    </figure>
+  </section>
+
+  <section aria-labelledby="ideaMc" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ideaMc">
+        <span class="lesson-section__kicker">Idea central</span> Dónde y por qué ahí
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La Geografía estudia cómo se relacionan la sociedad y la naturaleza en un lugar.</p>
+      <div class="tele-pizarron mc-pizarron">
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Sociedad → naturaleza</p>
+          <p>Canaliza un río</p>
+          <p>y le cambia el cauce</p>
+        </div>
+        <div class="tele-pizarron__columna">
+          <p class="tele-pizarron__rotulo">Naturaleza → sociedad</p>
+          <p>La corriente de Humboldt</p>
+          <p>le da buena pesca a Perú</p>
+        </div>
+      </div>
+      <p class="tele-idea__apoyo">Por eso es una <strong>ciencia mixta</strong>: natural y social.</p>
+    </div>
+    <article class="reading-block" data-solo-lectura>
+      <header class="reading-block__header">
+        <h3 class="reading-block__title">La sociedad, la naturaleza y el <em>dónde</em></h3>
+      </header>
+      <div class="reading-block__body">
+        <p>La Geografía estudia la relación entre la sociedad y la naturaleza, y cómo se organiza el espacio donde
+          vivimos. Por eso es una <strong>ciencia mixta</strong>: usa lo que saben las ciencias naturales (el relieve, el
+          clima, el agua) y las sociales (la población, la economía, el gobierno).</p>
+        <p>La relación va en los dos sentidos. Cuando una ciudad canaliza un río y le cambia el cauce, la sociedad
+          transforma la naturaleza. Frente a Perú corre una corriente marina fría, la de Humboldt, que sube nutrientes
+          del fondo y atrae muchos peces: por eso Perú es de los países que más pescan. Ahí, la naturaleza marca lo que
+          hace la sociedad.</p>
+        <p>Para decir <em>dónde</em> pasa cada cosa, la Geografía usa las coordenadas y los mapas.</p>
+      </div>
+      <footer class="source-line">
+        <span>Lectura&nbsp;·&nbsp;2&nbsp;min</span>
+      </footer>
+    </article>
+  </section>
+
+  <section class="mc-espacio" aria-labelledby="observaEspacio" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaEspacio">
+        <span class="lesson-section__kicker">Observa</span> El espacio geográfico
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">El espacio geográfico tiene cinco componentes:</p>
+    </div>
+    <ol class="mc-lista" data-solo-proyeccion>
+      <li data-revela><span><strong>Natural:</strong> volcán, bosque, río</span></li>
+      <li data-revela><span><strong>Económico:</strong> parcelas, fábrica, carretera</span></li>
+      <li data-revela><span><strong>Social:</strong> barrio, escuela, clínica</span></li>
+      <li data-revela><span><strong>Cultural:</strong> templo, plaza</span></li>
+      <li data-revela><span><strong>Político:</strong> palacio, bandera, límite</span></li>
+      <li class="mc-lista__nota" data-revela><span>Lo cultural también es social: si «cultural» no está entre las opciones, escoge
+        «social».</span></li>
+    </ol>
+    <p class="section-intro" data-solo-lectura>Todo lo que ves en este valle es <strong>espacio geográfico</strong>: el
+      lugar donde se juntan la naturaleza y lo que hace la sociedad. Tiene cinco componentes.</p>
+    <figure class="mc-lamina" data-lado="figura">
+      <img src="./img/espacio-geografico.webp" width="1536" height="1024" decoding="async"
+        alt="Un valle mexicano ilustrado. A la izquierda, un volcán con nieve en la cima y un bosque de pinos; abajo, un río que cruza todo el valle. En medio, parcelas de maíz con un tractor, una fábrica con su chimenea y una carretera con un camión; un barrio de casas, una escuela con su patio y una clínica. A la derecha, un templo con cúpula, una plaza con kiosco y papel picado, el palacio municipal con la bandera y, al frente, una cerca de madera con mojones de piedra.">
+      <svg class="mc-capa" viewBox="0 0 1536 1024" aria-hidden="true"></svg>
+    </figure>
+    <div class="mc-componentes" data-solo-lectura role="group" aria-label="Los componentes del espacio geográfico">
+      <button class="mc-componentes__boton" type="button" data-componente-mc="0" aria-pressed="false" aria-controls="mcPanel">Natural</button>
+      <button class="mc-componentes__boton" type="button" data-componente-mc="1" aria-pressed="false" aria-controls="mcPanel">Económico</button>
+      <button class="mc-componentes__boton" type="button" data-componente-mc="2" aria-pressed="false" aria-controls="mcPanel">Social</button>
+      <button class="mc-componentes__boton" type="button" data-componente-mc="3" aria-pressed="false" aria-controls="mcPanel">Cultural</button>
+      <button class="mc-componentes__boton" type="button" data-componente-mc="4" aria-pressed="false" aria-controls="mcPanel">Político</button>
+    </div>
+    <div class="mc-panel" id="mcPanel" data-solo-lectura data-panel-mc aria-live="polite">
+    </div>
+    <template id="mcTexto-natural"><p><strong>Natural.</strong> Lo que existe sin que lo haya hecho la sociedad: el
+      relieve, el clima, el agua, la vegetación y los animales. En el valle, el volcán, el bosque y el río. También se
+      llama componente <em>físico</em>.</p></template>
+    <template id="mcTexto-economico"><p><strong>Económico.</strong> Lo que la sociedad hace para producir, vender y
+      transportar. En el valle, las parcelas de maíz, la fábrica y la carretera con su camión.</p></template>
+    <template id="mcTexto-social"><p><strong>Social.</strong> Cómo vive y se organiza la población: dónde vive, cómo se
+      educa y cómo se cuida. En el valle, el barrio, la escuela y la clínica.</p></template>
+    <template id="mcTexto-cultural"><p><strong>Cultural.</strong> Lo que la gente cree, celebra y comparte: las
+      tradiciones, la religión, las fiestas y el arte. En el valle, el templo y la plaza con su kiosco y su papel
+      picado.</p></template>
+    <template id="mcTexto-politico"><p><strong>Político.</strong> Cómo se gobierna y se reparte el territorio: el
+      gobierno, las leyes y los límites. En el valle, el palacio municipal, la bandera y los mojones de piedra que
+      marcan un límite.</p></template>
+
+    <div class="mc-bloque" data-diapositiva="una">
+      <p class="section-intro">Las <strong>categorías de análisis</strong> son cinco maneras de mirar el espacio
+        geográfico.</p>
+      <div class="reference-table-wrap" role="region" aria-label="Las categorías de análisis del espacio geográfico" tabindex="0">
+        <table class="reference-table mc-tabla">
+          <caption class="visually-hidden">Las cinco categorías de análisis: qué es cada una y un ejemplo en el valle</caption>
+          <thead>
+            <tr><th scope="col">Categoría</th><th scope="col">Qué es</th><th scope="col" data-solo-lectura>En el valle</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Lugar</th><td>El ámbito local donde convives con lo que te rodea</td><td data-solo-lectura>Tu calle, tu escuela, la plaza</td></tr>
+            <tr><th scope="row">Medio</th><td>El resultado de la relación entre la naturaleza y la sociedad</td><td data-solo-lectura>Las milpas regadas con el agua del río</td></tr>
+            <tr><th scope="row">Paisaje</th><td>La imagen que distingue e identifica un espacio</td><td data-solo-lectura>El volcán, el templo y la plaza juntos</td></tr>
+            <tr><th scope="row">Región</th><td>Un espacio homogéneo, con identidad y rasgos propios</td><td data-solo-lectura>Los valles agrícolas que se parecen entre sí</td></tr>
+            <tr><th scope="row">Territorio</th><td>Un espacio delimitado política y administrativamente</td><td data-solo-lectura>El municipio, con sus límites y su gobierno</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="editorial-note" data-solo-lectura><strong>Cuidado.</strong> Lo cultural también es parte de lo social: el
+      arte, la religión, las fiestas y la educación son cosas que hace la sociedad. En algunos exámenes, «culturales» no
+      aparece entre las opciones; entonces se escoge «sociales».</p>
+  </section>
+
+  <section class="mc-observa" aria-labelledby="observaCoordenadas" data-diapositiva="dos" data-figura="amplia">
+    <header class="section-header">
+      <h2 class="section-header__title" id="observaCoordenadas">
+        <span class="lesson-section__kicker">Observa</span> Las coordenadas de un punto
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un punto sale de la Ciudad de México, en 19°&nbsp;N y 99°&nbsp;O.</p>
+    <figure class="leccion-figura mc-escena-figura" data-lado="figura">
+      <svg class="mc-escena" data-escena-mc="coordenadas" viewBox="0 0 790 404" role="img" aria-labelledby="mcCoordTitulo">
+        <title id="mcCoordTitulo">Un planisferio con la cuadrícula cada 30 grados, el ecuador, el meridiano de Greenwich, los
+          trópicos y los círculos polares. Un punto sale de la Ciudad de México, en 19 grados norte y 99 grados oeste.
+          Baja por el meridiano de 99 grados oeste, se detiene en el ecuador y llega a 20 grados sur. Luego avanza hacia el
+          este por el paralelo de 20 grados sur, se detiene en Greenwich y llega a 30 grados este, en el sur de
+          África.</title>
+      </svg>
+    </figure>
+    <p class="mc-lectura"><span class="mc-lectura__dato"><span class="mc-lectura__rotulo">Latitud</span>
+        <strong data-lectura-lat>19° N</strong></span><span class="mc-lectura__dato"><span class="mc-lectura__rotulo">Longitud</span>
+        <strong data-lectura-lon>99° O</strong></span></p>
+    <div class="leccion-texto">
+      <p><strong>Por su meridiano cambia la latitud; por su paralelo, la longitud.</strong><span data-solo-lectura> Al
+        cruzar el ecuador, la latitud pasa por 0° y cambia de N a S. Al cruzar Greenwich, la longitud pasa por 0° y
+        cambia de O a E. El punto termina en 20°&nbsp;S y 30°&nbsp;E, en el sur de África.</span></p>
+    </div>
+    <div class="practice-actions">
+      <button class="practice-action" type="button" data-repetir="coordenadas">Repetir la animación</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasLatitud" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLatitud">
+        <span class="lesson-section__kicker">Reglas</span> La latitud
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La latitud se mide desde el ecuador: al norte o al sur.</p>
+      <div class="tele-formulas mc-formulas-dos">
+        <p><span class="tele-formulas__rotulo">Ecuador</span><span>0°</span></p>
+        <p><span class="tele-formulas__rotulo">Trópicos</span><span>23°&nbsp;26′</span></p>
+        <p><span class="tele-formulas__rotulo">Círculos polares</span><span>66°&nbsp;34′</span></p>
+        <p><span class="tele-formulas__rotulo">Polos</span><span>90°</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Nunca pasa de 90°.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La latitud dice qué tan al norte o al sur está un lugar.</p>
+    <figure class="leccion-figura mc-globo-figura" data-lado="figura">
+      <svg class="mc-globo" viewBox="0 0 330 274" role="img" aria-labelledby="mcLatTitulo">
+        <title id="mcLatTitulo">La Tierra vista de lado, con el Polo Norte arriba. El ecuador la cruza por en medio. Un
+          punto P está a 40 grados norte: es el ángulo, medido desde el centro de la Tierra, entre el ecuador y el punto.
+          Por P pasa su paralelo, un círculo paralelo al ecuador.</title>
+        <circle class="mc-globo__tierra" cx="165" cy="137" r="105"/>
+        <line class="mc-globo__eje" x1="165" y1="24" x2="165" y2="250"/>
+        <line class="mc-globo__paralelo" x1="84.6" y1="69.5" x2="245.4" y2="69.5"/>
+        <line class="mc-globo__ecuador" x1="60" y1="137" x2="270" y2="137"/>
+        <line class="mc-globo__radio" x1="165" y1="137" x2="270" y2="137"/>
+        <line class="mc-globo__radio mc-globo__radio--acento" x1="165" y1="137" x2="245.4" y2="69.5"/>
+        <path class="mc-globo__arco" d="M203 137A38 38 0 0 0 194.1 112.6"/>
+        <circle class="mc-globo__punto" cx="245.4" cy="69.5" r="4.5"/>
+        <text class="mc-globo__texto mc-globo__texto--acento" x="211" y="128">40°</text>
+        <text class="mc-globo__texto mc-globo__texto--acento" x="253" y="64">P</text>
+        <text class="mc-globo__texto" x="165" y="17" text-anchor="middle">Polo Norte</text>
+        <text class="mc-globo__texto" x="165" y="268" text-anchor="middle">Polo Sur</text>
+        <text class="mc-globo__texto mc-globo__texto--chico" x="70" y="131">ecuador</text>
+        <text class="mc-globo__texto mc-globo__texto--chico" x="92" y="63">paralelo de 40° N</text>
+      </svg>
+    </figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Qué mide</span><p>Es el ángulo entre el lugar y el ecuador, medido desde el
+        centro de la Tierra. En la figura, P está a 40° del ecuador, hacia el norte: su latitud es 40°&nbsp;N.</p></li>
+      <li><span class="worked-steps__label">De 0° a 90°</span><p>En el ecuador vale 0° y en los polos, 90°. Al norte del
+        ecuador se escribe N, y al sur, S. Nunca pasa de 90°: no hay nada más al norte que el Polo Norte.</p></li>
+      <li><span class="worked-steps__label">Los paralelos</span><p>Los lugares con la misma latitud forman un círculo
+        paralelo al ecuador: un <strong>paralelo</strong>. Los que tienen nombre son los trópicos de Cáncer
+        (23°&nbsp;26′&nbsp;N) y de Capricornio (23°&nbsp;26′&nbsp;S) y los círculos polares ártico
+        (66°&nbsp;34′&nbsp;N) y antártico (66°&nbsp;34′&nbsp;S). El ecuador parte la Tierra en el hemisferio norte y el
+        sur.</p></li>
+      <li><span class="worked-steps__label">Un ejemplo</span><p>La Ciudad de México está en 19°&nbsp;N: 19° al norte del
+        ecuador, un poco al sur del trópico de Cáncer.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="reglasLongitud" data-diapositiva="dos" data-figura="compacta">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasLongitud">
+        <span class="lesson-section__kicker">Reglas</span> La longitud
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">La longitud se mide desde Greenwich: al este o al oeste.</p>
+      <div class="tele-formulas mc-formulas-dos">
+        <p><span class="tele-formulas__rotulo">Greenwich</span><span>0°</span></p>
+        <p><span class="tele-formulas__rotulo">Del otro lado</span><span>180°</span></p>
+      </div>
+      <p class="tele-idea__apoyo">Nunca pasa de 180°.</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>La longitud dice qué tan al este o al oeste está un lugar.</p>
+    <figure class="leccion-figura mc-globo-figura" data-lado="figura">
+      <svg class="mc-globo" viewBox="0 0 330 286" role="img" aria-labelledby="mcLonTitulo">
+        <title id="mcLonTitulo">La Tierra vista desde arriba del Polo Norte. El borde del círculo es el ecuador y del polo
+          salen los meridianos. El meridiano de Greenwich, de 0 grados, apunta hacia abajo, y el de 180 grados, hacia
+          arriba. Un punto está a 60 grados oeste: es el ángulo, medido en el polo, entre Greenwich y el meridiano del
+          punto. El este queda a la derecha y el oeste, a la izquierda.</title>
+        <circle class="mc-globo__tierra" cx="165" cy="140" r="105"/>
+        <line class="mc-globo__eje" x1="165" y1="140" x2="165" y2="35"/>
+        <line class="mc-globo__ecuador" x1="165" y1="140" x2="165" y2="245"/>
+        <line class="mc-globo__radio mc-globo__radio--acento" x1="165" y1="140" x2="74.1" y2="192.5"/>
+        <path class="mc-globo__arco" d="M165 178A38 38 0 0 1 132.1 159"/>
+        <circle class="mc-globo__punto" cx="74.1" cy="192.5" r="4.5"/>
+        <circle class="mc-globo__polo" cx="165" cy="140" r="3.2"/>
+        <text class="mc-globo__texto mc-globo__texto--acento" x="136" y="196" text-anchor="middle">60°</text>
+        <text class="mc-globo__texto mc-globo__texto--acento" x="66" y="214" text-anchor="end">60° O</text>
+        <text class="mc-globo__texto" x="165" y="263" text-anchor="middle">Greenwich, 0°</text>
+        <text class="mc-globo__texto" x="165" y="27" text-anchor="middle">180°</text>
+        <text class="mc-globo__texto mc-globo__texto--chico" x="173" y="134">Polo Norte</text>
+        <text class="mc-globo__texto mc-globo__texto--chico" x="278" y="144">este</text>
+        <text class="mc-globo__texto mc-globo__texto--chico" x="52" y="144" text-anchor="end">oeste</text>
+      </svg>
+    </figure>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Qué mide</span><p>Es el ángulo entre el meridiano del lugar y el meridiano de
+        Greenwich, que pasa por Londres. En la figura, vista desde arriba del Polo Norte, el punto está a 60° de Greenwich,
+        hacia el oeste: su longitud es 60°&nbsp;O.</p></li>
+      <li><span class="worked-steps__label">De 0° a 180°</span><p>En Greenwich vale 0°. Hacia el este se escribe E, y
+        hacia el oeste, O. Del otro lado del mundo, el este y el oeste se juntan en el meridiano de 180°: nunca pasa de
+        180°.</p></li>
+      <li><span class="worked-steps__label">Los meridianos</span><p>Los lugares con la misma longitud forman medio
+        círculo de polo a polo: un <strong>meridiano</strong>. El de Greenwich y el de 180° parten la Tierra en el
+        hemisferio oriental (el del este) y el occidental (el del oeste).</p></li>
+      <li><span class="worked-steps__label">Cómo se escriben</span><p>Primero la latitud y luego la longitud: la Ciudad de
+        México está en 19°&nbsp;N, 99°&nbsp;O. En muchos mapas y en el GPS, el oeste sale como W, de <em>west</em>:
+        19°&nbsp;N, 99°&nbsp;W.</p></li>
+    </ol>
+    <div data-diapositiva="una" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Primero la latitud y luego la longitud:</p>
+        <div class="tele-formulas mc-formulas-dos">
+          <p><span class="tele-formulas__rotulo">Ciudad de México</span><span>19°&nbsp;N, 99°&nbsp;O</span></p>
+          <p><span class="tele-formulas__rotulo">En el GPS</span><span>19°&nbsp;N, 99°&nbsp;W</span></p>
+        </div>
+        <p class="tele-idea__apoyo">W es <em>west</em>: el oeste.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-juego mc-llena" aria-labelledby="juegoMc" data-diapositiva="una" data-pieza-mc="juego">
+    <header class="section-header" data-solo-lectura>
+      <h2 class="section-header__title" id="juegoMc">
+        <span class="lesson-section__kicker">Inténtalo</span> Ponlo en el mapa
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Toca el punto en el mapa: primero la latitud, después la longitud.</p>
+    <div class="mc-juego__cabeza">
+      <p class="mc-juego__pregunta" aria-live="polite">¿Qué ciudad está en 30°&nbsp;N, 31°&nbsp;E?</p>
+      <p class="mc-juego__cuenta"></p>
+    </div>
+    <p class="mc-juego__mensaje" aria-live="polite"></p>
+    <div class="mc-caja">
+      <svg class="mc-mapa" viewBox="0 0 794 314" tabindex="0" role="application" aria-label="Planisferio con su cuadrícula cada 30 grados, el ecuador y el meridiano de Greenwich. Con las flechas del teclado se mueve la cruz; Enter la fija."></svg>
+    </div>
+    <div class="practice-actions mc-juego__botones" data-solo-lectura>
+      <button class="practice-action mc-juego__boton" type="button" data-juego="ver">Ver dónde está</button>
+      <button class="practice-action mc-juego__boton" type="button" data-juego="otra" hidden>Otra ciudad</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="reglasEscala" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="reglasEscala">
+        <span class="lesson-section__kicker">Reglas</span> La escala
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">1:50&nbsp;000 quiere decir: 1&nbsp;cm del mapa son 50&nbsp;000&nbsp;cm reales.</p>
+      <div class="tele-formulas mc-formulas-una mc-cuenta-revela">
+        <p data-revela><span>3&nbsp;cm × 50&nbsp;000 = 150&nbsp;000&nbsp;cm</span></p>
+        <p data-revela><span class="mc-cuenta">150&nbsp;000&nbsp;<span class="mc-u mc-u--tachada">cm</span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="mc-u mc-u--tachada">m</span></span><span class="fr__d">100&nbsp;<span class="mc-u mc-u--tachada">cm</span></span></span><span class="mc-par">)</span></span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;km</span><span class="fr__d">1000&nbsp;<span class="mc-u mc-u--tachada">m</span></span></span><span class="mc-par">)</span></span><span class="mc-junto">=&nbsp;1.5&nbsp;km</span></span></p>
+      </div>
+    </div>
+    <p class="section-intro" data-solo-lectura>La escala dice cuántas veces se achicó la realidad para que cupiera en el
+      mapa.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Qué dice</span><p>1:50&nbsp;000 quiere decir que 1&nbsp;cm del mapa son
+        50&nbsp;000&nbsp;cm de verdad. Vale con cualquier unidad: 1&nbsp;mm del mapa son 50&nbsp;000&nbsp;mm.</p></li>
+      <li><span class="worked-steps__label">Multiplica</span><p>A 1:50&nbsp;000, 3&nbsp;cm del mapa son
+        <span class="expresion">3 × 50&nbsp;000 = 150&nbsp;000&nbsp;cm</span> de verdad.</p></li>
+      <li><span class="worked-steps__label">De cm a km</span><p>Con un paréntesis por cada factor: el primero tacha los
+        cm y el segundo, los m.
+        <span class="mc-cuenta">150&nbsp;000&nbsp;<span class="mc-u mc-u--tachada">cm</span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="mc-u mc-u--tachada">m</span></span><span class="fr__d">100&nbsp;<span class="mc-u mc-u--tachada">cm</span></span></span><span class="mc-par">)</span></span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;km</span><span class="fr__d">1000&nbsp;<span class="mc-u mc-u--tachada">m</span></span></span><span class="mc-par">)</span></span><span class="mc-junto">=&nbsp;1.5&nbsp;km</span></span>
+        Los 3&nbsp;cm del mapa son 1.5&nbsp;km.</p></li>
+      <li><span class="worked-steps__label">Grande o pequeña</span><p>Una escala es más <strong>grande</strong> mientras
+        más chico es el número de abajo. En una hoja a 1:50&nbsp;000 cabe un valle, con mucho detalle: es una escala
+        grande. En una hoja a 1:20&nbsp;000&nbsp;000 cabe México entero, con poco detalle: es una escala pequeña. Es una
+        confusión clásica: la escala grande es la del denominador chico.</p></li>
+    </ol>
+    <div class="mc-bloque" data-diapositiva="una">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La escala gráfica es una barra: cada tramo dice cuánto vale de verdad.</p>
+      </div>
+      <p class="section-intro" data-solo-lectura>La <strong>escala gráfica</strong> es una barra partida en tramos, con la
+        distancia real de cada uno. Si cada tramo de 2&nbsp;cm dice 1&nbsp;km, entonces 2&nbsp;cm son 100&nbsp;000&nbsp;cm y
+        1&nbsp;cm son 50&nbsp;000&nbsp;cm: la escala es 1:50&nbsp;000. Si amplías o reduces el mapa, la barra cambia con él
+        y sigue valiendo.</p>
+      <figure class="leccion-figura mc-barra-figura">
+        <svg class="mc-barra" viewBox="0 0 340 92" role="img" aria-labelledby="mcBarraTitulo">
+          <title id="mcBarraTitulo">Una escala gráfica: una barra de tres tramos iguales, pintados uno sí y uno no, con las
+            marcas 0, 1, 2 y 3 kilómetros. Cada tramo mide 2 centímetros en el mapa.</title>
+          <rect class="mc-barra__tramo mc-barra__tramo--lleno" x="26" y="36" width="96" height="14"/>
+          <rect class="mc-barra__tramo" x="122" y="36" width="96" height="14"/>
+          <rect class="mc-barra__tramo mc-barra__tramo--lleno" x="218" y="36" width="96" height="14"/>
+          <text class="mc-barra__texto" x="26" y="26" text-anchor="middle">0</text>
+          <text class="mc-barra__texto" x="122" y="26" text-anchor="middle">1</text>
+          <text class="mc-barra__texto" x="218" y="26" text-anchor="middle">2</text>
+          <text class="mc-barra__texto" x="314" y="26" text-anchor="middle">3&#160;km</text>
+          <path class="mc-barra__llave" d="M26 60v8h96v-8"/>
+          <text class="mc-barra__texto mc-barra__texto--acento" x="74" y="86" text-anchor="middle">2&#160;cm</text>
+        </svg>
+      </figure>
+      <p class="tele-idea__apoyo" data-solo-proyeccion>Si 2&nbsp;cm son 1&nbsp;km, la escala es 1:50&nbsp;000.</p>
+    </div>
+    <div class="mc-bloque" data-diapositiva="una" data-pieza-mc="escalas">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Escala grande: el número de abajo es chico.</p>
+      </div>
+      <div class="mc-escalas">
+        <figure>
+          <svg viewBox="-2 -2 444 368" role="img" aria-label="Mapa de un valle: un volcán con sus curvas de nivel, un bosque, un río, parcelas, una carretera, casas, una fábrica, un templo y un palacio."></svg>
+          <figcaption><strong>Grande, 1:50&nbsp;000</strong> · poco terreno, mucho detalle</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="-2 -2 404 263.3" role="img" aria-label="Mapa de México con sus estados. Un punto marca dónde está el valle."></svg>
+          <figcaption><strong>Pequeña, 1:20&nbsp;000&nbsp;000</strong> · mucho terreno, poco detalle</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="mc-compara" aria-labelledby="comparaProyecciones" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="comparaProyecciones">
+        <span class="lesson-section__kicker">Compara</span> Las tres proyecciones
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>La Tierra es casi una esfera y un mapa es plano: al aplanarla, algo se
+      deforma. Cada proyección escoge qué conservar. En las tres que pide el examen está marcada la misma cruz: el paralelo
+      de 19°&nbsp;N y el meridiano de 99°&nbsp;O, que se cruzan en la Ciudad de México.</p>
+    <div class="tele-idea" data-solo-proyeccion>
+      <p class="tele-idea__frase">Un mapa aplana la Tierra; cada proyección deforma algo.</p>
+      <p class="tele-idea__apoyo">En las tres, la misma cruz: 19°&nbsp;N, 99°&nbsp;O.</p>
+    </div>
+    <div class="mc-proyecciones">
+      <figure class="mc-proyeccion">
+        <svg class="mc-mapa" data-mapa-mc="mercator" viewBox="0 0 360 255" role="img" aria-labelledby="mcMercTitulo">
+          <title id="mcMercTitulo">El mundo en la proyección de Mercator: los meridianos son rectas paralelas y los
+            paralelos se separan cada vez más hacia los polos.</title>
+        </svg>
+        <figcaption><strong>Cilíndrica</strong><span data-solo-proyeccion> · el mundo entero<br>Dos rectas</span><span data-solo-lectura>.
+          La Tierra se envuelve en un cilindro. Los meridianos y los paralelos quedan rectos: la cruz son dos rectas. Los
+          paralelos se separan hacia los polos. La de Mercator conserva las formas y por eso sirve para navegar, pero agranda lo que está cerca de los
+          polos. Es la más usada para el mundo entero.</span></figcaption>
+      </figure>
+      <figure class="mc-proyeccion">
+        <svg class="mc-mapa" data-mapa-mc="conica" viewBox="-2 -2 404 263.3" role="img" aria-labelledby="mcConicaTitulo">
+          <title id="mcConicaTitulo">México en la proyección cónica conforme de Lambert, con sus estados: los meridianos se
+            juntan hacia el norte y los paralelos son arcos.</title>
+        </svg>
+        <figcaption><strong>Cónica</strong><span data-solo-proyeccion> · un país como México<br>Un arco y una recta</span><span data-solo-lectura>.
+          Un cono toca la Tierra en las latitudes medias. Los paralelos son arcos y los meridianos se juntan hacia el polo.
+          Deforma poco una franja como la de México: el INEGI usa la cónica conforme de Lambert.</span></figcaption>
+      </figure>
+      <figure class="mc-proyeccion">
+        <svg class="mc-mapa" data-mapa-mc="polar" viewBox="0 0 266 266" role="img" aria-labelledby="mcPolarTitulo">
+          <title id="mcPolarTitulo">El hemisferio norte en una proyección azimutal polar: el Polo Norte al centro, los
+            meridianos como rayos y los paralelos como círculos; el círculo polar ártico va punteado.</title>
+        </svg>
+        <figcaption><strong>Azimutal o polar</strong><span data-solo-proyeccion> · los polos<br>Un círculo y un rayo</span><span data-solo-lectura>.
+          Un plano toca la Tierra en un punto, casi siempre un polo. Los paralelos son círculos y los meridianos salen
+          del centro como rayos. Sirve para las regiones polares.</span></figcaption>
+      </figure>
+    </div>
+    <p class="source-line mc-fuente" data-solo-lectura>Mapas: Natural Earth.</p>
+
+    <div class="mc-bloque" data-diapositiva="dos" data-figura="amplia" data-pieza-mc="circulos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En la Tierra, los cuatro círculos miden lo mismo.</p>
+        <p class="tele-idea__apoyo">Mercator agranda lo que está cerca de los polos. A la altura de Groenlandia, todo se ve unas 10 veces más
+          grande.</p>
+      </div>
+      <p class="editorial-note" data-solo-lectura><strong>Por qué Groenlandia se ve tan grande.</strong> En la Tierra, los cuatro
+        círculos miden lo mismo: 1&nbsp;500&nbsp;km de lado a lado. En Mercator, mientras más cerca del polo están, más grandes se
+        ven. A la altura de Groenlandia, todo se ve unas 10 veces más grande de lo que es.</p>
+      <figure class="leccion-figura mc-mercator-figura" data-lado="figura">
+        <svg class="mc-mapa" viewBox="0 0 360 255" role="img" aria-label="El mundo en Mercator con cuatro círculos de 1,500 kilómetros sobre el Atlántico: en el ecuador, a 30, a 55 y a 72 grados norte. En la Tierra miden lo mismo; en el mapa, el del norte se ve más de tres veces más ancho que el del ecuador."></svg>
+      </figure>
+    </div>
+
+    <div class="mc-bloque" data-diapositiva="una">
+      <p class="section-intro" data-solo-lectura>Hoy los mapas se hacen y se usan con tres herramientas:</p>
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Hoy los mapas se hacen con:</p>
+      </div>
+      <dl class="mc-herramientas">
+        <div><dt>GPS</dt><dd><span data-solo-lectura>El sistema de posicionamiento global da tu ubicación exacta con las
+          señales de varios satélites.</span><span data-solo-proyeccion>Tu ubicación exacta, con satélites.</span></dd></div>
+        <div><dt>SIG</dt><dd><span data-solo-lectura>Los sistemas de información geográfica juntan en la computadora mapas
+          por capas (calles, ríos, población) para analizarlos.</span><span data-solo-proyeccion>Mapas por capas, en la
+          computadora.</span></dd></div>
+        <div><dt>Imágenes de satélite</dt><dd><span data-solo-lectura>Fotografían la Tierra desde el espacio: así se ve un
+          incendio o cómo crece una ciudad.</span><span data-solo-proyeccion>La Tierra vista desde el espacio.</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="mc-valle mc-llena" aria-labelledby="valleMc" data-diapositiva="una" data-pieza-mc="valle" data-foto="./img/espacio-geografico.webp">
+    <header class="section-header">
+      <h2 class="section-header__title" id="valleMc">
+        <span class="lesson-section__kicker" data-solo-lectura>Las partes de un mapa</span> El mismo valle, visto desde arriba
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Un mapa representa un lugar en un plano. Para poder leerse lleva cinco partes:
+      simbología, coordenadas, orientación, escala y proyección. Este valle es inventado.</p>
+    <p class="mc-valle__linea" aria-live="polite"></p>
+    <div class="mc-caja">
+      <svg viewBox="0 0 1240 440" role="img" aria-label="A la izquierda, el paisaje del valle. A la derecha, el mismo valle visto desde arriba, hecho mapa: el volcán con sus curvas de nivel, el bosque, el río, las parcelas, la fábrica, la carretera, las casas, el templo y el palacio, con su simbología, sus coordenadas, la flecha del norte, la escala gráfica y la proyección."></svg>
+    </div>
+    <div class="mc-componentes" data-solo-lectura role="group" aria-label="Las partes del mapa">
+      <button class="mc-componentes__boton" type="button" data-parte="simbologia" aria-pressed="false">Simbología</button>
+      <button class="mc-componentes__boton" type="button" data-parte="coordenadas" aria-pressed="false">Coordenadas</button>
+      <button class="mc-componentes__boton" type="button" data-parte="orientacion" aria-pressed="false">Orientación</button>
+      <button class="mc-componentes__boton" type="button" data-parte="escala" aria-pressed="false">Escala</button>
+      <button class="mc-componentes__boton" type="button" data-parte="proyeccion" aria-pressed="false">Proyección</button>
+      <button class="mc-componentes__boton" type="button" data-parte="croquis" aria-pressed="false">Croquis</button>
+    </div>
+    <div class="mc-panel" data-solo-lectura data-panel-valle aria-live="polite"></div>
+    <template data-de="simbologia"><p><strong>Simbología.</strong> Explica qué quiere decir cada dibujo y cada color. Las curvas
+      alrededor del volcán son <em>curvas de nivel</em>: cada una une los puntos que están a la misma altitud.</p></template>
+    <template data-de="coordenadas"><p><strong>Coordenadas.</strong> La cuadrícula dice la latitud y la longitud. El templo está en
+      19°&nbsp;03′&nbsp;N, 98°&nbsp;39′&nbsp;O: en latitud, a la mitad entre 19°&nbsp;02′ y 19°&nbsp;04′. Un grado se parte en 60 minutos
+      (′).</p></template>
+    <template data-de="orientacion"><p><strong>Orientación.</strong> La flecha marca el norte. Con ella sabes que el volcán queda al
+      noroeste del templo.</p></template>
+    <template data-de="escala"><p><strong>Escala.</strong> Cada tramo de la barra es 1&nbsp;km de verdad. Impreso a 22&nbsp;cm de ancho, este
+      mapa está a 1:50&nbsp;000.</p></template>
+    <template data-de="proyeccion"><p><strong>Proyección.</strong> La manera en que se pasó la Tierra, que es redonda, a un papel plano.
+      Para México se usa la cónica.</p></template>
+    <template data-de="croquis"><p><strong>Croquis.</strong> El dibujo sencillo de un lugar chico, con lo más importante. No lleva escala
+      ni coordenadas: sirve para explicar cómo llegar.</p></template>
+  </section>
+
+  <section aria-labelledby="ejemplosMc">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemplosMc">
+        <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
+      </h2>
+    </header>
+    <p class="section-intro">Sin calculadora: con las letras de cada hemisferio y con un paréntesis por factor.</p>
+    <div class="ejemplos">
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un barco está en 3°&nbsp;N, 6°&nbsp;O, frente a la costa de África. Navega
+          8° al sur y 12° al este. ¿En qué coordenadas queda?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>5°&nbsp;S, 6°&nbsp;E</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">La latitud</span><p>Al ir al sur desde el hemisferio norte, la latitud
+            baja: de 3°&nbsp;N, en 3° llega al ecuador y le faltan 8&nbsp;−&nbsp;3&nbsp;=&nbsp;5°. Cruzó el ecuador:
+            <strong>5°&nbsp;S</strong>.</p></li>
+          <li><span class="worked-steps__label">La longitud</span><p>Al ir al este desde el hemisferio occidental, la
+            longitud baja: de 6°&nbsp;O, en 6° llega a Greenwich y le faltan 12&nbsp;−&nbsp;6&nbsp;=&nbsp;6°. Cruzó
+            Greenwich: <strong>6°&nbsp;E</strong>.</p></li>
+          <li><span class="worked-steps__label">Con signo</span><p>Si N y E van con más, y S y O con menos:
+            <span class="expresion">3 − 8 = −5</span>, o sea 5°&nbsp;S, y <span class="expresion">−6 + 12 = 6</span>, o sea
+            6°&nbsp;E.</p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>El barco queda en 5°&nbsp;S, 6°&nbsp;E.</strong>
+            Cruzó el ecuador y Greenwich: le cambiaron las dos letras.</p></li>
+        </ol>
+      </div>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase">En un mapa a escala 1:250&nbsp;000, la carretera entre dos pueblos mide
+          8&nbsp;cm. ¿Cuántos kilómetros mide en realidad?</h3>
+        <div class="tele-respuesta" data-solo-proyeccion data-revela>
+          <p>20&nbsp;km</p>
+        </div>
+        <ol class="worked-steps" data-solo-lectura>
+          <li><span class="worked-steps__label">Multiplica</span><p>Cada centímetro del mapa son 250&nbsp;000&nbsp;cm
+            reales: <span class="expresion">8 × 250&nbsp;000 = 2&nbsp;000&nbsp;000&nbsp;cm</span>.</p></li>
+          <li><span class="worked-steps__label">De cm a km</span><p>
+            <span class="mc-cuenta">2&nbsp;000&nbsp;000&nbsp;<span class="mc-u mc-u--tachada">cm</span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;<span class="mc-u mc-u--tachada">m</span></span><span class="fr__d">100&nbsp;<span class="mc-u mc-u--tachada">cm</span></span></span><span class="mc-par">)</span></span><span class="mc-pot"><span class="mc-par">(</span><span class="fr"><span class="fr__n">1&nbsp;km</span><span class="fr__d">1000&nbsp;<span class="mc-u mc-u--tachada">m</span></span></span><span class="mc-par">)</span></span><span class="mc-junto">=&nbsp;20&nbsp;km</span></span></p></li>
+          <li><span class="worked-steps__label">Contesta</span><p><strong>La carretera mide 20&nbsp;km.</strong></p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["mc-mover", "mc-ciudad", "mc-escala", "mc-hemisferios", "mc-ideas"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-<wbr>mapas-<wbr>coordenadas.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m3 0h1m1 0h1m1 0h2m1 0h5m2 0h3m1 0h7M4 5.5h1m5 0h1m2 0h2m2 0h2m2 0h1m1 0h1m1 0h2m5 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m2 0h6m2 0h1m1 0h1m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h1m3 0h2m1 0h4m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h5m1 0h1m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h4m1 0h1m1 0h3m8 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h6m6 0h2m1 0h1m2 0h1m1 0h1M4 12.5h1m3 0h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h2m1 0h2m2 0h1m1 0h5m2 0h1M5 13.5h3m4 0h1m1 0h4m3 0h3m1 0h1m1 0h1m1 0h4m3 0h4M6 14.5h2m1 0h5m3 0h1m1 0h1m2 0h2m3 0h1m1 0h3m3 0h1M8 15.5h1m3 0h2m3 0h1m1 0h7m1 0h2m1 0h2m2 0h3m1 0h2M4 16.5h1m5 0h2m1 0h1m4 0h1m1 0h2m2 0h3m1 0h1m2 0h5m1 0h4M5 17.5h2m6 0h1m1 0h2m2 0h2m4 0h3m2 0h3m3 0h2M4 18.5h2m1 0h1m2 0h1m1 0h4m2 0h2m1 0h1m2 0h1m2 0h1m1 0h4m1 0h6M6 19.5h2m1 0h1m2 0h1m4 0h2m2 0h2m2 0h2m1 0h1m1 0h1m4 0h2m1 0h3M4 20.5h1m3 0h3m3 0h2m3 0h1m2 0h2m1 0h4m4 0h3m1 0h4M7 21.5h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h2m3 0h1m3 0h3m1 0h1M4 22.5h3m3 0h2m1 0h1m1 0h4m1 0h3m1 0h2m1 0h2m2 0h1m1 0h3m1 0h2M4 23.5h1m1 0h1m1 0h1m2 0h1m6 0h1m2 0h2m2 0h3m2 0h1m1 0h1m5 0h2M4 24.5h1m2 0h2m1 0h4m1 0h5m1 0h1m1 0h4m1 0h1m3 0h4m2 0h1M4 25.5h1m1 0h1m2 0h1m1 0h1m1 0h3m2 0h2m1 0h1m5 0h3m1 0h2m2 0h2M4 26.5h1m2 0h1m2 0h1m4 0h1m3 0h2m1 0h1m1 0h4m1 0h1m1 0h3m1 0h4M4 27.5h1m2 0h2m2 0h5m3 0h1m5 0h2m4 0h1m3 0h2m1 0h2M4 28.5h2m1 0h1m2 0h2m3 0h1m4 0h1m3 0h3m1 0h1m3 0h4m1 0h4M4 29.5h1m1 0h1m5 0h2m1 0h1m6 0h2m3 0h1m1 0h5m2 0h1M7 30.5h2m1 0h1m1 0h1m1 0h1m1 0h4m1 0h3m1 0h1m1 0h1m2 0h2m2 0h2m2 0h1M8 31.5h2m1 0h3m3 0h1m1 0h3m1 0h3m2 0h1m2 0h3m1 0h1m2 0h2M4 32.5h7m1 0h1m1 0h1m1 0h2m2 0h2m2 0h5m3 0h7M12 33.5h1m5 0h3m5 0h2m1 0h2m1 0h1m3 0h1M4 34.5h7m1 0h2m3 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1M4 35.5h1m5 0h1m2 0h3m1 0h1m1 0h1m1 0h3m1 0h4m3 0h1m3 0h4M4 36.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m3 0h5m1 0h1m3 0h7m1 0h1M4 37.5h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h1m2 0h2m2 0h1m2 0h2m1 0h3m4 0h1M4 38.5h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m4 0h3m3 0h3m2 0h1M4 39.5h1m5 0h1m3 0h1m1 0h3m2 0h1m1 0h6m2 0h1m1 0h1m2 0h1m1 0h2M4 40.5h7m1 0h1m1 0h3m2 0h3m1 0h4m4 0h1m2 0h2m2 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section id="practica" aria-labelledby="practicaMc">
+    <header class="section-header">
+      <h2 class="section-header__title" id="practicaMc">
+        <span class="lesson-section__kicker">Practica</span> Una tanda de 10
+      </h2>
+      <span class="section-header__count">Nuevos cada vez</span>
+    </header>
+    <div data-sin-fin data-tanda="10" data-clave="geografia:mapas-coordenadas" data-modos='[
+      {"id":"mover","nombre":"Mover un punto","generadores":["mc-mover"]},
+      {"id":"ciudades","nombre":"Ciudades","generadores":["mc-ciudad"]},
+      {"id":"hemisferios","nombre":"Hemisferios y líneas","generadores":["mc-hemisferios"]},
+      {"id":"escala","nombre":"La escala","generadores":["mc-escala"]},
+      {"id":"ideas","nombre":"El espacio y los mapas","generadores":["mc-ideas"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["mc-ideas","mc-mover","mc-ciudad","mc-hemisferios","mc-escala"]}]'>
+      <noscript><p class="editorial-note">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../../output/pdf/tarea-mapas-coordenadas.pdf?v=20261222" download>Tarea en PDF ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="site-footer__brand"><em>Tercial</em>&nbsp;·&nbsp;Geografía</p>
+  <nav class="site-footer__links" aria-label="Navegación del material">
+    <a href="/tercial/prepa.html#geografia">← Prepa</a>
+  </nav>
+</footer>
+</body>
+</html>

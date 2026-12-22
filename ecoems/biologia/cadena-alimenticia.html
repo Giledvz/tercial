@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La cadena alimenticia · Biología ECOEMS · Tercial</title>
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Un valle de México animado paso a paso: del Sol al zacate, al chapulín, a la lagartija y a la aguililla, con los descomponedores, la regla del 10 % y un reto de 4 preguntas.">
+<meta name="description" content="Un valle de México animado paso a paso: la cadena del Sol a la aguililla, la energía que se va y los nutrientes que regresan, qué pasa si falta uno, y del individuo a la biosfera. Con práctica nueva cada vez.">
 <meta name="tercial:resource-id" content="ecoems-biologia-cadena-alimenticia">
 <meta name="tercial:resource-title" content="La cadena alimenticia">
 <meta name="tercial:subject" content="biologia">
@@ -17,8 +17,15 @@
 <link rel="stylesheet" href="/tercial/assets/css/tokens.css">
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
 <script src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/site-nav.js"></script>
+<script defer src="/tercial/assets/js/progress.js?v=1"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
+<script defer src="/tercial/assets/js/ejercicios-cadena-alimenticia.js?v=20261222"></script>
+<script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
 <style>
   body { background: var(--color-bg-page); }
   .pagina { max-width: 70rem; margin: 0 auto; padding: var(--space-9) var(--space-6) var(--space-12); }
@@ -129,8 +136,13 @@
   .halo.restos-halo { stroke-width: 12; stroke-dasharray: .1 13; opacity: .9; }
   .lupa-linea { fill: none; stroke: var(--e-tinta-700); stroke-width: 2.2; stroke-linecap: round; }
   .pluma { fill: var(--e-terracota); }
+  .calor { fill: none; stroke: var(--e-terracota); stroke-width: 4.5; stroke-linecap: round; }
+  .calor-halo { fill: none; stroke: var(--e-crema); stroke-width: 11; stroke-linecap: round; opacity: .85; }
+  .escenario .rotulo-calor { font: italic 400 calc(26px * var(--letra, 1)) var(--font-family-display); fill: var(--e-terracota); paint-order: stroke; stroke: var(--e-crema); stroke-width: 8px; stroke-linejoin: round; }
+  .viaja { stroke: var(--e-crema); stroke-width: 5; }
+  .viaja.energia { fill: var(--e-terracota); } .viaja.nutriente { fill: var(--e-tinta-700); }
   .escenario .rotulo { font: 500 30px var(--font-family-body); fill: var(--e-tinta); paint-order: stroke; stroke: var(--e-crema); stroke-width: 9px; stroke-linejoin: round; }
-  .escenario .rotulo-chico { font: italic 400 26px var(--font-family-display); fill: var(--e-tinta-700); paint-order: stroke; stroke: var(--e-crema); stroke-width: 8px; stroke-linejoin: round; }
+  .escenario .rotulo-chico { font: italic 400 calc(26px * var(--letra, 1)) var(--font-family-display); fill: var(--e-tinta-700); paint-order: stroke; stroke: var(--e-crema); stroke-width: 8px; stroke-linejoin: round; }
   .escala { position: absolute; right: 10px; bottom: 14px; margin: 0; font: italic 400 22px var(--font-family-display); color: var(--e-tinta-700); opacity: 0; text-shadow: 0 0 6px var(--e-crema), 0 0 3px var(--e-crema); }
   /* Las tarjetas grandes son para la tele; en la página, el texto va debajo. */
   .tarjeta { display: none; position: absolute; max-width: 640px; padding: 26px 32px 28px; background: rgba(251, 248, 241, .96); border: 1px solid var(--e-borde); box-shadow: 3px 4px 0 rgba(58, 40, 22, .10); opacity: 0; color: var(--e-tinta); }
@@ -163,29 +175,59 @@
   .boton-tele[disabled] { opacity: .45; cursor: default; }
   @media (hover: hover) { .boton-tele:not([disabled]):hover { border-color: var(--e-terracota); color: var(--e-terracota); } }
 
-  /* ---------- La energía que pasa: cuadros con área proporcional ---------- */
-  .energia { --base: 17rem; display: flex; align-items: flex-end; gap: var(--space-4); margin: var(--space-6) 0 0; padding-bottom: 3.6rem; }
-  .eslabon { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
-  .cuadro { display: block; box-sizing: border-box; width: calc(var(--base) * var(--f)); aspect-ratio: 1; background: var(--ink-100); border: 1px solid var(--ink-700); }
-  .e-rotulo { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding-top: var(--space-2); text-align: center; white-space: nowrap; }
-  .e-nombre { display: block; font-size: var(--font-size-15); line-height: 1.3; color: var(--color-text-primary); }
-  .e-kj { display: block; font-family: var(--font-family-mono); font-size: var(--font-size-14); line-height: 1.3; color: var(--color-text-meta); }
-  .divide { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-bottom: 6px; color: var(--accent-terracota); font-family: var(--font-family-mono); font-size: var(--font-size-14); white-space: nowrap; }
-  .flecha-e { position: relative; display: block; width: 2.5rem; height: 2px; background: currentColor; }
-  .flecha-e::after {
-    content: ''; position: absolute; right: 1px; top: 50%; width: 8px; height: 8px;
-    border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg);
-  }
+  /* ---------- La energía que pasa: barras a escala. La décima parte de cada una es la barra de abajo. ---------- */
+  .barras { --alto: 6.4rem; display: grid; gap: 0; margin: var(--space-6) 0 0; max-width: 62rem; }
+  .barra { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: var(--space-6); align-items: center; height: var(--alto); }
+  .barra:first-child { margin-bottom: 1.4rem; }                       /* el renglón de «9 de cada 10» */
+  .barra .ser { display: block; height: calc(var(--alto) * .8); width: 100%; stroke: none; }
+  .pista { position: relative; display: flex; align-items: center; height: calc(var(--alto) * .56); }
+  .lleno { position: relative; font-style: normal; flex: none; display: block; width: var(--p); min-width: 2px; height: 100%; background: linear-gradient(to right, var(--accent-terracota) 10%, var(--barra) 10%); }
+  .barras { --barra: #a89880; }
+  :root[data-theme="dark"] .barras { --barra: #6b5d4b; }
+  .lleno.decimas { background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--color-bg-page) calc(10% - 1px) 10%) bottom / 100% 26% no-repeat, linear-gradient(to right, var(--accent-terracota) 10%, var(--barra) 10%); }   /* las diez partes, con marcas en la orilla de abajo */
+  .dato { padding-left: var(--space-4); white-space: nowrap; color: var(--color-text-primary); }
+  .dato b { font-weight: 600; margin-right: .35em; }
+  .dato .kj { color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+  .lleno.decimas .dato { position: absolute; left: 10%; top: 50%; transform: translateY(-50%); color: #1f1a16; }
+  .lleno.decimas .dato .kj { color: #1f1a16; }
+  :root[data-theme="dark"] .lleno.decimas .dato, :root[data-theme="dark"] .lleno.decimas .dato .kj { color: #f6efe2; }
+  .entre { position: absolute; left: calc(-1 * var(--space-6) - .4rem); bottom: 100%; margin-bottom: calc(var(--alto) * .22 - .8em); transform: translateX(-100%); font-family: var(--font-family-mono); font-size: var(--font-size-14); line-height: 1.6; color: var(--accent-terracota); white-space: nowrap; }
+  .gasto { position: absolute; left: 10%; right: 0; top: calc(100% + 6px); border: 1px solid var(--color-border-strong); border-top: 0; height: 9px; }
+  .gasto span { position: absolute; right: 0; top: calc(100% + 6px); font-size: var(--font-size-14); line-height: 1.35; color: var(--color-text-secondary); text-align: right; }
 
-  /* ---------- Reto ---------- */
-  h2 + .reactivo { margin-top: var(--space-6); }
-  .reactivo + .reactivo { margin-top: var(--space-8); }
-  .reactivo-pregunta {
-    font-family: var(--font-family-display); font-size: var(--font-size-20);
-    line-height: var(--line-height-heading); margin: 0 0 var(--space-4);
-  }
-  .reactivo-pregunta .num { font-family: var(--font-family-mono); font-size: var(--font-size-14); color: var(--color-text-meta); margin-right: var(--space-2); }
-  .reto-total { margin: var(--space-8) 0 0; font-family: var(--font-family-display); font-size: var(--font-size-20); }
+  /* ---------- Las otras dos escenas del valle ---------- */
+  .marco, .marco-sombra { fill: none; }
+  .marco-sombra { stroke: rgba(74, 63, 51, .5); stroke-width: 9; }
+  .marco { stroke: #fffdf7; stroke-width: 6; }
+  .marco.actual { stroke: var(--e-terracota); }
+  .escenario svg.globo { width: 1920px; height: 1080px; }
+  .globo .mar { fill: #e6e8e0; } .globo .tierra { fill: #d3c39d; stroke: #7a6448; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .globo .orilla { stroke: #7a6448; stroke-width: 3; vector-effect: non-scaling-stroke; }
+  .viento { stroke: var(--e-tinta-500); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .lugar line { stroke: var(--e-tinta-500); stroke-width: 2.5; }
+  .lugar.propio line { stroke: var(--e-terracota); } .escenario .lugar.propio .rotulo { fill: var(--e-terracota); }
+  .escenario .recorte.chico { filter: none; }
+  .escenario .rotulo { font-size: calc(30px * var(--letra, 1)); }
+  .letreros { position: absolute; inset: 0; pointer-events: none; }
+  .letrero { position: absolute; left: 0; top: 0; padding: 12px 22px 14px; background: rgba(251, 248, 241, .96); border: 1px solid var(--e-borde); color: var(--e-tinta); white-space: nowrap; }
+  .letrero b { display: block; color: var(--e-tinta); font: 500 calc(34px * var(--letra, 1))/1.1 var(--font-family-display); }
+  .letrero.actual b, .letrero.grande b { color: var(--e-terracota); }
+  .letrero span { display: none; }
+  .letrero.grande { left: 90px; top: 440px; }
+  .letrero.carta { display: none; }
+  .quitar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); color: var(--color-text-secondary); }
+  .ficha { font: inherit; font-size: var(--font-size-15); color: var(--color-text-primary); background: none; border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-pill, 999px); padding: 5px 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .ficha[aria-pressed="true"] { border-color: var(--accent-terracota); color: var(--accent-terracota); }
+  @media (hover: hover) { .ficha:not([aria-pressed="true"]):hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); } }
+  .ficha:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+  .cuentas { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+  .cuentas li { display: flex; align-items: baseline; gap: .45em; color: var(--color-text-secondary); }
+  .cuentas b { font-weight: 600; color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+  .cuentas i { font-style: normal; color: var(--accent-terracota); width: .7em; }
+  .letreros .cuentas { display: none; }
+  .efectos { margin: var(--space-4) 0 0; padding: 0; list-style: none; color: var(--color-text-secondary); }
+  .efectos li { margin: 2px 0; }
+  .sin-lista .panel { min-height: 15rem; }
 
   .pie { margin-top: var(--space-11); font-size: var(--font-size-13); color: var(--color-text-meta); }
 
@@ -206,16 +248,107 @@
     .opciones { grid-template-columns: 1fr; }
     .seccion { margin-top: var(--space-10); }
     .paso-nombre { font-size: var(--font-size-24); }
-    .mandos .boton { min-width: 0; flex: 1 1 40%; }
-    /* En el celular, los cuadros van uno debajo del otro. */
-    .energia { --base: 8.5rem; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 0; }
-    .eslabon { width: var(--base); min-height: 2.9rem; justify-content: center; }
-    .e-rotulo { top: 50%; left: calc(100% + var(--space-4)); transform: translateY(-50%); padding-top: 0; text-align: left; }
-    .divide { position: relative; width: var(--base); flex-direction: row; justify-content: center; padding: var(--space-1) 0; }
-    .divide span { position: absolute; right: calc(50% + var(--space-3)); top: 50%; transform: translateY(-50%); }   /* la flecha, bajo el centro de los cuadros */
-    .flecha-e { width: 2px; height: 1.5rem; }
-    .flecha-e::after { right: auto; top: auto; left: 50%; bottom: 1px; transform: translateX(-50%) rotate(135deg); }
+    .mandos .boton { min-width: 0; flex: 1 1 0; }
+    .barras { --alto: 5.2rem; }
+    .barra { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: var(--space-5); }
+    .barra .ser { height: calc(var(--alto) * .62); }
+    .entre { left: calc(-1 * var(--space-5) + .2rem); font-size: var(--font-size-12); }
+    .dato { padding-left: var(--space-3); font-size: var(--font-size-15); }
+    .ficha { padding: 6px 12px; }
   }
+
+  /* ================= En la tele (leccion.js) =================
+     Cada pantalla mide 100 × 56.25 u; lo que al leer va en px o rem, aquí va en u. */
+  html[data-proyeccion] .es-proyectada > h2 { font-size: calc(var(--u) * 4.2); margin: 0; }
+  html[data-proyeccion] .es-proyectada .explica { font-size: calc(var(--u) * 2); max-width: calc(var(--u) * 80); margin: 0; }
+
+  /* Portada */
+  html[data-proyeccion] .portada.es-proyectada { row-gap: 0; }
+  html[data-proyeccion] .portada.es-proyectada .kicker { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .portada.es-proyectada h1 { font-size: calc(var(--u) * 7.2); margin: calc(var(--u) * 1.6) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .portada.es-proyectada .entrada { font-size: calc(var(--u) * 2.6); max-width: 46ch; }
+  html[data-proyeccion] .portada.es-proyectada .boton-proyectar { display: none; }
+
+  /* Antes de empezar */
+  html[data-proyeccion] .gancho.es-proyectada { row-gap: 0; border-radius: 0; }
+  html[data-proyeccion] .gancho.es-proyectada .etiqueta { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .gancho.es-proyectada .pregunta { max-width: calc(var(--u) * 76); font-size: calc(var(--u) * 3.4); line-height: var(--line-height-heading); margin: calc(var(--u) * 1) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .es-proyectada .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); max-width: none; }
+  html[data-proyeccion] .es-proyectada .opcion {
+    gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.4) calc(var(--u) * 2);
+    font-size: calc(var(--u) * 2.2); border-radius: calc(var(--u) * .8);
+  }
+  html[data-proyeccion] .es-proyectada .opcion .letra { font-size: calc(var(--u) * 1.5); }
+  html[data-proyeccion] .es-proyectada .opcion .marca { font-size: calc(var(--u) * 1.8); }
+  html[data-proyeccion] .es-proyectada .retro { max-width: none; margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 2); }
+
+  /* La cadena, paso a paso: sólo la escena, lo más grande que quepa arriba de los controles,
+     con sus tarjetas grandes. El texto de cada parada va en las tarjetas. */
+  html[data-proyeccion] .cadena-pasos.es-proyectada {
+    grid-template-rows: minmax(0, 1fr); align-content: stretch;
+    padding: calc(var(--u) * 2) calc(var(--u) * 3) calc(var(--u) * 6.5);
+  }
+  html[data-proyeccion] .cadena-pasos.es-proyectada > h2,
+  html[data-proyeccion] .cadena-pasos.es-proyectada .leyenda,
+  html[data-proyeccion] .cadena-pasos.es-proyectada .panel,
+  html[data-proyeccion] .cadena-pasos.es-proyectada .control,
+  html[data-proyeccion] .cadena-pasos.es-proyectada .mandos-tele { display: none; }
+  html[data-proyeccion] .cadena-pasos.es-proyectada .visor {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); place-items: center;
+    gap: 0; margin: 0; container-type: size; min-height: 0;
+  }
+  html[data-proyeccion] .cadena-pasos.es-proyectada .cine { grid-column: auto; width: min(100cqw, 100cqh * 16 / 9); }
+  html[data-proyeccion] .cine .tarjeta { display: block; }
+  /* Las capas de la escena (flechas, rótulos) miden lo que el cuadro de 1920 × 1080: el tope de alto
+     que la tele pone a las figuras las encogería y las correría al centro. */
+  html[data-proyeccion] .es-proyectada .escenario svg[viewBox] { max-height: none; }
+  /* La letra general de la tele (p, li y celdas a 2u) no aplica dentro de la escena: ahí todo
+     se mide en px del cuadro de 1920 × 1080, que luego se escala entero. */
+  html[data-proyeccion] .es-proyectada .tarjeta .nivel { font-size: 22px; line-height: 1.2; }
+  html[data-proyeccion] .es-proyectada .tarjeta .nombre { font-size: 66px; line-height: 1.02; }
+  html[data-proyeccion] .es-proyectada .tarjeta.titulo .nombre { font-size: 84px; }
+  html[data-proyeccion] .es-proyectada .tarjeta.cierre .nombre { font-size: 46px; line-height: 1.1; }
+  html[data-proyeccion] .es-proyectada .tarjeta .cientifico { font-size: 26px; line-height: 1.3; }
+  html[data-proyeccion] .es-proyectada .tarjeta .texto { font-size: 31px; line-height: 1.35; }
+  html:not([data-proyeccion]) .escala { display: none; }
+  html[data-proyeccion] .es-proyectada .escala { font-size: 22px; line-height: normal; }
+
+  /* ¿Por qué hay menos aguilillas? Al avanzar, la décima parte de una barra baja y se vuelve la de abajo. */
+  html[data-proyeccion] .es-proyectada .barras { --alto: calc(var(--u) * 8.2); max-width: none; margin: calc(var(--u) * .6) 0 0; }
+  html[data-proyeccion] .es-proyectada .barra .ser { max-height: none; }
+  html[data-proyeccion] .es-proyectada .barra { grid-template-columns: calc(var(--u) * 11.6) minmax(0, 1fr); column-gap: calc(var(--u) * 7.4); }
+  html[data-proyeccion] .es-proyectada .barra:first-child { margin-bottom: calc(var(--u) * 2.2); }
+  html[data-proyeccion] .es-proyectada .barra:nth-child(2) { --baja: calc(var(--alto) + var(--u) * 2.2); }
+  html[data-proyeccion] .es-proyectada .dato { padding-left: calc(var(--u) * 1.6); font-size: calc(var(--u) * 2.2); }
+  html[data-proyeccion] .es-proyectada .entre { left: calc(var(--u) * -1.6); margin-bottom: calc(var(--u) * .4); font-size: calc(var(--u) * 1.8); }
+  html[data-proyeccion] .es-proyectada .gasto { top: calc(100% + var(--u) * .5); height: calc(var(--u) * .8); border-width: 0 calc(var(--u) * .14) calc(var(--u) * .14); }
+  html[data-proyeccion] .es-proyectada .gasto span { top: calc(100% + var(--u) * .6); font-size: calc(var(--u) * 1.9); }
+  html[data-proyeccion] .es-proyectada .barra .lleno { transition: transform .9s cubic-bezier(.45, 0, .3, 1); }
+  html[data-proyeccion] .es-proyectada .barra .lleno::after { content: ""; position: absolute; inset: 0; background: var(--accent-terracota); opacity: 0; transition: opacity .5s ease .75s; }
+  html[data-proyeccion] .es-proyectada .barra[data-revela]:not(.es-revelado) .lleno { transform: translateY(calc(var(--baja, var(--alto)) * -1)); transition: none; }
+  html[data-proyeccion] .es-proyectada .barra[data-revela]:not(.es-revelado) .lleno::after { opacity: 1; transition: none; }
+  html[data-proyeccion] .es-proyectada .barra[data-revela] .ser, html[data-proyeccion] .es-proyectada .barra[data-revela] .dato, html[data-proyeccion] .es-proyectada .barra[data-revela] .entre { transition: opacity .5s ease .7s; }
+  html[data-proyeccion] .es-proyectada .barra[data-revela]:not(.es-revelado) :is(.ser, .dato, .entre) { opacity: 0; transition: none; }
+  html[data-proyeccion] .es-proyectada .remate { font-size: calc(var(--u) * 2.2); margin: calc(var(--u) * .4) 0 0; max-width: none; }
+  @media (prefers-reduced-motion: reduce) { html[data-proyeccion] .es-proyectada .barra :is(.lleno, .lleno::after, .ser, .dato, .entre) { transition: none !important; } }
+
+  /* El valle se abre y ¿Y si falta uno? */
+  html[data-proyeccion] .es-proyectada .letrero.actual b, html[data-proyeccion] .es-proyectada .letrero.grande b { font-size: 60px; line-height: 1.05; }
+  html[data-proyeccion] .es-proyectada .letrero.actual span, html[data-proyeccion] .es-proyectada .letrero.grande span { display: block; font: 400 34px/1.3 var(--font-family-body); color: var(--e-tinta-700); margin-top: 4px; }
+  html[data-proyeccion] .es-proyectada .letrero.grande b { font-size: 88px; }
+  html[data-proyeccion] .es-proyectada .letrero.grande { padding: 0; background: none; border: 0; }
+  html[data-proyeccion] .es-proyectada .letrero.grande span { font-size: 38px; margin-top: 12px; }
+  html[data-proyeccion] .es-proyectada .letrero.carta { display: block; left: 60px; top: 44px; padding: 20px 34px 24px; width: 760px; box-sizing: border-box; white-space: normal; }
+  html[data-proyeccion] .es-proyectada .letrero.carta b { font-size: 62px; line-height: 1.08; }
+  html[data-proyeccion] .es-proyectada .letrero.carta span { display: block; font: 400 36px/1.3 var(--font-family-body); color: var(--e-tinta-700); margin-top: 8px; }
+  html[data-proyeccion] .es-proyectada .letrero.carta.pregunta span { color: var(--e-terracota); }
+  html[data-proyeccion] .es-proyectada .letreros .cuentas { position: absolute; right: 50px; top: 44px; display: block; margin: 0; padding: 18px 26px 18px 34px; background: rgba(251, 248, 241, .96); border: 1px solid var(--e-borde); }
+  html[data-proyeccion] .es-proyectada .letreros .cuentas li { display: grid; grid-template-columns: 7.2em 1.5em 1em; gap: 0; font-size: 36px; line-height: 1.32; color: var(--e-tinta-700); margin: 0; }
+  html[data-proyeccion] .es-proyectada .letreros .cuentas b { text-align: right; color: var(--e-tinta); }
+  html[data-proyeccion] .es-proyectada .letreros .cuentas i { text-align: right; width: auto; color: var(--e-terracota); font-weight: 600; }
+  html[data-proyeccion] .cadena-pasos.sin-lista.es-proyectada .visor { position: relative; }
+  html[data-proyeccion] .es-proyectada .quitar { position: absolute; left: calc(50cqw - min(50cqw, 100cqh * 8 / 9)); top: calc(50cqh + min(50cqh, 28.125cqw) + var(--u) * 1.2); align-self: start; justify-self: start; flex-wrap: nowrap; gap: calc(var(--u) * .7); font-size: calc(var(--u) * 1.35); }
+  html[data-proyeccion] .es-proyectada .quitar .ficha { font-size: calc(var(--u) * 1.35); padding: calc(var(--u) * .5) calc(var(--u) * 1.1); }
 </style>
 </head>
 <body>
@@ -224,13 +357,15 @@
 
 <main class="pagina">
 
-  <header>
-    <p class="kicker"><a href="/tercial/prepa.html#biologia">← Prepa</a> · Biología</p>
+  <header class="portada" data-diapositiva="portada">
+    <p class="kicker"><span data-solo-lectura><a href="/tercial/prepa.html#biologia">← Prepa</a> · </span>Biología</p>
     <h1>La cadena alimenticia: quién se come a quién</h1>
     <p class="entrada">Del zacate a la aguililla, en un valle de México.</p>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section class="gancho" aria-labelledby="t-gancho">
+  <section class="gancho" aria-labelledby="t-gancho" data-diapositiva="una">
     <p class="etiqueta" id="t-gancho">Antes de empezar</p>
     <p class="pregunta">Una aguililla planea sobre el valle. En el fondo, ¿de dónde viene la energía con la que vuela?</p>
     <div class="opciones">
@@ -242,7 +377,7 @@
     <p class="retro" aria-live="polite" hidden></p>
   </section>
 
-  <section class="seccion" aria-labelledby="t-pasos">
+  <section class="seccion cadena-pasos" aria-labelledby="t-pasos" data-diapositiva="una">
     <h2 id="t-pasos">La cadena, paso a paso</h2>
     <div class="visor">
       <div class="cine" id="cine">
@@ -266,6 +401,7 @@
         <span>Flechas:</span>
         <span><svg viewBox="0 0 36 12" aria-hidden="true"><path class="l-energia" d="M2 6H32M26 1.5L32 6 26 10.5"/></svg>energía, al comer</span>
         <span><svg viewBox="0 0 36 12" aria-hidden="true"><path class="l-restos l-restos-linea" d="M2 6H29"/><path class="l-restos" d="M26 1.5L32 6 26 10.5"/></svg>restos y nutrientes</span>
+        <span>Los tamaños no están a escala.</span>
       </p>
       <div class="panel" aria-live="polite">
         <p class="etiqueta" id="paso-nivel"></p>
@@ -278,7 +414,6 @@
           <button type="button" class="boton" id="anterior">Anterior</button>
           <button type="button" class="boton" id="siguiente">Siguiente</button>
           <button type="button" class="boton" id="todo">Ver todo</button>
-          <button type="button" class="boton" id="proyectar" aria-pressed="false">Proyectar</button>
         </div>
         <ol class="pasos" aria-label="Pasos">
           <li><button type="button" class="paso" data-k="0">Valle</button></li>
@@ -289,74 +424,98 @@
           <li><button type="button" class="paso" data-k="5">Aguililla</button></li>
           <li><button type="button" class="paso" data-k="6">Descomponedores</button></li>
           <li><button type="button" class="paso" data-k="7">Completa</button></li>
+          <li><button type="button" class="paso" data-k="8">Energía</button></li>
+          <li><button type="button" class="paso" data-k="9">Nutrientes</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <section class="seccion" aria-labelledby="t-energia">
+  <section class="seccion" aria-labelledby="t-energia" data-diapositiva="una">
     <h2 id="t-energia">¿Por qué hay menos aguilillas que chapulines?</h2>
-    <p class="explica">Casi toda la energía que come un ser vivo se le va en vivir: moverse, respirar, mantenerse caliente. Esa parte se pierde como calor, y al siguiente eslabón sólo le llega cerca del 10 %. Si el zacate de un valle guarda 10,000 kJ, así va bajando:</p>
-    <div class="energia" role="img" aria-label="Cuatro cuadros cuya área es proporcional a la energía: zacate, 10,000 kJ; chapulines, 1,000 kJ; lagartijas, 100 kJ; aguilillas, 10 kJ. En cada paso se divide entre 10.">
-      <div class="eslabon" style="--f: 1"><span class="cuadro"></span><span class="e-rotulo"><span class="e-nombre">Zacate</span><span class="e-kj">10,000 kJ</span></span></div>
-      <div class="divide"><span>÷ 10</span><i class="flecha-e"></i></div>
-      <div class="eslabon" style="--f: .31623"><span class="cuadro"></span><span class="e-rotulo"><span class="e-nombre">Chapulines</span><span class="e-kj">1,000 kJ</span></span></div>
-      <div class="divide"><span>÷ 10</span><i class="flecha-e"></i></div>
-      <div class="eslabon" style="--f: .1"><span class="cuadro"></span><span class="e-rotulo"><span class="e-nombre">Lagartijas</span><span class="e-kj">100 kJ</span></span></div>
-      <div class="divide"><span>÷ 10</span><i class="flecha-e"></i></div>
-      <div class="eslabon" style="--f: .031623"><span class="cuadro"></span><span class="e-rotulo"><span class="e-nombre">Aguilillas</span><span class="e-kj">10 kJ</span></span></div>
+    <p class="explica" data-solo-lectura>Porque la energía se va acabando en el camino. Cada quien gasta en vivir casi todo lo que come, y al siguiente le llega cerca del 10&nbsp;%: una de cada diez partes. Las barras están a escala.</p>
+    <div class="barras">
+      <div class="barra" style="--p: 100%"><svg class="ser" viewBox="112 172 806 1205" aria-hidden="true"><image href="img/cadena-zacate.webp" width="1024" height="1536"/></svg><div class="pista"><i class="lleno decimas"><span class="dato"><b>Zacate</b><span class="kj">10,000 kJ</span></span></i><span class="gasto"><span>9 de cada 10 partes se van en vivir y salen como calor</span></span></div></div>
+      <div class="barra" style="--p: 10%" data-revela><svg class="ser" viewBox="35 140 1467 754" aria-hidden="true"><image href="img/cadena-chapulin.webp" width="1536" height="1024"/></svg><div class="pista"><span class="entre">÷ 10</span><i class="lleno"></i><span class="dato"><b>Chapulines</b><span class="kj">1,000 kJ</span></span></div></div>
+      <div class="barra" style="--p: 1%" data-revela><svg class="ser" viewBox="167 191 1209 656" aria-hidden="true"><image href="img/cadena-lagartija.webp" width="1536" height="1024"/></svg><div class="pista"><span class="entre">÷ 10</span><i class="lleno"></i><span class="dato"><b>Lagartijas</b><span class="kj">100 kJ</span></span></div></div>
+      <div class="barra" style="--p: .1%" data-revela><svg class="ser" viewBox="237 155 1052 712" aria-hidden="true"><image href="img/cadena-aguililla.webp" width="1536" height="1024"/></svg><div class="pista"><span class="entre">÷ 10</span><i class="lleno"></i><span class="dato"><b>Aguilillas</b><span class="kj">10 kJ</span></span></div></div>
     </div>
-    <p class="nota"><b>Para el examen:</b> al subir un eslabón, divide entre 10. Por eso hay mucho zacate, muchos chapulines, menos lagartijas y muy pocas aguilillas: arriba la energía alcanza para pocos. El 10 % es un promedio; en la naturaleza va más o menos del 5 al 20 %.</p>
+    <p class="remate" data-revela data-solo-proyeccion><span>Arriba la energía alcanza para pocos.</span></p>
+    <p class="nota" data-solo-lectura><b>Para el examen:</b> al subir un nivel, divide entre 10; al bajar, multiplica por 10. El 10&nbsp;% es un promedio: en la naturaleza va más o menos del 5 al 20&nbsp;%.</p>
   </section>
 
-  <section class="seccion reto" aria-labelledby="t-reto">
-    <h2 id="t-reto">Reto relámpago</h2>
-
-    <div class="reactivo">
-      <p class="reactivo-pregunta"><span class="num">1</span>En la cadena zacate → chapulín → lagartija → aguililla, ¿qué nivel ocupa la lagartija?</p>
-      <div class="opciones">
-        <button type="button" class="opcion" data-nota="El productor es el zacate: fabrica su alimento con la luz del Sol."><span class="letra">A</span>Productor</button>
-        <button type="button" class="opcion" data-nota="Ése es el chapulín, que come plantas."><span class="letra">B</span>Consumidor primario</button>
-        <button type="button" class="opcion" data-ok data-nota="Come chapulines, que son consumidores primarios: por eso es secundario."><span class="letra">C</span>Consumidor secundario</button>
-        <button type="button" class="opcion" data-nota="Ésa es la aguililla, que caza lagartijas."><span class="letra">D</span>Consumidor terciario</button>
+  <section class="seccion cadena-pasos sin-lista" aria-labelledby="t-equilibrio" data-diapositiva="una" data-valle="equilibrio">
+    <h2 id="t-equilibrio">¿Y si falta uno?</h2>
+    <div class="visor">
+      <div class="cine"><div class="escenario" role="img" aria-label="El valle, con todas sus poblaciones."></div></div>
+      <div class="quitar" role="group" aria-label="A quién quitar"><span>Quita a</span>
+        <button type="button" class="ficha" data-quita="lagartija" aria-pressed="false">las lagartijas</button>
+        <button type="button" class="ficha" data-quita="chapulin" aria-pressed="false">los chapulines</button>
+        <button type="button" class="ficha" data-quita="aguililla" aria-pressed="false">las aguilillas</button>
+        <button type="button" class="ficha" data-quita="zacate" aria-pressed="false">el zacate</button>
       </div>
-      <p class="retro" aria-live="polite" hidden></p>
-    </div>
-
-    <div class="reactivo">
-      <p class="reactivo-pregunta"><span class="num">2</span>¿Qué indica la flecha en una cadena alimenticia?</p>
-      <div class="opciones">
-        <button type="button" class="opcion" data-nota="Es al revés: la flecha sigue a la energía, del que es comido al que come."><span class="letra">A</span>Quién caza a quién: va del que come al que es comido</button>
-        <button type="button" class="opcion" data-ok data-nota="La flecha sigue a la energía: del chapulín a la lagartija que se lo come."><span class="letra">B</span>Hacia dónde va la energía: del que es comido al que come</button>
-        <button type="button" class="opcion" data-nota="La flecha no habla del tamaño, sino de la energía."><span class="letra">C</span>Cuál de los dos es más grande</button>
-        <button type="button" class="opcion" data-nota="No es un mapa: la flecha sigue a la energía."><span class="letra">D</span>Hacia dónde se mueven los animales</button>
+      <div class="panel" aria-live="polite">
+        <h3 class="paso-nombre"></h3>
+        <p class="paso-texto"></p>
+        <ul class="cuentas"></ul>
+        <ol class="efectos" hidden></ol>
       </div>
-      <p class="retro" aria-live="polite" hidden></p>
+      <div class="control"><div class="mandos">
+        <button type="button" class="boton" data-va="anterior">Anterior</button>
+        <button type="button" class="boton" data-va="siguiente">Siguiente</button>
+      </div></div>
     </div>
+  </section>
 
-    <div class="reactivo">
-      <p class="reactivo-pregunta"><span class="num">3</span>Si el zacate de un valle guarda 10,000 kJ de energía, ¿cuánta les llega a las aguilillas?</p>
-      <div class="opciones">
-        <button type="button" class="opcion" data-nota="Eso les llega a los chapulines: es apenas el primer paso."><span class="letra">A</span>1,000 kJ</button>
-        <button type="button" class="opcion" data-nota="Eso les llega a las lagartijas: falta un paso."><span class="letra">B</span>100 kJ</button>
-        <button type="button" class="opcion" data-nota="Ésos serían cuatro pasos, y del zacate a la aguililla hay tres."><span class="letra">C</span>1 kJ</button>
-        <button type="button" class="opcion" data-ok data-nota="Son tres pasos, y en cada uno se divide entre 10: 10,000 → 1,000 → 100 → 10."><span class="letra">D</span>10 kJ</button>
+  <section class="seccion cadena-pasos" aria-labelledby="t-niveles" data-diapositiva="una" data-valle="niveles">
+    <h2 id="t-niveles">Del individuo a la biosfera</h2>
+    <div class="visor">
+      <div class="cine"><div class="escenario" role="img" aria-label="Un chapulín en el valle."></div></div>
+      <div class="panel" aria-live="polite">
+        <h3 class="paso-nombre"></h3>
+        <p class="paso-texto"></p>
       </div>
-      <p class="retro" aria-live="polite" hidden></p>
-    </div>
-
-    <div class="reactivo">
-      <p class="reactivo-pregunta"><span class="num">4</span>Si en un valle desaparecieran los hongos y las bacterias, ¿qué pasaría?</p>
-      <div class="opciones">
-        <button type="button" class="opcion" data-ok data-nota="Ellos deshacen los restos y regresan los nutrientes al suelo; sin ellos, el zacate se quedaría sin nutrientes."><span class="letra">A</span>Los restos se amontonarían y el suelo se quedaría sin nutrientes para el zacate</button>
-        <button type="button" class="opcion" data-nota="Sí forman parte: deshacen los restos de todos los niveles."><span class="letra">B</span>Nada: no forman parte de la cadena</button>
-        <button type="button" class="opcion" data-nota="La aguililla saca su energía de lo que caza, no de los descomponedores."><span class="letra">C</span>Habría más energía para la aguililla</button>
-        <button type="button" class="opcion" data-nota="La luz del Sol sigue llegando; lo que faltaría son los nutrientes del suelo."><span class="letra">D</span>El zacate ya no podría hacer fotosíntesis por falta de luz</button>
+      <div class="control">
+        <div class="mandos">
+          <button type="button" class="boton" data-va="anterior">Anterior</button>
+          <button type="button" class="boton" data-va="siguiente">Siguiente</button>
+        </div>
+        <ol class="pasos" aria-label="Niveles">
+          <li><button type="button" class="paso">Individuo</button></li>
+          <li><button type="button" class="paso">Población</button></li>
+          <li><button type="button" class="paso">Comunidad</button></li>
+          <li><button type="button" class="paso">Ecosistema</button></li>
+          <li><button type="button" class="paso">Biosfera</button></li>
+        </ol>
       </div>
-      <p class="retro" aria-live="polite" hidden></p>
     </div>
+  </section>
 
-    <p class="reto-total" aria-live="polite" hidden></p>
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+    data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["cad-niveles", "cad-energia", "cad-equilibrio", "cad-organizacion"]}'></aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-cadena-<wbr>alimenticia.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m2 0h1m3 0h1m3 0h7M4 5.5h1m5 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h3m5 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m5 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m2 0h1m3 0h2m2 0h1m1 0h4m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h6m3 0h4m5 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h2m1 0h1m1 0h1m1 0h2m3 0h2m4 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M17 11.5h2m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1M4 12.5h1m2 0h7m3 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m2 0h1m1 0h3M6 13.5h1m1 0h1m4 0h2m1 0h2m3 0h1m2 0h4m2 0h3m2 0h3m1 0h1M4 14.5h3m1 0h4m3 0h1m1 0h2m7 0h2m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1M4 15.5h1m2 0h1m6 0h6m1 0h1m5 0h2m1 0h1m1 0h1m2 0h6M6 16.5h2m2 0h1m1 0h2m1 0h2m6 0h2m3 0h1m2 0h1m2 0h2m4 0h1M5 17.5h1m1 0h2m2 0h3m1 0h7m4 0h2m2 0h3m3 0h2M4 18.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m1 0h4m1 0h5m1 0h1m1 0h3m1 0h1M4 19.5h2m1 0h2m4 0h2m1 0h2m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h2M6 20.5h6m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1m3 0h2m1 0h1m2 0h1m3 0h1m1 0h1M5 21.5h1m1 0h2m4 0h2m1 0h1m3 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h2M4 22.5h1m2 0h1m1 0h5m2 0h2m1 0h1m1 0h1m2 0h2m1 0h7m2 0h3m1 0h1M4 23.5h1m4 0h1m1 0h3m3 0h2m10 0h1m1 0h7m2 0h1M4 24.5h1m1 0h1m1 0h3m1 0h2m4 0h4m6 0h1m1 0h1m2 0h5M4 25.5h1m2 0h1m6 0h1m1 0h2m1 0h2m2 0h1m1 0h5m1 0h1m4 0h1m1 0h1M4 26.5h4m1 0h2m1 0h4m1 0h3m1 0h2m3 0h3m1 0h2m1 0h3m1 0h1m2 0h1M5 27.5h1m1 0h2m5 0h2m2 0h1m2 0h1m4 0h1m1 0h1m1 0h1m3 0h7M5 28.5h1m2 0h4m2 0h2m3 0h4m1 0h1m2 0h1m3 0h2m1 0h2m4 0h1M4 29.5h4m1 0h1m5 0h2m3 0h1m2 0h2m1 0h2m1 0h4m3 0h1M4 30.5h2m2 0h6m1 0h1m4 0h1m2 0h1m1 0h1m2 0h4m1 0h1m4 0h3M4 31.5h1m1 0h4m1 0h2m1 0h1m1 0h4m2 0h2m3 0h1m2 0h1m3 0h7M4 32.5h1m2 0h1m1 0h3m4 0h3m1 0h1m3 0h1m1 0h1m1 0h2m1 0h6m1 0h2M12 33.5h3m3 0h2m3 0h2m4 0h1m2 0h1m3 0h1m1 0h2M4 34.5h7m1 0h2m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1M4 35.5h1m5 0h1m1 0h7m1 0h3m1 0h1m4 0h1m1 0h2m3 0h1m3 0h1M4 36.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m3 0h1m4 0h1m1 0h7m3 0h1M4 37.5h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h6m3 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m2 0h10m1 0h1m2 0h1m2 0h1m2 0h1m2 0h3m1 0h1M4 39.5h1m5 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h2m6 0h1m1 0h5M4 40.5h7m1 0h1m2 0h1m1 0h1m1 0h1m3 0h2m2 0h1m4 0h4m1 0h1m2 0h1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <section class="seccion" id="practica" aria-labelledby="t-practica">
+    <h2 id="t-practica">Practica: una tanda de 10</h2>
+    <div data-sin-fin data-tanda="10" data-clave="biologia:cadena-alimenticia" data-modos='[
+      {"id":"niveles","nombre":"Quién es quién","generadores":["cad-niveles"]},
+      {"id":"energia","nombre":"La energía","generadores":["cad-energia"]},
+      {"id":"equilibrio","nombre":"El equilibrio","generadores":["cad-equilibrio"]},
+      {"id":"organizacion","nombre":"Del individuo a la biosfera","generadores":["cad-organizacion"]},
+      {"id":"mezcla","nombre":"Todo junto","generadores":["cad-niveles","cad-energia","cad-equilibrio","cad-organizacion"]}]'>
+      <noscript><p class="nota">Hace falta JavaScript para mostrar la práctica.</p></noscript>
+    </div>
+    <div class="practice-actions">
+      <a class="practice-action" href="../../output/pdf/tarea-cadena-alimenticia.pdf?v=20261222" download>Tarea en PDF ↓</a>
+    </div>
   </section>
 
   <p class="pie">Tercial · Biología</p>
@@ -385,7 +544,6 @@
       ? '<b>¡Eso!</b> ' + buena.dataset.nota
       : '<b>No.</b> ' + boton.dataset.nota + ' La respuesta es la ' + letra + '. ' + buena.dataset.nota;
     retro.hidden = false;
-    cuentaReto();
   }
   document.querySelectorAll('.opciones').forEach(function (grupo) {
     grupo.addEventListener('click', function (e) {
@@ -393,16 +551,6 @@
       if (b) responde(grupo, b);
     });
   });
-  function cuentaReto() {
-    var grupos = document.querySelectorAll('.reto .opciones');
-    var hechas = document.querySelectorAll('.reto .opciones[data-respondida]').length;
-    if (hechas < grupos.length) return;
-    var bien = document.querySelectorAll('.reto .opciones[data-respondida] .opcion[data-ok].es-ok').length
-             - document.querySelectorAll('.reto .opciones[data-respondida] .es-err').length;
-    var total = document.querySelector('.reto-total');
-    total.textContent = 'Te salieron ' + bien + ' de ' + grupos.length + '.';
-    total.hidden = false;
-  }
 })();
 </script>
 
@@ -439,7 +587,7 @@
 
   // ── Tiempos (s) ───────────────────────────────────────────────────────────
   const SALE = { sol: .8, zacate: 3.4, chapulin: 12.8, lagartija: 21.0, aguililla: 29.0, hongos: 39.8, bacterias: 41.0 };
-  const DURACION = 64;
+  const DURACION = 76;
 
   // Cámara: [t, cx, cy, ancho visible]. Entre dos llaves iguales, la cámara se queda quieta.
   const CAMARA = [
@@ -486,20 +634,23 @@
     { t: [24.8, 27.6], x: 96, y: 96, nivel: 'Consumidor secundario · carnívoro', nombre: 'Lagartija de collar', cientifico: 'Sceloporus torquatus', texto: 'Come chapulines.' },
     { t: [34.6, 37.6], x: 96, y: 96, nivel: 'Consumidor terciario · carnívoro', nombre: 'Aguililla cola roja', cientifico: 'Buteo jamaicensis', texto: 'Caza lagartijas.' },
     { t: [41.6, 45.0], x: 1180, y: 96, nivel: 'Descomponedores', nombre: 'Hongos y bacterias', texto: 'Deshacen los restos de todos los niveles y regresan los nutrientes al suelo.' },
-    { t: [52.6, DURACION], clase: 'cierre', x: 460, y: 40, nivel: 'La cadena completa', nombre: 'La flecha va del que es comido al que come.', clave: true },
+    { t: [52.6, 55.4], clase: 'cierre', x: 460, y: 40, nivel: 'La cadena completa', nombre: 'La flecha va del que es comido al que come.', clave: true },
+    { t: [55.8, 63.0], clase: 'cierre', x: 460, y: 40, nivel: 'La energía', nombre: 'Va en una sola dirección.', texto: 'Llega del Sol, pasa de uno a otro y se va como calor.' },
+    { t: [63.2, DURACION], clase: 'cierre', x: 460, y: 40, nivel: 'Los nutrientes', nombre: 'Se reciclan.', texto: 'Del suelo al zacate, de boca en boca, y los descomponedores los regresan al suelo.' },
   ];
 
   // Nombres sobre el valle, al final: ancla en el mundo + corrimiento en pantalla.
   const ROTULOS = [
     { de: 'sol', texto: 'Sol', dx: 130, dy: 12, ancla: 'start' },
     { de: 'zacate', texto: 'zacate', dx: -100, dy: -6, ancla: 'end' },
-    { de: 'chapulin', texto: 'chapulín', dx: 38, dy: -92 },
-    { de: 'lagartija', texto: 'lagartija', dx: -125, dy: 2, ancla: 'end' },
+    { de: 'chapulin', texto: 'chapulín', dx: 38, dy: -92, chico: [62, -158] },
+    { de: 'lagartija', texto: 'lagartija', dx: -125, dy: 2, ancla: 'end', chico: [-37, 72] },
     { de: 'aguililla', texto: 'aguililla', dx: 215, dy: 10, ancla: 'start' },
     { de: 'hongos', texto: 'hongos', dx: 340, dy: -115, ancla: 'end' },
     { de: 'bacterias', texto: 'bacterias', dx: 0, dy: -118 },
   ];
   const T_ROTULOS = 52.4;
+  let letra = 1;                                                       // cuánto crecen los rótulos en un cuadro chico
   const NUTRIENTES = { t: 52.0, x: 405, y: 985, texto: 'nutrientes' };
 
   // Pasos de la página: dónde se detiene la escena y qué se lee debajo.
@@ -512,7 +663,14 @@
     { t: 37.2, nivel: 'Consumidor terciario · carnívoro', nombre: 'Aguililla cola roja', cientifico: 'Buteo jamaicensis', texto: 'Caza lagartijas. Es el último eslabón de esta cadena.' },
     { t: 44.6, nivel: 'Descomponedores', nombre: 'Hongos y bacterias', texto: 'Deshacen los restos de todos: hojas secas, animales muertos y excremento. Así regresan los nutrientes al suelo.' },
     { t: 54.0, nivel: 'La cadena completa', nombre: 'La flecha va del que es comido al que come', texto: 'Sol → zacate → chapulín → lagartija → aguililla. Los restos de todos van a los descomponedores, y de ahí los nutrientes vuelven al zacate.' },
+    { t: 62.4, nivel: 'La energía', nombre: 'Va en una sola dirección', texto: 'Llega del Sol, pasa de uno a otro y en cada uno se va una parte como calor. Esa energía ya no regresa: por eso el valle necesita Sol todos los días.' },
+    { t: 72.6, nivel: 'Los nutrientes', nombre: 'Se reciclan', texto: 'Del suelo al zacate, de boca en boca, y los descomponedores los regresan al suelo. Son los mismos, que dan la vuelta una y otra vez.' },
   ];
+  // Un punto recorre las flechas: [flecha, desde, hasta]. El de energía se achica en cada ser vivo y se va como calor; el de nutrientes da la vuelta y no cambia.
+  const VIAJE_E = [[0, 56.4, 57.5, 25], [1, 57.9, 58.7, 18], [2, 59.1, 60.0, 13], [3, 60.4, 61.4, 9]];
+  const VIAJE_N = [[8, 63.9, 65.2], [1, 65.6, 66.5], [2, 66.9, 67.9], [3, 68.3, 69.5], [7, 69.9, 71.5]];
+  // El calor que sale de cada quien: dónde (en el mundo) y desde cuándo
+  const CALOR = [{ x: 306, y: 566, t: 57.4 }, { x: 424, y: 664, t: 58.6 }, { x: 772, y: 578, t: 59.9 }, { de: 'aguililla', dx: -132, dy: -46, t: 61.3 }];
   const FIN = PASOS[PASOS.length - 1].t, EPS = .02;
 
   // ── Armado ────────────────────────────────────────────────────────────────
@@ -554,6 +712,10 @@
   for (const r of ROTULOS) { r.nodo = el('text', { class: 'rotulo', 'text-anchor': r.ancla || 'middle' }, rotulosG); r.nodo.textContent = r.texto; }
   const nutri = el('text', { class: 'rotulo-chico', 'text-anchor': 'middle', opacity: 0 }, trazos);
   nutri.textContent = NUTRIENTES.texto;
+
+  for (const c of CALOR) { c.g = el('g', { opacity: 0 }, trazos); c.h = el('path', { class: 'calor-halo' }, c.g); c.p = el('path', { class: 'calor' }, c.g); }
+  const calorTxt = el('text', { class: 'rotulo-calor', 'text-anchor': 'middle', opacity: 0 }, trazos); calorTxt.textContent = 'calor';
+  const punto = el('circle', { class: 'viaja', r: 0 }, trazos);
 
   const capaTarjetas = $('#tarjetas');
   const CLAVE = '<div class="clave"><span><svg width="64" height="18" viewBox="0 0 64 18"><path d="M4 9H56M46 2L57 9 46 16" fill="none" stroke="#c2410c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>energía, al comer</span><span><svg width="64" height="18" viewBox="0 0 64 18"><path d="M4 9H52" fill="none" stroke="#7a6448" stroke-width="4.5" stroke-linecap="round" stroke-dasharray=".1 12"/><path d="M45 3L56 9 45 15" fill="none" stroke="#7a6448" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>restos y nutrientes</span></div>';
@@ -668,15 +830,38 @@
 
     for (const f of FLECHAS) dibujaFlecha(f, cam, t);
 
+    // Primero la energía, que se va; luego los nutrientes, que regresan. Lo demás se atenúa.
+    const uE = tramo(t, 55.4, 56.2) * (1 - tramo(t, 62.6, 63.4)), uN = tramo(t, 62.8, 63.6);
+    FLECHAS.forEach((f, i) => {
+      const op = f.tipo === 'energia' ? 1 - (i === 0 ? .88 : .5) * uN : 1 - .88 * uE;
+      f.cuerpo.style.opacity = f.punta.style.opacity = op.toFixed(3); f.haloC.style.opacity = f.haloP.style.opacity = (.85 * op).toFixed(3);
+    });
+    for (const c of CALOR) {
+      const p = tramo(t, c.t, c.t + .9) * (1 - tramo(t, 62.6, 63.2)), b = c.de ? RECORTES[c.de].ahora : null, [x, y] = aPantalla(cam, b ? b[0] + c.dx : c.x, b ? b[1] + c.dy : c.y);
+      c.g.setAttribute('opacity', p); if (p <= 0) continue;
+      const alto = 46 * suave(p), d = [-20, 0, 20].map(k => `M${(x + k).toFixed(1)} ${y.toFixed(1)}c-9 ${(-alto * .25).toFixed(1)} -9 ${(-alto * .25).toFixed(1)} 0 ${(-alto * .5).toFixed(1)}s9 ${(-alto * .25).toFixed(1)} 0 ${(-alto * .5).toFixed(1)}`).join('');
+      c.h.setAttribute('d', d); c.p.setAttribute('d', d);
+    }
+    { const c = CALOR[0], [x, y] = aPantalla(cam, c.x, c.y); calorTxt.setAttribute('x', x.toFixed(1)); calorTxt.setAttribute('y', (y - 60).toFixed(1)); calorTxt.setAttribute('opacity', tramo(t, c.t + .3, c.t + .9) * (1 - tramo(t, 62.6, 63.2))); }
+    const viaje = t < 62.6 ? VIAJE_E : VIAJE_N, va = viaje.find(v => t > v[1] && t < v[2]);
+    punto.setAttribute('class', 'viaja ' + (viaje === VIAJE_E ? 'energia' : 'nutriente'));
+    if (va) {
+      const u = tramo(t, va[1], va[2]), r = parcial(puntosFlecha(FLECHAS[va[0]], cam, t), suave(u) * .985 + .0075).fin;
+      punto.setAttribute('cx', r[0].toFixed(1)); punto.setAttribute('cy', r[1].toFixed(1));
+      punto.setAttribute('r', ((va[3] || 19) * suave(Math.min(u, 1 - u) / .16)).toFixed(1));          // sale de uno y entra al otro
+    } else punto.setAttribute('r', 0);
+
     // Nombres sobre el valle, al final.
     const ur = clamp((t - T_ROTULOS) / .8);
     rotulosG.setAttribute('opacity', ur);
     if (ur > 0) for (const r of ROTULOS) {
       const [sx, sy] = aPantalla(cam, RECORTES[r.de].ahora[0], RECORTES[r.de].ahora[1]);
-      r.nodo.setAttribute('x', (sx + r.dx).toFixed(1)); r.nodo.setAttribute('y', (sy + r.dy).toFixed(1));
+      const [dx, dy] = letra > 1.6 && r.chico || [r.dx, r.dy]; let x = sx + dx;
+      if (letra > 1) { const L = r.nodo.getComputedTextLength(), izq = r.ancla === 'start' ? 0 : r.ancla === 'end' ? L : L / 2; x = Math.max(24 + izq, Math.min(W - 24 - (L - izq), x)); }
+      r.nodo.setAttribute('x', x.toFixed(1)); r.nodo.setAttribute('y', (sy + dy + (Math.abs(dy) < 20 ? 10 * (letra - 1) : 0)).toFixed(1));
     }
     const [nx, ny] = aPantalla(cam, NUTRIENTES.x, NUTRIENTES.y);
-    nutri.setAttribute('x', nx.toFixed(1)); nutri.setAttribute('y', ny.toFixed(1)); nutri.setAttribute('opacity', clamp((t - NUTRIENTES.t) / .6));
+    nutri.setAttribute('x', nx.toFixed(1)); nutri.setAttribute('y', ny.toFixed(1)); nutri.setAttribute('opacity', clamp((t - NUTRIENTES.t) / .6) * (1 - .85 * uE));
     for (const c of TARJETAS) {
       const a = clamp((t - c.t[0]) / .5), b = c.t[1] >= DURACION ? 1 : clamp((c.t[1] - t) / .5);
       c.nodo.style.opacity = Math.min(a, b); c.nodo.style.transform = `translateY(${((1 - a) * 14).toFixed(1)}px)`;
@@ -768,6 +953,7 @@
     if (!w || !h) return;
     const k = Math.min(w / W, h / H);
     escenario.style.transform = `translate(${((w - W * k) / 2).toFixed(2)}px, ${((h - H * k) / 2).toFixed(2)}px) scale(${k.toFixed(5)})`;
+    letra = Math.max(1, 11 / (30 * k)); escenario.style.setProperty('--letra', letra.toFixed(3)); pon(t);
   }
   const proyectando = () => cine.classList.contains('proyectando');
   let ocultar = null;
@@ -784,10 +970,10 @@
     if (si === proyectando()) return;
     cine.classList.toggle('proyectando', si);
     document.documentElement.classList.toggle('cadena-proyectando', si);
-    bProy.setAttribute('aria-pressed', String(si));
+    if (bProy) bProy.setAttribute('aria-pressed', String(si));
     ajusta();
     if (si) mandosVisibles();
-    else { cine.classList.remove('con-mandos'); salirDePantallaCompleta(); bProy.focus({ preventScroll: true }); }
+    else { cine.classList.remove('con-mandos'); salirDePantallaCompleta(); if (bProy) bProy.focus({ preventScroll: true }); }
   }
   function pantallaCompleta() {
     if (document.fullscreenElement || document.webkitFullscreenElement) { salirDePantallaCompleta(); return; }
@@ -798,7 +984,6 @@
   bAnt.addEventListener('click', anterior);
   bSig.addEventListener('click', siguiente);
   bTodo.addEventListener('click', verTodo);
-  bProy.addEventListener('click', () => proyectar(!proyectando()));
   pasosB.forEach(b => b.addEventListener('click', () => irA(+b.dataset.k)));
   $('#mandos-tele').addEventListener('click', e => {
     const b = e.target.closest('[data-accion]'); if (!b) return;
@@ -812,10 +997,10 @@
     const tg = e.target;
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if (tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName))) return;
+    if (document.documentElement.hasAttribute('data-proyeccion')) return;   // en la tele manda leccion.js
     if (!proyectando()) {
       if (!visible()) return;
-      if (e.key === 'p' || e.key === 'P') proyectar(true);
-      else if (e.key === 'ArrowRight') siguiente();
+      if (e.key === 'ArrowRight') siguiente();
       else if (e.key === 'ArrowLeft') anterior();
       else return;
       e.preventDefault(); return;
@@ -837,6 +1022,31 @@
   document.addEventListener('fullscreenchange', ajusta);
   if (window.ResizeObserver) new ResizeObserver(ajusta).observe(cine); else addEventListener('resize', ajusta);
 
+  // ── En la tele de la lección (leccion.js) ────────────────────────────────
+  // La escena llena su pantalla y las paradas son sus pasos: → y ← las recorren antes de cambiar
+  // de pantalla. Al llegar empieza en el valle (o en la cadena completa, si se llega de regreso).
+  // El espejo (iPad y tele) pide a qué parada va y la anima igual en la otra ventana.
+  const pantalla = cine.closest('[data-diapositiva]');
+  if (pantalla) {
+    pantalla.__pasos = {
+      siguiente() { if (!corriendo && t >= FIN - EPS) return false; siguiente(); return true; },
+      anterior() { if (t <= EPS && !corriendo) return false; anterior(); return true; }
+    };
+    pantalla.__espejo = {
+      estado: () => corriendo ? meta : t,
+      aplica(v) {
+        if (!(v >= 0) || Math.abs(v - (corriendo ? meta : t)) < EPS) return;
+        todo = false; clearTimeout(espera);
+        if (v > t + EPS) corre(v); else { detener(); muestra(v); }
+      }
+    };
+    pantalla.addEventListener('tercial:diapositiva', e => {
+      todo = false; detener(); ajusta();
+      muestra(e.detail && e.detail.direccion < 0 ? FIN : 0);
+    });
+    pantalla.addEventListener('tercial:sale', () => { todo = false; detener(); });
+  }
+
   ajusta(); muestra(0);
   const q = new URLSearchParams(location.search);
   if (q.has('t')) muestra(+q.get('t') || 0);
@@ -846,5 +1056,6 @@
   window.__escena = { pon(v) { todo = false; detener(); muestra(v); }, duracion: DURACION, pasos: PASOS.map(p => p.t), proyectar, get t() { return t; } };
 })();
 </script>
+<script type="module" src="./escenas-cadena.js?v=20261222"></script>
 </body>
 </html>

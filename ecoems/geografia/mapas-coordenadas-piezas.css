@@ -1,0 +1,158 @@
+/* Las piezas que se tocan o avanzan en «Mapas y coordenadas» (escenas-mapas-piezas.js): la pregunta de Groenlandia, el
+   juego del mapa, las dos escalas, los círculos iguales y el valle hecho mapa. La cruz —una línea horizontal, la latitud,
+   y una vertical, la longitud— es lo único en terracota. El valle hecho mapa es una hoja impresa: su papel, el verde de la
+   vegetación y el azul del agua (colores de mapa, que su simbología explica) no cambian con el modo oscuro. */
+
+[data-pieza-mc] svg { fill: none; stroke: none; }
+[data-pieza-mc] svg text { font-family: var(--font-family-body); font-variant-numeric: tabular-nums; }
+.mc-caja > svg { display: block; width: 100%; height: auto; }
+
+/* ---------- ¿Cuántas Groenlandias caben en África? ---------- */
+.mc-gancho { margin-top: var(--space-9); padding: var(--space-7); background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+.mc-gancho .eyebrow { margin: 0; }
+.mc-gancho__pregunta { max-width: none; margin: var(--space-2) 0 var(--space-5); color: var(--color-text-primary); font-family: var(--font-family-display); font-size: var(--font-size-24); line-height: var(--line-height-heading); }
+.mc-opciones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.mc-opcion { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4); border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-page); color: var(--color-text-primary); font: inherit; font-size: var(--font-size-18); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mc-opcion .letra { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); }
+.mc-opcion .marca { margin-left: auto; font-family: var(--font-family-mono); font-size: var(--font-size-14); }
+.mc-opcion:focus-visible, .mc-juego__boton:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+@media (hover: hover) { .mc-opciones:not([data-respondida]) .mc-opcion:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); } }
+.mc-opciones[data-respondida] .mc-opcion { cursor: default; }
+.mc-opciones[data-respondida] .mc-opcion:not(.es-ok):not(.es-err) { opacity: .5; }
+.mc-opcion.es-ok { border-color: var(--color-state-ok); background: var(--color-state-ok-bg); }
+.mc-opcion.es-ok .marca { color: var(--color-state-ok); }
+.mc-opcion.es-err { border-color: var(--color-state-err); background: var(--color-state-err-bg); }
+.mc-opcion.es-err .marca { color: var(--color-state-err); }
+.mc-gancho__respuesta { margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+.mc-gancho__respuesta b { color: var(--color-text-primary); }
+.mc-gancho .leccion-figura { margin: var(--space-5) 0 0; }
+.mc-gancho .mc-mar { fill: var(--color-bg-page); }
+@media (max-width: 30rem) { .mc-gancho { padding: var(--space-5); } .mc-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* La huella: del tamaño que se ve en Mercator. La que viaja, en terracota. */
+.mc-huella { fill: var(--color-bg-raised); fill-opacity: .55; stroke: var(--color-accent); stroke-width: 8; stroke-linejoin: round; transition: opacity .3s ease; }
+
+/* ---------- Los círculos que miden lo mismo ---------- */
+.mc-circulos path { fill: var(--color-accent); fill-opacity: .2; stroke: var(--color-accent); stroke-width: 1.5; }
+.mc-circulos .mc-circulos__viaja { fill-opacity: 0; }
+
+/* En el celular el mapa se achica: sus rótulos, no. */
+@media (max-width: 40rem) { html:not([data-proyeccion]) [data-pieza-mc] .mc-rotulo-mapa { font-size: 13.5px; } }
+@media (max-width: 23rem) { html:not([data-proyeccion]) [data-pieza-mc] .mc-rotulo-mapa { font-size: 16px; } }
+
+/* ---------- ¿Qué ciudad está en…? ---------- */
+.mc-juego__cabeza { display: flex; align-items: baseline; gap: var(--space-4); margin: var(--space-5) 0 0; }
+.mc-juego__pregunta { max-width: none; margin: 0; color: var(--color-text-primary); font-family: var(--font-family-display); font-size: var(--font-size-24); font-weight: 500; line-height: 1.2; font-variant-numeric: lining-nums; }
+.mc-juego__cuenta { display: none; }
+.mc-juego__mensaje { min-height: 1.6em; margin: var(--space-2) 0 var(--space-3); max-width: none; color: var(--color-text-secondary); }
+.mc-juego__mensaje b { color: var(--color-text-primary); font-weight: 600; }
+.mc-juego .mc-caja > svg { cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mc-juego .mc-caja > svg:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 4px; }
+.mc-juego[data-abierta] .mc-caja > svg { cursor: default; }
+.mc-juego__botones { min-height: 2.75rem; margin-top: var(--space-4); }
+.mc-juego__boton[hidden] { display: none; }
+
+.mc-toque line { stroke: var(--ink-700); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.mc-toque circle { fill: var(--color-bg-raised); stroke: var(--ink-900); stroke-width: 2; }
+.mc-toque path { stroke: var(--ink-900); stroke-width: 2.2; stroke-linecap: round; }
+.mc-toque .es-cursor { display: none; }
+.mc-cruz line { stroke: var(--color-accent); stroke-width: 3; }
+.mc-ficha rect { fill: var(--color-bg-page); }
+.mc-ficha text { fill: var(--ink-900); font-weight: 600; }
+.mc-cruz .mc-ficha text { fill: var(--color-accent); }
+[data-pieza-mc] svg text.mc-juego__ciudad { fill: var(--ink-900); font-family: var(--font-family-display); font-weight: 500; paint-order: stroke; stroke: var(--color-bg-raised); stroke-width: 6px; stroke-linejoin: round; }
+
+/* ---------- La escala grande y la pequeña: el valle y el país ---------- */
+.mc-escalas { display: grid; gap: var(--space-5); margin: var(--space-5) 0 0; }
+.mc-escalas figure { margin: 0; min-width: 0; }
+.mc-escalas svg { display: block; width: 100%; height: auto; }
+.mc-escalas figcaption { margin-top: var(--space-2); color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: 1.45; }
+.mc-escalas figcaption strong { color: var(--color-text-primary); }
+@media (min-width: 40rem) { .mc-escalas { display: flex; align-items: flex-start; gap: var(--space-4); } .mc-escalas figure:nth-child(1) { flex: 1.206 1 0; } .mc-escalas figure:nth-child(2) { flex: 1.536 1 0; } }
+
+/* ---------- El valle hecho mapa ---------- */
+[data-pieza-mc="valle"], [data-pieza-mc="escalas"] { --v-papel: #fbf8f1; --v-tinta: #1f1a16; --v-gris: #4a3f33; --v-linea: #a89880; --v-suave: #d9ccae; --v-verde: #6f7f55; --v-azul: #5b7f8c; --v-terracota: #c2410c; }
+.v-hoja { fill: var(--v-papel); stroke: var(--v-suave); stroke-width: 1.5; }
+.v-papel { fill: var(--v-papel); }
+.v-marco { stroke: var(--v-gris); stroke-width: 2; }
+.v-filo { stroke: var(--v-suave); stroke-width: 1.5; }
+.v-reja line { stroke: var(--v-suave); stroke-width: 1.4; }
+.v-reja, .v-eje, .v-cruz, .v-norte, .v-escala, .v-proy, .v-croquis { transition: opacity .5s ease; }
+.v-curva { stroke: var(--v-linea); stroke-width: 1.5; }
+.v-tinta { fill: var(--v-gris); }
+.v-verde { fill: var(--v-verde); }
+.v-casa { fill: #8c7556; }
+.v-parcela { fill: #ebe2cb; stroke: var(--v-linea); stroke-width: 1.4; }
+.v-surco { stroke: var(--v-linea); stroke-width: 1.2; }
+.v-rio { stroke: var(--v-azul); stroke-width: 7; stroke-linecap: round; }
+.v-camino { stroke: var(--v-gris); stroke-width: 7; }
+.v-camino--centro { stroke: var(--v-papel); stroke-width: 3; }
+.v-halo { fill: var(--v-papel); stroke: var(--v-gris); stroke-width: 1.5; }
+[data-pieza-mc] svg text.v-titulo, [data-pieza-mc] svg text.v-rotulo { fill: var(--v-tinta); font-family: var(--font-family-display); font-weight: 500; }
+.v-leyenda text, .v-proy, .v-escala text, .v-norte text { fill: var(--v-tinta); }
+.v-norte text { font-weight: 600; }
+.v-norte path { fill: var(--v-tinta); }
+.v-eje text { fill: #6f5c43; }
+.v-escala rect { fill: var(--v-tinta); stroke: var(--v-tinta); stroke-width: 1.5; }
+.v-escala rect.hueco { fill: var(--v-papel); }
+.v-cruz path { stroke: var(--v-terracota); stroke-width: 3; }
+[data-pieza-mc] svg .v-cruz text { fill: var(--v-terracota); font-weight: 600; paint-order: stroke; stroke: var(--v-papel); stroke-width: 5px; stroke-linejoin: round; }
+.es-actual .v-tinta { fill: var(--v-terracota); }
+[data-pieza-mc] svg text.v-rotulo.es-actual, .v-eje.es-actual text, .v-norte.es-actual text, .v-escala.es-actual text, .v-proy.es-actual { fill: var(--v-terracota); font-weight: 600; }
+.v-norte.es-actual path, .v-escala.es-actual rect { fill: var(--v-terracota); stroke: var(--v-terracota); }
+.v-escala.es-actual rect.hueco { fill: var(--v-papel); }
+.v-trazo path { stroke: var(--v-gris); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+[data-pieza-mc] svg .v-letra text { fill: var(--v-tinta); font-family: var(--font-family-display); font-style: italic; }
+.v-vecino { fill: #efe8d8; }
+.v-pais { fill: #d9ccae; }
+.v-limites { stroke: var(--v-papel); stroke-width: 9; stroke-linejoin: round; }
+.v-marco[transform] { stroke-width: 14; }
+.v-aqui { fill: var(--v-terracota); stroke: var(--v-papel); stroke-width: 1.5; }
+.v-aqui__texto { fill: var(--v-terracota); font-weight: 600; paint-order: stroke; }
+[data-pieza-mc] svg text.v-aqui__texto { stroke: var(--v-papel); stroke-width: 3.5px; stroke-linejoin: round; }
+.mc-valle__linea { display: none; }
+.mc-valle .mc-caja { margin-top: var(--space-5); }
+.mc-valle .mc-panel { min-height: 6.5rem; }
+@media (prefers-reduced-motion: reduce) { .v-reja, .v-eje, .v-cruz, .v-norte, .v-escala, .v-proy, .v-croquis, .mc-huella { transition: none; } }
+
+/* La cruz de 19° N, 99° O en las tres proyecciones. */
+.mc-cruz-mapa path, .mc-cruz-mapa line, .mc-cruz-mapa circle { fill: none; stroke: var(--color-accent); stroke-width: 2.2; }
+.mc-cruz-mapa .mc-cruz-mapa__punto { fill: var(--color-accent); stroke: var(--color-bg-raised); stroke-width: 1.4; }
+
+/* ================= En la tele ================= */
+/* Las pantallas que llenan la tele: su dibujo es tan grande como quepa entre el título y los controles. */
+html[data-proyeccion] .mc-llena.es-proyectada { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-content: stretch; row-gap: 0; padding: calc(var(--u) * 3) calc(var(--u) * 4.5) calc(var(--u) * 6.4); }
+html[data-proyeccion] .mc-llena.es-proyectada .mc-caja { container-type: size; display: grid; place-items: center; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada .mc-caja > svg[viewBox] { width: min(100cqw, 100cqh * var(--forma)); height: auto; max-height: none; }
+
+html[data-proyeccion] .mc-gancho.es-proyectada[data-diapositiva="dos"] { grid-template-columns: minmax(0, .66fr) minmax(0, 1fr); border: 0; border-radius: 0; background: none; }
+html[data-proyeccion] .es-proyectada .mc-gancho__pregunta { font-family: var(--font-family-display); font-size: calc(var(--u) * 3.8); line-height: 1.12; }
+html[data-proyeccion] .es-proyectada .mc-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.2); }
+html[data-proyeccion] .es-proyectada .mc-opcion { gap: calc(var(--u) * 1.2); padding: calc(var(--u) * 1.1) calc(var(--u) * 1.6); border-radius: calc(var(--u) * .8); font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .mc-opcion .letra { font-size: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .mc-opcion .marca { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .mc-gancho__respuesta[hidden] { display: block; visibility: hidden; }
+html[data-proyeccion] .es-proyectada .mc-gancho__respuesta { margin: 0; font-size: calc(var(--u) * 2.1); line-height: 1.4; }
+html[data-proyeccion] .es-proyectada.mc-gancho [data-lado="figura"] { grid-row: 1 / span 12; margin: 0; }
+html[data-proyeccion] .es-proyectada.mc-gancho .mc-mapa { max-height: calc(var(--u) * 42); }
+
+html[data-proyeccion] .es-proyectada .mc-juego__cabeza { justify-content: space-between; margin: 0; }
+html[data-proyeccion] .es-proyectada .mc-juego__pregunta { font-family: var(--font-family-display); font-size: calc(var(--u) * 4); line-height: 1.12; }
+html[data-proyeccion] .es-proyectada .mc-juego__cuenta { display: block; flex: none; margin: 0; color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .mc-juego__mensaje { min-height: 1.4em; margin: calc(var(--u) * .7) 0 calc(var(--u) * 1); font-size: calc(var(--u) * 2.2); line-height: 1.4; }
+html[data-proyeccion] .es-proyectada.mc-juego .mc-caja > svg { touch-action: none; }
+html[data-proyeccion] .es-proyectada svg text.mc-juego__ciudad { font-family: var(--font-family-display); }
+
+/* El margen derecho cuenta como parte de la columna: al crecer la letra en una pantalla 4:3, el texto no llega al borde. */
+html[data-proyeccion] .es-proyectada .mc-pizarron > .tele-pizarron__columna:last-child { padding-right: calc(var(--u) * 5.5); }
+
+html[data-proyeccion] .es-proyectada .mc-escalas { display: flex; align-items: flex-start; gap: calc(var(--u) * 2.4); width: calc(var(--u) * 74); margin: 0; }
+html[data-proyeccion] .es-proyectada .mc-escalas svg[viewBox] { max-height: none; }
+html[data-proyeccion] .es-proyectada .mc-escalas figcaption { margin-top: calc(var(--u) * .9); font-size: calc(var(--u) * 2); line-height: 1.3; }
+
+html[data-proyeccion] .es-proyectada .mc-valle__linea { display: block; min-height: 1.4em; max-width: none; margin: calc(var(--u) * .7) 0 calc(var(--u) * 1); color: var(--color-text-secondary); font-size: calc(var(--u) * 2.2); line-height: 1.4; }
+html[data-proyeccion] .es-proyectada .mc-valle__linea b { color: var(--color-text-primary); font-weight: 600; }
+html[data-proyeccion] .es-proyectada svg text.v-titulo, html[data-proyeccion] .es-proyectada svg text.v-rotulo, html[data-proyeccion] .es-proyectada svg .v-letra text { font-family: var(--font-family-display); }
+
+html[data-proyeccion] .es-proyectada .mc-cuenta-revela { display: grid; justify-items: start; gap: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .mc-lista > li.mc-lista__nota { margin-top: calc(var(--u) * .8); font-size: calc(var(--u) * 1.8); }
