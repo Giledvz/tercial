@@ -201,30 +201,26 @@ html[data-proyeccion] .es-proyectada .tele-formulas + .tele-contraste { margin-t
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* La tabla de Compara: que se lea de lejos y que quepa a lo ancho. En la tele, el ajuste de la pantalla (leccion.js)
-   la agranda hasta 1.3 veces si le sobra alto: con esta letra, en una tele de 16:9 cada cuenta cabe en un renglón aun
-   así. Si no cabe (una tele de 4:3), la cuenta se parte antes del «=», nunca a media expresión, y la tabla no se sale
-   de los márgenes. Las columnas tienen ancho fijo (a la medida de sus cuentas), así que un rótulo largo se parte en
-   dos renglones en vez de quitarle ancho a las cuentas. */
-html[data-proyeccion] .es-proyectada .mi-tabla { table-layout: fixed; width: 100%; }
-html[data-proyeccion] .es-proyectada .mi-tabla thead th { font-size: calc(var(--u) * 1.6); white-space: normal; }
-html[data-proyeccion] .es-proyectada .mi-tabla thead th:nth-child(1) { width: 13%; }
-html[data-proyeccion] .es-proyectada .mi-tabla thead th:nth-child(2) { width: 41%; }
+/* La tabla de Compara, como en el pizarrón: la cuenta y, abajo, su resultado. leccion.js la agranda hasta llenar la
+   pantalla. Cada columna toma el ancho de lo suyo: «Derivas» e «Integras» nunca tocan su cuenta. */
+html[data-proyeccion] .es-proyectada .mi-tabla { width: 100%; }
+html[data-proyeccion] .es-proyectada .mi-tabla thead th { font-size: calc(var(--u) * 1.15); white-space: normal; }
 html[data-proyeccion] .es-proyectada .mi-tabla tbody th { font-size: calc(var(--u) * 1.6); vertical-align: middle; }
 html[data-proyeccion] .es-proyectada .mi-tabla td {
   font-size: calc(var(--u) * 1.9);
-  line-height: 1.25;
+  line-height: 1.3;
   vertical-align: middle;
-  white-space: normal;
 }
+
+html[data-proyeccion] .es-proyectada .mi-tabla td > .expresion { display: block; }
 
 /* Los ejemplos: el planteo es una integral; un poco más grande que el de leccion.css, para que se lea de lejos. */
 html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-size: calc(var(--u) * 3.6); }
 
 /* En el reto, una fracción apilada o una ∫ miden casi dos renglones: en el enunciado y en las opciones van un poco
    más chicas que un número solo, como en La integral, para que la pregunta, las cuatro opciones y el porqué quepan. */
-html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr, .int) { font-size: calc(var(--u) * 4); }
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr, .int) { font-size: calc(var(--u) * 4.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { --tope: 3.5; }
 
 /* El porqué del reto es prosa: en la tele, sus fracciones van en línea, (x² + 9)³/3, no apiladas a media frase. Lo
    que en línea necesita paréntesis (un numerador o un denominador de varios términos o de varios factores) lo marca el

@@ -14,6 +14,10 @@
  * Preguntas nuevas cada vez, con los generadores de la práctica (ejercicios-motor.js):
  *   data-reto='{"segundos": 20, "cuantas": 4, "nivel": 2, "generadores": ["signos-suma", "signos-mul"]}'
  *   («conNegativos»: true descarta las operaciones que no llevan ningún negativo).
+ * Con data-reserva, la explicación ocupa su lugar desde el principio (escondida): al revelarla nada
+ * se mueve ni cambia de tamaño. Además, cada pregunta dice qué tan larga es su opción más larga
+ * (--largo, en em) y si no cabe en media pantalla (es-una): con eso, la hoja de la materia escoge la
+ * letra más grande con la que ninguna cuenta se parte en dos renglones.
  * Con el espejo (la tele en otra ventana), el reto expone __espejo: la tele recibe del iPad las
  * mismas preguntas y el mismo paso.
  */
@@ -113,6 +117,28 @@
       cuadro = requestAnimationFrame(reloj);
     }
 
+    var reserva = raiz.hasAttribute('data-reserva');
+    function mideOpciones() {
+      if (!reserva) return;
+      var zoom = zonaOpciones.style.zoom, largo = 0;
+      zonaOpciones.style.zoom = '';
+      Array.prototype.forEach.call(zonaOpciones.querySelectorAll('.reto__valor'), function (v) {
+        var r = document.createRange();
+        v.style.whiteSpace = 'nowrap';
+        r.selectNodeContents(v);
+        largo = Math.max(largo, r.getBoundingClientRect().width / parseFloat(getComputedStyle(v).fontSize));
+        v.style.whiteSpace = '';
+      });
+      zonaOpciones.style.zoom = zoom;
+      if (!largo) return;
+      if (zonaOpciones.classList.contains('es-texto')) {
+        if (largo > 12) return;                          // opciones de texto largas: en varios renglones
+        zonaOpciones.classList.remove('es-texto');       // las cortas crecen igual que las cuentas
+      }
+      zonaOpciones.style.setProperty('--largo', (largo * 1.02).toFixed(2));
+      zonaOpciones.classList.toggle('es-una', largo > 14.5);
+    }
+
     function pinta() {
       var p = preguntas[i];
       if (!p) return;
@@ -120,13 +146,14 @@
       zonaPregunta.innerHTML = p.enunciado
         ? '<span class="reto__pide">' + p.pregunta + '</span> <span class="reto__enunciado' + (p.texto ? ' reto__enunciado--texto' : '') + '">' + p.enunciado + '</span>'
         : p.pregunta;
-      zonaOpciones.classList.toggle('es-texto', !!p.texto || !p.enunciado);
+      zonaOpciones.className = 'reto__opciones' + (p.texto || !p.enunciado ? ' es-texto' : '');
       zonaOpciones.innerHTML = p.opciones.map(function (o, k) {
         return '<li class="reto__opcion' + (revelada && k === p.correcta ? ' es-correcta' : '') + '">' +
           '<span class="reto__letra">' + LETRAS[k] + '</span><span class="reto__valor">' + o + '</span></li>';
       }).join('');
       raiz.classList.toggle('es-revelada', revelada);
-      zonaPorque.innerHTML = revelada && p.porque ? p.porque : '';
+      zonaPorque.innerHTML = (revelada || reserva) && p.porque ? p.porque : '';
+      mideOpciones();
       raiz.dispatchEvent(new CustomEvent('tercial:cambia', { bubbles: true }));
     }
 

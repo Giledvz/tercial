@@ -207,7 +207,7 @@ function escenaVuelta(svg) {
     Ac = ACOMODOS[nombre];
     c = cuadricula(Ac.caja);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', { opacity: 0 }, capa);
@@ -352,7 +352,7 @@ function escenaRamas(svg) {
     Ac = ACOMODOS[nombre];
     c = cuadricula(Ac.caja);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', { opacity: 0 }, capa);

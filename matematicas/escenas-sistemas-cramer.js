@@ -153,7 +153,7 @@ function escenaSarrus(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_S[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { bandas: [], celdas: [], luces: [], resultados: [], productos: [] };
     // Las bandas, detrás de los números.
@@ -353,7 +353,7 @@ function escenaColumnas(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_C[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { columnas: [], etiquetas: [], lecturas: [], cocientes: [] };
     const arriba = Ac.filas[0] - 0.98 * Ac.tam, abajo = Ac.filas[2] + 0.36 * Ac.tam;

@@ -78,7 +78,7 @@ const X1 = xP(P.XMAX), Y1 = yP(P.YMIN);
 /* ---------- La izquierda: la regla, la tabla, las notas y la lista de cambios ---------- */
 const IZQ = 12;
 const REGLA_Y = 42;
-const TABLA = { rotulo: 72, filaX: 96, filaF: 120, linea: 104.5, div: 46, cab: 29, col0: 62, paso: 26, arriba: 80, abajo: 128, fin: 228 };
+const TABLA = { rotulo: 72, filaX: 96, filaF: 120, linea: 104.5, div: 46, cab: 29, col0: 62, paso: 26, arriba: 80, abajo: 128, fin: 224 };
 const col = i => TABLA.col0 + TABLA.paso * i;
 const NOTAS = [164, 186];
 const LISTA = [96, 118, 140, 162, 192, 214];

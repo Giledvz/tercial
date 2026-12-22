@@ -98,7 +98,8 @@ const LEYENDAS_P = {
   [{ desde: LP.leyenda1, hasta: 14.6, s: '2 · 2 · 2 = 8 productos.' },
     { desde: LP.leyenda2, hasta: Infinity, s: 'el renglón 3 de Pascal.' }]]
 };
-LEYENDAS_P.tele = LEYENDAS_P.ancha;
+// En la tele, «se juntan los iguales» ya va en la frase de abajo: aquí sólo de dónde salen esos números.
+LEYENDAS_P.tele = [[LEYENDAS_P.ancha[0][0], { desde: LP.leyenda2, hasta: Infinity, s: '1, 3, 3 y 1: el renglón 3 del triángulo de Pascal.' }]];
 // En la tele (la pantalla proyectada), el acomodo de la tele; si no, el que dé el ancho del dibujo.
 function acomodoPara(svg) {
   if (document.documentElement.hasAttribute('data-proyeccion') && svg.closest('.es-proyectada')) return 'tele';
@@ -116,7 +117,7 @@ function escenaProductos(svg) {
   function arma(nombre) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_P[nombre];
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     if (capa) capa.remove();
     capa = make('g', {}, svg);
     el = { paren: [], letras: [], productos: [], rayas: [], sumas: [], mas: [] };
@@ -263,7 +264,7 @@ function escenaTriangulo(svg) {
   function arma(nombre) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_T[nombre];
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     if (capa) capa.remove();
     capa = make('g', {}, svg);
     el = { nums: [], rotulos: [] };

@@ -47,9 +47,15 @@ function make(tag, attrs, parent) {
 function set(node, attrs) {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, typeof v === 'number' ? r2(v) : v);
 }
+// En una cuenta, «F₁» lleva el número abajo y más chico, con la letra del sitio: el ₁ de la fuente no se lee de lejos.
 function texto(parent, attrs, contenido) {
   const t = make('text', attrs, parent);
-  t.textContent = contenido;
+  String(contenido).split(/([₁₂])/).forEach((q, i, partes) => {
+    if (!q) return;
+    if (i % 2) make('tspan', { class: 'hip-sub', dy: 3.5 }, t).textContent = q === '₁' ? '1' : '2';
+    else if (i) make('tspan', { dy: -3.5 }, t).textContent = q;
+    else t.appendChild(document.createTextNode(q));
+  });
   return t;
 }
 // Un texto con subíndice: «F₁», con el 1 abajo y más chico.
@@ -267,7 +273,7 @@ function escenaHiperbola(svg) {
     Ac = ACOMODOS[nombre];
     K = Ac.K;
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { apartables: [] };
 

@@ -147,7 +147,7 @@ function escenaRectangulos(svg) {
     Ac.OX = Ac.marco.x - Ac.S * V.x0;
     Ac.OY = Ac.marco.y + Ac.S * V.y1;
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
 
@@ -339,7 +339,7 @@ function escenaArea(svg) {
     Ac.oi = { x: Ac.izq.x - Ac.S * V.x0, y: Ac.izq.y + Ac.S * V.y1 };
     Ac.od = { x: Ac.der.x - Ac.S * V.x0, y: Ac.der.y + Ac.S * V.y1 };
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
 

@@ -42,6 +42,18 @@ const LITERAL = { x2: 'x²', x: 'x', 1: '' };
 const SEPARACION = 26;                                    // entre un lugar y el siguiente
 const Y_ECUACION = 30, Y_LUGAR = 58, Y_RESULTADO = 174, LINEA = [26, 392];
 
+/* En la tele, el dibujo es más alto y las fichas crecen hasta llenarlo: cada caso, lo que le quepa. Todo lo demás
+   (columnas, tiempos, cancelar) se calcula igual que al leer; sólo cambia la escala del grupo de las fichas. */
+const enTele = () => document.documentElement.hasAttribute('data-proyeccion');
+const TELE = { base: 150, lugar: 74, resultado: 247, mayor: 1.6, caja: '6 8 390 248' }, LEER = { base: BASE, lugar: Y_LUGAR, resultado: Y_RESULTADO, caja: `0 0 ${ANCHO} 190` };
+function escala(svg, capa, fondo, ancho) {
+  const tele = enTele(), m = tele ? TELE : LEER, s = tele ? Math.min(TELE.mayor, (LINEA[1] - LINEA[0] - 12) / ancho) : 1;
+  svg.setAttribute('viewBox', m.caja);
+  capa.setAttribute('transform', `translate(${r2(ANCHO / 2 + (tele ? 9 : 0))} ${m.base}) scale(${r2(s)}) translate(${-ANCHO / 2} ${-BASE})`);
+  fondo.setAttribute('transform', `translate(0 ${m.base - BASE})`);
+  return { ...m, s, x: v => ANCHO / 2 + (tele ? 9 : 0) + (v - ANCHO / 2) * s, y: v => m.base + (v - BASE) * s };
+}
+
 // «4x», « − x», « + 3»: un término como se escribe, con su signo.
 function terminoTexto([c, tipo], primero) {
   const abs = Math.abs(c), lit = LITERAL[tipo];
@@ -73,6 +85,7 @@ function disposicion(terminos) {
   for (const z of lugares) { z.x0 = x; z.centro = x + z.ancho / 2; x += z.ancho + SEPARACION; }
   return lugares;
 }
+const anchoDe = lugares => { const u = lugares[lugares.length - 1]; return u.x0 + u.ancho - lugares[0].x0; };
 const columna = (z, j) => z.x0 + MEDIDA[z.tipo][0] / 2 + j * (MEDIDA[z.tipo][0] + HUECO[z.tipo]);
 
 // Las fichas de cada término, en orden: las positivas llenan su fila de arriba de izquierda a
@@ -143,7 +156,7 @@ function armazon(svg, raiz) {
   const repetir = raiz ? raiz.querySelector('[data-repetir]') : null;
   const textos = {};
   if (raiz) raiz.querySelectorAll('[data-texto-caso]').forEach(n => { textos[n.dataset.textoCaso] = n.innerHTML; });
-  return { botones, panel, repetir, textos };
+  return { fondo, botones, panel, repetir, textos };
 }
 
 // El reloj de una escena: elige un caso, lo arma, lo dibuja y responde a pastillas, «Repetir»
@@ -164,6 +177,7 @@ function conReloj(svg, base, casos, armar) {
   if (repetir) repetir.addEventListener('click', () => elige(clave, true));
   const pantalla = svg.closest('[data-diapositiva]');
   if (pantalla) pantalla.addEventListener('tercial:diapositiva', () => elige(clave, true));
+  new MutationObserver(() => { if (!enTele()) elige(clave, false); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-proyeccion'] });
   const inicial = botones.find(b => b.getAttribute('aria-pressed') === 'true');
   elige(inicial ? inicial.dataset.caso : Object.keys(casos)[0], true);
   return {
@@ -213,6 +227,7 @@ function fichas(svg) {
 
   function armarSumaProducto() {
     capaLugares.innerHTML = ''; capa.innerHTML = ''; capaTexto.innerHTML = '';
+    const m = escala(svg, capa, base.fondo, SUMA.cuadrado + X / 2 - SUMA.izq + U);
     const ecuacion = (x, partes, resultado) => {
       const txt = make('text', { x, y: Y_ECUACION, class: 'fichas__ecuacion', 'text-anchor': 'middle' }, capaTexto);
       partes.forEach(p => { make('tspan', {}, txt).textContent = p; });
@@ -220,12 +235,12 @@ function fichas(svg) {
       res.textContent = resultado;
       return res;
     };
-    const igualSuma = ecuacion(SUMA.junta, ['x + x'], ' = 2x');
-    const igualProducto = ecuacion(SUMA.cuadrado, ['x · x'], ' = x²');
+    const igualSuma = ecuacion(m.x(SUMA.junta), ['x + x'], ' = 2x');
+    const igualProducto = ecuacion(m.x(SUMA.cuadrado), ['x · x'], ' = x²');
     const tiraA = nuevaFicha(capa, 'x'), tiraB = nuevaFicha(capa, 'x'), cuadro = nuevaFicha(capa, 'x²');
-    const ladoAbajo = make('text', { x: SUMA.cuadrado, y: BASE + 17, class: 'fichas__medida', 'text-anchor': 'middle' }, capaTexto);
+    const ladoAbajo = make('text', { x: m.x(SUMA.cuadrado), y: m.base + 17, class: 'fichas__medida', 'text-anchor': 'middle' }, capaTexto);
     ladoAbajo.textContent = 'x';
-    const ladoIzq = make('text', { x: SUMA.cuadrado - X / 2 - 7, y: BASE - X / 2, class: 'fichas__medida', 'text-anchor': 'end', 'dominant-baseline': 'central' }, capaTexto);
+    const ladoIzq = make('text', { x: m.x(SUMA.cuadrado - X / 2) - 7, y: m.y(BASE - X / 2), class: 'fichas__medida', 'text-anchor': 'end', 'dominant-baseline': 'central' }, capaTexto);
     ladoIzq.textContent = 'x';
     const T = { a: [0.5, 1.1], b: [1.3, 1.9], junta: [2.4, 3.4], suma: [3.6, 4.1], cuadro: [4.8, 5.6], lados: [5.8, 6.3], producto: [6.5, 7.0] };
     const p = ([a, b], t) => suave((t - a) / (b - a));
@@ -250,8 +265,9 @@ function fichas(svg) {
     capaLugares.innerHTML = ''; capa.innerHTML = ''; capaTexto.innerHTML = '';
     const lugares = disposicion(caso.terminos);
     const fichasCaso = reparte(caso.terminos, lugares);
+    const m = escala(svg, capa, base.fondo, anchoDe(lugares));
     lugares.forEach(z => {
-      const r = make('text', { x: z.centro, y: Y_LUGAR, class: 'fichas__lugar', 'text-anchor': 'middle' }, capaLugares);
+      const r = make('text', { x: m.x(z.centro), y: m.lugar, class: 'fichas__lugar', 'text-anchor': 'middle' }, capaLugares);
       r.textContent = z.tipo === '1' ? 'números' : LITERAL[z.tipo];
     });
     // La ecuación, un tspan por término, para iluminar el que está poniendo sus fichas.
@@ -262,7 +278,7 @@ function fichas(svg) {
     const resultados = lugares.map(z => {
       const termino = suma.find(([, t]) => t === z.tipo);
       const primero = suma[0] && suma[0][1] === z.tipo;
-      const r = make('text', { x: z.centro, y: Y_RESULTADO, class: 'fichas__resultado', 'text-anchor': 'middle' }, capaTexto);
+      const r = make('text', { x: m.x(z.centro), y: m.resultado, class: 'fichas__resultado', 'text-anchor': 'middle' }, capaTexto);
       r.textContent = termino ? terminoTexto(termino, primero).trim() : '0';
       return r;
     });
@@ -356,6 +372,7 @@ function sustituir(svg) {
     capa.innerHTML = ''; capaTexto.innerHTML = '';
     const lugares = disposicion(caso.terminos);
     const fichasCaso = reparte(caso.terminos, lugares);
+    const m = escala(svg, capa, base.fondo, anchoDe(lugares));
     fichasCaso.forEach(f => { f.dibujo = nuevaFicha(capa, null); });
 
     const linea1 = make('text', { x: 24, y: Y_ECUACION - 4, class: 'fichas__ecuacion' }, capaTexto);
@@ -371,7 +388,7 @@ function sustituir(svg) {
       ' = ' + numero(caso.resultado);
     const resultados = lugares.map((z, k) => {
       const x = caso.terminos.filter(([, t]) => t === z.tipo).reduce((s, t) => s + valorDe(t, v), 0);
-      const r = make('text', { x: z.centro, y: Y_RESULTADO, class: 'fichas__resultado', 'text-anchor': 'middle' }, capaTexto);
+      const r = make('text', { x: m.x(z.centro), y: m.resultado, class: 'fichas__resultado', 'text-anchor': 'middle' }, capaTexto);
       r.textContent = k === 0 ? numero(x) : (x < 0 ? MENOS + ' ' : '+ ') + Math.abs(x);
       return r;
     });

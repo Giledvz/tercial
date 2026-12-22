@@ -178,7 +178,7 @@ function escenaParabola(svg) {
     Ac = ACOMODOS[nombre];
     K = Ac.K;
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
 

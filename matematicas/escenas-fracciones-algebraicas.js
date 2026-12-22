@@ -126,7 +126,7 @@ function escenaFactores(svg) {
     Ac = ACOMODOS_F[nombre];
     G = geometria();
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     // la letra de las piezas, del tamaño con el que se miden
@@ -278,7 +278,7 @@ function escenaHoyo(svg) {
     const m0 = Ac.paneles[0];
     K = (m0.x1 - m0.x0) / (VENTANA.x1 - VENTANA.x0);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { paneles: [] };
     const num = v => (v < 0 ? '−' : '') + Math.abs(v);

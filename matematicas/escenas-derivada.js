@@ -178,7 +178,7 @@ function escenaSecante(svg) {
     c = cuadricula(Ac.m, VENTANA_S);
     if (capa) capa.remove();
     if (clip) clip.defs.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     clip = recorte(svg, Ac.m);
     capa = make('g', {}, svg);
     el = {};
@@ -381,7 +381,7 @@ function escenaTangente(svg) {
     if (capa) capa.remove();
     if (clipC) clipC.defs.remove();
     if (clipD) clipD.defs.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     clipC = recorte(svg, Ac.curva);
     clipD = recorte(svg, Ac.deriv);
     capa = make('g', {}, svg);

@@ -130,7 +130,7 @@ function giro(svg) {
     nombreAcomodo = nombre;
     A = ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${A.W} ${A.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${A.W} ${A.H}`);
     capa = make('g', {}, svg);
     const { O, R, G0x, KX } = A;
     const X = x => G0x + KX * x, Y = v => O.y - R * v;

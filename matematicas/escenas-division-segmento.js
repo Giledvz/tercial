@@ -142,7 +142,7 @@ function escenaDesliza(svg) {
     nombreAcomodo = nombre;
     Ac = D_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f, V = D_VENTANA;
@@ -316,7 +316,7 @@ function escenaTercios(svg) {
     nombreAcomodo = nombre;
     Ac = T_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f, V = T_VENTANA;

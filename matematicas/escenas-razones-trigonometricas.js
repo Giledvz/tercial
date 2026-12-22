@@ -126,14 +126,16 @@ const NOTAS = [
   { t: L.crece[1].fin, lineas: ['Las medidas cambian;', 'las razones, no.'] },
   { t: L.borra, lineas: ['', ''] },
   { t: L.arco, lineas: ['H se queda en 10', 'y θ se abre.'] },
-  { t: L.gira[2].fin, lineas: ['CO/H sube', 'y CA/H baja.'] }
+  // en la tele esto ya lo dice la frase de abajo: aquí, por qué
+  { t: L.gira[2].fin, lineas: ['CO/H sube', 'y CA/H baja.'], tele: ['CO crece', 'y CA se achica.'] }
 ];
+const lineasDe = n => (n.tele && document.documentElement.hasAttribute('data-proyeccion') ? n.tele : n.lineas);
 function notaEn(t) {
   let i = 0;
   while (i + 1 < NOTAS.length && t >= NOTAS[i + 1].t) i++;
   const u = (t - NOTAS[i].t) / 0.6;
-  if (i === 0 || u >= 1) return { lineas: NOTAS[i].lineas, op: 1 };
-  return u < 0.5 ? { lineas: NOTAS[i - 1].lineas, op: 1 - 2 * u } : { lineas: NOTAS[i].lineas, op: 2 * u - 1 };
+  if (i === 0 || u >= 1) return { lineas: lineasDe(NOTAS[i]), op: 1 };
+  return u < 0.5 ? { lineas: lineasDe(NOTAS[i - 1]), op: 1 - 2 * u } : { lineas: lineasDe(NOTAS[i]), op: 2 * u - 1 };
 }
 
 function triangulo(svg) {

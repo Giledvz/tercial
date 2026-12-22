@@ -202,17 +202,17 @@ html[data-proyeccion] .es-proyectada[data-hiperbola] .leccion-texto p { font-siz
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* En el reto, cuando las opciones son la forma general con la letra grande de las cuentas, dos por renglón se
-   parten: van en una sola columna, del ancho de la pantalla. Las ordinarias y las asíntotas, con sus fracciones
-   apiladas, son angostas y altas: en una columna no caben las cuatro, así que van en dos, como los puntos y el eje.
-   Si la pregunta es una frase (es-texto), las opciones ya van chicas y caben en dos. */
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.hip-ecu--general) { grid-template-columns: minmax(0, 1fr); }
-
 /* Una ecuación con fracciones apiladas mide casi dos renglones: en el enunciado y en las opciones va un poco más
    chica que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
-html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.hip-ecu) .reto__valor { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.hip-ecu) .reto__valor { --tope: 3.2; }
 /* Dos puntos en una opción («V(−7, 3) y V(3, 3)»): con la letra de un número solo, en una tele 4:3 se parten. */
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.hip-dos) .reto__valor { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.hip-dos) .reto__valor { --tope: 3.2; }
 /* «Lo que queda a la derecha»: lo de después de la flecha no se parte; si no cabe en el renglón, se parte en la flecha. */
 html[data-proyeccion] .es-proyectada .hip-lado { white-space: nowrap; }
+
+/* En la tele, la letra de la animación crece hasta leerse desde atrás. */
+html[data-proyeccion] .es-proyectada .escena-mate .hip-rotulo { font-size: 14px; }
+html[data-proyeccion] .es-proyectada .escena-mate :is(.hip-marca, .hip-marca--letra, .hip-medida, .hip-rotulo-fig) { font-size: 14.5px; }
+html[data-proyeccion] .es-proyectada .escena-mate .hip-fila { font-size: 18.5px; }
+html[data-proyeccion] .es-proyectada .escena-mate .hip-sub { font-size: .66em; }

@@ -37,17 +37,18 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
-<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
+<link rel="stylesheet" href="./matematicas.css?v=20261222-tele">
 <link rel="stylesheet" href="./factorizacion.css?v=20261118-tele">
 <script defer src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/progress.js?v=1"></script>
 <script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
-<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261222-tele"></script>
 <script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
 <script defer src="/tercial/assets/js/ejercicios-factorizacion.js?v=20261010"></script>
 <script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
-<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
-<script type="module" src="./escenas-factorizacion.js?v=20261010"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261222-tele"></script>
+<script type="module" src="./escenas-factorizacion.js?v=20261222-tele"></script>
+<script type="module" src="./moviles.js?v=20261222-tele"></script>
 </head>
 <body>
 
@@ -125,7 +126,7 @@
       <button class="pastilla" type="button" aria-pressed="false" data-caso="diferencia">x² − 4</button>
     </div>
     <figure class="leccion-figura" data-lado="figura">
-      <svg class="escena-mate escena-fichas" data-escena-mate="fichas" viewBox="0 0 440 300" role="img" aria-labelledby="fichasTitulo">
+      <svg class="escena-mate escena-fichas" data-escena-mate="fichas" viewBox="0 0 440 300" role="img" aria-labelledby="fichasTitulo" data-tele-caja="16 6 416 286">
         <title id="fichasTitulo">Fichas de área: un cuadro de x por x, tiras de x por 1 y cuadritos de 1 por 1. Las
           fichas de la expresión se acomodan hasta formar un rectángulo, y sus lados son los factores. En x² + 5x + 6,
           primero se prueban cuatro tiras a la derecha del cuadro y una abajo, pero en la esquina caben 4 cuadritos y
@@ -165,13 +166,22 @@
       verás en <a href="../fisica/graficas-movimiento.html">Gráficas II: interpretar el movimiento</a>.</p>
   </section>
 
-  <section aria-labelledby="reglasCasos" data-diapositiva="una">
+  <section data-contexto aria-labelledby="reglasCasos">
     <header class="section-header">
       <h2 class="section-header__title" id="reglasCasos">
         <span class="lesson-section__kicker">Reglas</span> Cuatro formas que se reconocen
       </h2>
     </header>
-    <div class="reference-table-wrap" role="region" aria-label="Los cuatro casos de factorización" tabindex="0">
+    <div class="movil abre" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">¿Cómo se reparten las 5 tiras para que cierre el rectángulo?</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Suman</span><span><span data-dice="suma"></span></span></p><p><span class="tele-formulas__rotulo">Multiplican</span><span><span data-dice="producto"></span></span></p><p><span class="tele-formulas__rotulo">Los factores</span><span><span data-dice="factores"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="cierra"></span></p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="tiras" data-o='{"b":5,"c":6,"p":4}' role="group" aria-label="Un cuadrado x cuadrada, cinco tiras repartidas en dos lados y seis cuadritos para la esquina. Cierra con 2 y 3."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>x² + 5x + 6: dos números que suman 5 y multiplican 6.</strong> Reparte las tiras: sólo con 2 y 3 la esquina cierra con los 6 cuadritos.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="suma"></span></span> <span class="expresion"><span data-dice="producto"></span></span></p></div>
+    </div>
+    <div data-diapositiva="una"><div class="reference-table-wrap" role="region" aria-label="Los cuatro casos de factorización" tabindex="0">
       <table class="reference-table reference-table--apilada">
         <caption class="visually-hidden">Los cuatro casos de factorización: cómo se reconoce cada uno y un ejemplo</caption>
         <thead>
@@ -188,24 +198,18 @@
             sumados den b.</td><td class="factor__ejemplo">x² + 7x + 10 = (x + 2)(x + 5)</td></tr>
         </tbody>
       </table>
-    </div>
+    </div></div>
     <p class="editorial-note" data-solo-lectura><strong>El error más común:</strong> ver <span class="expresion">x² + 9</span> y escribir
       <span class="expresion">(x + 3)²</span> o <span class="expresion">(x + 3)(x − 3)</span>. Multiplica y verás: el
       primero da <span class="expresion">x² + 6x + 9</span> y el segundo, <span class="expresion">x² − 9</span>. Una
       suma de dos cuadrados no se factoriza; una diferencia, sí.</p>
     <div data-diapositiva="una" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Una suma de dos cuadrados no se factoriza.</p>
-        <div class="tele-pizarron">
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Multiplica</p>
-            <p class="tele-pizarron__pregunta">¿Alguno da x² + 9?</p>
-            <p>(x + 3)² = x² + 6x + 9<span class="tele-veredicto tele-veredicto--no">no</span></p>
-            <p>(x + 3)(x − 3) = x² − 9<span class="tele-veredicto tele-veredicto--no">no</span></p>
-          </div>
-        </div>
+        <p class="tele-idea__frase">¿Y x² + 9? Una suma de dos cuadrados no se factoriza.</p>
+        <div class="tele-pizarron"><div class="tele-pizarron__columna"><p>(x + 3)² = x² + 6x + 9<span class="tele-veredicto tele-veredicto--no">no</span></p><p>(x + 3)(x − 3) = x² − 9<span class="tele-veredicto tele-veredicto--no">no</span></p></div></div>
         <p class="tele-idea__apoyo">Una diferencia, sí.</p>
       </div>
+      
     </div>
   </section>
 
@@ -260,17 +264,18 @@
     </div>
   </section>
 
-  <section aria-labelledby="ejemploFactorizar" data-diapositiva="una">
+  <section data-contexto aria-labelledby="ejemploFactorizar">
     <header class="section-header">
       <h2 class="section-header__title" id="ejemploFactorizar">
         <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> Paso a paso
       </h2>
     </header>
     <div class="ejemplos">
-      <div class="ejemplo">
-        <h3 class="ejemplo__planteo">x² − 2x − 15</h3>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">x² − 2x − 15</h3>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>Suman −2 y multiplican −15: 3 y −5</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>(x + 3)(x − 5)</p>
+          <p>(x + 3)(x − 5)</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Busca</span><p>Dos números que multiplicados den −15 y sumados den
@@ -281,10 +286,11 @@
             Comprueba: <span class="expresion">x² − 5x + 3x − 15 = x² − 2x − 15</span>.</p></li>
         </ol>
       </div>
-      <div class="ejemplo">
-        <h3 class="ejemplo__planteo">2x² + 7x + 3</h3>
+      <div class="ejemplo" data-diapositiva="una">
+        <h3 class="ejemplo__planteo">2x² + 7x + 3</h3>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>2 · 3 = 6, y 7 = 6 + 1</p><p>2x² + 6x + x + 3</p><p>= 2x(x + 3) + (x + 3)</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>(2x + 1)(x + 3)</p>
+          <p>(2x + 1)(x + 3)</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Extremos</span><p><span class="expresion">2x² = 2x · x</span> y
@@ -298,7 +304,7 @@
     </div>
   </section>
 
-  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+  <aside class="reto" data-reserva data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
     data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fact-comun", "factorizacion", "fact-completa"]}'></aside>
 
   <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
@@ -311,7 +317,7 @@
     <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h1m1 0h1m1 0h2m5 0h2m1 0h1m7 0h7M4 5.5h1m5 0h1m1 0h1m1 0h4m2 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m2 0h1m1 0h1m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h2m2 0h3m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h2m1 0h4m3 0h2m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m3 0h3m1 0h3m4 0h1m1 0h1m1 0h1m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M14 11.5h1m1 0h1m3 0h4m4 0h4M4 12.5h1m2 0h6m1 0h6m5 0h4m1 0h1m1 0h2m2 0h1m1 0h3M6 13.5h1m1 0h1m2 0h2m4 0h2m1 0h3m2 0h3m2 0h2m3 0h3m1 0h1M6 14.5h3m1 0h2m1 0h3m2 0h3m2 0h2m1 0h4m1 0h1m2 0h3m1 0h1m1 0h1M5 15.5h1m1 0h1m3 0h1m1 0h3m1 0h2m1 0h2m1 0h2m2 0h2m1 0h3m2 0h6M5 16.5h1m2 0h3m4 0h5m4 0h1m2 0h2m2 0h1m2 0h2m4 0h1M4 17.5h1m1 0h1m1 0h1m3 0h1m4 0h1m1 0h2m4 0h3m1 0h4m3 0h2M7 18.5h2m1 0h4m1 0h1m1 0h3m2 0h3m3 0h2m1 0h4m1 0h3m1 0h1M5 19.5h3m1 0h1m4 0h2m3 0h1m4 0h4m3 0h1m3 0h1m1 0h2M4 20.5h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m2 0h2m2 0h2m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1M13 21.5h1m1 0h1m1 0h1m3 0h1m4 0h1m2 0h1m1 0h1m1 0h1m3 0h2M4 22.5h1m1 0h2m1 0h2m1 0h1m3 0h2m2 0h2m1 0h1m1 0h1m1 0h5m1 0h1m2 0h3m1 0h1M6 23.5h1m1 0h2m1 0h1m2 0h1m1 0h5m2 0h2m2 0h1m1 0h1m1 0h7m2 0h1M4 24.5h1m1 0h2m1 0h3m1 0h2m3 0h1m1 0h2m1 0h1m3 0h2m1 0h1m2 0h5M4 25.5h1m2 0h1m3 0h2m2 0h3m1 0h3m1 0h1m2 0h3m2 0h1m4 0h1m1 0h1M4 26.5h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h2m5 0h1m1 0h5m1 0h3m1 0h1m2 0h1M4 27.5h1m4 0h1m2 0h1m1 0h4m4 0h1m5 0h1m1 0h1m3 0h7M5 28.5h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h2m1 0h1m2 0h5m2 0h2m1 0h2m4 0h1M4 29.5h2m1 0h3m1 0h4m1 0h1m5 0h2m2 0h7m3 0h1M4 30.5h2m4 0h3m1 0h2m2 0h2m5 0h1m2 0h6m4 0h3M4 31.5h1m1 0h3m2 0h1m1 0h2m1 0h3m1 0h1m1 0h2m3 0h1m2 0h1m3 0h5m1 0h1M4 32.5h1m3 0h4m1 0h1m3 0h1m1 0h2m2 0h2m1 0h1m1 0h2m1 0h6m1 0h1m1 0h1M12 33.5h3m2 0h3m1 0h1m1 0h3m3 0h1m2 0h1m3 0h1m1 0h2M4 34.5h7m1 0h1m2 0h5m1 0h3m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1M4 35.5h1m5 0h1m1 0h1m2 0h4m1 0h1m3 0h2m3 0h1m1 0h2m3 0h1m3 0h1M4 36.5h1m1 0h3m1 0h1m1 0h2m5 0h2m1 0h4m2 0h1m1 0h7m3 0h1M4 37.5h1m1 0h3m1 0h1m1 0h2m1 0h4m5 0h1m1 0h2m1 0h6m3 0h1m1 0h1M4 38.5h1m1 0h3m1 0h1m3 0h3m1 0h1m2 0h2m4 0h1m2 0h1m2 0h1m2 0h3m1 0h1M4 39.5h1m5 0h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h1m4 0h1m1 0h2m1 0h5M4 40.5h7m1 0h1m1 0h1m1 0h1m1 0h1m4 0h2m7 0h1m2 0h1m1 0h1m2 0h1" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
   </aside>
 
-  <section id="practica" aria-labelledby="practicaFactorizar">
+  <section data-contexto id="practica" aria-labelledby="practicaFactorizar">
     <header class="section-header">
       <h2 class="section-header__title" id="practicaFactorizar">
         <span class="lesson-section__kicker">Practica</span> Una tanda de 10

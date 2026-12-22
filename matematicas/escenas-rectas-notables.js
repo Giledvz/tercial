@@ -175,7 +175,7 @@ function escenaCruces(svg) {
     nombreAcomodo = nombre;
     Ac = C_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f;
@@ -385,7 +385,7 @@ function escenaDeforma(svg) {
     nombreAcomodo = nombre;
     Ac = D_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f;

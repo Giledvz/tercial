@@ -187,7 +187,7 @@ function escenaArea(svg) {
     cA = cuadricula(Ac.arriba, V_AREA, Ac.K);
     cB = cuadricula(Ac.abajo, V_LN, Ac.K);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', { opacity: 0 }, capa);
@@ -342,7 +342,7 @@ function escenaArco(svg) {
     Ac = ACOMODOS_C[nombre];
     c = cuadricula(Ac.caja, V_ARCO, Ac.K);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', { opacity: 0 }, capa);

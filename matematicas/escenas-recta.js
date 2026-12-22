@@ -131,7 +131,7 @@ function escenaPitagoras(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
 
@@ -199,12 +199,13 @@ function escenaPitagoras(svg) {
     el.panelM = [rotulo(Py + 82, 'EL PUNTO MEDIO'), fila(Py + 108, `M = (${MID.x}, ${MID.y})`, 'rct-fila rct-fila--acento')];
     const gm = make('g', { opacity: 0 }, capa);
     texto(gm, { x: Px, y: Py + 172, class: 'rct-fila' }, 'm =');
-    fraccion(gm, Px + 42, Py + 172, String(B.y - D.y), String(D.x - MID.x), 16);
+    fraccion(make('g', { class: 'rct-tras' }, gm), Px + 42, Py + 172, String(B.y - D.y), String(D.x - MID.x), 16);
     el.panelP = [rotulo(Py + 140, 'LA PENDIENTE'), gm];
     const gp = make('g', { opacity: 0 }, capa);
     texto(gp, { x: Px, y: Py + 240, class: 'rct-fila' }, 'm =');
-    texto(gp, { x: Px + 32, y: Py + 240, class: 'rct-fila' }, MIN);
-    fraccion(gp, Px + 52, Py + 240, '4', '3', 16);
+    const gq = make('g', { class: 'rct-tras' }, gp);
+    texto(gq, { x: Px + 32, y: Py + 240, class: 'rct-fila' }, MIN);
+    fraccion(gq, Px + 52, Py + 240, '4', '3', 16);
     el.panelR = [rotulo(Py + 208, 'LA PERPENDICULAR'), gp, fila(Py + 276, 'La inversa, con el signo contrario.', 'rct-pie')];
   }
 

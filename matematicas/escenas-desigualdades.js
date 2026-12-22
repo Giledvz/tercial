@@ -169,7 +169,7 @@ function escenaPasos(svg) {
     Ac = ACOMODOS_P[nombre];
     R = recta(Ac.recta);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.recta = make('g', {}, capa);
@@ -311,7 +311,7 @@ function escenaPinta(svg) {
     Ac = ACOMODOS_S[nombre];
     R = recta(Ac.recta);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.recta = make('g', {}, capa);

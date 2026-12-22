@@ -211,7 +211,7 @@ function escenaLapiz(svg) {
     P = panelesL(Ac);
     K = Ac.lado / (VL.x1 - VL.x0);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { paneles: [] };
     const T = Ac.tam;
@@ -353,7 +353,7 @@ function escenaK(svg) {
     m = { x0: G.x0, y0: G.y0, x1: G.x0 + G.lado, y1: G.y0 + G.lado };
     K = G.lado / (VK.x1 - VK.x0);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     const T = Ac.tam;
     el = {};

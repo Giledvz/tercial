@@ -151,20 +151,20 @@ html[data-proyeccion] .es-proyectada[data-elipse] .leccion-texto p { font-size: 
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* En el reto, cuando las opciones son la forma general con la letra grande de las cuentas, dos por renglón se
-   parten: van en una sola columna, del ancho de la pantalla. Las ordinarias, con sus fracciones apiladas, son
-   angostas y altas: en una columna no caben las cuatro, así que van en dos, como los puntos, las fracciones y el eje.
-   Si la pregunta es una frase (es-texto), las opciones ya van chicas y caben en dos. */
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eli-ecu--general) { grid-template-columns: minmax(0, 1fr); }
-
 /* Una ecuación con fracciones apiladas mide casi dos renglones: en el enunciado y en las opciones va un poco más
    chica que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
-html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eli-ecu) .reto__valor { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eli-ecu) .reto__valor { --tope: 3.2; }
 /* Dos puntos en una opción («V(−7, 3) y V(3, 3)»): con la letra de un número solo, en una tele 4:3 se parten. */
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eli-dos) .reto__valor { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.eli-dos) .reto__valor { --tope: 3.2; }
 /* «Lo que queda a la derecha»: lo de después de la flecha no se parte; si no cabe en el renglón, se parte en la flecha. */
 html[data-proyeccion] .es-proyectada .eli-lado { white-space: nowrap; }
 
 /* En la práctica y el reto: la última fracción de una ecuación y su «= 1» no se parten. */
 .eli-junto { white-space: nowrap; }
+
+/* En la tele, la letra de la animación crece hasta leerse desde atrás. */
+html[data-proyeccion] .es-proyectada .escena-mate .eli-rotulo { font-size: 14px; }
+html[data-proyeccion] .es-proyectada .escena-mate :is(.eli-marca, .eli-marca--letra, .eli-medida, .eli-rotulo-fig) { font-size: 15px; }
+html[data-proyeccion] .es-proyectada .escena-mate .eli-fila { font-size: 19.5px; }
+html[data-proyeccion] .es-proyectada .escena-mate .eli-sub { font-size: .66em; }

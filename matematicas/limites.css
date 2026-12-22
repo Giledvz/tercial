@@ -56,6 +56,10 @@
 .lim-marca { fill: var(--color-text-secondary); font-size: 11.5px; }
 .lim-marca--letra { font-style: italic; font-size: 13px; }
 
+.lim-rotulo--corto { display: none; }
+html[data-proyeccion] .es-proyectada .lim-rotulo--corto { display: inline; }
+html[data-proyeccion] .es-proyectada .lim-rotulo--largo { display: none; }
+
 .lim-escena .lim-rotulo {
   fill: var(--color-text-meta);
   font-family: var(--font-family-mono);
@@ -202,5 +206,11 @@ html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
 /* Un límite con una fracción apilada mide casi dos renglones: en el enunciado del reto y en sus opciones va un poco
    más chico que un número solo, para que la pregunta, las cuatro opciones y el porqué quepan sin encoger la pantalla. */
-html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4); }
-html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:not(.reto__enunciado--texto):has(.fr) { font-size: calc(var(--u) * 4.6); }
+html[data-proyeccion] .es-proyectada .reto__opciones:not(.es-texto):has(.fr) .reto__valor { --tope: 3.5; }
+
+/* En la tele, la letra de la animación crece hasta leerse desde atrás. */
+html[data-proyeccion] .es-proyectada .escena-mate :is(.lim-fila--chica, .lim-marca, .lim-marca--letra, .lim-medida, .lim-rotulo) { font-size: 14px; }
+html[data-proyeccion] .es-proyectada .escena-mate .lim-fila { font-size: 14.5px; }
+html[data-proyeccion] .es-proyectada .escena-mate .lim-rotulo { paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; }
+html[data-proyeccion] .es-proyectada .escena-mate .lim-limite { transform: translateX(7px); }   /* «x → 3», más ancho que «lím», empieza donde la columna */

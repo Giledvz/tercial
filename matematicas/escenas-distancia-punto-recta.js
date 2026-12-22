@@ -272,7 +272,7 @@ function escenaCamino(svg) {
     Ac = ACOMODOS[n];
     c = cuadricula(Ac.caja);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (n !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', {}, capa);
@@ -400,7 +400,7 @@ function escenaTangente(svg) {
     Ac = ACOMODOS[n];
     c = cuadricula(Ac.caja);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (n !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', {}, capa);

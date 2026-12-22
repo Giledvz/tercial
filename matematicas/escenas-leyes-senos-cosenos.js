@@ -15,8 +15,13 @@
    c sale de los mismos vértices que se dibujan, y el ángulo escrito es el del lado que gira. «=» sólo si el
    número es exacto; si se redondeó, «≈». Las escenas no miden su texto: todo va anclado a una orilla o al
    centro, con aire; el número del ángulo se acomoda dentro del triángulo con un ancho estimado.
+   El vértice B lleva un asa: al tocarla, la animación se detiene y el triángulo se abre con el dedo (o con las
+   flechas del teclado), de 30° a 150°. Se detiene un poco en los ángulos notables y en 90°. «Repetir la
+   animación» la devuelve al principio.
    La escena es una función del tiempo (dibuja(t)): para las pruebas, svg.__lsc la congela en cualquier
    instante y devuelve dónde quedó cada cosa. Todo se comprueba al cargar. */
+
+import { asa, avisa, refleja } from './figuras.js?v=20261222-tele';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -184,7 +189,18 @@ function coseno(svg) {
 
   /* ---------- Dibujar el instante t ---------- */
   let t = 0, congelada = false, foto = null;
+  let aMano = null;                            // el ángulo que puso el dedo; null mientras corre la animación
   const aparece = (tiempo, desde, dura) => suave((tiempo - desde) / dura);
+  const mano = asa(svg, 'El vértice B, que abre el ángulo C', {
+    r: 6.5,
+    mueve(x, y) {
+      const libre = clamp(Math.atan2(C.y - y, x - C.x) / GRADO, 30, 150);
+      const iman = [30, 45, 60, 90, 120, 135, 150].find(a => Math.abs(a - libre) < 2.6);
+      abre(iman || Math.round(libre));
+    },
+    pasa(d) { abre(clamp(Math.round(aMano == null ? anguloEn(t) : aMano) + d, 30, 150)); }
+  });
+  function abre(g) { if (g === aMano) return; aMano = g; dibuja(L.fin); avisa(svg); }
 
   // Un rótulo junto a un lado, por fuera: el punto medio, corrido por la normal que se aleja del vértice
   // de enfrente, más medio ancho o medio alto según hacia dónde apunte.
@@ -205,7 +221,7 @@ function coseno(svg) {
   }
 
   function dibuja(tiempo) {
-    const g = anguloEn(tiempo), th = g * GRADO;
+    const g = aMano == null ? anguloEn(tiempo) : aMano, th = g * GRADO;
     const B = { x: r2(C.x + LA * U * Math.cos(th)), y: r2(C.y - LA * U * Math.sin(th)) };
     const op = aparece(tiempo, L.triangulo, 0.8);
     set(lados, { d: `M${C.x} ${C.y}H${A.x}L${B.x} ${B.y}Z`, opacity: op });
@@ -223,10 +239,12 @@ function coseno(svg) {
     set(recto, { d: `M${C.x + 11} ${C.y}V${C.y - 11}H${C.x}`, opacity: es90 ? op : 0 });
     angulo.textContent = gTxt;
     set(angulo, { x: lugar.cx, y: lugar.cy + 4.5, opacity: op });
+    mano.en(B.x, B.y, gTxt);
+    set(mano.g, { opacity: aparece(tiempo, L.arco, 0.8) });
 
     // Las letras de los vértices y las medidas de los lados.
     const opL = aparece(tiempo, L.lados, 0.6);
-    const pa = fuera(A, C, B, 11), pb = fuera(B, C, A, 11), pc = fuera(C, A, B, 11);
+    const pa = fuera(A, C, B, 11), pb = fuera(B, C, A, 17), pc = fuera(C, A, B, 11);
     set(vA, { x: pa.x, y: pa.y, opacity: opL });
     set(vB, { x: pb.x, y: pb.y, opacity: opL });
     set(vC, { x: pc.x, y: pc.y, opacity: opL });
@@ -259,7 +277,7 @@ function coseno(svg) {
     });
     set(raya, { opacity: aparece(tiempo, L.filas[2], 0.5) });
 
-    const n = notaEn(tiempo);
+    const n = aMano == null ? notaEn(tiempo) : { lineas: NOTAS[g < 90 ? 1 : g > 90 ? 3 : 2].lineas, op: 1 };
     notas.forEach((nota, i) => { nota.textContent = n.lineas[i]; set(nota, { opacity: n.op }); });
 
     foto = {
@@ -271,6 +289,7 @@ function coseno(svg) {
 
   function empieza() {
     congelada = false;
+    aMano = null;
     t = reducedMotion.matches ? L.fin : 0;
     dibuja(t);
   }
@@ -279,6 +298,7 @@ function coseno(svg) {
   const pantalla = svg.closest('[data-diapositiva]');
   if (pantalla) pantalla.addEventListener('tercial:diapositiva', empieza);
   empieza();
+  refleja(svg, () => aMano, g => { aMano = g; dibuja(L.fin); });
 
   // Para las pruebas: la línea de tiempo y dónde queda todo en un instante.
   svg.__lsc = {
@@ -289,7 +309,7 @@ function coseno(svg) {
   };
 
   return {
-    update(dt) { if (!congelada && t < L.fin) { t = Math.min(L.fin, t + dt); dibuja(t); } },
+    update(dt) { if (!congelada && aMano == null && t < L.fin) { t = Math.min(L.fin, t + dt); dibuja(t); } },
     still() { t = L.fin; dibuja(t); }
   };
 }

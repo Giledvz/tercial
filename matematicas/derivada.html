@@ -37,17 +37,19 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
-<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
-<link rel="stylesheet" href="./derivada.css?v=20261210">
+<link rel="stylesheet" href="./matematicas.css?v=20261222-tele">
+<link rel="stylesheet" href="./derivada.css?v=20261222-tele">
 <script defer src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/progress.js?v=1"></script>
 <script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
-<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261222-tele"></script>
 <script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
 <script defer src="/tercial/assets/js/ejercicios-derivada.js?v=20261210"></script>
 <script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
-<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
-<script type="module" src="./escenas-derivada.js?v=20261210"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261222-tele"></script>
+<script type="module" src="./escenas-derivada.js?v=20261222-tele"></script>
+<script type="module" src="./moviles.js?v=20261222-tele"></script>
+<script type="module" src="./figuras.js?v=20261222-tele"></script>
 </head>
 <body>
 
@@ -71,18 +73,20 @@
       <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section aria-labelledby="ideaDer" data-diapositiva="una">
+  <section data-contexto aria-labelledby="ideaDer">
     <header class="section-header">
       <h2 class="section-header__title" id="ideaDer">
         <span class="lesson-section__kicker">Idea central</span> La pendiente en un punto
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">La derivada de f en a: la pendiente de la tangente en (a, f(a)).</p>
-      <div class="tele-formulas">
-        <p><span>f'(a) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="fr"><span class="fr__n">f(a + h) − f(a)</span><span class="fr__d">h</span></span></span></p>
+    <div class="movil abre" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La derivada en un punto es la pendiente de la tangente.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Q está a</span><span><span data-dice="h"></span></span></p><p><span class="tele-formulas__rotulo">Pendiente</span><span><span data-dice="cociente"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="que"></span></p>
       </div>
-      <p class="tele-idea__apoyo">Se lee «f prima de a».</p>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="secante" data-o='{}' role="group" aria-label="La curva x cuadrada entre 2, con un punto fijo, P, en x igual a 1, y otro, Q, que se acerca a él. En color, la recta que pasa por los dos."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>Cuando Q llega a P, la secante se vuelve la tangente.</strong> Su pendiente es la derivada en ese punto.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="h"></span></span> <span class="expresion"><span data-dice="m"></span></span></p><p><span data-dice="que"></span></p></div>
     </div>
     <article class="reading-block" data-solo-lectura>
       <header class="reading-block__header">
@@ -94,10 +98,10 @@
           <strong>derivada</strong> mide esa pendiente en un solo punto.</p>
         <p>Toma dos puntos de la curva: (a, f(a)) y, un poco más allá, (a + h, f(a + h)). La recta que pasa por los dos es
           una <strong>secante</strong>. Su pendiente es lo que sube entre lo que avanza:
-          <span class="expresion"><span class="fr"><span class="fr__n">f(a + h) − f(a)</span><span class="fr__d">h</span></span></span>. Si acercas h a 0, el segundo punto se acerca al primero
+          <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">f(a + h) − f(a)</span><span class="fr__d">h</span></span></span>.</span> Si acercas h a 0, el segundo punto se acerca al primero
           y la secante se vuelve la <strong>tangente</strong>, la recta que toca la curva justo en ese punto. Su pendiente
           es la derivada de f en a:
-          <span class="expresion">f'(a) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="fr"><span class="fr__n">f(a + h) − f(a)</span><span class="fr__d">h</span></span></span>. Se lee «f prima de a», y es un límite,
+          <span class="expresion">f'(a) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="junto"><span class="fr"><span class="fr__n">f(a + h) − f(a)</span><span class="fr__d">h</span></span></span>.</span> Se lee «f prima de a», y es un límite,
           como en <a href="./limites.html">Los límites</a>.</p>
         <p>Si sustituyes h = 0, sale 0/0: es un límite indeterminado. Se resuelve como allá: se factoriza la h, se cancela
           y luego se sustituye. Cancelarla se vale porque h se acerca a 0 sin ser 0.</p>
@@ -118,24 +122,23 @@
         <span>Lectura · 3&nbsp;min</span>
       </footer>
     </article>
-    <div data-diapositiva="una" data-solo-proyeccion>
-      <div class="tele-idea">
-        <p class="tele-idea__frase">f'(x), y', dy/dx y D<sub>x</sub>y dicen lo mismo. Con f(x) = x<sup>2</sup>/2:</p>
-        <div class="tele-formulas der-formulas-par">
-          <p><span class="tele-formulas__rotulo">Un número</span><span>f'(1) = 1</span></p>
-          <p><span class="tele-formulas__rotulo">Una función</span><span>f'(x) = x</span></p>
-        </div>
+    <div class="movil" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En un punto es un número; en todos, otra función. Con f(x) = <span class="junto"><span class="fr"><span class="fr__n">x²</span><span class="fr__d">2</span></span>:</span></p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">En un punto</span><span><span data-dice="uno"></span></span></p><p><span class="tele-formulas__rotulo">En cualquiera</span><span>f'(x) = x</span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="baja"></span></p>
       </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="pendientes" data-o='{}' role="group" aria-label="La curva x cuadrada entre 2 y, en color, su tangente en un punto que se mueve. El escalón avanza 1 y sube lo que vale la pendiente."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>En cada punto, la pendiente vale lo mismo que x.</strong> Por eso la derivada es otra función: f'(x) = x.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="x"></span></span> <span class="expresion"><span data-dice="uno"></span></span></p><p><span data-dice="baja"></span></p></div>
     </div>
-    <div data-diapositiva="una" data-solo-proyeccion>
-      <div class="tele-idea">
-        <p class="tele-idea__frase">La derivada también es la rapidez de cambio:</p>
-        <div class="tele-formulas der-formulas-par">
-          <p><span class="tele-formulas__rotulo">El área</span><span>A = x<sup>2</sup></span></p>
-          <p><span class="tele-formulas__rotulo">Su derivada</span><span>A' = 2x</span></p>
-        </div>
-        <p class="tele-idea__apoyo">Con lado 5, crece a razón de 10 cm<sup>2</sup> por cm.</p>
+    <div class="movil" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La derivada también es la rapidez de cambio: cuánto crece el área si crece el lado.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">El área</span><span>A = x², con x = 5</span></p><p><span class="tele-formulas__rotulo">Crece</span><span><span data-dice="crecio"></span></span></p><p><span class="tele-formulas__rotulo">Al dividir</span><span><span data-dice="entre"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="casi"></span></p>
       </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="cuadroCrece" data-o='{}' role="group" aria-label="Un cuadrado de lado 5 que crece h de cada lado. En color, lo que se le añade: dos tiras de 5 por h y una esquina."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>El cuadrado crece dos tiras y una esquina.</strong> Haz h cada vez más chica: la esquina casi no cuenta y quedan las dos tiras, 2x.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="h"></span></span> <span class="expresion"><span data-dice="entre"></span></span></p></div>
     </div>
     <p class="editorial-note" data-solo-lectura><strong>En física:</strong> la palabra «potencia» es otra cosa: la
       rapidez con que se hace un trabajo. Cuando esa rapidez cambia, su valor en un instante es una derivada. Lo ves en
@@ -143,10 +146,11 @@
       potencia es x<sup>n</sup>.</p>
     <div data-diapositiva="una" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">En física, «potencia» es otra cosa: la rapidez con que se hace un trabajo.</p>
-        <p class="tele-idea__apoyo">Cuando cambia, su valor en un instante es una derivada. Aquí, potencia es
-          x<sup>n</sup>.</p>
+        <p class="tele-idea__frase">«Potencia» quiere decir dos cosas.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">En física</span><span>P = <span class="fr"><span class="fr__n">trabajo</span><span class="fr__d">tiempo</span></span></span></p><p><span class="tele-formulas__rotulo">Aquí</span><span>x<sup>n</sup></span></p></div>
+        <p class="tele-idea__apoyo">En física es qué tan rápido se hace un trabajo; en un instante, una derivada.</p>
       </div>
+      
     </div>
   </section>
 
@@ -158,12 +162,12 @@
     </header>
     <p class="section-intro" data-solo-lectura>La gráfica de <span class="expresion">f(x) = x<sup>2</sup>/2</span>, en una
       cuadrícula con la misma escala en los dos ejes. El punto P = (1, 0.5) se queda fijo y Q, sobre la curva, se le
-      acerca. La pendiente de la secante PQ es <span class="expresion"><span class="fr"><span class="fr__n">f(1 + h) − f(1)</span><span class="fr__d">h</span></span></span>: arriba,
+      acerca. La pendiente de la secante PQ es <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">f(1 + h) − f(1)</span><span class="fr__d">h</span></span></span>:</span> arriba,
       <span class="expresion"><span class="fr"><span class="fr__n">(1 + h)<sup>2</sup></span><span class="fr__d">2</span></span> − <span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span> =</span>
-      <span class="expresion"><span class="fr"><span class="fr__n">2h + h<sup>2</sup></span><span class="fr__d">2</span></span></span>, y entre h queda
-      <span class="expresion">1 + <span class="fr"><span class="fr__n">h</span><span class="fr__d">2</span></span></span>. Con esa cuenta se llena la tabla.</p>
+      <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">2h + h<sup>2</sup></span><span class="fr__d">2</span></span></span>,</span> y entre h queda
+      <span class="expresion">1 + <span class="junto"><span class="fr"><span class="fr__n">h</span><span class="fr__d">2</span></span></span>.</span> Con esa cuenta se llena la tabla.</p>
     <figure class="leccion-figura der-escena-figura">
-      <svg class="escena-mate der-escena" data-escena-der="secante" viewBox="0 0 640 340" role="img" aria-labelledby="derSecanteTitulo">
+      <svg class="escena-mate der-escena" data-escena-der="secante" viewBox="0 0 640 340" role="img" aria-labelledby="derSecanteTitulo" data-tele-caja="24 1 553 330">
         <title id="derSecanteTitulo">Una cuadrícula con la misma escala en x y en y, y la parábola f de x igual a x
           cuadrada entre 2. El punto P, en (1, 0.5), se queda fijo sobre la curva. Otro punto, Q, aparece en (2, 2), con h
           igual a 1, y la secante PQ pasa por los dos: su pendiente es 1.5. Q baja por la curva hacia P y se detiene con h
@@ -174,7 +178,7 @@
     <div class="leccion-texto">
       <p><strong>La secante se vuelve la tangente.</strong><span data-solo-lectura> Con h = 1, la pendiente es 1.5; con
         0.5, es 1.25; con 0.2, 1.1, y con 0.1, 1.05. Se acerca a 1, y Q nunca llega a P: h no es 0. Ese límite es la
-        pendiente de la tangente: <span class="expresion">f'(1) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> (1 + <span class="fr"><span class="fr__n">h</span><span class="fr__d">2</span></span>) = 1</span>.</span><span data-solo-proyeccion> Su
+        pendiente de la tangente: <span class="expresion">f'(1) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> (1 + <span class="junto"><span class="fr"><span class="fr__n">h</span><span class="fr__d">2</span></span>)</span> = 1</span>.</span><span data-solo-proyeccion> Su
         pendiente se acerca a 1.</span></p>
     </div>
     <div class="practice-actions">
@@ -186,7 +190,7 @@
         en otra cuadrícula con la misma escala, cada pendiente se marca como un punto: en x, a la altura de la pendiente
         que tiene la tangente ahí.</p>
       <figure class="leccion-figura der-escena-figura">
-        <svg class="escena-mate der-escena" data-escena-der="tangente" viewBox="0 0 640 340" role="img" aria-labelledby="derTangenteTitulo">
+        <svg class="escena-mate der-escena" data-escena-der="tangente" viewBox="0 0 640 340" role="img" aria-labelledby="derTangenteTitulo" data-tele-caja="18 10 610 306">
           <title id="derTangenteTitulo">Dos cuadrículas con la misma escala. En la de la izquierda, la parábola f de x igual
             a x cuadrada entre 2, y su tangente, que la toca en un solo punto y queda abajo de ella. La tangente recorre la
             curva de x igual a menos 2 a x igual a 2 y se detiene en menos 2, menos 1, 0, 1 y 2, donde su pendiente es menos
@@ -223,7 +227,7 @@
       </div>
     </div>
     <p class="section-intro" data-solo-lectura>Con x en lugar de a, la definición da la derivada en cada x:
-      <span class="expresion">f'(x) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="fr"><span class="fr__n">f(x + h) − f(x)</span><span class="fr__d">h</span></span></span>. Se saca en cuatro pasos, siempre los mismos.
+      <span class="expresion">f'(x) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="junto"><span class="fr"><span class="fr__n">f(x + h) − f(x)</span><span class="fr__d">h</span></span></span>.</span> Se saca en cuatro pasos, siempre los mismos.
       Con <span class="expresion">f(x) = x<sup>2</sup></span>:</p>
     <ol class="worked-steps" data-solo-lectura>
       <li><span class="worked-steps__label">Sustituye</span><p>Cambia x por x + h y desarrolla con el binomio al cuadrado
@@ -245,35 +249,26 @@
         pendiente, la misma en todos lados.</p></li>
       <li><span class="worked-steps__label">En un punto</span><p>La guía pregunta qué expresión da la derivada de
         <span class="expresion">f(x) = x<sup>3</sup></span> en x = 3. Es
-        <span class="expresion">f'(3) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="fr"><span class="fr__n">(3 + h)<sup>3</sup> − 3<sup>3</sup></span><span class="fr__d">h</span></span></span>. Con el cubo de un
+        <span class="expresion">f'(3) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="junto"><span class="fr"><span class="fr__n">(3 + h)<sup>3</sup> − 3<sup>3</sup></span><span class="fr__d">h</span></span></span>.</span> Con el cubo de un
         binomio, <span class="expresion">(3 + h)<sup>3</sup> =</span>
         <span class="expresion">27 + 27h + 9h<sup>2</sup> + h<sup>3</sup></span>; al restar 27 y dividir entre h queda
         <span class="expresion">27 + 9h + h<sup>2</sup></span>, que se acerca a 27: f'(3) = 27.</p></li>
     </ol>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Con f(x) = x<sup>2</sup>:</p>
-        <div class="tele-pizarron">
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Resta</p>
-            <p>(x + h)<sup>2</sup> − x<sup>2</sup></p>
-            <p>= 2xh + h<sup>2</sup></p>
-          </div>
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Divide</p>
-            <p><span class="fr"><span class="fr__n">2xh + h<sup>2</sup></span><span class="fr__d">h</span></span> = 2x + h</p>
-            <p><span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> (2x + h) = 2x</p>
-          </div>
-        </div>
+        <p class="tele-idea__frase">¿Y la derivada de f(x) = x²? Con la definición.</p>
+        <div class="tele-pizarron tele-pizarron--pila"><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">Resta</p><p>(x + h)² − x²</p><p>= 2xh + h²</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">Divide</p><p><span class="fr"><span class="fr__n">2xh + h²</span><span class="fr__d">h</span></span> = 2x + h</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">El límite</p><p>f'(x) = 2x</p></div></div>
+        
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[0,6.4],"y":[0,6.4],"reja":50,"numeros":false,"margen":[40,30,26,34],"zonas":[{"puntos":[[4.6,0],[5.8,0],[5.8,5.8],[0,5.8],[0,4.6],[4.6,4.6]]}],"segmentos":[{"p":[0,0,4.6,0],"t":"x","d":"s"},{"p":[0,0,0,4.6],"t":"x","d":"o"},{"p":[4.6,0,4.6,5.8]},{"p":[0,4.6,5.8,4.6]},{"p":[4.6,0,5.8,0],"e":"acento","t":"h","d":"s"},{"p":[0,4.6,0,5.8],"e":"acento","t":"h","d":"o"},{"p":[5.8,0,5.8,5.8],"e":"acento fina"},{"p":[0,5.8,5.8,5.8],"e":"acento fina"}],"notas":[{"p":[2.3,2.3],"t":"x^2"},{"p":[5.2,2.3],"t":"xh","c":"fg-t--acento"},{"p":[2.3,5.2],"t":"xh","c":"fg-t--acento"},{"p":[5.2,5.2],"t":"h^2","c":"fg-t--acento"}]}' role="img" aria-label="Un cuadrado de lado x que crece h: se le añaden dos tiras de x por h y una esquina de h por h."></svg></figure>
     </div>
     <div data-diapositiva="una" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">La guía: la derivada de x<sup>3</sup> en x = 3.</p>
+        <p class="tele-idea__frase">La guía: la derivada de x<sup>3</sup> en x = 3.</p>
         <div class="tele-formulas">
           <p><span>f'(3) = <span class="lim"><span class="lim__op">lím</span><span class="lim__x">h → 0</span></span> <span class="fr"><span class="fr__n">(3 + h)<sup>3</sup> − 3<sup>3</sup></span><span class="fr__d">h</span></span></span></p>
         </div>
-        <p class="tele-idea__apoyo">Simplifica: 27 + 9h + h<sup>2</sup> → 27.</p>
+        <p class="tele-idea__apoyo">Simplifica: 27 + 9h + h<sup>2</sup> → 27.</p>
       </div>
     </div>
   </section>
@@ -295,7 +290,7 @@
     </div>
     <p class="section-intro" data-solo-lectura>Por definición siempre sale, pero es largo. Con la definición se demuestran
       unas fórmulas, y con ellas se deriva en un renglón. Aquí van con la notación
-      <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span></span>, que se lee «la derivada de».</p>
+      <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span></span>,</span> que se lee «la derivada de».</p>
     <ol class="worked-steps" data-solo-lectura>
       <li><span class="worked-steps__label">Una constante</span><p>La derivada de una constante es 0:
         <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span> 7 = 0</span>. Su gráfica es una recta horizontal, de pendiente 0. Y la de x es
@@ -308,9 +303,9 @@
       <li><span class="worked-steps__label">Negativo o fracción</span><p>La regla también vale si n es negativo o una
         fracción. Primero se escribe como potencia, como en <a href="./potencias-radicales.html">Potencias y radicales</a>:
         <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span> = x<sup>−3</sup></span>, así que su derivada es
-        <span class="expresion">−3x<sup>−4</sup> = −<span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></span>. Y
+        <span class="expresion">−3x<sup>−4</sup> = −<span class="junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></span>.</span> Y
         <span class="expresion">√x = x<sup>1/2</sup></span>: su derivada es
-        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>x<sup>−1/2</sup> = <span class="fr"><span class="fr__n">1</span><span class="fr__d">2√x</span></span></span>.</p></li>
+        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>x<sup>−1/2</sup> = <span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2√x</span></span></span>.</span></p></li>
       <li><span class="worked-steps__label">Por un número</span><p>
         <span class="expresion">(cf)' = cf'</span>: el número espera y se deriva lo demás.
         <span class="expresion">(5x<sup>3</sup>)' = 5 · 3x<sup>2</sup> =</span>
@@ -326,7 +321,7 @@
         <div class="tele-pizarron">
           <div class="tele-pizarron__columna">
             <p class="tele-pizarron__rotulo">Negativo</p>
-            <p>(<span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span>)' = (x<sup>−3</sup>)'</p>
+            <p><span class="junto">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span>)</span>' = (x<sup>−3</sup>)'</p>
             <p>= −3x<sup>−4</sup></p>
             <p>= −<span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></p>
           </div>
@@ -365,13 +360,13 @@
         <p class="tele-idea__frase">El producto y el cociente tienen su propia regla:</p>
         <div class="tele-formulas der-formulas-par">
           <p><span class="tele-formulas__rotulo">El producto</span><span>(uv)' = uv' + vu'</span></p>
-          <p><span class="tele-formulas__rotulo">El cociente</span><span>(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>)' = <span class="fr"><span class="fr__n">vu' − uv'</span><span class="fr__d">v<sup>2</sup></span></span></span></p>
+          <p><span class="tele-formulas__rotulo">El cociente</span><span><span class="junto">(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>)</span>' = <span class="fr"><span class="fr__n">vu' − uv'</span><span class="fr__d">v<sup>2</sup></span></span></span></p>
         </div>
       </div>
       <ol class="worked-steps" data-solo-lectura>
         <li><span class="worked-steps__label">El producto</span><p>
           <span class="expresion">(uv)' = uv' + vu'</span>, o
-          <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span>(uv) = u<span class="fr"><span class="fr__n">dv</span><span class="fr__d">dx</span></span> + v<span class="fr"><span class="fr__n">du</span><span class="fr__d">dx</span></span></span>: cada factor por la derivada del
+          <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span>(uv) = u<span class="fr"><span class="fr__n">dv</span><span class="fr__d">dx</span></span> + v<span class="junto"><span class="fr"><span class="fr__n">du</span><span class="fr__d">dx</span></span></span>:</span> cada factor por la derivada del
           otro, y se suman. Con <span class="expresion">(x<sup>2</sup> + 1)(3x − 2)</span>:
           <span class="expresion">u = x<sup>2</sup> + 1</span> y <span class="expresion">u' = 2x</span>;
           <span class="expresion">v = 3x − 2</span> y <span class="expresion">v' = 3</span>. Queda
@@ -379,49 +374,31 @@
           <span class="expresion">3x<sup>2</sup> + 3 + 6x<sup>2</sup> − 4x =</span>
           <span class="expresion">9x<sup>2</sup> − 4x + 3</span>.</p></li>
         <li><span class="worked-steps__label">El cociente</span><p>
-          <span class="expresion">(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>)' = <span class="fr"><span class="fr__n">vu' − uv'</span><span class="fr__d">v<sup>2</sup></span></span></span>, o
-          <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span>(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>) = <span class="fr"><span class="fr__n">v · du/dx − u · dv/dx</span><span class="fr__d">v<sup>2</sup></span></span></span>: abajo por la
+          <span class="expresion"><span class="junto">(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>)</span>' = <span class="junto"><span class="fr"><span class="fr__n">vu' − uv'</span><span class="fr__d">v<sup>2</sup></span></span></span>,</span> o
+          <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span><span class="junto">(<span class="fr"><span class="fr__n">u</span><span class="fr__d">v</span></span>)</span> = <span class="junto"><span class="fr"><span class="fr__n">v · du/dx − u · dv/dx</span><span class="fr__d">v<sup>2</sup></span></span></span>:</span> abajo por la
           derivada de arriba, menos arriba por la derivada de abajo, y todo entre abajo al cuadrado. Con
-          <span class="expresion"><span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 3</span></span></span>: <span class="expresion">u' = 2</span> y
+          <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 3</span></span></span>:</span> <span class="expresion">u' = 2</span> y
           <span class="expresion">v' = 1</span>. Queda
           <span class="expresion"><span class="fr"><span class="fr__n">(x − 3)(2) − (2x + 1)(1)</span><span class="fr__d">(x − 3)<sup>2</sup></span></span> =</span>
           <span class="expresion"><span class="fr"><span class="fr__n">2x − 6 − 2x − 1</span><span class="fr__d">(x − 3)<sup>2</sup></span></span> =</span>
-          <span class="expresion">−<span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></span>.</p></li>
+          <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></span>.</span></p></li>
       </ol>
-      <div data-diapositiva="una" data-solo-proyeccion>
-        <div class="tele-idea">
-          <p class="tele-idea__frase">Con (x<sup>2</sup> + 1)(3x − 2):</p>
-          <div class="tele-pizarron">
-            <div class="tele-pizarron__columna">
-              <p class="tele-pizarron__rotulo">Partes</p>
-              <p>u = x<sup>2</sup> + 1, u' = 2x</p>
-              <p>v = 3x − 2, v' = 3</p>
-            </div>
-            <div class="tele-pizarron__columna">
-              <p class="tele-pizarron__rotulo">La regla</p>
-              <p>3(x<sup>2</sup> + 1) + 2x(3x − 2)</p>
-              <p>= 9x<sup>2</sup> − 4x + 3</p>
-            </div>
-          </div>
-        </div>
+      <div data-diapositiva="dos" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿La derivada de (x² + 1)(3x − 2)?</p>
+        <div class="tele-pizarron tele-pizarron--pila"><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">Las partes</p><p>u = x² + 1, u' = 2x</p><p>v = 3x − 2, v' = 3</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">La regla</p><p>3(x² + 1) + 2x(3x − 2)</p><p>= 9x² − 4x + 3</p></div></div>
+        <p class="tele-idea__apoyo">Crecen los dos lados: una tira por cada uno.</p>
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[0,7],"y":[0,5.6],"reja":50,"numeros":false,"margen":[40,34,26,34],"zonas":[{"puntos":[[5.6,0],[6.6,0],[6.6,4],[5.6,4]]},{"puntos":[[0,4],[5.6,4],[5.6,5],[0,5]]}],"segmentos":[{"p":[0,0,5.6,0],"t":"u","d":"s"},{"p":[0,0,0,4],"t":"v","d":"o"},{"p":[5.6,0,5.6,4]},{"p":[0,4,5.6,4]},{"p":[5.6,0,6.6,0],"e":"acento"},{"p":[6.6,0,6.6,4],"e":"acento"},{"p":[5.6,4,6.6,4],"e":"acento"},{"p":[0,4,0,5],"e":"acento"},{"p":[0,5,5.6,5],"e":"acento"},{"p":[5.6,4,5.6,5],"e":"acento"}],"notas":[{"p":[2.8,2],"t":"uv"},{"p":[2.8,4.5],"t":"uv&#39;","c":"fg-t--acento"},{"p":[6.1,2],"t":"vu&#39;","c":"fg-t--acento"}]}' role="img" aria-label="Un rectángulo de lados u y v que crece: se le añaden una tira de u por v prima y otra de v por u prima."></svg></figure>
+    </div>
       <div data-diapositiva="una" data-solo-proyeccion>
-        <div class="tele-idea">
-          <p class="tele-idea__frase">Con (2x + 1)/(x − 3):</p>
-          <div class="tele-pizarron">
-            <div class="tele-pizarron__columna">
-              <p class="tele-pizarron__rotulo">Partes</p>
-              <p>u = 2x + 1, u' = 2</p>
-              <p>v = x − 3, v' = 1</p>
-            </div>
-            <div class="tele-pizarron__columna">
-              <p class="tele-pizarron__rotulo">La regla</p>
-              <p><span class="fr"><span class="fr__n">(x − 3)(2) − (2x + 1)(1)</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></p>
-              <p>= −<span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></p>
-            </div>
-          </div>
-        </div>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">¿La derivada de <span class="junto"><span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 3</span></span>?</span></p>
+        <div class="tele-pizarron"><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">Las partes</p><p>u = 2x + 1, u' = 2</p><p>v = x − 3, v' = 1</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">La regla</p><p><span class="fr"><span class="fr__n">(x − 3)(2) − (2x + 1)(1)</span><span class="fr__d">(x − 3)²</span></span></p><p>= −<span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)²</span></span></p></div></div>
+        
       </div>
+      
+    </div>
     </div>
 
     <div class="der-bloque" data-diapositiva="una">
@@ -430,7 +407,7 @@
         potencia de una función: afuera, la cuarta potencia; adentro, <span class="expresion">u = 3x<sup>2</sup> − 2</span>.
         La regla de la cadena dice: la derivada de afuera, evaluada en lo de adentro, por la derivada de adentro. Para
         una potencia, <span class="expresion">(u<sup>n</sup>)' = nu<sup>n − 1</sup> · u'</span>, o
-        <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span> u<sup>n</sup> = nu<sup>n − 1</sup><span class="fr"><span class="fr__n">du</span><span class="fr__d">dx</span></span></span>. Con el seno, la exponencial o el logaritmo afuera se
+        <span class="expresion"><span class="fr"><span class="fr__n">d</span><span class="fr__d">dx</span></span> u<sup>n</sup> = nu<sup>n − 1</sup><span class="junto"><span class="fr"><span class="fr__n">du</span><span class="fr__d">dx</span></span></span>.</span> Con el seno, la exponencial o el logaritmo afuera se
         hace igual; lo ves en <a href="./derivadas-trascendentes.html">Derivadas de funciones trascendentes</a>.</p>
       <div class="tele-idea" data-solo-proyeccion>
         <p class="tele-idea__frase">La regla de la cadena: la derivada de afuera, por la de adentro.</p>
@@ -448,7 +425,7 @@
           <span class="expresion">√(2x + 1) = (2x + 1)<sup>1/2</sup></span>, con <span class="expresion">u = 2x + 1</span>
           y <span class="expresion">u' = 2</span>:
           <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(2x + 1)<sup>−1/2</sup> · 2 =</span>
-          <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">√(2x + 1)</span></span></span>.</p></li>
+          <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">√(2x + 1)</span></span></span>.</span></p></li>
       </ol>
       <div data-diapositiva="una" data-solo-proyeccion>
         <div class="tele-idea">
@@ -471,28 +448,29 @@
     </div>
   </section>
 
-  <section aria-labelledby="reglasTangente" data-diapositiva="dos" data-figura="compacta">
+  <section data-contexto aria-labelledby="reglasTangente">
     <header class="section-header">
       <h2 class="section-header__title" id="reglasTangente">
         <span class="lesson-section__kicker">Reglas</span> La tangente y la normal
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">La normal es perpendicular a la tangente.</p>
-      <div class="tele-formulas der-formulas-par">
-        <p><span class="tele-formulas__rotulo">La pendiente</span><span>m = f'(a)</span></p>
-        <p><span class="tele-formulas__rotulo">La tangente</span><span>y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span></p>
-        <p><span class="tele-formulas__rotulo">La normal</span><span>y − y<sub>1</sub> = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span>(x − x<sub>1</sub>)</span></p>
-      </div>
-    </div>
     <p class="section-intro" data-solo-lectura>La tangente en x = a pasa por (a, f(a)) y tiene pendiente
       <span class="expresion">m = f'(a)</span>. Con el punto y la pendiente, su ecuación sale con la forma
       punto-pendiente de <a href="./recta.html">La recta</a>:
       <span class="expresion">y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span>. La <strong>normal</strong> pasa por el
       mismo punto y es perpendicular a la tangente. Como dos perpendiculares cumplen
       <span class="expresion">m<sub>1</sub> · m<sub>2</sub> = −1</span>, su pendiente es
-      <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>, si m ≠ 0.</p>
-    <figure class="leccion-figura" data-lado="figura"><svg class="der-fig der-fig--tn" viewBox="0 0 208 180" role="img" aria-labelledby="fig-tn"><title id="fig-tn">Unos ejes con la misma escala en x y en y, y la parábola f de x igual a x cuadrada menos 4x más 5, con su vértice en (2, 1). En el punto (3, 2) la toca la recta tangente, y igual a 2x menos 4, de pendiente 2, que queda abajo de la parábola. Por el mismo punto pasa la normal, y igual a menos un medio de x más siete medios, de pendiente menos un medio, perpendicular a la tangente: una marca de ángulo recto lo señala.</title><path class="der-fig__rejilla" d="M48 158V8M78 158V8M108 158V8M138 158V8M168 158V8M198 158V8M18 128H198M18 98H198M18 68H198M18 38H198M18 8H198"/><path class="der-fig__eje" d="M18 158H198M18 158V8"/><text x="48" y="173" class="der-fig__marca" text-anchor="middle">1</text><text x="78" y="173" class="der-fig__marca" text-anchor="middle">2</text><text x="108" y="173" class="der-fig__marca" text-anchor="middle">3</text><text x="138" y="173" class="der-fig__marca" text-anchor="middle">4</text><text x="168" y="173" class="der-fig__marca" text-anchor="middle">5</text><text x="198" y="173" class="der-fig__marca" text-anchor="middle">6</text><text x="12" y="132" class="der-fig__marca" text-anchor="end">1</text><text x="12" y="102" class="der-fig__marca" text-anchor="end">2</text><text x="12" y="72" class="der-fig__marca" text-anchor="end">3</text><text x="12" y="42" class="der-fig__marca" text-anchor="end">4</text><text x="12" y="12" class="der-fig__marca" text-anchor="end">5</text><text x="12" y="173" class="der-fig__marca" text-anchor="end">0</text><path class="der-fig__curva" d="M18 8L18.4 9.59L18.8 11.18L19.2 12.75L19.6 14.31L20 15.87L20.4 17.41L20.8 18.94L21.2 20.46L21.6 21.97L22 23.47L22.4 24.95L22.8 26.43L23.2 27.9L23.6 29.35L24 30.8L24.4 32.23L24.8 33.66L25.2 35.07L25.6 36.47L26 37.87L26.4 39.25L26.8 40.62L27.2 41.98L27.6 43.33L28 44.67L28.4 45.99L28.8 47.31L29.2 48.62L29.6 49.91L30 51.2L30.4 52.47L30.8 53.74L31.2 54.99L31.6 56.23L32 57.47L32.4 58.69L32.8 59.9L33.2 61.1L33.6 62.29L34 63.47L34.4 64.63L34.8 65.79L35.2 66.94L35.6 68.07L36 69.2L36.4 70.31L36.8 71.42L37.2 72.51L37.6 73.59L38 74.67L38.4 75.73L38.8 76.78L39.2 77.82L39.6 78.85L40 79.87L40.4 80.87L40.8 81.87L41.2 82.86L41.6 83.83L42 84.8L42.4 85.75L42.8 86.7L43.2 87.63L43.6 88.55L44 89.47L44.4 90.37L44.8 91.26L45.2 92.14L45.6 93.01L46 93.87L46.4 94.71L46.8 95.55L47.2 96.38L47.6 97.19L48 98L48.4 98.79L48.8 99.58L49.2 100.35L49.6 101.11L50 101.87L50.4 102.61L50.8 103.34L51.2 104.06L51.6 104.77L52 105.47L52.4 106.15L52.8 106.83L53.2 107.5L53.6 108.15L54 108.8L54.4 109.43L54.8 110.06L55.2 110.67L55.6 111.27L56 111.87L56.4 112.45L56.8 113.02L57.2 113.58L57.6 114.13L58 114.67L58.4 115.19L58.8 115.71L59.2 116.22L59.6 116.71L60 117.2L60.4 117.67L60.8 118.14L61.2 118.59L61.6 119.03L62 119.47L62.4 119.89L62.8 120.3L63.2 120.7L63.6 121.09L64 121.47L64.4 121.83L64.8 122.19L65.2 122.54L65.6 122.87L66 123.2L66.4 123.51L66.8 123.82L67.2 124.11L67.6 124.39L68 124.67L68.4 124.93L68.8 125.18L69.2 125.42L69.6 125.65L70 125.87L70.4 126.07L70.8 126.27L71.2 126.46L71.6 126.63L72 126.8L72.4 126.95L72.8 127.1L73.2 127.23L73.6 127.35L74 127.47L74.4 127.57L74.8 127.66L75.2 127.74L75.6 127.81L76 127.87L76.4 127.91L76.8 127.95L77.2 127.98L77.6 127.99L78 128L78.4 127.99L78.8 127.98L79.2 127.95L79.6 127.91L80 127.87L80.4 127.81L80.8 127.74L81.2 127.66L81.6 127.57L82 127.47L82.4 127.35L82.8 127.23L83.2 127.1L83.6 126.95L84 126.8L84.4 126.63L84.8 126.46L85.2 126.27L85.6 126.07L86 125.87L86.4 125.65L86.8 125.42L87.2 125.18L87.6 124.93L88 124.67L88.4 124.39L88.8 124.11L89.2 123.82L89.6 123.51L90 123.2L90.4 122.87L90.8 122.54L91.2 122.19L91.6 121.83L92 121.47L92.4 121.09L92.8 120.7L93.2 120.3L93.6 119.89L94 119.47L94.4 119.03L94.8 118.59L95.2 118.14L95.6 117.67L96 117.2L96.4 116.71L96.8 116.22L97.2 115.71L97.6 115.19L98 114.67L98.4 114.13L98.8 113.58L99.2 113.02L99.6 112.45L100 111.87L100.4 111.27L100.8 110.67L101.2 110.06L101.6 109.43L102 108.8L102.4 108.15L102.8 107.5L103.2 106.83L103.6 106.15L104 105.47L104.4 104.77L104.8 104.06L105.2 103.34L105.6 102.61L106 101.87L106.4 101.11L106.8 100.35L107.2 99.58L107.6 98.79L108 98L108.4 97.19L108.8 96.38L109.2 95.55L109.6 94.71L110 93.87L110.4 93.01L110.8 92.14L111.2 91.26L111.6 90.37L112 89.47L112.4 88.55L112.8 87.63L113.2 86.7L113.6 85.75L114 84.8L114.4 83.83L114.8 82.86L115.2 81.87L115.6 80.87L116 79.87L116.4 78.85L116.8 77.82L117.2 76.78L117.6 75.73L118 74.67L118.4 73.59L118.8 72.51L119.2 71.42L119.6 70.31L120 69.2L120.4 68.07L120.8 66.94L121.2 65.79L121.6 64.63L122 63.47L122.4 62.29L122.8 61.1L123.2 59.9L123.6 58.69L124 57.47L124.4 56.23L124.8 54.99L125.2 53.74L125.6 52.47L126 51.2L126.4 49.91L126.8 48.62L127.2 47.31L127.6 45.99L128 44.67L128.4 43.33L128.8 41.98L129.2 40.62L129.6 39.25L130 37.87L130.4 36.47L130.8 35.07L131.2 33.66L131.6 32.23L132 30.8L132.4 29.35L132.8 27.9L133.2 26.43L133.6 24.95L134 23.47L134.4 21.97L134.8 20.46L135.2 18.94L135.6 17.41L136 15.87L136.4 14.31L136.8 12.75L137.2 11.18L137.6 9.59L138 8"/><path class="der-fig__tangente" d="M78 158L78.94 156.13L79.88 154.25L80.81 152.38L81.75 150.5L82.69 148.63L83.63 146.75L84.56 144.88L85.5 143L86.44 141.13L87.38 139.25L88.31 137.38L89.25 135.5L90.19 133.63L91.13 131.75L92.06 129.88L93 128L93.94 126.13L94.88 124.25L95.81 122.38L96.75 120.5L97.69 118.63L98.63 116.75L99.56 114.88L100.5 113L101.44 111.13L102.38 109.25L103.31 107.38L104.25 105.5L105.19 103.63L106.13 101.75L107.06 99.88L108 98L108.94 96.13L109.88 94.25L110.81 92.38L111.75 90.5L112.69 88.63L113.63 86.75L114.56 84.88L115.5 83L116.44 81.13L117.38 79.25L118.31 77.38L119.25 75.5L120.19 73.63L121.13 71.75L122.06 69.88L123 68L123.94 66.13L124.88 64.25L125.81 62.38L126.75 60.5L127.69 58.63L128.63 56.75L129.56 54.88L130.5 53L131.44 51.13L132.38 49.25L133.31 47.38L134.25 45.5L135.19 43.63L136.13 41.75L137.06 39.88L138 38L138.94 36.13L139.88 34.25L140.81 32.38L141.75 30.5L142.69 28.63L143.63 26.75L144.56 24.88L145.5 23L146.44 21.13L147.38 19.25L148.31 17.38L149.25 15.5L150.19 13.63L151.13 11.75L152.06 9.88L153 8"/><path class="der-fig__normal" d="M18 53L20.25 54.13L22.5 55.25L24.75 56.37L27 57.5L29.25 58.63L31.5 59.75L33.75 60.88L36 62L38.25 63.13L40.5 64.25L42.75 65.38L45 66.5L47.25 67.63L49.5 68.75L51.75 69.88L54 71L56.25 72.13L58.5 73.25L60.75 74.38L63 75.5L65.25 76.63L67.5 77.75L69.75 78.88L72 80L74.25 81.13L76.5 82.25L78.75 83.38L81 84.5L83.25 85.63L85.5 86.75L87.75 87.88L90 89L92.25 90.13L94.5 91.25L96.75 92.38L99 93.5L101.25 94.63L103.5 95.75L105.75 96.88L108 98L110.25 99.13L112.5 100.25L114.75 101.38L117 102.5L119.25 103.63L121.5 104.75L123.75 105.88L126 107L128.25 108.13L130.5 109.25L132.75 110.38L135 111.5L137.25 112.63L139.5 113.75L141.75 114.88L144 116L146.25 117.13L148.5 118.25L150.75 119.38L153 120.5L155.25 121.63L157.5 122.75L159.75 123.88L162 125L164.25 126.13L166.5 127.25L168.75 128.38L171 129.5L173.25 130.63L175.5 131.75L177.75 132.88L180 134L182.25 135.13L184.5 136.25L186.75 137.38L189 138.5L191.25 139.63L193.5 140.75L195.75 141.88L198 143"/><path class="der-fig__angulo" d="M103.71 106.59L112.29 110.88L116.59 102.29"/><circle class="der-fig__punto" cx="108" cy="98" r="3.6"/><text x="116.1" y="95.6" class="der-fig__texto" text-anchor="start">(3, 2)</text><text x="142.5" y="46.4" class="der-fig__texto" text-anchor="start">tangente</text><text x="196.5" y="115.4" class="der-fig__texto" text-anchor="end">normal</text></svg></figure>
+      <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>,</span> si m ≠ 0.</p>
+    <div class="movil abre" data-solo-proyeccion data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">La derivada da la pendiente de la tangente. La normal es perpendicular a ella.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">La tangente</span><span><span data-dice="tangente"></span></span></p><p><span class="tele-formulas__rotulo">Su pendiente</span><span>f'(a): <span data-dice="m"></span></span></p><p><span class="tele-formulas__rotulo">La normal</span><span><span data-dice="normal"></span></span></p></div>
+        <p class="tele-idea__apoyo">La de la normal: volteada y con el signo contrario.</p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="tangenteNormal" data-o='{}' role="group" aria-label="La parábola x cuadrada menos 4x más 5, con su tangente, en color, y su normal en un punto que se mueve."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p>La derivada da la pendiente de la tangente. La normal es perpendicular a ella.</p></div>
+    </div>
+    <figure class="leccion-figura" data-solo-lectura><svg class="der-fig der-fig--tn" viewBox="0 0 208 180" role="img" aria-labelledby="fig-tn"><title id="fig-tn">Unos ejes con la misma escala en x y en y, y la parábola f de x igual a x cuadrada menos 4x más 5, con su vértice en (2, 1). En el punto (3, 2) la toca la recta tangente, y igual a 2x menos 4, de pendiente 2, que queda abajo de la parábola. Por el mismo punto pasa la normal, y igual a menos un medio de x más siete medios, de pendiente menos un medio, perpendicular a la tangente: una marca de ángulo recto lo señala.</title><path class="der-fig__rejilla" d="M48 158V8M78 158V8M108 158V8M138 158V8M168 158V8M198 158V8M18 128H198M18 98H198M18 68H198M18 38H198M18 8H198"/><path class="der-fig__eje" d="M18 158H198M18 158V8"/><text x="48" y="173" class="der-fig__marca" text-anchor="middle">1</text><text x="78" y="173" class="der-fig__marca" text-anchor="middle">2</text><text x="108" y="173" class="der-fig__marca" text-anchor="middle">3</text><text x="138" y="173" class="der-fig__marca" text-anchor="middle">4</text><text x="168" y="173" class="der-fig__marca" text-anchor="middle">5</text><text x="198" y="173" class="der-fig__marca" text-anchor="middle">6</text><text x="12" y="132" class="der-fig__marca" text-anchor="end">1</text><text x="12" y="102" class="der-fig__marca" text-anchor="end">2</text><text x="12" y="72" class="der-fig__marca" text-anchor="end">3</text><text x="12" y="42" class="der-fig__marca" text-anchor="end">4</text><text x="12" y="12" class="der-fig__marca" text-anchor="end">5</text><text x="12" y="173" class="der-fig__marca" text-anchor="end">0</text><path class="der-fig__curva" d="M18 8L18.4 9.59L18.8 11.18L19.2 12.75L19.6 14.31L20 15.87L20.4 17.41L20.8 18.94L21.2 20.46L21.6 21.97L22 23.47L22.4 24.95L22.8 26.43L23.2 27.9L23.6 29.35L24 30.8L24.4 32.23L24.8 33.66L25.2 35.07L25.6 36.47L26 37.87L26.4 39.25L26.8 40.62L27.2 41.98L27.6 43.33L28 44.67L28.4 45.99L28.8 47.31L29.2 48.62L29.6 49.91L30 51.2L30.4 52.47L30.8 53.74L31.2 54.99L31.6 56.23L32 57.47L32.4 58.69L32.8 59.9L33.2 61.1L33.6 62.29L34 63.47L34.4 64.63L34.8 65.79L35.2 66.94L35.6 68.07L36 69.2L36.4 70.31L36.8 71.42L37.2 72.51L37.6 73.59L38 74.67L38.4 75.73L38.8 76.78L39.2 77.82L39.6 78.85L40 79.87L40.4 80.87L40.8 81.87L41.2 82.86L41.6 83.83L42 84.8L42.4 85.75L42.8 86.7L43.2 87.63L43.6 88.55L44 89.47L44.4 90.37L44.8 91.26L45.2 92.14L45.6 93.01L46 93.87L46.4 94.71L46.8 95.55L47.2 96.38L47.6 97.19L48 98L48.4 98.79L48.8 99.58L49.2 100.35L49.6 101.11L50 101.87L50.4 102.61L50.8 103.34L51.2 104.06L51.6 104.77L52 105.47L52.4 106.15L52.8 106.83L53.2 107.5L53.6 108.15L54 108.8L54.4 109.43L54.8 110.06L55.2 110.67L55.6 111.27L56 111.87L56.4 112.45L56.8 113.02L57.2 113.58L57.6 114.13L58 114.67L58.4 115.19L58.8 115.71L59.2 116.22L59.6 116.71L60 117.2L60.4 117.67L60.8 118.14L61.2 118.59L61.6 119.03L62 119.47L62.4 119.89L62.8 120.3L63.2 120.7L63.6 121.09L64 121.47L64.4 121.83L64.8 122.19L65.2 122.54L65.6 122.87L66 123.2L66.4 123.51L66.8 123.82L67.2 124.11L67.6 124.39L68 124.67L68.4 124.93L68.8 125.18L69.2 125.42L69.6 125.65L70 125.87L70.4 126.07L70.8 126.27L71.2 126.46L71.6 126.63L72 126.8L72.4 126.95L72.8 127.1L73.2 127.23L73.6 127.35L74 127.47L74.4 127.57L74.8 127.66L75.2 127.74L75.6 127.81L76 127.87L76.4 127.91L76.8 127.95L77.2 127.98L77.6 127.99L78 128L78.4 127.99L78.8 127.98L79.2 127.95L79.6 127.91L80 127.87L80.4 127.81L80.8 127.74L81.2 127.66L81.6 127.57L82 127.47L82.4 127.35L82.8 127.23L83.2 127.1L83.6 126.95L84 126.8L84.4 126.63L84.8 126.46L85.2 126.27L85.6 126.07L86 125.87L86.4 125.65L86.8 125.42L87.2 125.18L87.6 124.93L88 124.67L88.4 124.39L88.8 124.11L89.2 123.82L89.6 123.51L90 123.2L90.4 122.87L90.8 122.54L91.2 122.19L91.6 121.83L92 121.47L92.4 121.09L92.8 120.7L93.2 120.3L93.6 119.89L94 119.47L94.4 119.03L94.8 118.59L95.2 118.14L95.6 117.67L96 117.2L96.4 116.71L96.8 116.22L97.2 115.71L97.6 115.19L98 114.67L98.4 114.13L98.8 113.58L99.2 113.02L99.6 112.45L100 111.87L100.4 111.27L100.8 110.67L101.2 110.06L101.6 109.43L102 108.8L102.4 108.15L102.8 107.5L103.2 106.83L103.6 106.15L104 105.47L104.4 104.77L104.8 104.06L105.2 103.34L105.6 102.61L106 101.87L106.4 101.11L106.8 100.35L107.2 99.58L107.6 98.79L108 98L108.4 97.19L108.8 96.38L109.2 95.55L109.6 94.71L110 93.87L110.4 93.01L110.8 92.14L111.2 91.26L111.6 90.37L112 89.47L112.4 88.55L112.8 87.63L113.2 86.7L113.6 85.75L114 84.8L114.4 83.83L114.8 82.86L115.2 81.87L115.6 80.87L116 79.87L116.4 78.85L116.8 77.82L117.2 76.78L117.6 75.73L118 74.67L118.4 73.59L118.8 72.51L119.2 71.42L119.6 70.31L120 69.2L120.4 68.07L120.8 66.94L121.2 65.79L121.6 64.63L122 63.47L122.4 62.29L122.8 61.1L123.2 59.9L123.6 58.69L124 57.47L124.4 56.23L124.8 54.99L125.2 53.74L125.6 52.47L126 51.2L126.4 49.91L126.8 48.62L127.2 47.31L127.6 45.99L128 44.67L128.4 43.33L128.8 41.98L129.2 40.62L129.6 39.25L130 37.87L130.4 36.47L130.8 35.07L131.2 33.66L131.6 32.23L132 30.8L132.4 29.35L132.8 27.9L133.2 26.43L133.6 24.95L134 23.47L134.4 21.97L134.8 20.46L135.2 18.94L135.6 17.41L136 15.87L136.4 14.31L136.8 12.75L137.2 11.18L137.6 9.59L138 8"/><path class="der-fig__tangente" d="M78 158L78.94 156.13L79.88 154.25L80.81 152.38L81.75 150.5L82.69 148.63L83.63 146.75L84.56 144.88L85.5 143L86.44 141.13L87.38 139.25L88.31 137.38L89.25 135.5L90.19 133.63L91.13 131.75L92.06 129.88L93 128L93.94 126.13L94.88 124.25L95.81 122.38L96.75 120.5L97.69 118.63L98.63 116.75L99.56 114.88L100.5 113L101.44 111.13L102.38 109.25L103.31 107.38L104.25 105.5L105.19 103.63L106.13 101.75L107.06 99.88L108 98L108.94 96.13L109.88 94.25L110.81 92.38L111.75 90.5L112.69 88.63L113.63 86.75L114.56 84.88L115.5 83L116.44 81.13L117.38 79.25L118.31 77.38L119.25 75.5L120.19 73.63L121.13 71.75L122.06 69.88L123 68L123.94 66.13L124.88 64.25L125.81 62.38L126.75 60.5L127.69 58.63L128.63 56.75L129.56 54.88L130.5 53L131.44 51.13L132.38 49.25L133.31 47.38L134.25 45.5L135.19 43.63L136.13 41.75L137.06 39.88L138 38L138.94 36.13L139.88 34.25L140.81 32.38L141.75 30.5L142.69 28.63L143.63 26.75L144.56 24.88L145.5 23L146.44 21.13L147.38 19.25L148.31 17.38L149.25 15.5L150.19 13.63L151.13 11.75L152.06 9.88L153 8"/><path class="der-fig__normal" d="M18 53L20.25 54.13L22.5 55.25L24.75 56.37L27 57.5L29.25 58.63L31.5 59.75L33.75 60.88L36 62L38.25 63.13L40.5 64.25L42.75 65.38L45 66.5L47.25 67.63L49.5 68.75L51.75 69.88L54 71L56.25 72.13L58.5 73.25L60.75 74.38L63 75.5L65.25 76.63L67.5 77.75L69.75 78.88L72 80L74.25 81.13L76.5 82.25L78.75 83.38L81 84.5L83.25 85.63L85.5 86.75L87.75 87.88L90 89L92.25 90.13L94.5 91.25L96.75 92.38L99 93.5L101.25 94.63L103.5 95.75L105.75 96.88L108 98L110.25 99.13L112.5 100.25L114.75 101.38L117 102.5L119.25 103.63L121.5 104.75L123.75 105.88L126 107L128.25 108.13L130.5 109.25L132.75 110.38L135 111.5L137.25 112.63L139.5 113.75L141.75 114.88L144 116L146.25 117.13L148.5 118.25L150.75 119.38L153 120.5L155.25 121.63L157.5 122.75L159.75 123.88L162 125L164.25 126.13L166.5 127.25L168.75 128.38L171 129.5L173.25 130.63L175.5 131.75L177.75 132.88L180 134L182.25 135.13L184.5 136.25L186.75 137.38L189 138.5L191.25 139.63L193.5 140.75L195.75 141.88L198 143"/><path class="der-fig__angulo" d="M103.71 106.59L112.29 110.88L116.59 102.29"/><circle class="der-fig__punto" cx="108" cy="98" r="3.6"/><text x="116.1" y="95.6" class="der-fig__texto" text-anchor="start">(3, 2)</text><text x="142.5" y="46.4" class="der-fig__texto" text-anchor="start">tangente</text><text x="196.5" y="115.4" class="der-fig__texto" text-anchor="end">normal</text></svg></figure>
     <ol class="worked-steps" data-solo-lectura>
       <li><span class="worked-steps__label">El punto y la pendiente</span><p>Con
         <span class="expresion">f(x) = x<sup>2</sup> − 4x + 5</span> en x = 3: el punto es
@@ -502,7 +480,7 @@
         <span class="expresion">y − 2 = 2(x − 3)</span>, o sea <span class="expresion">y = 2x − 4</span>. Queda abajo
         de la parábola y la toca sólo en (3, 2).</p></li>
       <li><span class="worked-steps__label">La normal</span><p>Su pendiente es
-        <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>: <span class="expresion">y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x − 3)</span>. Por 2,
+        <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>:</span> <span class="expresion">y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x − 3)</span>. Por 2,
         <span class="expresion">2y − 4 = −x + 3</span>, y en la forma general,
         <span class="expresion">x + 2y − 7 = 0</span>.</p></li>
       <li><span class="worked-steps__label">Horizontal</span><p>Si f'(a) = 0, la tangente es horizontal. En esta parábola,
@@ -510,48 +488,32 @@
         <a href="./funcion-cuadratica.html">Función cuadrática</a>. La semana que entra lo usarás para encontrar máximos y
         mínimos, en <a href="./maximos-minimos.html">Máximos y mínimos</a>.</p></li>
     </ol>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Con f(x) = x<sup>2</sup> − 4x + 5, en x = 3:</p>
-        <div class="tele-pizarron">
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Punto y pendiente</p>
-            <p>f(3) = 9 − 12 + 5 = 2</p>
-            <p>m = f'(3) = 2</p>
-          </div>
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">La tangente</p>
-            <p>y − 2 = 2(x − 3)</p>
-            <p>y = 2x − 4</p>
-          </div>
-        </div>
+        <p class="tele-idea__frase">¿Qué tangente tiene f(x) = x² − 4x + 5 en x = 3?</p>
+        <div class="tele-pizarron tele-pizarron--pila"><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">El punto</p><p>f(3) = 9 − 12 + 5 = 2</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">La pendiente</p><p>f'(x) = 2x − 4</p><p>f'(3) = 2</p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">La recta</p><p>y − 2 = 2(x − 3)</p><p>y = 2x − 4</p></div></div>
+        
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-2,7],"y":[-2,7],"curvas":[{"poli":[5,-4,1]}],"rectas":[{"m":2,"b":-4,"e":"acento"}],"puntos":[{"p":[3,2],"t":"(3, 2)","d":"e"}]}' role="img" aria-label="La parábola y, en color, su tangente en 3, 2."></svg></figure>
     </div>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">La normal, por (3, 2):</p>
-        <div class="tele-pizarron">
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Su pendiente</p>
-            <p>m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p>
-          </div>
-          <div class="tele-pizarron__columna">
-            <p class="tele-pizarron__rotulo">Su ecuación</p>
-            <p>y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x − 3)</p>
-            <p>x + 2y − 7 = 0</p>
-          </div>
-        </div>
+        <p class="tele-idea__frase">¿Y la normal, en el mismo punto?</p>
+        <div class="tele-pizarron"><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">Su pendiente</p><p>m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></p></div><div class="tele-pizarron__columna"><p class="tele-pizarron__rotulo">La recta</p><p>y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span>(x − 3)</p><p>x + 2y − 7 = 0</p></div></div>
+        
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-2,7],"y":[-2,7],"curvas":[{"poli":[5,-4,1]}],"rectas":[{"m":2,"b":-4,"e":"fina"},{"m":-0.5,"b":3.5,"e":"acento"}],"rectos":[[3,2,[1,2],[-2,1]]],"puntos":[{"p":[3,2],"t":"(3, 2)","d":"e"}]}' role="img" aria-label="La parábola, su tangente en 3, 2 y, en color, la normal, perpendicular a ella."></svg></figure>
     </div>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Si f'(a) = 0, la tangente es horizontal: como en el vértice.</p>
+        <p class="tele-idea__frase">Si f'(a) = 0, la tangente es horizontal: como en el vértice.</p>
         <div class="tele-formulas der-formulas-par">
           <p><span class="tele-formulas__rotulo">La derivada</span><span>2x − 4 = 0</span></p>
           <p><span class="tele-formulas__rotulo">El vértice</span><span>x = 2, (2, 1)</span></p>
         </div>
         <p class="tele-idea__apoyo">La semana que entra: máximos y mínimos.</p>
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-2,7],"y":[-2,7],"curvas":[{"poli":[5,-4,1]}],"rectas":[{"m":0,"b":1,"e":"acento"}],"puntos":[{"p":[2,1],"t":"(2, 1)","d":"s"}]}' role="img" aria-label="La parábola con su tangente horizontal en el vértice, 2, 1, en color."></svg></figure>
     </div>
   </section>
 
@@ -581,21 +543,21 @@
       <li><span class="worked-steps__label">El orden</span><p>En el cociente el orden importa: arriba va
         <span class="expresion">vu' − uv'</span>, y abajo, v<sup>2</sup>. Al revés sale el signo contrario: con
         <span class="expresion"><span class="fr"><span class="fr__n">2x + 1</span><span class="fr__d">x − 3</span></span></span> darías <span class="expresion"><span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></span>
-        en lugar de <span class="expresion">−<span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></span>.</p></li>
+        en lugar de <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">7</span><span class="fr__d">(x − 3)<sup>2</sup></span></span></span>.</span></p></li>
       <li><span class="worked-steps__label">Lo de adentro</span><p>En la cadena, falta multiplicar por la derivada de
         adentro: <span class="expresion">[(2x + 1)<sup>3</sup>]' = 3(2x + 1)<sup>2</sup> · 2 =</span>
         <span class="expresion">6(2x + 1)<sup>2</sup></span>, no 3(2x + 1)<sup>2</sup>.</p></li>
       <li><span class="worked-steps__label">Primero, la potencia</span><p>
         <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span></span> no se deriva como
-        <span class="expresion"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3x<sup>2</sup></span></span></span>. Primero se escribe x<sup>−3</sup>, y da
-        <span class="expresion">−3x<sup>−4</sup> = −<span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></span>.</p></li>
+        <span class="expresion"><span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">3x<sup>2</sup></span></span></span>.</span> Primero se escribe x<sup>−3</sup>, y da
+        <span class="expresion">−3x<sup>−4</sup> = −<span class="junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></span>.</span></p></li>
       <li><span class="worked-steps__label">Primero, deriva</span><p>Primero se deriva y luego se sustituye. Con
         <span class="expresion">f(x) = x<sup>3</sup></span> en x = 2: <span class="expresion">f'(x) = 3x<sup>2</sup></span>
         y <span class="expresion">f'(2) = 12</span>. Si sustituyes primero, f(2) = 8 es un número, y la derivada de un
         número es 0.</p></li>
       <li><span class="worked-steps__label">La normal</span><p>La pendiente de la normal no es la de la tangente con el
-        signo cambiado nada más: es <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>. Si la tangente tiene pendiente 2, la
-        normal tiene <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>, no −2.</p></li>
+        signo cambiado nada más: es <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">m</span></span></span>.</span> Si la tangente tiene pendiente 2, la
+        normal tiene <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span>,</span> no −2.</p></li>
     </ol>
     <div data-diapositiva="una" data-solo-proyeccion>
       <div class="tele-idea">
@@ -626,7 +588,7 @@
     </div>
     <div data-diapositiva="una" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Con (2x + 1)<sup>3</sup>, falta la derivada de adentro:</p>
+        <p class="tele-idea__frase">Con (2x + 1)<sup>3</sup>, falta la derivada de adentro:</p>
         <div class="tele-contraste">
           <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">3(2x + 1)<sup>2</sup></span></p>
           <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">3(2x + 1)<sup>2</sup> · 2 = 6(2x + 1)<sup>2</sup></span></p>
@@ -637,21 +599,22 @@
       <div class="tele-idea">
         <p class="tele-idea__frase">Primero, escribe la potencia:</p>
         <div class="tele-contraste">
-          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span>)' = <span class="fr"><span class="fr__n">1</span><span class="fr__d">3x<sup>2</sup></span></span></span></p>
+          <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal"><span class="junto">(<span class="fr"><span class="fr__n">1</span><span class="fr__d">x<sup>3</sup></span></span>)</span>' = <span class="fr"><span class="fr__n">1</span><span class="fr__d">3x<sup>2</sup></span></span></span></p>
           <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">(x<sup>−3</sup>)' = −3x<sup>−4</sup> = −<span class="fr"><span class="fr__n">3</span><span class="fr__d">x<sup>4</sup></span></span></span></p>
         </div>
       </div>
     </div>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
-        <p class="tele-idea__frase">Con f(x) = x<sup>3</sup> en x = 2, primero deriva:</p>
+        <p class="tele-idea__frase">Con f(x) = x<sup>3</sup> en x = 2, primero deriva:</p>
         <div class="tele-contraste">
           <p><span class="tele-contraste__marca">Así no</span><span class="tele-contraste__mal">f(2) = 8, (8)' = 0</span></p>
           <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">f'(x) = 3x<sup>2</sup>, f'(2) = 12</span></p>
         </div>
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"libre":true,"alto":350,"x":[-2.4,3.2],"y":[-10,18],"rejaY":4,"pasoX":1,"pasoY":8,"curvas":[{"poli":[0,0,0,1]}],"rectas":[{"m":12,"b":-16,"e":"acento"}],"puntos":[{"p":[2,8],"t":"(2, 8)","d":"o"}]}' role="img" aria-label="La curva x al cubo con su tangente en 2, 8, en color: su pendiente es 12."></svg></figure>
     </div>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
         <p class="tele-idea__frase">Si la tangente tiene pendiente 2, la normal:</p>
         <div class="tele-contraste">
@@ -659,10 +622,11 @@
           <p><span class="tele-contraste__marca tele-contraste__marca--bien">Así sí</span><span class="tele-contraste__bien">m = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span></p>
         </div>
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-5,5],"y":[-4,5],"rectas":[{"m":2,"b":0},{"m":-0.5,"b":0,"e":"acento"}],"rectos":[[0,0,[1,2],[-2,1]]]}' role="img" aria-label="Una recta de pendiente 2 y, en color, su perpendicular, de pendiente menos un medio."></svg></figure>
     </div>
   </section>
 
-  <section aria-labelledby="ejemplosDer" data-diapositiva="una">
+  <section data-contexto aria-labelledby="ejemplosDer">
     <header class="section-header">
       <h2 class="section-header__title" id="ejemplosDer">
         <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
@@ -671,15 +635,16 @@
     <p class="section-intro">Sin calculadora: elige la regla, deriva y simplifica.</p>
     <div class="ejemplos">
       <div class="ejemplo" data-diapositiva="una">
-        <h3 class="ejemplo__planteo">Deriva <span class="expresion">f(x) = <span class="fr"><span class="fr__n">3x − 1</span><span class="fr__d">x<sup>2</sup> + 2</span></span></span></h3>
+        <h3 class="ejemplo__planteo">Deriva <span class="expresion">f(x) = <span class="fr"><span class="fr__n">3x − 1</span><span class="fr__d">x<sup>2</sup> + 2</span></span></span></h3>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>u = 3x − 1, u' = 3</p><p>v = x² + 2, v' = 2x</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>f'(x) = <span class="fr"><span class="fr__n">−3x<sup>2</sup> + 2x + 6</span><span class="fr__d">(x<sup>2</sup> + 2)<sup>2</sup></span></span></p>
+          <p>f'(x) = <span class="fr"><span class="fr__n">−3x<sup>2</sup> + 2x + 6</span><span class="fr__d">(x<sup>2</sup> + 2)<sup>2</sup></span></span></p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">La regla</span><p>Es un cociente:
             <span class="expresion">u = 3x − 1</span> y <span class="expresion">u' = 3</span>;
             <span class="expresion">v = x<sup>2</sup> + 2</span> y <span class="expresion">v' = 2x</span>. Así que
-            <span class="expresion">f'(x) = <span class="fr"><span class="fr__n">(x<sup>2</sup> + 2)(3) − (3x − 1)(2x)</span><span class="fr__d">(x<sup>2</sup> + 2)<sup>2</sup></span></span></span>.</p></li>
+            <span class="expresion">f'(x) = <span class="junto"><span class="fr"><span class="fr__n">(x<sup>2</sup> + 2)(3) − (3x − 1)(2x)</span><span class="fr__d">(x<sup>2</sup> + 2)<sup>2</sup></span></span></span>.</span></p></li>
           <li><span class="worked-steps__label">Arriba</span><p>
             <span class="expresion">(x<sup>2</sup> + 2)(3) = 3x<sup>2</sup> + 6</span> y
             <span class="expresion">(3x − 1)(2x) = 6x<sup>2</sup> − 2x</span>. Al restar, con el paréntesis:
@@ -689,19 +654,21 @@
             (x<sup>2</sup> + 2)<sup>2</sup>: no hay nada que cancelar.
             <strong>f'(x) = (−3x<sup>2</sup> + 2x + 6)/(x<sup>2</sup> + 2)<sup>2</sup>.</strong></p></li>
           <li><span class="worked-steps__label">Comprueba</span><p>En x = 0,
-            <span class="expresion">f'(0) = <span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span> = <span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>, simplificada como en
+            <span class="expresion">f'(0) = <span class="fr"><span class="fr__n">6</span><span class="fr__d">4</span></span> = <span class="junto"><span class="fr"><span class="fr__n">3</span><span class="fr__d">2</span></span></span>,</span> simplificada como en
             <a href="./fracciones.html">Fracciones</a>. Y con la secante:
             <span class="expresion">f(0) = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">2</span></span></span> y <span class="expresion">f(0.01) ≈ −0.48498</span>, así que
             <span class="expresion"><span class="fr"><span class="fr__n">f(0.01) − f(0)</span><span class="fr__d">0.01</span></span> ≈ 1.502</span>, casi 3/2.</p></li>
         </ol>
       </div>
-      <div class="ejemplo" data-diapositiva="una">
-        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>La curva y = x<sup>3</sup> − 3x pasa
-          por el punto (2, 2). ¿Cuáles son las ecuaciones de su tangente y de su normal en ese punto?</span><span data-solo-proyeccion>La
-          curva y = x<sup>3</sup> − 3x pasa por (2, 2). ¿Su tangente y su normal ahí?</span></h3>
+      <div class="ejemplo" data-diapositiva="dos">
+        <h3 class="ejemplo__planteo ejemplo__planteo--frase"><span data-solo-lectura>La curva y = x<sup>3</sup> − 3x pasa
+          por el punto (2, 2). ¿Cuáles son las ecuaciones de su tangente y de su normal en ese punto?</span><span data-solo-proyeccion>La
+          curva y = x<sup>3</sup> − 3x pasa por (2, 2). ¿Su tangente y su normal ahí?</span></h3>
+        <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion data-revela><svg data-fig="plano" data-o='{"x":[-4,6],"y":[-4,6],"curvas":[{"poli":[0,-3,0,1]}],"rectas":[{"m":9,"b":-16,"e":"acento"},{"m":-0.1111111111111111,"b":2.2222222222222223,"e":"fina"}],"puntos":[{"p":[2,2],"t":"(2, 2)","d":"so","e":"acento"}]}' role="img" aria-label="La curva x al cubo menos 3x con su tangente y su normal en 2, 2."></svg></figure>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>y' = 3x² − 3, en x = 2: m = 9</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>Tangente: y = 9x − 16</p>
-          <p>Normal: x + 9y − 20 = 0</p>
+          <p>Tangente: y = 9x − 16</p>
+          <p>Normal: x + 9y − 20 = 0</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">La pendiente</span><p>La derivada es
@@ -712,19 +679,19 @@
             <span class="expresion">y − 2 = 9(x − 2)</span>, o sea
             <span class="expresion">y = 9x − 18 + 2 =</span> <span class="expresion">9x − 16</span>.</p></li>
           <li><span class="worked-steps__label">La normal</span><p>Su pendiente es
-            <span class="expresion">−<span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span></span>: <span class="expresion">y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span>(x − 2)</span>. Por 9,
+            <span class="expresion">−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span></span>:</span> <span class="expresion">y − 2 = −<span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span>(x − 2)</span>. Por 9,
             <span class="expresion">9y − 18 = −x + 2</span>, y en la forma general,
             <span class="expresion">x + 9y − 20 = 0</span>.</p></li>
           <li><span class="worked-steps__label">Comprueba</span><p>(2, 2) cumple las dos:
             <span class="expresion">9 · 2 − 16 = 2</span> y <span class="expresion">2 + 18 − 20 = 0</span>. Y
-            <span class="expresion">9 · (−<span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span>) = −1</span>: son perpendiculares.
+            <span class="expresion">9 · (−<span class="junto"><span class="fr"><span class="fr__n">1</span><span class="fr__d">9</span></span>)</span> = −1</span>: son perpendiculares.
             <strong>Tangente: y = 9x − 16. Normal: x + 9y − 20 = 0.</strong></p></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+  <aside class="reto" data-reserva data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
     data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["der-definicion", "der-reglas", "der-cadena", "der-tangente"]}'></aside>
 
   <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
@@ -737,7 +704,7 @@
     <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h2m1 0h8m1 0h1m1 0h1m1 0h2m2 0h1m1 0h7M4 5.5h1m5 0h1m1 0h4m1 0h1m1 0h1m2 0h8m4 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m2 0h4m2 0h1m2 0h1m1 0h1m4 0h1m4 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h3m1 0h6m1 0h1m4 0h4m2 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m1 0h3m2 0h1m1 0h2m2 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h2m1 0h2m2 0h1m2 0h1m1 0h1m2 0h2m2 0h1m1 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m4 0h2m2 0h2m2 0h1m1 0h1m3 0h1M4 12.5h1m1 0h2m1 0h3m4 0h1m1 0h3m3 0h1m2 0h1m3 0h2m1 0h1m2 0h1m1 0h2M5 13.5h1m1 0h1m1 0h1m1 0h1m3 0h1m2 0h4m10 0h1m2 0h1m2 0h2M10 14.5h2m2 0h1m2 0h3m2 0h1m2 0h2m2 0h1m2 0h1m2 0h4M4 15.5h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m2 0h2m3 0h4m1 0h3m1 0h3M5 16.5h3m2 0h1m1 0h3m5 0h2m4 0h9m1 0h1m1 0h3M4 17.5h3m6 0h2m4 0h2m1 0h2m2 0h1m1 0h10m1 0h2M4 18.5h1m1 0h3m1 0h5m2 0h2m2 0h4m1 0h1m3 0h1m1 0h2m2 0h1m1 0h1M8 19.5h1m2 0h2m2 0h3m2 0h3m2 0h3m4 0h1m1 0h3M4 20.5h1m1 0h1m2 0h3m3 0h2m1 0h5m1 0h1m3 0h2m7 0h2M4 21.5h1m3 0h2m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m5 0h2m2 0h2m1 0h4M6 22.5h1m3 0h2m3 0h2m1 0h3m2 0h1m1 0h2m4 0h1m3 0h1m1 0h1m1 0h2M4 23.5h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m4 0h3m3 0h1m3 0h2m3 0h2m1 0h1M5 24.5h1m1 0h1m2 0h1m1 0h3m1 0h2m2 0h3m2 0h1m4 0h1m2 0h1m1 0h2m3 0h1M5 25.5h5m3 0h1m1 0h2m6 0h2m2 0h2m1 0h1m1 0h1m4 0h1M4 26.5h1m1 0h5m2 0h2m6 0h1m3 0h3m2 0h1m4 0h1M7 27.5h3m1 0h1m1 0h2m1 0h2m4 0h2m1 0h3m1 0h1m3 0h1m2 0h3M6 28.5h3m1 0h4m2 0h4m2 0h5m1 0h7m1 0h1m1 0h3M6 29.5h3m3 0h1m7 0h3m1 0h1m2 0h2m1 0h3m1 0h3m2 0h2M5 30.5h1m1 0h4m3 0h3m2 0h2m1 0h3m2 0h1m1 0h2m2 0h2m2 0h3M4 31.5h1m2 0h1m1 0h1m4 0h4m2 0h1m1 0h1m2 0h3m3 0h1m2 0h2m3 0h1M6 32.5h7m1 0h4m1 0h2m1 0h1m1 0h3m2 0h1m1 0h8m1 0h1M12 33.5h3m3 0h2m1 0h2m1 0h1m2 0h3m2 0h1m3 0h1m1 0h1m1 0h1M4 34.5h7m1 0h2m1 0h1m3 0h3m2 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h1m2 0h2m1 0h3m1 0h3m3 0h1m2 0h1M4 36.5h1m1 0h3m1 0h1m2 0h1m4 0h1m3 0h2m2 0h1m3 0h1m1 0h6M4 37.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h2m3 0h2m1 0h2m1 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h3m1 0h2m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h2M4 39.5h1m5 0h1m2 0h4m1 0h1m1 0h1m3 0h1m1 0h4m5 0h4M4 40.5h7m1 0h1m1 0h8m1 0h1m2 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
   </aside>
 
-  <section id="practica" aria-labelledby="practicaDer">
+  <section data-contexto id="practica" aria-labelledby="practicaDer">
     <header class="section-header">
       <h2 class="section-header__title" id="practicaDer">
         <span class="lesson-section__kicker">Practica</span> Una tanda de 10

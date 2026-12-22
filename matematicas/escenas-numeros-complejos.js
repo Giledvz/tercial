@@ -176,7 +176,7 @@ function escenaVuelta(svg) {
     Ac = ACOMODOS_V[nombre];
     c = cuadricula(Ac.caja, VENTANA_V);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     svg.dataset.acomodo = nombre;
     capa = make('g', {}, svg);
     el = {};
@@ -360,7 +360,7 @@ function escenaSuma(svg) {
     Ac = ACOMODOS_S[nombre];
     c = cuadricula(Ac.caja, VENTANA_S);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     svg.dataset.acomodo = nombre;
     capa = make('g', {}, svg);
     el = {};

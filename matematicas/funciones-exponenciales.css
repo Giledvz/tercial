@@ -196,6 +196,13 @@ html[data-proyeccion] .es-proyectada .fex-tabla thead th:not(.fex-expr) { font-s
 html[data-proyeccion] .es-proyectada .reference-table-wrap { overflow: visible; }
 html[data-proyeccion] .es-proyectada .fex-tabla-wrap { justify-self: start; width: max-content; max-width: none; }
 
+/* La tabla de la idea central es la explicación: llena la pantalla, y cada renglón dice qué hace en cada paso. */
+html[data-proyeccion] .es-proyectada .fex-tabla-wrap--idea { --crece: 5.2; align-self: center; }
+html[data-proyeccion] .es-proyectada .fex-tabla [data-solo-proyeccion] { display: table-cell; }
+html[data-proyeccion] .es-proyectada .fex-tabla-wrap--idea thead td { border: 0; }
+html[data-proyeccion] .es-proyectada .fex-tabla .fex-cada { color: var(--color-text-secondary); font-size: calc(var(--u) * 1.8); text-align: left; }
+html[data-proyeccion] .es-proyectada .fex-tabla .fex-cada.fex-acento { color: var(--color-accent); }
+
 /* Cero, negativo y mitad caben lado a lado: en tres columnas, la pantalla no tiene que encogerse. */
 html[data-proyeccion] .es-proyectada .tele-pizarron.fex-pizarron-tres {
   grid-template-columns: repeat(3, max-content);
@@ -221,3 +228,6 @@ html[data-proyeccion] .es-proyectada[data-exponencial] .leccion-texto p { font-s
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
+
+/* En la tele, la letra de la animación crece hasta leerse desde atrás. */
+html[data-proyeccion] .es-proyectada .escena-mate :is(.fex-lectura .fex-fr text, .fex-marca, .fex-marca--letra, .fex-nombre, .fex-nota, .fex-rotulo) { font-size: 14px; }

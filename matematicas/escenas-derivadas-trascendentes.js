@@ -222,7 +222,7 @@ function escenaSeno(svg) {
     cc = cuadricula(Ac.curva, VENTANA_S);
     cd = cuadricula(Ac.deriv, VENTANA_S);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
 
@@ -391,7 +391,7 @@ function escenaExp(svg) {
     Ac = ACOMODOS_E[nombre];
     c = cuadricula(Ac.m, VENTANA_E);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const m = Ac.m;
@@ -402,7 +402,7 @@ function escenaExp(svg) {
     make('rect', { class: 'dt-marco', x: m.x0, y: m.y0, width: m.x1 - m.x0, height: m.y1 - m.y0 }, el.marcoG);
     for (const x of [-2, -1, 0, 1]) texto(el.marcoG, { x: c.X(x), y: m.y1 + 16, class: 'dt-marca', 'text-anchor': 'middle' }, numero(x));
     for (const y of [1, 2, 3]) texto(el.marcoG, { x: m.x0 - 6, y: c.Y(y) + 4, class: 'dt-marca', 'text-anchor': 'end' }, numero(y));
-    caja = rotulo(el.marcoG, m, c, -1.75, 'LA EXPONENCIAL');
+    caja = rotulo(el.marcoG, m, c, -1.3, 'LA EXPONENCIAL');
 
     // Abajo de todo, el triángulo; encima, su altura, la tangente, la curva y el punto.
     el.triangulo = make('path', { class: 'dt-triangulo', opacity: 0 }, capa);

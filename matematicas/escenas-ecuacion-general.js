@@ -170,7 +170,7 @@ function escenaCono(svg) {
     Ac.px = Ac.frente.x0 - Ac.S * FRENTE.t0;
     Ac.py = Ac.frente.y0 + Ac.S * FRENTE.s1;
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const R = H * KC;
@@ -311,7 +311,7 @@ function escenaEjes(svg) {
     Ac = ACOMODOS_E[nombre];
     K = (Ac.m.x1 - Ac.m.x0) / (VENTANA_E.x1 - VENTANA_E.x0);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const m = Ac.m;

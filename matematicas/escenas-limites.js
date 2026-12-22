@@ -60,7 +60,7 @@ function texto(parent, attrs, contenido) {
 }
 // «lím f(x) = 6» con «x → 3» abajo del «lím», más chico: tres textos anclados.
 function limite(parent, x, y, abajo, resto, clase) {
-  const g = make('g', { opacity: 0 }, parent);
+  const g = make('g', { class: 'lim-limite', opacity: 0 }, parent);
   texto(g, { x, y, class: 'lim-fila ' + (clase || '') }, 'lím');
   texto(g, { x: x + 10, y: y + 16, class: 'lim-fila lim-fila--chica ' + (clase || ''), 'text-anchor': 'middle' }, abajo);
   texto(g, { x: x + 25, y, class: 'lim-fila ' + (clase || '') }, resto);
@@ -175,7 +175,7 @@ function escenaHoyo(svg) {
     Ac = ACOMODOS_HOYO[nombre];
     if (capa) capa.remove();
     if (clip) clip.defs.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     clip = recorte(svg, Ac.m);
     capa = make('g', {}, svg);
     el = {};
@@ -216,13 +216,15 @@ function escenaHoyo(svg) {
     el.hoyo = make('circle', { class: 'lim-hoyo', cx: c.x, cy: c.y, r: R_HOYO, opacity: 0 }, capa);
 
     // La tabla.
-    const rot = (x, y, s) => texto(capa, { x, y, class: 'lim-rotulo', opacity: 0 }, s);
+    const rot = (x, y, s, clase) => texto(capa, { x, y, class: 'lim-rotulo' + (clase ? ' ' + clase : ''), opacity: 0 }, s);
     const fila = (x, y, s, clase) => texto(capa, { x, y, class: 'lim-fila' + (clase ? ' ' + clase : ''), opacity: 0 }, s);
     el.rotFuncion = rot(P.x, P.funcion, 'LA FUNCIÓN');
     el.funcion = fila(P.x, P.funcion + 24, 'f(x) = (x² − 9)/(x − 3)');
     el.hoyoDato = fila(P.x, P.hoyo, 'en x = 3 da 0/0: el hoyo', 'lim-fila--meta');
     const [c1, c2, c3, c4] = Ac.cols;
-    el.lados = [rot(c1, P.lados, 'POR LA IZQUIERDA'), rot(c3, P.lados, 'POR LA DERECHA'),
+    // En la tele, con la letra más grande, los dos rótulos completos no caben juntos: van cortos.
+    el.lados = [rot(c1, P.lados, 'POR LA IZQUIERDA', 'lim-rotulo--largo'), rot(c3, P.lados, 'POR LA DERECHA', 'lim-rotulo--largo'),
+      rot(c1, P.lados, 'IZQUIERDA', 'lim-rotulo--corto'), rot(c3, P.lados, 'DERECHA', 'lim-rotulo--corto'),
       fila(c1, P.cab, 'x', 'lim-fila--meta'), fila(c2, P.cab, 'f(x)', 'lim-fila--meta'),
       fila(c3, P.cab, 'x', 'lim-fila--meta'), fila(c4, P.cab, 'f(x)', 'lim-fila--meta')];
     el.filas = PARADAS_HOYO.map((p, i) => {
@@ -313,7 +315,7 @@ function escenaHoyo(svg) {
     op(el.rotFuncion, LH.funcion);
     op(el.funcion, LH.funcion + 0.2);
     op(el.hoyoDato, LH.hoyoDato);
-    el.lados.forEach((nodo, i) => op(nodo, LH.lados + (i < 2 ? 0 : 0.3)));
+    el.lados.forEach((nodo, i) => op(nodo, LH.lados + (i < 4 ? 0 : 0.3)));
     el.filas.forEach((f, i) => f.forEach((nodo, j) => op(nodo, LH.paradas[i].fila + (j % 2 ? 0.35 : 0))));
     op(el.rotLimite, LH.limite);
     op(el.limite, LH.limiteDato);
@@ -446,7 +448,7 @@ function escenaInfinito(svg) {
     tabla = armaTabla();
     if (capa) capa.remove();
     if (clip) clip.defs.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     clip = recorte(svg, Ac.m);
     capa = make('g', {}, svg);
     el = {};

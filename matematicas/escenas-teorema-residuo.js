@@ -139,7 +139,7 @@ function escenaSintetica(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_S[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const s = Ac.tam;
@@ -320,7 +320,7 @@ function escenaAltura(svg) {
     KX = (m.x1 - m.x0) / (VENTANA.x1 - VENTANA.x0);
     KY = (m.y1 - m.y0) / (VENTANA.y1 - VENTANA.y0);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     el.marco = make('g', { opacity: 0 }, capa);

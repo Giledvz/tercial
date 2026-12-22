@@ -19,6 +19,11 @@
  * 65 %), como hace un programa de presentaciones; si trae poco, crecen (hasta 130 %) para
  * no dejar media tele vacía. Se vuelve a medir al llegar, cuando la
  * escena termina de cargar, al tocar algo dentro y con el evento «tercial:cambia».
+ * Una hoja de estilos puede pedir más: las piezas con la propiedad --crece (matematicas.css se la
+ * pone a las cuentas) crecen hasta llenar la pantalla o hasta que su letra más grande mida eso
+ * (en u). El encabezado conserva siempre su tamaño: el título no brinca entre pantallas.
+ * Con data-figura-de="id" una pantalla lleva una copia del dibujo que está dentro de ese
+ * elemento: el dibujo se queda a la vista mientras se hace la cuenta, sin repetirlo en el HTML.
  * Una tabla larga se ve por partes: <table data-filas-por-pantalla="5"> muestra 5 filas a la
  * vez, con su encabezado; las flechas recorren las partes (todas con la misma letra) antes de
  * cambiar de pantalla. Al llegar de regreso (←), se ve la última parte. Una pantalla dentro de
@@ -195,7 +200,88 @@
 
   // Ajuste: si la pantalla se pasa de alto o de ancho, todas sus piezas se encogen por igual, lo
   // justo; si le sobra más de un tercio del alto, crecen hasta llenar 9 de cada 10 partes.
+  // Lo que crece hasta llenar la pantalla: las piezas con --crece, de afuera hacia adentro (la primera que
+  // lo trae manda; lo de adentro va con ella).
+  function crecen(d) {
+    var u = parseFloat(getComputedStyle(raiz).getPropertyValue('--u')) || window.innerWidth / 100, lista = [];
+    (function baja(padre) {
+      Array.prototype.forEach.call(padre.children, function (n) {
+        if (n.hasAttribute('data-diapositiva') || ENCABEZADO(n)) return;
+        var cs = getComputedStyle(n);
+        if (cs.display === 'none') return;
+        var tope = parseFloat(cs.getPropertyValue('--crece'));
+        if (!(tope > 0)) { baja(n); return; }
+        lista.push({ n: n, tope: Math.max(1, tope * u / letraDe(n)) });
+      });
+    })(d);
+    return lista;
+  }
+  // La letra de una pieza: la más grande que lleva al menos la octava parte de lo escrito. Así no cuentan los
+  // rótulos (más chicos) ni un signo suelto más alto que los demás, como el de la integral.
+  function letraDe(n) {
+    var por = {}, total = 0, paseo = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), t;
+    while ((t = paseo.nextNode())) {
+      var largo = t.nodeValue.replace(/[\s∫]+/g, '').length;
+      if (!largo) continue;
+      var cs = getComputedStyle(t.parentElement);
+      if (cs.display === 'none' || cs.position === 'absolute') continue;
+      por[cs.fontSize] = (por[cs.fontSize] || 0) + largo; total += largo;
+    }
+    var tallas = Object.keys(por).filter(function (k) { return por[k] >= total / 8; }).map(parseFloat);
+    return tallas.length ? Math.max.apply(null, tallas) : parseFloat(getComputedStyle(n).fontSize);
+  }
+  function ENCABEZADO(n) { return n.matches('.section-header, .pantalla-contexto'); }
+
+  // Cabe dentro de los márgenes, de verdad: ni las piezas ni lo que llevan adentro se salen.
+  function cabeEnMargen(d, lista) {
+    if (!cabe(d)) return false;
+    var cs = getComputedStyle(d), caja = d.getBoundingClientRect();
+    var derecha = caja.right - parseFloat(cs.paddingRight) + 1.5, abajo = caja.bottom - parseFloat(cs.paddingBottom) + 1.5;
+    return lista.every(function (n) {
+      var b = n.getBoundingClientRect();
+      // Una fracción asoma un poco de su renglón: eso no es salirse.
+      return !b.width || n.getAttribute('data-lado') === 'figura' ||
+        (b.right <= derecha && b.bottom <= abajo && n.scrollWidth <= n.clientWidth + 2 &&
+         n.scrollHeight <= n.clientHeight + parseFloat(cs.paddingBottom) * 0.12);
+    });
+  }
+
+  // z > 1: crece sólo la cuenta, cada pieza hasta su tope. z < 1: se encoge la cuenta y, sólo si no basta, también
+  // la frase (nunca el encabezado).
+  function pon(d, lista, z) {
+    var suyas = lista.crecen, resto = z < 1 ? Math.min(1, z + 0.22) : 1;
+    if (!suyas) { lista.forEach(function (n) { n.style.zoom = z !== 1 ? z.toFixed(3) : ''; }); return; }
+    lista.forEach(function (n) { n.style.zoom = resto < 1 && n.getAttribute('data-lado') !== 'figura' ? resto.toFixed(3) : ''; });
+    suyas.forEach(function (c) {
+      var k = z > 1 ? Math.min(z, c.tope) : lista.indexOf(c.n) >= 0 ? z : z / resto;
+      c.n.style.zoom = k !== 1 ? k.toFixed(3) : '';
+    });
+  }
+  function zoomLleno(d, lista) {
+    var todas = lista.concat(lista.crecen.map(function (c) { return c.n; })), bajo, alto, z, k;
+    pon(d, lista, 1);
+    if (cabeEnMargen(d, todas)) {
+      bajo = 1; alto = Math.max.apply(null, lista.crecen.map(function (c) { return c.tope; }));
+      pon(d, lista, alto);
+      if (cabeEnMargen(d, todas)) return alto;
+    } else { bajo = 0.65; alto = 1; }
+    for (k = 0; k < 8; k++) {
+      z = (bajo + alto) / 2;
+      pon(d, lista, z);
+      if (cabeEnMargen(d, todas)) bajo = z; else alto = z;
+    }
+    // La misma holgura que abajo, y por la misma razón.
+    z = bajo > 1 ? Math.max(1, bajo * 0.985) : Math.max(0.65, bajo * 0.97);
+    for (k = 0; k < 8; k++) {
+      pon(d, lista, z);
+      if (cabeEnMargen(d, todas) || z <= 0.65) break;
+      z = Math.max(0.65, z - 0.015);
+    }
+    return z;
+  }
+
   function zoomJusto(d, lista) {
+    if (lista.crecen) return zoomLleno(d, lista);
     var tipo = d.getAttribute('data-diapositiva');
     lista.forEach(function (n) { n.style.zoom = ''; });
     if (cabe(d)) {
@@ -228,15 +314,63 @@
     return bajo;
   }
   var esperas = [];
+  // Si el título no llega hasta el dibujo, el dibujo puede subir hasta arriba (la hoja decide qué hacer con la clase).
+  function sube(d) {
+    var cab = d.querySelector(':scope > .section-header, :scope > .pantalla-contexto'), fig = d.querySelector(':scope > [data-lado="figura"]');
+    d.classList.remove('es-figura-alta');
+    if (!cab || !fig) return;
+    var paseo = document.createTreeWalker(cab, NodeFilter.SHOW_TEXT), t, derecha = 0, r = document.createRange();
+    while ((t = paseo.nextNode())) {
+      if (!t.nodeValue.trim()) continue;
+      r.selectNodeContents(t); derecha = Math.max(derecha, r.getBoundingClientRect().right);
+    }
+    if (derecha && derecha < fig.getBoundingClientRect().left - 8) d.classList.add('es-figura-alta');
+  }
+
+  // Cada rótulo va a la izquierda de su cuenta. Si así la cuenta tiene que encogerse, se prueba con el rótulo arriba
+  // y se queda lo que dé la letra más grande.
+  function apila(d, si) {
+    var pilas = d.querySelectorAll('.tele-formulas--dos');
+    Array.prototype.forEach.call(pilas, function (f) { f.classList.toggle('es-pila', si); });
+    return pilas.length > 0;
+  }
+  function zoomApilado(d, lista) {
+    var z = zoomJusto(d, lista), alto;
+    if (z >= 1 || !apila(d, true)) return z;
+    alto = zoomJusto(d, lista);
+    if (alto > z * 1.08) return alto;
+    apila(d, false);
+    return z;
+  }
+  // En la tele: si con el zoom del iPad los rótulos no caben a la izquierda, es que allá van arriba.
+  function apilaComoElIpad(d, lista, z) {
+    pon(d, lista, z);
+    if (!cabeEnMargen(d, lista.concat(lista.crecen.map(function (c) { return c.n; })))) apila(d, true);
+  }
+
   function ajusta(d) {
     if (!d || !d.classList.contains('es-proyectada')) return;
     var lista = piezas(d), k = diapositivas.indexOf(d), z;
+    lista.forEach(function (n) { n.style.zoom = ''; });
+    apila(d, false);
+    sube(d);
+    if (d.__largos) d.__largos(true);   // lo que cambia al moverse se mide con su valor más largo
+    var suyas = crecen(d);
+    if (suyas.length) {
+      lista = lista.filter(function (n) { return !ENCABEZADO(n); });
+      lista.crecen = suyas;
+      d.__crecen = suyas;
+    }
     d.classList.remove('es-larga');
     // En la tele manda el iPad: con el mismo zoom, cada renglón se corta igual en las dos y la
     // tinta cae sobre lo mismo.
-    if (modo === 'tele' && dictado[k] != null) z = dictado[k];
-    else z = d.__partes ? d.__partes.menor(function () { return zoomJusto(d, lista); }) : zoomJusto(d, lista);
-    lista.forEach(function (n) { n.style.zoom = z !== 1 ? z.toFixed(3) : ''; });
+    if (modo === 'tele' && dictado[k] != null) {
+      z = dictado[k];
+      if (lista.crecen) apilaComoElIpad(d, lista, z);
+    } else if (d.__partes) z = d.__partes.menor(function () { return zoomJusto(d, lista); });
+    else z = lista.crecen ? zoomApilado(d, lista) : zoomJusto(d, lista);
+    pon(d, lista, z);
+    if (d.__largos) d.__largos(false);
     // Ni así cabe: se puede desplazar, en vez de cortarse.
     if (d.scrollHeight > d.clientHeight + 2) d.classList.add('es-larga');
     if (zooms[k] !== z) { zooms[k] = z; avisa('zoom', { n: k, z: z }); }
@@ -248,7 +382,10 @@
   }
   function suelta(d) {
     piezas(d).forEach(function (n) { n.style.zoom = ''; });
+    (d.__crecen || []).forEach(function (c) { c.n.style.zoom = ''; });
     d.classList.remove('es-larga');
+    d.classList.remove('es-figura-alta');
+    apila(d, false);
   }
 
   // Una tabla larga, por partes: las flechas las recorren antes de cambiar de pantalla.
@@ -294,6 +431,26 @@
     });
     muestra(0);
   }
+  // La pantalla que lleva el dibujo de otra: una copia, con sus id propios para no repetirlos.
+  diapositivas.forEach(function (d, k) {
+    var de = d.getAttribute('data-figura-de'), origen = de && document.getElementById(de);
+    var dibujo = origen && (origen.matches('svg') ? origen : origen.querySelector('svg'));
+    if (!dibujo) return;
+    var copia = dibujo.cloneNode(true), caja = document.createElement('figure');
+    [copia].concat(Array.prototype.slice.call(copia.querySelectorAll('[id]'))).forEach(function (n) {
+      if (n.id) n.id = n.id + '-t' + k;
+    });
+    Array.prototype.forEach.call(copia.querySelectorAll('*'), function (n) {
+      Array.prototype.forEach.call(n.attributes, function (a) {
+        if (/url\(#/.test(a.value)) a.value = a.value.replace(/url\(#([^)]+)\)/g, 'url(#$1-t' + k + ')');
+        else if (/^(xlink:)?href$/.test(a.name) && a.value.charAt(0) === '#') a.value += '-t' + k;
+      });
+    });
+    if (copia.getAttribute('aria-labelledby')) copia.setAttribute('aria-labelledby', copia.getAttribute('aria-labelledby').split(/\s+/).map(function (i) { return i + '-t' + k; }).join(' '));
+    caja.className = 'leccion-figura'; caja.setAttribute('data-lado', 'figura'); caja.setAttribute('data-solo-proyeccion', '');
+    caja.appendChild(copia); d.appendChild(caja);
+  });
+
   diapositivas.forEach(partes);
 
   // Lo que se revela con la flecha: aparece uno por uno con → y se oculta con ←. Al llegar de
@@ -326,11 +483,12 @@
   diapositivas.forEach(revelables);
 
   // Una pantalla dentro de otra (una figura, un ejemplo, una nota) lleva arriba, en pequeño, el
-  // título de su sección: se lee como continuación. Sólo se ve en la tele.
+  // título de su sección: se lee como continuación. Sólo se ve en la tele. Una sección que no es
+  // pantalla también lo presta si lleva data-contexto.
   function contexto(d) {
     if (d.querySelector('.section-header')) return;
     var padre = d, titulo = null;
-    while (!titulo && (padre = padre.parentElement && padre.parentElement.closest('[data-diapositiva]'))) {
+    while (!titulo && (padre = padre.parentElement && padre.parentElement.closest('[data-diapositiva], [data-contexto]'))) {
       titulo = padre.querySelector(':scope > .section-header .section-header__title');
     }
     if (!titulo) return;
@@ -366,12 +524,21 @@
     });
   }
 
+  // Una animación que deja aire en su recuadro se proyecta recortada a lo que usa: data-tele-caja="x y ancho alto".
+  function recorta(dentro) {
+    document.querySelectorAll('svg[data-tele-caja]').forEach(function (s) {
+      if (dentro) s.setAttribute('data-caja', s.getAttribute('viewBox'));
+      s.setAttribute('viewBox', s.getAttribute(dentro ? 'data-tele-caja' : 'data-caja'));
+    });
+  }
+
   function entrar() {
     if (raiz.hasAttribute('data-proyeccion')) return;
     if (!controles) crearControles();
     var inicio = laQueSeVe();
     medir();
     raiz.setAttribute('data-proyeccion', '');
+    recorta(true);
     // En la tele no hay controles: se maneja desde el iPad (o con el teclado). El CSS de la
     // proyección los muestra aunque lleven hidden, así que se quitan en línea.
     controles.hidden = modo === 'tele';
@@ -390,6 +557,7 @@
     suelta(vista);
     esperas.forEach(clearTimeout);
     raiz.removeAttribute('data-proyeccion');
+    recorta(false);
     raiz.style.removeProperty('--u');
     diapositivas.forEach(function (d) { d.classList.remove('es-proyectada'); d.removeAttribute('aria-hidden'); });
     controles.hidden = true;
@@ -404,6 +572,7 @@
   function cambio(evento) {
     var d = diapositivas[actual];
     if (!raiz.hasAttribute('data-proyeccion') || !d.contains(evento.target)) return;
+    if (evento.detail && evento.detail.quieta) return;   // algo se arrastra: la letra no cambia de tamaño
     setTimeout(function () { ajusta(d); }, 60);
   }
   document.addEventListener('click', cambio);

@@ -167,7 +167,7 @@ function escenaTangente(svg) {
     nombreAcomodo = nombre;
     Ac = T_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f, fin = Xg(2 * PI);
@@ -353,7 +353,7 @@ function escenaDesfase(svg) {
     nombreAcomodo = nombre;
     Ac = D_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const f = Ac.f;

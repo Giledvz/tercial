@@ -119,7 +119,7 @@ function escenaSuma(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_S[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = {};
     const x1 = X(VS.x1), y1 = Y(VS.y0);
@@ -276,7 +276,7 @@ function escenaMaquinas(svg) {
     nombreAcomodo = nombre;
     Ac = ACOMODOS_M[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { filas: [] };
     FILAS_M.forEach((fila, i) => {

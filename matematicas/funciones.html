@@ -37,17 +37,19 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
-<link rel="stylesheet" href="./matematicas.css?v=20261118-tele">
-<link rel="stylesheet" href="./funciones.css?v=20261118">
+<link rel="stylesheet" href="./matematicas.css?v=20261222-tele">
+<link rel="stylesheet" href="./funciones.css?v=20261222-tele">
 <script defer src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/progress.js?v=1"></script>
 <script defer src="/tercial/assets/js/site-nav.js?v=20261009-fundamentos"></script>
-<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261222-tele"></script>
 <script defer src="/tercial/assets/js/ejercicios-motor.js?v=20261010-semanas"></script>
 <script defer src="/tercial/assets/js/ejercicios-funciones.js?v=20261203"></script>
 <script defer src="/tercial/assets/js/practica-sin-fin.js?v=20261009-retos"></script>
-<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
-<script type="module" src="./escenas-funciones.js?v=20261118"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261222-tele"></script>
+<script type="module" src="./escenas-funciones.js?v=20261222-tele"></script>
+<script type="module" src="./moviles.js?v=20261222-tele"></script>
+<script type="module" src="./figuras.js?v=20261222-tele"></script>
 </head>
 <body>
 
@@ -70,20 +72,20 @@
       <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section aria-labelledby="ideaFn" data-diapositiva="una">
+  <section data-contexto aria-labelledby="ideaFn">
     <header class="section-header">
       <h2 class="section-header__title" id="ideaFn">
         <span class="lesson-section__kicker">Idea central</span> Una entrada, una salida
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">Una función le da a cada x <strong>una sola</strong> salida.</p>
-      <div class="tele-formulas">
-        <p><span class="tele-formulas__rotulo">Regla</span><span>f(x) = 2x + 1</span><span></span><span></span></p>
-        <p><span class="tele-formulas__rotulo">Tabla</span><span>x = 3</span><span class="tele-formulas__flecha">→</span><span>f(3) = 7</span></p>
-        <p><span class="tele-formulas__rotulo">Gráfica</span><span>el punto (3, 7)</span><span></span><span></span></p>
+    <div class="movil abre" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Una función le da a cada x una sola salida.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Entra</span><span><span data-dice="entra"></span></span></p><p><span class="tele-formulas__rotulo">Sale</span><span><span data-dice="cuenta"></span></span></p><p><span class="tele-formulas__rotulo">El punto</span><span><span data-dice="punto"></span></span></p></div>
+        <p class="tele-idea__apoyo">f(x) se lee «f de x»: lo que sale cuando entra x.</p>
       </div>
-      <p class="tele-idea__apoyo">f(x) se lee «f de x».</p>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="evalua" data-o='{"f":"recta","x":3}' role="group" aria-label="La recta f de x igual a 2x más 1. Se mueve la x sobre el eje y, en color, la altura que le toca."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>A cada x le toca una sola altura.</strong> Mueve la x: su punto recorre la recta f(x) = 2x + 1.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="cuenta"></span></span> <span class="expresion"><span data-dice="punto"></span></span></p></div>
     </div>
     <article class="reading-block" data-solo-lectura>
       <header class="reading-block__header">
@@ -132,8 +134,7 @@
       <p><strong>Una entrada, una salida.</strong><span data-solo-lectura> La recta vertical toca la gráfica de
         <span class="expresion">f(x) = 2x + 1</span> una sola vez en cada x: es función. A la circunferencia
         <span class="expresion">x² + y² = 5</span> la toca dos veces en <span class="expresion">x = 1</span>, en
-        <span class="expresion">y = 2</span> y en <span class="expresion">y = −2</span>: no es función.</span><span data-solo-proyeccion> La vertical toca la recta una vez: es función. A la circunferencia, dos veces: no
-        lo es.</span></p>
+        <span class="expresion">y = 2</span> y en <span class="expresion">y = −2</span>: no es función.</span><span data-solo-proyeccion> La circunferencia tiene dos: no es función.</span></p>
     </div>
     <div class="practice-actions">
       <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
@@ -223,26 +224,44 @@
       <span class="expresion">√0 = 0</span>. Por eso el dominio es <span class="expresion">x ≥ 3</span> y no
       <span class="expresion">x &gt; 3</span>. Y el rango sale de lo que la regla puede dar: ningún número al cuadrado
       da negativo, así que <span class="expresion">x²</span> nunca baja de 0.</p>
+    <div class="movil" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">¿Por qué <span class="fg-raiz">√<span>x − 3</span></span> empieza en 3?</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Entra</span><span><span data-dice="entra"></span></span></p><p><span class="tele-formulas__rotulo">La raíz</span><span><span data-dice="cuenta"></span></span></p><p><span class="tele-formulas__rotulo">Sale</span><span><span data-dice="da"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="que"></span></p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="evalua" data-o='{"f":"raiz","x":1}' role="group" aria-label="La curva raíz de x menos 3: empieza en 3. Se mueve la x sobre el eje; antes de 3 no hay punto."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>f(x) = √(x − 3) sólo existe desde x = 3.</strong> Mueve la x: antes de 3 no hay punto.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="cuenta"></span></span> <span class="expresion"><span data-dice="da"></span></span></p></div>
+    </div>
   </section>
 
-  <section aria-labelledby="reglasRecta" data-diapositiva="dos">
+  <section data-contexto aria-labelledby="reglasRecta">
     <header class="section-header">
       <h2 class="section-header__title" id="reglasRecta">
         <span class="lesson-section__kicker">Reglas</span> La función lineal: y = mx + b
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">En y = mx + b, m es la pendiente y b, la ordenada al origen.</p>
-      <div class="tele-formulas">
-        <p><span class="tele-formulas__rotulo">Pendiente</span><span>m = <span class="fr"><span class="fr__n">Δy</span><span class="fr__d">Δx</span></span></span><span></span><span></span></p>
-        <p><span class="tele-formulas__rotulo"></span><span>m = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span><span></span><span></span></p>
-        <p><span class="tele-formulas__rotulo">Ordenada</span><span>b = f(0)</span><span></span><span></span></p>
-      </div>
-    </div>
     <p class="section-intro" data-solo-lectura>Una función <strong>lineal</strong> se escribe
       <span class="expresion">f(x) = mx + b</span>, y su gráfica es una recta. <strong>m</strong> es la pendiente:
       cuánto cambia y por cada unidad que avanza x. <strong>b</strong> es la ordenada al origen: la recta cruza el eje y
       en <span class="expresion">(0, b)</span>, porque <span class="expresion">f(0) = b</span>.</p>
+    <div class="movil abre" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">En y = mx + b, m es la pendiente y b, la ordenada al origen.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">La recta</span><span><span data-dice="formula"></span></span></p><p><span class="tele-formulas__rotulo">Pendiente</span><span><span data-dice="m"></span></span></p><p><span class="tele-formulas__rotulo">Ordenada</span><span><span data-dice="b"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="que"></span></p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="mb" data-o='{}' role="group" aria-label="Una recta en el plano con dos asas: donde corta al eje y y cuánto sube al avanzar 1."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>b dice dónde corta al eje y; m, cuánto sube por cada 1 que avanza.</strong> Mueve las dos.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="formula"></span></span> <span class="expresion"><span data-dice="m"></span></span> <span class="expresion"><span data-dice="b"></span></span></p></div>
+    </div>
+    <div data-diapositiva="dos" data-solo-proyeccion>
+      <div class="tele-idea">
+        <p class="tele-idea__frase">Con dos puntos se saca la pendiente; con x = 0, la ordenada.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Pendiente</span><span>m = <span class="fr"><span class="fr__n">Δy</span><span class="fr__d">Δx</span></span> = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span></p><p><span class="tele-formulas__rotulo">Ordenada</span><span>b = f(0)</span></p></div>
+        
+      </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-1,6],"y":[-1,8],"curvas":[{"poli":[1,2]}],"segmentos":[{"p":[1,3,3,3],"t":"Δx = 2","d":"s","sep":8,"e":"fina"},{"p":[3,3,3,7],"t":"Δy = 4","d":"e","e":"acento"}],"puntos":[{"p":[1,3],"t":"(1, 3)","d":"o"},{"p":[3,7],"t":"(3, 7)","d":"no"},{"p":[0,1],"t":"b","d":"o","e":"acento"}]}' role="img" aria-label="La recta y igual a 2x más 1 pasa por 1, 3 y por 3, 7: avanza 2 y sube 4."></svg></figure>
+    </div>
     <figure class="leccion-figura" data-lado="figura">
       <svg class="fn-fig" viewBox="0 0 200 250" role="img" aria-labelledby="rectaTitulo">
         <title id="rectaTitulo">La recta y = 2x + 1 en una cuadrícula con la misma escala en los dos ejes. Del punto (0, 1)
@@ -272,7 +291,7 @@
     </figure>
     <ol class="worked-steps" data-solo-lectura>
       <li><span class="worked-steps__label">Pendiente</span><p>Con dos puntos,
-        <span class="expresion">m = <span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span>:
+        <span class="expresion">m = <span class="junto"><span class="fr"><span class="fr__n">y<sub>2</sub> − y<sub>1</sub></span><span class="fr__d">x<sub>2</sub> − x<sub>1</sub></span></span></span>:</span>
         lo que sube entre lo que avanza. En <span class="expresion">y = 2x + 1</span>, de
         <span class="expresion">(0, 1)</span> a <span class="expresion">(2, 5)</span> sube 4 y avanza 2:
         <span class="expresion">m = <span class="fr"><span class="fr__n">4</span><span class="fr__d">2</span></span> = 2</span>.</p></li>
@@ -311,19 +330,25 @@
     </div>
   </section>
 
-  <section aria-labelledby="comparaFuncion" data-diapositiva="una">
+  <section data-contexto aria-labelledby="comparaFuncion">
     <header class="section-header">
       <h2 class="section-header__title" id="comparaFuncion">
         <span class="lesson-section__kicker">Compara</span> ¿Es función o no?
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">Es función si ninguna vertical la toca dos veces.</p>
-    </div>
     <p class="section-intro" data-solo-lectura>Con la gráfica, imagina una recta vertical que la recorre: si en alguna
       x la toca dos veces, a esa x le tocan dos salidas y no es función. Con parejas o con una tabla, busca una x
       repetida con dos salidas distintas.</p>
-    <div class="reference-table-wrap" role="region" aria-label="Cuatro relaciones: cuáles son función y por qué" tabindex="0">
+    <div class="movil abre" data-diapositiva="dos">
+      <div class="tele-idea" data-solo-proyeccion>
+        <p class="tele-idea__frase">Es función si ninguna vertical la toca dos veces.</p>
+        <div class="tele-formulas tele-formulas--dos"><p><span class="tele-formulas__rotulo">Entra</span><span><span data-dice="entra"></span></span></p><p><span class="tele-formulas__rotulo">Salen</span><span><span data-dice="salen"></span></span></p></div>
+        <p class="tele-idea__apoyo"><span data-dice="que"></span></p>
+      </div>
+      <figure class="leccion-figura" data-lado="figura"><svg data-movil="vertical" data-o='{}' role="group" aria-label="La circunferencia de radio 5 con una recta vertical que se mueve: casi siempre la toca en dos puntos."></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p><strong>A una x no le pueden tocar dos salidas.</strong> Mueve la vertical: la circunferencia x² + y² = 25 no es función.</p><p class="movil__cuenta"><span class="expresion"><span data-dice="entra"></span></span> <span class="expresion"><span data-dice="salen"></span></span></p></div>
+    </div>
+    <div data-diapositiva="una"><div class="reference-table-wrap" role="region" aria-label="Cuatro relaciones: cuáles son función y por qué" tabindex="0">
       <table class="reference-table reference-table--apilada reference-table--funcion">
         <caption class="visually-hidden">Dos gráficas y dos listas de parejas: si son función y por qué</caption>
         <thead>
@@ -341,35 +366,38 @@
             <td><strong>Sí.</strong> El 4 sale dos veces, pero cada x tiene una sola salida.</td></tr>
         </tbody>
       </table>
-    </div>
+    </div></div>
     <p class="editorial-note" data-solo-lectura><strong>El error más común:</strong> creer que no es función porque
       dos x dan la misma salida. Eso sí se vale: en <span class="expresion">y = x²</span>, el
       <span class="expresion">−2</span> y el 2 dan 4. Lo que no se vale es que una x dé dos salidas.</p>
-    <div data-diapositiva="una" data-solo-proyeccion>
+    <div data-diapositiva="dos" data-solo-proyeccion>
       <div class="tele-idea">
         <p class="tele-idea__frase">Repetir una salida sí se vale.</p>
         <div class="tele-contraste">
           <p><span class="tele-contraste__marca">No se vale</span><span class="tele-contraste__mal">una x, dos salidas</span></p>
           <p><span class="tele-contraste__marca tele-contraste__marca--bien">Sí se vale</span><span class="tele-contraste__bien">dos x, una salida</span></p>
         </div>
-        <p class="tele-idea__apoyo">En y = x²: f(−2) = 4 y f(2) = 4.</p>
+        <p class="tele-idea__apoyo">En y = x²: f(−2) = 4 y f(2) = 4.</p>
       </div>
+      <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion><svg data-fig="plano" data-o='{"x":[-5,5],"y":[-1,8],"curvas":[{"poli":[0,0,1]}],"segmentos":[{"p":[-2,4,2,4],"e":"punteada"}],"puntos":[{"p":[-2,4],"t":"(−2, 4)","d":"o","e":"acento","r":7},{"p":[2,4],"t":"(2, 4)","d":"e","e":"acento","r":7}]}' role="img" aria-label="La parábola x cuadrada: en menos 2 y en 2 sale lo mismo, 4."></svg></figure>
     </div>
   </section>
 
-  <section aria-labelledby="ejemploFn" data-diapositiva="una">
+  <section data-contexto aria-labelledby="ejemploFn">
     <header class="section-header">
       <h2 class="section-header__title" id="ejemploFn">
         <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> Paso a paso
       </h2>
     </header>
     <div class="ejemplos">
-      <div class="ejemplo">
+      <div class="ejemplo" data-diapositiva="dos">
         <h3 class="ejemplo__planteo ejemplo__planteo--frase">¿Cuál es el dominio y el rango de
-          <span class="expresion">f(x) = √(x − 1) + 2</span>?</h3>
+          <span class="expresion">f(x) = √(x − 1) + 2</span>?</h3>
+        <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion data-revela><svg data-fig="plano" data-o='{"x":[-1,9],"y":[-1,7],"curvas":[{"f":"raiz","h":1,"k":2,"de":[1,9]}],"puntos":[{"p":[1,2],"t":"(1, 2)","d":"so","e":"acento","r":8}]}' role="img" aria-label="La curva raíz de x menos 1, más 2, empieza en el punto 1, 2."></svg></figure>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>Adentro no puede quedar un negativo: x − 1 ≥ 0</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>Dominio: x ≥ 1</p>
-          <p>Rango: y ≥ 2</p>
+          <p>Dominio: x ≥ 1</p>
+          <p>Rango: y ≥ 2</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Lo que no</span><p>Adentro de la raíz no puede quedar un negativo:
@@ -380,12 +408,14 @@
           <li><span class="worked-steps__label">Respuesta</span><p><strong>Dominio: x ≥ 1. Rango: y ≥ 2.</strong></p></li>
         </ol>
       </div>
-      <div class="ejemplo">
+      <div class="ejemplo" data-diapositiva="dos">
         <h3 class="ejemplo__planteo ejemplo__planteo--frase">Un viaje en taxi de 3&nbsp;km cuesta $45 y uno de 7&nbsp;km,
           $85. Cobra un banderazo más una tarifa por kilómetro. ¿Cuánto cuesta uno de 10&nbsp;km?</h3>
+        <figure class="leccion-figura" data-lado="figura" data-solo-proyeccion data-revela><svg data-fig="plano" data-o='{"libre":true,"alto":390,"x":[0,11],"y":[0,125],"rejaX":1,"pasoX":2,"rejaY":10,"pasoY":20,"ejes":["km","$"],"margen":[46,30,40,34],"curvas":[{"poli":[15,10]}],"segmentos":[{"p":[3,45,7,45],"t":"4 km","d":"s","sep":6,"e":"fina"},{"p":[7,45,7,85],"t":"$40","d":"e","e":"acento"}],"puntos":[{"p":[3,45],"t":"(3, 45)","d":"no"},{"p":[7,85],"t":"(7, 85)","d":"no"},{"p":[0,15]}]}' role="img" aria-label="La recta del costo pasa por 3 kilómetros, 45 pesos, y 7 kilómetros, 85 pesos; corta en 15."></svg></figure>
+        <div class="tele-planteo" data-solo-proyeccion data-revela><p>m = <span class="fr"><span class="fr__n">85 − 45</span><span class="fr__d">7 − 3</span></span> = 10 pesos por km</p><p>b = 45 − 10(3) = 15</p></div>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>C(x) = 10x + 15</p>
-          <p>C(10) = $115</p>
+          <p>C(x) = 10x + 15</p>
+          <p>C(10) = $115</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Pendiente</span><p><span class="expresion">m = <span class="fr"><span class="fr__n">85 − 45</span><span class="fr__d">7 − 3</span></span>
@@ -402,7 +432,7 @@
     </div>
   </section>
 
-  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
+  <aside class="reto" data-reserva data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago"
     data-reto='{"segundos": 30, "cuantas": 4, "nivel": 2, "generadores": ["fn-es-funcion", "fn-evalua", "fn-dominio", "fn-pendiente"]}'></aside>
 
   <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
@@ -415,7 +445,7 @@
     <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m3 0h6m1 0h1m7 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m6 0h2m2 0h1m2 0h1m1 0h6m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m5 0h3m4 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m5 0h4m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m1 0h4m1 0h1m1 0h1m6 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h1m3 0h1m2 0h1m1 0h1m3 0h1m4 0h2m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m6 0h2m1 0h3m1 0h1m1 0h1M4 12.5h1m1 0h5m3 0h2m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h5M5 13.5h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2M9 14.5h4m4 0h5m1 0h1m2 0h1m2 0h7m2 0h3M12 15.5h5m1 0h2m3 0h4m1 0h1m1 0h1m1 0h2m1 0h2m3 0h1M5 16.5h1m1 0h1m2 0h4m1 0h7m1 0h1m2 0h1m1 0h3m1 0h3m1 0h1m1 0h3M6 17.5h1m1 0h1m2 0h2m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m4 0h1m2 0h1M6 18.5h1m2 0h3m2 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h5m2 0h1M5 19.5h1m1 0h1m1 0h1m1 0h1m1 0h1m6 0h1m6 0h1m2 0h1m1 0h1m2 0h2M4 20.5h1m2 0h1m1 0h2m4 0h4m3 0h1m1 0h6m1 0h1m1 0h2m1 0h1m1 0h3M4 21.5h1m1 0h3m2 0h1m4 0h1m2 0h2m4 0h1m3 0h1m2 0h2m5 0h1M6 22.5h1m3 0h2m1 0h1m2 0h2m6 0h5m2 0h2m2 0h1m1 0h1m1 0h2M5 23.5h1m7 0h4m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m5 0h1M4 24.5h1m4 0h2m1 0h1m1 0h1m1 0h1m4 0h1m4 0h5m1 0h3m1 0h3M4 25.5h1m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h3m1 0h4m1 0h1m4 0h1M5 26.5h3m1 0h3m6 0h2m1 0h1m2 0h2m2 0h4m1 0h5m1 0h2M4 27.5h1m2 0h2m3 0h4m2 0h5m2 0h4m2 0h6m3 0h1M4 28.5h3m3 0h1m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m2 0h4m1 0h2m1 0h1m1 0h3M4 29.5h1m3 0h2m2 0h2m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1M4 30.5h1m1 0h10m1 0h4m2 0h1m1 0h2m1 0h1m1 0h4m1 0h1m3 0h2M4 31.5h1m3 0h2m1 0h5m1 0h1m1 0h1m2 0h6m6 0h2m4 0h1M4 32.5h1m3 0h3m1 0h1m1 0h1m2 0h5m1 0h1m2 0h1m1 0h9m1 0h1m1 0h1M12 33.5h3m5 0h1m2 0h2m1 0h2m3 0h2m3 0h2M4 34.5h7m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h4m1 0h2m2 0h1m8 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3m1 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h4m1 0h4m4 0h1m1 0h1m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h2m2 0h3m3 0h1m1 0h1m3 0h1m8 0h4M4 39.5h1m5 0h1m3 0h2m4 0h1m1 0h1m2 0h1m5 0h3m2 0h1m3 0h1M4 40.5h7m1 0h7m1 0h2m4 0h1m2 0h2m5 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
   </aside>
 
-  <section id="practica" aria-labelledby="practicaFn">
+  <section data-contexto id="practica" aria-labelledby="practicaFn">
     <header class="section-header">
       <h2 class="section-header__title" id="practicaFn">
         <span class="lesson-section__kicker">Practica</span> Una tanda de 10

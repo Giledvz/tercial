@@ -225,7 +225,7 @@ function escenaPares(svg) {
     Ac = P_ACOMODOS[nombre];
     G = geometria(Ac);
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${G.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${G.H}`);
     capa = make('g', {}, svg);
     el = {};
     // arriba, la raíz de 12x⁵ y lo que se lee después de cada salida
@@ -438,7 +438,7 @@ function escenaConjugado(svg) {
     nombreAcomodo = nombre;
     Ac = C_ACOMODOS[nombre];
     if (capa) capa.remove();
-    svg.setAttribute('viewBox', `0 0 ${Ac.W} ${Ac.H}`);
+    svg.setAttribute('viewBox', (nombre !== 'estrecha' && document.documentElement.hasAttribute('data-proyeccion') && svg.dataset.teleCaja) || `0 0 ${Ac.W} ${Ac.H}`);
     capa = make('g', {}, svg);
     el = { marcas: {} };
     const f = Ac.f, y1 = Ac.y1, y2 = y1 + Ac.dy2 * f, y3 = y2 + Ac.dy3 * f;
