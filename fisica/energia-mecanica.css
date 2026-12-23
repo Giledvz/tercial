@@ -1,287 +1,112 @@
-/* Energía mecánica · estilos propios de la lección: las tres escenas (la maceta que cae, el columpio y
-   el columpio con fricción), sus barras de energía, la figura de la resbaladilla del ejemplo y su letra
-   en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a
-   todo <svg>: aquí cada forma declara los suyos. Un solo acento: la energía. E_p va en el color del
-   nivel, lleno; E_c, en el mismo color, claro (en la barra de E_m se ven las dos, una sobre otra); el
-   calor, en gris. El niño es gris, la maceta, de barro (crema), y lo demás, neutro. */
+/* Energía mecánica · estilos propios de la lección: la columna que se reparte y lo que se mueve junto a ella
+   (piezas-energia-mecanica.js), y las conversiones con paréntesis. El molde vive en /assets/css/leccion.css, y la tele
+   llena, las asas y los letreros, en /assets/css/tele-figuras.css. base.css le pone contorno y relleno vacío a todo
+   <svg>: aquí cada forma declara los suyos. Un solo acento: la energía. E_p va en el color del nivel, lleno; E_c, en el
+   mismo color, claro; el calor, en gris. Lo demás, neutro; la maceta, de barro. */
 
-.escena-energia,
-.energia-graf {
-  --energia-barro: var(--crema-800);
-  --energia-veta: var(--crema-900);
-  --energia-gris: var(--color-text-meta);
-  --energia-cuerpo: var(--color-text-secondary);
-}
+/* ---------- La columna ---------- */
+.en-p { fill: var(--color-accent); stroke: none; }
+.en-c { fill: color-mix(in srgb, var(--color-accent) 36%, var(--color-bg-page)); stroke: none; }
+.en-q { fill: color-mix(in srgb, var(--color-text-meta) 55%, var(--color-bg-page)); stroke: none; }
+.en-marco { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; }
+.en-marco--acento { stroke: var(--color-accent); stroke-width: 3; }
+.en-c--antes { fill: color-mix(in srgb, var(--color-accent) 62%, var(--color-bg-page)); }
+.en-reja { fill: none; stroke: var(--color-bg-page); stroke-width: 2; }
 
-/* ---------- Las escenas ---------- */
-.escena-energia {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- Letreros ---------- */
+.en-t { fill: var(--color-text-secondary); font-size: 20px; }
+.en-t--valor { fill: var(--color-text-primary); font-size: 21px; }
+.en-t--grande { font-size: 28px; }
+.en-t--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.en-t--regla { fill: var(--color-text-meta); font-size: 17px; }
+.en-t--caja, .en-t--bola { fill: var(--color-text-primary); stroke: none; font-size: 18px; }
+.en-t--bola { fill: var(--color-bg-page); font-size: 15px; font-weight: var(--font-weight-medium); }
+.en-t--bola2 { font-size: 18px; }
+.en-t--sobre { fill: var(--color-bg-page); stroke: none; }
 
-.energia-piso {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.4;
-  stroke-linecap: butt;
-}
+/* ---------- El lugar: piso, muro, regla, guías ---------- */
+.en-piso { stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; }
+.en-muro { fill: color-mix(in srgb, var(--color-text-meta) 20%, var(--color-bg-page)); stroke: none; }
+.en-muro--losa { fill: color-mix(in srgb, var(--color-text-meta) 45%, var(--color-bg-page)); }
+.en-regla { stroke: var(--color-text-meta); stroke-width: 1.6; }
+.en-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-dasharray: 3 7; stroke-linecap: round; }
+.en-cota { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.en-flecha { stroke: var(--color-accent); stroke-width: 4.5; stroke-linecap: round; }
+.en-flecha__punta { fill: var(--color-accent); stroke: none; }
 
-/* La pared del edificio y la losa del balcón de donde cuelga la maceta. */
-.energia-pared,
-.energia-losa { fill: var(--color-bg-hover); stroke: none; }
+/* ---------- Las cosas ---------- */
+.en-caja { fill: color-mix(in srgb, #c79a5b 46%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2.2; }
+.en-caja__raya { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.4; opacity: .55; }
+.en-lata { fill: color-mix(in srgb, var(--color-text-meta) 26%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.en-lata__tapa { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2; }
+.en-lata__raya { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.2; opacity: .5; }
+.en-barro { fill: var(--crema-800); stroke: none; }
+.en-barro--borde { fill: var(--crema-900); }
+.en-hoja { fill: var(--color-text-meta); stroke: var(--color-bg-page); stroke-width: .8; }
+.en-cordel { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.6; stroke-linejoin: round; }
+.en-sombra { fill: none; stroke: var(--color-text-meta); stroke-width: 1.4; stroke-dasharray: 3 4; }
+.en-repisa { fill: var(--color-text-secondary); stroke: none; }
+.en-soporte { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; }
+.en-cuerda { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; }
+.en-polea { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 4; }
+.en-polea__rayo { stroke: var(--color-text-meta); stroke-width: 2.4; }
+.en-perno, .en-pelota { fill: var(--color-text-secondary); stroke: none; }
+.en-tierra { fill: color-mix(in srgb, var(--color-text-meta) 10%, var(--color-bg-page)); stroke: none; }
+.en-tierra--fuerte { fill: color-mix(in srgb, var(--color-text-meta) 20%, var(--color-bg-page)); }
+.en-poste { stroke: var(--color-border-strong); stroke-width: 1.6; }
+.en-riel { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.en-riel--ancho { stroke-width: 7; }
+.en-carro { fill: var(--color-text-primary); stroke: none; }
+.en-rueda { fill: var(--color-bg-page); stroke: var(--color-text-primary); stroke-width: 3.4; }
+.en-num { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2; }
+.en-num__t { fill: var(--color-text-primary); stroke: none; font-family: var(--font-family-body); font-size: 18px; font-weight: var(--font-weight-medium); }
+.en-dina { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.en-dina__ventana { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.en-gancho, .en-pesa__asa { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; stroke-linecap: round; }
+.en-pesa { fill: var(--color-text-secondary); stroke: none; }
 
-.energia-pared__orilla {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.2;
-}
+/* ---------- El columpio y el niño ---------- */
+.en-rama { fill: var(--crema-900); stroke: none; }
+.en-ramita { fill: none; stroke: var(--crema-900); stroke-width: 4; stroke-linecap: round; }
+.en-cadena { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-dasharray: 5 2.4; }
+.en-asiento { fill: var(--crema-900); stroke: none; }
+.en-nino path { fill: none; stroke: var(--color-text-secondary); stroke-linecap: round; stroke-linejoin: round; }
+.en-nino .en-nino__cuerpo { fill: var(--color-text-secondary); stroke: none; }
+.en-nino .en-nino__pelo { fill: var(--color-text-primary); stroke: none; }
+.en-nino__cara { fill: color-mix(in srgb, #c79a5b 50%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.en-nino .en-nino--brazo { stroke: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page)); }
+.en-nino .en-nino--pie { stroke: var(--color-text-primary); }
+.en-nino--lejos path { stroke: color-mix(in srgb, var(--color-text-secondary) 45%, var(--color-bg-page)); }
 
-.energia-gancho,
-.energia-cordel {
-  fill: none;
-  stroke: var(--energia-gris);
-  stroke-width: 1.1;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- La ciclista y la resbaladilla ---------- */
+.en-llanta { fill: none; stroke: var(--color-text-primary); stroke-width: 5; }
+.en-rayo { stroke: var(--color-border-strong); stroke-width: 1.4; }
+.en-cuadro { fill: none; stroke: var(--color-text-secondary); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.en-sillin { fill: none; stroke: var(--color-text-primary); stroke-width: 9; stroke-linecap: round; }
+.en-plato { fill: var(--color-bg-page); stroke: var(--color-text-primary); stroke-width: 4; }
+.en-biela { fill: none; stroke: var(--color-text-primary); stroke-width: 5; stroke-linecap: round; }
+.en-cicl { fill: none; stroke: var(--color-text-secondary); stroke-linecap: round; stroke-linejoin: round; }
+.en-cicl--lejos { stroke: color-mix(in srgb, var(--color-text-secondary) 45%, var(--color-bg-page)); }
+.en-cicl--pie { stroke: var(--color-text-primary); }
+.en-cicl__cuerpo { fill: var(--color-text-secondary); stroke: none; }
+.en-casco { fill: var(--color-text-primary); stroke: none; }
+.en-paso { stroke: var(--color-text-meta); stroke-width: 2.4; stroke-linecap: round; }
+.en-tubo { fill: none; stroke: var(--color-text-secondary); stroke-width: 5; stroke-linecap: round; }
+.en-tubo--fino { stroke-width: 3; }
 
-.energia-cordel { stroke-width: .8; }
+/* En oscuro, el pelo y el casco siguen siendo lo más oscuro, con su orilla clara. */
+[data-theme="dark"] .en-nino__cara { fill: #c9a06a; }
+[data-theme="dark"] .en-nino .en-nino__pelo, [data-theme="dark"] .en-casco { fill: #43362c; stroke: var(--color-text-secondary); stroke-width: 1.8; }
 
-.energia-argolla {
-  fill: none;
-  stroke: var(--energia-gris);
-  stroke-width: 1.1;
-}
+/* En un ejemplo, lo que se calcula aparece con la respuesta. */
+.en-resp { transition: opacity .6s ease; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .en-resp { opacity: 0; }
 
-.energia-maceta { fill: var(--energia-barro); stroke: none; }
-.energia-maceta--borde { fill: var(--energia-veta); }
-.energia-planta { fill: var(--energia-gris); stroke: none; }
-
-/* Dónde estaba la maceta cada 0.2 s: sólo el contorno. */
-.energia-sombra__maceta {
-  fill: none;
-  stroke: var(--energia-gris);
-  stroke-width: .8;
-  stroke-dasharray: 2 2;
-}
-
-/* La regla de 0 a 5 m y la marca que la recorre a la altura de la maceta. */
-.energia-regla {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.1;
-  stroke-linecap: butt;
-}
-
-.energia-marca { fill: var(--color-accent); stroke: none; }
-
-.energia-guia {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: .9;
-  stroke-dasharray: 2 3;
-}
-
-.energia-arco {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-.energia-regla__texto,
-.energia-guia__texto {
-  fill: var(--color-text-meta);
-  font-family: var(--font-family-display);
-  font-size: 11px;
-  font-style: italic;
-  font-variant-numeric: tabular-nums;
-  stroke: none;
-}
-
-/* El árbol: una rama de madera con dos ramitas; el gancho cuelga de su orilla de abajo. */
-.energia-rama { fill: var(--energia-veta); stroke: none; }
-
-.energia-ramita {
-  fill: none;
-  stroke: var(--energia-veta);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.energia-cadena {
-  fill: none;
-  stroke: var(--energia-gris);
-  stroke-width: 1.5;
-  stroke-linecap: butt;
-}
-
-.energia-asiento {
-  fill: none;
-  stroke: var(--energia-veta);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-/* El niño: un pictograma de trazos gruesos con puntas redondas, como la persona de Trabajo mecánico.
-   Lo de atrás (el brazo y la pierna lejanos) va más claro. A 52 px por metro: el torso mide 0.18 m de
-   ancho, la pierna 0.08 m y el brazo 0.06 m. */
-.energia-nino path {
-  fill: none;
-  stroke: var(--energia-cuerpo);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.energia-nino--lejos path { stroke: var(--energia-gris); }
-.energia-nino__torso { stroke-width: 9.4; }
-.energia-nino__pierna { stroke-width: 4.2; }
-.energia-nino__brazo { stroke-width: 3.1; }
-.energia-nino__pie { stroke-width: 2.6; }
-.energia-nino__cabeza { fill: var(--energia-cuerpo); stroke: none; }
-
-/* Las barras de energía: E_p llena, E_c clara, y E_m con las dos, una sobre otra. */
-.energia-eje {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.2;
-}
-
-.energia-barra { stroke: none; }
-.energia-barra--p { fill: var(--color-accent); }
-.energia-barra--c { fill: var(--color-accent); fill-opacity: .38; }
-.energia-barra--calor { fill: var(--color-text-meta); fill-opacity: .55; }
-
-.energia-barra__nombre {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-display);
-  font-size: 13px;
-  font-style: italic;
-  stroke: none;
-}
-
-.energia-barra__nombre .energia-sub { font-size: 9.5px; }
-
-.energia-barra__valor {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-display);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-  stroke: none;
-}
-
-.energia-lectura {
-  fill: var(--color-accent);
-  font-family: var(--font-family-display);
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-  font-variant-numeric: tabular-nums;
-  stroke: none;
-}
-
-/* El rótulo «cámara lenta»: el mismo estilo y la misma redacción que en Fluidos y Conversiones. */
-.energia-nota {
-  fill: var(--color-text-meta);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-/* Con movimiento reducido, el cuadro fijo sin transiciones. */
-.escena-energia[data-quieta] * { transition: none !important; }
-
-/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
-   llevaría solo (leccion.css lo hace igual con los suyos). */
+/* Al leer, el dibujo de una regla va del ancho de una columna. Lo que en la tele es pantalla propia conserva el aire
+   que llevaría solo. */
+html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
 .energia-bloque { margin-top: var(--space-7); }
 .energia-paso { margin-top: var(--space-5); }
-
-/* ---------- La resbaladilla del ejemplo ---------- */
-.energia-graf {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.energia-graf text {
-  fill: var(--color-text-meta);
-  font-family: var(--font-family-mono);
-  font-size: 10.5px;
-  stroke: none;
-}
-
-.energia-graf__piso {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.4;
-}
-
-.energia-graf__poste,
-.energia-graf__barandal {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2.2;
-  stroke-linecap: butt;
-  stroke-linejoin: round;
-}
-
-.energia-graf__barandal { stroke-width: 1.4; }
-
-.energia-graf__peldanos {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-}
-
-.energia-graf__plataforma {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 3;
-  stroke-linecap: butt;
-}
-
-.energia-graf__rampa {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.energia-graf__orilla {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.1;
-  stroke-linecap: round;
-}
-
-.energia-graf__guia {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: .9;
-  stroke-dasharray: 2 3;
-}
-
-.energia-graf__cota {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.1;
-}
-
-.energia-graf .energia-graf__dato {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-display);
-  font-size: 13px;
-  font-style: italic;
-  paint-order: stroke;
-  stroke: var(--color-bg-page);
-  stroke-width: 3px;
-  stroke-linejoin: round;
-}
-
-.ejemplo__grafica { margin: var(--space-4) 0 0; }
-.ejemplo__grafica .energia-graf { max-width: 22rem; }
 
 /* ---------- g → kg y km/h → m/s con paréntesis, igual que en Conversiones y Trabajo mecánico ----------
    La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción.
@@ -319,42 +144,5 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-energia {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 38);
-}
-
-/* En la tele, los letreros de las escenas y de la figura, los planteos de los ejemplos y las preguntas
-   del reto van con la letra de las cuentas (cifras sin adornos), como las piezas de la tele en
-   leccion.css. Ninguna escena mide sus textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .energia-lectura,
-html[data-proyeccion] .es-proyectada .energia-barra__nombre,
-html[data-proyeccion] .es-proyectada .energia-barra__valor,
-html[data-proyeccion] .es-proyectada .energia-regla__texto,
-html[data-proyeccion] .es-proyectada .energia-guia__texto,
-html[data-proyeccion] .es-proyectada .energia-graf text,
-html[data-proyeccion] .es-proyectada .energia-graf .energia-graf__dato,
-html[data-proyeccion] .es-proyectada .ejemplo__planteo,
-html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
-
-html[data-proyeccion] .es-proyectada .ejemplo__grafica { margin: 0; }
-
-html[data-proyeccion] .es-proyectada .ejemplo__grafica .energia-graf {
-  max-width: none;
-  max-height: calc(var(--u) * 36);
-}
-
-/* Un ejemplo con figura es su propia pantalla: el planteo y la respuesta a la izquierda, la figura a
-   la derecha, grande. */
-html[data-proyeccion] .ejemplo.es-proyectada[data-diapositiva="dos"] { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-
-/* Los paréntesis de las conversiones son anchos: a 3.2 u, y con su resultado en el renglón de abajo
-   (como en el pizarrón), caben también en una tele 4:3 (1024 × 768). */
-html[data-proyeccion] .energia-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
-
-/* Las trampas en el pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, el «sí» y el
-   «no» caben también en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+/* Los planteos de los ejemplos, con la letra de las cuentas (cifras sin adornos). */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-family: var(--tele-cuenta); }

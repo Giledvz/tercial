@@ -1,0 +1,180 @@
+/* piezas-quimica.css — lo que se mueve con el dedo en Química (piezas-estados.js y piezas-tipos.js).
+   Va después de tele-figuras.css y de quimica-material.css. Las medidas son las del dibujo: en la tele, 10 miden 1 u.
+   Las partículas van en los neutros; el color del nivel marca lo que se sigue con la vista o lo que absorbe calor. */
+.fg { --q-particula: var(--color-text-meta); --q-tenue: var(--color-border-strong); --q-vidrio: var(--color-bg-raised); --q-oscuro: var(--color-text-secondary); }
+
+/* Partículas, frascos y émbolos */
+.q-bola { fill: var(--q-particula); stroke: none; }
+.q-bola--sigue { fill: var(--color-accent); }
+.q-brillo { fill: #fff; stroke: none; opacity: .28; pointer-events: none; }
+.q-rastro { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .38; }
+.q-frasco { fill: var(--q-vidrio); stroke: var(--q-tenue); stroke-width: 6; stroke-linejoin: round; stroke-linecap: round; }
+.q-tapa { fill: var(--q-oscuro); stroke: none; }
+.q-tubo { fill: var(--q-vidrio); stroke: var(--q-oscuro); stroke-width: 2.4; }
+.q-mercurio { fill: var(--color-accent); stroke: none; }
+.q-marca { stroke: var(--q-oscuro); stroke-width: 1.8; }
+.q-flecha { stroke: var(--color-accent); stroke-width: 5; stroke-linecap: round; }
+.q-flecha__punta { fill: var(--color-accent); stroke: none; }
+
+/* Lo escrito */
+.q-estado { fill: var(--color-text-primary); stroke: none; font-family: var(--font-family-display); font-size: 68px; font-weight: 500; letter-spacing: -.015em; }
+.q-cambio { fill: var(--color-accent); stroke: none; font-family: var(--font-family-mono); font-size: 17.5px; font-weight: 500; }
+.q-cambio--nombre { font-family: var(--font-family-body); font-size: 26px; font-weight: 600; }
+.q-dicho { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-body); font-size: 23px; }
+.q-nota { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-body); font-size: 19px; }
+.q-nombre { fill: var(--color-text-primary); stroke: none; font-family: var(--font-family-display); font-size: 29px; font-weight: 500; }
+.q-rotulo { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-mono); font-size: 16px; letter-spacing: .07em; text-transform: uppercase; }
+.fg-t.q-celda { font-size: 24px; }
+[data-modo="cel"] .q-estado { font-size: 50px; }
+[data-modo="cel"] .q-cambio { font-size: 19px; }
+[data-modo="cel"] .q-dicho { font-size: 22px; }
+[data-modo="cel"] .q-nota { font-size: 20px; }
+[data-modo="cel"] .q-nombre { font-size: 21px; }
+
+/* Los recorridos entre los tres estados */
+.q-nodo { fill: var(--q-vidrio); stroke: var(--q-tenue); stroke-width: 2.4; }
+.q-camino { stroke: var(--q-oscuro); stroke-width: 3; }
+.q-camino__punta { fill: var(--q-oscuro); stroke: none; }
+.q-camino__nombre { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-body); font-size: 23px; font-weight: 500; }
+.q-camino__nombre--chico { font-size: 15.5px; font-weight: 400; }
+.q-cambio-g--calor .q-camino { stroke: var(--color-accent); }
+.q-cambio-g--calor .q-camino__punta { fill: var(--color-accent); }
+.q-cambio-g--calor .q-camino__nombre { fill: var(--color-accent); }
+.q-cambio-g { transition: opacity .3s; }
+.q-cambio-g.es-tenue { opacity: .5; }
+.q-cambio-g.es-activo .q-camino { stroke-width: 6; }
+[data-modo="cel"] .q-camino__nombre { font-size: 17px; }
+[data-modo="cel"] .q-camino__nombre--chico { font-size: 15px; }
+
+/* La lupa: hielo, agua y vapor */
+.q-piso { stroke: var(--color-border-strong); stroke-width: 2.4; stroke-linecap: round; }
+.q-h { fill: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-page)); stroke: var(--color-bg-page); stroke-width: 1; }
+.q-o { fill: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-bg-page)); stroke: var(--color-bg-page); stroke-width: 1; }
+.q-lupa__fondo { fill: var(--color-bg-raised); stroke: none; }
+.q-lupa__aro { fill: none; stroke: var(--q-oscuro); stroke-width: 5; }
+.q-lupa__cono { fill: none; stroke: var(--q-oscuro); stroke-width: 1.8; }
+.q-lupa__chica { fill: none; stroke: var(--q-oscuro); stroke-width: 2.6; }
+.q-lupa__estado { fill: var(--color-text-primary); stroke: none; font-family: var(--font-family-display); font-size: 46px; font-weight: 500; letter-spacing: -.01em; }
+.fg-t.q-lupa__formula { fill: var(--color-accent); font-size: 44px; font-weight: 500; }
+.q-lupa__acomodo { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-body); font-size: 26px; }
+.q-lupa__estado.q-lupa--chica { font-size: 27px; }
+.fg-t.q-lupa__formula.q-lupa--chica { font-size: 27px; }
+.q-lupa__acomodo.q-lupa--chica { font-size: 17px; }
+.q-hielo { stroke: var(--color-bg-page); stroke-width: 1.6; stroke-linejoin: round; }
+.q-hielo--izq { fill: color-mix(in srgb, var(--color-text-primary) 13%, var(--color-bg-page)); }
+.q-hielo--der { fill: color-mix(in srgb, var(--color-text-primary) 22%, var(--color-bg-page)); }
+.q-hielo--arriba { fill: color-mix(in srgb, var(--color-text-primary) 6%, var(--color-bg-page)); }
+.q-hielo__brillo { fill: none; stroke: var(--color-bg-page); stroke-width: 3; stroke-linecap: round; opacity: .85; }
+.q-plato { fill: color-mix(in srgb, var(--color-text-primary) 17%, var(--color-bg-page)); stroke: none; }
+.q-plato--hondo { fill: color-mix(in srgb, var(--color-text-primary) 11%, var(--color-bg-page)); }
+.q-vidrio { fill: none; stroke: var(--q-tenue); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.q-agua { fill: color-mix(in srgb, var(--color-text-primary) 11%, var(--color-bg-page)); stroke: none; }
+.q-agua__orilla { stroke: color-mix(in srgb, var(--color-text-primary) 34%, var(--color-bg-page)); stroke-width: 2.4; }
+.q-metal { fill: color-mix(in srgb, var(--color-text-primary) 30%, var(--color-bg-page)); stroke: none; }
+.q-metal--sombra { fill: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); }
+.q-metal__brillo { fill: none; stroke: var(--color-bg-page); stroke-width: 7; stroke-linecap: round; opacity: .45; }
+.q-asa { fill: none; stroke: var(--q-oscuro); stroke-width: 12; stroke-linecap: round; }
+.q-vaho { fill: var(--color-text-meta); stroke: none; }
+
+/* ---------- Tipos de reacción (piezas-tipos.js) ----------
+   El color dice qué elemento es, el mismo en todas las pantallas; el del nivel, sólo las letras A, B, C y D. */
+.fg { --q-azul: #2f86c8; --q-cobre: var(--cat-coral); }
+@supports (color: color-mix(in oklab, red, blue)) { .fg { --q-azul: color-mix(in oklab, var(--cat-blue) 22%, #1f9ff0); --q-cobre: color-mix(in oklab, var(--cat-coral) 72%, #e8a070); } }
+.q-at { stroke: var(--color-bg-page); stroke-width: 1.6; }
+.q-at--h { fill: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-page)); }
+.q-at--o { fill: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-bg-page)); }
+.q-at--zn { fill: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); }
+.q-at--znion { fill: color-mix(in srgb, var(--color-text-primary) 58%, var(--color-bg-page)); }
+.q-at--so4 { fill: color-mix(in srgb, var(--color-text-primary) 30%, var(--color-bg-page)); }
+.q-at--cu { fill: var(--q-cobre); }
+.q-at--cuion { fill: var(--cat-blue); }
+.q-at--ag { fill: color-mix(in srgb, var(--color-text-primary) 50%, var(--color-bg-page)); }
+.q-at--cl { fill: var(--cat-teal); }
+.q-at--na { fill: var(--cat-amber); }
+.q-at--no3 { fill: var(--cat-purple); }
+.fg-t.q-simbolo { fill: var(--color-bg-page); stroke: none; font-size: 22px; font-weight: 500; pointer-events: none; }
+.fg-t.q-simbolo--h { fill: var(--color-text-primary); }
+.fg-t.q-simbolo:is(.q-simbolo--znion, .q-simbolo--cuion) { fill: var(--color-text-primary); stroke: var(--q-vidrio); stroke-width: 5px; font-size: 20px; }
+.q-hueco { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-dasharray: 3 6; stroke-linecap: round; }
+.q-flechota { stroke: var(--q-oscuro); stroke-width: 4.5; stroke-linecap: round; }
+.q-flechota__punta { fill: var(--q-oscuro); stroke: none; }
+.fg-t.q-ec { font-size: 34px; }
+.fg-t.q-ec--letra { fill: var(--color-accent); font-size: 31px; font-weight: 500; }
+.fg-t.q-ec--grande { font-size: 50px; }
+.fg-t.q-cuenta { font-size: 38px; }
+.fg-t.q-cuenta--tenue { fill: var(--color-text-meta); font-size: 30px; }
+.q-vista { fill: var(--q-vidrio); stroke: none; }
+.q-vista__marco { fill: none; stroke: var(--q-oscuro); stroke-width: 3; }
+.q-azul { fill: var(--q-azul); fill-opacity: .3; stroke: none; }
+.q-lamina { fill: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); stroke: none; }
+.q-bano { fill: var(--q-cobre); stroke: none; }
+.q-solido { fill: #fff; stroke: color-mix(in srgb, var(--color-text-primary) 22%, var(--color-bg-page)); stroke-width: 1.2; }
+.q-electron { fill: var(--color-text-primary); stroke: var(--color-bg-page); stroke-width: 2; }
+.q-electron__menos { stroke: var(--color-bg-page); stroke-width: 3; stroke-linecap: round; }
+.q-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 2.4; stroke-dasharray: 2 9; stroke-linecap: round; }
+.fg-t.q-pasa { fill: var(--color-text-secondary); font-size: 26px; }
+.fg-t.q-pasa--acento { fill: var(--color-accent); font-weight: 500; }
+
+/* En oscuro, lo más claro es lo que da la luz */
+[data-theme="dark"] .fg { --q-oscuro: color-mix(in srgb, var(--color-text-primary) 58%, var(--color-bg-page)); }
+[data-theme="dark"] .q-brillo { opacity: .2; }
+[data-theme="dark"] .q-h { fill: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page)); }
+[data-theme="dark"] .q-o { fill: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page)); }
+[data-theme="dark"] .q-at--h { fill: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page)); }
+[data-theme="dark"] .q-at--o { fill: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page)); }
+[data-theme="dark"] .q-at--zn, [data-theme="dark"] .q-lamina { fill: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page)); }
+[data-theme="dark"] .fg-t.q-simbolo { fill: var(--color-text-primary); }
+[data-theme="dark"] .fg-t.q-simbolo:is(.q-simbolo--h, .q-simbolo--cl, .q-simbolo--na, .q-simbolo--no3) { fill: var(--color-bg-page); }
+[data-theme="dark"] .fg { --q-azul: color-mix(in oklab, var(--cat-blue) 45%, #5cc0ff); --q-cobre: color-mix(in oklab, var(--cat-coral) 78%, black); }
+[data-theme="dark"] .q-solido { fill: var(--color-text-primary); }
+[data-theme="dark"] .q-hielo--izq { fill: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-bg-page)); }
+[data-theme="dark"] .q-hielo--der { fill: color-mix(in srgb, var(--color-text-primary) 27%, var(--color-bg-page)); }
+[data-theme="dark"] .q-hielo--arriba { fill: color-mix(in srgb, var(--color-text-primary) 56%, var(--color-bg-page)); }
+[data-theme="dark"] .q-hielo__brillo { stroke: var(--color-text-primary); opacity: .45; }
+
+/* En el celular, lo escrito crece: el dibujo mide un tercio de lo que mide en la tele. */
+.fg[data-modo="cel"] .q-ec-g--cel .fg-t.q-ec { font-size: 39px; }
+.fg[data-modo="cel"] .q-ec-g--cel .fg-t.q-ec--letra { font-size: 36px; }
+.fg[data-modo="cel"] .fg-t.q-ec { font-size: 34px; }
+.fg[data-modo="cel"] .fg-t.q-ec--grande { font-size: 60px; }
+.fg[data-modo="cel"] .fg-t.q-cuenta { font-size: 50px; }
+.fg[data-modo="cel"] .q-rotulo { font-size: 38px; }
+.fg[data-modo="cel"] .fg-t.q-pasa { font-size: 30px; }
+.fg[data-modo="cel"] .fg-t.q-simbolo { font-size: 27px; }
+.fg[data-modo="cel"][data-pieza="simple"] .fg-t.q-simbolo:is(.q-simbolo--znion, .q-simbolo--cuion) { font-size: 29px; }
+
+/* El aro rodea a lo que se lleva con el dedo: se le ve el símbolo. */
+.fg:is([data-pieza="sintesis"], [data-pieza="descomposicion"], [data-pieza="simple"], [data-pieza="doble"], [data-pieza="electrones"]) .fg-asa__punto { fill: transparent; stroke-width: 4; }
+html[data-proyeccion] .es-proyectada .fg:is([data-pieza="sintesis"], [data-pieza="descomposicion"], [data-pieza="simple"], [data-pieza="doble"], [data-pieza="electrones"]) .fg-asa__halo { animation-name: q-late; }
+@keyframes q-late { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+
+/* ---------- La tele ---------- */
+/* Los cuatro tipos: la forma general, en un renglón. */
+html[data-proyeccion] .es-proyectada .reference-table--tipos :is(th, td:nth-child(2)) { white-space: nowrap; }
+/* El frasco con termómetro: el título va en su columna, a la izquierda del frasco. */
+html[data-proyeccion] .es-proyectada.escenario--frasco > .section-header { max-width: calc(var(--u) * 28); }
+html[data-proyeccion] .es-proyectada.escenario > .section-header .section-header__count { display: none; }
+
+/* Los tres frascos: la frase, en la columna de los rótulos. */
+html[data-proyeccion] .es-proyectada.escenario--trio > .escenario__dice { max-width: calc(var(--u) * 21); margin-top: calc(var(--u) * 3.2); font-weight: 400; }
+
+/* Cada ejemplo, con el dibujo más grande: su letra, en una columna angosta. */
+html[data-proyeccion] .es-proyectada.phase-change-example[data-diapositiva="una"] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.78fr) minmax(0, 1fr);
+  grid-template-rows: max-content minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+  column-gap: calc(var(--u) * 4);
+  row-gap: calc(var(--u) * 1.2);
+}
+
+html[data-proyeccion] .es-proyectada.phase-change-example[data-diapositiva="una"] > svg { grid-row: 2 / -1; align-self: stretch; height: 100%; max-height: none; margin: 0; }
+html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__name { font-size: calc(var(--u) * 4.2); }
+html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__route { font-size: calc(var(--u) * 2.1); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__text { font-size: calc(var(--u) * 2.3); line-height: 1.35; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .escenario > .leccion-figura { margin-block: var(--space-5); }
+html:not([data-proyeccion]) .escenario + .editorial-note { margin-top: var(--space-6); }
+html:not([data-proyeccion]) :is(.escenario, .movil--ancho) > .leccion-figura > svg[data-pieza] { max-width: 52rem; }
+html:not([data-proyeccion]) .phase-change-diagram > svg[data-pieza="triangulo"] { max-width: none; }
+@media (min-width: 40.01rem) { html:not([data-proyeccion]) .leccion-figura > svg[data-pieza="trio"] { max-width: 34rem; } }

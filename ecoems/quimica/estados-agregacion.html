@@ -32,7 +32,9 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="/tercial/assets/css/tele-figuras.css?v=20261223">
 <link rel="stylesheet" href="./quimica-material.css?v=20261214-hielo">
+<link rel="stylesheet" href="./piezas-quimica.css?v=20261223">
 <script defer src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/progress.js?v=1"></script>
 <script defer src="/tercial/assets/js/site-nav.js"></script>
@@ -41,6 +43,7 @@
 <script defer src="./hielo.js?v=20261214-hielo"></script>
 <script defer src="./escenas-particulas.js?v=20261215-rigor"></script>
 <script defer src="./estados-practica.js?v=20261008-tandas"></script>
+<script type="module" src="./piezas-estados.js?v=20261223"></script>
 </head>
 <body>
 
@@ -67,16 +70,14 @@
       <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section aria-labelledby="modeloParticulas" data-diapositiva="una">
+  <section class="escenario" aria-labelledby="modeloParticulas" data-diapositiva="una">
     <header class="section-header">
       <h2 class="section-header__title" id="modeloParticulas">
         <span class="lesson-section__kicker">Idea central</span> Una sustancia, distintas organizaciones
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">En un cambio de estado no se forma una sustancia&nbsp;nueva.</p>
-      <p class="tele-idea__apoyo">El hielo, el agua líquida y el vapor siguen siendo H<sub>2</sub>O.</p>
-    </div>
+    <p class="escenario__dice" data-solo-proyeccion>En un cambio de estado no se forma una sustancia&nbsp;nueva.</p>
+    <figure class="leccion-figura" data-lado="figura"><svg data-pieza="lupa" data-o='{}' role="group" aria-label="Una lupa sobre hielo, agua líquida y vapor: en los tres se ven moléculas de H2O; en orden, juntas y sin orden, y separadas"></svg></figure>
     <article class="reading-block" data-solo-lectura>
       <header class="reading-block__header">
         <h3 class="reading-block__title">No cambia la identidad; cambia la <em>disposición</em></h3>
@@ -93,13 +94,27 @@
     </article>
   </section>
 
-  <section aria-labelledby="tresEstados" data-diapositiva="una">
+  <section class="escenario escenario--frasco" aria-labelledby="unFrasco" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="unFrasco">
+        <span class="lesson-section__kicker">Observa</span> Las mismas partículas, tres&nbsp;estados
+      </h2>
+    </header>
+    <figure class="leccion-figura" data-lado="figura"><svg data-pieza="frasco" data-o='{}' role="group" aria-label="Un frasco cerrado con 56 partículas y un termómetro; al subir la temperatura el sólido se funde y luego hierve"></svg></figure>
+    <div class="movil__lee" data-solo-lectura>
+      <p>Las 56 partículas del frasco son siempre las mismas; lo que cambia es la temperatura, es decir, qué tan
+        rápido se mueven. Sube y baja el termómetro: abajo de «se funde» cada una vibra en su lugar; entre las dos
+        marcas se resbalan unas sobre otras, y arriba de «hierve» se separan y llenan el frasco.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="tresEstados" data-contexto>
     <header class="section-header">
       <h2 class="section-header__title" id="tresEstados">
         <span class="lesson-section__kicker">Compara</span> Estados de agregación de la materia
       </h2>
     </header>
-    <div class="reference-table-wrap" role="region" aria-labelledby="tresEstados" tabindex="0">
+    <div class="reference-table-wrap" role="region" aria-labelledby="tresEstados" tabindex="0" data-solo-lectura>
       <table class="reference-table">
         <caption class="visually-hidden">Comparación de las propiedades de sólidos, líquidos y gases</caption>
         <thead>
@@ -181,135 +196,35 @@
       seguir cómo se mueve en cada estado.</p>
     <p class="editorial-note" data-solo-lectura>El plasma es un gas ionizado con partículas cargadas; aparece, por
       ejemplo, en las estrellas y en algunas descargas eléctricas. Es un cuarto estado de la materia.</p>
-  </section>
-
-  <aside class="estados-tele" data-diapositiva="una" data-solo-proyeccion aria-labelledby="estadosTele">
-    <header class="section-header">
-      <h2 class="section-header__title" id="estadosTele">
-        <span class="lesson-section__kicker">Observa</span> Las mismas partículas, tres estados
-      </h2>
-    </header>
-    <div class="estados-tele__frascos">
-      <figure class="estados-tele__frasco">
-        <svg class="escena escena--estado" data-escena="estado" data-tipo="solido" viewBox="48 30 104 188" role="img" aria-labelledby="solidTitleTele">
-          <title id="solidTitleTele">Frasco cerrado con un bloque de partículas que vibran en su sitio sin cambiar de forma</title>
-          <rect class="escena__tapa" x="52" y="34" width="96" height="10" rx="2"/>
-          <path class="escena__vidrio" d="M55 44V206Q55 214 63 214H137Q145 214 145 206V44"/>
-          <g data-capa="particulas"></g>
-        </svg>
-        <figcaption>Sólido</figcaption>
-      </figure>
-      <figure class="estados-tele__frasco">
-        <svg class="escena escena--estado" data-escena="estado" data-tipo="liquido" viewBox="48 30 104 188" role="img" aria-labelledby="liquidTitleTele">
-          <title id="liquidTitleTele">Frasco cerrado con las mismas partículas acomodadas en el fondo, en contacto y deslizándose unas sobre otras</title>
-          <rect class="escena__tapa" x="52" y="34" width="96" height="10" rx="2"/>
-          <path class="escena__vidrio" d="M55 44V206Q55 214 63 214H137Q145 214 145 206V44"/>
-          <g data-capa="particulas"></g>
-        </svg>
-        <figcaption>Líquido</figcaption>
-      </figure>
-      <figure class="estados-tele__frasco">
-        <svg class="escena escena--estado" data-escena="estado" data-tipo="gas" viewBox="48 30 104 188" role="img" aria-labelledby="gasTitleTele">
-          <title id="gasTitleTele">Frasco cerrado con las mismas partículas separadas que recorren todo el frasco y rebotan</title>
-          <rect class="escena__tapa" x="52" y="34" width="96" height="10" rx="2"/>
-          <path class="escena__vidrio" d="M55 44V206Q55 214 63 214H137Q145 214 145 206V44"/>
-          <g data-capa="particulas"></g>
-        </svg>
-        <figcaption>Gas</figcaption>
-      </figure>
+    <div class="escenario escenario--trio movil--ancho" data-diapositiva="una">
+      <header class="section-header" data-solo-proyeccion><h3 class="section-header__title"><span class="lesson-section__kicker">Compara</span> Por fuera</h3></header>
+      <p class="escenario__dice" data-solo-proyeccion>Con el mismo empujón, sólo cede el&nbsp;gas.</p>
+      <figure class="leccion-figura" data-lado="figura"><svg data-pieza="trio" data-o='{"embolo": true}' role="group" aria-label="Un sólido, un líquido y un gas, cada uno en un cilindro con émbolo: con el mismo empujón, el sólido y el líquido casi no ceden y el gas se comprime"></svg></figure>
+      <div class="movil__lee" data-solo-lectura><p>Con el mismo empujón, el sólido y el líquido casi no ceden: sus partículas ya se tocan. Las del
+        gas tienen mucho espacio entre ellas, y por eso se comprime.</p></div>
     </div>
-  </aside>
-
-  <section aria-labelledby="cambiosEstado" data-diapositiva="una">
+    <div class="escenario escenario--trio" data-diapositiva="una" data-solo-proyeccion>
+      <header class="section-header" data-solo-proyeccion><h3 class="section-header__title"><span class="lesson-section__kicker">Compara</span> Por dentro</h3></header>
+      <p class="escenario__dice">F<sub>A</sub>: atracción<br>F<sub>R</sub>: repulsión</p>
+      <figure class="leccion-figura" data-lado="figura"><svg data-pieza="trio" data-o='{"embolo": false}' role="group" aria-label="Un sólido, un líquido y un gas en frascos cerrados; una partícula de color deja su rastro: en el sólido vibra, en el líquido se desliza y en el gas cruza el frasco"></svg></figure>
+    </div>
+  </section>
+  <section class="escenario" aria-labelledby="cambiosEstado" data-diapositiva="una">
     <header class="section-header">
       <h2 class="section-header__title" id="cambiosEstado">
         <span class="lesson-section__kicker">Sigue el cambio</span> Cómo se llama cada cambio
       </h2>
       <span class="section-header__count">6 recorridos · 7 nombres</span>
     </header>
-    <figure class="phase-change-diagram">
-      <svg class="phase-change-diagram__svg phase-change-diagram__svg--desktop" viewBox="0 0 700 390" role="img" aria-labelledby="phaseChangeTitle phaseChangeDesc">
-        <title id="phaseChangeTitle">Cambios entre sólido, líquido y gaseoso</title>
-        <desc id="phaseChangeDesc">Las letras S, G y L aparecen dentro de círculos y forman un triángulo. Seis flechas muestran los cambios de estado. Las de color, fusión, evaporación y sublimación, ocurren cuando el material absorbe calor; las grises, solidificación, condensación, licuefacción y deposición, cuando libera calor. La deposición también se llama sublimación inversa.</desc>
-        <defs>
-          <marker id="phaseChangeArrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-accent)"/>
-          </marker>
-          <marker id="phaseChangeArrowNeutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-text-secondary)"/>
-          </marker>
-        </defs>
-
-        <circle class="phase-change-diagram__node" cx="90" cy="90" r="31"/>
-        <text class="phase-change-diagram__node-label" x="90" y="90">S</text>
-        <circle class="phase-change-diagram__node" cx="610" cy="90" r="31"/>
-        <text class="phase-change-diagram__node-label" x="610" y="90">G</text>
-        <circle class="phase-change-diagram__node" cx="350" cy="335" r="31"/>
-        <text class="phase-change-diagram__node-label" x="350" y="335">L</text>
-
-        <path class="phase-change-diagram__line" d="M 132 80 L 568 80" marker-end="url(#phaseChangeArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="350" y="70">Sublimación</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 568 100 L 132 100" marker-end="url(#phaseChangeArrowNeutral)"/>
-        <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="350" y="119">Deposición (sublimación inversa)</text>
-
-        <path class="phase-change-diagram__line" d="M 117 116 L 324 308" marker-end="url(#phaseChangeArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="226.6" y="205.4" transform="rotate(43 226.6 205.4)">Fusión</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 310.4 322.7 L 103.4 130.7" marker-end="url(#phaseChangeArrowNeutral)"/>
-        <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="194.8" y="239.9" transform="rotate(43 194.8 239.9)">Solidificación</text>
-
-        <path class="phase-change-diagram__line" d="M 376 308 L 583 116" marker-end="url(#phaseChangeArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="473.4" y="205.4" transform="rotate(-43 473.4 205.4)">Evaporación</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 596.6 130.7 L 389.6 322.7" marker-end="url(#phaseChangeArrowNeutral)"/>
-        <g transform="rotate(-43 493 226.7)">
-          <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="493" y="244.7">Condensación (al enfriar)</text>
-          <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="493" y="264.7">Licuefacción (con presión)</text>
-        </g>
-      </svg>
-
-      <svg class="phase-change-diagram__svg phase-change-diagram__svg--mobile" viewBox="0 0 340 400" role="img" aria-label="Cambios entre sólido, líquido y gaseoso adaptados a pantalla estrecha">
-        <defs>
-          <marker id="phaseChangeMobileArrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-accent)"/>
-          </marker>
-          <marker id="phaseChangeMobileArrowNeutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-text-secondary)"/>
-          </marker>
-        </defs>
-
-        <circle class="phase-change-diagram__node" cx="45" cy="120" r="26"/>
-        <text class="phase-change-diagram__node-label" x="45" y="120">S</text>
-        <circle class="phase-change-diagram__node" cx="295" cy="120" r="26"/>
-        <text class="phase-change-diagram__node-label" x="295" y="120">G</text>
-        <circle class="phase-change-diagram__node" cx="170" cy="360" r="26"/>
-        <text class="phase-change-diagram__node-label" x="170" y="360">L</text>
-
-        <path class="phase-change-diagram__line" d="M 82 110 L 258 110" marker-end="url(#phaseChangeMobileArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="170" y="100">Sublimación</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 258 130 L 82 130" marker-end="url(#phaseChangeMobileArrowNeutral)"/>
-        <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="170" y="149">Deposición</text>
-        <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="170" y="168">(sublimación inversa)</text>
-
-        <path class="phase-change-diagram__line" d="M 72 146 L 155 329" marker-end="url(#phaseChangeMobileArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="121.7" y="233.8" transform="rotate(66 121.7 233.8)">Fusión</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 136.8 337.3 L 53.8 154.3" marker-end="url(#phaseChangeMobileArrowNeutral)"/>
-        <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="78.9" y="253.2" transform="rotate(66 78.9 253.2)">Solidificación</text>
-
-        <path class="phase-change-diagram__line" d="M 185 329 L 268 146" marker-end="url(#phaseChangeMobileArrowAccent)"/>
-        <text class="phase-change-diagram__label" x="218.3" y="233.8" transform="rotate(-66 218.3 233.8)">Evaporación</text>
-        <path class="phase-change-diagram__line phase-change-diagram__line--neutral" d="M 286.2 154.3 L 203.2 337.3" marker-end="url(#phaseChangeMobileArrowNeutral)"/>
-        <g transform="rotate(-66 244.7 245.8)">
-          <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="244.7" y="263.8">Condensación (al enfriar)</text>
-          <text class="phase-change-diagram__label phase-change-diagram__label--neutral" x="244.7" y="283.8">Licuefacción (presión)</text>
-        </g>
-      </svg>
-      <figcaption class="phase-change-diagram__legend"><span class="phase-change-diagram__key phase-change-diagram__key--calor">Al calentar: el material absorbe calor.</span> <span class="phase-change-diagram__key">Al enfriar o comprimir: el material libera calor.</span></figcaption>
+    <p class="escenario__dice"><span data-dice="cambio"></span></p>
+    <figure class="phase-change-diagram leccion-figura" data-lado="figura">
+      <svg data-pieza="triangulo" data-o='{}' role="group" aria-label="Sólido, líquido y gas unidos por seis flechas. Al calentar: fusión, evaporación y sublimación. Al enfriar: solidificación, condensación y deposición; con presión, licuefacción"></svg>
+      <figcaption class="phase-change-diagram__legend" data-solo-lectura><span class="phase-change-diagram__key phase-change-diagram__key--calor">Al calentar: el material absorbe calor.</span> <span class="phase-change-diagram__key">Al enfriar o comprimir: el material libera calor.</span></figcaption>
     </figure>
     <div class="phase-change-examples" aria-labelledby="phaseChangeExamplesTitle" data-diapositiva="una">
-      <h3 class="phase-change-examples__title" id="phaseChangeExamplesTitle">Ejemplos para reconocerlos</h3>
+      <h3 class="phase-change-examples__title" id="phaseChangeExamplesTitle" data-solo-lectura>Ejemplos para reconocerlos</h3>
       <p class="phase-change-examples__intro" data-solo-lectura>Cada cambio tiene su inverso.</p>
-      <div class="tele-idea" data-solo-proyeccion>
-        <p class="tele-idea__frase">Cada cambio tiene su inverso: uno ocurre al calentar y el otro, al enfriar.</p>
-      </div>
+      <div class="tele-idea" data-solo-proyeccion><p class="tele-idea__frase">Cada cambio tiene su inverso: uno ocurre al calentar y el otro, al&nbsp;enfriar.</p><div class="tele-formulas"><p><span class="tele-formulas__rotulo">sólido y líquido</span><span>fusión</span><span class="tele-formulas__flecha">↔</span><span data-revela>solidificación</span></p><p><span class="tele-formulas__rotulo">líquido y gas</span><span>evaporación</span><span class="tele-formulas__flecha">↔</span><span data-revela>condensación</span></p><p><span class="tele-formulas__rotulo">sólido y gas</span><span>sublimación</span><span class="tele-formulas__flecha">↔</span><span data-revela>deposición</span></p></div></div>
       <ul class="phase-change-examples__grid">
         <li class="phase-change-example" data-diapositiva="una">
           <svg class="escena escena--cambio escena--hielo escena--hielo-plato" data-escena="cambio" data-tipo="fusion" viewBox="0 0 240 150" role="img" aria-labelledby="cambioFusion">

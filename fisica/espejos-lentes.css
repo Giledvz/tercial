@@ -1,157 +1,85 @@
-/* Espejos y lentes · estilos propios de la lección: las dos escenas (los rayos paralelos que un espejo cóncavo
-   junta en su foco y uno convexo separa, y la flecha que se acerca a una lente convergente), la tabla de dónde
-   queda la imagen y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y
-   relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: la luz (los rayos, sus puntas
-   y sus prolongaciones punteadas). Los espejos, la lente, el eje, los focos, las cotas, el objeto y su imagen
-   son neutros. */
-
-.escena-el {
-  --el-gris: var(--color-text-meta);
-  --el-vidrio: color-mix(in srgb, var(--color-text-meta) 16%, transparent);
-
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* Espejos y lentes · estilos propios de la lección: el banco óptico y sus piezas (piezas-espejos-lentes.js), la
+   tabla de dónde queda la imagen y su letra en la tele. El molde vive en /assets/css/leccion.css, y la tele llena,
+   las asas y los letreros, en /assets/css/tele-figuras.css. base.css le pone contorno y relleno vacío a todo <svg>:
+   aquí cada forma declara los suyos. Un solo acento: la luz (los rayos, sus puntas y sus prolongaciones) y lo que
+   se busca. La lente, los espejos, el eje, los focos, las cotas y la vela son neutros; la flama, del color del
+   fuego. */
 
 /* ---------- El eje, los focos y las cotas ---------- */
-.el-eje {
-  fill: none;
-  stroke: var(--el-gris);
-  stroke-width: 1;
-  stroke-dasharray: 6 4;
-}
+.op-eje { stroke: var(--color-text-meta); stroke-width: 1.4; stroke-dasharray: 7 6; }
+.op-foco { fill: var(--color-text-secondary); stroke: none; }
+.op-marca { stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.op-cota { fill: none; stroke: var(--color-text-meta); stroke-width: 1.5; }
+.op-t { fill: var(--color-text-secondary); font-size: 20px; }
+.op-t--foco { font-size: 21px; }
+.op-t--nombre { fill: var(--color-text-primary); font-size: 23px; }
+.op-t--dice { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
 
-.el-punto { fill: var(--color-text-secondary); stroke: none; }
+/* ---------- La lente y los espejos ---------- */
+.op-vidrio { fill: color-mix(in srgb, var(--color-text-meta) 17%, transparent); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.op-espejo { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.4; stroke-linecap: round; }
+.op-atras { fill: color-mix(in srgb, var(--color-text-meta) 30%, var(--color-bg-page)); stroke: none; }
+.op-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; }
+.op-guia--fina { stroke-width: 1.4; stroke-dasharray: none; }
 
-.el-marca {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-}
+/* ---------- La luz ---------- */
+.op-rayo { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.op-rayo--sigue { opacity: .36; }
+.op-rayo--fino { stroke-width: 1.8; opacity: .55; }
+.op-punta { fill: var(--color-accent); stroke: none; }
+.op-prol { stroke: var(--color-accent); stroke-width: 2; stroke-dasharray: 3 7; stroke-linecap: round; opacity: .85; }
 
-.el-cota {
-  fill: none;
-  stroke: var(--el-gris);
-  stroke-width: 1;
-}
+/* ---------- La vela y su imagen ---------- */
+.op-cera, .op-pabilo { vector-effect: non-scaling-stroke; }
+.op-cera { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.op-sombra { fill: var(--color-border); stroke: none; opacity: .55; }
+.op-pabilo { fill: none; stroke: var(--color-text-primary); stroke-width: 2; stroke-linecap: round; }
+.op-halo { stroke: none; }
+.op-flama { fill: var(--color-accent-strong); stroke: none; }
+.op-flama--dentro { fill: #f0b25a; }
+.op-letra { fill: var(--color-text-primary); stroke: none; font-family: var(--font-family-body); font-weight: var(--font-weight-medium); }
+.op-virtual { opacity: .55; }
+.op-virtual .op-cera { stroke-dasharray: 5 4; }
+[data-theme="dark"] .op-cera { fill: var(--color-border-strong); }
 
-/* La esfera de la que el espejo es un pedazo: punteada y tenue. */
-.el-guia {
-  fill: none;
-  stroke: var(--el-gris);
-  stroke-width: 1.2;
-  stroke-dasharray: 1.5 4;
-  stroke-linecap: round;
-}
+.op-prol--fina { stroke-width: 1.4; opacity: .5; }
+.op-rayo--manda { stroke-width: 3.6; }
+.op-luz { fill: var(--color-accent-strong); stroke: var(--color-bg-page); stroke-width: 1.4; }
 
-/* ---------- Los espejos ---------- */
-.el-espejo {
-  fill: color-mix(in srgb, var(--color-text-meta) 22%, var(--color-bg-page));
-  stroke: none;
-}
+/* Los tres rayos, con el número de su renglón. */
+.op-cual circle { fill: var(--color-bg-page); stroke: var(--color-accent); stroke-width: 2; }
+.op-cual text { fill: var(--color-accent); stroke: none; font-family: var(--font-family-body); font-size: 17px; font-weight: var(--font-weight-medium); }
+.op-num-renglon { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: .5em; border: 2px solid var(--color-accent); border-radius: 50%; color: var(--color-accent); line-height: 1; }
 
-.el-espejo__cara {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
+/* ---------- La hoja, el telescopio, el ojo y los mandos ---------- */
+.op-hoja { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.op-mancha { stroke: none; }
+.op-tubo { stroke: var(--color-border-strong); stroke-width: 2.4; stroke-linecap: round; }
+.op-camara { fill: color-mix(in srgb, var(--color-text-meta) 30%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.op-riel { stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.op-ojo__globo { fill: color-mix(in srgb, var(--color-text-meta) 9%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 3; }
+.op-ojo__cornea { fill: color-mix(in srgb, var(--color-text-meta) 9%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.op-ojo__iris { fill: none; stroke: var(--color-text-secondary); stroke-width: 8; stroke-linecap: round; }
+.op-ojo__retina { fill: none; stroke: var(--color-text-primary); stroke-width: 6; stroke-linecap: round; }
+.op-ojo__nervio { fill: var(--color-border-strong); stroke: none; }
 
-.el-espejo__respaldo {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-linecap: round;
-}
+/* En un ejemplo, la imagen y sus rayos aparecen con la respuesta. */
+.op-resp { transition: opacity .6s ease; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .op-resp { opacity: 0; }
 
-/* ---------- La lente ---------- */
-.el-lente {
-  fill: var(--el-vidrio);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-}
+/* ---------- La cuenta que va dentro del dibujo ---------- */
+.op-num { font-size: 28px; stroke: none; }
+.op-busca { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.op-raya { stroke: var(--color-text-primary); stroke-width: 1.8; }
+.op-raya.op-busca { stroke: var(--color-accent); stroke-width: 2.4; }
 
-/* El plano central de la lente delgada: ahí se doblan los rayos. */
-.el-lente__plano {
-  fill: none;
-  stroke: var(--el-gris);
-  stroke-width: .8;
-  stroke-dasharray: 2 3;
-}
-
-/* ---------- Los rayos y sus prolongaciones ---------- */
-.el-rayo {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.el-rayo__punta { fill: var(--color-accent); stroke: none; }
-
-.el-prolongacion {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.4;
-  stroke-dasharray: 5 4;
-}
-
-/* ---------- El objeto y su imagen ---------- */
-.el-objeto {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2.6;
-}
-
-.el-objeto__punta { fill: var(--color-text-primary); stroke: none; }
-
-.el-imagen {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2.6;
-}
-
-.el-imagen--virtual { stroke-width: 2; stroke-dasharray: 4 3; }
-
-.el-imagen__punta { fill: var(--color-text-secondary); stroke: none; }
-
-/* ---------- Los letreros: en la letra del texto ---------- */
-.el-rotulo {
-  fill: var(--el-gris);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.el-rotulo--fuerte { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
-
-.el-valor {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-.el-valor--letra { font-size: 14px; font-style: italic; }
-
-.el-sub { font-size: .72em; }
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .el-rotulo { font-size: 14px; }
-  .el-valor { font-size: 15px; }
-  .el-valor--letra { font-size: 16px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-el[data-quieta] * { transition: none !important; }
+/* Al leer, el dibujo de una regla va del ancho de una columna. */
+html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
 
 /* ---------- La tabla de dónde queda la imagen ---------- */
+.el-tabla .fg { width: 8.5rem; max-width: 100%; overflow: hidden; }
+@media (max-width: 40rem) { .el-tabla .el-tabla__dibujo { display: none; } }
+.el-tabla__dibujo .op-rayo { stroke-width: 1.7; }
 .reference-table.el-tabla { min-width: 0; }
 .el-tabla thead th { letter-spacing: normal; text-transform: none; }
 
@@ -172,38 +100,14 @@
 .el-paso { margin-top: var(--space-5); }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-el {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 40);
-}
-
-/* En la tele, los letreros de las escenas, la frase que las acompaña, los planteos de los ejemplos, las
-   preguntas del reto y la tabla van con la letra de las cuentas: cifras sin adornos. Ninguna escena mide sus
-   textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .el-rotulo,
-html[data-proyeccion] .es-proyectada .el-valor,
-html[data-proyeccion] .es-proyectada .leccion-texto,
+/* La tabla de dónde queda la imagen y las preguntas del reto, con la letra de las cuentas: cifras sin adornos. */
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
-html[data-proyeccion] .es-proyectada .reto__enunciado,
 html[data-proyeccion] .es-proyectada .el-tabla { font-family: var(--tele-cuenta); }
-
-/* La tabla de dónde queda la imagen: que se lea de lejos. */
-html[data-proyeccion] .es-proyectada .el-tabla thead th { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .el-tabla thead th { font-size: calc(var(--u) * 1.7); }
 html[data-proyeccion] .es-proyectada .el-tabla tbody th,
-html[data-proyeccion] .es-proyectada .el-tabla td { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .el-tabla td { font-size: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .el-tabla .fg { display: block; width: calc(var(--u) * 18); height: calc(var(--u) * 5.5); max-width: none; max-height: none; }
+html[data-proyeccion] .es-proyectada .el-tabla :is(th, td) { padding: calc(var(--u) * .2) calc(var(--u) * 1.6) calc(var(--u) * .2) 0; vertical-align: middle; }
 
-/* Las fórmulas van en dos columnas: el rótulo y lo que dice. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-
-/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
-   largas no se salen por la derecha. */
-@media (max-aspect-ratio: 3/2) {
-  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
-  html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
-}
+/* Los signos: lo positivo y lo negativo de cada letra. */
+.el-signos th, .el-signos td { text-align: left; }

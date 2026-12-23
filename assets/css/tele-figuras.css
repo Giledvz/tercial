@@ -1,0 +1,399 @@
+/* tele-figuras.css — la tele llena y lo que se mueve con el dedo, para las lecciones que no son de Matemáticas.
+
+   Es la misma hoja con la que se rehicieron las 41 de Matemáticas (matematicas.css, desde «Lo que se explica
+   moviéndolo»): la cuenta crece hasta llenar la pantalla, el dibujo va junto a su cuenta con todo el alto, y las
+   figuras (.fg-…) y las asas se ven igual en todas las materias. Las lecciones la cargan después de leccion.css y
+   antes que su propia hoja. Al final va lo que sólo usan Física y Química. */
+
+/* ---------- Lo que se explica moviéndolo (moviles.js), al leer ----------
+   El dibujo y, al lado o debajo, qué se ve y cuánto vale. */
+.movil { display: grid; gap: var(--space-5); margin-block: var(--space-7); }
+html:not([data-proyeccion]) .movil[data-solo-proyeccion] { display: none; }
+.movil > .leccion-figura { margin: 0; }
+.movil > .leccion-figura > svg { width: 100%; max-width: 30rem; }
+.movil__lee { max-width: 34rem; }
+.movil__lee p { margin: 0; }
+.movil__lee p + p { margin-top: var(--space-3); }
+.movil__cuenta { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--font-size-20); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 52rem) {
+  .movil { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); align-items: center; column-gap: var(--space-7); }
+}
+
+/* ---------- La tele de matemáticas: la cuenta llena la pantalla ----------
+   El título va siempre en el mismo lugar y del mismo tamaño; debajo, la frase, y todo lo que queda es de
+   la cuenta y del dibujo. Las piezas con --crece las agranda leccion.js hasta llenar la pantalla o hasta
+   que su letra más grande mida eso (en u). */
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]) {
+  padding: calc(var(--u) * 3.4) calc(var(--u) * 6) calc(var(--u) * 6.6);
+}
+
+html[data-proyeccion] .es-proyectada :is(.tele-formulas, .tele-contraste, .tele-pizarron) { --crece: 6; }
+html[data-proyeccion] .es-proyectada .reference-table-wrap { --crece: 4.2; }
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { --crece: 5; }
+html[data-proyeccion] .es-proyectada .ejemplo__planteo--frase { --crece: 3.3; }
+html[data-proyeccion] .es-proyectada .tele-respuesta { --crece: 4; }
+html[data-proyeccion] .es-proyectada .tele-planteo { --crece: 3.1; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .worked-steps { --crece: 3; }
+
+/* Una columna: el título arriba, la cuenta centrada en lo que queda. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] {
+  display: flex !important;
+  flex-direction: column;
+  gap: calc(var(--u) * 1.6);
+}
+
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > * { flex: none; }
+
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .tele-idea:has(> :not(.tele-idea__frase)) { flex: 1 0 auto; }
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]) > .tele-idea {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  row-gap: calc(var(--u) * 1.8);
+}
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]) > .tele-idea > * { flex: none; }
+
+html[data-proyeccion] .es-proyectada .tele-idea > :is(.tele-formulas, .tele-contraste, .tele-pizarron) {
+  align-self: center;
+  margin-block: auto;
+}
+
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > :is(.reference-table-wrap, .worked-steps) { margin-block: auto; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > :is(.tele-pizarron, .tele-formulas, .tele-contraste) { align-self: center; margin-block: auto; }
+
+/* Dos columnas: el título arriba y, abajo, la cuenta y el dibujo, los dos con todo el alto. Con fórmulas,
+   la mitad es de ellas; sin fórmulas, el dibujo se lleva más. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea > :is(.tele-formulas, .tele-contraste, .tele-pizarron)):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: calc(var(--u) * 3.4); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea > :is(.tele-formulas, .tele-contraste, .tele-pizarron) { align-self: flex-start; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: max-content minmax(min-content, 1fr);
+  grid-auto-rows: auto;
+  align-content: stretch;
+  align-items: stretch;
+}
+
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) > :is(.section-header, .pantalla-contexto) { grid-column: 1 / -1; grid-row: 1; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea { grid-column: 1; grid-row: 2; margin: 0; }
+
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"] {
+  position: relative;
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 0;
+  margin: 0;
+}
+
+/* Con un título corto, el dibujo sube hasta arriba: más plano y letra más grande. */
+html[data-proyeccion] .es-proyectada.es-figura-alta[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"] { grid-row: 1 / span 2; }
+html[data-proyeccion] .es-proyectada.es-figura-alta.ejemplo[data-diapositiva="dos"] > [data-lado="figura"] { grid-row: 1 / span 4; }
+
+/* El dibujo llena su lado sin empujar al renglón: su alto no cuenta. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"] > svg[viewBox] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+/* Cuando lo que se mueve abre la sección, su título va grande, como en las demás. */
+html[data-proyeccion] .es-proyectada.abre > .pantalla-contexto { color: var(--color-text-primary); font-size: calc(var(--u) * 3.6); line-height: 1.1; }
+
+/* Una animación, o una escena con sus botones, manda: el título arriba, la frase abajo, «Repetir» en el renglón de los
+   controles y el dibujo con todo el alto que sobra. */
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: calc(var(--u) * 1.2);
+  padding: calc(var(--u) * 3.4) calc(var(--u) * 5) calc(var(--u) * 6.8);
+}
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) > * { flex: none; margin: 0; }
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) > figure:has(svg[viewBox]) {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: none;
+}
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) > figure > svg[viewBox] {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) > .practice-actions {
+  position: absolute;
+  left: calc(var(--u) * 5);
+  bottom: calc(var(--u) * 2.4);
+}
+
+html[data-proyeccion] .es-proyectada:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) .leccion-texto p {
+  font-size: calc(var(--u) * 2);
+  text-wrap: pretty;
+}
+
+/* Una animación con varios casos: los casos y su frase van a la izquierda; el dibujo, a la derecha con todo el alto. */
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) {
+  display: grid !important;
+  grid-template-columns: calc(var(--u) * 27) minmax(0, 1fr);
+  grid-template-rows: max-content max-content max-content minmax(0, 1fr);
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 3);
+  align-items: start;
+}
+
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > :is(.section-header, .pantalla-contexto) { grid-column: 1 / -1; grid-row: 1; }
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > .section-intro { grid-column: 1; grid-row: 2; }
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > .pastillas { grid-column: 1; grid-row: 3; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > .leccion-texto { grid-column: 1; grid-row: 4; align-self: start; margin-top: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > figure:has(svg[viewBox]) { grid-column: 2; grid-row: 2 / -1; align-self: stretch; height: 100%; }
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > .practice-actions { grid-area: auto; }
+
+/* El planteamiento de un ejemplo: aparece con → antes que la respuesta. */
+html[data-proyeccion] .es-proyectada .tele-planteo p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-family: var(--tele-cuenta);
+  font-size: calc(var(--u) * 2.4);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Aire entre renglones: el techo de una raíz o el numerador no tocan lo de arriba. */
+html[data-proyeccion] .es-proyectada .tele-planteo p + p { margin-top: calc(var(--u) * .7); }
+
+/* Dos planteamientos, uno al lado del otro. */
+html[data-proyeccion] .es-proyectada .tele-planteo--dos { display: flex; gap: calc(var(--u) * 4); }
+
+/* Una columna de pizarrón debajo de la otra: el dibujo va al lado. */
+html[data-proyeccion] .es-proyectada .tele-pizarron--pila { grid-template-columns: max-content; row-gap: calc(var(--u) * 2.2); }
+
+/* Fórmulas sin resultado al lado: rótulo y fórmula, o la fórmula sola. */
+html[data-proyeccion] .es-proyectada .tele-formulas--dos { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas--una { grid-template-columns: auto; }
+
+/* El rótulo arriba de su cuenta: lo decide leccion.js cuando, con el rótulo al lado, la cuenta tendría que encogerse. */
+html[data-proyeccion] .es-proyectada .tele-formulas--dos.es-pila { grid-template-columns: auto; row-gap: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .tele-formulas--dos.es-pila > p { display: grid; row-gap: calc(var(--u) * .85); margin: 0; }
+
+/* Casos lado a lado: cada uno con su dibujo, su nombre y su cuenta. Las columnas miden lo mismo, y ninguna menos que
+   la palabra más larga: al crecer, se detienen antes de tocarse. */
+html[data-proyeccion] .es-proyectada .tele-casos {
+  --crece: 3.6;
+  display: grid;
+  min-width: max-content;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  column-gap: calc(var(--u) * 4);
+  row-gap: calc(var(--u) * 1);
+  align-self: stretch;
+  margin-block: auto;
+}
+
+/* Los renglones de los casos van parejos aunque un nombre se parta en dos. */
+html[data-proyeccion] .es-proyectada .tele-caso {
+  display: grid;
+  grid-row: span var(--filas, 3);
+  grid-template-rows: subgrid;
+}
+
+html[data-proyeccion] .es-proyectada .tele-caso > svg[viewBox] {
+  width: 0;
+  min-width: 100%;
+  height: calc(var(--u) * 15.5);
+  margin-bottom: calc(var(--u) * .4);
+  max-height: none;
+}
+
+html[data-proyeccion] .es-proyectada .tele-caso > p {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-family: var(--tele-cuenta);
+  font-size: calc(var(--u) * 2.6);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-proyeccion] .es-proyectada .tele-caso > .tele-caso__rotulo { width: min-content; min-width: 100%; color: var(--color-text-secondary); font-size: calc(var(--u) * 2.1); line-height: 1.3; text-wrap: balance; }
+
+/* Los rótulos de las cuentas se leen desde el fondo del salón. */
+html[data-proyeccion] .es-proyectada :is(.tele-formulas__rotulo, .tele-contraste__marca),
+html[data-proyeccion] .es-proyectada .tele-pizarron__columna > .tele-pizarron__rotulo { font-size: calc(var(--u) * 1.5); }
+
+.rot-mat { text-transform: none; }
+
+/* Un ejemplo con su dibujo: el problema y la respuesta a la izquierda; el dibujo, con todo el alto. */
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-rows: max-content minmax(min-content, 1fr) auto auto;
+  align-content: stretch;
+}
+
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .pantalla-contexto { grid-column: 1 / -1; grid-row: 1; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .ejemplo__planteo { grid-row: 2; align-self: center; margin: 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .tele-planteo { grid-row: 3; margin: calc(var(--u) * 1) 0 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .tele-respuesta { grid-row: 4; margin: calc(var(--u) * 1.6) 0 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > [data-lado="figura"] { position: relative; grid-column: 2; grid-row: 2 / span 3; min-height: 0; margin: 0; align-self: stretch; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > [data-lado="figura"] > svg[viewBox] { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* Las cuentas del reto van con la misma letra que las de la lección, en todas. */
+html[data-proyeccion] .es-proyectada :is(.reto__enunciado, .reto__valor) { font-family: var(--tele-cuenta); }
+
+/* El reto usa toda la pantalla: el encabezado no se mueve, las opciones se reparten el alto que sobra y la
+   explicación tiene su lugar desde el principio. Cada opción es una cuenta en un renglón: la letra es la más grande
+   con la que cabe la más larga (--largo la mide reto.js; --tope, lo más que puede crecer). Las muy largas (es-una)
+   van en una columna. */
+html[data-proyeccion] .reto.es-proyectada { grid-template-rows: max-content max-content 1fr max-content; align-content: stretch; row-gap: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .reto__titulo { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .reto__pide { font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .reto__enunciado { font-size: calc(var(--u) * 5.6); }
+html[data-proyeccion] .es-proyectada .reto__enunciado--texto { font-size: calc(var(--u) * 3.8); }
+html[data-proyeccion] .es-proyectada .reto__opciones { grid-auto-rows: 1fr; gap: calc(var(--u) * 1.2) calc(var(--u) * 2); }
+html[data-proyeccion] .es-proyectada .reto__opciones.es-una { --tope-una: 2.8; grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada .reto__opcion { container-type: inline-size; gap: calc(var(--u) * 1.4); min-height: 0; padding: calc(var(--u) * .4) calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .reto__letra { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .reto__valor { font-size: calc(var(--u) * var(--tope, 3.9)); }
+@supports (width: 1cqw) {
+  html[data-proyeccion] .es-proyectada .reto__valor { font-size: min(calc(var(--u) * var(--tope, 3.9)), calc(var(--u) * var(--tope-una, 9)), calc((100cqw - var(--u) * 2.8) / var(--largo, 1))); }
+}
+html[data-proyeccion] .es-proyectada .es-texto .reto__valor { font-size: calc(var(--u) * 2.7); }
+html[data-proyeccion] .es-proyectada .reto__porque { min-height: calc(var(--u) * 6.7); font-size: calc(var(--u) * 2.3); }
+html[data-proyeccion] .reto[data-reserva]:not(.es-revelada) .reto__porque { visibility: hidden; }
+
+/* ---------- Las figuras de las cuentas (figuras.js) ----------
+   Las medidas son unidades del dibujo: en la tele, 10 miden 1 u. El color del nivel marca lo que se busca o lo que
+   cambia; lo demás va en los neutros. */
+.fg { display: block; width: 100%; height: auto; overflow: visible; }
+
+.fg-t {
+  fill: var(--color-text-primary);
+  stroke: var(--color-bg-page);
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: var(--font-family-body);
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fg-t--acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.fg-t--tenue { fill: var(--color-text-secondary); font-size: 19px; }
+.fg-t--chico { fill: var(--color-text-secondary); font-size: 17px; }
+.fg-t--romano { fill: var(--color-text-meta); font-family: var(--font-family-display); font-size: 20px; font-style: italic; }
+.fg-t--num { fill: var(--color-text-meta); stroke-width: 4px; font-size: 16px; }
+.fg-t--eje { fill: var(--color-text-meta); font-size: 18px; font-style: italic; }
+.fg-indice { font-size: .68em; }
+
+.fg-linea { fill: none; stroke: var(--color-text-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fg-linea--acento { stroke: var(--color-accent); stroke-width: 4; }
+.fg-linea--gruesa { stroke-width: 5; }
+.fg-linea--fina { stroke-width: 2; }
+.fg-linea--punteada { stroke: var(--color-text-meta); stroke-width: 2; stroke-dasharray: 2 7; }
+.fg-linea--tenue { stroke: var(--color-text-meta); stroke-width: 2.4; }
+.fg-raya { stroke: currentColor; stroke-width: 1.8; }
+.fg-raya--num { stroke: var(--color-text-meta); stroke-width: 1.2; }
+.fg-fr { color: var(--color-text-primary); }
+.fg-fr.fg-t--acento { color: var(--color-accent); }
+.fg-fr.fg-t--num { color: var(--color-text-meta); }
+.fg-fr.fg-t--num > .fg-raya { stroke-width: 1.2; }
+
+.fg-arco { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.2; }
+.fg-arco--acento { stroke: var(--color-accent); stroke-width: 2.8; }
+.fg-arco--fino { stroke-width: 1.8; }
+.fg-area { fill: color-mix(in srgb, var(--color-accent) 13%, transparent); stroke: none; }
+.fg-area--resta { fill: color-mix(in srgb, var(--color-text-primary) 16%, transparent); }
+.fg-area--fuerte { fill: color-mix(in srgb, var(--color-accent) 30%, transparent); }
+.fg-reja { stroke: var(--color-border-subtle); stroke-width: 1; }
+.fg-eje { stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-punto { fill: var(--color-text-primary); stroke: var(--color-bg-page); stroke-width: 1.5; }
+.fg-punto--acento { fill: var(--color-accent); }
+.fg-punto--hueco { fill: var(--color-bg-page); stroke: var(--color-text-primary); stroke-width: 2.6; }
+.fg-punto--hueco.fg-punto--acento { stroke: var(--color-accent); }
+.fg-punta { fill: var(--color-text-primary); stroke: none; }
+.fg-punta--acento { fill: var(--color-accent); }
+.fg-marca { fill: var(--color-text-meta); stroke: none; }
+
+/* Piezas que se cuentan: tiras, cuadritos, reglas y pedazos. */
+.fg-pieza { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.fg-pieza--tenue { fill: var(--color-bg-hover); stroke: none; }
+.fg-pieza--media { fill: color-mix(in srgb, var(--color-accent) 26%, var(--color-bg-page)); stroke: none; }
+.fg-pieza--fuerte { fill: color-mix(in srgb, var(--color-accent) 62%, var(--color-bg-page)); stroke: none; }
+.fg-pieza--llena { fill: var(--color-accent); stroke: none; }
+.fg-pieza--falta { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-dasharray: 4 5; }
+.fg-pieza--borde { fill: none; stroke: var(--color-text-primary); stroke-width: 2; }
+.fg-corte { stroke: var(--color-bg-page); stroke-width: 2.6; }
+.fg-t--pieza { stroke: none; }
+.fg-t--sobre { fill: var(--color-bg-page); stroke: none; }
+
+/* Lo que cambia al mover, dentro de una cuenta; y una raíz con su techo. */
+.fg-ac { color: var(--color-accent); }
+.fg-raiz { white-space: nowrap; }
+.fg-raiz > span { padding-inline: .1em .06em; border-top: .06em solid currentColor; }
+
+/* Lo que se arrastra. */
+/* Al arrastrar no se seleccionan las letras del dibujo, ni sale el menú de copiar del iPad. */
+svg[data-pieza] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.fg-asa { cursor: grab; outline: none; touch-action: none; }
+.fg-asa:active { cursor: grabbing; }
+.fg-asa__zona { fill: transparent; stroke: none; }
+.fg-asa__halo { fill: none; stroke: var(--color-accent); stroke-width: 2.5; opacity: 0; pointer-events: none; }
+/* Al llegar a la pantalla, el asa late dos veces: se ve que eso se mueve, sin escribirlo. */
+html[data-proyeccion] .es-proyectada .fg-asa__halo { animation: fg-late 1.5s ease-out .7s 2; }
+@keyframes fg-late { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(2.7); } }
+@media (prefers-reduced-motion: reduce) { html[data-proyeccion] .es-proyectada .fg-asa__halo { animation: none; } }
+.fg-asa__punto { fill: var(--color-bg-page); stroke: var(--color-accent); stroke-width: 4.5; }
+.fg-asa:focus-visible .fg-asa__punto { stroke-width: 7; }
+.fg-asa--llena .fg-asa__punto { fill: var(--color-accent); }
+
+/* ---------- Lo que sólo usan Física y Química (piezas.js) ---------- */
+/* El escenario: el dibujo ocupa toda la pantalla. El título y lo que se va diciendo van encima, arriba a la
+   izquierda, donde el dibujo deja libre; no estorban al dedo. */
+html[data-proyeccion] .es-proyectada.escenario[data-diapositiva] { display: block !important; align-content: start; }
+
+html[data-proyeccion] .es-proyectada.escenario > figure,
+html[data-proyeccion] .es-proyectada.escenario > figure > svg[viewBox] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+}
+
+html[data-proyeccion] .es-proyectada.escenario > :is(.section-header, .pantalla-contexto, .escenario__dice) {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* En un escenario el título va grande aunque sea la continuación de una sección: es lo único escrito. */
+html[data-proyeccion] .es-proyectada.escenario > .pantalla-contexto { color: var(--color-text-primary); font-size: calc(var(--u) * 3.6); line-height: 1.1; }
+
+html[data-proyeccion] .es-proyectada .escenario__dice {
+  margin: calc(var(--u) * 1) 0 0;
+  color: var(--color-text-primary);
+  font-family: var(--tele-cuenta);
+  font-size: calc(var(--u) * 2.5);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Al leer, el dibujo ancho va solo en su renglón y lo que vale cada cosa, debajo. */
+.movil--ancho { display: block; }
+.movil--ancho > .leccion-figura > svg { max-width: none; }
+.movil--ancho > .movil__lee { max-width: 44rem; margin-top: var(--space-4); }
+
+/* En el celular, los dibujos anchos se arman más angostos y su letra crece: mide lo mismo que la del texto chico. */
+.fg[data-letra-grande] .fg-t { font-size: 24px; }
