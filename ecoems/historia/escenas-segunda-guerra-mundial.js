@@ -18,7 +18,7 @@
      6. 1944: liberan París (agosto) y la línea de Francia vuelve a ser entera.
      7. 1945: gobierna Truman (abril); se rinden Alemania (8 may) y Japón (2 sep). Las líneas de los Aliados siguen, más claras.
    De los hechos que sólo traen el mes, la línea usa la mitad del mes.
-   Alemania va sin bandera: la de esos años es la nazi.
+   Cada bandera es la de esos años: la de Alemania es la de 1935 a 1945.
    Cada cara dice desde cuándo gobierna y va junto a su grupo: las de los Aliados, arriba; las del Eje, abajo.
    El avance se mide en pasos, P de 0 a 7:
    - Al leer, la escena está completa; la primera vez que se ve, se dibuja paso por paso, con una pausa entre ellos, y se
@@ -84,7 +84,7 @@ const PAISES = [
   { n: 'Reino Unido', b: 'reino-unido', fila: 2, i: dia(1939, 9, 3) },
   { n: 'Francia', b: 'francia', fila: 3, i: dia(1939, 9, 3), ocupada: [CAE_FRANCIA, PARIS] },
   { n: '', fila: 4, i: URSS },
-  { n: 'Alemania', fila: 6, i: dia(1939, 9, 1), f: SALE_ALEMANIA, fecha: '8 may 1945' },
+  { n: 'Alemania', b: 'alemania-1935', fila: 6, i: dia(1939, 9, 1), f: SALE_ALEMANIA, fecha: '8 may 1945' },
   { n: 'Italia', b: 'italia-1914', fila: 7, i: ITALIA, f: SALE_ITALIA, fecha: 'sep 1943' },
   { n: 'Japón', b: 'japon', fila: 8, i: PEARL, f: FIN, fecha: '2 sep 1945' }
 ];
@@ -97,7 +97,7 @@ const ALIADOS = [
 ];
 const EJE = [
   { img: 'retrato-hitler-1939.webp', n: 'Hitler', pais: 'Alemania', desde: 'desde 1933', i: DESDE },
-  { img: 'retrato-mussolini-1939.webp', n: 'Mussolini', pais: 'Italia', desde: 'desde 1922', i: ITALIA },
+  { img: 'retrato-mussolini-uniforme.webp', n: 'Mussolini', pais: 'Italia', desde: 'desde 1922', i: ITALIA },
   { img: 'retrato-hirohito-1941.webp', n: 'Hirohito', pais: 'Japón', desde: 'desde 1926', i: PEARL }
 ];
 // Hasta qué fecha llega el dibujo al terminar cada paso.
