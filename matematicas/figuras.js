@@ -63,6 +63,8 @@ export function asa(svg, nombre, { mueve, pasa, r = 11 }) {
   crea('circle', { r, class: 'fg-asa__halo' }, g);
   crea('circle', { r, class: 'fg-asa__punto', style: r < 11 ? `stroke-width:${r2(r * .4)}` : null }, g);
   let activa = false;
+  // El dedo arrastra el asa y no la página: dentro de un SVG touch-action no cuenta, y el navegador soltaba el asa.
+  g.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
   g.addEventListener('pointerdown', e => {
     activa = true;
     try { g.setPointerCapture(e.pointerId); } catch (_) { /* sin captura también se arrastra */ }
