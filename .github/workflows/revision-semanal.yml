@@ -1,0 +1,40 @@
+name: Revisión de cada domingo
+
+# Abre las lecciones publicadas como las abre un alumno y avisa si algo dejó de
+# funcionar sin que nadie lo tocara: una fórmula que ya no llega de su servidor,
+# un archivo que falta, un error en el código. Corre en GitHub: no gasta tokens
+# ni usa la compu de Gil. Si falla, GitHub le escribe a quien subió este archivo.
+
+on:
+  schedule:
+    - cron: '0 13 * * 0' # domingo, 7:00 en la Ciudad de México
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar el navegador de las pruebas
+        run: npm ci
+
+      # Ubuntu 24 no deja que Chromium arme su propio aislamiento si no se le permite.
+      - name: Permitir el aislamiento de Chromium
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # Un tropiezo de la red no es una falla del sitio: se confirma cinco minutos después.
+      - name: Abrir en un celular todas las lecciones publicadas
+        run: |
+          revisa() { npm run leccion -- matematicas/ fisica/ ecoems/ --solo carga --paralelo 3 --base https://giledvz.github.io/tercial; }
+          revisa || { echo 'Algo falló. Se vuelve a intentar en cinco minutos.'; sleep 300; revisa; }
