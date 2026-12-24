@@ -12,7 +12,7 @@
      caja    (modo, estado) → [x, y, ancho, alto], el viewBox en 'tele', 'lee' y 'cel'. En la tele, 10 miden 1 u;
      arma    (capa, estado, modo, svg) → { pinta(estado), corre?(estado, segundos), asas? }. Dibuja una vez;
              pinta acomoda; corre avanza lo que se mueve solo y regresa lo que cambió (null: ya está quieto);
-     asas    { nombre, en(e) → [x, y], mueve(e, x, y), pasa(e, d, tecla), toma?(e), suelta?(e), dicho?(e), zona?, r? };
+     asas    { nombre, en(e) → [x, y], mueve(e, x, y), pasa(e, d, tecla), toma?(e), suelta?(e), dicho?(e), zona?, r?, clase? };
      dice    (estado) → lo que se escribe en la pantalla; todos(estado) → los estados con los que se mide la letra;
      guion   { de(e), pone(v, e), pasos: [[valor, ms de camino, ms de pausa], …] }: se recorre una vez al llegar,
              hasta que alguien toma la pieza. Con «lineal», sin arranque ni frenado: lo que cae ya trae los suyos. Con
@@ -108,6 +108,7 @@ export function pieza(svg, P, o = {}) {
         mueve: (x, y) => { toma(a); cambia(a.mueve(e, x, y)); },
         pasa: (d, k) => { guion = null; if (a.pasa) cambia(a.pasa(e, d, k)); }
       });
+      if (a.clase) m.g.classList.add(...a.clase.split(' '));
       // toda la figura se puede tomar, no sólo su círculo
       if (a.zona) m.g.insertBefore(crea('rect', { ...a.zona, class: 'fg-asa__zona' }), m.g.firstChild);
       for (const fin of ['pointerup', 'pointercancel']) m.g.addEventListener(fin, () => { if (!enMano) return; enMano = false; if (a.suelta) cambia(a.suelta(e)); });

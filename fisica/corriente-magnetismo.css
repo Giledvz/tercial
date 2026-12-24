@@ -1,212 +1,101 @@
-/* Corriente eléctrica y magnetismo · estilos propios de la lección: las tres figuras (el circuito con su
-   gráfica, las brújulas alrededor del cable y el imán con sus líneas), las conversiones con paréntesis y
-   su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío
-   a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se mide (los puntos y la recta
-   de la gráfica) y el norte (de cada aguja y del imán). El cable, las piezas, los electrones, las
-   circunferencias del campo y las líneas del imán son neutros. */
+/* Corriente eléctrica y magnetismo · estilos propios de la lección: el circuito, los imanes, las brújulas y los aparatos
+   (piezas-corriente-magnetismo.js y campo-magnetico.js), y las conversiones con paréntesis. El molde vive en
+   /assets/css/leccion.css; la tele llena, las asas, las flechas y los letreros, en /assets/css/tele-figuras.css.
+   base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: la carga que
+   corre y el norte de los imanes y de las brújulas. Lo demás es neutro; el cobre, de cobre. */
 
-/* ---------- Las figuras ---------- */
-.escena-cm {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- El cable y el circuito ---------- */
+.cm-cobre { fill: color-mix(in srgb, var(--cat-coral) 30%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--cat-coral) 60%, var(--color-text-secondary)); stroke-width: 1.8; }
+.cm-hierro { fill: color-mix(in srgb, var(--color-text-secondary) 26%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.cm-lustre { fill: var(--color-bg-page); opacity: .45; stroke: none; }
+.cm-corte { fill: color-mix(in srgb, var(--color-text-primary) 10%, transparent); stroke: var(--color-text-secondary); stroke-width: 2; stroke-dasharray: 5 5; }
+.cm-hilo { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-linejoin: round; }
+.cm-resistencia { fill: none; stroke: var(--color-text-primary); stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
+.cm-calor { fill: var(--color-accent); stroke: none; }
+.cm-placa { fill: none; stroke: var(--color-text-primary); stroke-width: 3.4; }
+.cm-placa--menos { stroke-width: 8; }
+.cm-carga { fill: var(--color-bg-page); stroke: var(--color-accent); stroke-width: 2.4; }
+.cm-carga__lleva { fill: var(--color-accent); stroke: none; }
+.cm-medidor { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.cm-recta { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; opacity: .55; }
+.cm-punto { fill: var(--color-accent); stroke: none; }
+.cm-punto--manda { stroke: var(--color-bg-page); stroke-width: 2; }
+.cm-ion { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-linecap: round; }
+.cm-electron { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1; }
+.cm-termo { stroke: color-mix(in srgb, var(--color-border-strong) 74%, var(--color-bg-page)); stroke-width: 10; stroke-linecap: round; }
+.cm-termo__nivel { stroke: var(--color-text-secondary); stroke-width: 6; stroke-linecap: round; }
+.cm-termo__bulbo { fill: var(--color-text-secondary); stroke: none; }
+.cm-t--grande { font-size: 27px; }
+.cm-t--polo { fill: #fffaf0; stroke: none; font-size: 27px; font-weight: 600; }
+.cm-t--signo { fill: var(--color-text-secondary); font-size: 25px; }
+.cm-t--dentro { font-size: 17px; }
+.cm-t--pila { fill: var(--color-text-primary); font-size: 15px; }
 
-/* El circuito: el cable, las placas de la fuente, la resistencia y el amperímetro. */
-.cm-cable,
-.cm-zigzag {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- Los aparatos y la potencia ---------- */
+.cm-vidrio { fill: color-mix(in srgb, var(--color-text-meta) 14%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-linejoin: round; }
+.cm-metal { fill: color-mix(in srgb, var(--color-text-secondary) 30%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-linejoin: round; }
+.cm-metal--oscuro { fill: var(--color-text-secondary); stroke: none; }
+.cm-pan { fill: color-mix(in srgb, #c79a5b 52%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.6; }
+.cm-raya { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cm-raya--gruesa { stroke-width: 4; }
+.cm-raya--ranura { stroke: var(--color-text-primary); stroke-width: 4; }
+.cm-raya--asa { stroke-width: 7; }
+.cm-perilla { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.cm-filamento, .cm-calorcito { fill: none; stroke: var(--color-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-calorcito { stroke-width: 3; }
+.cm-cordon { fill: none; stroke: var(--color-text-secondary); stroke-width: 7; stroke-linecap: round; }
+.cm-pila { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2; }
+.cm-luz { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; }
+.cm-area { fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 2; }
+.cm-area__reja { fill: none; stroke: var(--color-accent); stroke-width: 1; opacity: .45; }
+.cm-area__pulso { fill: var(--color-accent); stroke: none; }
 
-.cm-placa {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2.4;
-  stroke-linecap: butt;
-}
+/* ---------- Los imanes, sus líneas y las brújulas ---------- */
+.cm-linea { fill: none; stroke: var(--color-text-meta); stroke-width: 1.7; stroke-linejoin: round; }
+.cm-punta { fill: var(--color-text-meta); stroke: none; }
+.cm-norte { fill: var(--color-accent); stroke: none; }
+.cm-sur { fill: color-mix(in srgb, var(--color-text-secondary) 58%, var(--color-bg-page)); stroke: none; }
+.cm-letra { fill: var(--color-bg-page); font-family: var(--font-family-body); font-size: 23px; font-weight: var(--font-weight-semibold, 600); stroke: none; }
+.cm-caja { fill: var(--color-bg-page); stroke: var(--color-text-meta); stroke-width: 1.8; }
+.cm-caja--mia { fill: var(--color-bg-raised); stroke: var(--color-text-primary); stroke-width: 3; }
+.cm-aguja { fill: color-mix(in srgb, var(--color-text-secondary) 58%, var(--color-bg-page)); stroke: none; }
+.cm-aguja--n { fill: var(--color-accent); }
+.cm-eje { fill: var(--color-text-primary); stroke: none; }
+.cm-sentido { fill: var(--color-text-primary); stroke: none; }
+.cm-sentido--cruz { fill: none; stroke: var(--color-text-primary); stroke-width: 4; stroke-linecap: round; }
+.cm-norte-flecha { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-pista { fill: none; stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.cm-riel { stroke: color-mix(in srgb, var(--color-border-strong) 80%, var(--color-bg-page)); stroke-width: 6; stroke-linecap: round; }
+.cm-riel--marca { stroke: var(--color-text-meta); stroke-width: 2; }
+.cm-riel--ancho { stroke-width: 12; }
+.cm-plano { fill: color-mix(in srgb, var(--color-text-meta) 7%, var(--color-bg-page)); stroke: none; }
 
-.cm-placa--corta { stroke-width: 5; }
+/* Una brújula, o un imán, es su propia asa: el círculo del asa no los tapa. */
+.cm-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.cm-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
 
-.cm-amperimetro {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-}
+/* ---------- El electroimán, la bobina y el generador ---------- */
+.cm-mesa { stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; }
+.cm-alambre, .cm-bobina, .cm-vuelta { fill: none; stroke: color-mix(in srgb, var(--cat-coral) 74%, var(--color-text-secondary)); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cm-alambre--fino { stroke-width: 2.6; }
+.cm-alambre--atras { opacity: .4; }
+.cm-bobina { stroke-width: 6; }
+.cm-vuelta { stroke-width: 6; }
+.cm-vuelta--atras { opacity: .5; }
+.cm-clavo { fill: color-mix(in srgb, var(--color-text-secondary) 58%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.6; stroke-linejoin: round; }
+.cm-clip { fill: none; stroke: var(--color-text-primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.cm-borne { fill: var(--color-text-secondary); stroke: none; }
+.cm-palanca, .cm-brazo { stroke: var(--color-text-primary); stroke-width: 5; stroke-linecap: round; }
+.cm-halo { fill: #eda23c; stroke: none; filter: blur(9px); }
+.cm-halo--foco { fill: #ffd27a; filter: blur(5px); }
 
-.cm-letra {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 15px;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
+/* En un ejemplo, lo que se calcula aparece con la respuesta. */
+.cm-resp { transition: opacity .6s ease; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .cm-resp { opacity: 0; }
 
-/* Los electrones: puntitos neutros que corren por el cable. */
-.cm-electron {
-  fill: var(--color-text-meta);
-  stroke: none;
-}
-
-/* La gráfica: ejes y guías neutros; los puntos, el aro y la recta, en el acento. */
-.cm-eje {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.2;
-}
-
-.cm-guia {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-.cm-triangulo {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.cm-recta {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.cm-punto {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-.cm-marca {
-  fill: var(--color-bg-page);
-  stroke: var(--color-accent);
-  stroke-width: 1.8;
-}
-
-/* Las brújulas: la caja neutra; la mitad norte de la aguja, en el acento. */
-.cm-brujula {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-meta);
-  stroke-width: 1.2;
-}
-
-.cm-aguja-n {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-.cm-aguja-s {
-  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
-  stroke: none;
-}
-
-.cm-pivote {
-  fill: var(--color-text-primary);
-  stroke: none;
-}
-
-/* El cable visto desde arriba, el sentido de la corriente y las circunferencias del campo. */
-.cm-alambre {
-  fill: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-}
-
-.cm-sentido {
-  fill: var(--color-text-primary);
-  stroke: none;
-}
-
-.cm-sentido-cruz {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.cm-campo {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.2;
-}
-
-.cm-norte {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.4;
-}
-
-.cm-norte__punta {
-  fill: var(--color-text-meta);
-  stroke: none;
-}
-
-/* El imán: el sur neutro y el norte en el acento, con su letra en el color del fondo. */
-.cm-iman-s {
-  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
-  stroke: none;
-}
-
-.cm-iman-n {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-.cm-iman-letra {
-  fill: var(--color-bg-page);
-  font-family: var(--font-family-body);
-  font-size: 16px;
-  font-weight: var(--font-weight-semibold, 600);
-  stroke: none;
-}
-
-.cm-linea {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.1;
-}
-
-.cm-linea__punta {
-  fill: var(--color-text-meta);
-  stroke: none;
-}
-
-/* Los rótulos van en la letra del texto, que trae Ω (Fraunces no la tiene). */
-.cm-rotulo {
-  fill: var(--color-text-meta);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.cm-lectura {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 13px;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-/* En un celular las figuras miden unos 350 px de ancho: sus letreros crecen para no bajar de 11 px. */
-@media (max-width: 36rem) {
-  .cm-rotulo { font-size: 15.5px; }
-  .cm-lectura { font-size: 15.5px; }
-  .cm-letra { font-size: 16px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-cm[data-quieta] * { transition: none !important; }
-
-/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
-   llevaría solo (leccion.css lo hace igual con los suyos). */
+/* Al leer, el dibujo de una regla va del ancho de una columna. Lo que en la tele es pantalla propia conserva el aire
+   que llevaría solo. */
+html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
 .cm-paso { margin-top: var(--space-5); }
 .cm-bloque { margin-top: var(--space-7); }
 
@@ -246,42 +135,15 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada figura es su propia pantalla, a dos columnas: la figura, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-cm {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 40);
-}
-
-/* En la tele, los letreros de las figuras, la frase que las acompaña, los planteos de los ejemplos y las
-   preguntas del reto van con la letra de las cuentas: cifras sin adornos y Ω de verdad. Ninguna figura
-   mide sus textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .cm-rotulo,
-html[data-proyeccion] .es-proyectada .cm-lectura,
-html[data-proyeccion] .es-proyectada .cm-letra,
-html[data-proyeccion] .es-proyectada .cm-iman-letra,
-html[data-proyeccion] .es-proyectada .leccion-texto,
+/* Los planteos de los ejemplos y las preguntas del reto, con la letra de las cuentas: cifras sin adornos y Ω de verdad. */
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Con las cuatro columnas de
-   leccion.css, sus huecos alargaban la caja más allá del borde derecho en una tele 4:3. Las conversiones
-   usan cuatro (rótulo · cuenta · = · resultado), y el motor y el generador, las suyas con la flecha. La
-   pantalla de las conversiones es el mismo contenedor que lleva .cm-convierte, por eso va pegado. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+/* Las conversiones usan cuatro columnas (rótulo · cuenta · = · resultado); el motor y el generador, las suyas con la
+   flecha. La pantalla de las conversiones es el mismo contenedor que lleva .cm-convierte, por eso va pegado. */
 html[data-proyeccion] .cm-convierte.es-proyectada .tele-formulas,
 html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
 
-/* Los paréntesis de las conversiones son anchos: van a 3.2 u (y a 2.8 u en una tele 4:3, abajo). */
-html[data-proyeccion] .cm-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
-
-/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u caben las fórmulas. */
-@media (max-aspect-ratio: 3/2) {
-  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
-  /* Las conversiones, con sus paréntesis, a 2.8 u: a 3.2 u se salían 3 px en 1024 × 768. */
-  html[data-proyeccion] .cm-convierte.es-proyectada .tele-formulas { font-size: calc(var(--u) * 2.8); }
-}
+/* Al leer: aire entre el dibujo y su texto; y junto al dibujo, la lista va en una columna. */
+.escenario > figure + .movil__lee { margin-top: var(--space-4); }
+.movil__lee .worked-steps li { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }

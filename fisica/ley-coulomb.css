@@ -1,104 +1,71 @@
-/* Carga eléctrica y ley de Coulomb · estilos propios de la lección: la escena de las dos esferas, las
-   conversiones con paréntesis y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le
-   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se
-   mide, las dos flechas de la fuerza. Las esferas, los soportes, la mesa y la cota de la distancia son
-   neutros. */
+/* Carga eléctrica y ley de Coulomb · estilos propios de la lección: los electrones, las esferas y lo que se mueve con
+   ellas (piezas-ley-coulomb.js), y las conversiones con paréntesis. El molde vive en /assets/css/leccion.css; la tele
+   llena, las asas, las flechas y los letreros, en /assets/css/tele-figuras.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Un solo acento: lo que se mueve o jala, los electrones y las
+   flechas de la fuerza. Los protones, las esferas, los soportes y las reglas son neutros; el cobre, de cobre. */
 
-/* ---------- La escena ---------- */
-.escena-coulomb {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- Las esferas ---------- */
+.co-cuerpo { fill: color-mix(in srgb, var(--color-text-meta) 13%, var(--color-bg-page)); stroke: var(--color-text-meta); stroke-width: 2; }
+.co-esfera { fill: color-mix(in srgb, var(--color-text-secondary) 66%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--color-text-secondary) 84%, var(--color-bg-page)); stroke-width: 1.6; }
+.co-brillo { fill: var(--color-bg-page); fill-opacity: .3; stroke: none; }
+.co-signo { fill: none; stroke: #fffaf0; stroke-linecap: round; }
+.co-signo--sombra { stroke: #2b2119; stroke-opacity: .62; }
+.co-soporte { fill: color-mix(in srgb, var(--color-border-strong) 74%, var(--color-bg-page)); stroke: none; }
+.co-mesa { stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; }
+.co-techo { fill: color-mix(in srgb, var(--color-text-meta) 45%, var(--color-bg-page)); stroke: none; }
+.co-hilo { stroke: var(--color-text-secondary); stroke-width: 1.8; }
 
-/* Las esferas de metal: un gris con un brillo, y su signo en el color del fondo. */
-.coulomb-esfera {
-  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
-  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
-  stroke-width: 1;
-}
+/* Un electrón, o una esfera chica, es su propia asa: el círculo del asa no lo tapa. */
+.co-asa .fg-asa__punto { fill: transparent; stroke: none; }
+html[data-proyeccion] .es-proyectada .co-asa--callada .fg-asa__halo { animation: none; }
+.co-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
 
-.coulomb-brillo {
-  fill: var(--color-bg-page);
-  fill-opacity: .32;
-  stroke: none;
-}
+/* ---------- Reglas, curvas y letreros ---------- */
+.co-regla { stroke: var(--color-text-meta); stroke-width: 1.8; }
+.co-regla__punto { fill: var(--color-text-secondary); stroke: none; }
+.co-curva { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.co-curva__punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.6; }
+.co-t--grande { font-size: 27px; }
+.co-t--nombre { fill: var(--color-text-secondary); font-size: 23px; }
 
-.coulomb-signo {
-  fill: none;
-  stroke: var(--color-bg-page);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
+/* ---------- El globo, el pelo, el papelito y la varilla ---------- */
+.co-globo { fill: color-mix(in srgb, var(--color-text-meta) 24%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2; stroke-linejoin: round; }
+.co-globo--nudo { fill: color-mix(in srgb, var(--color-text-meta) 48%, var(--color-bg-page)); }
+.co-globo__brillo { fill: none; stroke: var(--color-bg-page); stroke-width: 4; stroke-linecap: round; opacity: .7; }
+.co-piel { fill: color-mix(in srgb, #c79a5b 50%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.co-piel--cuello { stroke: none; }
+.co-ropa { fill: var(--color-text-secondary); stroke: none; }
+.co-cara { fill: var(--color-text-primary); stroke: none; }
+.co-cara--raya { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; stroke-linecap: round; }
+.co-pelo { fill: none; stroke: var(--crema-900); stroke-width: 4.4; stroke-linecap: round; }
+.co-papel { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-linejoin: round; }
+.co-varilla { fill: var(--color-text-secondary); stroke: none; }
+.co-cobre { fill: color-mix(in srgb, var(--cat-coral) 62%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--cat-coral) 78%, var(--color-text-primary)); stroke-width: 2; }
+.co-plastico { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2; }
+.co-lustre { fill: none; stroke: var(--color-bg-page); stroke-width: 5; stroke-linecap: round; opacity: .5; }
+[data-theme="dark"] .co-piel { fill: #c9a06a; }
+[data-theme="dark"] .co-cara { fill: #2b221b; }
+[data-theme="dark"] .co-cara--raya { fill: none; stroke: #2b221b; }
+[data-theme="dark"] .co-pelo { stroke: #6d5846; }
 
-/* Los soportes aislantes y la mesa. */
-.coulomb-soporte {
-  fill: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg-page));
-  stroke: none;
-}
+/* ---------- Por qué al cuadrado: el marco que crece ---------- */
+.co-guia { stroke: var(--color-text-meta); stroke-width: 1.4; opacity: .7; }
+.co-marco { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; stroke-linejoin: round; }
+.co-marco--antes { stroke: var(--color-text-meta); stroke-width: 1.4; stroke-dasharray: 3 6; }
+.co-marco__reja { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.4; }
+.co-marco--uno { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page)); stroke: none; }
+.co-marco--orilla { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linejoin: round; }
+.co-linea { fill: var(--color-text-meta); stroke: none; }
+.co-linea--si { fill: var(--color-accent); }
 
-.coulomb-mesa {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
+/* En un ejemplo, lo que se calcula aparece con la respuesta. */
+.co-resp { transition: opacity .6s ease; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .co-resp { opacity: 0; }
 
-/* La cota de la distancia, de centro a centro. */
-.coulomb-cota {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.1;
-}
-
-.coulomb-cota__punta { fill: var(--color-text-meta); stroke: none; }
-
-/* Las flechas de la fuerza: lo único en el acento. */
-.coulomb-flecha {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-.coulomb-flecha__punta { fill: var(--color-accent); stroke: none; }
-
-/* Los rótulos van en la letra del texto, que trae µ (Fraunces no la tiene). */
-.coulomb-rotulo {
-  fill: var(--color-text-meta);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.coulomb-carga {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 13px;
-  stroke: none;
-}
-
-.coulomb-lectura {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 13px;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 11 px. */
-@media (max-width: 36rem) {
-  .coulomb-rotulo { font-size: 15px; }
-  .coulomb-carga,
-  .coulomb-lectura { font-size: 16px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-coulomb[data-quieta] * { transition: none !important; }
-
-/* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
-   llevaría solo (leccion.css lo hace igual con los suyos). */
+/* Al leer, el dibujo de una regla va del ancho de una columna. Lo que en la tele es pantalla propia conserva el aire
+   que llevaría solo. */
+html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
+.coulomb-bloque { margin-top: var(--space-7); }
 .coulomb-paso { margin-top: var(--space-5); }
 
 /* ---------- µC → C y cm → m con paréntesis, igual que en Conversiones y Ondas y sonido ----------
@@ -137,40 +104,11 @@
 }
 
 /* ---------- La tele ---------- */
-/* La escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-coulomb {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 40);
-}
+/* Los planteos de los ejemplos, con la letra de las cuentas: cifras sin adornos y µ de verdad. */
+html[data-proyeccion] .es-proyectada .ejemplo__planteo { font-family: var(--tele-cuenta); }
 
-/* En la tele, los letreros de la escena (cargas, distancia y fuerza), la frase que la acompaña, los
-   planteos de los ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y
-   µ de verdad. La escena no mide sus textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .coulomb-rotulo,
-html[data-proyeccion] .es-proyectada .coulomb-carga,
-html[data-proyeccion] .es-proyectada .coulomb-lectura,
-html[data-proyeccion] .es-proyectada .leccion-texto,
-html[data-proyeccion] .es-proyectada .ejemplo__planteo,
-html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
-
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Con las dos columnas vacías de
-   leccion.css, sus huecos alargaban la caja más allá del borde derecho en una tele 4:3. Las conversiones
-   usan cuatro (rótulo · cuenta · = · resultado) y «Al cuadrado», las suyas con la flecha. La pantalla de
-   las conversiones es el mismo contenedor que lleva .coulomb-convierte, por eso va pegado. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-html[data-proyeccion] .coulomb-convierte.es-proyectada .tele-formulas,
+/* Las conversiones usan cuatro columnas (rótulo · cuenta · = · resultado) y «Al cuadrado», las suyas con la flecha. */
 html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
 
-/* Los paréntesis de las conversiones son anchos: a 3.2 u caben también en una tele 4:3 (1024 × 768). */
-html[data-proyeccion] .coulomb-convierte .tele-formulas { font-size: calc(var(--u) * 3.2); }
-
-/* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: «1 C = 6.24 × 10¹⁸
-   electrones» y la lista de los conductores se salían por la derecha. A 3.2 u caben. */
-@media (max-aspect-ratio: 3/2) {
-  html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
-}
+/* Al leer: aire entre el dibujo y su texto. */
+.escenario > figure + .movil__lee { margin-top: var(--space-4); }

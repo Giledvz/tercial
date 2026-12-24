@@ -96,9 +96,11 @@ export function refleja(svg, estado, aplica) {
   if (d && !d.__espejo) d.__espejo = { estado, aplica: v => { if (v != null && JSON.stringify(v) !== JSON.stringify(estado())) aplica(v); } };
 }
 // Escribe en la pantalla lo que vale cada cosa: <span data-dice="sen"></span>.
+// Cada dibujo escribe en su pantalla. Si adentro va otra pantalla, con su propio dibujo, ésa no se toca.
+const letreros = d => [...d.querySelectorAll('[data-dice]')].filter(n => (n.closest('[data-diapositiva]') || d) === d);
 export function dice(svg, valores) {
   const d = svg.closest('[data-diapositiva]') || svg.parentElement;
-  d.querySelectorAll('[data-dice]').forEach(n => { const v = valores[n.dataset.dice]; if (v != null && n.__v !== v) { n.innerHTML = v; n.__v = v; } });
+  letreros(d).forEach(n => { const v = valores[n.dataset.dice]; if (v != null && n.__v !== v) { n.innerHTML = v; n.__v = v; } });
 }
 // La letra se mide con lo más largo que puede llegar a decir cada cosa: al mover, ni se sale ni cambia de tamaño.
 // «todos» regresa los valores de cada estado; se calculan una vez, la primera vez que se mide la pantalla.
@@ -113,7 +115,7 @@ export function largos(svg, todos) {
       todos().forEach(v => { for (const k in v) if (v[k] != null) { if (/fr__n/.test(v[k])) alto[k] = true; if (maximo[k] == null || largo(v[k]) > largo(maximo[k])) maximo[k] = v[k]; } });
       for (const k in alto) if (!/fr__n/.test(maximo[k])) maximo[k] += '<span class="fr" style="width:0;margin:0;padding:0;overflow:hidden"><span class="fr__n">1</span><span class="fr__d">1</span></span>';
     }
-    d.querySelectorAll('[data-dice]').forEach(n => {
+    letreros(d).forEach(n => {
       const m = maximo[n.dataset.dice];
       if (m == null) return;
       if (pone) { n.__antes = n.innerHTML; n.innerHTML = m; } else if (n.__antes != null) { n.innerHTML = n.__antes; n.__antes = null; }
