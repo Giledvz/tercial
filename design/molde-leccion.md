@@ -1,10 +1,12 @@
 # Molde de lección · lectura y tele
 
-Cómo está hecha una lección de Tercial y cómo se agrega la siguiente. El molde nació con los
-fundamentos (semana 1: `matematicas/signos.html` y `fisica/magnitudes-unidades.html`). Hoy lo
-usan las 16 lecciones de fundamentos (8 semanas, una de matemáticas y una de física en cada
-una) y las 25 de Química ECOEMS (`ecoems/quimica/`). La secuencia de las 8 semanas está en
-`rediseno/FUNDAMENTOS.md` (rama de Codex).
+Cómo está hecha una lección de Tercial y cómo se agrega la siguiente. Qué se enseña y cómo se
+decide está en `producto.md`; aquí, cómo se arma. Lo usan las 102 lecciones publicadas (diciembre
+de 2026): 41 de Matemáticas, 31 de Física, 25 de Química (`ecoems/quimica/`) y 5 de Biología,
+Geografía e Historia (`ecoems/`). Para empezar una nueva, las mejores muestras son las últimas:
+`fisica/luz.html`, `fisica/energia-mecanica.html` y `ecoems/biologia/mendel.html`.
+
+El molde nació con los fundamentos: 8 semanas, una lección de cada materia en cada una.
 
 | Semana | Matemáticas (`matematicas/`) | Física (`fisica/`) |
 |---|---|---|
@@ -29,8 +31,13 @@ una) y las 25 de Química ECOEMS (`ecoems/quimica/`). La secuencia de las 8 sema
 | `assets/js/ejercicios-<lección>.js` | Los generadores de la práctica de esa lección (desde la semana 2) |
 | `assets/js/practica-sin-fin.js` | La práctica: modos, niveles, tandas de 10, opciones A–D y explicación del error |
 | `assets/css/materia.css` | Casa de cada materia: la ruta de 8 semanas |
-| `<materia>/escenas-<materia>.js` | Las escenas de la semana 1 (contrato `{ update(dt), still() }`) |
-| `<materia>/escenas-<lección>.js` y `<materia>/<lección>.css` | Desde la semana 2, cada lección trae su escena y sus estilos |
+| `matematicas/figuras.js` | Las figuras quietas (`data-fig`), las asas, los letreros y el espejo de lo que se mueve |
+| `matematicas/moviles.js` | En Matemáticas, los dibujos que se mueven con el dedo (`data-movil`) |
+| `assets/js/piezas.js` | En las demás materias: lo mismo y, además, con su propio reloj (`data-pieza`) |
+| `<materia>/piezas-<lección>.js` y `<materia>/<lección>.css` | Los dibujos y los estilos de cada lección |
+| `assets/css/tele-figuras.css` | La tele llena, las figuras y las asas, para lo que no es Matemáticas |
+| `fisica/trazos.js` | Líneas, flechas a escala, cotas, gráficas y dibujos de `./img` con sus letreros |
+| `<materia>/escenas-<lección>.js` | Las escenas de las primeras lecciones y de Biología, Geografía e Historia (contrato `{ update(dt), still() }`); lo nuevo que se mueve con el dedo va con piezas |
 
 Química carga `leccion.css` antes de `quimica-material.css`; las reglas de la tele para sus
 piezas propias (tablas de fórmulas, modelos atómicos, herramientas) también viven en
@@ -145,6 +152,36 @@ su texto (`getComputedTextLength`) se arma otra vez al llegar a su pantalla y al
 | `.tele-veredicto` (`--no`) | «sí» o «no» al final del renglón |
 | `.tele-respuesta` + `data-revela` | El recuadro punteado que espera la respuesta y se llena con → |
 
+## Dibujos que se mueven
+
+Lo que se entiende moviéndolo, se mueve con el dedo: un asa (el círculo hueco) cambia el dibujo y,
+en la misma pantalla, lo que vale cada cosa. Antes de dibujar se escribe la idea visual de la
+lección (`producto.md`).
+
+```html
+<svg data-pieza="prisma" data-o='{"angulo":40}' role="group" aria-label="…"></svg>
+<p>Se desvía <span data-dice="desvio"></span></p>
+```
+
+La pieza `prisma` vive en `piezas-<lección>.js`; su contrato completo está al principio de
+`piezas.js` (y el de Matemáticas, en `moviles.js`). Lo que siempre se cumple:
+
+- **Su estado son datos** (`{ angulo: 40 }`): con eso se vuelve a dibujar, se mide y viaja al espejo.
+- **Tres tamaños:** `caja(modo)` da el suyo en `tele`, `lee` y `cel`. En el celular la letra no se
+  encoge: el dibujo se acomoda de otra manera.
+- **El asa se detiene en valores que se calculan a mano**, y también se mueve con las flechas.
+- **Si algo se mueve solo, lo hace una vez**, al llegar a su pantalla, y se detiene en cuanto
+  alguien toma el dibujo. Con «reducir movimiento», no se mueve.
+- **`"fijo": true`** es el mismo dibujo, quieto: acompaña a una cuenta.
+- **Todos los archivos de la lección piden `piezas.js` con la misma etiqueta `?v=`**; si no,
+  el navegador carga dos motores.
+- **La letra de un dibujo vale lo mismo que la de la página:** al menos 13 px en 1280 × 720.
+
+**Con imágenes.** Van en `<materia>/img/` como WebP, sin texto y de menos de 200 KB. Las pone el
+código (`crea('image', …)` de `piezas.js`), y encima van las flechas, los números y lo que se
+calcula. En un celular, cada una se pide cuando su dibujo está por verse: la que sólo sale en la tele
+no le cuesta datos a nadie. En una compu se piden todas al terminar de cargar, para poder imprimir.
+
 ## Cierre de la lección
 
 En la tele, la lección termina con dos pantallas:
@@ -243,21 +280,28 @@ ese dato, el acento es coñac, el de la universidad. Química ECOEMS es de prepa
 
 ## Revisión
 
-Antes de dar por buena una lección:
-- **Tele.** Recorrer todas las pantallas (con sus pasos) en 1280 × 720: nada se sale, nada
-  queda bajo los controles, y ninguna pantalla baja de unos 70 % de zoom; si baja, se reparte
-  (una pieza a su propia pantalla, una tabla por partes, dos columnas). Revisar también 4K y 4:3.
-- **Letra.** Ningún texto que importe se ve a menos de unos 13 px en la tele de referencia.
-- **Texto.** Ninguna pantalla pasa de unas 30 palabras de prosa, salvo el reto y «Tu tarea»; las
-  cuentas, en notación de pizarrón y con `--tele-cuenta`.
-- **Lectura.** Capturas de la página completa, en 1280 y 390 de ancho, idénticas a las del
-  último commit salvo lo que se cambió a propósito.
-- En celular, en claro y en oscuro, y también en WebKit.
+Tres pasos, en este orden. Lo automático dice si algo está roto; no dice si se entiende.
+
+1. **`npm run leccion -- <materia>/<lección> --hojas <carpeta>`** abre la lección de verdad y la
+   usa: que cada pantalla quepa, que la letra se lea, que cada dibujo recorra todos sus estados sin
+   letreros encimados ni tapados, que cada asa siga al dedo, que el iPad y la tele se vean iguales y
+   que en el celular no pese de más. Lo que es así a propósito se anota en
+   `tools/revisar-leccion.config.json`, con su motivo.
+2. **Mirarla.** `--hojas` deja todas las pantallas en tres láminas (clara, oscura y los dibujos en
+   celular y al leer). ¿Se entiende sin leer? ¿Hay un hueco? ¿Algo atraviesa algo? ¿El dibujo dice
+   lo mismo que la cuenta?
+3. **La física y las cuentas, con números**, en varios momentos del movimiento. No a ojo.
+
+Además:
+- Una pantalla que baja de 70 % de zoom se reparte: una pieza a su propia pantalla, una tabla por
+  partes, dos columnas.
+- La lectura no cambia, salvo lo que se cambió a propósito.
+- Antes de publicar, `npm run revisar` sobre todo el sitio, en una copia limpia.
 
 ## Siguiente semana
 
-1. Copia la lección de la semana anterior de la misma materia y cambia el contenido: la página,
-   su escena (`escenas-<lección>.js`) y sus estilos (`<lección>.css`).
+1. Escribe la idea visual de la lección. Después, copia la última de la misma materia y cambia el
+   contenido: la página, sus dibujos (`piezas-<lección>.js`) y sus estilos (`<lección>.css`).
 2. Escribe los generadores en `assets/js/ejercicios-<lección>.js` y pruébalos con miles de
    ejercicios al azar.
 3. Arma el cierre: el reto y «Tu tarea» con su QR, comprobado.

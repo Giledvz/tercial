@@ -1,5 +1,20 @@
 # Reglas de trabajo para Codex
 
+## Antes de empezar
+
+Vale para cualquier IA que trabaje aquí.
+
+| Para | Lee |
+|---|---|
+| saber para quién es, quién decide y cómo enseña Gil | `design/producto.md` |
+| hacer o cambiar una lección | `design/molde-leccion.md` |
+| colores, letras y componentes | `design/design-system.md` |
+| tocar claves, datos, publicaciones o servicios de fuera | `design/seguridad.md` |
+
+- **Una lección no está lista hasta que se usó:** `npm run leccion -- fisica/luz --hojas <carpeta>`.
+- **Antes de publicar:** `npm run revisar`, y el «publica» de Gil para ese cambio.
+- Las dos recetas completas: `.claude/skills/verify/` y `.claude/skills/publicar/`.
+
 ## Claude es responsable del diseño
 
 - Codex no debe modificar el diseño visual de este proyecto.
