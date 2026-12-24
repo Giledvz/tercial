@@ -13,8 +13,8 @@
      par        dos esferas, quietas: ejemplos y trampas.
    Nada va a ojo: los electrones que sobran se empujan con 1/d² y corren por la orilla hasta repartirse; las esferas
    colgadas son dos péndulos, mL²θ'' = −mgL sen θ + F·L cos θ, con su frenado; el papelito sube cuando el jalón le gana a su peso. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
-import { GR, acerca, circulo, cota, ejes, electron, flecha, fr, grupo, linea, lleva, mezcla, potencia, proton, r1, r2, raiz, recta, traza, trozo, ver } from './trazos.js?v=20261224';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
+import { GR, acerca, circulo, cota, ejes, electron, flecha, fr, grupo, linea, lleva, mezcla, potencia, proton, r1, r2, raiz, recta, traza, trozo, ver } from './trazos.js?v=20261224-celular';
 
 // Las cargas, en µC; r, en cm: F = 90 q₁q₂/r², en newtons.
 const fuerza = (a, b, r) => 90 * Math.abs(a * b) / r ** 2;
@@ -119,10 +119,11 @@ const coulomb = {
   arma: (capa, e0, m) => {
     const o = EC[m], { X0, S, k, eje, cy, mesa, R, RM } = o, X = r => X0 + r * S, F = r => fuerza(2, 6, r), Y = r => eje - F(r) * k, cel = m === 'cel', alto = Math.min(...[RMIN].map(Y));
     linea(capa, cel ? 0 : 20, mesa, cel ? 560 : 980, mesa, 'co-mesa'); linea(capa, X0, eje, X(RM) + 14, eje, 'fg-eje'); linea(capa, X0, eje, X0, alto - 6, 'fg-eje');
+    const baja = crea('line', { class: 'fg-linea fg-linea--punteada' }, capa);   // detrás de los números: su orilla la tapa
     for (const r of [10, 20, 30, 40]) { linea(capa, X(r), eje - 5, X(r), eje + 5, 'fg-eje'); rotulo(capa, X(r) + 9, eje + 21, `${r} cm`, 'fg-t--num', { 'text-anchor': 'start' }); }
     rotulo(capa, X0 - 10, alto + 10, 'F', 'fg-t--eje', { 'text-anchor': 'end' });
     const cu = traza(capa, '', 'co-curva'), pu = [10, 20, 30, 40].map(r => { const g = crea('g', {}, capa); circulo(g, X(r), Y(r), 5, 'co-curva__punto'); rotulo(g, X(r) + (cel && r > 20 ? r > 30 ? 70 : 16 : 10), Y(r) - 10, `${num(F(r), F(r) < 1 ? 2 : 1)} N`, '', { 'text-anchor': cel && r > 20 ? r > 30 ? 'end' : 'middle' : 'start' }); return [r, g]; });
-    const baja = crea('line', { class: 'fg-linea fg-linea--punteada' }, capa), sube = flecha(capa, 'tz-flecha', 17), par = dosFlechas(capa, R), A = esfera(capa, R, mesa - cy), B = esfera(capa, R, mesa - cy); lleva(A.g, X0, cy); A.carga(2); B.carga(6);
+    const sube = flecha(capa, 'tz-flecha', 17), par = dosFlechas(capa, R), A = esfera(capa, R, mesa - cy), B = esfera(capa, R, mesa - cy); lleva(A.g, X0, cy); A.carga(2); B.carga(6);
     rotulo(capa, cel ? X0 + 34 : X0 - 16, cel ? mesa + 27 : mesa - 14, 'q_1 = 2 µC', '', { 'text-anchor': 'end' }); const q2 = rotulo(capa, 0, cel ? mesa + 27 : mesa - 14, 'q_2 = 6 µC', '', { 'text-anchor': 'start' }), dr = cota(capa, { dy: -9 }), tf = rotulo(capa, 0, 0, '', 'fg-t--acento', { 'text-anchor': 'start' });
     return {
       pinta: ({ r, a, b }) => {

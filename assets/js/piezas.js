@@ -18,9 +18,9 @@
              hasta que alguien toma la pieza. Con «lineal», sin arranque ni frenado: lo que cae ya trae los suyos. Con
              movimiento reducido no se recorre.
    Con "fijo": true es el mismo dibujo, quieto y sin asas: acompaña a una cuenta. */
-import { asa, avisa, clamp, crea, dice, fraccion, largos, menos, pon, refleja, rotulo } from '../../matematicas/figuras.js?v=20261222-tele';
+import { asa, avisa, clamp, crea as nace, dice, fraccion, largos, menos, pon, refleja, rotulo } from '../../matematicas/figuras.js?v=20261222-tele';
 
-export { avisa, clamp, crea, fraccion, menos, pon, rotulo };
+export { avisa, clamp, fraccion, menos, pon, rotulo };
 export const suave = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 export const num = (v, n = 1) => menos(String(+(+v).toFixed(n)));
 export const imana = (v, lista, d) => { for (const q of lista) if (Math.abs(v - q) < d) return q; return v; };
@@ -43,6 +43,30 @@ const raiz = document.documentElement;
 const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 const angosto = matchMedia('(max-width: 40rem)');
 const modoDe = () => raiz.hasAttribute('data-proyeccion') ? 'tele' : angosto.matches ? 'cel' : 'lee';
+
+/* ---------- Las imágenes ---------- */
+// Al leer, una imagen se pide cuando su dibujo está por verse: las que sólo salen en la tele no le cuestan datos a nadie
+// en su celular. Al proyectar se piden todas de una vez, para que ninguna llegue tarde a su pantalla; y en una compu, al
+// terminar de cargar, para que la lección se imprima completa.
+let todas = false;
+const esperan = new Map();
+const cerca = new IntersectionObserver(xs => { for (const x of xs) if (x.isIntersecting) pide(x.target); }, { rootMargin: '150% 0px' });
+function pide(svg) {
+  cerca.unobserve(svg);
+  for (const n of esperan.get(svg) || []) { pon(n, { href: n.dataset.href }); n.removeAttribute('data-href'); }
+  esperan.delete(svg);
+}
+export function crea(tag, attrs, padre) {
+  const svg = tag === 'image' && padre && padre.closest('svg[data-pieza]');
+  if (!svg || (todas = todas || raiz.hasAttribute('data-proyeccion'))) return nace(tag, attrs, padre);
+  const { href, ...otros } = attrs, n = nace(tag, { ...otros, 'data-href': href }, padre);
+  if (!esperan.has(svg)) esperan.set(svg, []);
+  esperan.get(svg).push(n); cerca.observe(svg);
+  return n;
+}
+const pideTodas = () => { todas = true; [...esperan.keys()].forEach(pide); };
+addEventListener('beforeprint', pideTodas);
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) addEventListener('load', () => setTimeout(pideTodas, 1200));
 
 /* ---------- Un solo reloj para todas ---------- */
 const vivas = new Set();
@@ -95,7 +119,7 @@ export function pieza(svg, P, o = {}) {
 
   function arma() {
     modo = modoDe();
-    svg.replaceChildren();
+    svg.replaceChildren(); esperan.delete(svg);
     const caja = P.caja(modo, e);
     pon(svg, { viewBox: caja.join(' ') });
     svg.dataset.modo = modo;

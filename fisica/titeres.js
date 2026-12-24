@@ -1,7 +1,7 @@
 /* titeres.js — las personas de «Energía mecánica», como títeres de papel: piezas sueltas que se unen y giran en sus
    articulaciones, y la rama, la resbaladilla y el dinamómetro, que van quietos. Las ilustraciones son ./img/energia-*.webp; aquí van sus
    medidas y dónde se une cada una. */
-import { crea, pon } from '../assets/js/piezas.js?v=20261224';
+import { crea, pon } from '../assets/js/piezas.js?v=20261224-celular';
 
 const GR = 180 / Math.PI, r2 = v => Math.round(v * 100) / 100, gira = (x, y, a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 // Qué parte de su dibujo ocupa cada pieza: x, y, ancho y alto. Las articulaciones de abajo están en esas mismas medidas.

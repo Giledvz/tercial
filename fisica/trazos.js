@@ -1,6 +1,6 @@
 /* trazos.js — lo que comparten los dibujos de Física de las semanas 16 a 19: líneas, flechas a escala, cotas y potencias.
    El motor es assets/js/piezas.js. */
-import { crea, escribe, menos, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
+import { crea, escribe, menos, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 
 export const GR = 180 / Math.PI, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 export const linea = (p, x1, y1, x2, y2, c) => crea('line', { x1, y1, x2, y2, class: c }, p);

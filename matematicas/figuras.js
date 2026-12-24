@@ -409,8 +409,18 @@ export function plano(svg, o) {
       pon(s.t, { x: mejor.q[0], y: mejor.q[1], 'text-anchor': mejor.q[2]['text-anchor'] }); lugares[i] = mejor.c;
     });
   };
-  // un número del eje se esconde si algo escrito le cae encima
-  const limpia = () => { acomoda(); const cajas = [...letras.querySelectorAll('text'), ...g.querySelectorAll('.fg-punto')].map(t => t.getBBox()); [...nums.children].forEach(n => { const b = n.getBBox(); n.style.visibility = b.width && cajas.some(q => q.x < b.x + b.width + 1 && b.x < q.x + q.width + 1 && q.y < b.y + b.height - 4 && b.y < q.y + q.height - 4) ? 'hidden' : ''; }); };
+  // un número del eje se hace a un lado si un asa le cae encima, y se esconde si algo escrito le cae encima
+  const limpia = () => {
+    acomoda();
+    const cajas = [...letras.querySelectorAll('text'), ...g.querySelectorAll('.fg-punto')].map(t => t.getBBox()), vx = (W - cw) / 2, vy = (H - ch) / 2;
+    [...nums.children].forEach(n => {
+      const b = n.getBBox(), aLaIzquierda = n.getAttribute('text-anchor') === 'end'; let dx = 0, dy = 0;
+      if (b.width && !esPi) for (const [x, y] of o.acomoda || []) { const cx = X(x), cy = Y(y); if (Math.hypot(clamp(cx, b.x, b.x + b.width) - cx, clamp(cy, b.y + 5, b.y + b.height - 5) - cy) < 12) { if (aLaIzquierda) dx = Math.min(0, cx - 16 - b.x - b.width); else dy = Math.max(0, cy + 15 - b.y - 5); } }
+      const c = { x: b.x + dx, y: b.y + dy }, cabe = !(dx || dy) || (c.x > vx && c.y + b.height - 4 < vy + ch);
+      n.style.visibility = b.width && (!cabe || cajas.some(q => q.x < c.x + b.width + 1 && c.x < q.x + q.width + 1 && q.y < c.y + b.height - 4 && c.y < q.y + q.height - 4)) ? 'hidden' : '';
+      pon(n, { transform: dx || dy ? `translate(${r2(dx)} ${r2(dy)})` : null });
+    });
+  };
   svg.__limpia = limpia;
   // de unidades a lugar en el dibujo, y al revés (para lo que se arrastra)
   return svg.__figura = { X, Y, x: px => (px - m[0]) / ux + xa, y: py => (H - m[3] - py) / uy + ya, ux, uy, limpia, letras, g };

@@ -15,8 +15,8 @@
      lanza     0.2 kg hacia arriba, con 10 J;                 rampa     la altura, no el largo;
      signo     hacia arriba o hacia abajo, E_c positiva;      pesa      20 N son 2 kg;
      ciclista, resbala   los dos ejemplos. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
-import { columpia, dinamometro, pedalea, rama, resbaladilla } from './titeres.js?v=20261224';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
+import { columpia, dinamometro, pedalea, rama, resbaladilla } from './titeres.js?v=20261224-celular';
 
 const G = 10, GR = 180 / Math.PI, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 const linea = (p, x1, y1, x2, y2, c) => crea('line', { x1, y1, x2, y2, class: c }, p);

@@ -5,8 +5,8 @@
    a una distancia ρ, vale 2w/(ρ√(ρ² + w²)) y apunta desde él. Si dos caras contrarias se tocan, se cancelan solas: por
    eso un imán entero y el mismo imán apenas partido tienen el mismo campo.
    Un imán: { x, y, g, L, H }, con su centro, su giro (el norte queda hacia g), su largo y su alto. */
-import { crea, pon } from '../assets/js/piezas.js?v=20261224';
-import { circulo, r1, traza } from './trazos.js?v=20261224';
+import { crea, pon } from '../assets/js/piezas.js?v=20261224-celular';
+import { circulo, r1, traza } from './trazos.js?v=20261224-celular';
 
 export function caras(M) {
   const Q = [];

@@ -12,7 +12,7 @@
      curva           la esfera contra la parábola;               telescopio el de Cassegrain;
      pantalla        una hoja que atrapa la imagen real;         ojo        miopía, hipermetropía y sus lentes.
    En rayos, curva y telescopio cada rayo rebota con la ley de la reflexión en la curva dibujada: nada va a ojo. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261223';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 
 let cuantas = 0;
 const GR = 180 / Math.PI, r1 = v => Math.round(v * 10) / 10;
@@ -424,7 +424,7 @@ const pantalla = {
     const { K, CX, EJE, x0, x1, ry } = HOJA[e0.lado ? 'lado' : m], f = 10, h = 4.6, a = 7.4, X = x => CX + K * x, Y = y => EJE - K * y, id = 'op' + ++cuantas, defs = luces(capa, id), g = crea('g', { mask: orilla(defs, id, x0, x1, ...ry) }, capa);
     // la hoja, vista un poco de lado: se aprieta a lo ancho y se inclina
     const AN = 5.2, AL = 10.8, SK = -16, fil = crea('filter', { id: id + '-b', x: '-1.5', y: '-1', width: '4', height: '3' }, defs), bl = crea('feGaussianBlur', { stdDeviation: 0 }, fil), cp = crea('clipPath', { id: id + '-h' }, defs); crea('rect', { x: -AN * K, y: -AL * K, width: 2 * AN * K, height: 2 * AL * K }, cp);
-    linea(g, x0, EJE, x1, EJE, 'op-eje'); const ho = crea('g', {}, g); vidrio(g, X(0), EJE, a * K, f, K); for (const s of [-1, 1]) { crea('circle', { cx: X(s * f), cy: EJE, r: 4.8, class: 'op-foco' }, g); rotulo(g, X(s * f), EJE + 32, 'F', 'op-t op-t--foco'); }
+    linea(g, x0, EJE, x1, EJE, 'op-eje'); const ho = crea('g', {}, g); vidrio(g, X(0), EJE, a * K, f, K); for (const s of [-1, 1]) { crea('circle', { cx: X(s * f), cy: EJE, r: 4.8, class: 'op-foco' }, g); rotulo(g, X(s * f), s > 0 ? EJE - 16 : EJE + 32, 'F', 'op-t op-t--foco'); }   // la de la derecha, arriba: por abajo pasan los rayos
     const mn = crea('radialGradient', { id: id + '-mn' }, defs); for (const [o, q] of [[0, 1], [.55, .9], [1, 0]]) crea('stop', { offset: o, 'stop-color': 'var(--color-accent-strong)', 'stop-opacity': q }, mn);
     crea('rect', { x: -AN * K, y: -AL * K, width: 2 * AN * K, height: 2 * AL * K, class: 'op-hoja' }, ho); const den = crea('g', { 'clip-path': `url(#${id}-h)` }, ho), man = crea('ellipse', { fill: `url(#${id}-mn)`, class: 'op-mancha', cx: 0 }, den), im = crea('g', { filter: `url(#${id}-b)` }, den), vi = vela(im, id);
     const ray = [0, 1, 2].map(() => crea('path', { class: 'op-rayo' }, g)), pts = [0, 1, 2].map(() => punta(g)), pr = [0, 1, 2].map(() => crea('line', { class: 'op-prol' }, g)), v = vela(g, id);

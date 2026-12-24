@@ -16,8 +16,8 @@
      plano     tu imagen en un espejo plano;
    Nada va a ojo: cada rayo sale de θ_r = θ_i y de la ley de Snell; lo que se refleja en el agua, de las fórmulas de
    Fresnel; los colores, de las curvas del ojo (CIE 1931); el prisma es de un vidrio denso (SF11), con su índice medido. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
-import { GR, circulo, cota, ejes, flecha, fr, grupo, imagen, linea, lleva, mezcla, miles, potencia, r1, r2, recta, traza, ver } from './trazos.js?v=20261224';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
+import { GR, circulo, cota, ejes, flecha, fr, grupo, imagen, linea, lleva, mezcla, miles, potencia, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
 
 const dos = () => [0, 0, 400, 412], signo = v => v < 0 ? -1 : 1, sen = g => Math.sin(g / GR), cos = g => Math.cos(g / GR), asen = v => Math.asin(v) * GR;
 const foto = (p, n, x, y, w, h, a = {}) => crea('image', { href: `./img/luz-${n}.webp`, x: r1(x), y: r1(y), width: r1(w), height: r1(h), ...a }, p);

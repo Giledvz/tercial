@@ -14,9 +14,9 @@
    Nada va a ojo: I = V/R mueve las cargas; R = ρL/A con los datos del cobre y del hierro; el campo del cable es
    0.2·I/r, en µT con r en metros, más los 27 µT de la Tierra; la aguja del amperímetro sigue a −ΔΦ/Δt; el generador, a
    ω·cos θ. Las agujas tienen inercia. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
-import { GR, acerca, circulo, cota, ejes, electron, flecha, fr, grupo, imagen, linea, lleva, mezcla, miles, r1, r2, recta, traza, trozo, ver } from './trazos.js?v=20261224';
-import { brujula, campo, caras, dibujaIman, dibujaLineas, gira } from './campo-magnetico.js?v=20261224';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
+import { GR, acerca, circulo, cota, ejes, electron, flecha, fr, grupo, imagen, linea, lleva, mezcla, miles, r1, r2, recta, traza, trozo, ver } from './trazos.js?v=20261224-celular';
+import { brujula, campo, caras, dibujaIman, dibujaLineas, gira } from './campo-magnetico.js?v=20261224-celular';
 
 const giro = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -103,8 +103,9 @@ const ohm = {
   inicio: { V: 4, R: 4, u: 0, p: [4] },
   caja: m => OH[m].caja,
   arma: (capa, e0, m) => {
-    const o = OH[m], { x0, x1, yb, U, gx, gw, X } = o, cel = m === 'cel', G = ejes(capa, { x: gx, y: yb, w: gw, h: 12 * U, X, Y: 12, mx: [0, 1, 2, 3, 4, 5, 6], my: [4, 8, 12] }); rotulo(capa, gx, yb - 12 * U - 18, 'V, en volts', 'fg-t--eje', { 'text-anchor': cel ? 'start' : 'middle' }); rotulo(capa, gx + gw + 4, yb + 50, 'I, en amperes', 'fg-t--eje', { 'text-anchor': 'end' });
-    const re = traza(capa, '', 'cm-recta'), gu = traza(capa, '', 'fg-linea fg-linea--punteada'), C = circuito(capa, { x0, x1, yb, U, n: cel ? 7 : 10, r: cel ? 7 : 7.5, medidor: true, amp: q => (cel ? 6 : 10) + q * (cel ? 2.4 : 3.6) }), pu = [4, 8, 12].map(v => [v, circulo(capa, 0, 0, 5, 'cm-punto')]), p = circulo(capa, 0, 0, 8, 'cm-punto cm-punto--manda'), t = rotulo(capa, 0, 0, '', 'cm-t--grande'), tr = rotulo(capa, 0, 0, '', 'cm-t--grande', { 'text-anchor': 'start' });
+    const o = OH[m], { x0, x1, yb, U, gx, gw, X } = o, cel = m === 'cel', G = ejes(capa, { x: gx, y: yb, w: gw, h: 12 * U, X, Y: 12, mx: [0, 1, 2, 3, 4, 5, 6], my: [4, 8, 12] }), gu = traza(capa, '', 'fg-linea fg-linea--punteada'); capa.append(...G.g.querySelectorAll('.fg-t--num'));   // los números, sobre la línea punteada: su orilla la tapa
+    rotulo(capa, gx, yb - 12 * U - 18, 'V, en volts', 'fg-t--eje', { 'text-anchor': cel ? 'start' : 'middle' }); rotulo(capa, gx + gw + 4, yb + 50, 'I, en amperes', 'fg-t--eje', { 'text-anchor': 'end' });
+    const re = traza(capa, '', 'cm-recta'), C = circuito(capa, { x0, x1, yb, U, n: cel ? 7 : 10, r: cel ? 7 : 7.5, medidor: true, amp: q => (cel ? 6 : 10) + q * (cel ? 2.4 : 3.6) }), pu = [4, 8, 12].map(v => [v, circulo(capa, 0, 0, 5, 'cm-punto')]), p = circulo(capa, 0, 0, 8, 'cm-punto cm-punto--manda'), t = rotulo(capa, 0, 0, '', 'cm-t--grande'), tr = rotulo(capa, 0, 0, '', 'cm-t--grande', { 'text-anchor': 'start' });
     return {
       pinta: e => {
         C.pinta(e.V, e.R, e.u); const y = C.alto(e.V), I = e.V / e.R, x = G.px(I), v = Math.min(12, X * e.R); pon(re, { d: `M${r1(G.px(0))} ${r1(G.py(0))}L${r1(G.px(v / e.R))} ${r1(G.py(v))}` }); pon(gu, { d: `M${x1 + 6} ${r1(y)}H${r1(x)}V${r1(G.py(0))}` }); pon(p, { cx: r1(x), cy: r1(y) }); pu.forEach(([q, c]) => { ver(c, e.p.includes(q)); pon(c, { cx: r1(G.px(q / e.R)), cy: r1(G.py(q)) }); });
