@@ -15,7 +15,8 @@
      lanza     0.2 kg hacia arriba, con 10 J;                 rampa     la altura, no el largo;
      signo     hacia arriba o hacia abajo, E_c positiva;      pesa      20 N son 2 kg;
      ciclista, resbala   los dos ejemplos. */
-import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261223';
+import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224';
+import { columpia, dinamometro, pedalea, rama, resbaladilla } from './titeres.js?v=20261224';
 
 const G = 10, GR = 180 / Math.PI, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 const linea = (p, x1, y1, x2, y2, c) => crea('line', { x1, y1, x2, y2, class: c }, p);
@@ -142,18 +143,6 @@ function pendulo(th, om, dt, c) {
   const a1 = om, w1 = f(th, om), a2 = om + h / 2 * w1, w2 = f(th + h / 2 * a1, om + h / 2 * w1), a3 = om + h / 2 * w2, w3 = f(th + h / 2 * a2, om + h / 2 * w2), a4 = om + h * w3, w4 = f(th + h * a3, om + h * w3);
   return [th + h / 6 * (a1 + 2 * a2 + 2 * a3 + a4), om + h / 6 * (w1 + 2 * w2 + 2 * w3 + w4)];
 }
-// El niño, en metros desde el asiento: adelante es x, hacia el gancho es y. Las piernas cuelgan de la rodilla.
-function nino(p, U) {
-  const g = crea('g', {}, p), P = ([x, y]) => `${r1(x * U)} ${r1(-y * U)}`, via = (...a) => 'M' + a.map(P).join('L'), tr = (d, c, w, q = g) => traza(q, d, c, { 'stroke-width': r1(w * U) });
-  const pierna = (q, c, w) => { tr(via([-.08, .085], [.25, .1]), c, w, q); const b = crea('g', { transform: `translate(${P([.25, .1])})` }, q); tr(via([0, 0], [.05, -.3]), c, w * .82, b); tr(via([.05, -.315], [.15, -.3]), c + ' en-nino--pie', w * .8, b); return b; };
-  const lejos = crea('g', { class: 'en-nino en-nino--lejos' }, g); tr(via([-.07, .45], [.0, .27], [.0, .46]), '', .062, lejos); const k1 = pierna(lejos, '', .1);
-  const cad = traza(g, `M0 0V${r1(-CO.L * U)}`, 'en-cadena'); void cad; recta(g, r1(-.23 * U), 0, r1(.46 * U), r1(.045 * U), 'en-asiento', { rx: 2 });
-  const cu = crea('g', { class: 'en-nino' }, g); traza(cu, `M${P([-.17, .03])}C${P([-.2, .2])} ${P([-.19, .4])} ${P([-.13, .5])}C${P([-.1, .53])} ${P([-.04, .53])} ${P([-.01, .49])}C${P([.03, .36])} ${P([.03, .2])} ${P([.04, .05])}Z`, 'en-nino__cuerpo');
-  const k2 = pierna(cu, '', .11); traza(cu, `M${P([-.075, .5])}L${P([-.06, .58])}`, '', { 'stroke-width': r1(.07 * U) }); crea('circle', { cx: r1(-.045 * U), cy: r1(-.675 * U), r: r1(.118 * U), class: 'en-nino__cara' }, cu);
-  traza(cu, `M${P([.055, .735])}C${P([.02, .83])} ${P([-.14, .83])} ${P([-.165, .7])}C${P([-.175, .64])} ${P([-.155, .59])} ${P([-.135, .58])}C${P([-.12, .66])} ${P([-.08, .72])} ${P([.055, .735])}Z`, 'en-nino__pelo');
-  tr(via([-.07, .44], [.02, .25], [.01, .43]), 'en-nino--brazo', .07, cu);
-  return { g, piernas: a => { for (const k of [k1, k2]) k.setAttribute('transform', `translate(${P([.25, .1])}) rotate(${r1(a)})`); } };
-}
 const CJ = {
   tele: { U: 102, X: 268, Y: 186, piso: 492, caja: [0, 0, 1000, 562.5], col: { x: 752, base: 492, w: 66, alto: 320, letra: 'en-t--grande', tramo: 40 }, xh: 514, v: [752, 96], ramaX: 0 },
   lee: { U: 102, X: 268, Y: 186, piso: 492, caja: [30, 136, 960, 366], col: { x: 752, base: 492, w: 66, alto: 300, letra: 'en-t--grande', tramo: 40 }, xh: 514, v: null, ramaX: 30 },
@@ -165,13 +154,11 @@ function columpio(conFriccion) {
     inicio: { th: -angulo(.8), om: 0, E: 200, va: false, esp: 1.4 },
     caja: (m, e) => e.lado ? [0, 0, 400, 412] : CJ[m].caja,
     arma: (capa, e0, m) => {
-      const o = e0.lado ? { U: 72, X: 134, Y: 148, piso: 392, xh: 0, ramaX: 0 } : CJ[m], { U, X, Y, piso, xh } = o, L = CO.L * U, cel = m === 'cel' || e0.lado, bajo = Y + L;
+      const o = e0.lado ? { U: 64, X: 143, Y: 172, piso: 392, xh: 0, ramaX: 0 } : CJ[m], { U, X, Y, piso, xh } = o, L = CO.L * U, cel = m === 'cel' || e0.lado, bajo = Y + L;
       linea(capa, o.ramaX, piso, m === 'cel' && !e0.lado ? 330 : e0.lado ? 270 : 590, piso, 'en-piso');
-      // la rama entra por la izquierda, gruesa, y se adelgaza
-      const RX = o.ramaX - (m === 'lee' && !e0.lado ? 0 : 60), e = U / 112, R = ([x, y]) => `${r1(X + x * e)} ${r1(Y + y * e)}`; traza(capa, `M${RX} ${r1(Y - 42 * e)}C${R([-150, -40])} ${R([-40, -22])} ${R([150, -8])}L${R([152, -2])}C${R([40, -4])} ${R([-120, -4])} ${RX} ${r1(Y + 12 * e)}Z`, 'en-rama'); traza(capa, `M${R([118, -9])}Q${R([150, -26])} ${R([188, -26])}`, 'en-ramita');
-      for (const [x, y, r] of [[188, -26, 12], [170, -26, 62], [160, -25, -40], [152, -5, 38], [128, -8, 80]]) traza(capa, 'M0 0C5 -7 14 -8 22 0C14 8 5 7 0 0Z', 'en-hoja', { transform: `translate(${R([x, y])}) scale(${e}) rotate(${r})` });
+      rama(capa, o.ramaX - (m === 'lee' && !e0.lado ? 0 : 46 * U / 102), X, Y, U);
       const arco = traza(capa, '', 'en-guia'), XH = xh || X + 1.95 * U, g0 = linea(capa, X - 14, bajo, XH + 8, bajo, 'en-guia'), g1 = crea('line', { class: 'en-guia' }, capa), al = xh && altura(capa, 1); void g0;
-      const g = crea('g', {}, capa), n = nino(g, U), fl = flecha(capa), tv = o.v && rotulo(capa, o.v[0], o.v[1], '', 'en-t en-t--valor en-t--grande', { 'text-anchor': 'start' });
+      const g = crea('g', {}, capa), n = columpia(g, U, L), fl = flecha(capa), tv = o.v && rotulo(capa, o.v[0], o.v[1], '', 'en-t en-t--valor en-t--grande', { 'text-anchor': 'start' });
       const col = !e0.lado ? columna(capa, { ...o.col, max: 200, calor: conFriccion, orilla: true, llave: conFriccion && m !== 'cel', em: !(conFriccion && m === 'cel') }) : columna(capa, { x: 298, base: 392, w: 38, alto: 262, max: 200, calor: true, em: false, sinNum: true });
       return {
         pinta: s => {
@@ -179,8 +166,8 @@ function columpio(conFriccion) {
           pon(g, { transform: `translate(${r1(ax)} ${r1(ay)}) rotate(${r1(-s.th * GR)})` }); n.piernas(clamp(-s.om * 16, -26, 30));
           const a = angulo(Math.max(.0001, conFriccion ? .8 : top)); pon(arco, { d: `M${r1(X - L * Math.sin(a))} ${r1(Y + L * Math.cos(a))}A${L} ${L} 0 0 0 ${r1(X + L * Math.sin(a))} ${r1(Y + L * Math.cos(a))}` });
           pon(g1, { x1: r1(ax), y1: r1(ay), x2: XH + 8, y2: r1(ay) }); ver(g1, h > .02); if (al) al(xh, bajo, r1(ay), h > .02 ? `${num(h, 2)} m` : 'h = 0');
-          // la rapidez, en la punta de la cadena y a lo largo del arco
-          const d = Math.sign(s.om); fl(ax + 0, ay + 14 * (U / 112), ax + d * v * 24 * (U / 112) * Math.cos(s.th), ay + 14 * (U / 112) - d * v * 24 * (U / 112) * Math.sin(s.th)); if (tv) escribe(tv, `v = ${num(v)} m/s`);
+          // la rapidez, a lo largo del arco: sale delante o detrás del niño, para no taparlo
+          const d = Math.sign(s.om), f0 = d * (d > 0 ? .34 : .31) * U, f1 = f0 + d * v * 24 * (U / 112), ca = Math.cos(s.th), sa = Math.sin(s.th); fl(ax + f0 * ca, ay - f0 * sa, ax + f1 * ca, ay - f1 * sa); if (tv) escribe(tv, `v = ${num(v)} m/s`);
           col({ p, c, q: conFriccion ? Math.max(0, s.E - p - c) : 0, np: CO.M * G * r2(h) });
         },
         corre: (s, seg) => {
@@ -191,7 +178,7 @@ function columpio(conFriccion) {
           if (!D) { const k = 2 * (s.E / CO.M - G * altoDe(th)); if (k > 1e-6 && Math.abs(om) > .02) om = Math.sign(om) * Math.sqrt(k) / CO.L; } else if (altoDe(th) + (CO.L * om) ** 2 / 20 < .0012) return { th: 0, om: 0, va: false };
           return { th, om };
         },
-        asas: [{ nombre: 'El columpio', en: s => [X + (L - .3 * U) * Math.sin(s.th), Y + (L - .3 * U) * Math.cos(s.th)], r: 11, zona: { x: -.42 * U, y: -.62 * U, width: .84 * U, height: 1.2 * U }, dicho: s => `a ${num(altoDe(s.th), 2)} metros`,
+        asas: [{ nombre: 'El columpio', en: s => [X + (L - .95 * U) * Math.sin(s.th), Y + (L - .95 * U) * Math.cos(s.th)], r: 11, zona: { x: -.95 * U, y: -.3 * U, width: 1.9 * U, height: 1.55 * U }, dicho: s => `a ${num(altoDe(s.th), 2)} metros`,
           toma: () => ({ va: false, om: 0, esp: 0 }), mueve: (s, x, y) => { const a = Math.atan2(x - X, Math.max(y - Y, 1)), h = imana(clamp(altoDe(a), 0, .85), [0, .2, .45, .8], .03), th = Math.sign(a || 1) * angulo(h); return { th, om: 0, E: CO.M * G * h }; }, suelta: () => ({ va: true }), pasa: (s, q) => { const h = clamp(altoDe(s.th) + q * .05, 0, .85); return { th: -angulo(h), om: 0, E: CO.M * G * h, va: false }; } }]
       };
     },
@@ -253,35 +240,43 @@ const cuadrado = {
   guion: { de: e => e.v, pone: v => ({ v }), pasos: [[4, 0, 1800], [8, 3000, 0]] }
 };
 
-/* ---------- La pista: un carrito de 2 kg que sale de 5 m ---------- */
+/* ---------- La pista: un carrito de 2 kg que sale de 5 m ----------
+   Todo en unidades del dibujo; 60 miden 1 m. Cada cima y cada valle es un arco, y entre uno y otro va la recta que los toca:
+   en el valle más cerrado caben las dos ruedas. El carrito va apoyado en las dos, así que nunca se mete en la pista. */
 const PI = (() => {
-  // alturas en metros a lo largo de la pista, unidas con una curva suave (cada tramo sale y llega plano)
-  const N = [[0, 5], [1.75, 0], [3.35, 3.2], [4.75, .5], [6.4, 5]], suave5 = t => t * t * t * (t * (6 * t - 15) + 10), h = x => { for (let i = 1; i < N.length; i++) if (x <= N[i][0]) { const [a, p] = N[i - 1], [b, q] = N[i]; return p + (q - p) * suave5((x - a) / (b - a)); } return N[N.length - 1][1]; };
-  // sale parado del punto 1 (x = .2): ésos son sus 5 m, y sus 100 J
-  const SALE = .2, H = h(SALE);
-  return { N, h, X: 6.4, SALE, H, metros: x => Math.min(5, 5 * h(x) / H) };
+  const Q = [[18, 300, 12], [83, 0, -19], [138, 192, 17], [187, 60, -19], [236, 314, 0]], C = Q.map(([x, h, r]) => [x, h - r, r]), L = [];   // [x, alto, radio]: el valle, con radio negativo
+  for (let i = 1; i < C.length; i++) { const [a, b, r] = C[i - 1], [c, d, s] = C[i], al = Math.atan2(d - b, c - a) - Math.asin((r - s) / Math.hypot(c - a, d - b)); L.push([al, a - r * Math.sin(al), b + r * Math.cos(al), c - s * Math.sin(al)]); }
+  const h = x => { if (x <= Q[0][0]) return Q[0][1]; for (let i = 0; i < L.length; i++) { const [al, x1, y1, x2] = L[i], [a, b, r] = C[i]; if (x < x1) return b + Math.sign(r) * Math.sqrt(Math.max(0, r * r - (x - a) ** 2)); if (x <= x2) return y1 + Math.tan(al) * (x - x1); } return Q[Q.length - 1][1]; };
+  const S = .7, RU = 7 * S, EJES = 24 * S, X = 236, P = [];   // el carrito, a esta escala: el radio de sus ruedas y lo que hay de una a otra
+  for (let x = 0; x <= X; x += .1) { const d = (h(Math.min(X, x + .02)) - h(Math.max(0, x - .02))) / .04, l = Math.hypot(1, d), u = RU + 2.5; P.push([x, h(x), x - u * d / l, h(x) + u / l]); }   // el riel mide 5 de grueso
+  // dónde queda cada vez: el punto medio de sus dos ejes y su giro
+  const V = [], dis = (a, b) => Math.hypot(a[2] - b[2], a[3] - b[3]); let i = 0, j = 0;
+  for (let k = 0; k < P.length; k++) { let a = k, b = k; while (dis(P[a], P[b]) < EJES && a > 0 && b < P.length - 1) dis(P[a], P[k]) <= dis(P[k], P[b]) ? a-- : b++; if (dis(P[a], P[b]) < EJES) continue; const A = P[a], B = P[b], g = Math.atan2(B[3] - A[3], B[2] - A[2]), m = [(A[2] + B[2]) / 2, (A[3] + B[3]) / 2]; V.push({ x: P[k][0], o: [m[0] + RU * Math.sin(g), m[1] - RU * Math.cos(g)], g, asa: [m[0] - 9 * Math.sin(g), m[1] + 33] }); }
+  const SALE = 10, LLEGA = P.find(p => p[0] > Q[3][0] && p[1] >= 300)[0], en = x => { let a = 0, b = V.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (V[m].x <= x) a = m; else b = m; } return V[x - V[a].x < V[b].x - x ? a : b]; };
+  return { h, X, S, CIMA: Q[2][0], SALE, LLEGA, en, metros: x => h(x) / 60 };
 })();
 const pista = {
-  inicio: { x: .2 },
+  inicio: { x: PI.SALE },
   caja: () => [0, 0, 400, 412],
   arma: (capa, e0) => {
-    const UX = 39, UY = 300 / PI.H, B = 384, X0 = 14, X = x => X0 + x * UX, Y = h => B - h * UY, P = []; for (let i = 0; i <= 120; i++) { const x = PI.X * i / 120; P.push([X(x), Y(PI.h(x))]); }
-    traza(capa, camino(...P) + `V${B}H${X0}Z`, 'en-tierra'); for (let i = 6; i < 120; i += 9) linea(capa, P[i][0], P[i][1], P[i][0], B, 'en-poste'); traza(capa, camino(...P), 'en-riel'); linea(capa, 0, B, 396, B, 'en-piso');
+    const B = 384, X0 = 8, X = x => X0 + x, Y = h => B - h, P = []; for (let x = 0; x <= PI.X; x += .5) P.push([X(x), Y(PI.h(x))]);
+    traza(capa, camino(...P) + `V${B}H${X0}Z`, 'en-tierra'); for (let x = 12; x < PI.X; x += 18) linea(capa, X(x), Y(PI.h(x)), X(x), B, 'en-poste'); traza(capa, camino(...P), 'en-riel'); linea(capa, 0, B, 396, B, 'en-piso');
     const punto = (x, s) => { const g = crea('g', { transform: `translate(${r1(X(x))} ${r1(Y(PI.h(x)) + 26)})` }, capa); crea('circle', { r: 13, class: 'en-num' }, g); const t = crea('text', { y: 6.5, 'text-anchor': 'middle', class: 'en-num__t' }, g); t.textContent = s; };
-    if (e0.puntos !== false) { punto(.2, 1); punto(3.35, 2); }
-    const g = crea('g', {}, capa); recta(g, -21, -26, 42, 15, 'en-carro', { rx: 4 }); for (const x of [-12, 12]) crea('circle', { cx: x, cy: -7, r: 7, class: 'en-rueda' }, g); const col = columna(capa, { x: 284, base: B, w: 28, alto: 300, max: 100, em: false, sinNum: e0.puntos === false }); if (e0.puntos !== false) rotulo(capa, 284, 70, 'E_m = 100 J', 'en-t en-t--valor', { 'text-anchor': 'start' });
+    if (e0.puntos !== false) { punto(12, 1); punto(PI.CIMA, 2); }
+    const g = crea('g', {}, capa); recta(g, -21, -26, 42, 15, 'en-carro', { rx: 4 }); for (const x of [-12, 12]) crea('circle', { cx: x, cy: -7, r: 7, class: 'en-rueda' }, g); const col = columna(capa, { x: 262, base: B, w: 28, alto: 300, max: 100, em: false, sinNum: e0.puntos === false }); if (e0.puntos !== false) rotulo(capa, 262, 70, 'E_m = 100 J', 'en-t en-t--valor', { 'text-anchor': 'start' });
     return {
-      pinta: ({ x }) => { const h = PI.h(x), d = (PI.h(x + .01) - PI.h(Math.max(0, x - .01))) / (x < .01 ? .01 : .02), a = -Math.atan2(d * UY, UX) * GR; pon(g, { transform: `translate(${r1(X(x))} ${r1(Y(h) - 2)}) rotate(${r1(a)})` }); const p = 20 * PI.metros(x); col({ p, c: 100 - p }); },
-      asas: [{ nombre: 'El carrito', en: e => [X(e.x), Y(PI.h(e.x)) - 46], r: 10, zona: { x: -34, y: -18, width: 68, height: 72 }, dicho: e => `a ${num(PI.metros(e.x))} metros`, mueve: (e, x) => ({ x: clamp((x - X0) / UX, .2, 6.2) }), pasa: (e, s) => ({ x: clamp(e.x + s * .15, .2, 6.2) }) }]
+      pinta: ({ x }) => { const { o, g: a } = PI.en(x); pon(g, { transform: `translate(${r1(X(o[0]))} ${r1(Y(o[1]))}) rotate(${r1(-a * GR)}) scale(${PI.S})` }); const p = 20 * PI.metros(x); col({ p, c: 100 - p }); },
+      // sigue al dedo por la pista: busca el lugar más cercano sin brincarse una subida
+      asas: [{ nombre: 'El carrito', en: e => { const { asa } = PI.en(e.x); return [X(asa[0]), Y(asa[1])]; }, r: 10, zona: { x: -26, y: -16, width: 52, height: 64 }, dicho: e => `a ${num(PI.metros(e.x))} metros`, mueve: (e, x, y) => { let v = e.x, d = 1e9; for (let q = Math.max(PI.SALE, e.x - 20); q <= Math.min(PI.LLEGA, e.x + 20); q += .25) { const { asa } = PI.en(q), z = Math.hypot(X(asa[0]) - x, Y(asa[1]) - y); if (z < d) { d = z; v = q; } } return { x: v }; }, pasa: (e, s) => ({ x: clamp(e.x + s * 4, PI.SALE, PI.LLEGA) }) }]
     };
   },
   dice: ({ x }) => { const p = Math.round(20 * PI.metros(x)); return { suma: `${100 - p} + ${p} = 100 J` }; },
-  todos: () => [.2, 1.4].map(x => ({ x })),
+  todos: () => [PI.SALE, 60].map(x => ({ x })),
   guion: { de: () => 0, pone: t => ({ x: pistaEn(t) }), lineal: true, pasos: [[0, 0, 1300], [1, 8200, 0]] }
 };
-// Dónde va el carrito en cada instante, de 1 al otro lado, donde sube a la misma altura: dt = ds/v, con v = √(2g(h₁ − h)).
-// La fracción t va de 0 a 1.
-const PISTA = (() => { const T = [0], XS = [.2]; let x = .2, t = 0; const dx = .002, H = PI.h(.2); while (x < 6.4 && (x < 5 || PI.h(x) < H - .002)) { const h0 = PI.h(x), h1 = PI.h(x + dx), ds = Math.hypot(dx * .65, h1 - h0), v = Math.sqrt(Math.max(2 * G * (H - (h0 + h1) / 2), .02)); t += ds / v; x += dx; T.push(t); XS.push(x); } return { T: T.map(q => q / t), XS }; })();
+// Dónde va el carrito en cada instante, de 1 al otro lado, donde sube a la misma altura: dt = ds/v, con v² = 2g(5 − h) y un
+// empujoncito para salir. La fracción t va de 0 a 1.
+const PISTA = (() => { const T = [0], XS = [PI.SALE], dx = .05; let t = 0; for (let x = PI.SALE; x < PI.LLEGA; x += dx) { const a = PI.metros(x), b = PI.metros(x + dx); t += Math.hypot(dx / 60, b - a) / Math.sqrt(.16 + 2 * G * Math.max(0, 5 - (a + b) / 2)); T.push(t); XS.push(Math.min(PI.LLEGA, x + dx)); } return { T: T.map(q => q / t), XS }; })();
 function pistaEn(t) { const { T, XS } = PISTA; let a = 0, b = T.length - 1; if (t >= 1) return XS[b]; while (b - a > 1) { const m = (a + b) >> 1; if (T[m] <= t) a = m; else b = m; } return XS[a] + (XS[b] - XS[a]) * (t - T[a]) / (T[b] - T[a]); }
 
 /* ---------- Dos masas que caen igual ---------- */
@@ -356,11 +351,8 @@ const pesa = {
   inicio: {},
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const X = 176, T = 20; recta(capa, 92, 0, 168, 9, 'en-muro en-muro--losa'); traza(capa, `M${X} 9v14`, 'en-soporte'); recta(capa, X - 30, T, 60, 178, 'en-dina', { rx: 9 }); recta(capa, X - 9, T + 24, 18, 134, 'en-dina__ventana', { rx: 4 });
-    for (let i = 0; i <= 5; i++) { const y = T + 32 + i * 23; linea(capa, X + 10, y, X + 20, y, 'en-regla'); if (i % 2 === 0) rotulo(capa, X + 42, y + 6, String(i * 5), 'en-t en-t--regla', { 'text-anchor': 'start' }); }
-    const y20 = T + 32 + 4 * 23; recta(capa, X - 9, y20 - 3, 18, 6, 'en-p'); traza(capa, `M${X} ${y20}V${T + 206}`, 'en-soporte'); traza(capa, `M${X} ${T + 206}q-9 5 -9 13a9 9 0 0 0 18 0`, 'en-gancho');
-    const g = crea('g', { transform: `translate(${X} 372)` }, capa); traza(g, 'M-44 0H44L36 -92H-36Z', 'en-pesa'); traza(g, 'M-15 -92V-108A15 15 0 0 1 15 -108V-92', 'en-pesa__asa'); rotulo(g, 0, -36, '2 kg', 'en-t en-t--valor en-t--grande en-t--sobre');
-    rotulo(capa, X + 78, y20 + 8, 'P = 20 N', 'en-t en-t--acento en-t--grande', { 'text-anchor': 'start' }); rotulo(capa, X + 78, 334, 'm = 2 kg', 'en-t en-t--valor en-t--grande', { 'text-anchor': 'start' });
+    const X = 140; recta(capa, X - 84, 0, 168, 9, 'en-muro en-muro--losa'); const d = dinamometro(capa, X, 9, 410, 20, '2 kg');
+    rotulo(capa, d.derecha + 18, d.aguja + 10, 'P = 20 N', 'en-t en-t--acento en-t--grande', { 'text-anchor': 'start' });
     return { pinta() { /* no se mueve */ } };
   }
 };
@@ -370,18 +362,10 @@ const ciclista = {
   inicio: {},
   caja: () => [0, 0, 460, 400],
   arma: capa => {
-    const U = 150, B = 330, R = .34 * U, XT = 126, XD = XT + 1.02 * U, YE = B - R, g = crea('g', {}, capa), PE = [XT + .43 * U, B - .28 * U], SI = [XT + .28 * U, B - .92 * U], MA = [XD - .1 * U, B - 1.0 * U], TB = [XD - .14 * U, B - .8 * U]; linea(capa, 0, B, 456, B, 'en-piso');
-    const ray = [XT, XD].map(x => { crea('circle', { cx: x, cy: YE, r: R, class: 'en-llanta' }, g); const q = crea('g', {}, g); for (let i = 0; i < 6; i++) linea(q, -R + 4, 0, R - 4, 0, 'en-rayo').setAttribute('transform', `rotate(${i * 30})`); return [x, q]; });
-    const L = (a, c, w) => traza(g, camino(...a), c, w ? { 'stroke-width': w } : {}), lejos = traza(g, '', 'en-cicl en-cicl--lejos', { 'stroke-width': 14 }), bl = traza(g, '', 'en-biela');
-    L([[XT, YE], PE, [SI[0] + 6, SI[1] + 22], [XT, YE]], 'en-cuadro'); L([[SI[0] + 6, SI[1] + 22], TB, PE], 'en-cuadro'); L([MA, TB, [XD, YE]], 'en-cuadro'); L([[MA[0] + 14, MA[1] + 8], [MA[0] - 2, MA[1] - 4], [MA[0] - 12, MA[1] - 2]], 'en-cuadro'); L([SI, [SI[0] + 10, SI[1] + 34]], 'en-cuadro'); L([[SI[0] - 16, SI[1]], [SI[0] + 16, SI[1] - 2]], 'en-sillin');
-    crea('circle', { cx: PE[0], cy: PE[1], r: 13, class: 'en-plato' }, g); const HO = [XT + .72 * U, B - 1.46 * U], CA = [SI[0] - 1, SI[1] - 14], cerca = traza(g, '', 'en-cicl', { 'stroke-width': 16 }), bc = traza(g, '', 'en-biela'), pie = traza(g, '', 'en-cicl en-cicl--pie', { 'stroke-width': 9 });
-    traza(g, `M${CA[0] - 13} ${CA[1] + 8}C${CA[0] - 14} ${CA[1] - 40} ${HO[0] - 48} ${HO[1] - 6} ${HO[0] - 12} ${HO[1] - 14}C${HO[0] + 8} ${HO[1] - 14} ${HO[0] + 12} ${HO[1] + 8} ${HO[0] + 2} ${HO[1] + 18}C${HO[0] - 24} ${HO[1] + 34} ${CA[0] + 24} ${CA[1] - 18} ${CA[0] + 16} ${CA[1] + 8}Z`, 'en-cicl__cuerpo'); L([[HO[0] - 2, HO[1] + 4], [HO[0] + 4, HO[1] + 50], [MA[0] - 10, MA[1] - 6]], 'en-cicl', 11);
-    const CB = [HO[0] + 22, HO[1] - 38]; L([[HO[0] - 1, HO[1] - 6], [CB[0] - 5, CB[1] + 12]], 'en-cicl', 12); crea('circle', { cx: CB[0], cy: CB[1], r: 18, class: 'en-nino__cara' }, g); traza(g, `M${CB[0] - 22} ${CB[1] + 3}C${CB[0] - 26} ${CB[1] - 26} ${CB[0] + 18} ${CB[1] - 32} ${CB[0] + 23} ${CB[1] - 3}Z`, 'en-casco');
-    const fl = flecha(capa); fl(XD + 74, B - 118, XD + 154, B - 118); rotulo(capa, XD + 114, B - 134, '18 km/h', 'en-t en-t--valor'); rotulo(capa, 122, 62, '60 kg', 'en-t en-t--valor');
-    const pas = crea('g', {}, capa), M = Array.from({ length: 7 }, () => linea(pas, 0, B + 16, 34, B + 16, 'en-paso')); let s = .1;
-    // la pierna: la cadera y el pedal mandan; la rodilla sale de los largos del muslo y de la pierna
-    const pata = a => { const p = [PE[0] + 25 * Math.cos(a), PE[1] + 25 * Math.sin(a)], t = [p[0] - 7, p[1] - 9], C = [CA[0] + 4, CA[1] + 2], m = 70, n = 68, dx = t[0] - C[0], dy = t[1] - C[1], d = Math.min(Math.hypot(dx, dy), m + n - .5), k = (m * m - n * n + d * d) / (2 * d), h = Math.sqrt(Math.max(m * m - k * k, 0)); return { p, t, d: camino(C, [C[0] + dx / d * k + dy / d * h, C[1] + dy / d * k - dx / d * h], t) }; };
-    const pinta = () => { const gi = s * U / R; ray.forEach(([x, q]) => pon(q, { transform: `translate(${x} ${YE}) rotate(${r1(gi * GR)})` })); const a = gi / 2.6; for (const [n, b, f, q] of [[cerca, bc, pie, a], [lejos, bl, null, a + Math.PI]]) { const z = pata(q); pon(n, { d: z.d }); pon(b, { d: camino(PE, z.p) }); if (f) pon(f, { d: camino([z.t[0] - 4, z.p[1] - 6], [z.p[0] + 13, z.p[1] - 5]) }); } M.forEach((n, i) => { const x = ((i * 76 - s * U) % 532 + 532) % 532 - 40; pon(n, { x1: r1(Math.max(0, x)), x2: r1(Math.min(456, x + 34)) }); ver(n, x + 34 > 0 && x < 456); }); };
+    const S = .161, B = 346, X = 70; linea(capa, 0, B, 456, B, 'en-piso');
+    const c = pedalea(capa, X, B, S), M = 1123 * S, pas = crea('g', {}, capa), P = Array.from({ length: 7 }, () => linea(pas, 0, B + 16, 34, B + 16, 'en-paso')); let s = .1;   // M: un metro, en el dibujo
+    const fl = flecha(capa); fl(344, B - 118, 434, B - 118); rotulo(capa, 389, B - 136, '18 km/h', 'en-t en-t--valor'); rotulo(capa, 56, 112, '60 kg', 'en-t en-t--valor');
+    const pinta = () => { c.pinta(s * 1123); P.forEach((n, i) => { const x = ((i * 76 - s * M) % 532 + 532) % 532 - 40; pon(n, { x1: r1(Math.max(0, x)), x2: r1(Math.min(456, x + 34)) }); ver(n, x + 34 > 0 && x < 456); }); };
     return { pinta, corre: (e, seg) => { s += seg * 5 * .16; pinta(); return true; } };
   }
 };
@@ -391,18 +375,13 @@ const resbala = {
   inicio: { s: 0 },
   caja: () => [0, 0, 460, 400],
   arma: (capa, e0) => {
-    const U = 92, B = 356, XA = 104, H = 1.8, L = 3, yt = B - H * U, C = .8, S = .6, gr = crea('g', { class: e0.resp ? 'en-resp' : null }, capa); linea(capa, 0, B, 456, B, 'en-piso');
-    for (const x of [XA - 50, XA - 10]) linea(capa, x, B, x, yt, 'en-tubo'); for (let i = 1; i < 6; i++) linea(capa, XA - 50, B - i * H * U / 6, XA - 10, B - i * H * U / 6, 'en-tubo en-tubo--fino'); traza(capa, `M${XA - 52} ${yt}V${yt - 58}H${XA - 4}`, 'en-tubo en-tubo--fino'); recta(capa, XA - 56, yt, 62, 7, 'en-repisa');
-    const F = [XA + L * C * U, B]; linea(capa, XA + 2, yt + 3, F[0], F[1], 'en-riel en-riel--ancho'); linea(capa, XA + 62, B, XA + 62, yt + 50, 'en-tubo');
-    const al = altura(capa, 1); al(F[0] + 28, B, yt, '1.8 m'); linea(capa, XA + 8, yt, F[0] + 40, yt, 'en-guia'); rotulo(capa, 0, 0, '3 m', 'en-t en-t--valor', { transform: `translate(${XA + L * C * U / 2 - 22} ${(B + yt) / 2 + 40}) rotate(${Math.atan2(S, C) * GR})` });
-    const g = crea('g', {}, capa), q = crea('g', { class: 'en-nino' }, g), k = 82, P = ([x, y]) => `${r1(x * k)} ${r1(-y * k)}`, via = (...a) => 'M' + a.map(P).join('L'), tr = (d, w, c = '') => traza(q, d, c, { 'stroke-width': r1(w * k) });
-    tr(via([-.06, .09], [.3, .13], [.62, .06]), .11); tr(via([.62, .06], [.65, .17]), .08, 'en-nino--pie'); traza(q, `M${P([-.17, .03])}C${P([-.24, .2])} ${P([-.25, .4])} ${P([-.2, .5])}C${P([-.17, .53])} ${P([-.11, .53])} ${P([-.08, .49])}C${P([-.03, .36])} ${P([.01, .2])} ${P([.05, .05])}Z`, 'en-nino__cuerpo'); tr(via([-.14, .5], [-.13, .58]), .07);
-    crea('circle', { cx: r1(-.11 * k), cy: r1(-.675 * k), r: r1(.118 * k), class: 'en-nino__cara' }, q); traza(q, `M${P([-.01, .735])}C${P([-.045, .83])} ${P([-.205, .83])} ${P([-.23, .7])}C${P([-.24, .64])} ${P([-.22, .59])} ${P([-.2, .58])}C${P([-.185, .66])} ${P([-.145, .72])} ${P([-.01, .735])}Z`, 'en-nino__pelo'); tr(via([-.14, .44], [.02, .27], [.16, .19]), .07, 'en-nino--brazo');
-    const col = columna(gr, { x: 372, base: B, w: 34, alto: 0, max: 540, em: false, nombres: { p: '', c: '' } }); void col;
+    const U = 92, B = 356, XA = 104, yt = B - 1.8 * U, M0 = .36, M1 = 2.22, gr = crea('g', { class: e0.resp ? 'en-resp' : null }, capa), F = XA + 2.4 * U, de = s => M0 + s * (M1 - M0); linea(capa, 0, B, 456, B, 'en-piso');
+    linea(capa, XA + 8, yt, F + 40, yt, 'en-guia'); const re = resbaladilla(capa, XA, B, U), al = altura(capa, 1); al(F + 28, B, yt, '1.8 m'); const [lx, ly] = re.en(.62, -46); rotulo(capa, 0, 0, '3 m', 'en-t en-t--valor', { transform: `translate(${r1(lx)} ${r1(ly)}) rotate(${r1(re.giro * GR)})` });
     const tx = rotulo(gr, 296, 40, '', 'en-t en-t--valor en-t--grande', { 'text-anchor': 'start' }), tc = rotulo(gr, 296, 76, '', 'en-t en-t--valor en-t--grande', { 'text-anchor': 'start' });
+    const aro = m => re.en(m + .37, 38), c = Math.cos(re.giro), s1 = Math.sin(re.giro), a0 = aro(0);   // el aro va delante de él, sobre sus piernas
     return {
-      pinta: ({ s }) => { const m = .17 + s * (L - .75), h = Math.round((1 - s) * 540), v = s; pon(g, { transform: `translate(${r1(XA + m * C * U)} ${r1(yt + m * S * U)}) rotate(${r1(Math.atan2(S, C) * GR)})` }); escribe(tx, `E_p = ${h} J`); escribe(tc, `E_c = ${540 - h} J`); void v; },
-      asas: [{ nombre: 'El niño', en: ({ s }) => { const m = .17 + s * (L - .75); return [XA + m * C * U + 14, yt + m * S * U - 26]; }, r: 10, zona: { x: -46, y: -52, width: 92, height: 92 }, dicho: e => `${Math.round((1 - e.s) * 540)} joules de potencial`, mueve: (e, x, y) => ({ s: clamp((((x - 14 - XA) * C + (y + 26 - yt) * S) / U - .17) / (L - .75), 0, 1) }), pasa: (e, d, t) => ({ s: clamp(r1(e.s + (t === 'ArrowRight' || t === 'ArrowDown' ? .1 : -.1)), 0, 1) }) }]
+      pinta: ({ s }) => { const h = Math.round((1 - s) * 540); re.baja(de(s)); escribe(tx, `E_p = ${h} J`); escribe(tc, `E_c = ${540 - h} J`); },
+      asas: [{ nombre: 'El niño', en: ({ s }) => aro(de(s)), r: 10, zona: { x: -78, y: -46, width: 108, height: 96 }, dicho: e => `${Math.round((1 - e.s) * 540)} joules de potencial`, mueve: (e, x, y) => ({ s: clamp((((x - a0[0]) * c + (y - a0[1]) * s1) / U - M0) / (M1 - M0), 0, 1) }), pasa: (e, d, t) => ({ s: clamp(r1(e.s + (t === 'ArrowRight' || t === 'ArrowDown' ? .1 : -.1)), 0, 1) }) }]
     };
   }
 };
