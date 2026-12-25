@@ -11,6 +11,8 @@
  * y el de la Noria también invoca la Constitución de 1857.
  * Las últimas 9 preguntas se recuerdan por su dato (meta.datos.claves): una tanda de 10 no repite ninguno.
  * Nivel 2 es el del reto en la tele: pregunta y enunciado hasta 120 caracteres, opción 45, «porque» 170.
+ * Las caras: a quien se nombra lo acompaña su retrato, el de la lección (estilos en ecoems/historia/planes.css). El texto solo
+ * va aparte, en meta.dicho y en val.t, para lo que se lee sin dibujo.
  */
 (function () {
   'use strict';
@@ -152,7 +154,7 @@
     q('persona:juarez', 'Quién es', 'Se reelige en 1871 y muere al año siguiente.', N('juarez'), 'Juárez se reelige en 1871 y muere en julio de 1872.',
       [[N('lerdo'), 'Lerdo lo sucede, en 1872.'], [N('diaz'), 'Díaz se levanta contra esa reelección.'], [N('madero'), 'Madero gobierna de 1911 a 1913.'], [N('carranza'), 'Carranza muere en 1920.']]),
     q('persona:lerdo', 'Quién es', 'Preside la Suprema Corte y queda en el poder al morir Juárez.', N('lerdo'), 'Lerdo sucede a Juárez en 1872, porque presidía la Suprema Corte.',
-      [[N('diaz'), 'Díaz llega con el Plan de Tuxtepec, en 1876.'], [N('madero'), 'Madero llega con el Plan de San Luis, en 1911.'], [N('huerta'), 'Huerta llega con un golpe de Estado, en 1913.'], ['Manuel González', 'González gobierna de 1880 a 1884.']]),
+      [[N('diaz'), 'Díaz llega con el Plan de Tuxtepec, en 1876.'], [N('madero'), 'Madero llega con el Plan de San Luis, en 1911.'], [N('huerta'), 'Huerta llega con un golpe de Estado, en 1913.']]),
     q('persona:diaz', 'Quién es', 'Se levanta dos veces: contra Juárez y contra Lerdo.', N('diaz'), 'Díaz se levanta con el Plan de la Noria y con el de Tuxtepec.',
       [[N('madero'), 'Madero se levanta contra Díaz.'], [N('zapata'), 'Zapata se levanta contra Madero.'], [N('carranza'), 'Carranza se levanta contra Huerta.'], [N('obregon'), 'Obregón se levanta contra Carranza.']]),
     q('persona:madero', 'Quién es', 'Derroca a Díaz; a los 22 días de ser presidente, Zapata lo desconoce.', N('madero'), 'Madero es presidente el 6 de noviembre de 1911; el 28, Zapata lo desconoce.',
@@ -467,6 +469,52 @@
     }
   };
 
+  /* ================= Las caras =================
+     Igual que en la lección: quien gobierna va a la izquierda y quien se levanta, a la derecha, con la flecha «lo desconoce».
+     Sólo sale la cara de alguien que la pregunta ya nombra; ponerle la suya a cada plan sería dar la respuesta. */
+  var RETRATO = { juarez: 'juarez-1867', lerdo: 'lerdo-1874', joven: 'diaz-1876', diaz: 'diaz-1910', madero: 'madero-1910', zapata: 'zapata-1911', huerta: 'huerta-1913', carranza: 'carranza-1913', obregon: 'obregon-1920' };
+  var DE_NOMBRE = {}, DE_APELLIDO = {};
+  Object.keys(GENTE).forEach(function (k) { DE_NOMBRE[N(k)] = k; DE_APELLIDO[A(k)] = k; });
+  function img(k) {
+    var f = '/tercial/ecoems/historia/img/retrato-' + RETRATO[k], tele = document.documentElement.hasAttribute('data-proyeccion');
+    return '<img class="pl-cara" src="' + f + '.webp" srcset="' + f + '.webp 360w, ' + f + '-tele.webp 720w" sizes="' + (tele ? '19vw' : '104px') + '" alt="" width="360" height="540" decoding="sync"' +
+      (document.readyState === 'complete' ? '' : ' loading="lazy"') + '>';   // las de la primera pregunta no estorban al abrir la página
+  }
+  function conNombre(k, joven) { return '<span class="pl-quien">' + img(k === 'diaz' && joven ? 'joven' : k) + '<span class="pl-nombre">' + A(k) + '</span></span>'; }
+  var DESCONOCE = '<span class="pl-flecha"><span>lo desconoce</span></span>';
+  // Díaz sale joven cuando se levanta (1871 y 1876), y ya mayor cuando gobierna.
+  function esJoven(t) { return /Noria|Tuxtepec|187\d|contra Juárez|contra Lerdo|Quién lo encabeza|Quién se levanta/.test(t); }
+  // Los que se nombran, en el orden en que se leen. Adolfo de la Huerta no es Victoriano.
+  function nombrados(t) {
+    var r = [];
+    t.replace(/Adolfo de la Huerta|De la Huerta/g, '').replace(/Juárez|Lerdo|Díaz|Madero|Zapata|Huerta|Carranza|Obregón/g, function (a) { var k = DE_APELLIDO[a]; if (r.indexOf(k) < 0) r.push(k); return a; });
+    return r;
+  }
+  // Cómo se dibuja cada opción, si las cuatro son personas o parejas; si no, null.
+  function carasEnOpciones(ops, t) {
+    var joven = esJoven(t);
+    if (ops.every(function (o) { return DE_NOMBRE[o]; })) return function (o) {
+      return '<span class="pl-persona">' + img(o === N('diaz') && joven ? 'joven' : DE_NOMBRE[o]) + '<span class="pl-nombre">' + o + '</span></span>';
+    };
+    function par(o) { var m = /^(\S+) contra (\S+)$/.exec(o); return m && DE_APELLIDO[m[1]] && DE_APELLIDO[m[2]] ? [DE_APELLIDO[m[2]], DE_APELLIDO[m[1]]] : null; }
+    if (ops.every(par)) return function (o) {
+      var d = par(o), antes = d.indexOf('juarez') >= 0 || d.indexOf('lerdo') >= 0;
+      return '<span class="pl-duelo"><span class="pl-oculto">' + o + '</span><span class="pl-escena" aria-hidden="true">' + conNombre(d[0], antes) + '<span class="pl-flecha"></span>' + conNombre(d[1], antes) + '</span></span>';
+    };
+    return null;
+  }
+  // En las dos primeras se nombran hechos; en las otras, la respuesta es alguien más y la cara confundiría.
+  var SIN_CARAS = ['En qué orden pasan', 'Qué pasa entre los dos', 'Quién falta', 'Quién es presidente'];
+  function carasEnPregunta(p) {
+    var t = p.ask + ': ' + p.enun, joven = esJoven(t), quien = nombrados(t);
+    if (SIN_CARAS.indexOf(p.ask) >= 0 || !quien.length) return '';
+    if (p.ask === 'Cuántos empiezan con un plan') quien = GOBIERNOS;
+    if (p.ask === 'Por qué sigue Lerdo') quien = ['juarez', 'lerdo'];
+    if (quien.length === 1) return img(quien[0] === 'diaz' && joven ? 'joven' : quien[0]);
+    if (/ contra /.test(p.enun)) return quien.slice(1).map(function (k) { return conNombre(k, joven); }).join('') + DESCONOCE + conNombre(quien[0], joven);
+    return quien.map(function (k) { return conNombre(k, joven); }).join('');
+  }
+
   function hacer(p) {
     if (typeof p === 'function') p = p();
     var vistas = {}, malas = [];
@@ -476,11 +524,18 @@
       vistas[m[0]] = true;
       malas.push({ val: { k: 't:' + m[0], h: m[0] }, ok: false, err: m[1] });
     });
-    var bien = { k: 't:' + p.ok, h: p.ok };
-    return { enunciado: p.enun, correcta: bien, opciones: barajar([{ val: bien, ok: true }].concat(malas)), meta: { ask: p.ask, pasos: [p.por], texto: true, tema: TEMA, datos: { claves: [p.clave] } } };
+    var opciones = barajar([{ val: { k: 't:' + p.ok, h: p.ok }, ok: true }].concat(malas));
+    var viste = carasEnOpciones(opciones.map(function (o) { return o.val.h; }), p.ask + ': ' + p.enun), caras = viste ? '' : carasEnPregunta(p);
+    opciones.forEach(function (o) { o.val.t = o.val.h; if (viste) o.val.h = viste(o.val.t); });
+    return {
+      enunciado: caras ? '<span class="pl-caras" aria-hidden="true">' + caras + '</span><span class="pl-dicho">' + p.enun + '</span>' :
+        viste && p.enun.length > 48 ? '<span class="pl-largo">' + p.enun + '</span>' : p.enun,   // en la tele, dos renglones y cuatro retratos: más chicos los dos
+      correcta: { k: 't:' + p.ok, h: p.ok, t: p.ok }, opciones: opciones,
+      meta: { ask: p.ask, dicho: p.enun, pasos: [p.por], texto: true, tema: TEMA, datos: { claves: [p.clave] } }
+    };
   }
   function cabeEnReto(e) {
-    return e.meta.ask.length + 1 + e.enunciado.length <= 120 && e.meta.pasos[0].length <= 170 && e.opciones.every(function (o) { return o.val.h.length <= 45; });
+    return e.meta.ask.length + 1 + e.meta.dicho.length <= 120 && e.meta.pasos[0].length <= 170 && e.opciones.every(function (o) { return o.val.t.length <= 45; });
   }
   var MEMORIA = 9, recientes = [];
   function recuerda(e) {

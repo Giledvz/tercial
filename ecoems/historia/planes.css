@@ -224,6 +224,50 @@ h2 {
 .r-rotulo b { display: block; color: inherit; font-weight: var(--font-weight-semibold, 600); }
 .resumen { margin: var(--space-7) 0 0; max-width: 42rem; color: var(--color-text-secondary); }
 
+/* ---------- La práctica, con las caras (las pone ejercicios-planes.js) ----------
+   Todo se mide con --cara-p, el ancho de un retrato: en la tele sólo cambia esa medida. */
+.sin-fin { --cara-p: 5rem; }
+.pl-cara { display: block; flex: none; width: var(--cara-p); height: calc(var(--cara-p) * 1.5); pointer-events: none; }   /* el toque es para la opción */
+.pl-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pl-caras { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3) calc(var(--cara-p) * .14); }
+.pl-caras:has(.pl-flecha) { flex: none; flex-wrap: nowrap; }
+.pl-quien { display: block; width: var(--cara-p); text-align: center; }
+.pl-quien .pl-nombre { display: block; margin: .3em -1em 0; font-family: var(--font-family-display); font-size: var(--font-size-16); line-height: 1.2; white-space: nowrap; color: var(--color-text-primary); }
+/* La flecha va de quien se levanta a quien gobierna, a media cara. */
+.pl-flecha { position: relative; flex: none; width: calc(var(--cara-p) * 1.35); height: 2px; margin-top: calc(var(--cara-p) * .78); color: var(--accent-terracota); background: currentColor; }
+.pl-flecha::before { content: ""; position: absolute; left: -2px; top: -5px; border-right: 11px solid currentColor; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.pl-flecha span { position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-family-mono); font-size: var(--font-size-12); letter-spacing: .03em; color: var(--color-text-meta); }
+
+/* La pregunta: las caras y, al lado, lo que se dice */
+.sin-fin__enunciado:has(.pl-caras) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
+.sin-fin .pl-dicho { flex: 1 1 10rem; }   /* si no cabe al lado de las caras, baja completo */
+.sin-fin__fallas .pl-caras { display: none; }
+
+/* Las opciones, cuando son personas o parejas */
+.sin-fin__opciones:has(.pl-cara) { --cara-p: 6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sin-fin__opciones:has(.pl-duelo) { --cara-p: 4.25rem; }
+.sin-fin__opcion:has(.pl-cara) { position: relative; justify-content: center; align-items: flex-start; padding: var(--space-5) var(--space-3) var(--space-4); text-align: center; }
+.sin-fin__opcion:has(.pl-cara) .sin-fin__letra { position: absolute; left: var(--space-3); top: var(--space-2); }
+.pl-persona { display: grid; justify-items: center; gap: var(--space-2); }
+.pl-persona .pl-nombre { line-height: 1.25; text-wrap: balance; }
+.pl-escena { display: flex; align-items: flex-start; }
+.pl-escena .pl-flecha { width: calc(var(--cara-p) * .5); margin: calc(var(--cara-p) * .78) calc(var(--cara-p) * .06) 0; }
+.sin-fin__opcion.es-elegida .pl-nombre { text-decoration: line-through; text-decoration-thickness: 1px; color: inherit; }
+.sin-fin__opcion.es-elegida :is(.pl-cara, .pl-flecha) { opacity: .45; }
+@media (max-width: 820px) {
+  .sin-fin__opciones:has(.pl-cara) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sin-fin { --cara-p: min(3.75rem, 16vw); }
+  .sin-fin__enunciado:has(.pl-caras) { column-gap: var(--space-4); }
+  .sin-fin .pl-caras { column-gap: calc(var(--cara-p) * .18); }
+  .pl-quien .pl-nombre { font-size: var(--font-size-13); }
+  .sin-fin__opciones:has(.pl-cara) { --cara-p: 4.75rem; }
+  .sin-fin__opciones:has(.pl-duelo) { --cara-p: min(3.25rem, 12vw); }
+  .sin-fin__opcion:has(.pl-cara) { padding-inline: var(--space-1); }
+  .pl-escena .pl-nombre { margin-inline: -.3em; font-size: min(var(--font-size-13), 3.4vw); }
+}
+
 .pie { margin-top: var(--space-11); font-size: var(--font-size-13); color: var(--color-text-meta); }
 
 /* ---------- Pantallas angostas: todo en una columna ---------- */
@@ -349,7 +393,7 @@ html[data-proyeccion] .fila.es-proyectada .plan-quien span { display: block; mar
 html[data-proyeccion] .fila.es-proyectada .gob-anios { grid-area: 9 / 1; font-size: calc(var(--u) * 1.6); margin: calc(var(--u) * .3) 0 0; }
 html[data-proyeccion] .fila.es-proyectada .gob-motivo { grid-area: 10 / 1; margin: calc(var(--u) * .3) 0 0; font-size: calc(var(--u) * 1.8); line-height: 1.25; text-align: center; color: var(--color-text-secondary); text-wrap: balance; }
 
-html[data-proyeccion] .fila.es-proyectada .plan-nombre { 
+html[data-proyeccion] .fila.es-proyectada .plan-nombre {
   grid-area: 3 / 2; line-height: 1.1; white-space: nowrap;
   font-size: calc(var(--u) * 4.1); font-size: min(var(--u) * 4.1, (100cqw - var(--u) * 46) * .1);
 }
@@ -415,6 +459,27 @@ html[data-proyeccion] .es-proyectada .r-rotulo::before { content: none; }
 html[data-proyeccion] .es-proyectada .r-rotulo b { display: block; font-size: calc(var(--u) * 1.95); font-size: min(var(--u) * 1.95, (100cqw - var(--u) * 11) * .0254); }
 html[data-proyeccion] .es-proyectada .resumen { margin-top: calc(var(--u) * 1.4); }
 html[data-proyeccion] .es-proyectada .resumen b { color: var(--accent-terracota); }
+
+/* El reto, con las caras de la práctica: cada tamaño es el más grande con el que la pantalla entra sin encogerse. */
+html[data-proyeccion] .es-proyectada .reto__enunciado:has(.pl-caras) { --cara-p: calc(var(--u) * 7.8); display: flex; align-items: center; gap: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .reto__enunciado:has(.pl-quien) { --cara-p: calc(var(--u) * 6.5); }
+html[data-proyeccion] .es-proyectada .pl-caras { flex: none; column-gap: calc(var(--u) * 1.1); }
+html[data-proyeccion] .es-proyectada .pl-caras .pl-quien { width: auto; min-width: var(--cara-p); }   /* un nombre más ancho que su cara no se sale del margen */
+html[data-proyeccion] .es-proyectada .pl-caras .pl-cara { margin-inline: auto; }
+html[data-proyeccion] .es-proyectada .pl-caras .pl-nombre { margin-inline: 0; }
+html[data-proyeccion] .es-proyectada .pl-caras .pl-flecha { width: calc(var(--cara-p) * 1.6); }
+html[data-proyeccion] .es-proyectada .pl-largo { display: block; font-size: calc(var(--u) * 3); text-wrap: balance; }
+html[data-proyeccion] .es-proyectada .pl-quien .pl-nombre { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .pl-flecha { height: calc(var(--u) * .3); }
+html[data-proyeccion] .es-proyectada .pl-flecha::before { left: calc(var(--u) * -.3); top: calc(var(--u) * -.65); border-right-width: calc(var(--u) * 1.4); border-top-width: calc(var(--u) * .8); border-bottom-width: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada .pl-flecha span { bottom: calc(var(--u) * .9); font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:has(.pl-cara) { --cara-p: calc(var(--u) * 9.4); container-type: inline-size; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .reto__pregunta:has(.pl-largo) + .reto__opciones { --cara-p: calc(var(--u) * 7.4); }
+html[data-proyeccion] .es-proyectada .reto__opciones:has(.pl-duelo) { --cara-p: min(var(--u) * 6.4, 7.1cqw); }   /* en una pantalla 4:3, las tarjetas son más angostas */
+html[data-proyeccion] .es-proyectada .pl-escena .pl-nombre { font-size: calc(var(--u) * 1.9); font-size: min(var(--u) * 1.9, 2.15cqw); }
+html[data-proyeccion] .es-proyectada .reto__opcion:has(.pl-cara) { position: relative; justify-content: center; align-items: flex-start; padding: calc(var(--u) * 1.2) calc(var(--u) * .8) calc(var(--u) * 1); text-align: center; }
+html[data-proyeccion] .es-proyectada .reto__opcion:has(.pl-cara) .reto__letra { position: absolute; left: calc(var(--u) * 1.1); top: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada .pl-persona { gap: calc(var(--u) * .5); font-size: calc(var(--u) * 2.1); }
 
 @media (prefers-reduced-motion: reduce) {
   .fila, .conexion, .conexion-etiqueta { transition: none; }
