@@ -358,3 +358,26 @@ html[data-proyeccion] .calor-convierte .tele-formulas { font-size: calc(var(--u)
 
 /* Las cuentas del pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, caben en 4:3. */
 html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* ---------- Lo que se mueve (piezas-calor-temperatura.js) ----------
+   El acento marca lo que se busca: el cambio, el calor y la temperatura de equilibrio. El agua fría lleva el azul de la paleta
+   y la caliente, el acento: el color dice su temperatura. */
+.ct-tubo { fill: var(--color-bg-page); stroke: var(--color-text-meta); stroke-width: 1.8; }
+.ct-bulbo,
+.ct-columna { fill: color-mix(in srgb, var(--color-accent) 42%, var(--color-bg-page)); stroke: none; }
+.ct-tramo { fill: var(--color-accent); stroke: none; }
+.ct-banda { fill: color-mix(in srgb, var(--color-accent) 9%, transparent); stroke: none; }
+.ct-marca { stroke: var(--color-accent); stroke-width: 2.4; }
+.ct-raya { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; }
+.ct-guia { stroke: var(--color-text-meta); stroke-width: 1.6; stroke-dasharray: 2 6; }
+.fg-t.ct-lee { fill: var(--color-text-primary); }
+.ct-area { fill: color-mix(in srgb, var(--color-accent) 24%, transparent); stroke: var(--color-accent); stroke-width: 2; transition: fill .3s ease; }
+.ct-area.es-igual { fill: color-mix(in srgb, var(--color-accent) 72%, transparent); }
+svg[data-pieza="mezcla"] { --ct-fria: color-mix(in srgb, var(--cat-blue) 48%, var(--color-bg-page)); }
+.ct-agua { stroke: none; }
+.ct-vaso { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.8; stroke-linejoin: round; }
+.fg-t.ct-signo { fill: var(--color-text-secondary); font-size: 34px; }
+.ct-imposible { fill: color-mix(in srgb, var(--color-text-meta) 9%, transparent); stroke: none; }
+.ct-tachas { fill: none; stroke: var(--color-text-meta); stroke-opacity: .7; stroke-width: 1.4; }
+.ct-limite { stroke: var(--color-text-secondary); stroke-width: 2.2; }
+html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
