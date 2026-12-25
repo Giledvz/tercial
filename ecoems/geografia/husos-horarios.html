@@ -17,8 +17,11 @@
 <link rel="stylesheet" href="/tercial/assets/css/tokens.css">
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
 <script src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/site-nav.js"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
 <script src="tierra-polar.js"></script>
 <style>
   body { background: var(--color-bg-page); }
@@ -165,6 +168,74 @@
     .seccion { margin-top: var(--space-10); }
     .ejemplo { padding: var(--space-5); }
   }
+
+  /* ================= En la tele (leccion.js) =================
+     Cada pantalla mide 100 × 56.25 u; lo que al leer va en px o rem, aquí va en u. */
+  html[data-proyeccion] .es-proyectada h2 { font-size: calc(var(--u) * 4.2); margin: 0; }
+  html[data-proyeccion] .es-proyectada .explica { font-size: calc(var(--u) * 2.1); max-width: calc(var(--u) * 76); margin: 0; }
+  html[data-proyeccion] .es-proyectada .nota { max-width: calc(var(--u) * 76); font-size: calc(var(--u) * 1.7); }
+
+  /* Portada */
+  html[data-proyeccion] .portada.es-proyectada { row-gap: 0; }
+  html[data-proyeccion] .portada.es-proyectada .kicker { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .portada.es-proyectada h1 { max-width: 22ch; font-size: calc(var(--u) * 6.2); margin: calc(var(--u) * 1.6) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .portada.es-proyectada .entrada { font-size: calc(var(--u) * 2.6); max-width: 46ch; }
+  html[data-proyeccion] .portada.es-proyectada .boton-proyectar { display: none; }
+
+  /* Antes de empezar */
+  html[data-proyeccion] .gancho.es-proyectada { row-gap: 0; border-radius: 0; }
+  html[data-proyeccion] .gancho.es-proyectada .etiqueta { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .gancho.es-proyectada .pregunta { max-width: calc(var(--u) * 76); font-size: calc(var(--u) * 3.4); line-height: var(--line-height-heading); margin: calc(var(--u) * 1) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .es-proyectada .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); max-width: none; }
+  html[data-proyeccion] .es-proyectada .opcion {
+    gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.4) calc(var(--u) * 2);
+    font-size: calc(var(--u) * 2.2); border-radius: calc(var(--u) * .8);
+  }
+  html[data-proyeccion] .es-proyectada .opcion .letra { font-size: calc(var(--u) * 1.5); }
+  html[data-proyeccion] .es-proyectada .opcion .marca { font-size: calc(var(--u) * 1.8); }
+  html[data-proyeccion] .es-proyectada .retro { max-width: none; margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 2); }
+
+  /* El reloj: la Tierra a la izquierda; la hora de cada lugar, el deslizador y «Girar» a la
+     derecha. Lo que explica el dibujo lo dice el maestro. */
+  html[data-proyeccion] .reloj-sec.es-proyectada {
+    grid-template-columns: calc(var(--u) * 50) minmax(0, 1fr);
+    grid-template-areas: "dibujo titulo" "dibujo lectura" "dibujo mandos";
+    grid-template-rows: auto auto 1fr;
+    column-gap: calc(var(--u) * 4); row-gap: calc(var(--u) * 1.2); align-items: start;
+  }
+  html[data-proyeccion] .reloj-sec.es-proyectada h2 { grid-area: titulo; font-size: calc(var(--u) * 2.8); text-wrap: balance; }
+  html[data-proyeccion] .reloj-sec.es-proyectada > .explica,
+  html[data-proyeccion] .reloj-sec.es-proyectada > .nota { display: none; }
+  html[data-proyeccion] .reloj-sec.es-proyectada .reloj,
+  html[data-proyeccion] .reloj-sec.es-proyectada .reloj > div:first-child { display: contents; }
+  html[data-proyeccion] .reloj-sec.es-proyectada #reloj-svg { grid-area: dibujo; align-self: center; max-width: none; max-height: none; overflow: visible; }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura { grid-area: lectura; padding-top: calc(var(--u) * .4); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .mandos { grid-area: mandos; align-self: end; gap: calc(var(--u) * 1.2) calc(var(--u) * 2); margin-top: calc(var(--u) * 1); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .etiqueta { font-size: calc(var(--u) * 1.25); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dl { gap: calc(var(--u) * 1); margin-top: calc(var(--u) * 1); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dl div { gap: calc(var(--u) * 1.2); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dt { font-size: calc(var(--u) * 1.9); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dd { font-size: calc(var(--u) * 2.3); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dt small,
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura dd small { font-size: calc(var(--u) * 1.3); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .lectura .nota { margin-top: calc(var(--u) * 1.2); font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .boton { min-width: calc(var(--u) * 10); padding: calc(var(--u) * .8) calc(var(--u) * 1.6); font-size: calc(var(--u) * 1.6); border-radius: calc(var(--u) * .6); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .deslizador { flex-basis: calc(var(--u) * 20); gap: calc(var(--u) * .5); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .deslizador label { font-size: calc(var(--u) * 1.2); }
+  html[data-proyeccion] .reloj-sec.es-proyectada .deslizador label output { font-size: calc(var(--u) * 1.5); }
+
+  /* La regla y su ejemplo (el ejemplo es su propia pantalla; la solución aparece con →) */
+  html[data-proyeccion] .es-proyectada .pasos-regla { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 2); }
+  html[data-proyeccion] .es-proyectada .pasos-regla .num { font-size: calc(var(--u) * 1.5); }
+  html[data-proyeccion] .es-proyectada .pasos-regla .dice { font-size: calc(var(--u) * 3.2); line-height: var(--line-height-heading); margin: calc(var(--u) * .6) 0 calc(var(--u) * 1.4); }
+  html[data-proyeccion] .es-proyectada .pasos-regla p:not(.dice) { font-size: calc(var(--u) * 2.1); }
+  html[data-proyeccion] .ejemplo.es-proyectada { row-gap: 0; border-radius: 0; }
+  html[data-proyeccion] .ejemplo.es-proyectada .etiqueta { margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .ejemplo.es-proyectada .etiqueta + p { max-width: calc(var(--u) * 76); margin-top: calc(var(--u) * 1); font-family: var(--font-family-display); font-size: calc(var(--u) * 3.4); line-height: var(--line-height-heading); }
+  html[data-proyeccion] .ejemplo.es-proyectada ol { margin-top: calc(var(--u) * 3); padding-left: calc(var(--u) * 2.6); }
+  html[data-proyeccion] .ejemplo.es-proyectada li { font-size: calc(var(--u) * 2.3); }
+  html[data-proyeccion] .ejemplo.es-proyectada li + li { margin-top: calc(var(--u) * 1); }
+  html[data-proyeccion] .ejemplo.es-proyectada .cuenta { font-size: calc(var(--u) * 2.2); }
 </style>
 </head>
 <body>
@@ -173,13 +244,15 @@
 
 <main class="pagina">
 
-  <header>
-    <p class="kicker"><a href="/tercial/prepa.html#geografia">← Prepa</a> · Geografía</p>
+  <header class="portada" data-diapositiva="portada">
+    <p class="kicker"><span data-solo-lectura><a href="/tercial/prepa.html#geografia">← Prepa</a> · </span>Geografía</p>
     <h1>Los husos horarios: por qué no es la misma hora en todas partes</h1>
     <p class="entrada">La Tierra da una vuelta completa cada 24 horas. Por eso el Sol no sale al mismo tiempo en todos lados, y cada lugar tiene su hora.</p>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section class="gancho" aria-labelledby="t-gancho">
+  <section class="gancho" aria-labelledby="t-gancho" data-diapositiva="una">
     <p class="etiqueta" id="t-gancho">Antes de empezar</p>
     <p class="pregunta">Cuando en la Ciudad de México es lunes a mediodía, ¿qué es en Tokio?</p>
     <div class="opciones">
@@ -191,10 +264,10 @@
     <p class="retro" aria-live="polite" hidden></p>
   </section>
 
-  <section class="seccion" aria-labelledby="t-reloj">
+  <section class="seccion reloj-sec" aria-labelledby="t-reloj" data-diapositiva="una">
     <h2 id="t-reloj">La Tierra vista desde arriba del Polo Norte</h2>
     <p class="explica">Desde ahí, la Tierra gira en contra de las manecillas del reloj. El Sol alumbra un lado: donde la Tierra mira al Sol es mediodía, y del lado contrario, medianoche. El aro de afuera no gira: cada meridiano marca ahí su hora.</p>
-    <div class="reloj">
+    <div class="reloj" data-abre>
       <div>
         <svg id="reloj-svg" viewBox="0 0 740 660" role="img" aria-label="La Tierra vista desde el Polo Norte, girando dentro de un aro de 24 horas, con el Sol a la derecha"></svg>
         <div class="mandos">
@@ -214,17 +287,18 @@
     <p class="nota"><b>Ojo:</b> los husos marcan la hora teórica, y cada país escoge su hora oficial. La Ciudad de México está a 99° O, pero usa la hora del huso de 90° O. Desde 2022, en casi todo México ya no hay horario de verano. Para simplificar, la luz se dibuja como en un equinoccio: medio mundo de día y medio de noche.</p>
   </section>
 
-  <section class="seccion" aria-labelledby="t-regla">
+  <section class="seccion" aria-labelledby="t-regla" data-diapositiva="una">
     <h2 id="t-regla">La regla: 15° son una hora</h2>
     <ol class="pasos-regla">
-      <li><span class="num">1</span><p class="dice">360° ÷ 24 h = 15°</p><p>En una hora, la Tierra gira 15°. Por eso hay 24 husos, uno cada 15°.</p></li>
+      <li><span class="num">1</span><p class="dice">360°&nbsp;÷&nbsp;24&nbsp;h =&nbsp;15°</p><p>En una hora, la Tierra gira 15°. Por eso hay 24 husos, uno cada 15°.</p></li>
       <li><span class="num">2</span><p class="dice">Este suma, oeste resta</p><p>Hacia el este, el Sol llega antes: la hora va adelante. Hacia el oeste, va atrás.</p></li>
       <li><span class="num">3</span><p class="dice">Pasa de 24, cambia el día</p><p>Si te pasas de 24, es el día siguiente. Si quedas abajo de 0, sumas 24 y es el día anterior.</p></li>
     </ol>
-    <div class="ejemplo">
+    <div class="ejemplo" data-diapositiva="una">
+      <span class="pantalla-contexto" aria-hidden="true">La regla: 15° son una hora</span>
       <p class="etiqueta">Ejemplo</p>
       <p>En Greenwich (0°) son las 20:00 del lunes. ¿Qué hora es en Tijuana (120° O)?</p>
-      <ol>
+      <ol data-revela>
         <li><span class="cuenta">120° ÷ 15° = 8</span> horas de diferencia.</li>
         <li>Tijuana está al oeste: se restan. <span class="cuenta">20 − 8 = 12</span>.</li>
         <li>Son las 12:00 del lunes. No cambia el día: no te pasaste de 24 ni quedaste abajo de 0.</li>
@@ -232,11 +306,11 @@
     </div>
   </section>
 
-  <section class="seccion" aria-labelledby="t-fecha">
+  <section class="seccion" aria-labelledby="t-fecha" data-diapositiva="una">
     <h2 id="t-fecha">La línea internacional de cambio de fecha</h2>
     <p class="explica">Si le dieras la vuelta al mundo hacia el este, sumarías una hora cada 15°: al completar la vuelta llevarías 24 horas de más, ¡un día entero! Para que eso no pase existe la línea de cambio de fecha, que sigue más o menos el meridiano de 180° y se desvía para no partir países.</p>
     <p class="explica">Al cruzarla hacia el este se resta un día; hacia el oeste, se suma un día. La hora no cambia.</p>
-    <p class="nota">En el reloj de arriba, pon la hora de Greenwich en 12:00: la medianoche cae justo en la línea y, por ese instante, todo el mundo tiene la misma fecha.</p>
+    <p class="nota">En el reloj<span data-solo-lectura> de arriba</span>, pon la hora de Greenwich en 12:00: la medianoche cae justo en la línea y, por ese instante, todo el mundo tiene la misma fecha.</p>
   </section>
 
   <section class="seccion" aria-labelledby="t-practica">
@@ -255,6 +329,24 @@
       <p class="practica-cuenta" id="practica-cuenta"></p>
     </div>
   </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion data-reto aria-label="Reto relámpago">
+    <script type="application/json">{"segundos": 30, "preguntas": [{"pregunta": "En Greenwich (0°) son las 19:00 del jueves. ¿Qué hora y día es en un lugar a 105° E?", "opciones": ["12:00 del jueves", "02:00 del jueves", "02:00 del viernes", "03:00 del viernes"], "correcta": 2, "porque": "105° ÷ 15° = 7 horas, y al este se suman: 19 + 7 = 26. Te pasas de 24: 26 − 24 = 2, ya del viernes."}, {"pregunta": "En Greenwich (0°) son las 03:00 del martes. ¿Qué hora y día es en un lugar a 90° O?", "opciones": ["21:00 del lunes", "09:00 del martes", "21:00 del martes", "20:00 del lunes"], "correcta": 0, "porque": "90° ÷ 15° = 6 horas, y al oeste se restan: 3 − 6 = −3. Quedas abajo de 0: −3 + 24 = 21, todavía del lunes."}, {"pregunta": "En un lugar a 135° O son las 21:00 del lunes. ¿Qué hora y día es en un lugar a 90° E?", "opciones": ["06:00 del lunes", "12:00 del martes", "12:00 del lunes", "00:00 del martes"], "correcta": 1, "porque": "Uno está al oeste y otro al este: se suman los grados, 135° + 90° = 225°, y 225° ÷ 15° = 15 horas. Hacia el este se suman: 21 + 15 = 36, y 36 − 24 = 12, ya del martes."}, {"pregunta": "Un barco cruza la línea internacional de cambio de fecha hacia el oeste (de América hacia Asia) el martes a las 19:00. Del otro lado, ¿qué día y hora es?", "opciones": ["19:00 del lunes", "19:00 del martes", "07:00 del martes", "19:00 del miércoles"], "correcta": 3, "porque": "Hacia el oeste se suma un día, y la hora no cambia."}]}</script>
+  </aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p>Para practicar más, la lección tiene ejercicios en línea que se califican solos.</p>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-husos-<wbr>horarios.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 45 45" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m2 0h3m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h7M4 5.5h1m5 0h1m2 0h1m1 0h4m2 0h1m1 0h1m2 0h1m1 0h4m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m1 0h1m2 0h6m2 0h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m4 0h3m3 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m1 0h3m5 0h1m1 0h1m2 0h2m2 0h3m2 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m1 0h1m1 0h1m3 0h1m3 0h2m2 0h1m1 0h1M4 12.5h1m1 0h5m2 0h1m1 0h2m5 0h3m1 0h2m1 0h2m3 0h5M7 13.5h1m1 0h1m1 0h2m3 0h1m1 0h4m5 0h1m2 0h1m1 0h1m2 0h1m2 0h2M5 14.5h2m1 0h3m4 0h1m5 0h1m2 0h1m1 0h1m1 0h8m2 0h3M5 15.5h2m2 0h1m2 0h1m1 0h1m2 0h1m2 0h1m4 0h3m2 0h4m1 0h2m3 0h1M4 16.5h1m1 0h1m1 0h3m2 0h1m1 0h1m2 0h1m1 0h2m4 0h5m1 0h3m1 0h1m1 0h3M4 17.5h3m5 0h2m6 0h2m1 0h5m4 0h1m2 0h1M4 18.5h1m1 0h1m2 0h3m1 0h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h2m1 0h1m3 0h3m2 0h1M7 19.5h1m1 0h1m2 0h2m4 0h1m1 0h3m2 0h1m1 0h1m4 0h1m1 0h3M4 20.5h3m2 0h2m1 0h1m2 0h2m1 0h1m1 0h1m4 0h1m1 0h5m1 0h2m1 0h1m1 0h3M5 21.5h1m7 0h1m1 0h1m3 0h1m2 0h1m1 0h2m1 0h3m3 0h1m5 0h1M5 22.5h1m1 0h4m1 0h1m1 0h2m1 0h4m2 0h1m1 0h2m4 0h2m2 0h1m1 0h1m1 0h2M4 23.5h1m3 0h2m3 0h1m1 0h2m1 0h2m3 0h3m1 0h2m1 0h1m2 0h2m5 0h1M4 24.5h2m1 0h1m2 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m2 0h1m1 0h7m1 0h3M4 25.5h2m1 0h3m1 0h1m11 0h2m2 0h2m1 0h1m1 0h1m4 0h1M6 26.5h2m1 0h2m1 0h4m3 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h5m1 0h2M4 27.5h2m2 0h1m2 0h1m5 0h4m6 0h2m1 0h7m3 0h1M4 28.5h1m1 0h3m1 0h3m1 0h4m1 0h1m2 0h5m2 0h6m1 0h1m1 0h3M4 29.5h2m2 0h2m1 0h4m2 0h1m1 0h2m4 0h1m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1M4 30.5h1m2 0h2m1 0h2m1 0h5m6 0h3m3 0h4m1 0h1m3 0h2M4 31.5h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h3m4 0h1m1 0h2m3 0h2M4 32.5h1m2 0h1m1 0h2m3 0h2m4 0h2m4 0h5m1 0h5m1 0h3M12 33.5h1m4 0h1m2 0h2m1 0h5m3 0h2m3 0h2M4 34.5h7m2 0h4m2 0h3m2 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3M4 35.5h1m5 0h1m1 0h1m1 0h1m1 0h2m1 0h5m1 0h2m5 0h1m3 0h2m2 0h1M4 36.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m4 0h1m2 0h9m1 0h1m1 0h1M4 37.5h1m1 0h3m1 0h1m1 0h6m1 0h1m2 0h1m1 0h4m1 0h1m3 0h2m1 0h2m2 0h1M4 38.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h2m1 0h2m13 0h4M4 39.5h1m5 0h1m3 0h1m3 0h2m2 0h4m2 0h1m2 0h2m1 0h1m1 0h1m3 0h1M4 40.5h7m1 0h2m1 0h1m3 0h3m1 0h1m2 0h2m1 0h2m2 0h1m2 0h5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <div class="practice-actions">
+    <a class="practice-action" href="../../output/pdf/tarea-husos-horarios.pdf?v=20261217" download>Tarea en PDF ↓</a>
+  </div>
 
   <p class="pie">Tercial · Geografía · mapa: Natural Earth</p>
 </main>
@@ -369,7 +461,8 @@
   var escala = 1;   // px de pantalla por unidad del dibujo
   function letras() {
     var w = svg.getBoundingClientRect().width || 740, angosto = w < 520;
-    escala = w / 740;
+    var tele = document.documentElement.hasAttribute('data-proyeccion');
+    escala = w / 740 / (tele ? 1.3 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 : 1);
     var f = function (px) { return (px / escala).toFixed(1); };
     numsAro.forEach(function (n) { n.setAttribute('font-size', f(angosto ? 9 : n.classList.contains('fuerte') ? 12 : 11)); });
     [palMedianoche, palMediodia].forEach(function (t) { t.setAttribute('font-size', f(11)); t.style.display = angosto ? 'none' : ''; });
@@ -548,6 +641,16 @@
   });
   deslizador.addEventListener('input', function () { detener(); est.utc = parseFloat(deslizador.value); dibuja(); });
 
+  // En la tele (leccion.js): al llegar se acomodan los rótulos; al irse, deja de girar. Después de
+  // arrastrar el deslizador, las teclas vuelven a ser de la presentación.
+  var pantallaReloj = svg.closest('[data-diapositiva]');
+  if (pantallaReloj) {
+    pantallaReloj.addEventListener('tercial:diapositiva', function () { letras(); dibuja(); });
+    pantallaReloj.addEventListener('tercial:sale', detener);
+  }
+  deslizador.addEventListener('pointerup', function () {
+    if (document.documentElement.hasAttribute('data-proyeccion')) deslizador.blur();
+  });
   if (window.ResizeObserver) new ResizeObserver(function () { letras(); dibuja(); }).observe(svg);
   letras(); dibuja();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { letras(); dibuja(); });

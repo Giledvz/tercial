@@ -17,8 +17,11 @@
 <link rel="stylesheet" href="/tercial/assets/css/tokens.css">
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
+<link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
 <script src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/site-nav.js"></script>
+<script defer src="/tercial/assets/js/leccion.js?v=20261130-apuntes"></script>
+<script defer src="/tercial/assets/js/reto.js?v=20261123-espejo"></script>
 <style>
   body { background: var(--color-bg-page); }
   .pagina { max-width: 70rem; margin: 0 auto; padding: var(--space-9) var(--space-6) var(--space-12); }
@@ -89,6 +92,8 @@
   .gancho .pregunta { grid-area: pregunta; }
   .gancho .opciones { grid-area: opciones; }
   .gancho .retro { grid-area: retro; }
+  /* El texto del gancho va junto sólo en la tele; al leer, sus piezas se acomodan solas en la rejilla. */
+  .gancho-texto { display: contents; }
 
   /* ---------- El patrón ---------- */
   .patron { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
@@ -287,6 +292,110 @@
     .plan-datos div { grid-template-columns: 1fr; gap: 0; }
     .seccion { margin-top: var(--space-10); }
   }
+
+  /* ================= En la tele (leccion.js) =================
+     Cada pantalla mide 100 × 56.25 u; lo que al leer va en px o rem, aquí va en u. */
+  html[data-proyeccion] .es-proyectada > h2 { font-size: calc(var(--u) * 4.2); margin: 0; }
+  html[data-proyeccion] .es-proyectada .explica,
+  html[data-proyeccion] .es-proyectada .resumen { font-size: calc(var(--u) * 2.1); max-width: calc(var(--u) * 72); margin: 0; }
+
+  /* Portada */
+  html[data-proyeccion] .portada.es-proyectada { row-gap: 0; }
+  html[data-proyeccion] .portada.es-proyectada .kicker { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .portada.es-proyectada h1 { font-size: calc(var(--u) * 7.2); margin: calc(var(--u) * 1.6) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .portada.es-proyectada .entrada { font-size: calc(var(--u) * 2.6); max-width: 46ch; }
+  html[data-proyeccion] .portada.es-proyectada .boton-proyectar { display: none; }
+
+  /* Antes de empezar: el retrato a la izquierda, la pregunta y sus opciones a la derecha */
+  html[data-proyeccion] .gancho.es-proyectada {
+    grid-template-columns: calc(var(--u) * 20) minmax(0, 1fr);
+    grid-template-areas: "retrato texto";
+    column-gap: calc(var(--u) * 4.5); align-items: center; border-radius: 0;
+  }
+  html[data-proyeccion] .gancho.es-proyectada .gancho-texto { display: block; grid-area: texto; }
+  html[data-proyeccion] .gancho.es-proyectada .gancho-retrato figcaption { font-size: calc(var(--u) * 1.2); margin-top: calc(var(--u) * .6); }
+  html[data-proyeccion] .gancho.es-proyectada .etiqueta { font-size: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .gancho.es-proyectada .pregunta { font-size: calc(var(--u) * 3.4); line-height: var(--line-height-heading); margin: calc(var(--u) * 1) 0 calc(var(--u) * 3); }
+  html[data-proyeccion] .es-proyectada .opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 1.4); }
+  html[data-proyeccion] .es-proyectada .opcion {
+    gap: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.4) calc(var(--u) * 2);
+    font-size: calc(var(--u) * 2.2); border-radius: calc(var(--u) * .8);
+  }
+  html[data-proyeccion] .es-proyectada .opcion .letra { font-size: calc(var(--u) * 1.5); }
+  html[data-proyeccion] .es-proyectada .opcion .marca { font-size: calc(var(--u) * 1.8); }
+  html[data-proyeccion] .es-proyectada .retro { max-width: none; margin-top: calc(var(--u) * 2.4); font-size: calc(var(--u) * 2); }
+
+  /* El patrón */
+  html[data-proyeccion] .es-proyectada .patron { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 5); margin-top: calc(var(--u) * 2); }
+  html[data-proyeccion] .es-proyectada .patron .num { font-size: calc(var(--u) * 1.5); }
+  html[data-proyeccion] .es-proyectada .patron .dice { font-size: calc(var(--u) * 3.4); line-height: var(--line-height-heading); margin: calc(var(--u) * .6) 0 calc(var(--u) * 1.4); }
+  html[data-proyeccion] .es-proyectada .patron p:not(.dice) { font-size: calc(var(--u) * 2.1); }
+
+  /* La cadena: una pantalla por gobierno; a la izquierda quién gobierna, a la derecha el plan
+     que lo desconoce. Lo de «Sigue a» se queda en la lectura. */
+  html[data-proyeccion] .cadena-marco .fila.es-proyectada {
+    grid-template-columns: calc(var(--u) * 23) calc(var(--u) * 11) minmax(0, 1fr);
+    grid-template-areas: "contexto contexto contexto" "gob flecha plan";
+    column-gap: 0; row-gap: calc(var(--u) * 2.4); align-items: start; opacity: 1; transition: none;
+  }
+  html[data-proyeccion] .fila.es-proyectada > .pantalla-contexto { grid-area: contexto; }
+  html[data-proyeccion] .fila.es-proyectada .eje,
+  html[data-proyeccion] .fila.es-proyectada .llega { display: none; }
+  html[data-proyeccion] .cadena-marco[data-sigue] .fila.es-proyectada .p[data-p] { color: inherit; }
+  html[data-proyeccion] .fila.es-proyectada .gob { grid-area: gob; text-align: right; padding: calc(var(--u) * 2.6) calc(var(--u) * 1.2) 0 0; }
+  html[data-proyeccion] .fila.es-proyectada .gob-nombre { font-size: calc(var(--u) * 3.4); line-height: 1.2; }
+  html[data-proyeccion] .fila.es-proyectada .gob-anios { font-size: calc(var(--u) * 1.5); margin: calc(var(--u) * .5) 0 calc(var(--u) * 1.6); }
+  html[data-proyeccion] .fila.es-proyectada .gob-nota { font-size: calc(var(--u) * 1.9); }
+  html[data-proyeccion] .fila.es-proyectada .gob-nombre,
+  html[data-proyeccion] .fila.es-proyectada .gob-nota { text-wrap: balance; }
+  html[data-proyeccion] .cadena-marco[data-sigue] .fila.es-proyectada .flecha {
+    grid-area: flecha; position: relative; height: calc(var(--u) * .2); margin: calc(var(--u) * 4.6) calc(var(--u) * .8) 0 calc(var(--u) * .6);
+    color: var(--color-text-meta); background: currentColor;
+  }
+  html[data-proyeccion] .fila.es-proyectada .flecha::before {
+    content: ""; position: absolute; margin: 0; left: calc(var(--u) * -.2); top: calc(var(--u) * -.65);
+    border: 0; border-right: calc(var(--u) * 1.3) solid currentColor;
+    border-top: calc(var(--u) * .75) solid transparent; border-bottom: calc(var(--u) * .75) solid transparent;
+  }
+  html[data-proyeccion] .fila.es-proyectada .flecha span {
+    position: absolute; left: 50%; bottom: calc(var(--u) * .9); transform: translateX(-50%); white-space: nowrap;
+    font-family: var(--font-family-mono); font-size: calc(var(--u) * 1.25); letter-spacing: .03em;
+  }
+  /* El retrato abarca nombre, fecha y datos; la fila vacía absorbe lo que mida de más, para que
+     esos tres renglones no se separen. */
+  html[data-proyeccion] .fila.es-proyectada .plan {
+    grid-area: plan;
+    grid-template-columns: calc(var(--u) * 12) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    grid-template-areas: "retrato nombre" "retrato fecha" "retrato datos" "retrato ." "resultado resultado";
+    column-gap: calc(var(--u) * 2.6); padding: calc(var(--u) * 2.6) calc(var(--u) * 3); border-radius: calc(var(--u) * 1.2);
+  }
+  html[data-proyeccion] .fila.es-proyectada .plan-nombre { font-size: calc(var(--u) * 3); }
+  html[data-proyeccion] .fila.es-proyectada .plan-fecha { font-size: calc(var(--u) * 1.4); margin: calc(var(--u) * .4) 0 calc(var(--u) * 1.8); }
+  html[data-proyeccion] .fila.es-proyectada .plan-datos { gap: calc(var(--u) * 1.2); }
+  html[data-proyeccion] .fila.es-proyectada .plan-datos div { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * .2); }
+  html[data-proyeccion] .fila.es-proyectada .plan-datos dt { font-size: calc(var(--u) * 1.2); padding-top: 0; }
+  html[data-proyeccion] .fila.es-proyectada .plan-datos dd,
+  html[data-proyeccion] .fila.es-proyectada .resultado { font-size: calc(var(--u) * 1.9); }
+  html[data-proyeccion] .fila.es-proyectada .resultado { margin-top: calc(var(--u) * 2); }
+  html[data-proyeccion] .fila.es-proyectada .fin { grid-area: plan; padding-top: calc(var(--u) * 2.6); max-width: calc(var(--u) * 46); font-size: calc(var(--u) * 2.2); }
+
+  /* La cadena en una línea */
+  html[data-proyeccion] .es-proyectada .relevo { flex-direction: row; align-items: center; margin: calc(var(--u) * 1) 0 0; padding: calc(var(--u) * 5.5) 0 0; }
+  html[data-proyeccion] .es-proyectada .r-nombre { font-size: calc(var(--u) * 2.5); }
+  html[data-proyeccion] .es-proyectada .r-paso { flex: 1 1 0; min-width: calc(var(--u) * 3.5); height: calc(var(--u) * .2); margin: 0 calc(var(--u) * .9); background: var(--color-text-meta); }
+  html[data-proyeccion] .es-proyectada .r-paso::after {
+    display: block; right: calc(var(--u) * -.2); top: calc(var(--u) * -.6);
+    border-left: calc(var(--u) * 1.1) solid var(--color-text-meta); border-top: calc(var(--u) * .7) solid transparent; border-bottom: calc(var(--u) * .7) solid transparent;
+  }
+  html[data-proyeccion] .es-proyectada .r-paso > span {
+    position: absolute; left: 50%; bottom: calc(var(--u) * 1); transform: translateX(-50%);
+    width: calc(var(--u) * 12.5); text-align: center; font-size: calc(var(--u) * 1.3);
+  }
+  html[data-proyeccion] .es-proyectada .r-paso > span::before { content: none; }
+  html[data-proyeccion] .es-proyectada .r-paso .r-plan { display: none; }
+  html[data-proyeccion] .es-proyectada .resumen { margin-top: calc(var(--u) * 2.4); }
+
   @media (prefers-reduced-motion: reduce) {
     .fila, .conexion, .conexion-etiqueta { transition: none; }
   }
@@ -298,14 +407,17 @@
 
 <main class="pagina">
 
-  <header>
-    <p class="kicker"><a href="/tercial/prepa.html#historia">← Prepa</a> · Historia de México</p>
+  <header class="portada" data-diapositiva="portada">
+    <p class="kicker"><span data-solo-lectura><a href="/tercial/prepa.html#historia">← Prepa</a> · </span>Historia de México</p>
     <h1>Los planes: quién desconoce a quién</h1>
     <p class="entrada">Entre 1871 y 1920, la mayoría de los cambios de gobierno empiezan con un plan. Si los aprendes como lista, se revuelven. Si los ves como cadena, se ordenan solos.</p>
+    <button class="practice-action boton-proyectar" type="button" data-proyectar>Proyectar
+      <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section class="gancho" aria-labelledby="t-gancho">
+  <section class="gancho" aria-labelledby="t-gancho" data-diapositiva="una">
     <figure class="gancho-retrato"><img src="img/retrato-diaz-1910.webp" alt="Porfirio Díaz hacia 1910 (ilustración)" width="360" height="540"><figcaption>Díaz, 1910</figcaption></figure>
+    <div class="gancho-texto">
     <p class="etiqueta" id="t-gancho">Antes de empezar</p>
     <p class="pregunta">Porfirio Díaz gobernó más de 30 años. ¿Con qué bandera llegó al poder?</p>
     <div class="opciones">
@@ -315,12 +427,13 @@
       <button type="button" class="opcion" data-nota="Ésa es la de Carranza contra Huerta, en 1913."><span class="letra">D</span>Volver a la Constitución</button>
     </div>
     <p class="retro" aria-live="polite" hidden></p>
+    </div>
   </section>
 
-  <section class="seccion" aria-labelledby="t-patron">
+  <section class="seccion" aria-labelledby="t-patron" data-diapositiva="una">
     <h2 id="t-patron">Casi todos los planes dicen tres cosas</h2>
     <ol class="patron">
-      <li><span class="num">1</span><p class="dice">«Ya no te reconozco».</p><p>Desconoce al que gobierna. En la cadena de abajo, es la flecha.</p></li>
+      <li><span class="num">1</span><p class="dice">«Ya no te reconozco».</p><p>Desconoce al que gobierna. En la cadena<span data-solo-lectura> de abajo</span>, es la flecha.</p></li>
       <li><span class="num">2</span><p class="dice">«Ahora manda otro».</p><p>Dice quién encabeza el levantamiento. Si triunfa, casi siempre es el siguiente en gobernar.</p></li>
       <li><span class="num">3</span><p class="dice">«Esto es lo que pido».</p><p>Su promesa: no reelección, tierra, volver a la Constitución…</p></li>
     </ol>
@@ -341,7 +454,8 @@
     <div class="cadena-marco" data-sigue="">
       <ol class="cadena">
 
-        <li class="fila" data-gob="juarez" data-personas="diaz">
+        <li class="fila" data-gob="juarez" data-personas="diaz" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre">Benito Juárez</h3>
             <p class="gob-anios">1858–1872</p>
@@ -361,7 +475,8 @@
           </article>
         </li>
 
-        <li class="fila" data-gob="lerdo" data-personas="diaz" data-llega="diaz">
+        <li class="fila" data-gob="lerdo" data-personas="diaz" data-llega="diaz" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre">Sebastián Lerdo de Tejada</h3>
             <p class="gob-anios">1872–1876</p>
@@ -382,7 +497,8 @@
           <p class="llega">↓ llega al poder: <span class="p" data-p="diaz">Porfirio Díaz</span></p>
         </li>
 
-        <li class="fila" data-gob="diaz" data-personas="diaz madero" data-llega="madero">
+        <li class="fila" data-gob="diaz" data-personas="diaz madero" data-llega="madero" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre"><span class="p" data-p="diaz">Porfirio Díaz</span></h3>
             <p class="gob-anios">1876–1911</p>
@@ -403,7 +519,8 @@
           <p class="llega">↓ llega al poder: <span class="p" data-p="madero">Francisco I. Madero</span></p>
         </li>
 
-        <li class="fila" data-gob="madero" data-personas="madero">
+        <li class="fila" data-gob="madero" data-personas="madero" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre"><span class="p" data-p="madero">Francisco I. Madero</span></h3>
             <p class="gob-anios">1911–1913</p>
@@ -423,7 +540,8 @@
           </article>
         </li>
 
-        <li class="fila" data-gob="huerta" data-personas="carranza" data-llega="carranza">
+        <li class="fila" data-gob="huerta" data-personas="carranza" data-llega="carranza" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre">Victoriano Huerta</h3>
             <p class="gob-anios">1913–1914</p>
@@ -444,7 +562,8 @@
           <p class="llega">↓ llega al poder: <span class="p" data-p="carranza">Venustiano Carranza</span></p>
         </li>
 
-        <li class="fila" data-gob="carranza" data-personas="carranza" data-llega="obregon">
+        <li class="fila" data-gob="carranza" data-personas="carranza" data-llega="obregon" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre"><span class="p" data-p="carranza">Venustiano Carranza</span></h3>
             <p class="gob-anios">1914–1920</p>
@@ -465,7 +584,8 @@
           <p class="llega">↓ llega al poder: Álvaro Obregón</p>
         </li>
 
-        <li class="fila" data-gob="obregon" data-personas="">
+        <li class="fila" data-gob="obregon" data-personas="" data-diapositiva="una">
+          <span class="pantalla-contexto" aria-hidden="true">La cadena, de 1871 a 1920</span>
           <div class="gob">
             <h3 class="gob-nombre">Álvaro Obregón</h3>
             <p class="gob-anios">1920–1924</p>
@@ -481,7 +601,7 @@
     <p class="nota-al-pie">No aparecen los presidentes interinos, como Francisco León de la Barra (1911) o Adolfo de la Huerta (1920): aquí sólo va quien llega a gobernar.</p>
   </section>
 
-  <section class="seccion" aria-labelledby="t-linea">
+  <section class="seccion" aria-labelledby="t-linea" data-diapositiva="una">
     <h2 id="t-linea">La cadena en una línea</h2>
     <p class="explica">Sobre cada flecha, cómo llega el siguiente: con qué plan o qué pasó.</p>
     <ol class="relevo">
@@ -551,6 +671,23 @@
 
     <p class="reto-total" aria-live="polite" hidden></p>
   </section>
+
+  <aside class="reto" data-diapositiva="reto" data-solo-proyeccion data-reto aria-label="Reto relámpago">
+    <script type="application/json">{"segundos": 30, "preguntas": [{"pregunta": "¿Con qué plan llega Porfirio Díaz al poder?", "opciones": ["Plan de la Noria", "Plan de Tuxtepec", "Plan de San Luis", "Plan de Agua Prieta"], "correcta": 1, "porque": "Con Tuxtepec derrota a Lerdo en Tecoac, en 1876."}, {"pregunta": "¿A quién desconoce el Plan de Ayala?", "opciones": ["Porfirio Díaz", "Francisco I. Madero", "Victoriano Huerta", "Venustiano Carranza"], "correcta": 1, "porque": "Zapata lo proclama cuando Madero llevaba 22 días como presidente."}, {"pregunta": "¿Cómo llega Victoriano Huerta al poder?", "opciones": ["Con el Plan de Guadalupe", "Con el Plan de Ayala", "Con un golpe de Estado", "Con el Plan de San Luis"], "correcta": 2, "porque": "En la Decena Trágica, en febrero de 1913, derroca a Madero."}, {"pregunta": "¿Qué pide el Plan de Guadalupe?", "opciones": ["No reelección", "Tierra para los pueblos", "Volver al orden constitucional", "Que Carranza deje el poder"], "correcta": 2, "porque": "Carranza desconoce a Huerta, que llegó con un golpe."}]}</script>
+  </aside>
+
+  <aside class="ahora-tu" data-diapositiva="ahora" data-solo-proyeccion aria-label="Tu tarea">
+    <div class="ahora-tu__texto">
+      <p class="eyebrow">Tarea</p>
+      <h2 class="ahora-tu__titulo">Tu <em>tarea</em></h2>
+      <p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/<wbr>output/<wbr>pdf/<wbr>tarea-planes.pdf</p>
+    </div>
+    <div class="ahora-tu__qr"><svg viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Código QR que descarga la tarea en PDF"><path d="M4 4.5h7m1 0h2m1 0h2m3 0h5m1 0h2m2 0h7M4 5.5h1m5 0h1m1 0h1m2 0h3m3 0h2m2 0h3m2 0h1m5 0h1M4 6.5h1m1 0h3m1 0h1m3 0h1m2 0h1m1 0h2m2 0h2m3 0h1m1 0h1m1 0h3m1 0h1M4 7.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h3m1 0h1M4 8.5h1m1 0h3m1 0h1m2 0h2m3 0h4m1 0h1m2 0h1m3 0h1m1 0h3m1 0h1M4 9.5h1m5 0h1m2 0h1m1 0h2m3 0h2m1 0h1m1 0h1m4 0h1m5 0h1M4 10.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 11.5h1m7 0h2m2 0h1m3 0h1M4 12.5h1m1 0h2m1 0h3m2 0h1m3 0h1m2 0h1m1 0h3m4 0h1m2 0h1m1 0h2M4 13.5h1m4 0h1m2 0h6m2 0h1m1 0h6m2 0h2m1 0h2m1 0h1M4 14.5h4m2 0h3m1 0h2m1 0h1m2 0h2m2 0h1m1 0h8m2 0h1M4 15.5h3m7 0h2m6 0h2m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1M4 16.5h3m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1m1 0h2m2 0h2m1 0h2M5 17.5h1m2 0h2m2 0h1m1 0h2m1 0h4m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2M5 18.5h3m2 0h2m3 0h1m4 0h7m3 0h1m1 0h3M5 19.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h2m3 0h3m1 0h2M5 20.5h1m3 0h5m2 0h2m4 0h4m1 0h1m1 0h2m1 0h3M7 21.5h1m1 0h1m2 0h1m1 0h6m1 0h1m2 0h1m1 0h5m1 0h2m1 0h2M4 22.5h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m3 0h1m2 0h2m1 0h2m1 0h2M4 23.5h1m1 0h1m1 0h2m1 0h3m2 0h3m1 0h2m4 0h3m1 0h1m1 0h1m2 0h2M4 24.5h1m1 0h2m1 0h2m3 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3M4 25.5h2m2 0h2m3 0h1m1 0h2m3 0h4m2 0h2m2 0h1m2 0h1m2 0h1M7 26.5h1m2 0h1m1 0h5m4 0h1m3 0h3m1 0h2m3 0h3M5 27.5h2m1 0h1m2 0h3m1 0h1m3 0h1m2 0h2m2 0h1m3 0h4M4 28.5h1m1 0h2m2 0h3m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h6m1 0h2M12 29.5h1m2 0h1m1 0h5m1 0h1m3 0h2m3 0h2M4 30.5h7m1 0h1m4 0h2m3 0h7m1 0h1m1 0h1M4 31.5h1m5 0h1m1 0h1m3 0h3m1 0h1m4 0h1m1 0h2m3 0h4M4 32.5h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m2 0h11m1 0h1M4 33.5h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h4m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1M4 34.5h1m1 0h3m1 0h1m1 0h1m1 0h8m2 0h1m1 0h1m3 0h2m1 0h2M4 35.5h1m5 0h1m2 0h1m1 0h1m2 0h2m1 0h2m3 0h1m1 0h2m1 0h2m3 0h1M4 36.5h7m1 0h3m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h3" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="butt"/></svg></div>
+  </aside>
+
+  <div class="practice-actions">
+    <a class="practice-action" href="../../output/pdf/tarea-planes.pdf?v=20261217" download>Tarea en PDF ↓</a>
+  </div>
 
   <p class="pie">Tercial · Historia de México</p>
 </main>
