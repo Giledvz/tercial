@@ -310,7 +310,9 @@ function escala(svg) {
     const x = sx(value), yLabel = alturas[i % 3];
     make('path', { d: `M${round(x)} ${yLabel + 4}V${Y - 9}`, class: 'escena__escala-guia' }, g);
     make('circle', { cx: round(x), cy: Y, r: 3.4, class: 'escena__escala-punto' }, g);
-    text(g, round(x), yLabel, `${name} ${value.toFixed(2)}`, 'escena__escala-compuesto', { 'text-anchor': 'middle' });
+    // El HBr está pegado al NH₃: su letrero termina en su guía, para que la del NH₃ no lo cruce.
+    const alFinal = name === 'HBr';
+    text(g, round(x) + (alFinal ? 2 : 0), yLabel, `${name} ${value.toFixed(2)}`, 'escena__escala-compuesto', { 'text-anchor': alFinal ? 'end' : 'middle' });
     return { g, at: 1 + i * .9 };
   });
   let t = 0;

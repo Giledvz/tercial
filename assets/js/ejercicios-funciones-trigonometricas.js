@@ -386,7 +386,7 @@
       otras.push({ val: opcion(c), err: err });
     }
     return armar('θ = ' + escribeAngulo(g, enRad), opcion(q), { otras: otras }, {
-      tema: 'El círculo', ask: 'Su cuadrante y los signos de (cos θ, sen θ)',
+      tema: 'El círculo', ask: 'Su cuadrante y los signos de (cos, sen)',
       pasos: pasos,
       datos: { tipo: 'circulo', subtipo: 'cuadrante', g: g, enRad: enRad, correcta: opcion(q).k, claves: ['cuad:' + g] }
     });

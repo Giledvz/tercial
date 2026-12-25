@@ -431,8 +431,10 @@ function escenaChoque(svg, c) {
     const xlA = veA ? cxA + LA / 2 : cxA, xlB = veB ? cxB + LB / 2 : cxB;
     // Un carrito quieto no lleva flecha ni letrero.
     lA.textContent = letreroVel(e.vA); lB.textContent = letreroVel(e.vB);
-    set(lA, { x: r2(xlA), opacity: veA ? r2(e.letreros * e.opA) : 0 });
-    set(lB, { x: r2(xlB), opacity: veB ? r2(e.letreros * e.opB) : 0 });
+    // En las orillas, el letrero aparece cuando ya cabe completo.
+    const cabe = (x, l) => { const m = l.textContent.length * 4 + 6; return clamp(Math.min(x - m, CA.ANCHO - m - x) / 8); };
+    set(lA, { x: r2(xlA), opacity: veA ? r2(e.letreros * e.opA * cabe(xlA, lA)) : 0 });
+    set(lB, { x: r2(xlB), opacity: veB ? r2(e.letreros * e.opB * cabe(xlB, lB)) : 0 });
     set(lenta, { opacity: r2(e.lenta) });
     // Las barras: antes, al entrar A; después, ya que pasó el choque; y el calor, al final.
     set(bC1, { width: r2(CA.PXC * c.C * e.antes) });

@@ -234,9 +234,11 @@ function carrito(svg) {
     set(cursor, { d: tv > 0 && tv < T ? `M${r2(tX(tv))},${XT.arriba - 2}V${VT.abajo + 2}` : 'M0,0' });
     set(nombreV, { opacity: suave((reloj - LETREROS_C[0]) / 0.6) });
     set(nombreX, { opacity: suave((reloj - LETREROS_C[1]) / 0.6) });
-    lecturaT.textContent = 't = ' + tv.toFixed(1) + NB + 's';
-    lecturaX.textContent = 'x = ' + uno(x) + NB + 'm';
-    lecturaV.textContent = 'v = ' + uno(v) + NB + 'm/s';
+    // t, de décima en décima; x y v, de ese mismo t.
+    const tl = decimaP(tv);
+    lecturaT.textContent = 't = ' + tl.toFixed(1) + NB + 's';
+    lecturaX.textContent = 'x = ' + uno(xC(tl)) + NB + 'm';
+    lecturaV.textContent = 'v = ' + uno(vC(tl)) + NB + 'm/s';
     // La flecha de la velocidad, sobre el auto: crece 5 px por cada m/s. Si es más corta que su punta
     // (6 px), no se dibuja: una punta sola apuntaría bien pero su línea saldría hacia atrás.
     if (v * POR_MS < 8) {

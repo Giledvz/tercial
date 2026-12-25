@@ -378,7 +378,7 @@ export const MOVILES = {
   /* Logaritmos: la altura de la curva es el exponente. */
   exponente: {
     inicio: { k: 3 },
-    plano: ({ k }) => { const x = 2 ** k; return { x: [-1, 9], y: [-3, 4], curvas: [{ log: 2, de: [.12, 9] }], segmentos: k ? [{ p: [x, 0, x, k], e: 'acento', t: num(k), d: x > 7 ? 'o' : 'e' }] : [] }; },
+    plano: ({ k }) => { const x = 2 ** k; return { x: [-1, 9], y: [-3, 4], curvas: [{ log: 2, de: [.12, 9] }], segmentos: k ? [{ p: [x, 0, x, k], e: 'acento', t: num(k), d: x > 7 ? 'o' : k < 0 ? 'se' : 'e', sep: k < 0 ? 16 : k < 2 ? 22 : 9 }] : [] }; },
     asas: [{ nombre: 'El punto de la curva', en: e => [2 ** e.k, e.k], dicho: e => 'exponente ' + num(e.k), mueve: (e, x, y) => ({ k: x > .4 ? ent(Math.log2(Math.max(x, .2)), -2, 3) : ent(y, -2, -1) }), pasa: (e, d) => ({ k: ent(e.k + d, -2, 3) }) }],
     dice: ({ k }) => { const v = k < 0 ? frHtml('1', 2 ** -k) : String(2 ** k); return { log: `log<sub>2</sub> ${v} = ${ac(num(k))}`, pot: `2<sup>${ac(num(k))}</sup> = ${v}`, que: k === 0 ? 'El logaritmo de 1 es 0.' : k < 0 ? 'Entre 0 y 1, el logaritmo es negativo.' : 'Más de 1: el logaritmo es positivo.' }; },
   },

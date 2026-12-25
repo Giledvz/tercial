@@ -422,7 +422,7 @@
       pasos = [exacto(v) + ' es mayor que 1. ' + NOMBRE[f].replace(/^el /, 'El ') + ' divide un cateto entre la hipotenusa, el lado mayor: nunca pasa de 1.', '<b>Ningún ángulo</b> cumple ' + enun + '.'];
     }
     return armar(enun, correcta, { otras: otras }, {
-      tema: 'Ángulos notables', ask: 'Ángulo agudo θ que cumple', pasos: pasos,
+      tema: 'Ángulos notables', ask: 'Ángulo agudo que cumple', pasos: pasos,
       datos: { tipo: 'notables', subtipo: 'angulo', f: f, v: num(v), g: g, correcta: correcta.k, claves: ['ang:' + f + ',' + clave(v)] }
     });
   }
