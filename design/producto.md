@@ -2,8 +2,8 @@
 
 > Lo que ya está decidido, para no volver a preguntarlo ni adivinarlo. Los colores, las letras
 > y los componentes están en `design-system.md`; cómo se arma una lección, en
-> `molde-leccion.md`; qué se protege, en `seguridad.md`. Cuando Gil cambia una decisión, se
-> corrige aquí el mismo día.
+> `molde-leccion.md`; cómo se cuenta un tema en video, en `videos.md`; qué se protege, en
+> `seguridad.md`. Cuando Gil cambia una decisión, se corrige aquí el mismo día.
 
 ## Para quién
 

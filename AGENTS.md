@@ -8,6 +8,7 @@ Vale para cualquier IA que trabaje aquí.
 |---|---|
 | saber para quién es, quién decide y cómo enseña Gil | `design/producto.md` |
 | hacer o cambiar una lección | `design/molde-leccion.md` |
+| hacer un video | `design/videos.md` |
 | colores, letras y componentes | `design/design-system.md` |
 | tocar claves, datos, publicaciones o servicios de fuera | `design/seguridad.md` |
 
