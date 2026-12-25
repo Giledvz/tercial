@@ -6449,3 +6449,85 @@ html[data-proyeccion] .es-proyectada .diagonal-tool__paso-n { font-size: calc(va
   font-family: var(--font-family-display);
   font-size: var(--font-size-20);
 }
+
+/* ---------- La tele llena ----------
+   Con tele-figuras.css, lo que sólo usa Química: lo que se compara, se enlista o se anota crece hasta llenar la pantalla. */
+/* Dos cosas que se comparan, cuando ellas solas son la pantalla: siguen lado a lado y crecen parejo. */
+html[data-proyeccion] .es-proyectada:is(.comparison-grid, .molecule-pair, .config-examples)[data-diapositiva="una"] { display: grid !important; align-content: center; }
+html[data-proyeccion] .es-proyectada:is(.comparison-grid, .config-examples)[data-diapositiva="una"] > :is(.comparison-item, .config-example),
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .config-examples > .config-example { --crece: 4.6; }
+html[data-proyeccion] .es-proyectada.molecule-pair[data-diapositiva="una"] > :not(.pantalla-contexto) { --crece: 3; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .config-examples { margin-block: auto; }
+
+/* Modelos atómicos: el año y el nombre junto a la idea; abajo, el modelo con todo lo ancho. */
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] {
+  display: grid !important;
+  grid-template: "contexto contexto" max-content "head ideas" max-content "figure figure" minmax(0, 1fr) / max-content minmax(0, 1fr);
+  gap: calc(var(--u) * 1.8) calc(var(--u) * 5);
+}
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] > .atom-model__head { align-self: start; }
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] > .tele-idea { align-self: end; row-gap: calc(var(--u) * .6); }
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] > .tele-idea > p { --crece: initial; }
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] > .atom-model__figure { display: flex; flex-direction: column; align-self: stretch; min-height: 0; }
+html[data-proyeccion] .es-proyectada.atom-model[data-diapositiva="una"] > .atom-model__figure > svg[viewBox] { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; max-height: none; }
+
+/* Tarjetas, reglas y mapas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > :is(.rule-grid, .orbital-grid, .quantum-grid, .decision-list, .config-anatomy, .classification-route) { --crece: 3.6; margin-block: auto; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .mol-map { --crece: 3.6; grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: calc(var(--u) * .8); margin-block: auto; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .mol-map > .mol-map__arrows { font-size: calc(var(--u) * 1.5); white-space: nowrap; letter-spacing: -.03em; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .mol-map > .mol-map__box { padding-block: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .comparison-grid { margin-block: auto; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .comparison-grid > .comparison-item { --crece: 4.2; }
+html[data-proyeccion] .es-proyectada.rutas-oxidos { justify-content: center; }
+html[data-proyeccion] .es-proyectada.rutas-oxidos > .pantalla-contexto { margin-bottom: auto; }
+html[data-proyeccion] .es-proyectada.rutas-oxidos > .ruta { --crece: 5; border-top: 0; }
+html[data-proyeccion] .es-proyectada.rutas-oxidos .ruta__pasos { flex-wrap: nowrap; justify-content: space-between; }
+html[data-proyeccion] .es-proyectada.rutas-oxidos > .ruta:last-of-type { margin-bottom: auto; }
+
+/* Lo que hizo cambiar el modelo: el año y, en grande, qué se descubrió. */
+html[data-proyeccion] .es-proyectada.atom-timeline__bridge { max-width: none; margin: 0; border: 0; }
+html[data-proyeccion] .es-proyectada.atom-timeline__bridge > .atom-timeline__kicker { margin-top: auto; font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada.atom-timeline__bridge > .atom-timeline__text { --crece: 5; margin-block: 0 auto; text-wrap: balance; }
+
+/* Una transformación sola: el título a la izquierda, como en las demás. */
+html[data-proyeccion] .es-proyectada.transformation-example[data-diapositiva="una"] { align-items: stretch; }
+
+/* Los dos hielos: el dibujo abarca la frase y los pasos. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .hielo-pasos):has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); grid-template-rows: max-content max-content minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .hielo-pasos):has(> .tele-idea):has(> [data-lado="figura"]) > .hielo-figura[data-lado="figura"] { grid-row: 2 / span 2; }
+
+/* Las herramientas con dibujo: el dibujo se lleva más de la mitad. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has([data-abre] > [data-lado="figura"]):not(:has(> :is(.quantum-tool, [data-reacomodo="neutralizacion"]))) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); }
+html[data-proyeccion] .es-proyectada :is(.escala-ph__texto, .mechero__texto, .reacomodo__texto, .suma__texto, .tendencias__texto) { font-size: calc(var(--u) * 2.6); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .reacomodo__muestra { font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .quantum-tool :is(.diagonal-tool__facts dt) { font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .quantum-tool :is(.diagonal-tool__config, .diagonal-tool__facts dd) { font-size: calc(var(--u) * 2.4); }
+
+/* Los siete pasos: la ecuación en grande y su explicación debajo. */
+html[data-proyeccion] .es-proyectada .redox { display: flex; flex: 1; flex-direction: column; gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .redox > * { margin: 0; }
+html[data-proyeccion] .es-proyectada .redox__paso { margin-top: auto; font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .redox__vista { gap: calc(var(--u) * .6) calc(var(--u) * 1.2); padding: 0; font-size: calc(var(--u) * 5.4); }
+html[data-proyeccion] .es-proyectada .redox__vista:has(> :nth-child(8)) { font-size: calc(var(--u) * 3.7); }
+html[data-proyeccion] .es-proyectada .redox__ox { font-size: calc(var(--u) * 2); }
+html[data-proyeccion] .es-proyectada .redox__texto { max-width: none; min-height: calc(var(--u) * 9); margin-bottom: auto; font-size: calc(var(--u) * 2.8); line-height: 1.35; }
+
+/* La balanza de átomos, a todo lo ancho. */
+html[data-proyeccion] .es-proyectada .balanza { display: grid; flex: 1; grid-template-columns: minmax(0, 1fr) max-content; align-content: space-between; align-items: baseline; gap: calc(var(--u) * .9) calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada .balanza > * { grid-column: 1 / -1; margin: 0; }
+html[data-proyeccion] .es-proyectada .balanza > .balanza__estado { grid-area: 5 / 1; }
+html[data-proyeccion] .es-proyectada .balanza > .practice-actions { grid-area: 5 / 2; }
+html[data-proyeccion] .es-proyectada .balanza > .balanza__pista { grid-row: 6; max-width: none; min-height: calc(var(--u) * 2.2); font-size: calc(var(--u) * 1.6); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada .balanza :is(.balanza__conteo, .balanza__leyenda, .balanza__estado) { max-width: none; }
+html[data-proyeccion] .es-proyectada .balanza :is(.balanza__fila, .balanza__leyenda) { grid-template-columns: calc(var(--u) * 4) minmax(0, 1fr) minmax(0, 1fr) calc(var(--u) * 3); gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .balanza__conteo { gap: calc(var(--u) * .7); }
+html[data-proyeccion] .es-proyectada .balanza__barra { height: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .balanza__barra b { inset-inline-start: calc(var(--u) * 1); font-size: calc(var(--u) * 1.8); line-height: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .balanza__simbolo { font-size: calc(var(--u) * 2.6); }
+html[data-proyeccion] .es-proyectada .balanza__marca { font-size: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada .balanza__ecuacion { gap: calc(var(--u) * .6) calc(var(--u) * .9); }
+html[data-proyeccion] .es-proyectada .balanza__especie { gap: calc(var(--u) * .5); }
+html[data-proyeccion] .es-proyectada .balanza__boton { width: calc(var(--u) * 2.6); height: calc(var(--u) * 2.9); font-size: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada .balanza__coef { min-width: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada .balanza :is(.balanza__formula, .balanza__coef) { font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .balanza__signo { font-size: calc(var(--u) * 2); }

@@ -211,7 +211,7 @@
         if (cs.display === 'none') return;
         var tope = parseFloat(cs.getPropertyValue('--crece'));
         if (!(tope > 0)) { baja(n); return; }
-        lista.push({ n: n, tope: Math.max(1, tope * u / letraDe(n)) });
+        lista.push({ n: n, tope: Math.max(1, tope * u / letraDe(n)), frase: n.matches('.tele-idea__frase, .tele-idea__apoyo') });
       });
     })(d);
     return lista;
@@ -252,8 +252,10 @@
     var suyas = lista.crecen, resto = z < 1 ? Math.min(1, z + 0.22) : 1;
     if (!suyas) { lista.forEach(function (n) { n.style.zoom = z !== 1 ? z.toFixed(3) : ''; }); return; }
     lista.forEach(function (n) { n.style.zoom = resto < 1 && n.getAttribute('data-lado') !== 'figura' ? resto.toFixed(3) : ''; });
+    var hayCuenta = suyas.some(function (c) { return !c.frase; });
     suyas.forEach(function (c) {
-      var k = z > 1 ? Math.min(z, c.tope) : lista.indexOf(c.n) >= 0 ? z : z / resto;
+      var suelta = lista.indexOf(c.n) >= 0;
+      var k = z > 1 ? Math.min(z, c.tope) : c.frase && hayCuenta ? (suelta ? resto : 1) : suelta ? z : z / resto;
       c.n.style.zoom = k !== 1 ? k.toFixed(3) : '';
     });
   }
@@ -327,6 +329,52 @@
     if (derecha && derecha < fig.getBoundingClientRect().left - 8) d.classList.add('es-figura-alta');
   }
 
+  // Los renglones de una frase, con lo que mide cada uno.
+  function renglones(p) {
+    var r = document.createRange(), lista = [];
+    r.selectNodeContents(p);
+    Array.prototype.forEach.call(r.getClientRects(), function (c) {
+      var u = lista[lista.length - 1], y = (c.top + c.bottom) / 2;
+      if (!c.width) return;
+      if (u && y > u.arriba && y < u.abajo) { u.de = Math.min(u.de, c.left); u.a = Math.max(u.a, c.right); }
+      else lista.push({ arriba: c.top, abajo: c.bottom, de: c.left, a: c.right });
+    });
+    return lista.map(function (x) { return x.a - x.de; });
+  }
+  function parejo(anchos) { return Math.min.apply(null, anchos) / Math.max.apply(null, anchos); }
+
+  // Si la frase ocupa dos renglones, son parejos (text-wrap: balance, en tele-figuras.css). Las palabras cortas van
+  // pegadas a la que sigue, para que ninguno acabe en «la», «de» o «un». Se decide ya con el tamaño final: si así
+  // hiciera falta otro renglón o quedaran disparejos, la frase se queda como estaba.
+  var CORTA = /^[(¿¡«]?(a|al|con|cada|de|del|dos|e|el|en|es|la|las|lo|los|más|menos|ni|no|o|por|que|se|si|sin|su|sus|tu|tus|u|un|una|y)$/i;
+  function desata(d) {
+    (d.__atadas || []).forEach(function (x) { if (x[0].nodeValue === x[2]) x[0].nodeValue = x[1]; });
+    d.__atadas = [];
+  }
+  function ata(d) {
+    Array.prototype.forEach.call(d.querySelectorAll('.tele-idea__frase'), function (p) {
+      if (getComputedStyle(p).getPropertyValue('text-wrap').indexOf('balance') < 0) return;
+      var sin = renglones(p), antes = [], paseo = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), t, con;
+      if (sin.length < 2) return;
+      while ((t = paseo.nextNode())) {
+        if (t.parentElement.closest('[data-dice]')) continue;
+        antes.push([t, t.nodeValue]);
+        // Un grupo de 14 letras ya no se alarga: en una columna angosta tiene que caber.
+        var palabras = t.nodeValue.split(/[ \n\t\r]+/), grupo = palabras[0], hecho = '', k;
+        for (k = 1; k < palabras.length; k++) {
+          if (CORTA.test(palabras[k - 1]) && grupo.length < 14) grupo += '\u00a0' + palabras[k];
+          else { hecho += grupo + ' '; grupo = palabras[k]; }
+        }
+        t.nodeValue = hecho + grupo;
+        antes[antes.length - 1].push(t.nodeValue);
+      }
+      con = renglones(p);
+      if (con.length > sin.length || p.scrollWidth > p.clientWidth + 2 || parejo(con) < Math.min(parejo(sin), 0.54)) {
+        antes.forEach(function (x) { x[0].nodeValue = x[1]; });
+      } else d.__atadas = (d.__atadas || []).concat(antes);
+    });
+  }
+
   // Cada rótulo va a la izquierda de su cuenta. Si así la cuenta tiene que encogerse, se prueba con el rótulo arriba
   // y se queda lo que dé la letra más grande.
   function apila(d, si) {
@@ -352,6 +400,7 @@
     if (!d || !d.classList.contains('es-proyectada')) return;
     var lista = piezas(d), k = diapositivas.indexOf(d), z;
     lista.forEach(function (n) { n.style.zoom = ''; });
+    desata(d);
     apila(d, false);
     sube(d);
     if (d.__largos) d.__largos(true);   // lo que cambia al moverse se mide con su valor más largo
@@ -370,6 +419,7 @@
     } else if (d.__partes) z = d.__partes.menor(function () { return zoomJusto(d, lista); });
     else z = lista.crecen ? zoomApilado(d, lista) : zoomJusto(d, lista);
     pon(d, lista, z);
+    ata(d);
     if (d.__largos) d.__largos(false);
     // Ni así cabe: se puede desplazar, en vez de cortarse.
     if (d.scrollHeight > d.clientHeight + 2) d.classList.add('es-larga');
@@ -385,6 +435,7 @@
     (d.__crecen || []).forEach(function (c) { c.n.style.zoom = ''; });
     d.classList.remove('es-larga');
     d.classList.remove('es-figura-alta');
+    desata(d);
     apila(d, false);
   }
 
@@ -395,18 +446,21 @@
     })[0];
     if (!tabla || !tabla.tBodies.length) return;
     var porParte = parseInt(tabla.getAttribute('data-filas-por-pantalla'), 10) || 6;
-    var filas = Array.prototype.slice.call(tabla.tBodies[0].rows);
+    var grupos = Array.prototype.slice.call(tabla.tBodies);
+    var filas = grupos.reduce(function (todas, g) { return todas.concat(Array.prototype.slice.call(g.rows)); }, []);
     var total = Math.ceil(filas.length / porParte);
     if (total < 2) return;
     var parte = 0;
     var cuenta = document.createElement('p');
     cuenta.className = 'tabla-partes';
-    (tabla.closest('.reference-table-wrap') || tabla).insertAdjacentElement('afterend', cuenta);
+    var caja = tabla.closest('.reference-table-wrap');
+    (caja && caja !== d ? caja : tabla).insertAdjacentElement('afterend', cuenta);
     function muestra(n) {
       parte = n;
       filas.forEach(function (f, k) { f.classList.toggle('es-otra-parte', Math.floor(k / porParte) !== n); });
-      cuenta.textContent = 'Filas ' + (n * porParte + 1) + ' a ' + Math.min(filas.length, (n + 1) * porParte) +
-        ' de ' + filas.length + (n < total - 1 ? ' →' : '');
+      cuenta.textContent = (grupos.length > 1 ? 'Parte ' + (n + 1) + ' de ' + total :
+        'Filas ' + (n * porParte + 1) + ' a ' + Math.min(filas.length, (n + 1) * porParte) + ' de ' + filas.length) +
+        (n < total - 1 ? ' →' : '');
     }
     // El zoom de la pantalla es el que deja caber a la parte más alta: la letra no cambia entre partes.
     d.__partes = {

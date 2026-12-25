@@ -412,3 +412,161 @@ html[data-proyeccion] .es-proyectada .escenario__dice {
 .tz-e__menos { fill: none; stroke: var(--color-bg-page); stroke-width: 2.6; stroke-linecap: round; }
 .tz-p__bola { fill: var(--color-bg-page); stroke: var(--color-text-meta); stroke-width: 1.8; }
 .tz-p__mas { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; stroke-linecap: round; }
+
+/* ---------- Pantallas de puro texto: que también llenen la tele ---------- */
+/* Una frase sola, con su apoyo: grande y a media pantalla. Si la pantalla trae algo más (una tabla, un dibujo), la
+   frase conserva su tamaño. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:not(:has(> :not(.section-header, .pantalla-contexto, .tele-idea, [data-solo-lectura], [data-diapositiva]))) > .tele-idea:not(:has(> :not(.tele-idea__frase, .tele-idea__apoyo))) {
+  --crece: 5.4;
+  flex: 1 0 auto;
+  justify-content: center;
+  text-wrap: balance;
+}
+
+/* Sin dibujo al lado, la frase y su apoyo crecen junto con la cuenta, cada quien hasta su tamaño. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .tele-idea > .tele-idea__frase { --crece: 3.6; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .tele-idea > .tele-idea__apoyo { --crece: 2.6; }
+
+/* Junto a un dibujo, la frase también se lee desde el fondo. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea:not(:has(> :not(.tele-idea__frase, .tele-idea__apoyo))) > .tele-idea__frase { --crece: 3.6; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea:not(:has(> :not(.tele-idea__frase, .tele-idea__apoyo))) > .tele-idea__apoyo { --crece: 2.6; }
+
+/* Un dibujo ancho: la frase arriba y el dibujo abajo, con todo lo ancho. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: max-content max-content minmax(0, 1fr);
+}
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea { row-gap: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"] { grid-column: 1; grid-row: 3; }
+
+/* Con pie, el dibujo y su pie se reparten el alto. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"]:has(> figcaption:not([data-solo-lectura])) { display: flex; flex-direction: column; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"]:has(> .tele-idea) > [data-lado="figura"]:has(> figcaption:not([data-solo-lectura])) > svg[viewBox] { position: static; flex: 1 1 0; height: auto; min-height: 0; }
+
+/* La entrada de una sección, cuando se queda en la tele, y una tabla que ella sola es la pantalla. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .section-intro { --crece: 3.2; }
+html[data-proyeccion] .es-proyectada.reference-table-wrap > .reference-table { --crece: 4.2; margin-block: auto; }
+
+/* Las tablas: el renglón se nombra con la misma letra que sus datos, y los renglones van más juntos. Así la letra
+   crece en lugar de encogerse. */
+html[data-proyeccion] .es-proyectada .reference-table :is(th, td) { padding: calc(var(--u) * .5) calc(var(--u) * 1.2); line-height: 1.25; }
+html[data-proyeccion] .es-proyectada .reference-table thead th { font-size: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .reference-table tbody th { font-family: var(--font-family-body); font-size: calc(var(--u) * 2); letter-spacing: normal; text-transform: none; }
+
+/* Una barra junto al número compara de un vistazo: --v es lo que vale; --de, el mayor de la tabla. */
+html[data-proyeccion] .es-proyectada td:has(> .tele-barra) { width: 58%; }
+html[data-proyeccion] .es-proyectada .tele-barra { display: flex; align-items: center; gap: calc(var(--u) * 1); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .tele-barra::before {
+  content: '';
+  flex: none;
+  width: calc((100% - var(--u) * 11) * var(--v) / var(--de));
+  height: .8em;
+  border-radius: 1px;
+  background: var(--color-border-strong);
+}
+html[data-proyeccion] .es-proyectada .tele-barra--clave::before { background: var(--color-accent); }
+
+/* Una tabla acostada: cada renglón pasa a ser una columna. Con pocos datos cortos, la letra sale mucho más grande. */
+html[data-proyeccion] .es-proyectada .tabla-acostada {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(var(--filas, 3), auto);
+  justify-content: space-between;
+  width: 100%;
+}
+html[data-proyeccion] .es-proyectada .tabla-acostada :is(thead, tbody, tr) { display: contents; }
+html[data-proyeccion] .es-proyectada .tabla-acostada > caption { display: none; }
+html[data-proyeccion] .es-proyectada .tabla-acostada :is(th, td) { display: flex; align-items: center; justify-content: center; padding: calc(var(--u) * 1) calc(var(--u) * .6); border: 0; }
+html[data-proyeccion] .es-proyectada .tabla-acostada thead th { justify-content: flex-start; }
+html[data-proyeccion] .es-proyectada .tabla-acostada tbody th { color: var(--color-text-primary); font-family: var(--tele-cuenta); font-size: calc(var(--u) * 2.2); font-weight: 400; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+
+/* Pocas fórmulas, cortas y altas (con fracciones): una junto a la otra, con su rótulo arriba. */
+html[data-proyeccion] .es-proyectada .tele-formulas.tele-formulas--fila {
+  grid-template-columns: none;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
+  align-items: center;
+  column-gap: calc(var(--u) * 5);
+  row-gap: calc(var(--u) * 1.2);
+}
+html[data-proyeccion] .es-proyectada .tele-formulas--fila > p { display: grid; grid-row: span 2; grid-template-rows: subgrid; justify-items: start; margin: 0; }
+
+/* «Las letras de hoy»: cada letra en grande y su nombre abajo. */
+html[data-proyeccion] .es-proyectada .tele-formulas.tele-formulas--letras {
+  --crece: 2.8;
+  grid-template-columns: repeat(3, auto);
+  align-items: start;
+  column-gap: calc(var(--u) * 8);
+  row-gap: calc(var(--u) * 3);
+  font-size: calc(var(--u) * 6.4);
+}
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p { display: grid; justify-items: center; row-gap: calc(var(--u) * .6); margin: 0; }
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p > .tele-formulas__rotulo { order: 1; font-family: var(--font-family-body); font-size: calc(var(--u) * 2.2); letter-spacing: normal; text-transform: none; color: var(--color-text-secondary); }
+
+/* Los pasos de la guía, puestos a trabajar en el primer ejemplo: el rótulo está desde el principio y lo que va en
+   cada uno aparece con →. */
+html[data-proyeccion] .es-proyectada .tele-pasos {
+  --crece: 3.6;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: calc(var(--u) * 2);
+  row-gap: calc(var(--u) * .9);
+  margin: calc(var(--u) * 1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-proyeccion] .es-proyectada .tele-pasos > li { display: contents; }
+html[data-proyeccion] .es-proyectada .tele-pasos__rotulo { color: var(--color-accent); font-family: var(--font-family-mono); font-size: calc(var(--u) * 1.4); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; }
+html[data-proyeccion] .es-proyectada .tele-pasos p { margin: 0; color: var(--color-text-primary); font-family: var(--tele-cuenta); font-size: calc(var(--u) * 2.4); line-height: 1.3; font-variant-numeric: tabular-nums; }
+html[data-proyeccion] .es-proyectada .tele-pasos p > span { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.3em; row-gap: .2em; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .tele-pasos { grid-column: 1; grid-row: 3; }
+
+/* Con dibujo, el problema va a todo lo ancho; abajo, los pasos y la respuesta junto al dibujo. */
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"]:has(> .tele-pasos) { grid-template: max-content max-content max-content max-content minmax(0, 1fr) / minmax(0, 1.14fr) minmax(0, 1fr); row-gap: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"]:has(> .tele-pasos) > .ejemplo__planteo { grid-column: 1 / -1; align-self: start; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"]:has(> .tele-pasos) > :is(.tele-pasos, .tele-respuesta) { margin: 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"]:has(> .tele-pasos) > [data-lado="figura"] { grid-row: 3 / -1; }
+
+/* Sin dibujo, el primer ejemplo usa las dos mitades: el problema arriba; abajo, los pasos y, a su derecha, la respuesta. */
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="una"]:has(> .tele-pasos) {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  /* `max-content`, no `auto`: con `auto` el renglón se encoge y la respuesta se sale de su recuadro sin que el motor lo note. */
+  grid-template-rows: max-content max-content max-content max-content;
+  align-content: start;
+  gap: calc(var(--u) * 2.4) calc(var(--u) * 4);
+}
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="una"]:has(> .tele-pasos) > :is(.pantalla-contexto, .ejemplo__planteo) { grid-column: 1 / -1; margin: 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="una"] > .tele-pasos { grid-column: 1; grid-row: 3; margin: 0; row-gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="una"]:has(> .tele-pasos) > .tele-respuesta { grid-column: 2; grid-row: 3; align-self: stretch; margin: 0; }
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="una"] > .tele-respuesta + .tele-pasos { grid-column: 1 / -1; grid-row: 4; }
+
+/* Una frase y, debajo, su dibujo: el dibujo se queda con todo el alto que sobra. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:has(> figure:not([data-diapositiva]) > svg[viewBox]) > .tele-idea:not(:has(> :not(p))) { flex: none; row-gap: calc(var(--u) * .8); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:has(> figure:not([data-diapositiva]) > svg[viewBox]) > .tele-idea:not(:has(> :not(p))) > .tele-idea__frase { --crece: 2.8; text-wrap: balance; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:has(> figure:not([data-diapositiva]) > svg[viewBox]) > .tele-idea:not(:has(> :not(p))) > .tele-idea__apoyo { --crece: 2.1; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:has(> .tele-idea):not(:has(> .tele-idea > :not(p))) > figure:has(> svg[viewBox]) { display: flex; flex: 1 1 0; flex-direction: column; align-items: stretch; width: 100%; max-width: none; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"]:has(> .tele-idea):not(:has(> .tele-idea > :not(p))) > figure > svg[viewBox] { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-width: none; max-height: none; }
+
+/* Con cinco opciones o más, en fila de uno no dejan lugar para el texto: se acomodan en renglones. */
+html[data-proyeccion] .es-proyectada:has(> .pastillas):has(> .practice-actions > [data-repetir]) > .pastillas:has(> :nth-child(5)) { flex-flow: row wrap; align-items: center; }
+
+/* Una animación casi cuadrada: la frase va a su lado, no abajo, y el dibujo tiene todo el alto. */
+html[data-proyeccion] .es-proyectada.escena-lado:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) {
+  display: grid !important;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr);
+  grid-template-rows: max-content minmax(0, 1fr);
+  gap: calc(var(--u) * 1.6) calc(var(--u) * 3);
+}
+html[data-proyeccion] .es-proyectada.escena-lado:has(> .practice-actions > [data-repetir]) > :is(.section-header, .pantalla-contexto) { grid-column: 1 / -1; grid-row: 1; }
+html[data-proyeccion] .es-proyectada.escena-lado:has(> .practice-actions > [data-repetir]) > .leccion-texto { grid-column: 1; grid-row: 2; align-self: start; margin-top: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada.escena-lado:is([data-diapositiva="una"], [data-diapositiva="dos"]):has(> .practice-actions > [data-repetir]) .leccion-texto p { font-size: calc(var(--u) * 2.6); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada.escena-lado:has(> .practice-actions > [data-repetir]) > figure:has(svg[viewBox]) { grid-column: 2; grid-row: 2; align-self: stretch; height: 100%; }
+html[data-proyeccion] .es-proyectada.escena-lado.es-figura-alta:has(> .practice-actions > [data-repetir]) > figure:has(svg[viewBox]) { grid-row: 1 / span 2; }
+html[data-proyeccion] .es-proyectada.escena-lado:has(> .practice-actions > [data-repetir]) > .practice-actions { grid-area: auto; }
+
+/* Si la frase ocupa dos renglones, que sean parejos: que ninguno se quede con una sola palabra. leccion.js pega las
+   palabras cortas a la que sigue, para que tampoco acabe en «la» o «de». */
+html[data-proyeccion] .es-proyectada .tele-idea__frase { text-wrap: balance; }

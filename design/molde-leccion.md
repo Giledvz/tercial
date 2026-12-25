@@ -69,7 +69,8 @@ base (1 rem) vale 1.25u: lo que el sistema mide en rem crece con la pantalla.
 | `data-solo-lectura` | Se oculta en la tele (instrucciones para el alumno, notas largas) |
 | `data-solo-proyeccion` en un bloque o un `span` | La versión corta que sólo existe en la tele (ver «La tele dice lo básico») |
 | `data-revela` | Aparece con →, uno por uno; ← lo vuelve a ocultar (la respuesta de un ejemplo) |
-| `<table data-filas-por-pantalla="5">` | Una tabla larga se ve por partes, con su encabezado en cada una |
+| `<table data-filas-por-pantalla="5">` | Una tabla larga se ve por partes, con su encabezado en cada una. Con varios `<tbody>`, tantas filas como tenga cada grupo, para ver uno a la vez |
+| `data-contexto` | En una sección que no es pantalla: le presta su título a las que lleva adentro. La primera lo muestra grande si trae la clase `abre` |
 
 La pantalla que está en la tele lleva la clase `es-proyectada`. Ninguna pieza de una lección
 debe usar ese nombre para otra cosa (el paso actual de una animación, por ejemplo).
@@ -120,7 +121,9 @@ salón, y una pantalla con párrafos hace que pierdan el interés. La muestra es
   data-solo-proyeccion>…</span>`. La lectura no cambia ni un pixel.
 - **Ejemplos.** Se proyecta sólo el problema. La respuesta va al final, en
   `<div class="tele-respuesta" data-solo-proyeccion data-revela>`, y aparece con → cuando el
-  grupo ya lo resolvió. Los pasos quedan para la lectura.
+  grupo ya lo resolvió. En el primer ejemplo, los tres pasos (Datos, Unidades y Fórmula) van ahí mismo,
+  en una `.tele-pasos`: solos, en una pantalla aparte, no se entendían. Si ese ejemplo ya trae un dibujo
+  grande, se quedan aparte: juntarlos encogía el dibujo a menos de la mitad.
 - **Una trampa por pantalla.** Si no cabe con lo demás, va en una pantalla anidada:
   `<div data-diapositiva="una" data-solo-proyeccion>`.
 - **Las figuras se quedan.** Una escena que ya explica algo no se recorta: se recorta la prosa
@@ -151,6 +154,22 @@ su texto (`getComputedTextLength`) se arma otra vez al llegar a su pantalla y al
 | `.tele-pizarron` (`__columna`, `__rotulo`, `__pregunta`, `__mal`) | Columnas con una ecuación por renglón: inventa / prueba |
 | `.tele-veredicto` (`--no`) | «sí» o «no» al final del renglón |
 | `.tele-respuesta` + `data-revela` | El recuadro punteado que espera la respuesta y se llena con → |
+
+**La tele llena** (`tele-figuras.css`; en Matemáticas, `matematicas.css`). Una pieza con `--crece` se agranda hasta
+llenar la pantalla o hasta que su letra mida eso, en u; `--crece: initial` lo cancela. El título nunca cambia de
+tamaño, y la frase no se encoge con la cuenta. Si ocupa dos renglones, salen parejos y casi nunca
+acaban en «la» o «de»: lo hacen `text-wrap: balance` y `ata()`, en `leccion.js`, sin poner `&nbsp;` a mano. `ata()`
+decide ya con el tamaño final, y no ata si hiciera falta otro renglón. Para que quepa mejor:
+
+| Clase | Para qué |
+|---|---|
+| `dibujo-ancho`, en una pantalla «dos» | Un dibujo de 1.8 de ancho por 1 de alto, o más: va debajo de su frase, con todo lo ancho |
+| `escena-lado`, en una animación con «Repetir» | Un dibujo casi cuadrado (menos de 1.75 por 1): la frase va a su izquierda y el dibujo tiene todo el alto |
+| `tabla-acostada`, en una tabla | Pocos datos cortos: cada renglón pasa a ser una columna, y la letra sale mucho más grande |
+| `tele-barra`, en una celda, con `--v` y `--de` | Una barra junto al número, para comparar de un vistazo |
+| `tele-formulas--fila` | Fórmulas cortas y altas, con fracciones: una junto a la otra, con su rótulo arriba |
+| `tele-formulas--letras` | «Las letras de hoy»: cada letra en grande y su nombre abajo |
+| `tal-cual`, dentro de un rótulo en mayúsculas | Una unidad, una variable o una letra griega se queda como es: kg no es KG, «G no es g» no puede salir «G NO ES G», y θ en mayúscula parece un cero |
 
 ## Dibujos que se mueven
 

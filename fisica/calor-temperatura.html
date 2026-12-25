@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="/tercial/assets/css/tele-figuras.css?v=20261225">
 <link rel="stylesheet" href="./fisica.css?v=20261118-tele">
 <link rel="stylesheet" href="./calor-temperatura.css?v=20261215-rigor-fisica">
 <script defer src="/tercial/assets/js/theme.js"></script>
@@ -160,7 +161,7 @@
     </div>
   </section>
 
-  <section class="leccion-escena" aria-labelledby="observaCalor" data-diapositiva="dos" data-figura="amplia">
+  <section class="escena-lado leccion-escena" aria-labelledby="observaCalor" data-diapositiva="dos" data-figura="amplia">
     <header class="section-header">
       <h2 class="section-header__title" id="observaCalor">
         <span class="lesson-section__kicker">Observa</span> Hasta la misma temperatura
@@ -187,7 +188,7 @@
     <div class="practice-actions">
       <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
     </div>
-    <div class="calor-bloque" data-diapositiva="dos" data-figura="amplia">
+    <div class="escena-lado calor-bloque" data-diapositiva="dos" data-figura="amplia">
       <p class="section-intro" data-solo-lectura>Ahora, 100&nbsp;g de agua en un vaso y 100&nbsp;g de hierro, los dos a
         20&nbsp;°C, sobre dos lamparillas iguales. Supón que las dos llamas les dan el mismo calor cada segundo.</p>
       <figure class="leccion-figura" data-lado="figura">
@@ -311,22 +312,22 @@
         <p class="tele-idea__frase">El agua tiene el C<sub>e</sub> más grande: tarda en calentarse.</p>
       </div>
       <div class="reference-table-wrap" role="region" aria-label="Calores específicos" tabindex="0">
-        <table class="reference-table calor-tabla calor-tabla--ce">
+        <table class="reference-table calor-tabla calor-tabla--ce" style="--de: 1">
           <caption class="visually-hidden">Los calores específicos de la hoja de Física 8, en calorías y en joules por gramo y por grado Celsius</caption>
           <thead>
             <tr><th scope="col">Sustancia</th><th scope="col">C<sub>e</sub> en cal/(g·°C)</th><th scope="col">C<sub>e</sub> en J/(g·°C)</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Agua</th><td>1.0</td><td>4.182</td></tr>
+            <tr><th scope="row">Agua</th><td><span class="tele-barra tele-barra--clave" style="--v: 1.0">1.0</span></td><td>4.182</td></tr>
             <tr data-solo-lectura><th scope="row">Aire seco</th><td>0.241</td><td>1.009</td></tr>
-            <tr><th scope="row">Aluminio</th><td>0.214</td><td>0.896</td></tr>
+            <tr><th scope="row">Aluminio</th><td><span class="tele-barra" style="--v: 0.214">0.214</span></td><td>0.896</td></tr>
             <tr data-solo-lectura><th scope="row">Bronce</th><td>0.092</td><td>0.385</td></tr>
-            <tr><th scope="row">Cobre</th><td>0.092</td><td>0.385</td></tr>
+            <tr><th scope="row">Cobre</th><td><span class="tele-barra" style="--v: 0.092">0.092</span></td><td>0.385</td></tr>
             <tr data-solo-lectura><th scope="row">Concreto</th><td>0.22</td><td>0.92</td></tr>
-            <tr><th scope="row">Hielo (a 0&nbsp;°C)</th><td>0.5</td><td>2.09</td></tr>
-            <tr><th scope="row">Hierro</th><td>0.11</td><td>0.46</td></tr>
-            <tr><th scope="row">Plomo</th><td>0.031</td><td>0.13</td></tr>
-            <tr><th scope="row">Vidrio</th><td>0.186</td><td>0.779</td></tr>
+            <tr><th scope="row">Hielo (a 0&nbsp;°C)</th><td><span class="tele-barra" style="--v: 0.5">0.5</span></td><td>2.09</td></tr>
+            <tr><th scope="row">Hierro</th><td><span class="tele-barra" style="--v: 0.11">0.11</span></td><td>0.46</td></tr>
+            <tr><th scope="row">Plomo</th><td><span class="tele-barra" style="--v: 0.031">0.031</span></td><td>0.13</td></tr>
+            <tr><th scope="row">Vidrio</th><td><span class="tele-barra" style="--v: 0.186">0.186</span></td><td>0.779</td></tr>
             <tr data-solo-lectura><th scope="row">Zinc</th><td>0.093</td><td>0.389</td></tr>
           </tbody>
         </table>
@@ -543,7 +544,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="ejemplosCalor" data-diapositiva="una">
+  <section aria-labelledby="ejemplosCalor" data-contexto>
     <header class="section-header">
       <h2 class="section-header__title" id="ejemplosCalor">
         <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
@@ -551,23 +552,25 @@
     </header>
     <p class="section-intro">Antes de calcular, tres pasos.</p>
     <ol class="worked-steps">
-      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su nombre: m,
-        C<sub>e</sub>, T<sub>i</sub>, T<sub>f</sub> o Q. Marca el que te piden.</span><span data-solo-proyeccion>Cada dato
-        con su nombre.</span></p></li>
-      <li><span class="worked-steps__label">Unidades</span><p><span data-solo-lectura>La masa en gramos. Q sale en cal si
-        C<sub>e</sub> está en cal/(g·°C), y en J si está en J/(g·°C).</span><span data-solo-proyeccion>Masa en gramos;
-        cal o J.</span></p></li>
-      <li><span class="worked-steps__label">Fórmula</span><p><span data-solo-lectura>Q = m · C<sub>e</sub> ·
-        (T<sub>f</sub> − T<sub>i</sub>) o, si dos cuerpos se tocan, cede = gana.</span><span data-solo-proyeccion>Q = m ·
-        C<sub>e</sub> · (T<sub>f</sub> − T<sub>i</sub>) o cede = gana.</span></p></li>
+      <li><span class="worked-steps__label">Datos</span><p>Escribe cada dato con su nombre: m,
+        C<sub>e</sub>, T<sub>i</sub>, T<sub>f</sub> o Q. Marca el que te piden.</p></li>
+      <li><span class="worked-steps__label">Unidades</span><p>La masa en gramos. Q sale en cal si
+        C<sub>e</sub> está en cal/(g·°C), y en J si está en J/(g·°C).</p></li>
+      <li><span class="worked-steps__label">Fórmula</span><p>Q = m · C<sub>e</sub> ·
+        (T<sub>f</sub> − T<sub>i</sub>) o, si dos cuerpos se tocan, cede = gana.</p></li>
     </ol>
     <div class="ejemplos">
-      <div class="ejemplo" data-diapositiva="una">
+      <div class="ejemplo abre" data-diapositiva="una">
         <h3 class="ejemplo__planteo ejemplo__planteo--frase">En una olla calientas 2&nbsp;kg de agua de la llave, de
           20&nbsp;°C a 70&nbsp;°C. ¿Cuánto calor recibe el agua, en calorías y en joules?</h3>
+        <ol class="tele-pasos" data-solo-proyeccion>
+          <li><span class="tele-pasos__rotulo">Datos</span><p data-revela><span><span>m = 2&nbsp;kg</span><span>C<sub>e</sub> = 1</span><span>T<sub>i</sub> = 20&nbsp;°C</span><span>T<sub>f</sub> = 70&nbsp;°C</span></span></p></li>
+          <li><span class="tele-pasos__rotulo">Unidades</span><p data-revela><span><span>2&nbsp;kg = 2,000&nbsp;g</span></span></p></li>
+          <li><span class="tele-pasos__rotulo">Fórmula</span><p data-revela><span><span>Q = m · C<sub>e</sub> · (T<sub>f</sub> − T<sub>i</sub>)</span></span></p></li>
+        </ol>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p>Q = 100,000&nbsp;cal</p>
-          <p>Q = 418,000&nbsp;J</p>
+          <p>Q&nbsp;=&nbsp;100,000&nbsp;cal</p>
+          <p>Q&nbsp;=&nbsp;418,000&nbsp;J</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Datos</span><p><span class="expresion">m = 2&nbsp;kg</span>,

@@ -37,6 +37,7 @@
 <link rel="stylesheet" href="/tercial/assets/css/base.css">
 <link rel="stylesheet" href="/tercial/assets/css/components.css">
 <link rel="stylesheet" href="/tercial/assets/css/leccion.css?v=20261123-tele">
+<link rel="stylesheet" href="/tercial/assets/css/tele-figuras.css?v=20261225">
 <link rel="stylesheet" href="./fisica.css?v=20261118-tele">
 <link rel="stylesheet" href="./campo-electrico-condensadores.css?v=20261219">
 <script defer src="/tercial/assets/js/theme.js"></script>
@@ -114,7 +115,7 @@
         <a href="./corriente-magnetismo.html#reglasOhm">Corriente y magnetismo</a>.</p>
       <div class="tele-idea" data-solo-proyeccion>
         <p class="tele-idea__frase">Las letras de hoy.</p>
-        <div class="tele-formulas">
+        <div class="tele-formulas tele-formulas--letras">
           <p><span class="tele-formulas__rotulo">Campo</span><span><i>E</i></span></p>
           <p><span class="tele-formulas__rotulo">Fuerza</span><span><i>F</i></span></p>
           <p><span class="tele-formulas__rotulo">Carga que lo siente</span><span><i>q</i></span></p>
@@ -126,7 +127,7 @@
     </div>
   </section>
 
-  <section class="leccion-escena" aria-labelledby="observaCampo" data-diapositiva="dos" data-figura="amplia">
+  <section class="escena-lado leccion-escena" aria-labelledby="observaCampo" data-diapositiva="dos" data-figura="amplia">
     <header class="section-header">
       <h2 class="section-header__title" id="observaCampo">
         <span class="lesson-section__kicker">Observa</span> El campo de una carga y el condensador que se carga
@@ -153,7 +154,7 @@
     <div class="practice-actions">
       <button class="practice-action" type="button" data-repetir>Repetir la animación</button>
     </div>
-    <div class="cec-bloque" data-diapositiva="dos" data-figura="amplia">
+    <div class="escena-lado cec-bloque" data-diapositiva="dos" data-figura="amplia">
       <p class="section-intro" data-solo-lectura>Un condensador de 10&nbsp;µF, una pila de 6&nbsp;V y un interruptor abierto. La
         placa de arriba va al&nbsp;+ de la pila, y la de abajo, al&nbsp;−. Va en cámara lenta.</p>
       <figure class="leccion-figura" data-lado="figura">
@@ -510,7 +511,7 @@
       </h2>
     </header>
     <div class="reference-table-wrap" role="region" aria-label="Resistencias y condensadores, en serie y en paralelo" tabindex="0">
-      <table class="reference-table cec-tabla">
+      <table data-filas-por-pantalla="4" class="reference-table cec-tabla">
         <caption class="visually-hidden">Las resistencias y los condensadores, en serie y en paralelo: lo que es igual en
           todos, lo que se suma y cómo sale la equivalente</caption>
         <colgroup><col class="cec-tabla__que"><col><col></colgroup>
@@ -615,7 +616,7 @@
     </div>
   </section>
 
-  <section aria-labelledby="ejemplosCampo" data-diapositiva="una">
+  <section aria-labelledby="ejemplosCampo" data-contexto>
     <header class="section-header">
       <h2 class="section-header__title" id="ejemplosCampo">
         <span class="lesson-section__kicker">Ejemplos<span data-solo-lectura> resueltos</span></span> Paso a paso
@@ -623,22 +624,25 @@
     </header>
     <p class="section-intro">Antes de calcular, tres pasos.</p>
     <ol class="worked-steps">
-      <li><span class="worked-steps__label">Datos</span><p><span data-solo-lectura>Escribe cada dato con su letra y su
-        unidad: <i>Q</i>, <i>q</i>, <i>r</i>, <i>E</i> y <i>F</i>, o <i>C</i>, <i>V</i> y <i>Q</i>. Marca lo que te piden.</span><span data-solo-proyeccion>Nombra
-        cada dato, con su unidad.</span></p></li>
-      <li><span class="worked-steps__label">Las unidades</span><p><span data-solo-lectura>Para usar <i>K</i>, las cargas en
-        coulombs y las distancias en metros. Con µF y volts, la carga sale en µC.</span><span data-solo-proyeccion>Con
-        <i>K</i>, en coulombs y metros.</span></p></li>
-      <li><span class="worked-steps__label">La regla</span><p><span data-solo-lectura>¿Es el campo de una carga, la fuerza
-        en un campo o un condensador? En serie, la misma carga; en paralelo, el mismo voltaje.</span><span
-        data-solo-proyeccion>¿Campo, fuerza o condensador?</span></p></li>
+      <li><span class="worked-steps__label">Datos</span><p>Escribe cada dato con su letra y su
+        unidad: <i>Q</i>, <i>q</i>, <i>r</i>, <i>E</i> y <i>F</i>, o <i>C</i>, <i>V</i> y <i>Q</i>. Marca lo que te piden.</p></li>
+      <li><span class="worked-steps__label">Las unidades</span><p>Para usar <i>K</i>, las cargas en
+        coulombs y las distancias en metros. Con µF y volts, la carga sale en µC.</p></li>
+      <li><span class="worked-steps__label">La regla</span><p>¿Es el campo de una carga, la fuerza
+        en un campo o un condensador? En serie, la misma carga; en paralelo, el mismo voltaje.</p></li>
     </ol>
     <div class="ejemplos">
-      <div class="ejemplo" data-diapositiva="una">
+      <div class="ejemplo abre" data-diapositiva="una">
         <h3 class="ejemplo__planteo ejemplo__planteo--frase">Una esfera con +8&nbsp;µC está fija. ¿Cuánto vale su campo a
           40&nbsp;cm del centro? Si ahí pones una carga de −2&nbsp;µC, ¿qué fuerza siente?</h3>
+        <ol class="tele-pasos" data-solo-proyeccion>
+          <li><span class="tele-pasos__rotulo">Datos</span><p data-revela><span><span><i>Q</i> = 8&nbsp;µC</span><span><i>q</i> = −2&nbsp;µC</span><span><i>r</i> = 40&nbsp;cm</span></span></p></li>
+          <li><span class="tele-pasos__rotulo">Las unidades</span><p data-revela><span><span><i>Q</i> = 8 × 10<sup>−6</sup>&nbsp;C</span><span><i>q</i> = −2 × 10<sup>−6</sup>&nbsp;C</span><span><i>r</i> = 0.4&nbsp;m</span></span></p></li>
+          <li><span class="tele-pasos__rotulo">La regla</span><p data-revela><span><span><i>E</i> = <span class="fr"><span class="fr__n"><i>KQ</i></span><span class="fr__d"><i>r</i><sup>2</sup></span></span></span><span><i>F</i> = <i>qE</i></span></span></p></li>
+        </ol>
         <div class="tele-respuesta" data-solo-proyeccion data-revela>
-          <p><i>E</i> = 4.5&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C; <i>F</i> = 0.9&nbsp;N, hacia la esfera</p>
+          <p><i>E</i>&nbsp;=&nbsp;4.5&nbsp;×&nbsp;10<sup>5</sup>&nbsp;N/C</p>
+          <p><i>F</i>&nbsp;=&nbsp;0.9&nbsp;N, hacia la esfera</p>
         </div>
         <ol class="worked-steps" data-solo-lectura>
           <li><span class="worked-steps__label">Datos</span><p>
