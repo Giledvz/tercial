@@ -134,8 +134,6 @@
   .resalte { stroke: var(--accent-terracota); stroke-width: 2.6; stroke-linecap: round; }
   .resalte-punto { fill: var(--accent-terracota); }
   .etq-resalte { font-family: var(--font-family-mono); fill: var(--accent-terracota); font-weight: 500; }
-  .sol { fill: var(--accent-terracota); }
-  .rayo { stroke: var(--accent-terracota); stroke-width: 2; stroke-linecap: round; }
   .giro { fill: none; stroke: var(--ink-900); stroke-width: 1.6; }
   .giro-punta { fill: var(--ink-900); }
 
@@ -469,13 +467,10 @@
   palMedianoche.textContent = 'medianoche';
   var palMediodia = el('text', { x: CX + R + 6, y: CY + 30, 'class': 'aro-palabra fuera-der' }, gAro);
   palMediodia.textContent = 'mediodía';
-  var gSol = el('g', {}, svg);
-  el('circle', { cx: 700, cy: CY, r: 20, 'class': 'sol' }, gSol);
-  for (var k = 0; k < 8; k++) {
-    var q = k * 45 * Math.PI / 180;
-    el('line', { x1: (700 + 27 * Math.cos(q)).toFixed(1), y1: (CY + 27 * Math.sin(q)).toFixed(1), x2: (700 + 35 * Math.cos(q)).toFixed(1), y2: (CY + 35 * Math.sin(q)).toFixed(1), 'class': 'rayo' }, gSol);
-  }
-  var palSol = el('text', { x: 700, y: CY + 58, 'class': 'aro-palabra' }, gSol);
+  // El Sol es el de «La luz» (Codex). letras() lo aleja lo justo para que no toque «mediodía» ni las 12:00.
+  var R_SOL = 40, gSol = el('g', {}, svg);
+  el('image', { href: 'img/sol.webp', x: -R_SOL, y: CY - R_SOL, width: 2 * R_SOL, height: 2 * R_SOL }, gSol);
+  var palSol = el('text', { x: 0, y: CY + 58, 'class': 'aro-palabra' }, gSol);
   palSol.textContent = 'Sol';
   // Flecha del giro, alrededor del polo
   var g1 = punto(30, 300), g2 = punto(30, 60);
@@ -525,8 +520,14 @@
     etqDia.forEach(function (t) { t.dataset.base = f(angosto ? 14 : 17); t.setAttribute('font-size', t.dataset.base); t.setAttribute('stroke-width', f(4)); });
     palMedianoche.setAttribute('y', CY + 14 + 16 / escala);
     palMediodia.setAttribute('y', CY + 14 + 16 / escala);
-    var fin = angosto ? 0 : palMediodia.getBBox().x + palMediodia.getBBox().width + 8 / escala;
-    gSol.setAttribute('transform', 'translate(' + Math.max(0, fin - 665).toFixed(1) + ' 0)');   // 665: la punta del rayo
+    var aire = 8 / escala, num = numsAro[12].getBBox(), cxSol = num.x + num.width + aire + R_SOL;
+    if (angosto) cxSol = Math.min(cxSol, 740 - R_SOL);   // en el celular, dentro del margen
+    else {
+      var md = palMediodia.getBBox(), dy = md.y - CY, r = R_SOL + aire;
+      cxSol = Math.max(cxSol, md.x + md.width + Math.sqrt(Math.max(0, r * r - dy * dy)));
+    }
+    gSol.setAttribute('transform', 'translate(' + cxSol.toFixed(1) + ' 0)');
+    palSol.setAttribute('y', (CY + R_SOL + 17 / escala).toFixed(1));
   }
 
   var lectura = document.getElementById('lectura');
@@ -596,7 +597,7 @@
     }
     // Rótulos por prioridad: el aro de horas no se mueve; luego ciudades, meridiano resaltado,
     // cambio de fecha y días buscan hueco; los grados de los meridianos se esconden donde estorben.
-    var aro = numsAro.concat([palMedianoche, palMediodia, palSol])
+    var aro = numsAro.concat([palMedianoche, palMediodia])
       .filter(function (n) { return n.style.display !== 'none'; }).map(function (n) { return caja(n, 1); });
     var d13 = 13 / escala, q = 4.5 / escala, puntos = [], nombres = [];
     LUGARES.forEach(function (l, i) {
