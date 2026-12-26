@@ -248,17 +248,15 @@ function martillo(svg) {
   make('path', { d: `M180 18V${FLOOR + 32}`, class: 'escena__divisor' }, svg);
   const scene = make('g', {}, svg);
 
-  // Bloque de cobre: el área se conserva al aplastarlo.
+  // Bloque de cobre: el área se conserva al aplastarlo. Lleva encima la textura dibujada, recortada a su tamaño.
   const AREA = 44 * 26;
   const ALTURAS = [26, 17, 11.5, 7.5];
-  const body = make('rect', { rx: 1.5, class: 'escena__cobre' }, scene);
-  const edge = make('rect', { rx: 1.5, class: 'escena__cobre-sombra' }, scene);
-  const shine = make('rect', { rx: 1, class: 'escena__cobre-brillo' }, scene);
+  const paper = make('rect', { rx: 1.6, class: 'escena__papel' }, scene);
+  const body = make('image', { href: './img/lab-cobre.webp', preserveAspectRatio: 'xMidYMid slice' }, scene);
+  const edge = make('rect', { rx: 1, class: 'escena__tinta escena__tinta--cobre' }, scene);
   function bloque(h) {
-    const w = AREA / h;
-    set(body, { x: LX - w / 2, y: FLOOR - h, width: w, height: h });
-    set(edge, { x: LX - w / 2, y: FLOOR - h * .28, width: w, height: h * .28 });
-    set(shine, { x: LX - w / 2 + w * .1, y: FLOOR - h + h * .2, width: w * .55, height: Math.max(1.2, h * .14) });
+    const w = AREA / h, box = { x: LX - w / 2, y: FLOOR - h, width: w, height: h };
+    [paper, body, edge].forEach(node => set(node, box));
   }
   function altura(t) {
     let h = ALTURAS[0];
@@ -277,7 +275,18 @@ function martillo(svg) {
   const SUELO = FLOOR - .5;  // borde de arriba de la línea del piso
   const cy = SUELO - Math.max(...outline.map(p => p[1]));
   const lumpTop = cy + Math.min(...outline.map(p => p[1]));
-  const lump = make('path', { d: `M${outline.map(p => p.map(round).join(' ')).join('L')}Z`, transform: `translate(${RX} ${round(cy)})`, class: 'escena__azufre' }, scene);
+  // El trozo y sus pedazos llevan la misma textura, puesta en el mismo lugar: cada pedazo se queda con su parte del dibujo.
+  const uid = 'azufre-' + Math.random().toString(36).slice(2, 7);
+  const TEXTURA = { href: './img/lab-azufre.webp', x: RX - 22, y: round(cy - 17), width: 44, height: 36, preserveAspectRatio: 'none' };
+  function trozo(d, k, lugar, textura) {
+    const g = make('g', { transform: lugar }, scene);
+    make('path', { d }, make('clipPath', { id: `${uid}-${k}` }, g));
+    make('path', { d, class: 'escena__papel' }, g);
+    make('image', { ...TEXTURA, transform: textura }, make('g', { 'clip-path': `url(#${uid}-${k})` }, g));
+    make('path', { d, class: 'escena__tinta escena__tinta--azufre' }, g);
+    return g;
+  }
+  const lump = trozo(`M${outline.map(p => p.map(round).join(' ')).join('L')}Z`, 'entero', `translate(${RX} ${round(cy)})`, `translate(${-RX} ${-round(cy)})`);
 
   // Los pedazos, con sus poses guardadas (ver AZUFRE). Van antes que los
   // martillos: si algo se toca, el martillo queda encima.
@@ -292,7 +301,9 @@ function martillo(svg) {
       d += `${k ? 'L' : 'M'}${p.v[k]} ${p.v[k + 1]}`;
       radio = Math.max(radio, Math.hypot(p.v[k], p.v[k + 1]));
     }
-    const node = make('path', { d: `${d}Z`, class: 'escena__azufre', opacity: 0 }, scene);
+    const [x0, y0, g0] = poses[0];                     // donde estaba en el trozo: de ahí sale su parte de la textura
+    const node = trozo(`${d}Z`, poses.length + '-' + Math.round(x0 * 100), '', `rotate(${round(-g0 * 180 / Math.PI)}) translate(${-x0} ${-y0})`);
+    fade(node, 0);
     return { node, poses, radio };
   });
   // Pose de un pedazo tau segundos de verdad después del golpe.
@@ -332,24 +343,14 @@ function martillo(svg) {
      Al bajar, el codo baja primero y la muñeca se suelta al final, como un
      látigo; en el golpe el mango queda horizontal y la cara de la cabeza cae
      plana sobre la pieza. Ángulos en grados, 0 en el golpe. */
-  const L = 50, A = 34, FACE = 15.2, CODO = 30, MUNECA = 40;
-  // El martillo de carpintero, dibujado con el mango hacia la derecha y la
-  // cabeza en (−L, 0): cara de golpe abajo y uña curva arriba, vuelta hacia el
-  // mango, como la que saca clavos.
-  const H = -L;
-  const CABEZA = `M${H - 6.8} 13.6Q${H - 6.8} ${FACE} ${H - 5.2} ${FACE}H${H + 5.2}Q${H + 6.8} ${FACE} ${H + 6.8} 13.6` +
-    `V10.8L${H + 4.6} 9.6V5.2L${H + 6} 4.2V-3.4L${H + 5} -5.4C${H + 4.6} -10.5 ${H + 6} -15.5 ${H + 9.5} -21.5` +
-    `C${H + 3} -19.6 ${H - 3} -14.6 ${H - 4.6} -5.4L${H - 6} -3.4V4.2L${H - 4.6} 5.2V9.6L${H - 6.8} 10.8Z`;
+  const L = 50, A = 34, FACE = 17, CODO = 30, MUNECA = 40;
+  // El martillo es ./img/lab-martillo.webp, dibujado parado: girado 90°, el mango queda hacia la derecha, la cabeza
+  // en (−L, 0), la cara de golpe abajo y la uña arriba. M son los puntos de esa imagen: el eje del mango, la cara y su centro.
+  const M = { ancho: 264, alto: 560, eje: 128.77, cara: 3.89, centro: 42.99 }, KM = FACE / (M.eje - M.cara);
   function hammer(x) {
     const arm = make('g', {}, scene);
     const hand = make('g', {}, arm);
-    // Mango de madera, más grueso hacia la empuñadura.
-    make('path', { d: `M${H + 5} -2.1L-8 -2.7Q2 -3.4 7 -3.9Q9.6 -3.9 9.6 0Q9.6 3.9 7 3.9Q2 3.4 -8 2.7L${H + 5} 2.1Z`, class: 'escena__mango' }, hand);
-    make('path', { d: `M${H + 9} -0.6L-10 -0.9`, class: 'escena__mango-veta' }, hand);
-    make('path', { d: CABEZA, class: 'escena__martillo' }, hand);
-    make('path', { d: `M${H - 6.8} 13.6Q${H - 6.8} ${FACE} ${H - 5.2} ${FACE}H${H + 5.2}Q${H + 6.8} ${FACE} ${H + 6.8} 13.6V10.8H${H - 6.8}Z`, class: 'escena__martillo-cara' }, hand);
-    make('path', { d: `M${H + 1.4} -6.5C${H + 1.4} -11.5 ${H + 3} -16 ${H + 6.6} -19.8`, class: 'escena__martillo-ranura' }, hand);
-    make('rect', { x: H - 4.3, y: -2.6, width: 1.8, height: 9.5, rx: .9, class: 'escena__martillo-brillo' }, hand);
+    make('image', { href: './img/lab-martillo.webp', x: round(-M.eje * KM), y: round(-L - M.centro * KM), width: round(M.ancho * KM), height: round(M.alto * KM), transform: 'rotate(-90)' }, hand);
     const sparks = make('g', { opacity: 0 }, scene);
     // Rayitas de impacto que salen de los bordes de la cara, casi a ras.
     [-168, -150, -30, -12].forEach(a => {
@@ -464,12 +465,15 @@ function circuito(svg) {
   const MM_PX = 61.5 / 34;
   const V = 1000 * DERIVA * 1e3 / MM_PX;                                   // px/s
 
+  // El foco es ../../fisica/img/corriente-foco.webp: (u, v) son los puntos de esa imagen y su contacto toca el cable.
+  const KF = .044, fx = u => round(180 + (u - 301) * KF), fy = v => round(Y1 - (998 - v) * KF);
   // Recorrido de los electrones: del polo − de la pila, por fuera, al polo +,
   // y por dentro de la pila (debajo de ella) de vuelta al −. En el foco entran
   // por el contacto, suben por el alambre derecho, cruzan el filamento, bajan
   // por el izquierdo y salen por la rosca.
-  const PATH = [[L, 108], [L, Y2], [R, Y2], [R, Y1], [180, Y1], [182.4, Y1 - 11], [184.2, Y1 - 26.6],
-    [175.8, Y1 - 26.6], [177.6, Y1 - 11], [174.4, Y1 - 6.5], [171, Y1 - 6.5], [171, Y1], [L, Y1], [L, 74], [L, 108]];
+  const PATH = [[L, 108], [L, Y2], [R, Y2], [R, Y1], [180, Y1], [fx(366), fy(690)], [fx(366), fy(545)], [fx(370), fy(466)],
+    [fx(422), fy(290)], [fx(183), fy(290)], [fx(240), fy(466)], [fx(236), fy(545)], [fx(236), fy(690)], [fx(165), fy(800)],
+    [168, fy(800)], [168, Y1], [L, Y1], [L, 74], [L, 108]];
   const lengths = PATH.slice(1).map((p, i) => Math.hypot(p[0] - PATH[i][0], p[1] - PATH[i][1]));
   const VUELTA = lengths.reduce((a, b) => a + b, 0);
   function punto(s) {
@@ -512,31 +516,21 @@ function circuito(svg) {
   // Cables, con el hueco de la muestra abajo y la pila a la izquierda.
   // El cable de la izquierda llega a la rosca del foco y el de la derecha a su
   // contacto de abajo: así la corriente tiene que cruzar el filamento.
-  make('path', { d: `M${L} 74V${Y1}H171V${Y1 - 6.5}H174.4M180 ${Y1}H${R}V${Y2}H${GAP2}M${GAP1} ${Y2}H${L}V108`, class: 'escena__cable' }, scene);
-  // Foco incandescente sobre el cable de arriba: vidrio en forma de pera,
-  // casquillo de rosca, dos alambres de soporte y el filamento en espiral.
-  const bulb = make('g', { transform: `translate(180 ${Y1 - 19})` }, scene);
-  const glow = make('circle', { cy: -10, r: 24, fill: `url(#halo${uid})`, opacity: 0 }, bulb);
-  const rays = make('g', { opacity: 0 }, bulb);
+  make('path', { d: `M${L} 74V${Y1}H168V${fy(800)}H${fx(165)}M180 ${Y1}H${R}V${Y2}H${GAP2}M${GAP1} ${Y2}H${L}V108`, class: 'escena__cable' }, scene);
+  // El foco sobre el cable de arriba. Encendido, brilla por detrás y por delante del vidrio.
+  const glow = make('g', { opacity: 0 }, scene);
+  make('circle', { cx: 180, cy: fy(290), r: 22, fill: `url(#halo${uid})` }, glow);
   for (let i = 0; i < 9; i += 1) {
-    const a = (-162 + i * 18) * Math.PI / 180;
-    make('path', { d: `M${round(Math.cos(a) * 16.5)} ${round(-10 + Math.sin(a) * 16.5)}L${round(Math.cos(a) * 22.5)} ${round(-10 + Math.sin(a) * 22.5)}`, class: 'escena__rayo' }, rays);
+    const a = (-162 + i * 18) * Math.PI / 180, x = Math.cos(a), y = Math.sin(a);
+    make('path', { d: `M${round(180 + x * 16)} ${round(fy(290) + y * 16)}L${round(180 + x * 21.5)} ${round(fy(290) + y * 21.5)}`, class: 'escena__rayo' }, glow);
   }
-  const glass = make('path', { d: 'M-5 8C-5 3.5 -13 -2 -13 -10A13 13 0 0 1 13 -10C13 -2 5 3.5 5 8Z', class: 'escena__foco-vidrio' }, bulb);
-  make('path', { d: 'M-2.4 8L-4.2 -7.6M2.4 8L4.2 -7.6', class: 'escena__foco-hilo' }, bulb);
-  const filament = make('path', { d: 'M-4.2 -7.6q1.05 -2.6 2.1 0t2.1 0t2.1 0t2.1 0', class: 'escena__filamento' }, bulb);
-  make('path', { d: 'M-8.6 -14.8A9.2 9.2 0 0 1 -3.4 -19.6', class: 'escena__foco-reflejo' }, bulb);
-  make('rect', { x: -5.6, y: 8, width: 11.2, height: 9, rx: 1.4, class: 'escena__foco-rosca' }, bulb);
-  make('path', { d: 'M-5.6 10.6L5.6 9.4M-5.6 13.2L5.6 12M-5.6 15.8L5.6 14.6', class: 'escena__foco-vuelta' }, bulb);
-  make('path', { d: 'M-3 17h6l-1.2 2h-3.6Z', class: 'escena__foco-contacto' }, bulb);
+  make('image', { href: '../../fisica/img/corriente-foco.webp', x: fx(0), y: fy(0), width: round(602 * KF), height: round(1000 * KF) }, scene);
+  const luz = make('g', { opacity: 0 }, scene);
+  make('circle', { cx: 180, cy: fy(290), r: 12.5, fill: `url(#halo${uid})` }, luz);
+  make('path', { d: `M${fx(200)} ${fy(283)}H${fx(405)}`, class: 'escena__filamento' }, luz);
   // Las dos muestras son barras del mismo tamaño: sólo cambia el material.
   const sample = make('g', {}, scene);
-  const copper = make('g', {}, sample);
-  make('rect', { x: BX, y: BY, width: BW, height: BH, rx: 1.5, class: 'escena__cobre' }, copper);
-  make('rect', { x: BX, y: Y2 + 4, width: BW, height: 5, rx: 1.5, class: 'escena__cobre-sombra' }, copper);
-  make('rect', { x: BX + 6, y: Y2 - 5.5, width: 34, height: 2.4, rx: 1, class: 'escena__cobre-brillo' }, copper);
-  const sulfur = make('g', {}, sample);
-  make('rect', { x: BX, y: BY, width: BW, height: BH, rx: 1.5, class: 'escena__azufre' }, sulfur);
+  const [copper, sulfur] = ['cobre', 'azufre'].map(n => make('image', { href: `./img/lab-barra-${n}.webp`, x: BX, y: BY, width: BW, height: BH }, sample));
   const pinzas = [PINZA1, PINZA2].map(x => make('rect', { x, y: Y2 - 5, width: PINZA_W, height: 10, rx: 1.2, class: 'escena__pinza' }, scene));
 
   /* ---------- La lupa: la barra por dentro (sólo al leer) ----------
@@ -648,10 +642,9 @@ function circuito(svg) {
   // Electrones del circuito, encima del cable, de las pinzas y del foco y
   // debajo de la pila.
   const electrones = make('g', {}, scene);
-  const puntos = Array.from({ length: N }, () => make('circle', { r: 2.3, class: 'escena__electron' }, electrones));
+  const puntos = Array.from({ length: N }, () => make('circle', { r: 2.6, class: 'escena__electron escena__electron--cable' }, electrones));
   // Pila: el polo positivo arriba.
-  make('rect', { x: L - 11, y: 78, width: 22, height: 30, rx: 2.5, class: 'escena__pila' }, scene);
-  make('rect', { x: L - 5, y: 74, width: 10, height: 4, rx: 1, class: 'escena__pila-polo' }, scene);
+  make('image', { href: '../../fisica/img/corriente-pila.webp', y: -9, width: 34, height: 18, preserveAspectRatio: 'none', transform: `translate(${L} 108) rotate(-90)` }, scene);
   text(scene, L + 18, 86, '+', 'escena__etiqueta', { 'text-anchor': 'middle' });
   text(scene, L + 18, 107, '−', 'escena__etiqueta', { 'text-anchor': 'middle' });
   const rapida = text(scene, 180, 96, 'cámara rápida ×1000', 'escena__etiqueta escena__etiqueta--chica', { 'text-anchor': 'middle', opacity: 0 });
@@ -718,10 +711,8 @@ function circuito(svg) {
     pinzas[0].setAttribute('transform', `translate(${round(c)} 0)`);
     pinzas[1].setAttribute('transform', `translate(${round(-c)} 0)`);
     const on = final ? 1 : foco(time);
-    fade(glow, on * .9);
-    fade(rays, on);
-    filament.classList.toggle('es-encendido', on > .5);
-    glass.classList.toggle('es-encendido', on > .5);
+    fade(glow, on);
+    fade(luz, on);
 
     // Todos avanzan lo mismo; los que están en la barra se mueven con ella.
     const s0 = FASE + V * clamp(time - CIERRA, 0, CERRADO);

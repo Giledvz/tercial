@@ -224,11 +224,20 @@ function flecha(g) {
     }
   };
 }
-// Un vaso de precipitados: x, el centro; ancho y alto por dentro (px); el fondo por dentro en yF.
-function vaso(g, x, ancho, alto, yF) {
-  const a = ancho / 2, yB = yF - alto;
-  make('path', { class: 'calor-vaso', d: `M${r2(x - a - 4)},${r2(yB - 2)}Q${r2(x - a)},${r2(yB - 1)} ${r2(x - a)},${r2(yB + 4)}V${r2(yF + 2)}Q${r2(x - a)},${r2(yF + 3.5)} ${r2(x - a + 3)},${r2(yF + 3.5)}H${r2(x + a - 3)}Q${r2(x + a)},${r2(yF + 3.5)} ${r2(x + a)},${r2(yF + 2)}V${r2(yB)}` }, g);
+/* Los dibujos: el vaso, el hierro, la lamparilla y el tripié. Las medidas, en pixeles de cada imagen. */
+const IMG = n => new URL(`./img/${n}.webp`, import.meta.url).href;
+const VASO = { de: [726, 820], paredes: [27.75, 641.83], fondo: 806.13 };
+const HIERRO = { de: 220, desde: .46, lado: 219.1 };
+const LAMPARILLA = { de: [420, 350], mecha: [210.66, .89], piso: 349.4 };
+const TRIPIE = { de: [450, 760], centro: 225.36, rejilla: 1.13, piso: 758.9 };
+const imagen = (g, n, x, y, w, h) => make('image', { href: IMG(n), x, y, width: w, height: h }, g);
+// Un vaso de precipitados de 10 por 13: x, el centro; ancho por dentro (px); el fondo por dentro en yF. El pico, a la izquierda.
+function vaso(g, x, ancho, yF) {
+  const [a, b] = VASO.paredes, k = ancho / (b - a), v = make('g', { transform: `translate(${r2(x)} ${r2(yF)}) scale(-1 1)` }, g);
+  imagen(v, 'calor-vaso', -(a + b) / 2 * k, -VASO.fondo * k, VASO.de[0] * k, VASO.de[1] * k);
 }
+// El cubo de hierro, de lado a, con la base en (0, 0).
+function hierro(g, a) { const k = a / HIERRO.lado; imagen(g, 'calor-cubo', -a / 2 - HIERRO.desde * k, -a - HIERRO.desde * k, HIERRO.de * k, HIERRO.de * k); }
 // El reloj de cada escena, «Repetir» y la llegada a su pantalla.
 function reloj(svg, fin, draw) {
   const raiz = svg.closest('.calor-bloque') || svg.closest('.leccion-escena');
@@ -257,16 +266,13 @@ const XS_H = XV + 6, XS_A = 160, TOMAS_EQ = [40, 160];
 function escenaEquilibrio(svg) {
   const fondo = make('g', {}, svg);
   make('path', { class: 'calor-mesa', d: `M0,${MESA}H${LECTOR.x2 + 2}` }, fondo);
-  const anchoV = EQ.D * SE, altoV = EQ.H * SE, a = EQ.LADO * SE;
+  const anchoV = EQ.D * SE, a = EQ.LADO * SE;
   // El agua de atrás, el bloque, el agua de adelante (translúcida) y su superficie.
   const aguaAtras = make('rect', { class: 'calor-agua', x: XV - anchoV / 2, y: 0, width: anchoV, height: 0 }, svg);
   const hilo = make('path', { class: 'calor-hilo', d: 'M0,0' }, svg);
   const cableH = make('path', { class: 'calor-sonda', d: 'M0,0' }, svg);
   const bloque = make('g', {}, svg);
-  make('rect', { class: 'calor-metal', x: -a / 2, y: -a, width: a, height: a, rx: 1.2 }, bloque);
-  make('path', { class: 'calor-metal__luz', d: `M${r2(-a / 2 + 1.5)},${r2(-1.5)}V${r2(-a + 1.5)}H${r2(a / 2 - 1.5)}` }, bloque);
-  make('path', { class: 'calor-metal__sombra', d: `M${r2(a / 2 - 1.5)},${r2(-a + 3)}V${r2(-1.5)}H${r2(-a / 2 + 3)}` }, bloque);
-  make('path', { class: 'calor-metal__brillo', d: `M${r2(-a / 2 + 6)},${r2(-a + 6)}l9,0M${r2(-a / 2 + 6)},${r2(-a + 6)}l0,6` }, bloque);
+  hierro(bloque, a);
   make('circle', { class: 'calor-argolla', cx: 0, cy: r2(-a - 2.5), r: 2.5 }, bloque);
   punta(bloque, XS_H - XV, r2(-a - 6), r2(-a));
   // La sonda del agua: su punta, en el agua; el cable sube junto a la pared, pasa por el borde y cuelga
@@ -277,7 +283,7 @@ function escenaEquilibrio(svg) {
   const aguaFrente = make('rect', { class: 'calor-agua calor-agua--frente', x: XV - anchoV / 2, y: 0, width: anchoV, height: 0 }, svg);
   const superficie = make('path', { class: 'calor-agua__superficie', d: 'M0,0' }, svg);
   // El vaso, encima de todo.
-  vaso(make('g', {}, svg), XV, anchoV, altoV, YF);
+  vaso(make('g', {}, svg), XV, anchoV, YF);
   // Las flechas de calor, del bloque hacia el agua, a los dos lados.
   const flechas = make('g', { class: 'calor-flechas' }, svg);
   const fIzq = flecha(flechas), fDer = flecha(flechas);
@@ -327,41 +333,38 @@ const MC_Y0 = 240, MC_K = 1.25;                      // 0 °C en y = 240, 1.25 p
 const XTA = 238, XTH = 298, TOMAS_MC = [84, 136];
 // Una lamparilla de alcohol con su tripié y su rejilla: x, el centro. Devuelve la llama y la flecha.
 function estufa(g, x) {
-  const base = MESA, alto = 4 * SM, ancho = 6 * SM;
-  make('path', { class: 'calor-lamparilla', d: `M${x - ancho / 2},${base}Q${x - ancho / 2},${base - alto} ${x},${base - alto}Q${x + ancho / 2},${base - alto} ${x + ancho / 2},${base}Z` }, g);
-  make('rect', { class: 'calor-lamparilla__cuello', x: x - 6, y: base - alto - 7, width: 12, height: 8, rx: 1 }, g);
-  make('path', { class: 'calor-mecha', d: `M${x},${base - alto - 7}V${base - alto - 11}` }, g);
-  const yRejilla = MESA - 12 * SM;
-  make('path', { class: 'calor-tripie', d: `M${x - 30},${MESA}L${x - 27},${yRejilla}M${x + 30},${MESA}L${x + 27},${yRejilla}` }, g);
-  make('path', { class: 'calor-rejilla', d: `M${x - 35},${yRejilla}H${x + 35}` }, g);
-  const yLlama = base - alto - 11;
+  // El tripié, de 12 cm; adentro, la lamparilla: con todo y mecha, 5 cm.
+  const yRejilla = MESA - 12 * SM, yLlama = MESA - 5 * SM + 1, t = 12 * SM / (TRIPIE.piso - TRIPIE.rejilla), l = 5 * SM / (LAMPARILLA.piso - LAMPARILLA.mecha[1]);
+  imagen(g, 'calor-tripie', x - TRIPIE.centro * t, yRejilla - TRIPIE.rejilla * t, TRIPIE.de[0] * t, TRIPIE.de[1] * t);
+  imagen(g, 'calor-mechero', x - LAMPARILLA.mecha[0] * l, MESA - LAMPARILLA.piso * l, LAMPARILLA.de[0] * l, LAMPARILLA.de[1] * l);
+  // La flama: azul en la base, donde se ve la mecha, y amarilla arriba.
   const llamaG = make('g', { class: 'calor-llama', opacity: 0 }, g);
-  make('path', { class: 'calor-llama__fuera', d: `M0,0C-7,-6 -7,-16 0,-28C7,-16 7,-6 0,0Z` }, llamaG);
-  make('path', { class: 'calor-llama__dentro', d: `M0,0C-3.5,-4 -3.5,-10 0,-16C3.5,-10 3.5,-4 0,0Z` }, llamaG);
+  make('path', { class: 'calor-llama__fuera', d: 'M0,3C-5.4,3 -7.4,-3.6 -6.2,-10C-5,-16.4 -1.6,-20 0,-28.5C1.6,-20 5,-16.4 6.2,-10C7.4,-3.6 5.4,3 0,3Z' }, llamaG);
+  make('path', { class: 'calor-llama__dentro', d: 'M0,-3C-2.6,-3 -3.5,-6.4 -2.9,-9.6C-2.3,-13 -.8,-15 0,-19.5C.8,-15 2.3,-13 2.9,-9.6C3.5,-6.4 2.6,-3 0,-3Z' }, llamaG);
   return { llamaG, yLlama, yRejilla };
 }
 function escenaMismoCalor(svg) {
   const fondo = make('g', {}, svg);
   make('path', { class: 'calor-mesa', d: `M0,${MESA}H${LECTOR.x2 + 2}` }, fondo);
   const XAG = 55, XFE = 150;
+  const color = make('linearGradient', { id: 'calor-llama-color', x1: 0, y1: 1, x2: 0, y2: 0 }, make('defs', {}, svg));
+  for (const [en, c, o] of [[0, '#5f8ccb', .5], [.2, '#7f9fd0', .55], [.42, '#f0a03a', .9], [1, '#f4b64c', .85]]) make('stop', { offset: en, 'stop-color': c, 'stop-opacity': o }, color);
   const eA = estufa(fondo, XAG), eH = estufa(fondo, XFE);
   // El agua: un vaso de 5.5 cm por dentro con 100 cm³: 4.21 cm de agua.
-  const anchoV = 5.5 * SM, altoV = 7 * SM, yF = eA.yRejilla - 4.5;
+  const anchoV = 5.5 * SM, altoV = 7 * SM, yF = eA.yRejilla - 1.2;
   const hAgua = MC.M / (Math.PI * 2.75 * 2.75);
   // La sonda del agua cuelga del borde derecho del vaso, con la punta en el agua a 5 px de la pared; su cable
   // cuelga hasta la toma. Va antes del agua, para que se vea dentro.
   const xs = XAG + anchoV / 2 - 5, yB = r2(yF - altoV);
   make('path', { class: 'calor-sonda', d: `M${xs},138V${yB + 3.5}Q${xs},${yB - 3.5} ${XAG + anchoV / 2},${yB - 3.5}Q${xs + 10},${yB - 3.5} ${xs + 10},${yB + 3.5}C${xs + 12.5},110 180,100 ${LECTOR.x1 - 3.5},${TOMAS_MC[0]}` }, fondo);
   punta(fondo, xs, 138, 154);
-  make('rect', { class: 'calor-agua', x: XAG - anchoV / 2, y: r2(yF - hAgua * SM), width: anchoV, height: r2(hAgua * SM) }, fondo);
+  make('rect', { class: 'calor-agua calor-agua--sola', x: XAG - anchoV / 2, y: r2(yF - hAgua * SM), width: anchoV, height: r2(hAgua * SM) }, fondo);
   make('path', { class: 'calor-agua__superficie', d: `M${XAG - anchoV / 2},${r2(yF - hAgua * SM)}H${XAG + anchoV / 2}` }, fondo);
-  vaso(fondo, XAG, anchoV, altoV, yF);
+  vaso(fondo, XAG, anchoV, yF);
   // El hierro: 100 g a 7.87 g/cm³, un cubo de 2.33 cm, sobre la rejilla.
-  const a = Math.cbrt(MC.M / EQ.RHO) * SM, yR = eH.yRejilla - 1;
+  const a = Math.cbrt(MC.M / EQ.RHO) * SM, yR = eH.yRejilla - .2;
   const bloque = make('g', { transform: `translate(${XFE} ${r2(yR)})` }, fondo);
-  make('rect', { class: 'calor-metal', x: -a / 2, y: -a, width: a, height: a, rx: 1 }, bloque);
-  make('path', { class: 'calor-metal__luz', d: `M${r2(-a / 2 + 1.2)},${r2(-1.2)}V${r2(-a + 1.2)}H${r2(a / 2 - 1.2)}` }, bloque);
-  make('path', { class: 'calor-metal__sombra', d: `M${r2(a / 2 - 1.2)},${r2(-a + 2.4)}V${r2(-1.2)}H${r2(-a / 2 + 2.4)}` }, bloque);
+  hierro(bloque, a);
   // La sonda del hierro, metida en un agujerito del cubito; su cable sube, se dobla y cuelga hasta su toma.
   punta(bloque, 0, r2(-a - 6), r2(-a));
   make('path', { class: 'calor-sonda', d: `M${XFE},${r2(yR - a - 6)}V126Q${XFE},117 ${XFE + 9},117C180,117 186,${TOMAS_MC[1]} ${LECTOR.x1 - 3.5},${TOMAS_MC[1]}` }, fondo);

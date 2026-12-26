@@ -7,8 +7,8 @@
    ---------------- El carrito de baleros ----------------
    El de las calles: una tabla sobre dos travesaños, con un balero en cada punta (de lado se ven dos).
    Mide 56 px de largo y 9.8 px de alto; sus baleros, 3.4 px de radio (en un carrito de 80 cm, baleros
-   de unos 10 cm). El balero no toca la tabla. Ruedan sin patinar: el anillo de afuera gira lo que
-   avanzó el carrito entre su radio (ω = v/r), y una muesca lo deja ver. El doble de masa es otro
+   de unos 10 cm). El balero no toca la tabla. La tabla y los baleros están dibujados y el código los
+   mueve. Ruedan sin patinar: el balero gira lo que avanzó el carrito entre su radio (ω = v/r). El doble de masa es otro
    carrito igual, amarrado encima: sus baleros van quietos sobre la tabla de abajo.
    Cada segundo, la orilla de atrás de cada carrito deja una marca en el piso. Las flechas de fuerza
    salen del carrito que recibe la fuerza, del lado hacia el que empuja, y su largo es proporcional a
@@ -72,7 +72,6 @@ const LARGO = 56;
 const R_BALERO = 3.4;
 const EJES = [7, 49];                          // dónde van los baleros
 const TABLA = [7.2, 9.8];                      // la tabla, de 7.2 a 9.8 px sobre el piso
-const TRAVESANO = { medio: 3.5, desde: 2.6 };  // de 2.6 px sobre el piso hasta la tabla
 const ALTO = TABLA[1];
 const Y_FUERZA = (TABLA[0] + TABLA[1]) / 2;    // las flechas salen a media tabla
 const SEPARA = 1.5;                            // entre el carrito y el arranque de su flecha
@@ -80,23 +79,24 @@ const PUNTA = 6, MEDIA_PUNTA = 3.5, FLECHA_MIN = 9;
 const R_MARCA = 2.2;
 const grados = px => px / R_BALERO * 180 / Math.PI;   // lo que gira un balero al avanzar px (ω = v/r)
 
+// Los dibujos, en pixeles de cada uno: dónde empieza la tabla en su lienzo y cuántas unidades mide un pixel; el centro y el radio
+// del balero. Los travesaños vienen con la tabla y quedan a 7 y a 49, de 2.6 px sobre el piso hasta la tabla.
+const IMG = n => new URL(`./img/${n}.webp`, import.meta.url).href;
+const MADERA = { de: [620, 81], x: 0.86, y: 1.29, k: LARGO / 618.28 }, BALERO = { medio: 75, radio: 74.62 };
+
 // Dibuja un carrito (y, si lleva, el de encima) en un <g> que se mueve con translate(x piso).
-// Devuelve el grupo y las muescas de los baleros que ruedan sobre el piso.
+// Devuelve el grupo y los baleros que ruedan sobre el piso.
 function carrito(parent, conOtro) {
   const g = make('g', { class: 'newton-carrito' }, parent);
-  const muescas = [];
+  const baleros = [];
   const uno = (dy, rueda) => {
     const c = make('g', dy ? { transform: `translate(0 ${-dy})` } : {}, g);
+    make('image', { href: IMG('carrito-tabla'), x: -MADERA.x * MADERA.k, y: -TABLA[1] - MADERA.y * MADERA.k, width: MADERA.de[0] * MADERA.k, height: MADERA.de[1] * MADERA.k }, c);
     for (const x of EJES) {
-      make('rect', { x: x - TRAVESANO.medio, y: -TABLA[0], width: 2 * TRAVESANO.medio, height: TABLA[0] - TRAVESANO.desde, class: 'newton-travesano' }, c);
-    }
-    make('rect', { x: 0, y: -TABLA[1], width: LARGO, height: TABLA[1] - TABLA[0], rx: 0.6, class: 'newton-tabla' }, c);
-    for (const x of EJES) {
-      const b = make('g', { transform: `translate(${x} ${-R_BALERO})` }, c);
-      make('circle', { r: R_BALERO, class: 'newton-balero' }, b);
-      make('circle', { r: 1.5, class: 'newton-balero__centro' }, b);
-      const m = make('circle', { cx: 0, cy: -2.45, r: 0.6, class: 'newton-balero__muesca' }, b);
-      if (rueda) muescas.push(m);
+      const b = make('g', { transform: `translate(${x} ${-R_BALERO})` }, c), l = R_BALERO * BALERO.medio / BALERO.radio;
+      make('circle', { r: 1.5, class: 'newton-eje' }, b);   // la punta del travesaño, que entra en el balero
+      const m = make('image', { href: IMG('carrito-balero'), x: -l, y: -l, width: 2 * l, height: 2 * l }, b);
+      if (rueda) baleros.push(m);
     }
   };
   uno(0, true);
@@ -111,7 +111,7 @@ function carrito(parent, conOtro) {
     pon(x, piso, avance) {
       set(g, { transform: `translate(${r2(x)} ${piso})` });
       const giro = r2(grados(avance));
-      muescas.forEach(m => set(m, { transform: `rotate(${giro})` }));
+      baleros.forEach(b => set(b, { transform: `rotate(${giro})` }));
     }
   };
 }

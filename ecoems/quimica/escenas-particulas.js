@@ -918,6 +918,7 @@
     },
 
     // Solidificación: la vela se apaga; la cera líquida deja de brillar y se detiene.
+    // La vela, con su plato y su pabilo, está dibujada; aquí van la flama, el humo y la cera que escurre.
     solidificacion(svg) {
       const moving = svg.querySelector('[data-c-mov]');
       const flameGroup = svg.querySelector('[data-c-flama]');
@@ -928,19 +929,34 @@
       const liquidDrips = [...svg.querySelectorAll('[data-gota-liquida]')];
       const dripShines = [...svg.querySelectorAll('[data-brillo-gota]')];
       const smoke = Array.from({ length: 6 }, () => make('circle', { class: 'escena__humo', r: 0 }, svg.querySelector('[data-humo]')));
-      const drips = [{ x: 106, length: 40, delay: 0 }, { x: 133, length: 22, delay: .35 }];
-      const dripPath = (x, y) => `M${x - 2} 64V${round(y)}A3.2 3.2 0 1 0 ${x + 2} ${round(y)}V64Z`;
+      // La tapa de la vela, vista apenas desde arriba: su centro y sus dos radios. Cada gota empieza en la orilla de enfrente.
+      const TAPA = { x: 120, y: 59.19, rx: 26.7, ry: 2.23 }, PABILO = { x: 120.47, y: 56.36 };
+      const edge = x => TAPA.y + TAPA.ry * Math.sqrt(1 - ((x - TAPA.x) / TAPA.rx) ** 2);
+      const drips = [{ x: 104, length: 46, delay: 0 }, { x: 135, length: 25, delay: .35 }];
+      // Una gota de cera: ancha donde sale, delgada en medio y redonda en la punta; de chica, todo más angosto.
+      // Va sin cerrar, para que la orilla de la tapa no lleve raya.
+      const dripPath = (x, y) => {
+        const top = edge(x) - .6, L = y - top, g = clamp(L / 10), n = Math.min(4.6, L * .5), p = Math.min(7, L * .55);
+        const wide = 1.6 + 2.8 * g, neck = .7 + g, tip = .9 + 2 * g, at = v => round(v);
+        const side = m => ({ up: [at(x + m * wide), at(edge(x + m * wide) - .6)], a: [at(x + m * mix(neck, wide, .32)), at(top + n * .3)], b: [at(x + m * neck), at(top + n * .7)], c: [at(x + m * neck), at(top + n)],
+          d: [at(x + m * neck), at(Math.max(top + n, y - p))], e: [at(x + m * neck), at(y - p * .4)], f: [at(x + m * tip), at(y - tip * .55)], g: [at(x + m * tip), at(y)] });
+        const l = side(-1), r = side(1);
+        return `M${l.up}C${l.a} ${l.b} ${l.c}L${l.d}C${l.e} ${l.f} ${l.g}A${at(tip)} ${at(tip)} 0 0 0 ${r.g}C${r.f} ${r.e} ${r.d}L${r.c}C${r.b} ${r.a} ${r.up}`;
+      };
+      const pool = svg.querySelector('[data-charco-cera]');
+      pool.setAttribute('d', `M${TAPA.x - 22} ${TAPA.y}a22 1.5 0 1 0 44 0a22 1.5 0 1 0 -44 0Z`);
+      glint.setAttribute('cy', round(TAPA.y - .3));
       function render(t) {
         const { s, opacity } = cycle(t, 7.1, 7.6, 8.3);
         const lit = 1 - smooth((s - .5) / .4);
         const flicker = 1 + .06 * Math.sin(t * 13);
-        flame.setAttribute('transform', `translate(120 53) scale(${round(Math.max(lit, .001) * flicker)} ${round(Math.max(lit, .001) * flicker * (1 + .04 * Math.sin(t * 21)))})`);
+        flame.setAttribute('transform', `translate(${PABILO.x} ${PABILO.y}) scale(${round(Math.max(lit, .001) * flicker)} ${round(Math.max(lit, .001) * flicker * (1 + .04 * Math.sin(t * 21)))})`);
         flameGroup.setAttribute('opacity', round(opacity));
         drips.forEach((drip, i) => {
-          const y = 66 + drip.length * easeOut((s - .6 - drip.delay) / 2.6);
+          const top = edge(drip.x), y = top + 2 + drip.length * easeOut((s - .6 - drip.delay) / 2.6);
           solidDrips[i].setAttribute('d', dripPath(drip.x, y));
           liquidDrips[i].setAttribute('d', dripPath(drip.x, y));
-          dripShines[i].setAttribute('d', y > 70 ? `M${drip.x - .7} 67V${round(y - 1)}` : '');
+          dripShines[i].setAttribute('d', y > top + 6 ? `M${drip.x - .5} ${round(top + 5)}V${round(y - .6)}` : '');
         });
         const fluid = 1 - smooth((s - 2.8) / 2.6);
         liquid.setAttribute('opacity', round(fluid));
@@ -951,8 +967,8 @@
           if (age < 0 || age >= 1.6) continue;
           const k = age / 1.6;
           const node = smoke[n % smoke.length];
-          node.setAttribute('cx', round(120 + 4 * Math.sin(age * 3 + n)));
-          node.setAttribute('cy', round(50 - 30 * easeOut(k)));
+          node.setAttribute('cx', round(PABILO.x + 4 * Math.sin(age * 3 + n) * k));
+          node.setAttribute('cy', round(PABILO.y - 3 - 32 * easeOut(k)));
           node.setAttribute('r', round(1.5 + 4 * k));
           node.setAttribute('opacity', round(.45 * (1 - k)));
         }
@@ -961,7 +977,8 @@
       return { render, duration: 8.3, still: 4.2 };
     },
 
-    // Evaporación: la camiseta gotea, suelta vapor y se aclara al secarse.
+    // Evaporación: la camiseta gotea, suelta vapor y se aclara al secarse. Está dibujada, seca;
+    // lo mojado se pinta encima, recortado con su contorno, y se va borrando.
     evaporacion(svg) {
       const moving = svg.querySelector('[data-c-mov]');
       const wet = svg.querySelector('[data-mojada]');
@@ -974,7 +991,7 @@
       function render(t) {
         const { s, opacity } = cycle(t, 7.4, 7.9, 8.6);
         const w = wetness(s);
-        wet.setAttribute('opacity', round(.9 * w));
+        wet.setAttribute('opacity', round(w));
         const k = Math.pow(w, .6);
         patches.forEach(p => {
           p.node.setAttribute('rx', round(p.rx * k));
@@ -1009,14 +1026,15 @@
       return { render, duration: 8.6, still: 3.6 };
     },
 
-    // Condensación: el vapor del aire forma gotitas en la pared fría del vaso.
+    // Condensación: el vapor del aire forma gotitas en la pared fría del vaso. El vaso, con su
+    // agua y sus hielos, está dibujado; `wall` da sus dos orillas a cada altura.
     condensacion(svg) {
       const groups = [svg.querySelector('[data-c-mov]'), svg.querySelector('[data-c-mov2]')];
       const ring = svg.querySelector('[data-anillo]');
       const rand = random(29);
-      const wall = (side, y) => side === 0 ? 84 + (y - 36) * 7 / 97 : 156 - (y - 36) * 7 / 97;
+      const wall = (side, y) => side === 0 ? mix(85.93, 88.25, (y - 33.22) / 97.34) : mix(154.04, 151.75, (y - 33.22) / 97.34);
       const drops = Array.from({ length: 34 }, (_, i) => {
-        const y = 44 + rand() * 82;
+        const y = 47 + rand() * 78;
         // Un tercio de las gotas queda sobre el contorno: así se leen por fuera del vaso.
         const onEdge = i % 3 === 0;
         const side = i % 2;
@@ -1055,8 +1073,8 @@
           d.glint.setAttribute('r', round(r * .3));
         }
         const wetBase = smooth((s - 5.3) / 1.6);
-        ring.setAttribute('rx', round(38 * wetBase));
-        ring.setAttribute('ry', round(2.8 * wetBase));
+        ring.setAttribute('rx', round(34 * wetBase));
+        ring.setAttribute('ry', round(2.6 * wetBase));
         vapor.forEach((node, i) => {
           const period = 1.7;
           const cycleIndex = Math.floor((s + i * .17) / period);
@@ -1064,7 +1082,7 @@
           const active = s > .3 && s < 5.6;
           const left = i % 2 === 0;
           const y = 50 + hash(cycleIndex * 10 + i, 4) * 70;
-          const startX = left ? 48 + hash(cycleIndex * 10 + i, 5) * 20 : 172 + hash(cycleIndex * 10 + i, 5) * 20;
+          const startX = left ? 50 + hash(cycleIndex * 10 + i, 5) * 18 : 172 + hash(cycleIndex * 10 + i, 5) * 18;
           const endX = left ? wall(0, y) - 1 : wall(1, y) + 1;
           node.setAttribute('cx', round(mix(startX, endX, easeIn(k))));
           node.setAttribute('cy', round(y));
@@ -1077,109 +1095,125 @@
     },
 
     // Sublimación: la naftalina en la cuchara, calentada suave sobre el mechero,
-    // se encoge y suelta vapor sin pasar por líquido.
+    // se encoge y suelta vapor sin pasar por líquido. La cuchara con su soporte,
+    // el mechero y las bolitas están dibujados; aquí se mueven la flama, el
+    // vapor y el tamaño de las bolitas. El radio baja parejo: la superficie
+    // suelta vapor siempre al mismo ritmo, y por eso la chica se acaba primero.
     sublimacion(svg) {
+      const CX = 78, CUENCO = 47.35, BOCA = 78.2;           // el centro del cuenco y la boca del mechero
       const moving = svg.querySelector('[data-c-mov]');
-      const flame = svg.querySelector('[data-flama-mechero]');
-      const balls = [[103.5, 4.6], [111.5, 4.2], [118.6, 3.6]].map(([x, r]) => {
-        const g = make('g', {}, svg.querySelector('[data-bolitas]'));
-        return {
-          x, r,
-          shade: make('circle', { class: 'escena__naftalina-sombra', r: 0 }, g),
-          light: make('circle', { class: 'escena__naftalina', r: 0 }, g),
-          glint: make('circle', { class: 'escena__brillo', r: 0 }, g)
-        };
-      });
-      const vapor = Array.from({ length: 14 }, () => make('circle', { class: 'escena__vapor', r: 0 }, svg.querySelector('[data-vapor]')));
-      const floor = 48.4;
+      const [outer, inner] = svg.querySelectorAll('[data-flama-mechero] path');
+      const R = [5.1, 4.7, 4.1], INICIO = .9, FIN = 8.2, V = R[0] / (FIN - INICIO);
+      const balls = [...svg.querySelectorAll('[data-bolitas] image')];
+      const CADA = .06, VIDA = 2.9;                          // sale una bocanada cada .06 s y se deshace en 2.9
+      const vapor = Array.from({ length: Math.ceil(VIDA / CADA) }, () => make('circle', { class: 'escena__vapor', r: 0 }, svg.querySelector('[data-vapor]')));
+      const radii = s => R.map(r => Math.max(0, r - V * Math.max(0, s - INICIO)));
+      // Al encogerse se siguen tocando, juntas en lo más hondo; quedan apoyadas detrás de la orilla de enfrente.
+      function places(r) {
+        let x = CX - r[0] - r[1] - r[2];
+        return r.map(q => { const cx = x + q; x += 2 * q; return [cx, CUENCO + 5 * Math.sqrt(1 - ((cx - CX) / 15.4) ** 2) + .8 - q]; });
+      }
+      function flame(h, w, sway, y = BOCA) {
+        return `M${round(CX - w)} ${y}C${round(CX - w * 1.15)} ${round(y - h * .35)} ${round(CX - w * .5 + sway * .5)} ${round(y - h * .75)} ${round(CX + sway)} ${round(y - h)}`
+          + `C${round(CX + w * .5 + sway * .5)} ${round(y - h * .75)} ${round(CX + w * 1.15)} ${round(y - h * .35)} ${round(CX + w)} ${y}Z`;
+      }
       function render(t) {
-        const { s, opacity } = cycle(t, 7.2, 7.7, 8.4);
-        const flick = 1 + .07 * Math.sin(t * 13.3) + .03 * Math.sin(t * 29);
-        flame.setAttribute('transform', `translate(112 94) rotate(${round(2 * Math.sin(t * 6.1))}) scale(${round(1 - .03 * Math.sin(t * 11))} ${round(flick)})`);
-        const gone = smooth((s - .6) / 5.8);
-        const k = Math.cbrt(Math.max(0, 1 - gone));
-        balls.forEach(b => {
-          const r = b.r * k;
-          const cy = floor - r;
-          b.shade.setAttribute('cx', b.x); b.shade.setAttribute('cy', round(cy)); b.shade.setAttribute('r', round(r));
-          b.light.setAttribute('cx', round(b.x - r * .12)); b.light.setAttribute('cy', round(cy - r * .12)); b.light.setAttribute('r', round(r * .86));
-          b.glint.setAttribute('cx', round(b.x - r * .38)); b.glint.setAttribute('cy', round(cy - r * .42)); b.glint.setAttribute('r', round(r * .2));
+        const { s, opacity } = cycle(t, 9, 9.6, 10.4);
+        outer.setAttribute('d', flame(15.5 + .5 * Math.sin(t * 7.3) + .3 * Math.sin(t * 12.1), 2.9, .35 * Math.sin(t * 4.1)));
+        inner.setAttribute('d', flame(7 + .25 * Math.sin(t * 8.7), 1.8, .12 * Math.sin(t * 5.3)));
+        const r = radii(s), at = places(r);
+        balls.forEach((node, i) => {
+          const side = 2 * r[i] * 160 / 158.6;                 // la bolita llena 158.6 de los 160 de su imagen
+          node.setAttribute('x', round(at[i][0] - side / 2)); node.setAttribute('y', round(at[i][1] - side / 2));
+          node.setAttribute('width', round(side)); node.setAttribute('height', round(side));
         });
         vapor.forEach(node => node.setAttribute('r', 0));
-        const latest = Math.floor((Math.min(s, 6.6) - .8) / .16);
-        for (let n = Math.max(0, latest - 13); n <= latest; n += 1) {
-          const born = .8 + n * .16;
-          const age = s - born;
-          if (age < 0 || age >= 2.1) continue;
-          const life = age / 2.1;
-          const source = balls[n % balls.length];
-          const strength = Math.cbrt(Math.max(0, 1 - smooth((born - .6) / 5.8)));
-          if (strength < .15) continue;
-          const node = vapor[n % vapor.length];
-          node.setAttribute('cx', round(source.x + 3 * Math.sin(age * 2.6 + n) + 8 * life));
-          node.setAttribute('cy', round(floor - 6 - 42 * easeOut(life)));
-          node.setAttribute('r', round(2.5 + 7 * life));
-          node.setAttribute('opacity', round(.55 * strength * (1 - life) * Math.min(1, age / .25)));
+        // El vapor de las tres se junta en una sola columna, que ondula al subir y se deshace.
+        const latest = Math.floor((s - INICIO) / CADA);
+        for (let n = Math.max(0, latest - vapor.length + 1); n <= latest; n += 1) {
+          const born = INICIO + n * CADA, age = s - born, life = age / VIDA;
+          if (life < 0 || life >= 1) continue;
+          const i = n % 3, before = radii(born), size = before[i] / R[0];
+          if (size < .08) continue;                            // esa bolita ya se acabó
+          const [x, y] = places(before)[i], node = vapor[n % vapor.length], lado = (n * .618034) % 1 * 2 - 1;
+          const junta = 1 - .7 * smooth(Math.min(1, life * 2.2)), onda = 4.2 * life * Math.sin(2 * t - 4.4 * life);
+          node.setAttribute('cx', round(CX + (x - CX) * junta + onda + lado * 3.4 * life + 2.5 * life * life));
+          node.setAttribute('cy', round(y - .6 * before[i] - 35 * life ** .92));
+          node.setAttribute('r', round(1.9 + 5 * life));
+          node.setAttribute('opacity', round(.3 * Math.sqrt(size) * (1 - life) ** 1.25 * Math.min(1, age / .4)));
         }
         moving.setAttribute('opacity', round(opacity));
       }
-      return { render, duration: 8.4, still: 3.4 };
+      return { render, duration: 10.4, still: 3.6 };
     },
 
-    // Deposición: la escarcha crece en ramas desde las orillas del vidrio.
+    // Deposición: la escarcha crece en plumas desde las orillas del vidrio, como en una ventana de verdad:
+    // de cada tallo salen ramas a 60°, porque así acomoda el hielo sus moléculas, y de las ramas, otras más
+    // chicas. La ventana está dibujada y sus cuatro vidrios son huecos: atrás se ve la noche.
     deposicion(svg) {
       const moving = svg.querySelector('[data-c-mov]');
       const layer = svg.querySelector('[data-escarcha]');
       const rand = random(41);
-      const segments = [];
-      const toRad = deg => deg * Math.PI / 180;
-      function branch(x, y, angle, length, level, birth) {
-        const x2 = x + Math.cos(angle) * length, y2 = y + Math.sin(angle) * length;
-        const duration = length / 14;
-        segments.push({ x, y, x2, y2, birth, duration, level });
-        if (level >= 2) return;
-        const at = .55;
-        const bx = x + (x2 - x) * at, by = y + (y2 - y) * at;
-        for (const sign of [-1, 1]) {
-          branch(bx, by, angle + sign * toRad(55 + rand() * 15), length * (.42 + rand() * .12), level + 1, birth + duration * at);
+      const PANES = [[67.2, 20.1, 48.1, 47.3], [124.7, 20.1, 48.1, 47.3], [67.6, 76.2, 47.8, 47.9], [125.2, 76.2, 47.5, 47.9]];   // cada vidrio: x, y, ancho, alto
+      const SPEED = 7, STEP = 2.3, SIDE = Math.PI / 3;      // lo que crece un tallo en un segundo, cada cuánto echa ramas y a qué ángulo
+      const strokes = [];
+      // Un trazo de varias líneas que crecen a la vez: `reach` es la más larga.
+      function stroke(lines, width, birth, reach, speed) {
+        const node = make('path', { class: 'escena__escarcha', 'stroke-width': width, opacity: 0, d: lines.map(l => 'M' + l.map(p => `${round(p[0])} ${round(p[1])}`).join('L')).join('') }, layer);
+        strokes.push({ node, birth, reach, duration: reach / speed, last: -1 });
+      }
+      function feather(x, y, angle, length, birth) {
+        const bend = (rand() - .5) * .05, stem = [[x, y]];
+        const sides = [];
+        let a = angle;
+        for (let d = 0; d < length; d += STEP) {
+          a += bend;
+          x += Math.cos(a) * STEP; y += Math.sin(a) * STEP;
+          stem.push([x, y]);
+          const u = (d + STEP) / length, size = length * .42 * (1 - u) ** .75 * Math.min(1, .45 + u * 3) * (.82 + rand() * .36);
+          if (size > .8) sides.push({ x, y, a, size, at: birth + (d + STEP) / SPEED });
+        }
+        stroke([stem], .75, birth, length + STEP, SPEED);
+        for (const q of sides) {
+          const main = [], small = [];
+          for (const sign of [-1, 1]) {
+            const b = q.a + sign * SIDE, tip = [q.x + Math.cos(b) * q.size, q.y + Math.sin(b) * q.size];
+            main.push([[q.x, q.y], tip]);
+            for (let e = 1.6; e < q.size - .7; e += 1.7) {
+              const px = q.x + Math.cos(b) * e, py = q.y + Math.sin(b) * e, l = Math.min(1.9, (q.size - e) * .5);
+              for (const turn of [-1, 1]) small.push([[px, py], [px + Math.cos(b + turn * SIDE) * l, py + Math.sin(b + turn * SIDE) * l]]);
+            }
+          }
+          stroke(main, .48, q.at, q.size, SPEED * .6);
+          if (small.length) stroke(small, .3, q.at + q.size / (SPEED * .6) * .45, 1.9, 2.4);
         }
       }
-      function seed(x, y, angle, birth) {
-        let px = x, py = y, a = angle, b = birth;
-        for (let i = 0; i < 3; i += 1) {
-          const length = 9 + rand() * 4;
-          branch(px, py, a, length, 0, b);
-          px += Math.cos(a) * length; py += Math.sin(a) * length;
-          b += length / 14;
-          a += (rand() - .5) * .5;
-        }
-      }
-      [[60, 20], [124, 20], [60, 80], [124, 80]].forEach(([x, y]) => {
-        seed(x + 2, y + 50, toRad(-50 + (rand() - .5) * 14), .4 + rand() * 1.6);
-        seed(x + 54, y + 50, toRad(-130 + (rand() - .5) * 14), .4 + rand() * 1.6);
-        seed(x + 18 + rand() * 20, y + 51, toRad(-90 + (rand() - .5) * 24), 1.2 + rand() * 1.8);
-        seed(x + 2, y + 2, toRad(45 + (rand() - .5) * 14), 2 + rand() * 1.8);
-      });
-      segments.forEach(seg => {
-        seg.node = make('line', { class: 'escena__escarcha', x1: round(seg.x), y1: round(seg.y), x2: round(seg.x), y2: round(seg.y), 'stroke-width': [1.4, 1, .7][seg.level] }, layer);
+      PANES.forEach(([x, y, w, h]) => {
+        const turn = v => (rand() - .5) * v;
+        feather(x, y + h, -.86 + turn(.2), 24 + rand() * 6, .4 + rand() * 1.2);
+        feather(x + w, y + h, -2.28 + turn(.2), 22 + rand() * 6, .4 + rand() * 1.2);
+        feather(x + w * (.4 + rand() * .2), y + h, -Math.PI / 2 + turn(.35), 13 + rand() * 5, 1.2 + rand() * 1.4);
+        feather(x, y, .8 + turn(.2), 15 + rand() * 5, 1.4 + rand() * 1.4);
+        feather(x + w, y + h * (.3 + rand() * .15), Math.PI + turn(.4), 9 + rand() * 4, 2 + rand() * 1.4);
       });
       const vapor = Array.from({ length: 10 }, () => make('circle', { class: 'escena__punto-vapor', r: 0 }, svg.querySelector('[data-vapor-puntos]')));
       function render(t) {
         const { s, opacity } = cycle(t, 7.8, 8.3, 8.8);
-        for (const seg of segments) {
-          const g = clamp((s - seg.birth) / seg.duration);
-          seg.node.setAttribute('x2', round(seg.x + (seg.x2 - seg.x) * g));
-          seg.node.setAttribute('y2', round(seg.y + (seg.y2 - seg.y) * g));
-          seg.node.setAttribute('opacity', g > 0 ? 1 : 0);
+        for (const q of strokes) {
+          const g = clamp((s - q.birth) / q.duration);
+          if (g === q.last) continue;                        // ya creció entero, o todavía no nace
+          q.last = g;
+          q.node.setAttribute('opacity', g > 0 ? 1 : 0);
+          q.node.setAttribute('stroke-dasharray', g < 1 ? `${round(q.reach * g)} 99` : 'none');
         }
         vapor.forEach((node, i) => {
           const period = 1.6;
           const index = Math.floor((s + i * .16) / period);
           const k = ((s + i * .16) % period) / period;
-          const pane = [[60, 20], [124, 20], [60, 80], [124, 80]][i % 4];
-          node.setAttribute('cx', round(pane[0] + 6 + hash(index * 10 + i, 7) * 44));
-          node.setAttribute('cy', round(pane[1] + 6 + hash(index * 10 + i, 8) * 30 + 8 * k));
-          node.setAttribute('r', s > .3 && s < 5.5 ? 1.1 : 0);
+          const pane = PANES[i % 4];
+          node.setAttribute('cx', round(pane[0] + 5 + hash(index * 10 + i, 7) * (pane[2] - 10)));
+          node.setAttribute('cy', round(pane[1] + 5 + hash(index * 10 + i, 8) * (pane[3] - 20) + 8 * k));
+          node.setAttribute('r', s > .3 && s < 5.5 ? .8 : 0);
           node.setAttribute('opacity', round(.7 * Math.sin(Math.PI * k)));
         });
         moving.setAttribute('opacity', round(opacity));

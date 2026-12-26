@@ -738,7 +738,8 @@ function escalaph(svg) {
    mezcla con oxígeno antes de arder: flama azul, corta, con su cono interior,
    y combustión completa (CO₂ + H₂O). Con la entrada cerrada, el oxígeno sólo
    llega por fuera: flama amarilla, alta y temblorosa; el amarillo es hollín
-   incandescente y parte de él escapa como humo negro (C y CO). */
+   incandescente y parte de él escapa como humo negro (C y CO).
+   El mechero es una ilustración: ./img/bunsen-abierto.webp y ./img/bunsen-cerrado.webp, iguales salvo su anillo. */
 const MODOS_FLAMA = {
   abierto: {
     ecuacion: [['CH', null], ['4', 'sub'], [' + 2O', null], ['2', 'sub'], [' → CO', null], ['2', 'sub'], [' + 2H', null], ['2', 'sub'], ['O', null]],
@@ -762,7 +763,8 @@ function mechero(svg) {
   const panel = root.querySelector('[data-mechero-texto]');
   const textos = {};
   root.querySelectorAll('[data-texto-aire]').forEach(node => { textos[node.dataset.textoAire] = node.innerHTML; });
-  const CX = 112, BOCA = 132;
+  // La boca del tubo mide 11.4 de ancho y queda en (CX, BOCA); la base se apoya en y = 268.
+  const CX = 112, BOCA = 140, KB = .2035;
   // Degradados verticales: la flama no tiene bordes de color duros. El azul se
   // aclara en el cono y se desvanece en la punta; el amarillo nace azul en la
   // base y termina anaranjado arriba.
@@ -777,14 +779,26 @@ function mechero(svg) {
     [.9, 'escena__parada-punta', .85], [1, 'escena__parada-punta', .2]]);
   const suave = make('filter', { id: 'flama-borde', x: '-20%', y: '-10%', width: '140%', height: '120%' }, defs);
   make('feGaussianBlur', { stdDeviation: .9 }, suave);
-  // Manguera, base, tubo y collarín de aire
-  make('path', { d: 'M86 212C60 212 46 216 24 226', class: 'escena__manguera' }, svg);
-  make('path', { d: `M70 222H154L146 210H78Z`, class: 'escena__mechero-base' }, svg);
-  make('rect', { x: CX - 8, y: BOCA, width: 16, height: 80, rx: 1.5, class: 'escena__mechero-tubo' }, svg);
-  const collar = make('g', {}, svg);
-  make('rect', { x: CX - 10, y: 182, width: 20, height: 14, rx: 2, class: 'escena__mechero-collar' }, collar);
-  const huecos = [CX - 6, CX + 1].map(x => make('rect', { x, y: 186, width: 5, height: 6, rx: 1, class: 'escena__mechero-hueco' }, collar));
-  text(svg, CX + 16, 193, 'entrada de aire', 'escena__clave escena__clave--chica');
+  // En la tele, el dibujo se cierra sobre lo que tiene, para verse más grande; arriba cabe el humo.
+  const acomodar = () => {
+    svg.setAttribute('viewBox', document.documentElement.hasAttribute('data-proyeccion') ? '12 -28 290 328' : '0 -28 400 328');
+    svg.dispatchEvent(new CustomEvent('tercial:cambia', { bubbles: true }));
+  };
+  acomodar();
+  new MutationObserver(acomodar).observe(document.documentElement, { attributes: true, attributeFilter: ['data-proyeccion'] });
+  // El mechero cerrado y, encima, el abierto, que aparece y se va. La manguera del dibujo sigue hacia la izquierda y se
+  // desvanece: es su misma orilla, estirada.
+  const dibujo = (nombre, attrs, parent = svg) => make('image', { href: `./img/bunsen-${nombre}.webp`, ...attrs }, parent);
+  const sitio = { x: 57.6, y: 138.37, width: 388 * KB, height: 640 * KB };
+  const fin = make('linearGradient', { id: 'manguera-fin', gradientUnits: 'userSpaceOnUse', x1: 26, y1: 0, x2: 48, y2: 0 }, defs);
+  make('stop', { 'stop-color': '#000' }, fin);
+  make('stop', { offset: 1, 'stop-color': '#fff' }, fin);
+  const corte = make('mask', { id: 'manguera', maskUnits: 'userSpaceOnUse', x: 24, y: 250, width: 40, height: 24 }, defs);
+  make('rect', { x: 24, y: 250, width: 36.04, height: 24, fill: 'url(#manguera-fin)' }, corte);
+  dibujo('cerrado', sitio);
+  const abierto = dibujo('abierto', sitio);
+  dibujo('cerrado', { width: 388, height: 640, preserveAspectRatio: 'none', transform: `translate(-156.2 138.37) scale(18.02 ${KB})` }, make('g', { mask: 'url(#manguera)' }, svg));
+  text(svg, CX + 15, 236, 'entrada de aire', 'escena__clave escena__clave--chica');
 
   const humo = make('g', {}, svg);
   const flamaAmarilla = make('g', {}, svg);
@@ -802,44 +816,44 @@ function mechero(svg) {
     fase: i / 14, dx: ((i * 37) % 11 - 5) * .9
   }));
 
-  function forma(h, w, sway, ondas, t, y0 = BOCA) {
-    // Contorno de flama: base en la boca del tubo (o más arriba) y punta que se mece.
+  function forma(h, w, b, sway, ondas, t, y0 = BOCA) {
+    // Contorno de flama: sale de la boca del tubo, con 2b de ancho, se abre y termina en una punta que se mece.
     const tipX = CX + sway, tipY = y0 - h;
     const o1 = ondas * ruidoB(t * 1.3), o2 = ondas * ruidoC(t * 1.1);
-    return `M${round(CX - w)} ${y0}` +
+    return `M${round(CX - b)} ${y0}` +
       `C${round(CX - w * 1.15 + o1)} ${round(y0 - h * .35)} ${round(CX - w * .55 + o2 + sway * .5)} ${round(y0 - h * .75)} ${round(tipX)} ${round(tipY)}` +
-      `C${round(CX + w * .55 - o1 + sway * .5)} ${round(y0 - h * .75)} ${round(CX + w * 1.15 - o2)} ${round(y0 - h * .35)} ${round(CX + w)} ${y0}Z`;
+      `C${round(CX + w * .55 - o1 + sway * .5)} ${round(y0 - h * .75)} ${round(CX + w * 1.15 - o2)} ${round(y0 - h * .35)} ${round(CX + b)} ${y0}Z`;
   }
 
   let modo = null, mezcla = 1, objetivo = 1, reloj = 0;
   function armarRotulos(clave) {
     rotulos.innerHTML = '';
     const posiciones = clave === 'abierto'
-      ? { interior: [CX + 6, BOCA - 18], exterior: [CX + 12, BOCA - 52] }
-      : { base: [CX + 9, BOCA - 6], exterior: [CX + 18, BOCA - 70], humo: [CX + 14, BOCA - 118] };
+      ? { interior: [CX + 6, BOCA - 18], exterior: [CX + 14, BOCA - 50] }
+      : { base: [CX + 13, BOCA - 6], exterior: [CX + 22, BOCA - 62], humo: [CX + 16, BOCA - 124] };
     MODOS_FLAMA[clave].rotulos.forEach(([texto, parte]) => {
       const [x, y] = posiciones[parte];
       make('path', { d: `M${x} ${y}H${x + 40}`, class: 'escena__guia' }, rotulos);
       text(rotulos, x + 46, y + 4, texto, 'escena__clave');
     });
     if (ecuacion) ecuacion.remove();
-    ecuacion = formula(svg, 24, 246, MODOS_FLAMA[clave].ecuacion, 'escena__ecuacion');
+    ecuacion = formula(svg, 24, 294, MODOS_FLAMA[clave].ecuacion, 'escena__ecuacion');
   }
 
   function draw() {
     const t = reloj;
     const k = smooth(mezcla);           // 1 = abierto (azul), 0 = cerrado (amarillo)
-    // Collarín: los huecos se ven cuando la entrada está abierta.
-    huecos.forEach(hc => fade(hc, k));
+    // El anillo: sus ventanas se ven cuando la entrada está abierta.
+    fade(abierto, k);
     // Flama azul: corta y firme, con un temblor pequeño.
     const hAzul = 70 * (1 + .03 * ruidoA(t * 3));
-    exterior.setAttribute('d', forma(hAzul, 11, 1.2 * ruidoB(t * 2.4), 1, t * 2));
-    interior.setAttribute('d', forma(28 * (1 + .02 * ruidoC(t * 4)), 6.5, .4 * ruidoA(t * 3), .4, t * 3));
+    exterior.setAttribute('d', forma(hAzul, 13.5, 5.4, 1.2 * ruidoB(t * 2.4), 1, t * 2));
+    interior.setAttribute('d', forma(28 * (1 + .02 * ruidoC(t * 4)), 6, 4, .4 * ruidoA(t * 3), .4, t * 3));
     fade(flamaAzul, k);
     // Flama amarilla: alta, ancha y temblorosa.
     const hAm = 112 * (1 + .07 * ruidoA(t * 1.6));
     const sway = 7 * ruidoB(t * .9);
-    amarilla.setAttribute('d', forma(hAm, 15, sway, 4, t));
+    amarilla.setAttribute('d', forma(hAm, 23, 5.4, sway, 4, t));
     fade(flamaAmarilla, 1 - k);
     // Hollín: sube desde la punta y se desvanece.
     hollin.forEach(p => {
@@ -903,6 +917,7 @@ function aforo(svg) {
   const R = D.radios, BOCA = D.boca, MARCA = D.marca, HOMBRO = D.hombro;
   const R_CUELLO = R[R.length - 1], VIDRIO = 1.4;
   const PX = CX, PY = sy(150);                     // la mano agita desde el cuello
+  const PISETA = { x: -2.07, y: -31.21, ancho: 61.84, alto: 121.6 };   // desde la punta del pico
   const azulDe = c => 1 - Math.exp(-3.4 * Math.max(0, c));
 
   // Volumen hasta cada milímetro: troncos de cono, igual que en aforo.py.
@@ -1001,20 +1016,31 @@ function aforo(svg) {
   const capaPolvo = make('g', {}, svg);            // granos (giran con el matraz)
   const azul = make('path', { fill: `url(#${uid}-azul)` }, svg);
   const superficie = make('path', { class: 'aforo__superficie' }, svg);
+  // Matraz, embudo, vidrio de reloj y piseta son ilustraciones: ./img/lab-*.webp. El matraz está ajustado a los
+  // radios de AFORO (el líquido llega justo al vidrio) y el embudo, a los caminos de los granos.
+  const dibujo = (nombre, attrs, parent) => make('image', { href: `./img/lab-${nombre}.webp`, ...attrs }, parent);
+  const embudo = make('g', {}, svg);
+  dibujo('embudo', { x: sx(-19.5), y: sy(BOCA + 27), width: 39, height: 44 }, embudo);
+  const chorro = make('path', { class: 'aforo__chorro' }, svg);
+  const gota = make('circle', { r: R_GOTA, class: 'aforo__gota' }, svg);
   const matraz = make('g', {}, svg);
-  // Vidrio: el trazo va por fuera del perfil interior, así el líquido llega justo al vidrio.
-  const labio = R_CUELLO + VIDRIO / 2 + 1.6;
-  const contorno = [[sx(-labio), sy(BOCA)]];
-  for (let y = BOCA; y >= 0; y--) contorno.push([sx(-R[y] - VIDRIO / 2), sy(y)]);
-  contorno.push([sx(-R[0] - VIDRIO / 2), sy(-VIDRIO / 2)], [sx(R[0] + VIDRIO / 2), sy(-VIDRIO / 2)]);
-  for (let y = 0; y <= BOCA; y++) contorno.push([sx(R[y] + VIDRIO / 2), sy(y)]);
-  contorno.push([sx(labio), sy(BOCA)]);
-  make('path', { d: 'M' + contorno.map(p => `${round(p[0])} ${round(p[1])}`).join('L'), class: 'aforo__vidrio' }, matraz);
-  make('path', { d: `M${sx(-R_CUELLO - 2.6)} ${sy(MARCA)}H${sx(R_CUELLO + 2.6)}`, class: 'aforo__marca' }, matraz);
-  text(matraz, CX, sy(62), '250 mL', 'aforo__rotulo', { 'text-anchor': 'middle' });
-  text(matraz, CX, sy(55), '20 °C', 'aforo__rotulo', { 'text-anchor': 'middle' });
   const tapon = make('g', {}, matraz);
-  make('path', { d: `M${sx(-R_CUELLO + .2)} ${sy(BOCA - 9)}V${sy(BOCA + 2)}H${sx(-R_CUELLO - 3)}V${sy(BOCA + 6.5)}H${sx(R_CUELLO + 3)}V${sy(BOCA + 2)}H${sx(R_CUELLO - .2)}V${sy(BOCA - 9)}Z`, class: 'aforo__tapon' }, tapon);
+  dibujo('matraz', { x: sx(-43), y: sy(207), width: 86, height: 211 }, matraz);
+  make('path', { d: `M${sx(-R_CUELLO - 2.6)} ${sy(MARCA)}H${sx(R_CUELLO + 2.6)}`, class: 'aforo__marca' }, matraz);
+  make('rect', { x: sx(-16), y: sy(56), width: 32, height: 18.5, rx: 1.6, class: 'aforo__etiqueta' }, matraz);
+  text(matraz, CX, sy(48.6), '250 mL', 'aforo__rotulo', { 'text-anchor': 'middle' });
+  text(matraz, CX, sy(41), '20 °C', 'aforo__rotulo', { 'text-anchor': 'middle' });
+  // Tapón y gotero: con borde de papel y luz de la izquierda, como las ilustraciones.
+  const luz = (id, clase) => {
+    const g = make('linearGradient', { id: `${uid}-${id}` }, defs);
+    [0, .28, 1].forEach((offset, i) => make('stop', { offset, class: `${clase} ${clase}--${i + 1}` }, g));
+    return `url(#${uid}-${id})`;
+  };
+  const recortado = (d, fill, parent) => {
+    make('path', { d, class: 'aforo__papel' }, parent);
+    make('path', { d, fill, class: 'aforo__contorno' }, parent);
+  };
+  recortado(`M${sx(-R_CUELLO + .2)} ${sy(BOCA - 9)}V${sy(BOCA + 2)}H${sx(-R_CUELLO - 3)}V${sy(BOCA + 6.5)}H${sx(R_CUELLO + 3)}V${sy(BOCA + 2)}H${sx(R_CUELLO - .2)}V${sy(BOCA - 9)}Z`, luz('tapon', 'aforo__plastico'), tapon);
 
   const circulos = granos.map(g => make('circle', { r: g.r, class: 'aforo__grano' }, capaPolvo));
 
@@ -1025,33 +1051,25 @@ function aforo(svg) {
   const INCL = -18 * Math.PI / 180, LABIO = [sx(-2.2), sy(D.papel - 1.6)];
   const enVidrio = (u, v) => [LABIO[0] + u * Math.cos(INCL) + v * Math.sin(INCL), LABIO[1] + u * Math.sin(INCL) - v * Math.cos(INCL)];
   const fondoVidrio = u => -4.2 * 4 * (u / 40) * (1 - u / 40);   // el vidrio es cóncavo: baja hasta 4.2 mm
-  const curva = [];
-  for (let u = 0; u <= 40; u += 2) curva.push(enVidrio(u, fondoVidrio(u)));
-  make('path', { d: 'M' + curva.map(p => `${round(p[0])} ${round(p[1])}`).join('L'), class: 'aforo__vidrio aforo__vidrio-reloj' }, papel);
+  dibujo('vidrio-reloj', { x: -.35, y: -.72, width: 40.73, height: 7.72, transform: `translate(${round(LABIO[0])} ${round(LABIO[1])}) rotate(-18)` }, papel);
   const montonPapel = make('path', { class: 'aforo__polvo' }, papel);
   function montonEnVidrio(f) {
     if (f <= 0) return 'M0 0';
     const a = 20 - 13 * Math.sqrt(f), b = 20 + 13 * Math.sqrt(f), alto = 5.5 * Math.sqrt(f);
     const pts = [];
-    for (let k = 0; k <= 12; k++) { const u = mix(a, b, k / 12); pts.push(enVidrio(u, fondoVidrio(u) + 0.7)); }
+    for (let k = 0; k <= 12; k++) { const u = mix(a, b, k / 12); pts.push(enVidrio(u, fondoVidrio(u))); }
     for (let k = 12; k >= 0; k--) {
       const u = mix(a, b, k / 12), w = (u - a) / (b - a);
-      pts.push(enVidrio(u, fondoVidrio(u) + 0.7 + alto * Math.sin(Math.PI * w) ** 0.8));
+      pts.push(enVidrio(u, fondoVidrio(u) + alto * Math.sin(Math.PI * w) ** 0.8));
     }
     return 'M' + pts.map(p => `${round(p[0])} ${round(p[1])}`).join('L') + 'Z';
   }
-  const embudo = make('g', {}, svg);
-  make('path', { d: `M${sx(-17)} ${sy(BOCA + 24)}L${sx(-4.4)} ${sy(BOCA + 7)}V${sy(BOCA - 15)}M${sx(17)} ${sy(BOCA + 24)}L${sx(4.4)} ${sy(BOCA + 7)}V${sy(BOCA - 15)}`, class: 'aforo__vidrio' }, embudo);
+  // La piseta va parada junto al cuello, con el pico sobre la boca.
   const piseta = make('g', {}, svg);
-  // Botella de plástico inclinada arriba a la derecha (sale del cuadro) y su boquilla doblada.
-  make('path', { d: `M${sx(43)} ${-6}L${sx(49)} ${18}Q${sx(50)} ${22} ${sx(54)} ${21}L${sx(80)} ${14}Q${sx(84)} ${13} ${sx(83)} ${9}L${sx(78)} ${-6}`, class: 'aforo__botella' }, piseta);
-  make('path', { d: `M${sx(41)} ${6}L${sx(46)} ${4.6}L${sx(48.5)} ${13}L${sx(43.5)} ${14.4}Z`, class: 'aforo__tapa-botella' }, piseta);
-  make('path', { d: `M${sx(44)} ${9.6}C${sx(30)} ${12} ${sx(0)} ${10} ${sx(0)} ${sy(BOCA + 16)}V${sy(BOCA + 10)}`, class: 'aforo__boquilla' }, piseta);
-  const chorro = make('path', { class: 'aforo__chorro' }, svg);
+  dibujo('piseta', { x: sx(PISETA.x), y: sy(BOCA + 10) + PISETA.y, width: PISETA.ancho, height: PISETA.alto }, piseta);
   const gotero = make('g', {}, svg);
-  make('path', { d: `M${sx(-1.8)} ${sy(BOCA + 28)}V${sy(BOCA + 11)}L${sx(-.7)} ${sy(BOCA + 5)}H${sx(.7)}L${sx(1.8)} ${sy(BOCA + 11)}V${sy(BOCA + 28)}`, class: 'aforo__vidrio' }, gotero);
-  make('rect', { x: sx(-3.6), y: sy(BOCA + 41), width: 7.2, height: 14, rx: 3.4, class: 'aforo__perilla' }, gotero);
-  const gota = make('circle', { r: R_GOTA, class: 'aforo__gota' }, svg);
+  recortado(`M${sx(-2.3)} ${sy(BOCA + 28)}V${sy(BOCA + 11)}L${sx(-1)} ${sy(BOCA + 5)}H${sx(1)}L${sx(2.3)} ${sy(BOCA + 11)}V${sy(BOCA + 28)}Z`, luz('tubo', 'aforo__cristal'), gotero);
+  recortado(`M${sx(-3)} ${sy(BOCA + 26.5)}V${sy(BOCA + 30)}C${sx(-4.6)} ${sy(BOCA + 33)} ${sx(-4.2)} ${sy(BOCA + 41)} ${sx(0)} ${sy(BOCA + 41)}S${sx(4.6)} ${sy(BOCA + 33)} ${sx(3)} ${sy(BOCA + 30)}V${sy(BOCA + 26.5)}Z`, luz('hule', 'aforo__hule'), gotero);
   const herramienta = text(svg, 148, 30, '', 'escena__clave');
 
   // Lupa del cuello: 4 veces, de 140 a 164 mm de altura.
@@ -1268,9 +1286,10 @@ function aforo(svg) {
     // Rótulo de la herramienta que se usa.
     const nombre = time < T.quita ? 'embudo' : time < T.gotero ? (time > T.quita + 0.5 ? 'piseta' : '') : time < T.tapon ? 'gotero' : 'tapón';
     escribe(herramienta, time > T.fin - 0.2 ? '' : nombre);
+    set(herramienta, nombre === 'piseta' ? { x: 158, y: 134, 'text-anchor': 'middle' } : { x: nombre === 'embudo' ? 143 : 136, y: 30, 'text-anchor': 'start' });
 
-    // Lupa: del llenado final hasta el fin (se oculta mientras se agita).
-    fade(lupa, smooth((time - T.llena2 - 1.2) / 0.5) * (th ? 0 : 1));
+    // Lupa: cuando se va la piseta y hasta el fin (se oculta mientras se agita).
+    fade(lupa, smooth((time - T.gotero) / 0.4) * (th ? 0 : 1));
     const lh = Math.max(h, LUPA.y0 - 2);
     const rb = R_CUELLO, borde = lh + ALTO_MENISCO;
     const lpoly = `M${lx(-rb)} ${LUPA.y + LUPA.h + 2}V${round(ly(borde))}Q${lx(0)} ${round(ly(lh - ALTO_MENISCO))} ${lx(rb)} ${round(ly(borde))}V${LUPA.y + LUPA.h + 2}Z`;

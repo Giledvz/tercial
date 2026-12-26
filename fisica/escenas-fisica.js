@@ -2,6 +2,8 @@
    cada escena es { update(dt), still() }; el reloj compartido sólo avanza las escenas
    visibles y, con movimiento reducido, cada una dibuja su cuadro final. */
 
+import { ALTO, cocheLado } from './coche.js?v=20261226-coche';
+
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const r2 = v => Math.round(v * 100) / 100;
@@ -21,11 +23,10 @@ function set(node, attrs) {
 }
 
 /* ---------------- El auto en la pista ----------------
-   Un auto compacto de verdad: 4.0 m de largo, 1.44 m de alto, 2.55 m entre ejes y
-   llantas de 0.31 m de radio que tocan el piso. La pista mide 25 m y cada metro son
-   14 px. El auto ya viene rodando cuando empieza el video (t = 0) y la imagen se
+   Un auto compacto de verdad (./coche.js): 4.0 m de largo, con las llantas en el piso. La
+   pista mide 25 m y cada metro son 14 px. El auto ya viene rodando cuando empieza el video (t = 0) y la imagen se
    congela al final, como una pausa: nunca frena de golpe. Las llantas giran lo que
-   avanza el auto (ángulo = distancia ÷ radio), así que no patinan. Cada segundo
+   avanza el auto, así que no patinan. Cada segundo
    queda una copia tenue con su tiempo: la distancia entre copias es la velocidad. */
 const MOVIMIENTOS = {
   mas5: { v: 5, x0: 3, T: 4 },
@@ -34,17 +35,8 @@ const MOVIMIENTOS = {
 };
 
 const S = 14, X0 = 25, PISO = 132, EJE = 151, LARGO_PISTA = 25;
-const RADIO = 0.31, PAUSA_INICIAL = 0.6;
+const PAUSA_INICIAL = 0.6;
 const xDe = x => X0 + x * S;
-
-// Contorno del auto mirando a la derecha: u hacia el frente, h hacia arriba, en metros.
-const CARROCERIA = [
-  [-2.0, 0.32], [-2.02, 0.74], [-1.98, 1.0], [-1.72, 1.36], [-1.45, 1.44], [0.15, 1.44],
-  [0.95, 0.98], [1.85, 0.83], [2.0, 0.68], [2.0, 0.36], [1.88, 0.3]
-];
-const EJES = [1.25, -1.3];
-const ARCO = 0.4;
-const VENTANA = [[0.78, 1.0], [0.12, 1.33], [-1.38, 1.33], [-1.62, 1.02]];
 
 for (const [clave, m] of Object.entries(MOVIMIENTOS)) {
   const fin = m.x0 + m.v * m.T;
@@ -91,54 +83,6 @@ function auto(svg) {
   const flechaPunta = make('path', { class: 'pista__flecha-punta' }, flecha);
   const flechaTexto = make('text', { class: 'pista__flecha-texto', 'text-anchor': 'middle' }, flecha);
 
-  // Dibuja un auto completo y devuelve sus partes para moverlo.
-  function dibujaAuto(capa, clase) {
-    const g = make('g', { class: clase }, capa);
-    const cuerpo = make('path', { class: 'auto__carroceria' }, g);
-    const vidrio = make('path', { class: 'auto__vidrio' }, g);
-    const poste = make('path', { class: 'auto__poste' }, g);
-    const faro = make('path', { class: 'auto__faro' }, g);
-    const calavera = make('path', { class: 'auto__calavera' }, g);
-    const llantas = EJES.map(() => {
-      const ll = make('g', {}, g);
-      make('circle', { r: RADIO * S, class: 'auto__llanta' }, ll);
-      make('circle', { r: 0.2 * S, class: 'auto__rin' }, ll);
-      const rayos = make('path', { class: 'auto__rayos' }, ll);
-      return { ll, rayos };
-    });
-    return { g, cuerpo, vidrio, poste, faro, calavera, llantas };
-  }
-
-  function pon(partes, x, sentido, giro) {
-    const X = u => xDe(x) + sentido * u * S;
-    const Y = h => PISO - h * S;
-    const p = ([u, h]) => `${r2(X(u))} ${r2(Y(h))}`;
-    // Carrocería con los dos huecos de las llantas (arcos alrededor de cada eje).
-    const [ejeDelantero, ejeTrasero] = EJES;
-    const barrido = sentido > 0 ? 0 : 1;
-    let d = `M${p(CARROCERIA[0])}`;
-    for (const punto of CARROCERIA.slice(1)) d += `L${p(punto)}`;
-    d += `L${p([ejeDelantero + ARCO, 0.3])}`;
-    d += `A${ARCO * S} ${ARCO * S} 0 0 ${barrido} ${p([ejeDelantero - ARCO, 0.3])}`;
-    d += `L${p([ejeTrasero + ARCO, 0.3])}`;
-    d += `A${ARCO * S} ${ARCO * S} 0 0 ${barrido} ${p([ejeTrasero - ARCO, 0.3])}Z`;
-    set(partes.cuerpo, { d });
-    set(partes.vidrio, { d: 'M' + VENTANA.map(p).join('L') + 'Z' });
-    set(partes.poste, { d: `M${p([-0.42, 1.34])}L${p([-0.32, 1.34])}L${p([-0.32, 1.0])}L${p([-0.42, 1.0])}Z` });
-    set(partes.faro, { d: `M${p([1.96, 0.71])}L${p([1.72, 0.79])}L${p([1.74, 0.69])}Z` });
-    set(partes.calavera, { d: `M${p([-2.01, 0.8])}L${p([-1.86, 0.8])}L${p([-1.86, 0.94])}L${p([-1.99, 0.94])}Z` });
-    partes.llantas.forEach(({ ll, rayos }, i) => {
-      const cx = X(EJES[i]), cy = Y(RADIO);
-      set(ll, { transform: `translate(${r2(cx)} ${r2(cy)})` });
-      let dr = '';
-      for (let k = 0; k < 5; k++) {
-        const a = giro + k * 2 * Math.PI / 5;
-        dr += `M${r2(Math.cos(a) * 0.05 * S)} ${r2(Math.sin(a) * 0.05 * S)}L${r2(Math.cos(a) * 0.19 * S)} ${r2(Math.sin(a) * 0.19 * S)}`;
-      }
-      set(rayos, { d: dr });
-    });
-  }
-
   let clave = null, t = 0, m = null, principal = null, copias = [];
 
   function armar(nueva) {
@@ -151,14 +95,15 @@ function auto(svg) {
     // Una copia por segundo, con su tiempo encima; aparecen cuando el auto pasa.
     copias = [];
     for (let s = 0; s <= m.T; s++) {
-      const partes = dibujaAuto(capaCopias, 'auto auto--copia');
+      const copia = cocheLado(capaCopias, S);
       const x = m.x0 + m.v * s;
-      pon(partes, x, sentido, (x - m.x0) / RADIO);
-      const etiqueta = make('text', { x: xDe(x), y: PISO - 1.44 * S - 6, class: 'pista__tiempo', 'text-anchor': 'middle' }, capaTiempos);
+      copia.g.setAttribute('class', 'auto--copia');
+      copia.pon(xDe(x), PISO, m.v * sentido * s, sentido);
+      const etiqueta = make('text', { x: xDe(x), y: PISO - ALTO * S - 6, class: 'pista__tiempo', 'text-anchor': 'middle' }, capaTiempos);
       etiqueta.textContent = s + ' s';
-      copias.push([partes.g, etiqueta]);
+      copias.push([copia.g, etiqueta]);
     }
-    principal = dibujaAuto(capaAuto, 'auto');
+    principal = cocheLado(capaAuto, S);
     flechaTexto.textContent = 'v = ' + conSigno(m.v) + ' m/s';
     if (panel) panel.innerHTML = textos[clave] ? '<p>' + textos[clave] + '</p>' : '';
   }
@@ -167,12 +112,12 @@ function auto(svg) {
     const tv = Math.max(0, Math.min(m.T, tiempo - PAUSA_INICIAL));   // tiempo del video
     const x = m.x0 + m.v * tv;
     const sentido = Math.sign(m.v);
-    pon(principal, x, sentido, (x - m.x0) / RADIO);
+    principal.pon(xDe(x), PISO, m.v * sentido * tv, sentido);
     copias.forEach((par, s) => par.forEach(n => { n.style.display = tv >= s ? '' : 'none'; }));
     lecturaT.textContent = 't = ' + decimal(tv) + ' s';
     lecturaX.textContent = 'x = ' + decimal(x) + ' m';
     // La flecha de la velocidad viaja sobre el auto: 4 px por cada m/s.
-    const yF = PISO - 1.44 * S - 22, x1 = xDe(x), x2 = x1 + m.v * 4;
+    const yF = PISO - ALTO * S - 22, x1 = xDe(x), x2 = x1 + m.v * 4;
     set(flechaCuerpo, { d: `M${r2(x1)} ${yF}H${r2(x2 - sentido * 5)}` });
     set(flechaPunta, { d: `M${r2(x2)} ${yF}L${r2(x2 - sentido * 6)} ${yF - 3.5}L${r2(x2 - sentido * 6)} ${yF + 3.5}Z` });
     set(flechaTexto, { x: r2((x1 + x2) / 2), y: yF - 7 });

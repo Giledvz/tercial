@@ -13,10 +13,11 @@
                uno de 1/n; la flauta es casi un solo seno;
      eco       68 m de ida y 68 de vuelta, a escala: lo que vuelve sale de un punto a 68 m detrás de la pared;
      trueno    1,360 m a escala y en tiempo real: el frente avanza 340 m cada segundo.
-   La flauta, el violín, quien grita, la barranca, la nube, el rayo y la casa son ilustraciones: ./img/ondas-*.webp. */
+   La bocina, el corcho, la flauta, el violín, quien grita, la barranca, la nube, el rayo y la casa son ilustraciones:
+   ./img/ondas-*.webp. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 import { circulo, cota, flecha, grupo, linea, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
-import { IL, ilustra, unico } from './ilustra.js?v=20261226';
+import { IL, ilustra, unico } from './ilustra.js?v=20261226-objetos';
 
 const TAU = 2 * Math.PI, der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 // Una cuerda de x0 a x1: a la altura A · sen(fase − 2π(x − x0)/λ) sobre y0.
@@ -109,7 +110,8 @@ const avanza = {
 /* ---------- Grave y agudo: salen juntas y llegan juntas ---------- */
 const BO = { V: 340, D: 12, X0: 40, U: 29, A: 36, Y: [122, 304], F: [85, 850] };
 BO.TF = BO.D / BO.V;
-function bocina(p, y) { const g = grupo(p, 0, y); traza(g, 'M2 -13H14L34 -30V30L14 13H2Z', 'os-bocina'); linea(g, 14, -13, 14, 13, 'os-bocina__raya'); return g; }
+// La bocina: la boca del cono queda en x = 38, donde empieza el aire, y su eje, a la altura de la onda.
+const bocina = (p, y) => crea('image', { href: './img/ondas-bocina.webp', x: 0, y: r1(y - 33.5), width: 38, height: 67 }, p);
 const bocinas = {
   inicio: { t: BO.TF },
   caja: () => [0, 0, 400, 412],
@@ -149,7 +151,7 @@ const corcho = {
   arma: (capa, e0, modo) => {
     const { W, a } = CO[modo], agua = traza(capa, '', 'os-agua'), raya = traza(capa, '', 'os-agua__linea'); linea(capa, a, OL.Y, a, OL.H - 8, 'os-guia');
     const Z = [62, 122, 182], N = Z.map(z => { circulo(capa, a, OL.Y + z, r1(OL.A * Math.exp(-OL.K * z)), 'os-vuelta'); return circulo(capa, a, OL.Y + z, 6, 'os-gota'); });
-    circulo(capa, a, OL.Y, OL.A, 'os-vuelta os-vuelta--corcho'); const cr = circulo(capa, 0, 0, 10, 'os-cresta'), k = crea('g', {}, capa); recta(k, -15, -11, 30, 22, 'os-corcho', { rx: 4 }); traza(k, 'M-7 -4h3M2 3h4M6 -5h2M-3 5h2', 'os-corcho__raya');
+    circulo(capa, a, OL.Y, OL.A, 'os-vuelta os-vuelta--corcho'); const cr = circulo(capa, 0, 0, 10, 'os-cresta'), k = crea('g', {}, capa); crea('image', { href: './img/ondas-corcho.webp', x: -20, y: -14.6, width: 40, height: 29.4 }, k);
     const av = grupo(capa, 0, 0), xa = W - 176; rotulo(av, xa + 88, 26, 'la ola avanza', 'tz-t', izq); flecha(av, 'tz-flecha tz-flecha--neutra tz-flecha--fina', 13)(xa + 100, 19, xa + 168, 19);
     return {
       pinta: ({ t }) => {

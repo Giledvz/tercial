@@ -17,6 +17,7 @@
      ciclista, resbala   los dos ejemplos. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 import { columpia, dinamometro, pedalea, rama, resbaladilla } from './titeres.js?v=20261224-celular';
+import { IL, ilustra } from './ilustra.js?v=20261226-objetos';
 
 const G = 10, GR = 180 / Math.PI, r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
 const linea = (p, x1, y1, x2, y2, c) => crea('line', { x1, y1, x2, y2, class: c }, p);
@@ -25,6 +26,9 @@ const recta = (p, x, y, width, height, c, a = {}) => crea('rect', { x, y, width,
 const ver = (n, si) => pon(n, { display: si ? null : 'none' });
 const fr = (a, b) => `<span class="fr"><span class="fr__n">${a}</span><span class="fr__d">${b}</span></span>`;
 const E = s => `E<sub>${s}</sub>`;
+// Lo que se mueve está dibujado: la caja de cartón con su etiqueta, la pelota y la bola de hierro. La caja, con su base en (0, 0).
+function carton(p, l, s) { const g = crea('g', {}, p), a = Math.min(l - 8, 50), b = a * .52; ilustra(g, 'trabajo-caja', -l / 2, -l, l); recta(g, -a / 2, -l * .4 - b / 2, a, b, 'en-etiqueta', { rx: 2 }); rotulo(g, 0, r1(-l * .4 + (l > 60 ? 6.5 : 5.8)), s, 'en-t en-t--caja' + (l > 60 ? ' en-t--caja2' : '')); return g; }
+const redonda = (p, n, x, y, r) => { const l = r * IL[n].de[0] / IL[n].radio; return ilustra(p, n, x - l / 2, y - l / 2, l); };
 
 function flecha(p, c = '') {
   const l = crea('line', { class: 'en-flecha ' + c }, p), t = crea('path', { d: 'M0 0L-14 -8L-14 8Z', class: 'en-flecha__punta ' + c }, p);
@@ -86,9 +90,9 @@ const lata = {
   inicio: { h: .32, v: 0, d: 0, cae: false, vieja: 0, esp: 1.1 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const B = 386, X = 158, CB = [116, 88]; linea(capa, 4, B, 396, B, 'en-piso');
+    const B = 386, X = 158, CB = [88, 88]; linea(capa, 4, B, 396, B, 'en-piso');
     const g0 = crea('g', { transform: `translate(42 ${B})` }, capa), vieja = dibujaLata(g0), g1 = crea('g', { transform: `translate(${X} ${B})` }, capa), nueva = dibujaLata(g1);
-    const g = crea('g', {}, capa); recta(g, -CB[0] / 2, -CB[1], CB[0], CB[1], 'en-caja', { rx: 3 }); traza(g, `M${-CB[0] / 2} ${-CB[1] * .72}H${CB[0] / 2}M-14 ${-CB[1]}V${-CB[1] * .72}M14 ${-CB[1]}V${-CB[1] * .72}`, 'en-caja__raya'); rotulo(g, 0, -20, '5 kg', 'en-t en-t--caja');
+    const g = crea('g', {}, capa); carton(g, CB[0], '5 kg');
     const col = columna(capa, { x: 268, base: B, w: 46, alto: 270, max: 25, calor: true, em: false, nombres: { p: '', c: 'E', q: 'T' } }), Y = e => B - (LA.LATA - e.d + e.h) * LA.U;
     return {
       pinta: e => { pon(g, { transform: `translate(${X} ${r1(Y(e))})` }); nueva(e.d); ver(g0, e.vieja > 0); if (e.vieja) vieja(e.vieja); const T = LA.F * e.d, tot = e.tot || lataE(e.h); col({ p: 0, c: Math.max(0, tot - T), q: T }); },
@@ -99,21 +103,16 @@ const lata = {
         for (let i = 0; i < n; i++) { if (h > 0) { v += G * dt; h -= v * dt; if (h < 0) { d = -h; h = 0; } } else { v -= (LA.F / LA.M - G) * dt; if (v <= 0) return { h: 0, v: 0, d: e.tot / LA.F, cae: false }; d += v * dt; } }
         return { h, v, d };
       },
-      asas: [{ nombre: 'La caja', en: e => [X, Y(e) - CB[1] / 2 - 14], r: 11, zona: { x: -60, y: -36, width: 120, height: 92 }, dicho: e => `E = ${num(e.tot || lataE(e.h), 0)} joules`,
-        toma: e => ({ cae: false, v: 0, esp: 0, d: 0, vieja: e.d || e.vieja, h: e.d ? 0 : e.h, tot: 0 }), mueve: (e, x, y) => ({ h: clamp((B - y - CB[1] / 2 - 14) / LA.U - LA.LATA, 0, LA.MAX), tot: 0 }), suelta: e => e.h > .01 ? { cae: true, tot: lataE(e.h) } : { tot: lataE(e.h) }, pasa: (e, s) => ({ cae: false, d: 0, tot: 0, h: clamp(e.h + s * .04, 0, LA.MAX) }) }]
+      asas: [{ nombre: 'La caja', en: e => [X + 64, Y(e) - CB[1] / 2], r: 11, zona: { x: -114, y: -50, width: 134, height: 100 }, dicho: e => `E = ${num(e.tot || lataE(e.h), 0)} joules`,
+        toma: e => ({ cae: false, v: 0, esp: 0, d: 0, vieja: e.d || e.vieja, h: e.d ? 0 : e.h, tot: 0 }), mueve: (e, x, y) => ({ h: clamp((B - y - CB[1] / 2) / LA.U - LA.LATA, 0, LA.MAX), tot: 0 }), suelta: e => e.h > .01 ? { cae: true, tot: lataE(e.h) } : { tot: lataE(e.h) }, pasa: (e, s) => ({ cae: false, d: 0, tot: 0, h: clamp(e.h + s * .04, 0, LA.MAX) }) }]
     };
   }
 };
 
 /* ---------- La maceta: 2 kg, de 5 m al suelo ---------- */
-const TERRA = { ABAJO: 17, ARRIBA: 24, ALTO: 36, BORDE: 7 };
-function dibujaMaceta(p, k = 1) {
-  const g = crea('g', { transform: `scale(${k})` }, p), { ABAJO: a, ARRIBA: b, ALTO: h, BORDE: o } = TERRA;
-  traza(g, `M${-b + 2} ${-h}L0 ${-h - 46}L${b - 2} ${-h}`, 'en-cordel'); crea('circle', { cx: 0, cy: -h - 50, r: 4.5, class: 'en-cordel' }, g);
-  for (const [x, r, l] of [[-9, -34, 25], [9, 34, 25], [-4, -14, 30], [5, 15, 29], [0, 0, 32]]) traza(g, `M0 0C-7 ${-l * .35} -6 ${-l * .75} 0 ${-l}C6 ${-l * .75} 7 ${-l * .35} 0 0Z`, 'en-hoja', { transform: `translate(${x} ${-h + 2}) rotate(${r})` });
-  traza(g, `M${-a} 0H${a}L${b - 2} ${-h + o}H${-b + 2}Z`, 'en-barro'); recta(g, -b, -h, 2 * b, o, 'en-barro en-barro--borde', { rx: 1.5 });
-  return g;
-}
+// la maceta dibujada: su barro mide 48 de boca y 36 de alto; la silueta punteada de la caída tiene esas medidas
+const TERRA = { ABAJO: 17, ARRIBA: 24, ALTO: 36 };
+function dibujaMaceta(p) { const { de, argolla: [x], barro } = IL['energia-maceta'], k = 2 * TERRA.ARRIBA / barro; ilustra(p, 'energia-maceta', -x * k, -de[1] * k, de[0] * k); }
 const MC = { U: 60, B: 400, X: 100 };   // a 5 m, su aro queda justo en el gancho de la losa
 const maceta = {
   inicio: { h: 5 },
@@ -122,11 +121,11 @@ const maceta = {
     const { U, B, X } = MC, Y = h => B - h * U; recta(capa, 0, 0, 34, B, 'en-muro'); linea(capa, 34, 0, 34, B, 'en-piso'); recta(capa, 0, 0, 150, 7, 'en-muro en-muro--losa'); linea(capa, 0, B, 396, B, 'en-piso');
     traza(capa, `M${X} 7v3`, 'en-cordel');
     const som = [0, .2, .4, .6, .8].map(t => { const g = crea('g', { transform: `translate(${X} ${r1(Y(5 - 5 * t * t))})` }, capa); traza(g, `M${-TERRA.ABAJO} 0H${TERRA.ABAJO}L${TERRA.ARRIBA} ${-TERRA.ALTO}H${-TERRA.ARRIBA}Z`, 'en-sombra'); return [5 - 5 * t * t, g]; });
-    regla(capa, 152, B, U, 5); const gu = nivel(capa, 152, B, U), fl = flecha(capa), g = crea('g', {}, capa); dibujaMaceta(g);
+    regla(capa, 160, B, U, 5); const gu = nivel(capa, 160, B, U), fl = flecha(capa), g = crea('g', {}, capa); dibujaMaceta(g);
     const col = columna(capa, { x: 232, base: B, w: 50, alto: 5 * U, max: 100 });
     return {
       pinta: ({ h }) => { const y = Y(h), v2 = 20 * (5 - h), v = Math.sqrt(v2); pon(g, { transform: `translate(${X} ${r1(y)})` }); som.forEach(([hs, n]) => ver(n, h < hs - .25)); gu(X + 26, 232, h); junto(fl, 54, y - 18, v, B); col({ p: 20 * h, c: v2, np: 20 * r1(h) }); },
-      asas: [{ nombre: 'La maceta', en: e => [X, Y(e.h) - 18], r: 11, zona: { x: -34, y: -78, width: 68, height: 104 }, dicho: e => `a ${num(e.h)} metros, a ${num(Math.sqrt(20 * (5 - e.h)))} metros por segundo`, mueve: (e, x, y) => ({ h: imana(clamp((B - y - 18) / U, 0, 5), [0, 1, 1.8, 2, 3, 3.2, 4, 5], .09) }), suelta: e => ({ h: r1(e.h) }), pasa: (e, s) => ({ h: clamp(r1(e.h + s * .1), 0, 5) }) }]
+      asas: [{ nombre: 'La maceta', en: e => [X + 42, Y(e.h) - 18], r: 11, zona: { x: -76, y: -78, width: 96, height: 104 }, dicho: e => `a ${num(e.h)} metros, a ${num(Math.sqrt(20 * (5 - e.h)))} metros por segundo`, mueve: (e, x, y) => ({ h: imana(clamp((B - y - 18) / U, 0, 5), [0, 1, 1.8, 2, 3, 3.2, 4, 5], .09) }), suelta: e => ({ h: r1(e.h) }), pasa: (e, s) => ({ h: clamp(r1(e.h + s * .1), 0, 5) }) }]
     };
   },
   dice: ({ h }) => { const n = r1(h), v2 = Math.round(20 * (5 - n)); return { ep: `${E('p')} = 2 × 10 × ${num(n)} = ${Math.round(20 * n)} J`, ec: `${E('c')} = ${fr(`2 × ${v2}`, '2')} = ${v2} J`, em: `${E('m')} = ${Math.round(20 * n)} + ${v2} = 100 J`, v: `v = ${num(Math.sqrt(v2))} m/s`, h: `h = ${num(n)} m` }; },
@@ -187,12 +186,11 @@ function columpio(conFriccion) {
 }
 
 /* ---------- La caja que se sube: 3 kg, 30 J por cada metro ---------- */
-function cajita(p, w = 60, h = 46, s = '3 kg') { const g = crea('g', {}, p); recta(g, -w / 2, -h, w, h, 'en-caja', { rx: 3 }); traza(g, `M${-w / 2} ${-h * .7}H${w / 2}`, 'en-caja__raya'); rotulo(g, 0, -h * .2, s, 'en-t en-t--caja'); return g; }
 const caja = {
   inicio: { h: 4 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const U = 54, B = 390, X = 74, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); regla(capa, 138, B, U, 6); const gu = nivel(capa, 138, B, U), re = crea('rect', { x: X - 44, width: 88, height: 6, class: 'en-repisa', rx: 2 }, capa), g = crea('g', {}, capa); cajita(g);
+    const U = 54, B = 390, X = 74, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); regla(capa, 138, B, U, 6); const gu = nivel(capa, 138, B, U), re = crea('rect', { x: X - 44, width: 88, height: 6, class: 'en-repisa', rx: 2 }, capa), g = crea('g', {}, capa); carton(g, 50, '3 kg');
     const col = columna(capa, { x: 222, base: B, w: 54, alto: 6 * U, max: 180, em: false, nombres: { c: '' } });
     return {
       pinta: ({ h }) => { const y = Y(h); pon(g, { transform: `translate(${X} ${r1(y)})` }); pon(re, { y: r1(y) }); ver(re, h > .05); gu(X + 44, 222, h); col({ p: 30 * h, np: 30 * r1(h) }); },
@@ -209,9 +207,10 @@ const polea = {
   inicio: { h: 2 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const U = 58, B = 390, X = 66, R = 26, YP = 40, X2 = X + 2 * R, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); recta(capa, 20, 0, 150, 8, 'en-muro en-muro--losa'); linea(capa, X + R, 8, X + R, YP, 'en-soporte');
-    const cu = traza(capa, '', 'en-cuerda'); crea('circle', { cx: X + R, cy: YP, r: R, class: 'en-polea' }, capa); const rad = crea('g', {}, capa); for (const a of [0, 60, 120]) linea(rad, -R + 6, 0, R - 6, 0, 'en-polea__rayo').setAttribute('transform', `rotate(${a})`); crea('circle', { cx: X + R, cy: YP, r: 4.5, class: 'en-perno' }, capa);
-    const g = crea('g', {}, capa); cajita(g, 58, 46); const fl = flecha(capa), col = columna(capa, { x: 222, base: B, w: 54, alto: 5 * U, max: 150, em: false, nombres: { c: '' } }), tt = rotulo(capa, 0, 0, '30 N', 'en-t', { 'text-anchor': 'start' }), gu = crea('line', { class: 'en-guia' }, capa);
+    const U = 58, B = 390, X = 66, R = 26, YP = 40, X2 = X + 2 * R, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); recta(capa, 20, 0, 150, 8, 'en-muro en-muro--losa');
+    // la cuerda va en el canal, a R del eje; la orilla de la rueda la tapa donde da la vuelta. El soporte, encima, baja del techo al eje
+    const cu = traza(capa, '', 'en-cuerda'), rad = crea('g', {}, capa); redonda(rad, 'energia-polea-rueda', 0, 0, R + 2); { const { de, techo, perno: [px, py] } = IL['energia-polea-soporte'], k = (YP - 8) / (py - techo); ilustra(capa, 'energia-polea-soporte', X + R - px * k, 8 - techo * k, de[0] * k); }
+    const g = crea('g', {}, capa); carton(g, 46, '3 kg'); const fl = flecha(capa), col = columna(capa, { x: 222, base: B, w: 54, alto: 5 * U, max: 150, em: false, nombres: { c: '' } }), tt = rotulo(capa, 0, 0, '30 N', 'en-t', { 'text-anchor': 'start' }), gu = crea('line', { class: 'en-guia' }, capa);
     return {
       pinta: ({ h }) => { const y = Y(h), y2 = YP + 60 + h * U * .82; pon(g, { transform: `translate(${X} ${r1(y)})` }); pon(cu, { d: `M${X} ${r1(y - 46)}V${YP}A${R} ${R} 0 0 1 ${X2} ${YP}V${r1(YP + 60 + h * U)}` }); pon(rad, { transform: `translate(${X + R} ${YP}) rotate(${r1(h * U / R * GR)})` }); void y2; const ym = YP + 60 + h * U; fl(X2 + 22, ym - 26, X2 + 22, ym + 26); pon(tt, { x: X2 + 34, y: r1(ym + 7) }); pon(gu, { x1: X + 32, x2: 222, y1: r1(y), y2: r1(y) }); ver(gu, false); col({ p: 30 * h, np: 30 * r1(h) }); },
       asas: [{ nombre: 'La cuerda', en: e => [X2, YP + 60 + e.h * U], r: 11, dicho: e => `la caja, a ${num(e.h)} metros`, mueve: (e, x, y) => ({ h: imana(clamp((y - YP - 60) / U, 0, 4.6), [0, 1, 2, 3, 4], .1) }), suelta: e => ({ h: r1(e.h) }), pasa: (e, s, k) => ({ h: clamp(r1(e.h + (k === 'ArrowDown' || k === 'ArrowRight' ? .5 : -.5)), 0, 4.6) }) }]
@@ -229,7 +228,7 @@ const cuadrado = {
   caja: () => [0, 0, 400, 412],
   arma: (capa, e0) => {
     const T = e0.tope || 8, K = Math.min(330 / T, 42), X = 54, B = 366, fo = crea('g', {}, capa), an = e0.antes ? recta(capa, X, B - e0.antes * K, e0.antes * K, e0.antes * K, 'en-c en-c--antes') : null, re = traza(capa, '', 'en-reja'), ma = crea('rect', { x: X, class: 'en-marco en-marco--acento' }, capa);
-    const cu = recta(fo, X, B, 0, 0, 'en-c'), fl = flecha(capa), tl = rotulo(capa, 0, 0, '', 'en-t en-t--valor'), tv = rotulo(capa, 0, 0, '', 'en-t en-t--acento en-t--grande'); crea('circle', { cx: X - 26, cy: B + 18, r: 15, class: 'en-pelota' }, capa); void an;
+    const cu = recta(fo, X, B, 0, 0, 'en-c'), fl = flecha(capa), tl = rotulo(capa, 0, 0, '', 'en-t en-t--valor'), tv = rotulo(capa, 0, 0, '', 'en-t en-t--acento en-t--grande'); redonda(capa, 'energia-pelota', X - 26, B + 18, 15); void an;
     return {
       pinta: ({ v }) => { const a = v * K, D = []; for (let i = 1; i < v - 1e-6; i++) D.push(`M${r1(X + i * K)} ${B}V${r1(B - a)}M${X} ${r1(B - i * K)}H${r1(X + a)}`); pon(cu, { y: r1(B - a), width: r1(a), height: r1(a) }); pon(ma, { y: r1(B - a), width: r1(a), height: r1(a) }); pon(re, { d: D.join('') || null }); fl(X - 6, B + 18, X + a, B + 18); const n = Math.round(v); escribe(tl, `v = ${n} m/s`); pon(tl, { x: r1(X + a / 2 - 4), y: B + 44 }); escribe(tv, `v^2 = ${n * n}`); pon(tv, { x: r1(X + a / 2), y: r1(B - a / 2 + 9) }); },
       asas: e0.fijo ? [] : [{ nombre: 'La rapidez', en: e => [X + e.v * K, B + 18], r: 11, zona: { x: -34, y: -34, width: 68, height: 60 }, dicho: e => `${num(e.v)} metros por segundo; al cuadrado, ${num(e.v * e.v)}`, mueve: (e, x) => ({ v: imana(clamp((x - X) / K, 1, T), Array.from({ length: T }, (_, i) => i + 1), .3) }), suelta: e => ({ v: Math.round(e.v) }), pasa: (e, s) => ({ v: clamp(Math.round(e.v) + s, 1, T) }) }]
@@ -263,7 +262,7 @@ const pista = {
     traza(capa, camino(...P) + `V${B}H${X0}Z`, 'en-tierra'); for (let x = 12; x < PI.X; x += 18) linea(capa, X(x), Y(PI.h(x)), X(x), B, 'en-poste'); traza(capa, camino(...P), 'en-riel'); linea(capa, 0, B, 396, B, 'en-piso');
     const punto = (x, s) => { const g = crea('g', { transform: `translate(${r1(X(x))} ${r1(Y(PI.h(x)) + 26)})` }, capa); crea('circle', { r: 13, class: 'en-num' }, g); const t = crea('text', { y: 6.5, 'text-anchor': 'middle', class: 'en-num__t' }, g); t.textContent = s; };
     if (e0.puntos !== false) { punto(12, 1); punto(PI.CIMA, 2); }
-    const g = crea('g', {}, capa); recta(g, -21, -26, 42, 15, 'en-carro', { rx: 4 }); for (const x of [-12, 12]) crea('circle', { cx: x, cy: -7, r: 7, class: 'en-rueda' }, g); const col = columna(capa, { x: 262, base: B, w: 28, alto: 300, max: 100, em: false, sinNum: e0.puntos === false }); if (e0.puntos !== false) rotulo(capa, 262, 70, 'E_m = 100 J', 'en-t en-t--valor', { 'text-anchor': 'start' });
+    const g = crea('g', {}, capa); { const { de, ejes: [a, b], piso } = IL['energia-vagon'], k = 24 / (b - a); ilustra(g, 'energia-vagon', -(a + b) / 2 * k, -piso * k, de[0] * k); } const col = columna(capa, { x: 262, base: B, w: 28, alto: 300, max: 100, em: false, sinNum: e0.puntos === false }); if (e0.puntos !== false) rotulo(capa, 262, 70, 'E_m = 100 J', 'en-t en-t--valor', { 'text-anchor': 'start' });
     return {
       pinta: ({ x }) => { const { o, g: a } = PI.en(x); pon(g, { transform: `translate(${r1(X(o[0]))} ${r1(Y(o[1]))}) rotate(${r1(-a * GR)}) scale(${PI.S})` }); const p = 20 * PI.metros(x); col({ p, c: 100 - p }); },
       // sigue al dedo por la pista: busca el lugar más cercano sin brincarse una subida
@@ -285,7 +284,7 @@ const caen = {
   caja: () => [0, 0, 400, 412],
   arma: capa => {
     const U = 60, B = 388, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); recta(capa, 0, Y(5), 14, 5 * U, 'en-muro'); linea(capa, 14, Y(5), 14, B, 'en-piso');
-    const gu = crea('line', { class: 'en-guia' }, capa), C = [[2, 66, 27, 226, 100, 27], [1, 162, 21.4, 322, 50, 197]].map(([m, x, r, xc, max, xf]) => { const fl = flecha(capa), g = crea('g', {}, capa); crea('circle', { cy: -r, r, class: 'en-pelota' }, g); rotulo(g, 0, -r + 6, `${m} kg`, 'en-t en-t--bola' + (m > 1 ? ' en-t--bola2' : '')); return { m, x, xf, fl, g, col: columna(capa, { x: xc, base: B, w: 40, alto: 5 * U * m / 2, max, em: false, nombres: { p: '', c: '' } }), t: rotulo(capa, xc + 20, B - 5 * U * m / 2 - 14, `${max} J`, 'en-t en-t--valor') }; });
+    const gu = crea('line', { class: 'en-guia' }, capa), C = [[2, 66, 27, 226, 100, 27], [1, 162, 21.4, 322, 50, 197]].map(([m, x, r, xc, max, xf]) => { const fl = flecha(capa), g = crea('g', {}, capa); redonda(g, 'energia-bola', 0, -r, r); rotulo(g, 0, -r + 6, `${m} kg`, 'en-t en-t--bola' + (m > 1 ? ' en-t--bola2' : '')); return { m, x, xf, fl, g, col: columna(capa, { x: xc, base: B, w: 40, alto: 5 * U * m / 2, max, em: false, nombres: { p: '', c: '' } }), t: rotulo(capa, xc + 20, B - 5 * U * m / 2 - 14, `${max} J`, 'en-t en-t--valor') }; });
     const tv = rotulo(capa, 117, 0, '', 'en-t en-t--valor');
     return {
       pinta: ({ h }) => { const y = Y(h), v = Math.sqrt(20 * (5 - h)); C.forEach(q => { pon(q.g, { transform: `translate(${q.x} ${r1(y)})` }); junto(q.fl, q.xf, y - 24, v, B); q.col({ p: 10 * q.m * h, c: q.m * 10 * (5 - h) }); }); pon(gu, { x1: 18, x2: 208, y1: r1(y), y2: r1(y) }); escribe(tv, `${num(v)} m/s`); pon(tv, { y: r1(y - 62) }); },
@@ -300,11 +299,11 @@ const lanza = {
   inicio: { h: 3 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const U = 66, B = 390, X = 74, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); regla(capa, 128, B, U, 5); const gu = nivel(capa, 128, B, U), fl = flecha(capa), g = crea('g', {}, capa); crea('circle', { cy: -15, r: 15, class: 'en-pelota' }, g);
+    const U = 66, B = 390, X = 74, Y = h => B - h * U; linea(capa, 0, B, 396, B, 'en-piso'); regla(capa, 128, B, U, 5); const gu = nivel(capa, 128, B, U), fl = flecha(capa), g = crea('g', {}, capa); redonda(g, 'energia-pelota', 0, -15, 15);
     const col = columna(capa, { x: 214, base: B, w: 52, alto: 5 * U, max: 10, dec: 1 });
     return {
       pinta: ({ h, baja }) => { const y = Y(h), v = Math.sqrt(Math.max(0, 20 * (5 - h))) * (baja ? -1 : 1); pon(g, { transform: `translate(${X} ${r1(y)})` }); gu(X + 20, 214, h); junto(fl, X - 34, y - 15, -v, B); col({ p: 2 * h, c: 10 - 2 * h, np: 2 * r1(h) }); },
-      asas: [{ nombre: 'La pelota', en: e => [X, Y(e.h) - 15], r: 10, zona: { x: -34, y: -34, width: 68, height: 68 }, dicho: e => `a ${num(e.h)} metros`, toma: () => ({ baja: false }), mueve: (e, x, y) => ({ h: imana(clamp((B - y - 15) / U, 0, 5), [0, 1, 2, 3, 4, 5], .1) }), suelta: e => ({ h: r1(e.h) }), pasa: (e, s) => ({ h: clamp(r1(e.h + s * .5), 0, 5) }) }]
+      asas: [{ nombre: 'La pelota', en: e => [X + 34, Y(e.h) - 15], r: 10, zona: { x: -68, y: -34, width: 88, height: 68 }, dicho: e => `a ${num(e.h)} metros`, toma: () => ({ baja: false }), mueve: (e, x, y) => ({ h: imana(clamp((B - y - 15) / U, 0, 5), [0, 1, 2, 3, 4, 5], .1) }), suelta: e => ({ h: r1(e.h) }), pasa: (e, s) => ({ h: clamp(r1(e.h + s * .5), 0, 5) }) }]
     };
   },
   dice: ({ h }) => { const n = r1(h), p = r1(2 * n); return { alt: `A ${num(n)} m`, ep: `${E('p2')} = 0.2 × 10 × ${num(n)} = ${num(p)} J`, ec: `${E('c2')} = 10 − ${num(p)} = ${num(10 - p)} J` }; },
@@ -319,7 +318,7 @@ const rampa = {
   caja: () => [0, 0, 400, 412],
   arma: capa => {
     const U = 54, B = 360, XA = 262, H = 3, yt = B - H * U; linea(capa, 0, B, 396, B, 'en-piso');
-    const su = traza(capa, '', 'en-tierra en-tierra--fuerte'), ra = crea('line', { class: 'en-riel' }, capa), g = crea('g', { transform: `translate(${XA + 30} ${yt})` }, capa); recta(capa, XA, yt, 60, H * U, 'en-tierra en-tierra--fuerte'); linea(capa, XA, yt, XA + 60, yt, 'en-riel'); cajita(g, 52, 42);
+    const su = traza(capa, '', 'en-tierra en-tierra--fuerte'), ra = crea('line', { class: 'en-riel' }, capa), g = crea('g', { transform: `translate(${XA + 30} ${yt})` }, capa); recta(capa, XA, yt, 60, H * U, 'en-tierra en-tierra--fuerte'); linea(capa, XA, yt, XA + 60, yt, 'en-riel'); carton(g, 46, '3 kg');
     const al = altura(capa, 1), tl = rotulo(capa, 0, 0, '', 'en-t en-t--valor'), te = rotulo(capa, XA + 30, yt - 62, 'E_p = 90 J', 'en-t en-t--acento en-t--grande');
     return {
       pinta: ({ b }) => { const x = XA - b * U, L = Math.hypot(b, H), a = Math.atan2(H, b); pon(su, { d: `M${r1(x)} ${B}L${XA} ${yt}V${B}Z` }); pon(ra, { x1: r1(x), y1: B, x2: XA, y2: yt }); al(XA + 80, B, yt, '3 m'); escribe(tl, `${num(L)} m`); pon(tl, { transform: `translate(${r1((x + XA) / 2 - 16 * Math.sin(a))} ${r1((B + yt) / 2 - 16 * Math.cos(a))}) rotate(${r1(-a * GR)})` }); void te; },
@@ -334,7 +333,7 @@ const signo = {
   inicio: { v: 5 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const B = 390, X = 92, YM = 206, K = 26; linea(capa, X - 50, YM, X + 50, YM, 'en-guia'); const fl = flecha(capa), tv = rotulo(capa, 0, 0, '', 'en-t en-t--valor', { 'text-anchor': 'start' }); crea('circle', { cx: X, cy: YM, r: 22, class: 'en-pelota' }, capa); rotulo(capa, X, YM + 6, '2 kg', 'en-t en-t--bola');
+    const B = 390, X = 92, YM = 206, K = 26; linea(capa, X - 50, YM, X + 50, YM, 'en-guia'); const fl = flecha(capa), tv = rotulo(capa, 0, 0, '', 'en-t en-t--valor', { 'text-anchor': 'start' }); redonda(capa, 'energia-bola', X, YM, 22); rotulo(capa, X, YM + 6, '2 kg', 'en-t en-t--bola');
     const col = columna(capa, { x: 238, base: B, w: 56, alto: 320, max: 36, em: false, nombres: { p: '' } });
     return {
       pinta: ({ v }) => { const s = Math.sign(v) || 1; fl(X, YM - s * 22, X, YM - v * K - s * (Math.abs(v) > .2 ? 22 : 0)); const n = Math.round(v); escribe(tv, `v = ${num(n)} m/s`); pon(tv, { x: X + 34, y: r1(YM - v * K * .6 - s * 22 + 6) }); col({ p: 0, c: v * v, nc: n * n }); },

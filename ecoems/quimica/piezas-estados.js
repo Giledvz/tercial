@@ -192,24 +192,18 @@ function molecula(p, deFrente = false) {
   if (deFrente) crea('circle', { cx: -8, cy: 3, r: 8.6, class: 'q-h' }, g);   // su otro hidrógeno viene hacia nosotros; se ve un poco desde arriba
   return g;
 }
-function cubo(p, x, y, s) {
-  const dx = .86 * s, dy = .36 * s, h = .95 * s, P = a => 'M' + a.map(q => `${r1(q[0])} ${r1(q[1])}`).join('L') + 'Z', F = [x, y], L = [x - dx, y - dy], R = [x + dx, y - dy], f = [x, y - h], l = [x - dx, y - dy - h], r = [x + dx, y - dy - h], b = [x, y - 2 * dy - h];
-  traza(p, P([L, F, f, l]), 'q-hielo q-hielo--izq'); traza(p, P([F, R, r, f]), 'q-hielo q-hielo--der'); traza(p, P([l, f, r, b]), 'q-hielo q-hielo--arriba');
-  traza(p, `M${r1(x - dx * .82)} ${r1(y - dy * .82 - h * .86)}L${r1(x - dx * .12)} ${r1(y - dy * .12 - h * .87)}M${r1(x)} ${r1(y - h * .84)}V${r1(y - h * .2)}`, 'q-hielo__brillo');
-}
-function hieleras(p, x, y, k) { const g = crea('g', { transform: `translate(${x} ${y}) scale(${k})` }, p); crea('ellipse', { cx: 0, cy: -14, rx: 112, ry: 20, class: 'q-plato' }, g); crea('ellipse', { cx: 0, cy: -17, rx: 92, ry: 14, class: 'q-plato q-plato--hondo' }, g); cubo(g, -40, -14, 44); cubo(g, 42, -12, 44); cubo(g, 2, -61, 44); }
-function vaso(p, x, y, k) { const g = crea('g', { transform: `translate(${x} ${y}) scale(${k})` }, p); traza(g, 'M-47.6 -90L-41.5 -8Q-41 -3 -36 -3H36Q41 -3 41.5 -8L47.6 -90Z', 'q-agua'); traza(g, 'M-47.6 -90H47.6', 'q-agua__orilla'); traza(g, 'M-50 -114L-42 -8Q-41 -2.5 -35 -2.5H35Q41 -2.5 42 -8L50 -114', 'q-vidrio'); }
+// Los tres objetos están dibujados; cada uno se apoya en el piso, en (x, y), y mide lo que dice OBJ (ancho y alto, a escala 1).
+const OBJ = { hielos: [224, 200.4], vaso: [79, 118], tetera: [190, 150.3] };
+function objeto(p, n, x, y, k) { const g = crea('g', { transform: `translate(${x} ${y}) scale(${k})` }, p), [w, h] = OBJ[n]; crea('image', { href: `./img/estados-${n}.webp`, x: -w / 2, y: 1 - h, width: w, height: h }, g); return g; }
+// El vapor sale del pico de la tetera y se deshace al subir.
 function hervidor(p, x, y, k) {
-  const g = crea('g', { transform: `translate(${x} ${y}) scale(${k})` }, p);
-  traza(g, 'M44 -104C94 -112 100 -84 92 -54C87 -36 72 -30 54 -32', 'q-asa'); traza(g, 'M-46 -108L-84 -121Q-91 -121 -88 -113L-53 -66Z', 'q-metal q-metal--sombra');
-  traza(g, 'M-58 -12L-46 -112Q-44 -119 -36 -119H34Q43 -119 45 -112L58 -12Z', 'q-metal'); traza(g, 'M-33 -104L-41 -26', 'q-metal__brillo'); recta(g, -37, -127, 73, 9, 'q-tapa', { rx: 4 }); crea('circle', { cx: 0, cy: -132, r: 6.5, class: 'q-tapa' }, g); recta(g, -64, -12, 128, 11, 'q-tapa', { rx: 4 });
-  const nube = crea('g', {}, g), N = [0, 1, 2, 3, 4, 5].map(() => crea('circle', { class: 'q-vaho' }, nube)); g.insertBefore(nube, g.firstChild);
-  return t => N.forEach((c, i) => { const s = (t * .3 + i / 6) % 1; pon(c, { cx: r1(-104 - 24 * s + 5 * Math.sin(5 * s + i)), cy: r1(-130 - 74 * s), r: r1(5 + 15 * s), opacity: (.5 * Math.sin(Math.PI * Math.min(1, s * 1.15)) ** 1.2 * (s < .87 ? 1 : 0)).toFixed(2) }); });
+  const g = objeto(p, 'tetera', x, y, k), nube = crea('g', {}, g), N = [0, 1, 2, 3, 4, 5].map(() => crea('circle', { class: 'q-vaho' }, nube)); g.insertBefore(nube, g.firstChild);
+  return t => N.forEach((c, i) => { const s = (t * .3 + i / 6) % 1; pon(c, { cx: r1(-89 - 22 * s + 5 * Math.sin(5 * s + i)), cy: r1(-114 - 78 * s), r: r1(4 + 15 * s), opacity: (.6 * Math.sin(Math.PI * Math.min(1, s * 1.15)) ** 1.2 * (s < .87 ? 1 : 0)).toFixed(2) }); });
 }
 const LU = {
-  tele: { caja: [0, 0, 1000, 562.5], c: [500, 252], R: 104, piso: 488, linea: [60, 940], x: [212, 500, 822], k: 1, punto: [[232, 392], [500, 446], [714, 356]], x0: 742, ren: [196, 248, 288], ancla: 'start', tam: '' },
-  lee: { caja: [84, 138, 852, 362], c: [500, 252], R: 104, piso: 488, linea: [90, 930], x: [212, 500, 822], k: 1, punto: [[232, 392], [500, 446], [714, 356]], x0: 742, ren: [196, 248, 288], ancla: 'start', tam: '' },
-  cel: { caja: [0, 0, 400, 372], c: [200, 112], R: 104, piso: 362, linea: [4, 396], x: [70, 194, 330], k: .6, punto: [[82, 304], [194, 336], [265.5, 283]], x0: 314, ren: [66, 100, 126], ancla: 'start', tam: ' q-lupa--chica' }
+  tele: { caja: [0, 0, 1000, 562.5], c: [500, 252], R: 104, piso: 488, linea: [60, 940], x: [212, 500, 822], k: 1, punto: [[211.8, 343], [500, 442], [724, 346]], x0: 742, ren: [196, 248, 288], ancla: 'start', tam: '' },
+  lee: { caja: [84, 138, 852, 362], c: [500, 252], R: 104, piso: 488, linea: [90, 930], x: [212, 500, 822], k: 1, punto: [[211.8, 343], [500, 442], [724, 346]], x0: 742, ren: [196, 248, 288], ancla: 'start', tam: '' },
+  cel: { caja: [0, 0, 400, 372], c: [200, 112], R: 104, piso: 362, linea: [4, 396], x: [70, 194, 330], k: .6, punto: [[69.9, 275], [194, 334.4], [271, 276.8]], x0: 314, ren: [66, 100, 126], ancla: 'start', tam: ' q-lupa--chica' }
 };
 const lupa = {
   inicio: { x: 0 },
@@ -217,7 +211,7 @@ const lupa = {
   arma(capa, e0, m, svg) {
     const o = LU[m], [cx, cy] = o.c, R = o.R, id = 'q-lente-' + (svg.dataset.n || (svg.dataset.n = String(Math.random()).slice(2, 8))) + m;
     crea('line', { x1: o.linea[0], x2: o.linea[1], y1: o.piso, y2: o.piso, class: 'q-piso' }, capa);
-    hieleras(capa, o.x[0], o.piso, o.k); vaso(capa, o.x[1], o.piso, o.k); const vaho = hervidor(capa, o.x[2], o.piso - 1, o.k);
+    objeto(capa, 'hielos', o.x[0], o.piso, o.k); objeto(capa, 'vaso', o.x[1], o.piso, o.k); const vaho = hervidor(capa, o.x[2], o.piso, o.k);
     const cono = traza(capa, '', 'q-lupa__cono'), chica = crea('circle', { r: 15, class: 'q-lupa__chica' }, capa);
     crea('clipPath', { id }, capa).appendChild(crea('circle', { cx, cy, r: R })); crea('circle', { cx, cy, r: R, class: 'q-lupa__fondo' }, capa);
     const dentro = crea('g', { 'clip-path': `url(#${id})` }, capa), G = [0, 1, 2].map(() => crea('g', { transform: `translate(${cx} ${cy})` }, dentro)); crea('circle', { cx, cy, r: R, class: 'q-lupa__aro' }, capa);
@@ -252,7 +246,7 @@ const lupa = {
 };
 
 /* ---------- Los siete ejemplos, de cerca en la tele ---------- */
-const CERCA = { solidificacion: '30 4 184 142', evaporacion: '37 22 166 128', condensacion: '46 24 148 116', sublimacion: '66 2 174 141', deposicion: '40 6 160 140', licuefaccion: '52 -6 172 150' };
+const CERCA = { solidificacion: '39 14 162 130', evaporacion: '37 22 166 128', condensacion: '46 24 148 116', sublimacion: '26 2 196 147', deposicion: '40 6 160 140', licuefaccion: '52 -6 172 150' };
 const raiz = document.documentElement, ejemplos = [...document.querySelectorAll('.phase-change-example > svg[data-tipo]')].filter(s => CERCA[s.dataset.tipo]).map(s => [s, s.getAttribute('viewBox')]);
 const encuadra = () => { const tele = raiz.hasAttribute('data-proyeccion'); for (const [s, v] of ejemplos) s.setAttribute('viewBox', tele ? CERCA[s.dataset.tipo] : v); };
 new MutationObserver(encuadra).observe(raiz, { attributes: true, attributeFilter: ['data-proyeccion'] }); encuadra();

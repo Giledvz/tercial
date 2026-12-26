@@ -36,15 +36,16 @@ function cota(p, letra = 1) {
   };
 }
 
-/* ---------- La vela, en centímetros: mide 7 de la base a la punta de la flama ---------- */
+/* ---------- La vela, en centímetros: mide 7 de la base a la punta de la flama ----------
+   La cera, el pabilo y el platito son un dibujo quieto, ./img/espejos-vela.webp, con su base en 0 y su pabilo en 5.6; la
+   flama se mueve. El contorno la separa del fondo; en la imagen virtual, va punteado. */
+const VELA = { de: [313, 700], cx: 156, base: 698.96, k: 5.6 / 698.44 }, BAJO = 8;   // BAJO: su asa, bajo el platito, para no taparla
 const FLAMA = (w, b, a, s) => `M0 ${b}C${w * 1.15} ${b + .08} ${w + s} ${b + .75} 0 ${a}C${-w + s} ${b + .75} ${-w * 1.15} ${b + .08} 0 ${b}Z`;
 function vela(p, id) {
   const g = crea('g', {}, p);
   crea('circle', { cx: 0, cy: 6, r: 2.6, fill: `url(#${id}-luz)`, class: 'op-halo' }, g);
-  crea('path', { d: 'M-1.25 0H1.25V.32H-1.25Z', class: 'op-cera' }, g);
-  crea('path', { d: 'M-.78 .32V4.92Q-.78 5.12 -.55 5.1Q0 4.98 .55 5.1Q.78 5.12 .78 4.92V.32Z', class: 'op-cera' }, g);
-  crea('path', { d: 'M.24 .42V4.9H.68V.42Z', class: 'op-sombra' }, g);
-  crea('path', { d: 'M0 5.03Q.06 5.3 0 5.6', class: 'op-pabilo' }, g);
+  const { de, cx, base, k } = VELA; crea('image', { href: './img/espejos-vela.webp', x: -cx * k, y: -base * k, width: de[0] * k, height: de[1] * k, transform: 'scale(1 -1)' }, g);
+  crea('path', { d: 'M-1.22 0H1.22V.28H.78V5.1H-.78V.28H-1.22Z', class: 'op-cera' }, g);
   const f = crea('path', { class: 'op-flama' }, g), q = crea('path', { class: 'op-flama op-flama--dentro' }, g);
   const flamea = t => { const w = .56 + .035 * Math.sin(t * 7.3) + .025 * Math.sin(t * 12.1 + 1), s = .05 * Math.sin(t * 5.1) + .03 * Math.sin(t * 9.7 + 2); f.setAttribute('d', FLAMA(w, 5.32, 7, s)); q.setAttribute('d', FLAMA(w * .5, 5.4, 6.3, s)); };
   flamea(0);
@@ -54,7 +55,7 @@ function vela(p, id) {
 function letraA(p) { const g = crea('g', {}, p), t = crea('text', { class: 'op-letra', 'text-anchor': 'middle', transform: 'scale(.01433 -.01433)', style: 'font-size:100px' }, g); t.textContent = 'A'; return { g, flamea() { /* no se mueve */ } }; }
 function luces(capa, id) {
   const defs = crea('defs', {}, capa), lu = crea('radialGradient', { id: id + '-luz' }, defs);
-  for (const [o, a] of [[0, .34], [.35, .16], [1, 0]]) crea('stop', { offset: o, 'stop-color': 'var(--color-accent-strong)', 'stop-opacity': a }, lu);
+  for (const [o, a] of [[0, .34], [.35, .16], [1, 0]]) crea('stop', { offset: o, 'stop-color': '#f2a541', 'stop-opacity': a }, lu);
   return defs;
 }
 // Lo que se sale de la franja se desvanece, no se corta.
@@ -203,7 +204,7 @@ function conVela(tipo, base) {
           }
         },
         corre: (e, seg) => { t += seg; B.flamea(t); return true; },
-        asas: [{ nombre: 'La vela', en: e => [B.X(-e.d), G.EJE], dicho: e => `a ${num(cual(f, e.d))} centímetros. ${dicho(f, cual(f, e.d))}`, r: 12, zona: { x: -22, y: -ky * h, width: 44, height: ky * h + 20 },
+        asas: [{ nombre: 'La vela', en: e => [B.X(-e.d), G.EJE + BAJO], dicho: e => `a ${num(cual(f, e.d))} centímetros. ${dicho(f, cual(f, e.d))}`, r: 12, zona: { x: -22, y: -ky * h - BAJO, width: 44, height: ky * h + 28 },
           mueve: (e, x) => ({ d: imana(clamp((G.CX - x) / G.K, min, max), base.imanes, .4) }), suelta: e => ({ d: medio(e.d) }), pasa: (e, s, k) => ({ d: clamp(medio(e.d) + (k === 'ArrowLeft' || k === 'ArrowUp' ? .5 : -.5), min, max) }) }]
       };
     },
@@ -425,7 +426,7 @@ const pantalla = {
     // la hoja, vista un poco de lado: se aprieta a lo ancho y se inclina
     const AN = 5.2, AL = 10.8, SK = -16, fil = crea('filter', { id: id + '-b', x: '-1.5', y: '-1', width: '4', height: '3' }, defs), bl = crea('feGaussianBlur', { stdDeviation: 0 }, fil), cp = crea('clipPath', { id: id + '-h' }, defs); crea('rect', { x: -AN * K, y: -AL * K, width: 2 * AN * K, height: 2 * AL * K }, cp);
     linea(g, x0, EJE, x1, EJE, 'op-eje'); const ho = crea('g', {}, g); vidrio(g, X(0), EJE, a * K, f, K); for (const s of [-1, 1]) { crea('circle', { cx: X(s * f), cy: EJE, r: 4.8, class: 'op-foco' }, g); rotulo(g, X(s * f), s > 0 ? EJE - 16 : EJE + 32, 'F', 'op-t op-t--foco'); }   // la de la derecha, arriba: por abajo pasan los rayos
-    const mn = crea('radialGradient', { id: id + '-mn' }, defs); for (const [o, q] of [[0, 1], [.55, .9], [1, 0]]) crea('stop', { offset: o, 'stop-color': 'var(--color-accent-strong)', 'stop-opacity': q }, mn);
+    const mn = crea('radialGradient', { id: id + '-mn' }, defs); for (const [o, q] of [[0, 1], [.55, .9], [1, 0]]) crea('stop', { offset: o, 'stop-color': '#ee9a3a', 'stop-opacity': q }, mn);
     crea('rect', { x: -AN * K, y: -AL * K, width: 2 * AN * K, height: 2 * AL * K, class: 'op-hoja' }, ho); const den = crea('g', { 'clip-path': `url(#${id}-h)` }, ho), man = crea('ellipse', { fill: `url(#${id}-mn)`, class: 'op-mancha', cx: 0 }, den), im = crea('g', { filter: `url(#${id}-b)` }, den), vi = vela(im, id);
     const ray = [0, 1, 2].map(() => crea('path', { class: 'op-rayo' }, g)), pts = [0, 1, 2].map(() => punta(g)), pr = [0, 1, 2].map(() => crea('line', { class: 'op-prol' }, g)), v = vela(g, id);
     let t = 0;
@@ -441,7 +442,7 @@ const pantalla = {
       },
       corre: (e, seg) => { t += seg; v.flamea(t); vi.flamea(t); return true; },
       asas: [
-        { nombre: 'La vela', en: e => [X(-e.d), EJE], dicho: e => `a ${num(e.d)} centímetros de la lente`, r: 12, zona: { x: -24, y: -K * h, width: 48, height: K * h + 20 }, mueve: (e, x) => ({ d: imana(clamp((CX - x) / K, 5, 23), [5, 10, 15, 20], .5) }), suelta: e => ({ d: medio(e.d) }), pasa: (e, s, k) => ({ d: clamp(medio(e.d) + (k === 'ArrowLeft' ? .5 : -.5), 5, 23) }) },
+        { nombre: 'La vela', en: e => [X(-e.d), EJE + BAJO], dicho: e => `a ${num(e.d)} centímetros de la lente`, r: 12, zona: { x: -24, y: -K * h - BAJO, width: 48, height: K * h + 28 }, mueve: (e, x) => ({ d: imana(clamp((CX - x) / K, 5, 23), [5, 10, 15, 20], .5) }), suelta: e => ({ d: medio(e.d) }), pasa: (e, s, k) => ({ d: clamp(medio(e.d) + (k === 'ArrowLeft' ? .5 : -.5), 5, 23) }) },
         { nombre: 'La hoja', en: e => [X(e.x), EJE + AL * K - (AN * 0)], dicho: e => `a ${num(Math.round(e.x))} centímetros de la lente. ${HOJAS[hojaDe(e) + 1]}`, r: 12, zona: { x: -40, y: -2 * AL * K, width: 80, height: 2 * AL * K }, mueve: (e, x) => { const { di } = imagen(f, e.d); return { x: imana(clamp((x - CX) / K, 6, 46), di > 0 ? [di] : [], .7) }; }, pasa: (e, s, k) => ({ x: clamp(Math.round(e.x) + (k === 'ArrowRight' ? 1 : -1), 6, 46) }) }]
     };
   },
@@ -465,13 +466,13 @@ const NA = 1.336, LARGO = .024, DV = .012, P0 = NA / LARGO, enCornea = L => L / 
 const defecto = e => enCornea(e.len) - enCornea(e.ojo);   // positivo: enfoca antes de la retina
 const OJO = {
   tele: { U: 12500, X0: 408, EJE: 300, caja: [0, 0, 1000, 562.5], ve: [866, 300, 92], s1: [100, 370, 484], s2: [560, 860, 484], xi: 110 }, lee: { U: 12500, X0: 408, EJE: 300, caja: [30, 130, 940, 384], ve: [866, 300, 92], s1: [100, 370, 484], s2: [560, 860, 484], xi: 110 },
-  cel: { U: 9600, X0: 168, EJE: 142, caja: [0, 4, 560, 420], ve: [482, 142, 70], s1: [110, 450, 316], s2: [110, 450, 392], xi: 4, letra: 1.2 }
+  cel: { U: 9600, X0: 168, EJE: 142, caja: [0, 4, 560, 420], ve: [482, 142, 70], s1: [110, 450, 316], s2: [110, 450, 392], xi: 4, letra: 1.2, ret: [.62, .92] }   // «retina», más arriba: en el celular se pisaba con «lo que ve»
 };
 const ojo = {
   inicio: { ojo: -3, len: 0 },
   caja: m => OJO[m].caja,
   arma: (capa, e0, m) => {
-    const { U, X0, EJE, ve, s1, s2, xi } = OJO[m], RG = .012 * U, CG = X0 + RG, id = 'op' + ++cuantas, defs = luces(capa, id), Y = y => EJE - U * y, RET = X0 + U * LARGO, RC = .0078 * U, XL = X0 - U * DV;
+    const { U, X0, EJE, ve, s1, s2, xi, ret = [.8, .78] } = OJO[m], RG = .012 * U, CG = X0 + RG, id = 'op' + ++cuantas, defs = luces(capa, id), Y = y => EJE - U * y, RET = X0 + U * LARGO, RC = .0078 * U, XL = X0 - U * DV;
     const sag = y => RC - Math.sqrt(Math.max(RC * RC - U * U * y * y, 0));
     linea(capa, xi, EJE, X0, EJE, 'op-eje');
     // el globo, la córnea, el iris, el cristalino, la retina y el nervio
@@ -481,7 +482,7 @@ const ojo = {
     const xi2 = xc + RG * .06; for (const s of [-1, 1]) crea('path', { d: `M${xi2} ${EJE + s * RG * .27}L${xi2 - 2} ${EJE + s * RG * .52}`, class: 'op-ojo__iris' }, capa);
     crea('ellipse', { cx: xi2 + RG * .15, cy: EJE, rx: RG * .13, ry: RG * .33, class: 'op-vidrio' }, capa);
     const A = 58 / GR; crea('path', { d: `M${CG + (RG - 4) * Math.cos(A)} ${EJE - (RG - 4) * Math.sin(A)}A${RG - 4} ${RG - 4} 0 0 1 ${CG + (RG - 4) * Math.cos(A)} ${EJE + (RG - 4) * Math.sin(A)}`, class: 'op-ojo__retina' }, capa);
-    rotulo(capa, CG + RG * .8, EJE - RG * .78, 'retina', 'op-t', { 'text-anchor': 'start' });
+    rotulo(capa, CG + RG * ret[0], EJE - RG * ret[1], 'retina', 'op-t', { 'text-anchor': 'start' });
     const lente = vidrioVivo(capa), vidr = capa.lastChild, pr = [0, 1, 2].map(() => crea('line', { class: 'op-prol' }, capa)), ray = [0, 1, 2].map(() => crea('path', { class: 'op-rayo' }, capa)), cruce = crea('circle', { r: 5, class: 'op-luz' }, capa);
     // la vela de cabeza, en la retina
     const fr = crea('filter', { id: id + '-r', x: '-1.5', y: '-.6', width: '4', height: '2.2' }, defs), br = crea('feGaussianBlur', { stdDeviation: 0 }, fr), en = crea('g', { filter: `url(#${id}-r)` }, crea('g', {}, capa)), vr = vela(en, id), ALTO = U * LARGO * .11 / NA; pon(en.parentNode, { transform: `translate(${RET - 9} ${EJE}) scale(${r1(ALTO / 7 * 100) / 100})` });

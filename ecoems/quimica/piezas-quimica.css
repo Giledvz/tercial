@@ -60,21 +60,11 @@
 .q-lupa__estado.q-lupa--chica { font-size: 27px; }
 .fg-t.q-lupa__formula.q-lupa--chica { font-size: 27px; }
 .q-lupa__acomodo.q-lupa--chica { font-size: 17px; }
-.q-hielo { stroke: var(--color-bg-page); stroke-width: 1.6; stroke-linejoin: round; }
-.q-hielo--izq { fill: color-mix(in srgb, var(--color-text-primary) 13%, var(--color-bg-page)); }
-.q-hielo--der { fill: color-mix(in srgb, var(--color-text-primary) 22%, var(--color-bg-page)); }
-.q-hielo--arriba { fill: color-mix(in srgb, var(--color-text-primary) 6%, var(--color-bg-page)); }
-.q-hielo__brillo { fill: none; stroke: var(--color-bg-page); stroke-width: 3; stroke-linecap: round; opacity: .85; }
-.q-plato { fill: color-mix(in srgb, var(--color-text-primary) 17%, var(--color-bg-page)); stroke: none; }
-.q-plato--hondo { fill: color-mix(in srgb, var(--color-text-primary) 11%, var(--color-bg-page)); }
 .q-vidrio { fill: none; stroke: var(--q-tenue); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
 .q-agua { fill: color-mix(in srgb, var(--color-text-primary) 11%, var(--color-bg-page)); stroke: none; }
 .q-agua__orilla { stroke: color-mix(in srgb, var(--color-text-primary) 34%, var(--color-bg-page)); stroke-width: 2.4; }
-.q-metal { fill: color-mix(in srgb, var(--color-text-primary) 30%, var(--color-bg-page)); stroke: none; }
-.q-metal--sombra { fill: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); }
-.q-metal__brillo { fill: none; stroke: var(--color-bg-page); stroke-width: 7; stroke-linecap: round; opacity: .45; }
-.q-asa { fill: none; stroke: var(--q-oscuro); stroke-width: 12; stroke-linecap: round; }
-.q-vaho { fill: var(--color-text-meta); stroke: none; }
+.q-vaho { fill: #a6bdcb; stroke: none; }
+[data-theme="dark"] .q-vaho { fill: #dbe7ee; }
 
 /* ---------- Tipos de reacción (piezas-tipos.js) ----------
    El color dice qué elemento es, el mismo en todas las pantallas; el del nivel, sólo las letras A, B, C y D. */
@@ -127,10 +117,6 @@
 [data-theme="dark"] .fg-t.q-simbolo:is(.q-simbolo--h, .q-simbolo--cl, .q-simbolo--na, .q-simbolo--no3) { fill: var(--color-bg-page); }
 [data-theme="dark"] .fg { --q-azul: color-mix(in oklab, var(--cat-blue) 45%, #5cc0ff); --q-cobre: color-mix(in oklab, var(--cat-coral) 78%, black); }
 [data-theme="dark"] .q-solido { fill: var(--color-text-primary); }
-[data-theme="dark"] .q-hielo--izq { fill: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-bg-page)); }
-[data-theme="dark"] .q-hielo--der { fill: color-mix(in srgb, var(--color-text-primary) 27%, var(--color-bg-page)); }
-[data-theme="dark"] .q-hielo--arriba { fill: color-mix(in srgb, var(--color-text-primary) 56%, var(--color-bg-page)); }
-[data-theme="dark"] .q-hielo__brillo { stroke: var(--color-text-primary); opacity: .45; }
 
 /* En el celular, lo escrito crece: el dibujo mide un tercio de lo que mide en la tele. */
 .fg[data-modo="cel"] .q-ec-g--cel .fg-t.q-ec { font-size: 39px; }
@@ -171,8 +157,41 @@ html[data-proyeccion] .es-proyectada.phase-change-example[data-diapositiva="una"
 html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__name { font-size: calc(var(--u) * 4.2); }
 html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__route { font-size: calc(var(--u) * 2.1); line-height: 1.35; }
 html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__text { font-size: calc(var(--u) * 2.3); line-height: 1.35; }
+/* La advertencia, debajo del ejemplo y sin mover lo demás. */
+html[data-proyeccion] .es-proyectada.phase-change-example > .phase-change-example__aviso { grid-column: 2; grid-row: 6; align-self: start; margin: calc(var(--u) * 1.4) 0 0; font-size: calc(var(--u) * 2.1); line-height: 1.35; }
+
+/* Los ejemplos que llevan un objeto dibujado a color: el agua, la cera, el vapor y la noche también van en su color,
+   el mismo en claro y en oscuro, como los dibujos. Sólo el vapor cambia, para que se vea sobre las dos páginas. */
+.escena.escena--color {
+  --e-gota: #d3e9f5; --e-gota-orilla: #4684ab; --e-charco: #a9d0e8; --e-brillo: #fff; --e-humo: #9fb6c4;
+  --e-hielo: #bcd8e8; --e-hielo-cara: #e2f0f8; --e-hielo-lado: #7fabc7; --e-escarcha: #f3f9fd; --e-cristal: #274360;
+  --e-cera-sombra: #efdaa2; --e-cera-liquida: #fff2b8; --e-tela-mojada: #2f6f9f; --e-flama-nucleo: #ffdc85;
+}
+[data-theme="dark"] .escena.escena--color { --e-humo: #c3d3dd; }
+.escena--color .escena__gota { stroke: var(--e-gota-orilla); stroke-width: .32; }
+.escena--color [data-vapor] .escena__vapor { fill: #d6e4ec; }
+.escena--color .hielo__nucleo { opacity: .62; }
+.escena--color .hielo__charco { fill-opacity: .72; }
+.escena--color .escena__flama { fill: #ee8a2f; }
+.escena--color .escena__cera-sombra { stroke: #bb9850; stroke-width: .5; }
+.escena--color .escena__cera-liquida { fill-opacity: .8; }
+.escena--color .escena__tela-mojada { fill-opacity: .36; }
+.escena--color .escena__cuerda { stroke: #a08a68; }
+
+/* La flama del mechero que calienta la naftalina: azul, como la de Combustión con el aire abierto. */
+.escena--sublimacion { --e-flama-azul: #6f93d8; --e-flama-cono: #b9cdf2; }
+@supports (color: color-mix(in oklab, red, blue)) {
+  .escena--sublimacion { --e-flama-azul: color-mix(in oklab, var(--cat-blue) 70%, #8fb3ff); --e-flama-cono: color-mix(in oklab, var(--cat-blue) 35%, #cfe0ff); }
+  [data-theme="dark"] .escena--sublimacion { --e-humo: color-mix(in oklab, var(--e-ink) 72%, var(--e-paper)); }
+}
+
+/* Cuando un ejemplo no debe repetirse en casa: un triángulo y una frase, sin caja. */
+.phase-change-example__aviso { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); column-gap: .55em; align-items: start; margin-top: var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: var(--line-height-relaxed); }
+.phase-change-example__aviso > svg { width: 1.35em; height: 1.35em; margin-top: .06em; fill: none; stroke: var(--color-accent-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phase-change-example__aviso strong { color: var(--color-text-primary); font-weight: var(--font-weight-semibold, 600); }
 
 /* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .phase-change-example .escena--sublimacion { aspect-ratio: 8 / 5; }
 html:not([data-proyeccion]) .escenario > .leccion-figura { margin-block: var(--space-5); }
 html:not([data-proyeccion]) .escenario + .editorial-note { margin-top: var(--space-6); }
 html:not([data-proyeccion]) :is(.escenario, .movil--ancho) > .leccion-figura > svg[data-pieza] { max-width: 52rem; }

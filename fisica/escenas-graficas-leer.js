@@ -9,6 +9,8 @@
    los del auto de la semana 1 (fisica.css). Todo lo que se dibuja sale de la escala de la
    escena; las comprobaciones de abajo detienen la carga si un caso se sale de su pista. */
 
+import { LARGO, cocheArriba } from './coche.js?v=20261226-coche';
+
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -40,28 +42,8 @@ function texto(node, partes) {
   }
 }
 
-/* ---------- El auto visto desde arriba ----------
-   Coordenadas del auto en metros: u hacia el frente, w hacia un costado. Se dibuja una vez y se
-   mueve con transform: translate(centro) rotate(hacia dónde mira) scale(pixeles por metro). */
-const LARGO = 4.0, ANCHO = 1.8, EJES = [1.25, -1.3], LLANTA = 0.62;
-function dibujaAuto(capa, clase) {
-  const g = make('g', { class: clase }, capa);
-  // Llantas primero: la carrocería tapa su mitad de adentro y asoman 0.1 m por fuera.
-  EJES.forEach(u => [-1, 1].forEach(lado => {
-    make('rect', { x: u - LLANTA / 2, y: lado > 0 ? 0.8 : -1.0, width: LLANTA, height: 0.2, rx: 0.06, class: 'auto__llanta' }, g);
-  }));
-  // Espejos laterales, a la altura del parabrisas.
-  [-1, 1].forEach(lado => make('rect', { x: 0.47, y: lado > 0 ? 0.88 : -1.06, width: 0.18, height: 0.18, rx: 0.04, class: 'auto__carroceria' }, g));
-  make('path', { class: 'auto__carroceria', d: 'M-1.72 -0.9L1.5 -0.9Q2 -0.88 2 -0.45L2 0.45Q2 0.88 1.5 0.9L-1.72 0.9Q-2 0.9 -2 0.6L-2 -0.6Q-2 -0.9 -1.72 -0.9Z' }, g);
-  // Parabrisas (más ancho abajo, junto al cofre), medallón atrás.
-  make('path', { class: 'auto__vidrio', d: 'M0.95 -0.72L0.95 0.72L0.4 0.62L0.4 -0.62Z' }, g);
-  make('path', { class: 'auto__vidrio', d: 'M-0.95 -0.62L-0.95 0.62L-1.35 0.68L-1.35 -0.68Z' }, g);
-  [-1, 1].forEach(lado => {
-    make('rect', { x: 1.84, y: lado > 0 ? 0.5 : -0.78, width: 0.13, height: 0.28, class: 'auto__faro' }, g);
-    make('rect', { x: -1.98, y: lado > 0 ? 0.52 : -0.8, width: 0.1, height: 0.28, class: 'auto__calavera' }, g);
-  });
-  return g;
-}
+/* El auto (./coche.js) se arma una vez, en metros, y se mueve con translate(centro) rotate(hacia dónde mira) scale(px por metro). */
+const ANCHO = 1.8;                               // m, sin los espejos
 function ponAuto(g, x, y, grados, escala) {
   set(g, { transform: `translate(${r2(x)} ${r2(y)}) rotate(${grados}) scale(${escala})` });
 }
@@ -155,7 +137,7 @@ function pendiente(svg) {
   const traza = make('path', { class: 'gl-traza' }, svg);
   const puntos = make('g', {}, svg);
   const corte = make('path', { class: 'gl-corte' }, svg);
-  const auto = dibujaAuto(svg, 'auto');
+  const auto = cocheArriba(svg);
   const ahora = make('circle', { r: 4.5, class: 'gl-punto gl-punto--ahora' }, svg);
   const etiquetaCorte = make('text', { class: 'gl-etiqueta' }, svg);
   const etiquetaT = make('text', { class: 'gl-etiqueta', 'text-anchor': 'middle' }, svg);
@@ -330,7 +312,7 @@ function area(svg) {
   const catetoV = make('path', { class: 'gl-cateto' }, svg);
   const traza = make('path', { class: 'gl-traza' }, svg);
   const ahora = make('circle', { r: 4.5, class: 'gl-punto gl-punto--ahora' }, svg);
-  const auto = dibujaAuto(svg, 'auto');
+  const auto = cocheArriba(svg);
   const flecha = make('path', { class: 'gl-flecha' }, svg);
   const flechaPunta = make('path', { class: 'gl-flecha-punta' }, svg);
   const flechaInicio = make('path', { class: 'gl-flecha' }, svg);

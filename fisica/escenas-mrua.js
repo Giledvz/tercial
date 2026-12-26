@@ -28,6 +28,7 @@
    números son de un mismo instante (t = 1.5 s, h = 3.75 m, v = −5.0 m/s). Al final aparece el
    vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
 
+import { LARGO, cocheLado } from './coche.js?v=20261226-coche';
 import { RAD, cuelga, hombroDe, plantado, postura } from './cuerpo.js?v=20261226';
 import { PALMA as FONDO, repartidor } from './repartidor.js?v=20261226';
 
@@ -64,23 +65,13 @@ const T = 4;                                   // s de movimiento
 const xC = t => A * t * t / 2;                 // la defensa de atrás
 const vC = t => A * t;
 
-// El auto de Gráficas II, mirando a la derecha: u hacia el frente y h hacia arriba, en metros.
-const CARROCERIA = [
-  [-2.0, 0.32], [-2.02, 0.74], [-1.98, 1.0], [-1.72, 1.36], [-1.45, 1.44], [0.15, 1.44],
-  [0.95, 0.98], [1.85, 0.83], [2.0, 0.68], [2.0, 0.36], [1.88, 0.3]
-];
-const EJES = [1.25, -1.3];
-const ARCO = 0.4;
-const VENTANA = [[0.78, 1.0], [0.12, 1.33], [-1.38, 1.33], [-1.62, 1.02]];
-const RADIO = 0.31;
-const TRASERA = -2.02;                         // u de la defensa de atrás: lo más atrás de la carrocería
-const LARGO = 2.0 - TRASERA;
+const TRASERA = -LARGO / 2;                    // la defensa de atrás, desde el centro del auto (./coche.js)
 
 // El dibujo (viewBox de 440 × 330).
 const PL = 46;                                 // x = 0 de la pista y t = 0 de las gráficas
 const S = 17.5;                                // px por metro en la pista
 const PISTA = { desde: -0.7, hasta: 20.7 };
-const PISO = 66, Y_FLECHA = 33, Y_SALTO = 80, EJE = 92, POR_MS = 5;
+const PISO = 66, Y_FLECHA = 29, Y_SALTO = 80, EJE = 92, POR_MS = 5;
 const TS = 91;                                 // px por segundo en las gráficas
 const XT = { arriba: 128, abajo: 216, max: 16, paso: 4 };
 const VT = { arriba: 240, abajo: 304, max: 8, paso: 2 };
@@ -181,38 +172,8 @@ function carrito(svg) {
   const flechaCuerpo = make('path', { class: 'pista__flecha', d: 'M0,0' }, flecha);
   const flechaPunta = make('path', { class: 'pista__flecha-punta', d: 'M0,0' }, flecha);
 
-  // El auto: la carrocería se dibuja una vez, en px y centrada en su eje; se mueve con un translate.
-  const auto = make('g', { class: 'auto' }, svg);
-  const p = ([u, h]) => `${r2(u * S)},${r2(-h * S)}`;
-  let d = `M${p(CARROCERIA[0])}`;
-  for (const punto of CARROCERIA.slice(1)) d += `L${p(punto)}`;
-  const [delantero, trasero] = EJES;
-  d += `L${p([delantero + ARCO, 0.3])}A${r2(ARCO * S)},${r2(ARCO * S)},0,0,0,${p([delantero - ARCO, 0.3])}`;
-  d += `L${p([trasero + ARCO, 0.3])}A${r2(ARCO * S)},${r2(ARCO * S)},0,0,0,${p([trasero - ARCO, 0.3])}Z`;
-  make('path', { class: 'auto__carroceria', d }, auto);
-  make('path', { class: 'auto__vidrio', d: 'M' + VENTANA.map(p).join('L') + 'Z' }, auto);
-  make('path', { class: 'auto__poste', d: `M${p([-0.42, 1.34])}L${p([-0.32, 1.34])}L${p([-0.32, 1.0])}L${p([-0.42, 1.0])}Z` }, auto);
-  make('path', { class: 'auto__faro', d: `M${p([1.96, 0.71])}L${p([1.72, 0.79])}L${p([1.74, 0.69])}Z` }, auto);
-  make('path', { class: 'auto__calavera', d: `M${p([-2.01, 0.8])}L${p([-1.86, 0.8])}L${p([-1.86, 0.94])}L${p([-1.99, 0.94])}Z` }, auto);
-  const rayos = EJES.map(u => {
-    const ll = make('g', { transform: `translate(${r2(u * S)} ${r2(-RADIO * S)})` }, auto);
-    make('circle', { r: r2(RADIO * S), class: 'auto__llanta' }, ll);
-    make('circle', { r: r2(0.2 * S), class: 'auto__rin' }, ll);
-    let dr = '';
-    for (let k = 0; k < 5; k++) {
-      const a = k * 2 * Math.PI / 5;
-      dr += `M${r2(Math.cos(a) * 0.05 * S)},${r2(Math.sin(a) * 0.05 * S)}L${r2(Math.cos(a) * 0.19 * S)},${r2(Math.sin(a) * 0.19 * S)}`;
-    }
-    return make('path', { class: 'auto__rayos', d: dr }, ll);
-  });
-
-  function ponAuto(x) {
-    // x es la defensa de atrás; el eje del dibujo va 2.02 m adelante.
-    set(auto, { transform: `translate(${r2(xPista(x - TRASERA))} ${PISO})` });
-    // Sin patinar: gira lo que avanzó entre el radio, en el sentido de las manecillas (avanza a la derecha).
-    const grados = r2((x - xC(0)) / RADIO * 180 / Math.PI);
-    rayos.forEach(r => set(r, { transform: `rotate(${grados})` }));
-  }
+  // x es la defensa de atrás; el centro del auto va 2 m adelante. Rueda sin patinar.
+  const auto = cocheLado(svg, S), ponAuto = x => auto.pon(xPista(x - TRASERA), PISO, x - xC(0));
 
   let t = 0;
 

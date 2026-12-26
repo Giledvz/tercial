@@ -12,10 +12,10 @@
      maneras   por la cuchara, el calor entra como en una barra que se calienta de una punta; en la olla, el agua da dos
                vueltas sin cruzarse; de la fogata sale en línea recta;
      cero      el termómetro marca lo mismo en el agua y en el hierro: al juntarse, no pasa calor.
-   La taza, la cuchara, la alberca, la olla y la fogata son ilustraciones: ./img/calor-*.webp. */
+   La taza, la cuchara, la alberca, la olla, la fogata, el vaso y el hierro son ilustraciones: ./img/calor-*.webp. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo, suave } from '../assets/js/piezas.js?v=20261224-celular';
 import { circulo, grupo, linea, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
-import { IL, ilustra, unico } from './ilustra.js?v=20261226';
+import { IL, ilustra, unico } from './ilustra.js?v=20261226-objetos';
 
 const der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 const uno = v => clamp(v, 0, 1);
@@ -226,9 +226,10 @@ const cero = {
   arma: capa => {
     const { T, MESA, XA, XC, JUNTO, SUBE, U } = CE; linea(capa, 4, MESA, 396, MESA, 'fg-eje');
     const A = grupo(capa), C = grupo(capa), B = grupo(capa), vaso = grupo(capa), pie = (g, s) => { rotulo(g, 0, MESA + 36, s, 'ct-letra'); return rotulo(g, 0, MESA + 64, `${T} °C`, 'fg-t--acento'); };
-    recta(A, -58, MESA - 96, 116, 94, 'ct-agua ct-agua--fresca'); recta(C, -46, MESA - 92, 92, 92, 'ct-hierro', { rx: 3 }); traza(C, `M-43 ${MESA - 40}V${MESA - 86}q0 -3 3 -3H-14`, 'ct-hierro__luz'); traza(C, `M-11 ${MESA - 92}V${MESA - 38}a11 11 0 0 0 22 0V${MESA - 92}Z`, 'ct-hoyo');
+    recta(A, -58, MESA - 96, 116, 94, 'ct-agua ct-agua--fresca'); ilustra(C, 'calor-cubo', -46.2, MESA - 92.2, 92.4); traza(C, `M-11 ${MESA - 92}V${MESA - 38}a11 11 0 0 0 22 0V${MESA - 92}Z`, 'ct-hoyo');
     recta(B, -8, -160, 16, 154, 'ct-tubo', { rx: 8 }); circulo(B, 0, -2, 9.5, 'ct-bulbo'); recta(B, -4, r1(-36 - U * T), 8, r1(36 + U * T), 'ct-columna'); let d = ''; for (let c = 0; c <= 60; c += 10) d += `M9 ${r1(-36 - c * U)}h${c % 20 ? 6 : 10}`; traza(B, d, 'ct-raya'); rotulo(B, 0, -172, 'B', 'ct-letra'); rotulo(B, 26, -140, `${T} °C`, 'fg-t--acento', der);
-    traza(vaso, `M-63 ${MESA - 132}h5V${MESA - 9}q0 7 7 7h102q7 0 7 -7V${MESA - 132}h5`, 'ct-vaso'); const nA = pie(A, 'A'), nC = pie(C, 'C'), fin = rotulo(capa, JUNTO - 62, MESA - 156, 'no pasa calor', 'tz-t ct-lee');
+    const V = IL['calor-vaso'], kx = 116 / (V.paredes[1] - V.paredes[0]), ky = 130 / (V.fondo - V.orilla); ilustra(crea('g', { transform: 'scale(-1 1)' }, vaso), 'calor-vaso', -58 - V.paredes[0] * kx, MESA - 2 - V.fondo * ky, V.de[0] * kx, V.de[1] * ky); // el pico, a la izquierda
+    const nA = pie(A, 'A'), nC = pie(C, 'C'), fin = rotulo(capa, JUNTO - 62, MESA - 156, 'no pasa calor', 'tz-t ct-lee');
     const donde = ({ v, j }) => { const xa = XA + (JUNTO - 59.4 - XA) * j, xc = XC + (JUNTO + 46 - XC) * j; return { xa, xc, x: xa + (xc - xa) * suave(uno((v - .22) / .56)), y: MESA - 40 - SUBE * suave(uno(v < .5 ? v / .34 : (1 - v) / .34)) }; };
     return {
       pinta: e => { const { xa, xc, x, y } = donde(e); for (const [g, q] of [[A, xa], [vaso, xa], [C, xc]]) pon(g, { transform: `translate(${r1(q)} 0)` }); pon(B, { transform: `translate(${r1(x)} ${r1(y)})` }); ver(nA, true); ver(nC, e.v > .97); ver(fin, e.j > .98); },

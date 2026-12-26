@@ -6,7 +6,7 @@
    eso un imán entero y el mismo imán apenas partido tienen el mismo campo.
    Un imán: { x, y, g, L, H }, con su centro, su giro (el norte queda hacia g), su largo y su alto. */
 import { crea, pon } from '../assets/js/piezas.js?v=20261224-celular';
-import { circulo, r1, traza } from './trazos.js?v=20261224-celular';
+import { circulo, r1, r2, traza } from './trazos.js?v=20261224-celular';
 
 export function caras(M) {
   const Q = [];
@@ -48,15 +48,18 @@ export function dibujaLineas(p, caja, o) {
   const id = `cm-${++cuantas}`, c = crea('clipPath', { id }, p); crea('rect', { x: caja[0], y: caja[1], width: caja[2], height: caja[3] }, c); const g = crea('g', { 'clip-path': `url(#${id})` }, p), l = traza(g, '', 'cm-linea'), t = traza(g, '', 'cm-punta');
   return M => { const r = lineas(M, caja, o); pon(l, { d: r.d }); pon(t, { d: r.puntas }); return r.Q; };
 }
-// El imán de barra: el norte en el color de la lección, el sur en gris.
+// El imán de barra, ./img/corriente-iman.webp: el norte en rojo, como en las brújulas, y el sur en gris.
 export function dibujaIman(p, L, H, letras = true) {
-  const g = crea('g', {}, p); crea('rect', { x: -L / 2, y: -H / 2, width: L / 2, height: H, class: 'cm-sur' }, g); crea('rect', { x: 0, y: -H / 2, width: L / 2, height: H, class: 'cm-norte' }, g);
+  const g = crea('g', {}, p); crea('image', { href: './img/corriente-iman.webp', x: -L / 2 - 1, y: -H / 2 - 1.5, width: L + 2, height: H + 3, preserveAspectRatio: 'none' }, g);
   if (letras) { const T = ['S', 'N'].map((s, i) => { const t = crea('text', { x: (i ? 1 : -1) * L / 4, y: 7, 'text-anchor': 'middle', class: 'cm-letra' }, g); t.textContent = s; return t; }); return { g, derechas: giro => T.forEach((t, i) => pon(t, { transform: `rotate(${r1(-giro)} ${(i ? 1 : -1) * L / 4} 0)` })) }; }
   return { g, derechas: () => {} };
 }
-// La brújula: el norte de la aguja, en color.
-export function brujula(p, r = 24) {
-  const g = crea('g', {}, p); circulo(g, 0, 0, r, 'cm-caja'); const a = crea('g', {}, g), l = r * .8, w = r * .24; traza(a, `M${r1(l)} 0L0 ${r1(-w)}L0 ${r1(w)}Z`, 'cm-aguja cm-aguja--n'); traza(a, `M${r1(-l)} 0L0 ${r1(-w)}L0 ${r1(w)}Z`, 'cm-aguja'); circulo(g, 0, 0, r * .09, 'cm-eje');
+// La brújula, ./img/corriente-brujula.webp, y su aguja, ./img/corriente-aguja.webp, que gira en su perno: el norte, en rojo.
+// Con «mia», la que se lleva con el dedo: un aro la distingue.
+export function brujula(p, r = 24, mia = false) {
+  const g = crea('g', {}, p), k = r / 149.5, q = r * .84 / 149.4; if (mia) circulo(g, 0, 0, r2(r + 3), 'cm-caja--mia');
+  crea('image', { href: './img/corriente-brujula.webp', x: r2(-149.84 * k), y: r2(-149.84 * k), width: r2(300 * k), height: r2(300 * k) }, g); const a = crea('g', {}, g);
+  crea('image', { href: './img/corriente-aguja.webp', x: r2(-33.57 * q), y: r2(-149.69 * q), width: r2(67 * q), height: r2(300 * q), transform: 'rotate(90)' }, a);
   return { g, en: (x, y, giro) => { pon(g, { transform: `translate(${r1(x)} ${r1(y)})` }); pon(a, { transform: `rotate(${r1(giro * 180 / Math.PI)})` }); } };
 }
 // La aguja no salta: el campo la jala hacia su dirección, con inercia y un poco de freno.

@@ -2,12 +2,13 @@
    agua y las dos lamparillas), la figura de las tres escalas, las tablas y su letra en la tele. El molde
    vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada
    forma declara los suyos. Un solo acento: el calor y la temperatura (las columnas y los bulbos de los
-   termómetros, las barras del termómetro de dos sondas, las flechas, las llamas y las lecturas). El agua,
-   el hierro, el vidrio, la mesa, la caja del termómetro, sus sondas y sus cables son neutros. */
+   termómetros, las barras del termómetro de dos sondas, las flechas y las lecturas). El vaso, el hierro,
+   las lamparillas y el tripié están dibujados; el agua es azul, y la mesa, la caja del termómetro, sus
+   sondas y sus cables son neutros. */
 
 .escena-calor,
 .calor-escalas {
-  --calor-agua: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+  --calor-agua: color-mix(in srgb, var(--cat-blue) 24%, transparent);
   --calor-metal: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
   --calor-vidrio: var(--color-text-secondary);
   --calor-gris: var(--color-text-meta);
@@ -31,18 +32,12 @@
 /* El agua: la de atrás del bloque, llena; la de enfrente, más tenue, para que el bloque se vea dentro. */
 .calor-agua { fill: var(--calor-agua); stroke: none; }
 .calor-agua--frente { fill-opacity: .55; }
+.calor-agua--sola { fill: color-mix(in srgb, var(--cat-blue) 34%, transparent); }
 
 .calor-agua__superficie {
   fill: none;
-  stroke: var(--calor-gris);
+  stroke: color-mix(in srgb, var(--cat-blue) 70%, var(--color-bg-page));
   stroke-width: 1.1;
-}
-
-.calor-vaso {
-  fill: none;
-  stroke: var(--calor-vidrio);
-  stroke-width: 1.4;
-  stroke-linejoin: round;
 }
 
 .calor-hilo {
@@ -57,49 +52,9 @@
   stroke-width: 1.1;
 }
 
-/* El hierro: un cubo con su orilla de luz arriba a la izquierda y su sombra abajo a la derecha. */
-.calor-metal { fill: var(--calor-metal); stroke: none; }
-
-.calor-metal__luz,
-.calor-metal__sombra,
-.calor-metal__brillo {
-  fill: none;
-  stroke-width: 1.2;
-  stroke-linecap: round;
-}
-
-.calor-metal__luz { stroke: color-mix(in srgb, var(--color-bg-page) 55%, transparent); }
-.calor-metal__sombra { stroke: color-mix(in srgb, var(--color-text-primary) 35%, transparent); }
-.calor-metal__brillo { stroke: color-mix(in srgb, var(--color-bg-page) 40%, transparent); stroke-width: 1; }
-
-/* Las lamparillas de alcohol, el tripié y la rejilla. */
-.calor-lamparilla,
-.calor-lamparilla__cuello {
-  fill: color-mix(in srgb, var(--color-text-meta) 12%, transparent);
-  stroke: var(--calor-vidrio);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-}
-
-.calor-mecha {
-  fill: none;
-  stroke: var(--calor-gris);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.calor-tripie,
-.calor-rejilla {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.calor-rejilla { stroke-width: 2.2; }
-
-.calor-llama__fuera { fill: var(--color-accent); fill-opacity: .75; stroke: none; }
-.calor-llama__dentro { fill: var(--color-bg-page); fill-opacity: .7; stroke: none; }
+/* El vaso, el hierro, las lamparillas y el tripié están dibujados (img/calor-…). La flama sí se mueve: aquí va su color. */
+.calor-llama__fuera { fill: url(#calor-llama-color); stroke: none; }
+.calor-llama__dentro { fill: #fdeebb; fill-opacity: .9; stroke: none; }
 
 /* El calor que pasa: flechas en el acento, más largas mientras más calor pasa cada segundo. */
 .calor-flecha {
@@ -385,8 +340,6 @@ svg[data-pieza="conveccion"] { --ct-honda: color-mix(in srgb, var(--cat-blue) 86
 .ct-calor { fill: var(--color-accent); stroke: none; }
 .ct-gota { stroke: none; }
 .ct-rayo { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.ct-hierro { fill: color-mix(in srgb, var(--color-text-secondary) 74%, var(--color-bg-page)); stroke: none; }
-.ct-hierro__luz { fill: none; stroke: var(--color-bg-page); stroke-opacity: .4; stroke-width: 2.4; stroke-linecap: round; }
 .ct-hoyo { fill: color-mix(in srgb, var(--color-bg-page) 78%, var(--color-text-secondary)); stroke: none; }
 .ct-agua--fresca { fill: color-mix(in srgb, var(--cat-blue) 40%, var(--color-bg-page)); }
 .fg-t.ct-letra { fill: var(--color-text-primary); font-size: 30px; }

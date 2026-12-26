@@ -56,16 +56,6 @@ function cycle(t, outStart, resetAt, inEnd) {
   return { s: 0, opacity: smooth((t - resetAt) / (inEnd - resetAt)) };
 }
 
-// Contorno suave que pasa por los puntos medios de un polígono.
-function smoothClosed(points) {
-  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
-  const start = mid(points[points.length - 1], points[0]);
-  return `M${round(start[0])} ${round(start[1])}` + points.map((p, i) => {
-    const m = mid(p, points[(i + 1) % points.length]);
-    return `Q${round(p[0])} ${round(p[1])} ${round(m[0])} ${round(m[1])}`;
-  }).join('') + 'Z';
-}
-
 // Esfera sólida con un reflejo: átomos de Dalton, nucleones y electrones.
 function sphere(parent, r, cls, label) {
   const g = make('g', {}, parent);
@@ -89,134 +79,166 @@ function photon(parent) {
 }
 
 /* ---------------- 1 · Demócrito: partir hasta lo indivisible ----------------
-   Un trozo se parte a la mitad una y otra vez. La mitad izquierda se queda
-   como rastro y la derecha avanza convertida en un trozo menor. Al final queda
-   una esfera que el cuchillo ya no puede partir: el átomo. */
+   Un cincel parte una piedra a la mitad una y otra vez. La mitad izquierda se
+   queda; la derecha se acuesta sobre su corte y es el trozo siguiente. Al final
+   queda una esfera que el cincel ya no puede partir: el átomo.
+   La piedra es una ilustración, ./img/lab-piedra*.webp, de 962 × 677 y con el
+   corte justo al centro: media piedra acostada tiene la forma de la entera, a
+   escala. Por eso cada trozo mide 0.70 veces el anterior. */
+const PIEDRA = {      // contornos vistos desde el centro de media piedra: ángulo, radio de la mitad y radio del trozo siguiente
+  angulos: [-180, -172.5, -165, -157.5, -150, -142.5, -135, -127.5, -125.39, -120, -112.5, -105, -97.5, -90, -82.5, -75, -67.5, -60, -52.5, -45, -37.5, -30, -22.5, -15, -7.5, 0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 68.18, 75, 82.5, 90, 97.5, 105, 112.5, 120, 125.39, 127.5, 135, 142.5, 150, 157.5, 165, 172.5],
+  mitad: [240, 242, 248, 260, 278, 303, 340, 395, 415, 388, 358, 330, 305, 282, 264, 248, 235, 224, 218, 214, 211, 210, 212, 214, 219, 226, 236, 246, 260, 274, 290, 306, 320, 333, 342, 343, 344, 339, 336, 340, 350, 366, 390, 415, 395, 340, 303, 278, 260, 248, 242],
+  sigue: [240, 242, 248, 260, 276, 302, 333, 349, 352, 356, 354, 348, 340, 330, 319, 308, 297, 285, 274, 264, 256, 248, 243, 239, 236, 236, 236, 240, 244, 250, 256, 264, 271, 280, 292, 292, 304, 316, 328, 339, 348, 354, 356, 353, 350, 333, 301, 276, 260, 248, 242]
+};
+
 function democrito(svg) {
-  const floorY = 104;
-  const radii = [30, 22.2, 16.4, 12.2, 9];
-  const atomR = 6;
-  const centers = [44];
-  radii.forEach((r, k) => {
-    const next = k + 1 < radii.length ? radii[k + 1] : atomR;
-    centers.push(centers[k] + r + next + 18);
-  });
+  const FLOOR = 104, W = 481, H = 677, CORTE = 64;      // medio ancho, alto y ancho de la cara del corte
+  const radii = [38];
+  while (radii.length < 5) radii.push(radii[radii.length - 1] * H / (2 * W));
+  const ATOMO = 7.45, GAP = 14, HUNDE = 2.4, SOBRE = 13; // el cincel entra 2.4 y espera 13 arriba
+  const centers = [46];
+  radii.forEach((r, k) => centers.push(centers[k] + r + (radii[k + 1] || ATOMO) + GAP));
+  const uid = 'democrito-' + Math.random().toString(36).slice(2, 7);
   const defs = make('defs', {}, svg);
-  const left = make('clipPath', { id: 'democritoIzq' }, defs);
-  make('rect', { x: -60, y: -60, width: 60, height: 120 }, left);
-  const right = make('clipPath', { id: 'democritoDer' }, defs);
-  make('rect', { x: 0, y: -60, width: 60, height: 120 }, right);
+  [-W - 4, 0].forEach((x, i) => make('rect', { x, y: -H - 4, width: W + 4, height: H + 8 }, make('clipPath', { id: `${uid}-${i}` }, defs)));
+  const dibujo = (nombre, x, y, width, height, parent) =>
+    make('image', { href: `./img/lab-${nombre}.webp`, x, y, width, height, preserveAspectRatio: 'none' }, parent);
 
-  make('path', { d: `M8 ${floorY}H352`, class: 'escena__piso' }, svg);
+  make('path', { d: `M8 ${FLOOR}H352`, class: 'escena__piso' }, svg);
   const scene = make('g', {}, svg);
-
   const stones = radii.map((r, k) => {
-    const rand = random(31 + k * 17);
-    const points = Array.from({ length: 11 }, (_, i) => {
-      const a = i / 11 * TAU - Math.PI / 2;
-      const f = .86 + rand() * .22;
-      return [Math.cos(a) * r * f, Math.sin(a) * r * f * .84];
+    const g = make('g', {}, scene);
+    const halves = ['izquierda', 'derecha'].map((lado, i) => {
+      const half = make('g', { visibility: 'hidden' }, g);
+      dibujo('piedra', -W, -H, 2 * W, H, make('g', { 'clip-path': `url(#${uid}-${i})` }, half));
+      return { half, face: dibujo(`piedra-corte-${lado}`, i ? 0 : -CORTE, -H, CORTE, H, half) };
     });
-    const bottom = Math.max(...points.map(p => p[1]));
-    const shape = smoothClosed(points);
-    const shine = smoothClosed(points.map(([x, y]) => [x * .46 - r * .2, y * .4 - r * .3]));
-    const group = make('g', {}, scene);
-    // Entera hasta que el cuchillo la corta; después, dos mitades recortadas.
-    const whole = make('g', {}, group);
-    make('path', { d: shape, class: 'escena__piedra' }, whole);
-    make('path', { d: shine, class: 'escena__piedra-brillo' }, whole);
-    const halves = ['democritoIzq', 'democritoDer'].map(id => {
-      const half = make('g', { 'clip-path': `url(#${id})` }, group);
-      make('path', { d: shape, class: 'escena__piedra' }, half);
-      make('path', { d: shine, class: 'escena__piedra-brillo' }, half);
-      return half;
-    });
-    const crack = make('path', { class: 'escena__grieta' }, group);
-    const zig = Array.from({ length: 7 }, (_, i) => [(i % 2 ? 1 : -1) * r * .07, -r + i * r / 3]);
-    return { r, group, whole, halves, crack, zig, y: floorY - bottom };
+    const whole = make('g', {}, g);
+    dibujo('piedra', -W, -H, 2 * W, H, whole);
+    const crack = make('path', { class: 'escena__grieta', 'stroke-width': round(1.1 * W / r) }, whole);
+    return { r, scale: r / W, high: H * r / W, open: 2.4 * Math.sqrt(r / radii[0]), whole, halves, crack };
   });
-
-  const atom = sphere(scene, atomR, 'escena__piedra');
-  const atomY = floorY - atomR;
-  const atomLabel = text(scene, centers[5], floorY + 18, 'átomo', 'escena__etiqueta', { 'text-anchor': 'middle' });
+  // La mitad que va en camino: su contorno cambia poco a poco al del trozo siguiente, así nunca se ven dos a la vez.
+  const mover = make('g', { visibility: 'hidden' }, scene);
+  const shape = make('path', {}, make('clipPath', { id: `${uid}-va` }, defs));
+  const inside = make('g', { 'clip-path': `url(#${uid}-va)` }, mover);
+  dibujo('piedra', W / 2 - 1.9 * W, -H / 2 - .95 * H, 3.8 * W, 1.9 * H, inside);
+  const half = make('g', {}, inside);
+  dibujo('piedra', -W, -H, 2 * W, H, make('g', { 'clip-path': `url(#${uid}-1)` }, half));
+  dibujo('piedra-corte-derecha', 0, -H, CORTE, H, half);
+  const edges = ['escena__orilla-tinta', 'escena__orilla-papel'].map(cls => make('path', { class: cls }, inside));
+  function outline(k, m) {
+    const ball = k === radii.length - 1 ? ATOMO * .985 / stones[k].scale : 0;
+    return 'M' + PIEDRA.angulos.map((deg, i) => {
+      const a = deg * Math.PI / 180, r = mix(PIEDRA.mitad[i], ball || PIEDRA.sigue[i], m);
+      return `${round(W / 2 + r * Math.cos(a))} ${round(-H / 2 + r * Math.sin(a))}`;
+    }).join('L') + 'Z';
+  }
+  const atom = make('g', { opacity: 0 }, scene);
+  dibujo('piedra-atomo', -7.56, -7.56, 15.12, 15.12, atom);
+  const atomLabel = text(scene, centers[5], FLOOR + 18, 'átomo', 'escena__etiqueta', { 'text-anchor': 'middle' });
   const atomNote = text(scene, centers[5], 30, 'no se puede partir', 'escena__clave escena__clave--chica', { 'text-anchor': 'middle' });
 
-  // Cuchillo de perfil con el filo hacia abajo.
-  const knife = make('g', { opacity: 0 }, svg);
-  make('path', { d: 'M-3 -31H3V-5L0 0L-3 -5Z', class: 'escena__cuchillo' }, knife);
-  make('path', { d: 'M1.2 -29V-6', class: 'escena__cuchillo-filo' }, knife);
-  make('rect', { x: -4, y: -46, width: 8, height: 16, rx: 2.5, class: 'escena__mango' }, knife);
+  // Cincel de canto, con el filo hacia abajo: borde de papel, acero y mango de madera.
+  const chisel = make('g', { opacity: 0 }, svg);
+  const luz = (nombre) => {
+    const g = make('linearGradient', { id: `${uid}-${nombre}` }, defs);
+    [0, .32, 1].forEach((offset, i) => make('stop', { offset, class: `escena__${nombre}-${i + 1}` }, g));
+    return `url(#${uid}-${nombre})`;
+  };
+  const steel = 'M-2.5 -20V-8.5L0 0L2.5 -8.5V-20Z', wood = 'M-3.3 -20V-31.5Q-3.3 -33.5 -1.3 -33.5H1.3Q3.3 -33.5 3.3 -31.5V-20Z';
+  make('path', { d: steel + wood, class: 'escena__recorte' }, chisel);
+  make('path', { d: steel, fill: luz('acero'), class: 'escena__filete' }, chisel);
+  make('path', { d: wood, fill: luz('madera'), class: 'escena__filete' }, chisel);
 
-  const T0 = .5, STEP = 1.3;
-  function crackPath(stone, p) {
-    const limit = -stone.r + p * 2 * stone.r;
-    const pts = stone.zig.filter(([, y]) => y <= limit + .01);
-    if (pts.length < 2) return '';
-    return 'M' + pts.map(([x, y]) => `${round(x)} ${round(y)}`).join('L');
+  // Cada corte: baja el cincel, corre la grieta, se abren las mitades y la derecha se va a su lugar.
+  const T0 = .6, STEP = 1.95, HIT = .34, OPEN = .58, GO = .95, LAND = 1.85;
+  const ATOM = T0 + radii.length * STEP, END = ATOM + 3.6;
+  const ZIG = Array.from({ length: 9 }, (_, i) => [i % 8 ? (i % 2 ? 8 : -8) : 0, -H + i * H / 8]);
+  function crackPath(p) {
+    const limit = -H + p * H;
+    let d = '';
+    for (let i = 0; i < ZIG.length; i += 1) {
+      const [x, y] = ZIG[i];
+      if (y <= limit) { d += `${d ? 'L' : 'M'}${x} ${round(y)}`; continue; }
+      const [a, b] = ZIG[i - 1];
+      return `${d}L${round(mix(a, x, (limit - b) / (y - b)))} ${round(limit)}`;
+    }
+    return d;
   }
+  // La mitad derecha del trozo k en su camino: gira hasta quedar acostada sobre el corte, sin tocar el piso.
+  function pose(k, u) {
+    const { r, high, open } = stones[k], e = smooth(u), turn = -90 * e, a = turn * Math.PI / 180;
+    const below = mix((r * Math.abs(Math.sin(a)) + high * Math.cos(a)) / 2, k === radii.length - 1 ? ATOMO : r / 2, e * e * e);
+    return { x: mix(centers[k] + open + r / 2, centers[k + 1], e), y: FLOOR - below - Math.sin(Math.PI * u) * (2 + r * .14), turn };
+  }
+  const arrives = u => smooth(span(u, .78, 1));
 
   function render(t) {
-    const { s, opacity } = cycle(t, 9.4, 10, 10.5);
+    const { s, opacity } = cycle(t, END, END + .6, END + 1.2);
     scene.setAttribute('opacity', round(opacity));
-    let knifeX = centers[0], knifeY = -50, knifeOpacity = 0;
-
+    let tool = null, moving = -1;
     stones.forEach((stone, k) => {
-      const start = T0 + k * STEP;
-      const arrive = k === 0 ? 1 : span(s, start - STEP + .78, start - STEP + 1.28);
-      const visible = k === 0 || s >= start - STEP + .78;
-      const cut = span(s, start + .3, start + .55);
-      const apart = smooth(span(s, start + .55, start + .78));
-      const travel = smooth(span(s, start + .78, start + 1.28));
-      const from = k === 0 ? centers[0] : centers[k - 1] + stones[k - 1].r * .5 + 2.5;
-      const x = k === 0 ? centers[0] : mix(from, centers[k], smooth(arrive));
-      stone.group.setAttribute('transform', `translate(${round(x)} ${round(stone.y)})`);
-      stone.group.setAttribute('opacity', visible ? round(k === 0 ? 1 : smooth(arrive * 1.6)) : 0);
-      // La mitad izquierda se queda como rastro; la derecha se desvanece al
-      // convertirse en el trozo siguiente.
-      const split = s >= start + .55;
-      stone.whole.setAttribute('opacity', split ? 0 : 1);
-      stone.halves.forEach(half => half.setAttribute('visibility', split ? 'visible' : 'hidden'));
-      stone.halves[0].setAttribute('transform', `translate(${round(-2.5 * apart)} 0) rotate(${round(-4 * apart)})`);
-      stone.halves[0].setAttribute('opacity', round(1 - .58 * travel));
-      stone.halves[1].setAttribute('transform', `translate(${round(2.5 * apart + travel * (centers[k + 1] - centers[k]) * .35)} 0) rotate(${round(4 * apart)})`);
-      stone.halves[1].setAttribute('opacity', round(1 - travel));
-      stone.crack.setAttribute('d', cut > 0 && apart < 1 ? crackPath(stone, cut) : '');
-      if (s >= start - .05 && s < start + .78) {
-        knifeX = x;
-        const top = stone.y - stone.r * .86;
-        knifeY = s < start + .3 ? mix(top - 40, top, smooth(span(s, start, start + .3)))
-          : s < start + .55 ? mix(top, stone.y + stone.r * .84, cut)
-          : mix(stone.y + stone.r * .84, top - 40, smooth(span(s, start + .55, start + .78)));
-        knifeOpacity = Math.min(span(s, start - .05, start + .1), 1 - span(s, start + .6, start + .78));
+      const at = T0 + k * STEP, { scale, high, open, whole, halves, crack } = stone;
+      // Llega (la mitad anterior, ya acostada) y se queda entera hasta que se abre.
+      const before = k ? span(s, at - STEP + GO, at - STEP + LAND) : 1, split = s >= at + OPEN;
+      const arrival = k ? arrives(before) : 1;
+      const from = k && before < 1 ? pose(k - 1, before) : { x: centers[k], y: FLOOR - high / 2, turn: -90 };
+      whole.setAttribute('visibility', split || arrival <= 0 ? 'hidden' : 'visible');
+      whole.setAttribute('opacity', round(arrival));
+      whole.setAttribute('transform', `translate(${round(from.x)} ${round(from.y)}) rotate(${round(from.turn + 90)}) scale(${scale.toFixed(5)}) translate(0 ${H / 2})`);
+      const cut = span(s, at + HIT, at + OPEN);
+      crack.setAttribute('d', cut > 0 ? crackPath(cut) : '');
+      const apart = smooth(span(s, at + OPEN, at + GO - .03));
+      halves.forEach(({ half, face }, i) => {
+        face.setAttribute('opacity', round(clamp(apart * 2.5)));
+        if (!i) {
+          half.setAttribute('visibility', split ? 'visible' : 'hidden');
+          half.setAttribute('transform', `translate(${round(centers[k] - open * apart)} ${FLOOR}) scale(${scale.toFixed(5)})`);
+          return;
+        }
+        if (s > at + GO && s < at + LAND) moving = k;
+        half.setAttribute('visibility', split && s <= at + GO ? 'visible' : 'hidden');
+        half.setAttribute('transform', `translate(${round(centers[k] + open * apart)} ${FLOOR}) scale(${scale.toFixed(5)})`);
+      });
+      if (s > at - .2 && s < at + 1.05) {
+        const fall = span(s, at, at + HIT), rise = smooth(span(s, at + OPEN + .06, at + 1.05));
+        tool = {
+          x: centers[k], y: FLOOR - high - SOBRE * (1 - fall * fall) + HUNDE * span(s, at + HIT, at + HIT + .06) - (SOBRE + HUNDE) * rise,
+          o: Math.min(span(s, at - .2, at), 1 - span(s, at + .85, at + 1.05))
+        };
       }
     });
 
-    const atomStart = T0 + radii.length * STEP;
-    const atomArrive = span(s, atomStart - STEP + .78, atomStart - STEP + 1.28);
-    const ax = mix(centers[4] + radii[4] * .5 + 2.5, centers[5], smooth(atomArrive));
-    atom.setAttribute('transform', `translate(${round(ax)} ${atomY})`);
-    atom.setAttribute('opacity', s >= atomStart - STEP + .78 ? round(smooth(atomArrive * 1.6)) : 0);
-    if (s >= atomStart - .05) {
-      // El cuchillo baja, toca la esfera y rebota: no logra partirla.
-      const top = atomY - atomR;
-      const down = smooth(span(s, atomStart, atomStart + .3));
-      const bounce = Math.sin(clamp((s - atomStart - .3) / .35) * Math.PI) * 5;
-      const lift = smooth(span(s, atomStart + 1.7, atomStart + 2.1));
-      knifeX = centers[5];
-      knifeY = mix(top - 40, top, down) - bounce - lift * 40;
-      knifeOpacity = Math.min(span(s, atomStart - .05, atomStart + .1), 1 - lift);
+    mover.setAttribute('visibility', moving < 0 ? 'hidden' : 'visible');
+    if (moving >= 0) {
+      const at = T0 + moving * STEP, u = span(s, at + GO, at + LAND), q = pose(moving, u), d = outline(moving, smooth(span(u, .06, .8)));
+      [shape, ...edges].forEach(node => node.setAttribute('d', d));
+      half.setAttribute('opacity', round(1 - smooth(span(u, .05, .5))));
+      mover.setAttribute('transform', `translate(${round(q.x)} ${round(q.y)}) rotate(${round(q.turn)}) scale(${stones[moving].scale.toFixed(5)}) translate(${-W / 2} ${H / 2})`);
     }
-    atomLabel.setAttribute('opacity', round(smooth(span(s, atomStart + .5, atomStart + .9))));
-    atomNote.setAttribute('opacity', round(smooth(span(s, atomStart + .5, atomStart + .9))));
-    knife.setAttribute('transform', `translate(${round(knifeX)} ${round(knifeY)})`);
-    knife.setAttribute('opacity', round(knifeOpacity * opacity));
+    const last = radii.length - 1, u = span(s, ATOM - STEP + GO, ATOM - STEP + LAND), arrival = arrives(u);
+    const q = pose(last, u);
+    atom.setAttribute('transform', `translate(${round(q.x)} ${round(q.y)})`);
+    atom.setAttribute('opacity', round(arrival));
+    if (s > ATOM - .2) {
+      // Baja, toca la esfera y rebota: no logra partirla.
+      const fall = span(s, ATOM, ATOM + HIT), rise = smooth(span(s, ATOM + 2.6, ATOM + 3.1));
+      const bounce = Math.sin(Math.PI * span(s, ATOM + HIT, ATOM + .78)) * 6 + Math.sin(Math.PI * span(s, ATOM + .78, ATOM + 1.06)) * 2;
+      tool = { x: centers[5], y: FLOOR - 2 * ATOMO - SOBRE * (1 - fall * fall) - bounce - SOBRE * rise, o: Math.min(span(s, ATOM - .2, ATOM), 1 - rise) };
+    }
+    const says = round(smooth(span(s, ATOM + .6, ATOM + 1.1)));
+    atomLabel.setAttribute('opacity', says);
+    atomNote.setAttribute('opacity', says);
+    chisel.setAttribute('opacity', tool ? round(tool.o * opacity) : 0);
+    if (tool) chisel.setAttribute('transform', `translate(${round(tool.x)} ${round(tool.y)})`);
   }
 
   let t = 0;
   render(0);
   return {
-    update(dt) { t = (t + dt) % 10.5; render(t); },
-    still() { render(T0 + radii.length * STEP + 1.2); }
+    update(dt) { t = (t + dt) % (END + 1.2); render(t); },
+    still() { render(ATOM + 1.6); }
   };
 }
 
@@ -2020,30 +2042,25 @@ function alotropos(svg) {
    de partículas, 6.022 × 10²³, pero distinta masa: la balanza se inclina
    hacia la sal. La lupa de cada platillo muestra partículas en igual número. */
 function balanza(svg) {
-  const P = { x: 180, y: 52 }, ARM = 98, DROP = 38, CYCLE = 10.5;
+  // La balanza y las muestras son ilustraciones: ./img/lab-*.webp. El brazo gira en su perno, y cada platillo
+  // cuelga de su gancho (GX y GY desde el perno), siempre a plomo. CARA y FONDO se miden desde la argolla.
+  const P = { x: 180, y: 48 }, GX = 98, GY = 17.5, CARA = 32.3, FONDO = 51, CYCLE = 10.5;
   const STATES = [0, -7, 11];  // vacía, sólo carbono, carbono y sal (grados)
-  const BUBBLES = [{ x: 58, y: 162 }, { x: 302, y: 162 }];
-  make('path', { d: `M${P.x - 34} 176H${P.x + 34}L${P.x + 22} 164H${P.x - 22}Z`, class: 'escena__balanza-base' }, svg);
-  make('rect', { x: P.x - 3, y: P.y, width: 6, height: 114, class: 'escena__balanza-poste' }, svg);
+  const BUBBLES = [{ x: 58, y: 168 }, { x: 302, y: 168 }];
+  const dibujo = (nombre, x, y, width, height, parent) =>
+    make('image', { href: `./img/lab-${nombre}.webp`, x: round(x), y: round(y), width, height }, parent);
+  dibujo('balanza-pie', P.x - 44.6, P.y - 5.3, 89.2, 133.4, svg);
   const leaders = BUBBLES.map(() => make('path', { class: 'escena__lupa-guia', opacity: 0 }, svg));
   const beam = make('g', {}, svg);
-  make('rect', { x: -ARM - 4, y: -3, width: 2 * ARM + 8, height: 6, rx: 3, class: 'escena__balanza-brazo' }, beam);
-  make('circle', { r: 6, class: 'escena__balanza-eje' }, svg).setAttribute('transform', `translate(${P.x} ${P.y})`);
-  const pans = [-1, 1].map(side => {
-    const g = make('g', {}, svg);
-    make('path', { d: `M0 0L-28 ${DROP}M0 0L28 ${DROP}`, class: 'escena__balanza-hilo' }, g);
-    make('path', { d: `M-36 ${DROP}Q0 ${DROP + 17} 36 ${DROP}Z`, class: 'escena__balanza-platillo' }, g);
-    return { side, g };
-  });
-  // Muestras: un trozo de carbón y un montón de sal.
+  dibujo('balanza-brazo', -103.3, -8.7, 206.6, 26.9, beam);
+  const pans = [-1, 1].map(side => ({ side, g: make('g', {}, svg) }));
+  // Muestras: un montoncito de carbón y otro de sal, detrás de las cadenas.
   const carbon = make('g', { opacity: 0 }, pans[0].g);
-  make('path', { d: smoothClosed([[-18, -2], [-8, -12], [6, -13], [17, -6], [19, 2], [6, 5], [-12, 5]]), class: 'escena__carbono' }, carbon)
-    .setAttribute('transform', `translate(0 ${DROP - 3})`);
+  dibujo('carbon', -14, CARA - 13.2, 28, 13.3, carbon);
   const salt = make('g', { opacity: 0 }, pans[1].g);
-  [[-14, 0], [-5, 0], [4, 0], [13, 0], [-9, -8], [0, -8], [9, -8], [-4, -16], [5, -16], [0.5, -24]].forEach(([x, y]) => {
-    make('rect', { x: x - 4, y: DROP - 7 + y, width: 8, height: 8, rx: 1, class: 'escena__sal' }, salt);
-  });
-  // Lupas fijas abajo, con el mismo número de partículas en cada una.
+  dibujo('sal', -23, CARA - 12, 46, 12.1, salt);
+  pans.forEach(({ g }) => dibujo('balanza-platillo', -28, -4.3, 56, 55.3, g));
+  // Lupas fijas abajo: seis partículas en cada una, acomodadas igual.
   const bubble = ({ x, y }, draw) => {
     const g = make('g', { opacity: 0 }, svg);
     make('circle', { cx: x, cy: y, r: 26, class: 'escena__lupa-burbuja' }, g);
@@ -2051,12 +2068,12 @@ function balanza(svg) {
     return g;
   };
   const carbonBubble = bubble(BUBBLES[0], (g, x, y) => {
-    [[-11, -6], [0, -9], [11, -6], [-6, 5], [6, 5], [0, 14]].forEach(([dx, dy]) => {
+    [[-8.6, -13], [8.6, -13], [-8.6, 0], [8.6, 0], [-8.6, 13], [8.6, 13]].forEach(([dx, dy]) => {
       sphere(g, 4.6, 'escena__carbono').setAttribute('transform', `translate(${x + dx} ${y + dy})`);
     });
   });
   const saltBubble = bubble(BUBBLES[1], (g, x, y) => {
-    [[-12, -11], [5, -11], [-12, 3], [5, 3], [-3, -21], [-3, 13]].forEach(([dx, dy]) => {
+    [[-12.4, -14.8], [4.8, -14.8], [-12.4, -1.8], [4.8, -1.8], [-12.4, 11.2], [4.8, 11.2]].forEach(([dx, dy]) => {
       sphere(g, 5, 'escena__atomo escena__atomo--cl').setAttribute('transform', `translate(${x + dx} ${y + dy})`);
       sphere(g, 3.3, 'escena__atomo escena__atomo--na').setAttribute('transform', `translate(${x + dx + 7.5} ${y + dy + 3.5})`);
     });
@@ -2086,17 +2103,18 @@ function balanza(svg) {
     const angle = angleAt(s) * Math.PI / 180;
     beam.setAttribute('transform', `translate(${P.x} ${P.y}) rotate(${round(angle * 180 / Math.PI)})`);
     const ends = pans.map(pan => {
-      const x = P.x + pan.side * ARM * Math.cos(angle), y = P.y + pan.side * ARM * Math.sin(angle);
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      const x = P.x + pan.side * GX * cos - GY * sin, y = P.y + pan.side * GX * sin + GY * cos;
       pan.g.setAttribute('transform', `translate(${round(x)} ${round(y)})`);
       return [x, y];
     });
     const dropIn = (start) => {
       const p = span(s, start, start + .55);
-      return { p, y: (1 - easeOut(p)) * -40 };
+      return { p, y: (1 - easeOut(p)) * -8 };
     };
     const c = dropIn(1.25), k = dropIn(3.05);
     carbon.setAttribute('opacity', round(clamp(c.p * 3) * opacity));
-    carbon.firstChild.setAttribute('transform', `translate(0 ${round(DROP - 3 + c.y)})`);
+    carbon.setAttribute('transform', `translate(0 ${round(c.y)})`);
     salt.setAttribute('opacity', round(clamp(k.p * 3) * opacity));
     salt.setAttribute('transform', `translate(0 ${round(k.y)})`);
     const showC = smooth(span(s, 2.2, 2.8)) * opacity, showK = smooth(span(s, 4.2, 4.8)) * opacity;
@@ -2105,7 +2123,7 @@ function balanza(svg) {
     [showC, showK].forEach((show, i) => {
       const [x, y] = ends[i];
       const b = BUBBLES[i];
-      leaders[i].setAttribute('d', `M${round(x)} ${round(y + DROP + 12)}L${round(b.x + (i ? -10 : 10))} ${round(b.y - 24)}`);
+      leaders[i].setAttribute('d', `M${round(x)} ${round(y + FONDO + 1)}L${round(b.x + (i ? -10 : 10))} ${round(b.y - 24)}`);
       leaders[i].setAttribute('opacity', round(show));
     });
     labels[0].setAttribute('opacity', round(smooth(span(s, 1.6, 2.2)) * opacity));

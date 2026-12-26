@@ -16,6 +16,8 @@
    La escena usa data-escena-fisica para que las pruebas la encuentren, pero esta lección no
    carga escenas-fisica.js: ese módulo no conoce la escena «conversion». */
 
+import { ALTO, cocheLado } from './coche.js?v=20261226-coche';
+
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -172,17 +174,10 @@ function dibujaReglas(capa, R) {
 }
 
 /* ---------------- El auto en la pista ----------------
-   El mismo auto de Magnitudes y unidades: 4.0 m de largo, 1.44 m de alto, llantas de 0.31 m.
+   El mismo auto de Magnitudes y unidades (./coche.js): 4.0 m de largo.
    Pista de 25 m, 14 px por metro. Su centro va de 2.5 m a 22.5 m: 20 m en 1 s. */
-const S = 14, X0P = 25, PISO = 128, EJE = 146, LARGO_PISTA = 25, RADIO = 0.31, CAMARA_LENTA = 3;
+const S = 14, X0P = 25, PISO = 128, EJE = 146, LARGO_PISTA = 25, CAMARA_LENTA = 3;
 const xDe = x => X0P + x * S;
-const CARROCERIA = [
-  [-2.0, 0.32], [-2.02, 0.74], [-1.98, 1.0], [-1.72, 1.36], [-1.45, 1.44], [0.15, 1.44],
-  [0.95, 0.98], [1.85, 0.83], [2.0, 0.68], [2.0, 0.36], [1.88, 0.3]
-];
-const EJES = [1.25, -1.3];
-const ARCO = 0.4;
-const VENTANA = [[0.78, 1.0], [0.12, 1.33], [-1.38, 1.33], [-1.62, 1.02]];
 const Y_RELOJ = 40, Y_COTA = 84;
 
 {
@@ -191,51 +186,6 @@ const Y_RELOJ = 40, Y_COTA = 84;
   if (v * T !== 20) throw new Error('conversiones: el auto no recorre 20 m en 1 s');
   if (x0 - 2.0 < -0.7 || fin + 2.0 > LARGO_PISTA + 0.7) throw new Error('conversiones: el auto se sale de la pista');
   if (v * T < 4.2) throw new Error('conversiones: se enciman las copias del auto');
-}
-
-function dibujaAuto(capa, clase) {
-  const g = make('g', { class: clase }, capa);
-  const cuerpo = make('path', { class: 'auto__carroceria' }, g);
-  const vidrio = make('path', { class: 'auto__vidrio' }, g);
-  const poste = make('path', { class: 'auto__poste' }, g);
-  const faro = make('path', { class: 'auto__faro' }, g);
-  const calavera = make('path', { class: 'auto__calavera' }, g);
-  const llantas = EJES.map(() => {
-    const ll = make('g', {}, g);
-    make('circle', { r: RADIO * S, class: 'auto__llanta' }, ll);
-    make('circle', { r: 0.2 * S, class: 'auto__rin' }, ll);
-    const rayos = make('path', { class: 'auto__rayos' }, ll);
-    return { ll, rayos };
-  });
-  return { g, cuerpo, vidrio, poste, faro, calavera, llantas };
-}
-
-// Mirando a la derecha; «giro» es lo que han girado las llantas (distancia ÷ radio).
-function pon(partes, x, giro) {
-  const X = u => xDe(x) + u * S;
-  const Y = h => PISO - h * S;
-  const p = ([u, h]) => `${r2(X(u))} ${r2(Y(h))}`;
-  const [ejeDelantero, ejeTrasero] = EJES;
-  let d = `M${p(CARROCERIA[0])}`;
-  for (const punto of CARROCERIA.slice(1)) d += `L${p(punto)}`;
-  d += `L${p([ejeDelantero + ARCO, 0.3])}`;
-  d += `A${ARCO * S} ${ARCO * S} 0 0 0 ${p([ejeDelantero - ARCO, 0.3])}`;
-  d += `L${p([ejeTrasero + ARCO, 0.3])}`;
-  d += `A${ARCO * S} ${ARCO * S} 0 0 0 ${p([ejeTrasero - ARCO, 0.3])}Z`;
-  set(partes.cuerpo, { d });
-  set(partes.vidrio, { d: 'M' + VENTANA.map(p).join('L') + 'Z' });
-  set(partes.poste, { d: `M${p([-0.42, 1.34])}L${p([-0.32, 1.34])}L${p([-0.32, 1.0])}L${p([-0.42, 1.0])}Z` });
-  set(partes.faro, { d: `M${p([1.96, 0.71])}L${p([1.72, 0.79])}L${p([1.74, 0.69])}Z` });
-  set(partes.calavera, { d: `M${p([-2.01, 0.8])}L${p([-1.86, 0.8])}L${p([-1.86, 0.94])}L${p([-1.99, 0.94])}Z` });
-  partes.llantas.forEach(({ ll, rayos }, i) => {
-    set(ll, { transform: `translate(${r2(X(EJES[i]))} ${r2(Y(RADIO))})` });
-    let dr = '';
-    for (let k = 0; k < 5; k++) {
-      const a = giro + k * 2 * Math.PI / 5;
-      dr += `M${r2(Math.cos(a) * 0.05 * S)} ${r2(Math.sin(a) * 0.05 * S)}L${r2(Math.cos(a) * 0.19 * S)} ${r2(Math.sin(a) * 0.19 * S)}`;
-    }
-    set(rayos, { d: dr });
-  });
 }
 
 function dibujaPista(capa, A) {
@@ -253,13 +203,14 @@ function dibujaPista(capa, A) {
 
   const copias = make('g', {}, capa);
   const tiempos = make('g', {}, capa);
-  const principal = dibujaAuto(capa, 'auto');
+  const principal = cocheLado(capa, S);
   const lista = [0, A.T].map(s => {
     const x = A.x0 + A.v * s;
-    const partes = dibujaAuto(copias, 'auto auto--copia');
-    pon(partes, x, (x - A.x0) / RADIO);
-    const etiqueta = texto(tiempos, xDe(x), PISO - 1.44 * S - 6, 'pista__tiempo', s + NB + 's');
-    return { s, nodos: [partes.g, etiqueta] };
+    const copia = cocheLado(copias, S);
+    copia.g.setAttribute('class', 'auto--copia');
+    copia.pon(xDe(x), PISO, x - A.x0);
+    const etiqueta = texto(tiempos, xDe(x), PISO - ALTO * S - 6, 'pista__tiempo', s + NB + 's');
+    return { s, nodos: [copia.g, etiqueta] };
   });
   // La cota: lo que avanzó la punta del auto en ese segundo.
   const cota = make('g', { class: 'conv-cota-grupo' }, capa);
@@ -275,7 +226,7 @@ function dibujaPista(capa, A) {
     // El video avanza un segundo de física en CAMARA_LENTA segundos de pantalla.
     const tv = A.T * clamp(a.auto);
     const x = A.x0 + A.v * tv;
-    pon(principal, x, (x - A.x0) / RADIO);
+    principal.pon(xDe(x), PISO, x - A.x0);
     const empezo = a.auto > 0;
     lista.forEach(c => c.nodos.forEach(n => { n.style.display = empezo && tv >= c.s ? '' : 'none'; }));
     // La lectura avanza de décima en décima de segundo y d sale de ese mismo t: siempre d = 20 × t.

@@ -18,7 +18,7 @@ import { arranca, clamp, crea, escribe, imana, num, pon, rotulo, suave } from '.
 import { circulo, cota, flecha, linea, mezcla, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
 import { CU, RAD, cuelga, gira, hombroDe, marcha, plantado, postura, recorrido } from './cuerpo.js?v=20261226';
 import { PALMA, repartidor } from './repartidor.js?v=20261226';
-import { IL, ilustra } from './ilustra.js?v=20261226';
+import { IL, ilustra } from './ilustra.js?v=20261226-objetos';
 
 const der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 const uno = v => clamp(v, 0, 1), r3 = v => Math.round(v * 1000) / 1000, deci = v => +(+v).toFixed(1);   // el mismo redondeo que «num»: la cuenta sale del número que se lee

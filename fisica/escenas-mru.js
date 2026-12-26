@@ -8,16 +8,18 @@
    Dos autos en una pista recta de dos carriles, vistos desde arriba, como en Gráficas I: la pista
    está de pie, junto a la gráfica x–t, y comparte su escala (8.4 px por metro), así que cada auto
    y su punto en la gráfica van a la misma altura; el tiempo corre hacia la derecha (56 px por s).
-   - El de color va a velocidad constante: 5 m/s. Ya viene rodando cuando empieza.
+   - El rojo va a velocidad constante: 5 m/s. Ya viene rodando cuando empieza.
    - El gris arranca del reposo y acelera 2 m/s²: x = t², v = 2t.
    Cada segundo, cada auto deja una marca en el piso, justo en su defensa de atrás: su posición x
-   es la de esa defensa. Las marcas del de color quedan a 5 m una de otra (v·1 s); las del gris,
+   es la de esa defensa. Las marcas del rojo quedan a 5 m una de otra (v·1 s); las del gris,
    a 1, 3, 5, 7 y 9 m. A los 5 s los dos van en x = 25 m, uno al lado del otro: la misma rapidez
    media, pero sólo uno va en MRU. La imagen se congela al final, como una pausa: nadie frena.
-   El auto es el de Gráficas I: 4.0 m de largo, 1.8 m de ancho, ejes a 1.25 m y 1.3 m del centro.
+   El auto es el de Gráficas I (./coche.js): 4.0 m de largo y 1.8 m de ancho.
    El movimiento va en cámara lenta (0.6 s de física por segundo), y lo dice un rótulo junto al reloj,
    como en Conversiones; con pausas entre los pasos: primero se mueven y se dibuja la gráfica; luego
    aparecen los letreros de la gráfica. */
+
+import { LARGO, cocheArriba } from './coche.js?v=20261226-coche';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -38,11 +40,11 @@ function set(node, attrs) {
 
 /* ---------- La física ---------- */
 const T = 5;                                   // s de movimiento
-const V_A = 5;                                 // m/s: el de color, constante
+const V_A = 5;                                 // m/s: el rojo, constante
 const A_B = 2;                                 // m/s²: el gris, desde el reposo
 const xA = t => V_A * t;
 const xB = t => A_B * t * t / 2;
-const LARGO = 4.0, ANCHO = 1.8, EJES = [1.25, -1.3], LLANTA = 0.62;
+const ANCHO = 1.8;                              // m, sin los espejos
 
 /* ---------- El dibujo (viewBox de 460 × 300) ---------- */
 const S = 8.4;                                 // px por metro, en la pista y en la gráfica
@@ -63,7 +65,7 @@ const alReloj = t => PAUSA + t / RITMO;        // en qué momento del reloj pasa
 {
   const casi = (a, b) => Math.abs(a - b) < 1e-9;
   for (let n = 1; n <= T; n++) {
-    if (!casi(xA(n) - xA(n - 1), V_A * 1)) throw new Error('marcas: el de color no avanza v·1 s cada segundo');
+    if (!casi(xA(n) - xA(n - 1), V_A * 1)) throw new Error('marcas: el rojo no avanza v·1 s cada segundo');
     if (!casi(xB(n) - xB(n - 1), 2 * n - 1)) throw new Error('marcas: el gris no avanza 1, 3, 5, 7, 9 m');
   }
   if (!casi(xA(T), XMAX) || !casi(xB(T), XMAX)) throw new Error('marcas: no terminan juntos en 25 m');
@@ -73,12 +75,12 @@ const alReloj = t => PAUSA + t / RITMO;        // en qué momento del reloj pasa
     const media = ANCHO / 2 * S + 0.1 * S;     // las llantas asoman 0.1 m
     if (c - media < (c === CARRIL.A ? PISTA.izq : PISTA.medio) + 1 || c + media > (c === CARRIL.A ? PISTA.medio : PISTA.der) - 1) throw new Error('marcas: un auto no cabe en su carril');
   }
-  // El gris nunca rebasa al de color antes del final (x_A − x_B = 5t − t² ≥ 0).
+  // El gris nunca rebasa al rojo antes del final (x_A − x_B = 5t − t² ≥ 0).
   for (let t = 0; t <= T + 1e-9; t += 0.01) if (xB(t) > xA(t) + 1e-9) throw new Error('marcas: el gris rebasa antes de tiempo');
-  // Los letreros del de color (5 m) van entre sus marcas y bajo su auto al final.
+  // Los letreros del rojo (5 m) van entre sus marcas y bajo su auto al final.
   for (let n = 1; n <= T; n++) {
     const medio = (xA(n - 1) + xA(n)) / 2;
-    if ((medio + 0.7) * S > xA(T) * S - 1) throw new Error('marcas: un letrero del de color queda bajo el auto');
+    if ((medio + 0.7) * S > xA(T) * S - 1) throw new Error('marcas: un letrero del rojo queda bajo el auto');
   }
   // Los del gris no se enciman: hay al menos 11 px entre uno y otro.
   for (let n = 2; n <= T; n++) {
@@ -87,22 +89,6 @@ const alReloj = t => PAUSA + t / RITMO;        // en qué momento del reloj pasa
   }
 }
 
-/* ---------- El auto visto desde arriba (el de Gráficas I) ---------- */
-function dibujaAuto(capa, clase) {
-  const g = make('g', { class: clase }, capa);
-  EJES.forEach(u => [-1, 1].forEach(lado => {
-    make('rect', { x: u - LLANTA / 2, y: lado > 0 ? 0.8 : -1.0, width: LLANTA, height: 0.2, rx: 0.06, class: 'auto__llanta' }, g);
-  }));
-  [-1, 1].forEach(lado => make('rect', { x: 0.47, y: lado > 0 ? 0.88 : -1.06, width: 0.18, height: 0.18, rx: 0.04, class: 'auto__carroceria' }, g));
-  make('path', { class: 'auto__carroceria', d: 'M-1.72 -0.9L1.5 -0.9Q2 -0.88 2 -0.45L2 0.45Q2 0.88 1.5 0.9L-1.72 0.9Q-2 0.9 -2 0.6L-2 -0.6Q-2 -0.9 -1.72 -0.9Z' }, g);
-  make('path', { class: 'auto__vidrio', d: 'M0.95 -0.72L0.95 0.72L0.4 0.62L0.4 -0.62Z' }, g);
-  make('path', { class: 'auto__vidrio', d: 'M-0.95 -0.62L-0.95 0.62L-1.35 0.68L-1.35 -0.68Z' }, g);
-  [-1, 1].forEach(lado => {
-    make('rect', { x: 1.84, y: lado > 0 ? 0.5 : -0.78, width: 0.13, height: 0.28, class: 'auto__faro' }, g);
-    make('rect', { x: -1.98, y: lado > 0 ? 0.52 : -0.8, width: 0.1, height: 0.28, class: 'auto__calavera' }, g);
-  });
-  return g;
-}
 // x es la defensa de atrás: el centro del auto va 2 m adelante. Mira hacia arriba.
 function ponAuto(g, carril, x) {
   set(g, { transform: `translate(${r2(carril)} ${r2(yDe(x + LARGO / 2))}) rotate(-90) scale(${S})` });
@@ -171,8 +157,8 @@ function marcas(svg) {
   nombreA.textContent = 'constante: recta';
   const nombreB = make('text', { x: xT(3.55), y: yDe(xB(3.55)) + 18, class: 'mru-nombre mru-nombre--b', opacity: 0 }, svg);
   nombreB.textContent = 'acelera: curva';
-  const autoB = dibujaAuto(svg, 'auto mru-auto--gris');
-  const autoA = dibujaAuto(svg, 'auto');
+  const autoB = cocheArriba(svg, 'gris');
+  const autoA = cocheArriba(svg);
   const lectura = make('text', { x: xT(T), y: 22, class: 'mru-lectura', 'text-anchor': 'end' }, svg);
   make('text', { x: 360, y: 22, class: 'mru-nota', 'text-anchor': 'end' }, svg).textContent = 'cámara lenta';
 

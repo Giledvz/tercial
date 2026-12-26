@@ -27,22 +27,29 @@ const polar = (x, y, r, g) => [x + r * sen(g), y - r * cos(g)];
 const seg = (l, a, b) => pon(l, { x1: r1(a[0]), y1: r1(a[1]), x2: r1(b[0]), y2: r1(b[1]) });
 const rayo = (p, c = '') => linea(p, 0, 0, 0, 0, `luz-rayo ${c}`);
 function arco(p, c = '') { const t = traza(p, '', `luz-arco ${c}`); return (x, y, r, a, b) => { const [m, n] = polar(x, y, r, a), [u, v] = polar(x, y, r, b); pon(t, { d: Math.abs(b - a) < .8 ? null : `M${r1(m)} ${r1(n)}A${r} ${r} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${r1(u)} ${r1(v)}` }); }; }
-// El apuntador: la punta está en su origen y la luz sale hacia la derecha.
-function apuntador(p) { const g = crea('g', {}, p); recta(g, -74, -12, 58, 24, 'luz-laser', { rx: 4 }); recta(g, -16, -8, 14, 16, 'luz-laser luz-laser--punta', { rx: 2 }); circulo(g, -42, 0, 4.5, 'luz-laser__boton'); return (x, y, g0) => lleva(g, x, y, g0 - 270); }
+// El apuntador, ./img/luz-laser.webp: la punta está en su origen y la luz sale hacia la derecha.
+function apuntador(p) { const g = crea('g', {}, p); crea('image', { href: './img/luz-laser.webp', x: -74.06, y: -11.85, width: 72.2, height: 23.67 }, g); return (x, y, g0) => lleva(g, x, y, g0 - 270); }
+// La linterna del prisma, de luz blanca: la orilla de su reflector está en su origen y la luz sale hacia la derecha.
+function linterna(p) { const g = crea('g', {}, p); foto(g, 'linterna', -86, -16, 86, 32); return (x, y, g0) => lleva(g, x, y, g0 - 270); }
 // Los destellos que corren por el rayo: salen cada tanto y cada tramo va a su propia rapidez.
 function destellos(p, n, r = 5) {
   const B = Array.from({ length: n }, () => circulo(p, 0, 0, r, 'luz-destello'));
   return (tramos, t, cada) => { let k = 0; const L = tramos.map(([a, b, v]) => Math.hypot(b[0] - a[0], b[1] - a[1]) / v), T = L.reduce((a, b) => a + b, 0); for (let s = t % cada; s < T && k < n; s += cada, k++) { let q = s, i = 0; while (q > L[i]) q -= L[i++]; const [a, b] = tramos[i], f = q / L[i]; ver(B[k], true); pon(B[k], { cx: r1(mezcla(a[0], b[0], f)), cy: r1(mezcla(a[1], b[1], f)) }); } for (; k < n; k++) ver(B[k], false); };
 }
 // El color de una longitud de onda, en nanómetros: las curvas CIE 1931, con el ajuste de Wyman, Sloan y Shirley (2013).
+// Lo que una pantalla no alcanza a mostrar se recorta: si se le suma blanco, el rojo sale guinda.
 const lomo = (v, m, a, b) => Math.exp(-.5 * ((v - m) * (v < m ? a : b)) ** 2);
 function tono(nm) {
-  const l = clamp(nm, 412, 682);
+  const l = clamp(nm, 412, 670);
   const X = 1.056 * lomo(l, 599.8, .0264, .0323) + .362 * lomo(l, 442, .0624, .0374) - .065 * lomo(l, 501.1, .049, .0382), Y = .821 * lomo(l, 568.8, .0213, .0247) + .286 * lomo(l, 530.9, .0613, .0322), Z = 1.217 * lomo(l, 437, .0845, .0278) + .681 * lomo(l, 459, .0385, .0725);
-  const c = [3.2406 * X - 1.5372 * Y - .4986 * Z, -.9689 * X + 1.8758 * Y + .0415 * Z, .0557 * X - .204 * Y + 1.057 * Z], lo = Math.min(0, ...c), hi = Math.max(...c) - lo;
-  return `rgb(${c.map(v => { const u = (v - lo) / hi; return Math.round(222 * (u <= .0031308 ? 12.92 * u : 1.055 * u ** (1 / 2.4) - .055)); }).join(',')})`;
+  const c = [3.2406 * X - 1.5372 * Y - .4986 * Z, -.9689 * X + 1.8758 * Y + .0415 * Z, .0557 * X - .204 * Y + 1.057 * Z].map(v => Math.max(0, v)), hi = Math.max(...c);
+  return `rgb(${c.map(v => { const u = v / hi; return Math.round(222 * (u <= .0031308 ? 12.92 * u : 1.055 * u ** (1 / 2.4) - .055)); }).join(',')})`;
 }
 let ids = 0;
+// Un resplandor, del color al aire. Es un degradado y no un blur(): Safari no difumina lo que va adentro de un <svg>.
+const resplandor = (p, x, y, r, color, medio = .5) => { const id = `rs-${++ids}`, g = crea('radialGradient', { id }, p); for (const [o, a] of [[0, 1], [medio, .6], [1, 0]]) crea('stop', { offset: o, 'stop-color': color, 'stop-opacity': a }, g); return circulo(p, x, y, r, 'luz-noche', { fill: `url(#${id})` }); };
+// El lado de la pelota que no ve la lámpara: a oscuras.
+const noche = p => { const id = `no-${++ids}`, g = crea('linearGradient', { id }, p); for (const [o, a] of [[.42, 0], [.62, .5], [1, .72]]) crea('stop', { offset: o, 'stop-color': '#1d120c', 'stop-opacity': a }, g); return `url(#${id})`; };
 const arcoiris = p => { const id = `ir-${++ids}`, g = crea('linearGradient', { id }, p); for (let k = 0; k <= 20; k++) crea('stop', { offset: k / 20, 'stop-color': tono(400 + 17.5 * k) }, g); return `url(#${id})`; };
 
 /* ---------- En línea recta: la sombra ----------
@@ -50,14 +57,14 @@ const arcoiris = p => { const id = `ir-${++ids}`, g = crea('linearGradient', { i
 const sombra = {
   inicio: { x: 196, y: 214, l: 214 }, caja: dos,
   arma: capa => {
-    const L = 40, W = 370, R = 30, A = 16, B = 396, haz = traza(capa, '', 'luz-haz'), so = traza(capa, '', 'luz-sombra'), F = [0, 1].map(() => rayo(capa, 'luz-rayo--fino')), pe = circulo(capa, 0, 0, R, 'luz-pelota'), br = traza(capa, '', 'luz-pelota__luz'); recta(capa, W, A, 16, B - A, 'luz-pared'); const os = recta(capa, W - 6, 0, 8, 0, 'luz-pared__sombra'), f = grupo(capa); recta(f, -16, 13, 32, 22, 'luz-laser', { rx: 4 }); circulo(f, 0, 0, 16, 'luz-foco');
+    const L = 40, W = 370, R = 30, A = 16, B = 396, haz = traza(capa, '', 'luz-haz'), so = traza(capa, '', 'luz-sombra'), F = [0, 1].map(() => rayo(capa, 'luz-rayo--fino')), pe = grupo(capa); foto(pe, 'pelota', -R, -R, 2 * R, 2 * R); const br = circulo(pe, 0, 0, R - .4, 'luz-noche', { fill: noche(capa) }); recta(capa, W, A, 16, B - A, 'luz-pared'); const os = recta(capa, W - 6, 0, 8, 0, 'luz-pared__sombra'), ca = linea(capa, L, 0, L, 0, 'luz-cable'), f = grupo(capa); resplandor(f, 0, 0, 50, '#f8cf68', .42); crea('image', { href: './img/corriente-foco.webp', x: -17.5, y: -16.8, width: 34.9, height: 58, transform: 'rotate(180)' }, f); traza(f, 'M-10 -24.5H10V-40Q10 -46 3 -47V-52H-3V-47Q-10 -46 -10 -40Z', 'luz-linterna'); resplandor(f, 0, 0, 19, '#fff1c4', .5);
     return {
       pinta: ({ x, y, l }) => {
         const d = Math.hypot(x - L, y - l), g = Math.atan2(y - l, x - L), b = Math.asin(R / d), t = Math.sqrt(d * d - R * R), T = [-1, 1].map(s => [L + t * Math.cos(g + s * b), l + t * Math.sin(g + s * b)]), Q = [-1, 1].map(s => clamp(l + (W - L) * Math.tan(g + s * b), A, B));
-        pon(haz, { d: `M${L} ${l}L${W} ${A}V${B}Z` }); pon(so, { d: `M${r1(T[0][0])} ${r1(T[0][1])}L${W} ${r1(Q[0])}V${r1(Q[1])}L${r1(T[1][0])} ${r1(T[1][1])}Z` }); F.forEach((q, i) => seg(q, [L, l], [W, Q[i]])); pon(pe, { cx: r1(x), cy: r1(y) }); const h = g + Math.PI; pon(br, { d: `M${r1(x + 22 * Math.cos(h - .8))} ${r1(y + 22 * Math.sin(h - .8))}A22 22 0 0 1 ${r1(x + 22 * Math.cos(h + .8))} ${r1(y + 22 * Math.sin(h + .8))}` }); pon(os, { y: r1(Q[0]), height: r1(Q[1] - Q[0]) }); lleva(f, L, l);
+        pon(haz, { d: `M${L} ${l}L${W} ${A}V${B}Z` }); pon(so, { d: `M${r1(T[0][0])} ${r1(T[0][1])}L${W} ${r1(Q[0])}V${r1(Q[1])}L${r1(T[1][0])} ${r1(T[1][1])}Z` }); F.forEach((q, i) => seg(q, [L, l], [W, Q[i]])); lleva(pe, x, y); pon(br, { transform: `rotate(${r1(g * GR)})` }); pon(ca, { y2: r1(l - 50) }); pon(os, { y: r1(Q[0]), height: r1(Q[1] - Q[0]) }); lleva(f, L, l);
       },
       asas: [{ nombre: 'La pelota', clase: 'luz-asa', en: ({ x, y }) => [x, y], r: 30, zona: { x: -36, y: -36, width: 72, height: 72 }, mueve: (e, x, y) => ({ x: r1(clamp(x, 108, 330)), y: r1(clamp(y, 60, 352)) }), pasa: (e, d, k) => /Left|Right/.test(k) ? { x: clamp(e.x + d * 12, 108, 330) } : { y: clamp(e.y - d * 12, 60, 352) } },
-        { nombre: 'La lámpara', clase: 'luz-asa', en: ({ l }) => [L, l], r: 16, zona: { x: -34, y: -30, width: 68, height: 74 }, mueve: (e, x, y) => ({ l: r1(clamp(y, 60, 352)) }), pasa: ({ l }, d) => ({ l: clamp(l - d * 12, 60, 352) }) }]
+        { nombre: 'La lámpara', clase: 'luz-asa', en: ({ l }) => [L, l], r: 18, zona: { x: -34, y: -58, width: 68, height: 90 }, mueve: (e, x, y) => ({ l: r1(clamp(y, 60, 352)) }), pasa: ({ l }, d) => ({ l: clamp(l - d * 12, 60, 352) }) }]
     };
   },
   guion: { de: () => 0, pone: v => ({ x: r1(mezcla(196, v < 1 ? 312 : 312 - (v - 1) * 190, Math.min(1, v))) }), pasos: [[0, 0, 900], [1, 1500, 700], [2, 2300, 0]] }
@@ -322,7 +329,7 @@ const dobla = (d, m, n1, n2) => { const r = n1 / n2, c = -(d[0] * m[0] + d[1] * 
 const prisma = {
   inicio: { a: 62 }, caja: dos,
   arma: capa => {
-    const A = [172, 52], L = 210, h = L * Math.sqrt(3) / 2, I = [A[0] - L / 2, A[1] + h], D = [A[0] + L / 2, A[1] + h], E = [mezcla(A[0], I[0], .5), mezcla(A[1], I[1], .5)], n1 = [-cos(30), -sen(30)], n2 = [cos(30), -sen(30)], N = 44, LS = Array.from({ length: N + 1 }, (_, i) => 700 - i * 300 / N), H = LS.slice(1).map((l, i) => traza(capa, '', 'luz-color', { fill: tono((l + LS[i]) / 2) })), J = LS.slice(1).map((l, i) => traza(capa, '', 'luz-color', { fill: tono((l + LS[i]) / 2) })), Z = LS.slice(1).map((l, i) => linea(capa, 0, 0, 0, 0, 'luz-color__pared')), b = linea(capa, 0, 0, E[0], E[1], 'luz-blanco luz-blanco--orilla'), b2 = linea(capa, 0, 0, E[0], E[1], 'luz-blanco'), la = apuntador(capa), tr = rotulo(capa, 0, 0, 'rojo', ''), tv = rotulo(capa, 0, 0, 'violeta', ''); linea(capa, r1(E[0] + 60 * n1[0]), r1(E[1] + 60 * n1[1]), r1(E[0] - 44 * n1[0]), r1(E[1] - 44 * n1[1]), 'fg-linea fg-linea--punteada'); traza(capa, 'M396 176L250 404', 'luz-pantalla'); capa.insertBefore(traza(capa, `M${A}L${I.map(r1)}L${D.map(r1)}Z`, 'luz-prisma'), capa.firstChild);
+    const A = [172, 52], L = 210, h = L * Math.sqrt(3) / 2, I = [A[0] - L / 2, A[1] + h], D = [A[0] + L / 2, A[1] + h], E = [mezcla(A[0], I[0], .5), mezcla(A[1], I[1], .5)], n1 = [-cos(30), -sen(30)], n2 = [cos(30), -sen(30)], N = 44, LS = Array.from({ length: N + 1 }, (_, i) => 700 - i * 300 / N), H = LS.slice(1).map((l, i) => traza(capa, '', 'luz-color', { fill: tono((l + LS[i]) / 2) })), J = LS.slice(1).map((l, i) => traza(capa, '', 'luz-color', { fill: tono((l + LS[i]) / 2) })), Z = LS.slice(1).map((l, i) => linea(capa, 0, 0, 0, 0, 'luz-color__pared')), b = linea(capa, 0, 0, E[0], E[1], 'luz-blanco luz-blanco--orilla'), b2 = linea(capa, 0, 0, E[0], E[1], 'luz-blanco'), la = linterna(capa), tr = rotulo(capa, 0, 0, 'rojo', ''), tv = rotulo(capa, 0, 0, 'violeta', ''); linea(capa, r1(E[0] + 60 * n1[0]), r1(E[1] + 60 * n1[1]), r1(E[0] - 44 * n1[0]), r1(E[1] - 44 * n1[1]), 'fg-linea fg-linea--punteada'); traza(capa, 'M396 176L250 404', 'luz-pantalla'); capa.insertBefore(traza(capa, `M${A}L${I.map(r1)}L${D.map(r1)}Z`, 'luz-prisma'), capa.firstChild);
     const toca = (o, d, P, m) => { const s = ((P[0] - o[0]) * m[0] + (P[1] - o[1]) * m[1]) / (d[0] * m[0] + d[1] * m[1]); return [o[0] + d[0] * s, o[1] + d[1] * s]; }, wm = (() => { const x = 396 - 250, y = 176 - 404, q = Math.hypot(x, y); return [y / q, -x / q]; })();
     return {
       pinta: ({ a }) => {

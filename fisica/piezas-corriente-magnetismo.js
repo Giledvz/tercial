@@ -16,7 +16,7 @@
    ω·cos θ. Las agujas tienen inercia. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 import { GR, acerca, circulo, cota, ejes, electron, flecha, fr, grupo, imagen, linea, lleva, mezcla, miles, r1, r2, recta, traza, trozo, ver } from './trazos.js?v=20261224-celular';
-import { brujula, campo, caras, dibujaIman, dibujaLineas, gira } from './campo-magnetico.js?v=20261224-celular';
+import { brujula, campo, caras, dibujaIman, dibujaLineas, gira } from './campo-magnetico.js?v=20261226-objetos';
 
 const giro = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -188,7 +188,7 @@ const oersted = {
   caja: m => OE[m].caja,
   arma: (capa, e0, m) => {
     const o = OE[m], [cx, cy] = o.C, A = Array.from({ length: 8 }, (_, i) => [cx + o.R * Math.cos((i + .5) * Math.PI / 4), cy + o.R * Math.sin((i + .5) * Math.PI / 4)]), CI = [.52, 1].map(k => [k * o.R, circulo(capa, cx, cy, k * o.R, 'cm-linea cm-linea--cable'), traza(capa, '', 'cm-punta')]);
-    circulo(capa, cx, cy, 30, 'cm-cobre'); const pt = circulo(capa, cx, cy, 0, 'cm-sentido'), cr = traza(capa, '', 'cm-sentido cm-sentido--cruz'), B = A.map(() => brujula(capa, o.r)), b9 = brujula(capa, o.r9); pon(b9.g.firstChild, { class: 'cm-caja cm-caja--mia' });
+    circulo(capa, cx, cy, 30, 'cm-cobre'); const pt = circulo(capa, cx, cy, 0, 'cm-sentido'), cr = traza(capa, '', 'cm-sentido cm-sentido--cruz'), B = A.map(() => brujula(capa, o.r)), b9 = brujula(capa, o.r9, true);
     linea(capa, o.CX, o.CY - 100 * o.K, o.CX, o.CY + 100 * o.K, 'cm-riel'); for (const v of [-100, 0, 100]) linea(capa, o.CX - 10, o.CY - v * o.K, o.CX + 10, o.CY - v * o.K, 'cm-riel cm-riel--marca'); const dc = m === 'cel' ? 0 : 1, ti = rotulo(capa, o.CX + (dc ? 28 : 0), 0, '', 'cm-t--grande', { 'text-anchor': dc ? 'start' : 'middle' }); rotulo(capa, o.CX, o.CY - 100 * o.K - 20, 'sale', 'fg-t--tenue'); rotulo(capa, o.CX, o.CY + 100 * o.K + 36, 'entra', 'fg-t--tenue');
     const no = grupo(capa, ...o.N); traza(no, 'M0 34V-20M-8 -10L0 -24L8 -10', 'cm-norte-flecha'); rotulo(no, 0, 58, 'norte', 'fg-t--tenue'); const mio = e => e.x == null ? o.ini : [e.x, e.y];
     return {
@@ -234,7 +234,7 @@ const iman = {
   inicio: { x: 322, y: 96, g: 0, w: 0 },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    dibujaLineas(capa, [0, 0, 400, 412], { K: 11 })([IM]); const m = dibujaIman(capa, IM.L, IM.H); lleva(m.g, IM.x, IM.y); const b = brujula(capa, 31), Q = caras([IM]); pon(b.g.firstChild, { class: 'cm-caja cm-caja--mia' });
+    dibujaLineas(capa, [0, 0, 400, 412], { K: 11 })([IM]); const m = dibujaIman(capa, IM.L, IM.H); lleva(m.g, IM.x, IM.y); const b = brujula(capa, 31, true), Q = caras([IM]);
     const fuera = (x, y) => { const m = 33, a = IM.L / 2 + m, c = IM.H / 2 + m, dx = x - IM.x, dy = y - IM.y; if (Math.abs(dx) >= a || Math.abs(dy) >= c) return [x, y]; return a - Math.abs(dx) < c - Math.abs(dy) ? [IM.x + Math.sign(dx || 1) * a, y] : [x, IM.y + Math.sign(dy || 1) * c]; };
     return { pinta: e => b.en(e.x, e.y, e.g), corre: (e, seg) => { const [bx, by] = campo(Q, e.x, e.y), [g, w, v] = gira(e.g, e.w, bx, by, seg); return v ? { g: r2(giro(g) * 100) / 100, w: r2(w * 100) / 100 } : null; }, asas: [{ nombre: 'La brújula', clase: 'cm-asa', en: e => [e.x, e.y], r: 31, dicho: e => `apunta a ${Math.round((90 - e.g * GR + 720) % 360)} grados`, mueve: (e, x, y) => { const [a, c] = fuera(clamp(x, 32, 368), clamp(y, 32, 380)); return { x: r1(a), y: r1(c) }; }, pasa: (e, d, k) => { const [a, c] = fuera(clamp(e.x + (/Left|Right/.test(k) ? d * 14 : 0), 32, 368), clamp(e.y - (/Up|Down/.test(k) ? d * 14 : 0), 32, 380)); return { x: a, y: c }; } }] };
   },
@@ -247,7 +247,7 @@ const partido = {
   inicio: { a: 0 },
   caja: () => [0, 0, 400, 412],
   arma: (capa, e0) => {
-    const { X, L, H, Y } = e0.foto ? PF : PA, li = dibujaLineas(capa, [0, 20, 400, 372], { K: 9 }), P = [0, 1].map(i => { const g = crea('g', {}, capa); const c = e0.foto ? crea('g', { display: 'none' }, g) : g; recta(c, -L / 2, -H / 2, L, H, i ? 'cm-norte' : 'cm-sur'); const n = recta(c, i ? -L / 2 : 0, -H / 2, L / 2, H, i ? 'cm-sur' : 'cm-norte'); if (e0.foto) trozo(g, 'corriente-iman-partido', [i ? 512 : 0, 0, i ? 488 : 492, 185, 1000, 185], -L / 2 - 1, -H / 2 - 2, L + 2, H + 4); const A = ['S', 'N'].map((s, k) => { const t = crea('text', { x: (k ? 1 : -1) * L / 4, y: 8, 'text-anchor': 'middle', class: 'cm-letra' }, g); t.textContent = s; return t; }); return { g, n, A }; });
+    const { X, L, H, Y } = e0.foto ? PF : PA, li = dibujaLineas(capa, [0, 20, 400, 372], { K: 9 }), P = [0, 1].map(i => { const g = crea('g', {}, capa); const c = e0.foto ? crea('g', { display: 'none' }, g) : g; trozo(c, 'corriente-iman', [i ? 242 : 0, 0, 242, 185, 484, 185], -L / 2, -H / 2, L, H); const n = trozo(c, 'corriente-iman', [i ? 42 : 242, 0, 200, 185, 484, 185], i ? -L / 2 : 0, -H / 2, L / 2, H); if (e0.foto) trozo(g, 'corriente-iman-partido', [i ? 512 : 0, 0, i ? 488 : 492, 185, 1000, 185], -L / 2 - 1, -H / 2 - 2, L + 2, H + 4); const A = ['S', 'N'].map((s, k) => { const t = crea('text', { x: (k ? 1 : -1) * L / 4, y: 8, 'text-anchor': 'middle', class: 'cm-letra' }, g); t.textContent = s; return t; }); return { g, n, A }; });
     return {
       pinta: ({ a }) => { const k = clamp(a / 14, 0, 1), xs = [X + L / 2, X + L * 1.5 + a]; li([{ x: xs[0], y: Y, L, H }, { x: xs[1], y: Y, L, H }]); P.forEach((p, i) => { lleva(p.g, xs[i], Y); pon(p.n, { opacity: r2(k) }); pon(p.A[i ? 0 : 1], { opacity: r2(k) }); }); },
       asas: [{ nombre: 'El otro pedazo', en: e => [X + 2 * L + e.a, Y], r: 11, zona: { x: -96, y: -34, width: 122, height: 68 }, dicho: e => e.a > 1 ? 'dos imanes, cada uno con su norte y su sur' : 'un imán entero', mueve: (e, x) => ({ a: r1(imana(clamp(x - X - 2 * L, 0, 104), [0], 4)) }), pasa: (e, d) => ({ a: clamp(e.a + d * 13, 0, 104) }) }]
@@ -278,16 +278,21 @@ const vueltas = {
   guion: { de: () => 8, pone: I => ({ I: r1(I) }), pasos: [[8, 0, 3000], [-8, 2600, 0]] }
 };
 
+let ids = 0;
+// Un resplandor, del color al aire. Es un degradado y no un blur(): Safari no difumina lo que va adentro de un <svg>.
+const resplandor = (p, x, y, r, color, medio = .5) => { const id = `rs-${++ids}`, g = crea('radialGradient', { id }, p); for (const [o, a] of [[0, 1], [medio, .6], [1, 0]]) crea('stop', { offset: o, 'stop-color': color, 'stop-opacity': a }, g); return circulo(p, x, y, r, 'cm-halo', { fill: `url(#${id})` }); };
+// La pila, ./img/corriente-pila.webp: su cuerpo mide 92 × 42 y su botón, 9. (x, y) es su esquina de arriba.
+const pila = (p, x, y) => { crea('image', { href: './img/corriente-pila.webp', x, y, width: 101, height: 42.1 }, p); rotulo(p, x + 16, y + 29, '−', 'cm-t--signo cm-t--signo-claro'); rotulo(p, x + 76, y + 29, '+', 'cm-t--signo cm-t--signo-oscuro'); };
+
 /* ---------- El electroimán: un clavo con su bobina, y unos clips ---------- */
 const EL = { MESA: 384, CL: [62, 112, 168, 226, 280, 332], S: [[0, 13, 90], [-9, 23, 112], [9, 25, 66], [0, 40, 94], [-13, 50, 118], [13, 53, 62]] };
-const CLIP = 'M-15 5H9A5.5 5.5 0 0 0 9 -6H-11A4 4 0 0 0 -11 2H7';
 const electroiman = {
   inicio: { x: 206, y: 170, on: true, c: EL.CL.map(x => [x, EL.MESA - 8, 0, -1, 0]) },
   caja: () => [0, 0, 400, 412],
   arma: capa => {
-    const { MESA, S } = EL, BAJO = MESA - 112; linea(capa, 4, MESA, 396, MESA, 'cm-mesa'); const w1 = traza(capa, '', 'cm-alambre'), w2 = traza(capa, '', 'cm-alambre'); recta(capa, 26, 26, 92, 42, 'cm-pila', { rx: 5 }); recta(capa, 118, 38, 9, 18, 'cm-metal cm-metal--oscuro'); rotulo(capa, 42, 55, '−', 'cm-t--signo'); rotulo(capa, 102, 55, '+', 'cm-t--signo');
+    const { MESA, S } = EL, BAJO = MESA - 112; linea(capa, 4, MESA, 396, MESA, 'cm-mesa'); const w1 = traza(capa, '', 'cm-alambre'), w2 = traza(capa, '', 'cm-alambre'); pila(capa, 26, 26);
     circulo(capa, 176, 47, 5, 'cm-borne'); circulo(capa, 228, 47, 5, 'cm-borne'); const pal = crea('line', { class: 'cm-palanca' }, capa);
-    const cl = EL.CL.map(() => traza(capa, CLIP, 'cm-clip')), g = crea('g', {}, capa); recta(g, -20, -92, 40, 9, 'cm-clavo', { rx: 3 }); traza(g, 'M-7 -84H7V60L0 76L-7 60Z', 'cm-clavo'); const bo = []; for (let i = 0; i < 10; i++) bo.push(`M-13 ${-62 + i * 10.4}C-15 ${-56 + i * 10.4} 15 ${-60 + i * 10.4} 13 ${-54 + i * 10.4}`); traza(g, bo.join(''), 'cm-bobina');
+    const cl = EL.CL.map(() => { const q = crea('g', {}, capa); foto(q, 'clip', -15, -5.4, 30, 10); return q; }), g = crea('g', {}, capa); foto(g, 'clavo', -19.95, -92.1, 40, 168.4); const bo = []; for (let i = 0; i < 10; i++) bo.push(`M-13 ${-62 + i * 10.4}C-15 ${-56 + i * 10.4} 15 ${-60 + i * 10.4} 13 ${-54 + i * 10.4}`); traza(g, bo.join(''), 'cm-bobina');
     return {
       pinta: ({ x, y, on, c }) => { lleva(g, x, y); c.forEach(([a, b, , , z], i) => lleva(cl[i], a, b, z)); pon(pal, { x1: 176, y1: 47, x2: on ? 226 : 214, y2: on ? 47 : 14 }); pon(w1, { d: `M127 47H172M232 47C300 47 ${r1(x + 70)} ${r1(y - 96)} ${r1(x + 13)} ${r1(y - 60)}` }); pon(w2, { d: `M26 47H12V150C12 ${r1(y + 70)} ${r1(x - 60)} ${r1(y + 60)} ${r1(x - 13)} ${r1(y + 34)}` }); },
       // con corriente, los clips cercanos se van a la punta y quedan colgados; sin ella, caen y se apilan
@@ -339,7 +344,7 @@ const generador = {
   arma: (capa, e0) => {
     const { X, Y, R } = GE; for (const s of [-1, 1]) { const g = grupo(capa, X, Y); traza(g, `M${s * 158} -74H${s * 96}C${s * 78} -34 ${s * 78} 34 ${s * 96} 74H${s * 158}Z`, s < 0 ? 'cm-norte' : 'cm-sur'); const t = crea('text', { x: s * 126, y: 9, 'text-anchor': 'middle', class: 'cm-letra' }, g); t.textContent = s < 0 ? 'N' : 'S'; }
     for (const y of [-46, 0, 46]) { linea(capa, X - 78, Y + y, X + 78, Y + y, 'cm-linea'); traza(capa, `M${X + 60} ${Y + y}L${X + 48} ${Y + y - 6}V${Y + y + 6}Z`, 'cm-punta'); }
-    traza(capa, `M${X - 10} ${Y}V${Y + R + 14}M${X + 10} ${Y}V${Y + R + 14}`, 'cm-alambre cm-alambre--fino cm-alambre--atras'); const hi = traza(capa, '', 'cm-alambre cm-alambre--fino'); const fo = grupo(capa, 96, 60), ha = circulo(fo, 0, -12, 46, 'cm-halo'); foto(fo, 'foco', -48, -52, 96); const hb = circulo(fo, 0, -14, 17, 'cm-halo cm-halo--foco'); const pi = grupo(capa, 96, 62); recta(pi, -46, -21, 92, 42, 'cm-pila', { rx: 5 }); recta(pi, 46, -9, 9, 18, 'cm-metal cm-metal--oscuro'); rotulo(pi, -28, 8, '−', 'cm-t--signo'); rotulo(pi, 28, 8, '+', 'cm-t--signo');
+    traza(capa, `M${X - 10} ${Y}V${Y + R + 14}M${X + 10} ${Y}V${Y + R + 14}`, 'cm-alambre cm-alambre--fino cm-alambre--atras'); const hi = traza(capa, '', 'cm-alambre cm-alambre--fino'); const fo = grupo(capa, 96, 60), ha = resplandor(fo, 0, -12, 60, '#eda23c'); foto(fo, 'foco', -48, -52, 96); const hb = resplandor(fo, 0, -14, 25, '#ffd98f'); const pi = grupo(capa, 96, 62); pila(pi, -46, -21);
     if (!e0.fijo) { linea(capa, 246, 66, 342, 66, 'cm-riel cm-riel--ancho'); rotulo(capa, 246, 106, 'foco', 'fg-t--tenue'); rotulo(capa, 342, 106, 'pila', 'fg-t--tenue'); }
     const br = linea(capa, 0, 0, 0, 0, 'cm-brazo'); circulo(capa, X, Y, 8, 'cm-eje'); const F = [0, 1].map(() => flecha(capa, 'tz-flecha tz-flecha--fina', 13)), C = [0, 1].map(() => { const g = crea('g', {}, capa); circulo(g, 0, 0, 16, 'cm-cobre'); return { g, p: circulo(g, 0, 0, 0, 'cm-sentido'), c: traza(g, '', 'cm-sentido cm-sentido--cruz') }; });
     // En el generador, la corriente va con v × B; en el motor, al revés: es la que hace que F = I L × B lo empuje hacia donde gira.

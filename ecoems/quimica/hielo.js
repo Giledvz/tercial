@@ -569,14 +569,14 @@
     const CAMARA = 600;                                // cámara rápida
     // Un platito de 12 cm: el charco llega a 5.2 cm del centro y el hondo mide 5.4.
     // Así el plato cabe entre las orillas del piso, como los dibujos de las otras tarjetas.
-    const PLATO = { rOut: 6, rHondo: 5.4, zHondo: .45, zBorde: .95, canto: .3 };
+    const PLATO = { rOut: 6, rHondo: 5.4, zHondo: .45, zBorde: .65 };
     const CHARCO = { hMax: .3, lc: .3, lambda: 2.5 };
     const YAW = -30 * GRADO;
     const PISO = 140.5;
     // Vista de cerca: 18 unidades por cm (el cubo ocupa un tercio del ancho). El plato
-    // se apoya en el piso: su orilla de adelante queda 2.5 unidades arriba de la línea.
+    // se apoya en el piso: su orilla de adelante llega a la línea.
     const S = 18, PHI = 28 * GRADO;
-    const OY = PISO - 2.5 + S * ((PLATO.zBorde - PLATO.canto) * Math.cos(PHI) - PLATO.rOut * Math.sin(PHI));
+    const OY = PISO - .6 + S * (PLATO.zBorde * Math.cos(PHI) - PLATO.rOut * Math.sin(PHI));
     const cam = camara(S, PHI, 120, OY);
     const F = fusion(A0);
     const W = aguaEnPlato(F, CHARCO);
@@ -593,10 +593,8 @@
     const P = cam.P;
     const fijo = make('g', {}, svg);
     make('path', { class: 'escena__piso', d: `M14 ${PISO}H226` }, fijo);
-    const anillo = (R, Z) => { const [cx, cy] = P(0, 0, Z); return elipse(cx, cy, cam.S * R, cam.S * R * cam.sp, 72); };
-    make('path', { class: 'hielo__plato-canto', d: trazo(anillo(PLATO.rOut, PLATO.zBorde - PLATO.canto)) }, fijo);
-    make('path', { class: 'hielo__plato', d: trazo(anillo(PLATO.rOut, PLATO.zBorde)) }, fijo);
-    make('path', { class: 'hielo__plato-hondo', d: trazo(anillo(PLATO.rHondo, PLATO.zHondo)) }, fijo);
+    // El plato está dibujado y llevado a esta misma vista: su orilla es la elipse de rOut a la altura zBorde, y su hondo, la de rHondo a zHondo.
+    make('image', { href: './img/estados-plato.webp', x: 10.1, y: 36.79, width: 219.71, height: 104.71 }, fijo);
     texto(fijo, 14, 14, `cámara rápida ×${CAMARA}`, 'escena__etiqueta escena__etiqueta--chica');
 
     // Lo que cambia: el charco (su canto, su superficie y la luz en la orilla de atrás), el hielo y el reloj.

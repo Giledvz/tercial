@@ -1,4 +1,4 @@
-/* ilustra.js — las ilustraciones de «Trabajo mecánico», «Calor y temperatura» y «Ondas y sonido»: cuánto mide cada una y
+/* ilustra.js — las ilustraciones de «Trabajo mecánico», «Energía mecánica», «Calor y temperatura» y «Ondas y sonido»: cuánto mide cada una y
    dónde están los puntos donde el código dibuja encima (la argolla del baúl, el café de la taza, la boca de quien grita).
    Están recortadas a su figura: la orilla de la imagen es la orilla de la cosa, así que lo que se apoya se pone en el piso
    con su orilla de abajo. */
@@ -18,6 +18,14 @@ export const IL = {
   'calor-alberca': { de: [1040, 437] },
   'calor-olla': { de: [980, 757], agua: [145.7, 170.8, 687.9, 407.1] },
   'calor-fogata': { de: [500, 481], punta: [259.3, 1.0], base: 478.9 },
+  'calor-vaso': { de: [726, 820], paredes: [27.75, 641.83], orilla: 1.46, fondo: 806.13 },
+  'calor-cubo': { de: [220, 220] },
+  'energia-vagon': { de: [360, 229], ejes: [78.39, 281.61], piso: 227.78 },
+  'energia-maceta': { de: [247, 460], argolla: [123.47, 26.9], orilla: 276.7, barro: 240.9 },
+  'energia-polea-rueda': { de: [420, 420], radio: 208.92 },
+  'energia-polea-soporte': { de: [154, 340], techo: 1.03, perno: [77.01, 306.26] },
+  'energia-pelota': { de: [190, 190], radio: 94.51 },
+  'energia-bola': { de: [260, 260], radio: 129.34 },
   'ondas-flauta': { de: [760, 75] },
   'ondas-violin': { de: [600, 300] },
   'ondas-grita': { de: [460, 745], boca: [336.6, 213.4] },

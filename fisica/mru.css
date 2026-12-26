@@ -1,12 +1,14 @@
 /* Movimiento rectilíneo uniforme · estilos propios de la lección: la escena de los dos autos que
    dejan una marca cada segundo, las gráficas x–t de la lección y de la práctica, y su letra en la
-   tele. El molde vive en /assets/css/leccion.css y el auto (sus colores) en ./fisica.css. base.css
+   tele. El molde vive en /assets/css/leccion.css y el auto, en ./coche.js. base.css
    le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
-   Un solo acento: lo que va a velocidad constante lleva el color del nivel; lo que acelera, gris. */
+   Cada auto y su gráfica llevan el mismo color: rojo el que va a velocidad constante y gris el que
+   acelera. En las gráficas de la práctica, sin autos, lo constante lleva el color del nivel. */
 
 .escena-mru,
 .mru-graf {
   --mru-gris: var(--color-text-meta);
+  --mru-rojo: var(--color-accent-strong);
 }
 
 [data-theme="dark"] .escena-mru,
@@ -80,7 +82,7 @@
 
 /* Las marcas en el piso y lo que avanzó cada auto entre una y otra. */
 .mru-marca { stroke: none; }
-.mru-marca--a { fill: var(--color-accent); }
+.mru-marca--a { fill: var(--mru-rojo); }
 .mru-marca--b { fill: var(--mru-gris); }
 
 .mru-salto {
@@ -89,7 +91,7 @@
   stroke: none;
 }
 
-.mru-salto--a { fill: var(--color-accent); }
+.mru-salto--a { fill: var(--mru-rojo); }
 .mru-salto--b { fill: var(--mru-gris); }
 
 .mru-curva {
@@ -98,11 +100,11 @@
   stroke-linejoin: round;
 }
 
-.mru-curva--a { stroke: var(--color-accent); stroke-width: 2.6; }
+.mru-curva--a { stroke: var(--mru-rojo); stroke-width: 2.6; }
 .mru-curva--b { stroke: var(--mru-gris); stroke-width: 2.2; }
 
 .mru-punto { stroke: none; }
-.mru-punto--a { fill: var(--color-accent); }
+.mru-punto--a { fill: var(--mru-rojo); }
 .mru-punto--b { fill: var(--mru-gris); }
 
 .mru-punto--ahora {
@@ -117,11 +119,8 @@
   stroke: none;
 }
 
-.mru-nombre--a { fill: var(--color-accent); }
+.mru-nombre--a { fill: var(--mru-rojo); }
 .mru-nombre--b { fill: var(--mru-gris); }
-
-/* El auto gris: el mismo de fisica.css, con la carrocería neutra. */
-.mru-auto--gris .auto__carroceria { fill: var(--mru-gris); }
 
 .mru-lectura {
   fill: var(--color-text-primary);
