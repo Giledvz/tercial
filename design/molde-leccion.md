@@ -194,7 +194,11 @@ La pieza `prisma` vive en `piezas-<lección>.js`; su contrato completo está al 
 - **`"fijo": true`** es el mismo dibujo, quieto: acompaña a una cuenta.
 - **Todos los archivos de la lección piden `piezas.js` con la misma etiqueta `?v=`**; si no,
   el navegador carga dos motores.
+- **Un archivo que cambia lleva otra etiqueta `?v=` en cada lugar que lo carga.** `npm run revisar` avisa si
+  falta, y `node tools/revisar-versiones.mjs --pon <versión>` la escribe.
 - **La letra de un dibujo vale lo mismo que la de la página:** al menos 13 px en 1280 × 720.
+- **Un brillo es un degradado radial**, no `filter: blur()`: Safari no lo aplica adentro de un `<svg>` y
+  deja un círculo parejo. Un `<filter>` de SVG sí funciona.
 
 **Con imágenes.** Van en `<materia>/img/` como WebP, sin texto y de menos de 200 KB. Las pone el
 código (`crea('image', …)` de `piezas.js`), y encima van las flechas, los números y lo que se

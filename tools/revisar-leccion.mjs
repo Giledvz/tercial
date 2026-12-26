@@ -10,7 +10,7 @@
 //   carga       errores de JavaScript, archivos e imágenes que no llegan, dibujos que no arrancan
 //   tele        pantallas que no caben, algo bajo los controles, letra chica (1920 × 1080 y 1280 × 720)
 //   texto       más de 30 palabras de prosa en una pantalla (aviso)
-//   movimiento  cada dibujo por todos sus estados: letreros encimados, cortados o tapados, trazos sobre letras, NaN
+//   movimiento  cada dibujo por todos sus estados: letreros encimados, pegados, cortados o tapados, trazos sobre letras, NaN
 //   dedo        cada asa con un dedo y con el ratón: que siga, que la página no se corra, que no se seleccione texto
 //   letreros    que mover un dibujo no cambie el letrero de otra pantalla
 //   espejo      que el iPad y tele.html se vean igual
@@ -41,7 +41,7 @@ export const medirMovimiento = async (k, modo) => {
       const F = rgba(getComputedStyle(document.body).backgroundColor) || [246, 239, 227, 1], cuenta = {}, veces = {};
       // lo que recorta a un trazo: sus clip-path, sus máscaras y los <svg> de adentro. Un punto recortado no se ve.
       const recortan = new WeakMap(), recortes = g => { if (recortan.has(g)) return recortan.get(g); const R = []; for (let x = g; x && x !== svg; x = x.parentElement) { const q = /url\("?#([^")]+)"?\)/.exec(getComputedStyle(x).clipPath || ''), c = q && document.getElementById(q[1]); if (c) R.push({ de: x, formas: [...c.children] }); const k = /url\("?#([^")]+)"?\)/.exec(x.getAttribute('mask') || ''), mk = k && document.getElementById(k[1]); if (mk && mk.getAttribute('maskUnits') === 'userSpaceOnUse') R.push({ de: x, region: ['x', 'y', 'width', 'height'].map(a => +mk.getAttribute(a)) }); if (x !== g && x.tagName === 'svg') R.push({ de: x }); } recortan.set(g, R); return R; };
-      const seVe = (g, x, y) => recortes(g).every(({ de, formas, region }) => { if (region) { const p = new DOMPoint(x, y).matrixTransform(de.getScreenCTM().inverse()), [a, b, w, h] = region; return p.x >= a && p.x <= a + w && p.y >= b && p.y <= b + h; } if (!formas) { const b = de.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; } const p = new DOMPoint(x, y).matrixTransform(de.getScreenCTM().inverse()); return formas.some(f => { const m = f.transform.baseVal.consolidate(); return f.isPointInFill(m ? p.matrixTransform(m.matrix.inverse()) : p); }); });
+      const seVe = (g, x, y) => recortes(g).every(({ de, formas, region }) => { if (region) { const p = new DOMPoint(x, y).matrixTransform(de.getScreenCTM().inverse()), [a, b, w, h] = region; return p.x >= a && p.x <= a + w && p.y >= b && p.y <= b + h; } if (!formas) { const p = new DOMPoint(x, y).matrixTransform(de.parentNode.getScreenCTM().inverse()), [a, b, w, h] = ['x', 'y', 'width', 'height'].map(k => de[k].baseVal.value); return p.x >= a && p.x <= a + w && p.y >= b && p.y <= b + h; } const p = new DOMPoint(x, y).matrixTransform(de.getScreenCTM().inverse()); return formas.some(f => { const m = f.transform.baseVal.consolidate(); return f.isPointInFill(m ? p.matrixTransform(m.matrix.inverse()) : p); }); });
       // de una imagen sólo cuenta lo que se ve: su recorte es transparente alrededor
       const opaca = {};
       for (const href of new Set([...svg.querySelectorAll('image')].map(i => i.getAttribute('href') || i.dataset.href).filter(Boolean))) {
@@ -73,7 +73,7 @@ export const medirMovimiento = async (k, modo) => {
         const lim = s => '«' + s.replace(/[\d.,]+/g, '#') + '»';
         const clip = getComputedStyle(svg).overflow !== 'visible';
         for (const t of T) { if (clip) { const f = Math.max(q0.left - t.l, t.r - q0.right, q0.top - t.a, t.b - q0.bottom); if (f > 0) mal('CORTADO ' + lim(t.t), E, f); } else { const f = Math.max(-t.l, t.r - innerWidth, ...(modo === 'tele' ? [t.b - innerHeight, -t.a] : [])); if (f > -4) mal('AL BORDE ' + lim(t.t), E, f); } }
-        for (let i = 0; i < T.length; i++) { for (let j = i + 1; j < T.length; j++) { const A = T[i], B = T[j], x = Math.min(A.r, B.r) - Math.max(A.l, B.l), y = Math.min(A.b, B.b) - Math.max(A.a, B.a); if (x > 0 && y > 0 && [A, B].every(q => seVe(q.n, (Math.max(A.l, B.l) + Math.min(A.r, B.r)) / 2, (Math.max(A.a, B.a) + Math.min(A.b, B.b)) / 2))) mal('ENCIMADOS ' + lim(A.t) + ' ' + lim(B.t), E, Math.min(x, y)); } for (const B of html) { const A = T[i], x = Math.min(A.r, B.r) - Math.max(A.l, B.l), y = Math.min(A.b, B.b) - Math.max(A.a, B.a); if (x > 0 && y > 0 && seVe(A.n, (Math.max(A.l, B.l) + Math.min(A.r, B.r)) / 2, (Math.max(A.a, B.a) + Math.min(A.b, B.b)) / 2)) mal('SOBRE LA PÁGINA ' + lim(A.t) + ' ' + B.t, E, Math.min(x, y)); } }
+        for (let i = 0; i < T.length; i++) { for (let j = i + 1; j < T.length; j++) { const A = T[i], B = T[j], x = Math.min(A.r, B.r) - Math.max(A.l, B.l), y = Math.min(A.b, B.b) - Math.max(A.a, B.a); if (x > 0 && y > 0 && [A, B].every(q => seVe(q.n, (Math.max(A.l, B.l) + Math.min(A.r, B.r)) / 2, (Math.max(A.a, B.a) + Math.min(A.b, B.b)) / 2))) mal('ENCIMADOS ' + lim(A.t) + ' ' + lim(B.t), E, Math.min(x, y)); else if (x > -5 && x <= 0 && y > .5 * Math.min(A.b - A.a, B.b - B.a) && /\p{L}{3}/u.test(A.t) && /\p{L}{3}/u.test(B.t)) mal('PEGADOS ' + lim(A.t) + ' ' + lim(B.t), E, 5 + x); } for (const B of html) { const A = T[i], x = Math.min(A.r, B.r) - Math.max(A.l, B.l), y = Math.min(A.b, B.b) - Math.max(A.a, B.a); if (x > 0 && y > 0 && seVe(A.n, (Math.max(A.l, B.l) + Math.min(A.r, B.r)) / 2, (Math.max(A.a, B.a) + Math.min(A.b, B.b)) / 2)) mal('SOBRE LA PÁGINA ' + lim(A.t) + ' ' + B.t, E, Math.min(x, y)); } }
         const M = [...T, ...html];
         for (const g of G0()) { const cs = getComputedStyle(g), tr = cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0, re = cs.fill !== 'none'; if (!tr && !re) continue; if (ve(g, svg.parentElement) < .25) continue; const br = g.getBoundingClientRect(); const c = M.filter(t => !(t.n && conHalo(t.n) && debajo(g, t.n)) && (tr || t.t.startsWith('PÁGINA') || t.t === 'CONTROLES') && t.l < br.right && t.r > br.left && t.a < br.bottom && t.b > br.top); if (!c.length) continue;
           for (const a of ['d', 'x', 'y', 'cx', 'cy', 'r', 'points', 'transform']) if (/NaN|undefined|Infinity/.test(g.getAttribute(a) || '')) mal('NaN en ' + (g.getAttribute('class') || g.tagName), E);
@@ -117,6 +117,22 @@ export const medirTele = () => {
         sobra: d.scrollHeight - d.clientHeight, sobraAncho: d.scrollWidth - d.clientWidth, fuera, tapa,
         zoom: Math.round(z * 100), firma: document.querySelector('.proyeccion-controles__cuenta').textContent + '|' + revelados + '|' + d.innerText.slice(0, 400),
       };
+    };
+// Letras de dos bloques distintos, o de un bloque y un dibujo, que se pisan. Las de un mismo dibujo las ve «movimiento».
+export const medirEncimadas = () => {
+      const d = document.querySelector('.es-proyectada'), w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), rg = document.createRange(), L = [], S = new Set();
+      while (w.nextNode()) { const t = w.currentNode, e = t.parentElement;
+        if (!t.data.trim() || e.closest('script,style,title,desc,.visually-hidden,.katex-mathml') || getComputedStyle(e).visibility === 'hidden') continue;
+        let o = 1; for (let x = e; x && x !== d.parentElement; x = x.parentElement) { const c = getComputedStyle(x); o *= x instanceof HTMLElement && c.overflow === 'hidden' && x.clientWidth < 3 ? 0 : +c.opacity; }   // lo que sólo oye un lector de pantalla no se pisa
+        if (o < .3) continue;
+        let b = e.closest('svg'); while (b && b.parentElement.closest('svg')) b = b.parentElement.closest('svg');
+        b = b || e.closest('p,li,dt,dd,td,th,h1,h2,h3,button,figcaption') || e; rg.selectNodeContents(t);
+        // lo que su <svg> recorta tampoco se ve
+        const c = b.tagName === 'svg' && getComputedStyle(b).overflow !== 'visible' ? b.getBoundingClientRect() : null;
+        for (const q of rg.getClientRects()) if (q.width > 2 && q.height > 4 && !(c && (q.left >= c.right || q.right <= c.left || q.top >= c.bottom || q.bottom <= c.top))) L.push({ b, e, t: t.data.trim().replace(/\s+/g, ' ').slice(0, 40), x: q.left, X: q.right, y: q.top + q.height * .2, Y: q.bottom - q.height * .2 }); }
+      const corta = (e, x, y) => { for (let g = e; g instanceof SVGElement; g = g.parentElement) { const q = /url\("?#([^")]+)"?\)/.exec(getComputedStyle(g).clipPath || ''), c = q && document.getElementById(q[1]); if (!c) continue; const p = new DOMPoint(x, y).matrixTransform(g.getScreenCTM().inverse()); if (![...c.children].some(f => { const m = f.transform.baseVal.consolidate(); return f.isPointInFill(m ? p.matrixTransform(m.matrix.inverse()) : p); })) return true; } return false; };
+      L.forEach((a, i) => { for (const b of L.slice(i + 1)) { const x = Math.max(a.x, b.x), X = Math.min(a.X, b.X), y = Math.max(a.y, b.y), Y = Math.min(a.Y, b.Y); if (a.b !== b.b && X - x > 4 && Y - y > 3 && ![a, b].some(q => corta(q.e, (x + X) / 2, (y + Y) / 2))) S.add(`«${a.t}» encima de «${b.t}»`); } });
+      return [...S];
     };
 export const medirTexto = () => {
       const d = document.querySelector('.es-proyectada');
@@ -360,6 +376,7 @@ async function ejecutarParte(parte, modos, navegador, base, leccion, o, registra
             if (mal(m)) { await pausa(900); m = await pg.evaluate(medirTele); }
             if (mal(m)) registrar(parte, `${vp.width}×${vp.height}, pantalla ${m.cuenta}: sobra ${m.sobra}px, ancho ${m.sobraAncho}px, fuera ${m.fuera}, tapa ${m.tapa}, ajuste ${m.zoom}%`);
             if (vp.width === 1280) {
+              for (const x of await pg.evaluate(medirEncimadas)) registrar(parte, `pantalla ${m.cuenta}: ${x}`);
               const letras = await pg.evaluate(() => {
                 const d = document.querySelector('.es-proyectada'), w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT), rg = document.createRange(), L = [];
                 while (w.nextNode()) { const t = w.currentNode, e = t.parentElement;

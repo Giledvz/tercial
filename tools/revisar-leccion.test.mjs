@@ -25,8 +25,8 @@ await fs.cp(path.join(repo,'assets'),path.join(raiz,'assets'),{recursive:true});
 await fs.cp(path.join(repo,'matematicas'),path.join(raiz,'matematicas'),{recursive:true});
 await fs.copyFile(path.join(repo,'tele.html'),path.join(raiz,'tele.html'));
 
-// Un dibujo con un asa. Trae dos cosas que NO son errores: una raya por debajo de un letrero (su halo la tapa) y otra que
-// cruza el letrero pero está recortada antes de llegar a él.
+// Un dibujo con un asa. Trae tres cosas que NO son errores: una raya por debajo de un letrero (su halo la tapa), otra que
+// cruza el letrero pero está recortada antes de llegar a él, y un cuerpo que lo taparía si su <svg> de adentro no lo recortara.
 const dibujo = (despues = '') => `import { arranca, crea, rotulo, clamp } from './assets/js/piezas.js';
 const raya = (p, y, a = {}) => crea('line', { x1: 60, y1: y, x2: 440, y2: y, stroke: 'currentColor', 'stroke-width': 3, ...a }, p);
 arranca({ prueba: { inicio: { x: 200, y: 170 }, caja: () => [0, 0, 500, 340], arma(capa) {
@@ -34,6 +34,7 @@ arranca({ prueba: { inicio: { x: 200, y: 170 }, caja: () => [0, 0, 500, 340], ar
   rotulo(capa, 250, 50, 'Una figura');
   crea('rect', { x: 0, y: 0, width: 150, height: 340 }, crea('clipPath', { id: 'corte' }, capa));
   raya(crea('g', { 'clip-path': 'url(#corte)' }, capa), 46);
+  crea('rect', { x: 0, y: 0, width: 500, height: 60 }, crea('svg', { x: 0, y: 20, width: 150, height: 60, viewBox: '0 0 150 60' }, capa));
   ${despues}
   return { pinta() {}, asas: [{ nombre: 'punto', en: e => [e.x, e.y],
     mueve: (e, x, y) => ({ x: clamp(x, 90, 410), y: clamp(y, 100, 260) }),
@@ -51,9 +52,11 @@ const plantados = [
   { nombre: 'imagen', parte: 'carga', dice: /no-existe\.webp/, dibujo: "crea('image', { href: './no-existe.webp', x: 0, y: 200, width: 50, height: 50 }, capa);", dentroDeTele: true },
   { nombre: 'desborde', parte: 'tele', dice: /sobra/, antes: '<style>[data-diapositiva]::after{content:"";display:block;width:6000px;height:6000px}</style>' },
   { nombre: 'chica', parte: 'tele', dice: /letra de .* px «no se alcanza a leer»/, dentro: '<div style="font-size:3px !important"><b style="font-size:3px !important">no se alcanza a leer</b></div>' },
+  { nombre: 'encimadas', parte: 'tele', dice: /«Una frase breve\.» encima de|encima de «Una frase breve\.»/, dentro: '<p>Otra frase en su lugar.</p>', antes: '<style>section p{position:absolute!important;top:300px!important;left:200px!important}</style>' },
   { nombre: 'solo-en-la-tele', parte: 'tele', dice: /falla al proyectar/, antes: '<script>addEventListener("tercial:diapositiva",()=>{throw new Error("falla al proyectar")},true)</script>' },
   { nombre: 'prosa', parte: 'texto', dice: /palabras de prosa/, dentro: '<p>' + 'palabra '.repeat(31) + '</p>' },
   { nombre: 'encimado', parte: 'movimiento', dice: /ENCIMADOS/, dibujo: "rotulo(capa, 250, 50, 'Encimado');" },
+  { nombre: 'pegado', parte: 'movimiento', dice: /PEGADOS/, dibujo: "const mono = { style: 'font-family:monospace' }, q = rotulo(capa, 150, 300, 'Pegado', '', mono).getBBox(); rotulo(capa, q.x + q.width + .3, 300, 'seguido', '', { ...mono, 'text-anchor': 'start' });" },
   { nombre: 'raya', parte: 'movimiento', dice: /TRAZO/, dibujo: 'raya(capa, 46);' },
   { nombre: 'quieta', parte: 'dedo', dice: /no se mueve/, antes: '<style>.fg-asa{pointer-events:none!important}</style>' },
   // lo que pasaba en las 41 de Matemáticas: el navegador toma el gesto y el asa se queda atrás. Con el ratón no se nota
