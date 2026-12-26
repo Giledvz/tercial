@@ -51,6 +51,14 @@ try {
   const dos = await revisar(raiz, { ...configuracion, permitidos: [{ pagina: 'dos.html', regla: 'g-diez', fragmento: 'redondeamos a 10', motivo: 'Prueba' }] }, ['dos.html']);
   assert.deepEqual([dos.resumen.errores, dos.resumen.permitidos], [1, 1]);
   assert.equal(dos.problemas.find(p => !p.permitido).linea, 2);
+  // El modo claro: «only light» en tokens.css o en la propia página; ni «light» a secas ni en un comentario.
+  const esquema = { 'claro/tokens.css': [':root { color-scheme: only light; } [data-theme="dark"] { color-scheme: dark; }', 0], 'claro/mal/tokens.css': [':root { color-scheme: light; }', 2],
+    'claro/con-tokens.html': ['<html><link rel="stylesheet" href="/tercial/assets/css/tokens.css"><p>Hola</p></html>', 0], 'claro/propia.html': ['<html><style>:root { color-scheme: light only }</style></html>', 0],
+    'claro/sin-nada.html': ['<html><style>/* como tokens.css; color-scheme: only light */ p { margin: 0 }</style></html>', 1], 'claro/a-secas.html': ['<html><style>:root{color-scheme:light}</style></html>', 2], 'examenes-pdf/hoja.html': ['<html><p>Para imprimir</p></html>', 0] };
+  for (const [a, [s, cuantos]] of Object.entries(esquema)) {
+    await escribir(a, s); const r = await revisar(raiz, configuracion, [a]);
+    assert.deepEqual(r.problemas.map(p => p.regla), Array(cuantos).fill('modo-claro'), a); await fs.rm(path.join(raiz, a));
+  }
   const reto = '<aside class="reto" data-diapositiva="reto" data-reto=\'{"cuantas":4}\'></aside>';
   const tarea = '<aside class="ahora-tu" data-diapositiva="ahora"><p class="ahora-tu__liga">giledvz.github.io/<wbr>tercial/output/pdf/tarea-prueba.pdf</p></aside>';
   const descarga = '<a download href="../output/pdf/tarea-prueba.pdf?v=1">PDF</a>';
@@ -94,5 +102,5 @@ try {
   const proceso = spawnSync(process.execPath, [cli, '--raiz', raiz, '--json', json], { encoding: 'utf8' });
   assert.equal(proceso.status, 1, proceso.stderr);
   assert.equal(JSON.parse(await fs.readFile(json, 'utf8')).resumen.errores, 1);
-  console.log('Correcto: reglas, variantes LaTeX, cadenas (también en <script>), cierre, filtros, omitir, permitidos (con fragmento), git y CLI. QR sin implementar.');
+  console.log('Correcto: reglas, variantes LaTeX, cadenas (también en <script>), modo claro, cierre, filtros, omitir, permitidos (con fragmento), git y CLI. QR sin implementar.');
 } finally { await fs.rm(raiz, { recursive: true, force: true }); }

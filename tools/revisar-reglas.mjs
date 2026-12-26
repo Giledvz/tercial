@@ -1,9 +1,10 @@
 // Revisión de la forma de enseñar de Gil (estática: lee los archivos, no ejecuta el sitio).
 //
 // Reglas: tres-punto-seis (km/h ↔ m/s con dos paréntesis, nunca 3.6), tiro-vertical (a = g = −10 y
-// las tres fórmulas del MRUA, sin t = v₀/g ni h = v₀²/2g), g-diez (g = 10 m/s²) y cierre (toda
-// lección termina con el reto de 4 preguntas y «Tu tarea» con su PDF). Revisa el texto de las
-// páginas, sus fórmulas y las cadenas de texto de los .js y de los <script> de las páginas.
+// las tres fórmulas del MRUA, sin t = v₀/g ni h = v₀²/2g), g-diez (g = 10 m/s²), cierre (toda
+// lección termina con el reto de 4 preguntas y «Tu tarea» con su PDF) y modo-claro (cada página
+// declara «only light»; con «light» a secas, Safari 27.3 la oscurece por su cuenta). Revisa el texto
+// de las páginas, sus fórmulas y las cadenas de texto de los .js y de los <script> de las páginas.
 //
 // Uso: npm run revisar:reglas            (todo el sitio; también va dentro de npm run revisar)
 //      node tools/revisar-reglas.mjs fisica/mrua.html matematicas/
@@ -119,6 +120,12 @@ function revisarTexto(unidad, agregar) {
     if (/(?:^|[^a-z])t(?:_\{[^}]+\}|_[\p{L}]+)?=(?:\\frac\{2?v_(?:0|y|\{0y\})\}\{g\}|2?v_(?:0|y|\{0y\})\/g)/u.test(n) || /(?:^|[^a-z])[hdy](?:_\{[^}]+\}|_[\p{L}]+)?=(?:\\frac\{v_0\^2\}\{2g\}|v_0\^2\/?\(?2g\)?)/u.test(n) || /(?:^|[^a-z])a=-g(?![a-z])(?![{}]*=-10(?![\d.]))/.test(n)) agregar('tiro-vertical', unidad.inicio + m.index, frase, 'Usa las tres fórmulas del MRUA y a = g = −10; evita atajos de tiro vertical.');
   }
 }
+// El modo claro: el navegador respeta «only light» y repinta «light». Los comentarios no cuentan.
+const soloClaro = css => /color-scheme\s*:\s*(?:only\s+light|light\s+only)\b/.test(css.replace(/\/\*[\s\S]*?\*\//g, ''));
+function revisarEsquema(css, inicio, agregar) {
+  const limpio = css.replace(/\/\*[\s\S]*?\*\//g, m => ' '.repeat(m.length));
+  for (const m of limpio.matchAll(/color-scheme\s*:\s*light\s*(?=[;}!])/g)) agregar('modo-claro', inicio + m.index, m[0], 'Usa «color-scheme: only light»: con «light» a secas, Safari 27.3 y Chrome oscurecen la página por su cuenta.');
+}
 export async function revisar(raiz, configuracion, filtros = []) {
   const inicio = Date.now(); let archivos = [];
   const git = await fs.lstat(path.join(raiz, '.git')).then(() => true, () => false);
@@ -134,7 +141,7 @@ export async function revisar(raiz, configuracion, filtros = []) {
     await recorrer(raiz);
   }
   const existentes = new Set(archivos), problemas = [], lecciones = [], excluidas = [];
-  const seleccionados = archivos.filter(a => /\.(html|js)$/.test(a)).sort();
+  const seleccionados = archivos.filter(a => /\.(html|js|css)$/.test(a)).sort();
   for (const archivo of seleccionados) {
     const motivo = configuracion.omitir.some(p => coincide(archivo, p)) ? 'omitir' : filtros.length && !filtros.some(p => coincide(archivo, p)) ? 'fuera del filtro' : null;
     if (motivo) { if (archivo.endsWith('.html')) excluidas.push({ archivo, motivo }); continue; }
@@ -148,7 +155,16 @@ export async function revisar(raiz, configuracion, filtros = []) {
       problemas.push({ archivo, linea: s.slice(0, posicion).split('\n').length, regla, fragmento: frase, explicacion, permitido: !!permiso, ...(permiso ? { motivo: permiso.motivo } : {}) });
     };
     if (archivo.endsWith('.js')) { for (const u of cadenas(s)) revisarTexto(u, agregar); continue; }
-    const arbol = analizarHtml(s), todos = nodos(arbol);
+    if (archivo.endsWith('.css')) {
+      revisarEsquema(s, 0, agregar);
+      if (/(?:^|\/)tokens\.css$/.test(archivo) && !soloClaro(s)) agregar('modo-claro', 0, 'tokens.css', 'Falta «color-scheme: only light»: de aquí lo toma todo el sitio.');
+      continue;
+    }
+    const arbol = analizarHtml(s), todos = nodos(arbol), estilos = todos.filter(n => n.etiqueta === 'style');
+    for (const n of estilos) revisarEsquema(n.codigo, s.indexOf('>', n.inicio) + 1, agregar);
+    // Una página sin tokens.css lo declara ella misma (los calendarios). Las hojas de examenes-pdf sólo se imprimen.
+    const conTokens = todos.some(n => n.etiqueta === 'link' && /(?:^|\/)tokens\.css/.test(n.atributos.href || ''));
+    if (!archivo.startsWith('examenes-pdf/') && todos.some(n => n.etiqueta === 'html') && !conTokens && !estilos.some(n => soloClaro(n.codigo))) agregar('modo-claro', 0, archivo, 'No carga tokens.css: declara «color-scheme: only light» en su <style>.');
     // Bloques completos conservan fórmulas partidas entre elementos inline.
     function unidades(n) {
       if (n.etiqueta === 'style') return;
