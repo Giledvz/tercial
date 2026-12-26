@@ -8,9 +8,15 @@
      avanza    en un periodo T la cresta recorre exactamente una λ;
      bocinas   85 y 850 Hz en 12 m de aire a escala: 3 ondas contra 30, y llegan juntas (12/340 = 0.035 s);
      corcho    una ola en agua honda (Gerstner): cada gota da una vuelta de radio A e^(−kz) y vuelve a su lugar;
-     amplitud  de la cresta al valle hay 2A. */
+     amplitud  de la cresta al valle hay 2A;
+     cualidad  seis sonidos que avanzan igual de rápido: cambia la altura, la λ o la forma. El violín suma sus armónicos, cada
+               uno de 1/n; la flauta es casi un solo seno;
+     eco       68 m de ida y 68 de vuelta, a escala: lo que vuelve sale de un punto a 68 m detrás de la pared;
+     trueno    1,360 m a escala y en tiempo real: el frente avanza 340 m cada segundo.
+   La flauta, el violín, quien grita, la barranca, la nube, el rayo y la casa son ilustraciones: ./img/ondas-*.webp. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
-import { circulo, cota, flecha, grupo, linea, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
+import { circulo, cota, flecha, grupo, linea, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
+import { IL, ilustra, unico } from './ilustra.js?v=20261226';
 
 const TAU = 2 * Math.PI, der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 // Una cuerda de x0 a x1: a la altura A · sen(fase − 2π(x − x0)/λ) sobre y0.
@@ -181,14 +187,97 @@ const amplitud = {
   guion: { de: () => 8, pone: A => ({ A: Math.round(A) }), pasos: [[28, 1900, 500], [20, 1100, 0]] }
 };
 
+/* ---------- Tres cualidades: qué cambia en la onda ---------- */
+// Un tono con sus armónicos, llevado a la misma altura. El violín: 1/n en cada uno; la flauta, casi uno solo.
+const tono = H => { let m = 0; const f = x => H.reduce((s, h, i) => s + h * Math.sin((i + 1) * x), 0); for (let i = 0; i < 720; i++) m = Math.max(m, Math.abs(f(i * TAU / 720))); return x => f(x) / m; };
+const PURO = tono([1]), FLAUTA = tono([1, .16, .05]), VIOLIN = tono(Array.from({ length: 9 }, (_, i) => 1 / (i + 1)));
+const QU = {
+  intensidad: [{ s: 'fuerte', A: 36, lam: 92, f: PURO }, { s: 'débil', A: 11, lam: 92, f: PURO }],
+  tono: [{ s: 'agudo', A: 26, lam: 34, f: PURO }, { s: 'grave', A: 26, lam: 136, f: PURO }],
+  timbre: [{ s: 'flauta', A: 26, lam: 92, f: FLAUTA, img: ['ondas-flauta', 104, 14, 182] }, { s: 'violín', A: 26, lam: 92, f: VIOLIN, img: ['ondas-violin', 178, 108, 108] }],
+  V: 46, Y: [74, 196], VUELTA: 3128   // 3,128 = 34 × 92 = 92 × 34 = 23 × 136
+};
+const cualidad = {
+  inicio: { cual: 'intensidad', t: 0 },
+  caja: () => [0, 0, 290, 250],
+  arma: (capa, { cual }) => {
+    const C = QU[cual].map((q, i) => {
+      const y = QU.Y[i]; if (q.img) ilustra(capa, ...q.img); rotulo(capa, 4, y - 44, q.s, 'tz-t', der); linea(capa, 4, y, 286, y, 'os-eje'); return { q, y, n: traza(capa, '', 'os-cuerda os-cuerda--sonido') };
+    });
+    return {
+      pinta: ({ t }) => { for (const { q, y, n } of C) { const P = []; for (let x = 4; x <= 286; x += 1.5) P.push([x, y - q.A * q.f(TAU * (x - QU.V * t) / q.lam)]); pon(n, { d: camino(...P) }); } },
+      corre: (e, seg) => ({ t: (e.t + seg) % (QU.VUELTA / QU.V) })   // al volver a empezar, ninguna brinca
+    };
+  }
+};
+
+/* ---------- El eco: ida y vuelta ---------- */
+const EC = { V: 340, D: 68, W: 400, T: .4 };
+const eco = {
+  inicio: { t: .4 },
+  caja: () => [0, 0, 400, 412],
+  arma: capa => {
+    const { V, D, W } = EC, G = IL['ondas-barranca'], B = ilustra(capa, 'ondas-barranca', 0, 26, W), [xe, yo] = B.en(G.orilla), [xp] = B.en([G.pared, 0]), xo = xe - 9, u = (xp - xo) / D, yb = yo - 1.5 * u, id = unico('os-hueco'), il = unico('os-lupa');
+    // la onda no entra en la roca: se queda del lado del hueco
+    const c = crea('clipPath', { id }, capa); crea('polygon', { points: [[0, -78], [G.pared, -78], [G.pared, 706], [G.fondo[0], 706], G.fondo, [0, G.fondo[1]]].map(p => B.en(p).map(r1).join()).join(' ') }, c); const aire = crea('g', { 'clip-path': `url(#${id})` }, capa), F = [0, 1, 2].map(() => traza(aire, '', 'os-frente'));
+    recta(capa, r1(xo - .9), r1(yo - 1.65 * u), 1.8, r1(1.65 * u), 'os-persona');
+    // quien grita, bajo una lupa
+    const L = { x: 62, y: 66, r: 58 }, lupa = crea('clipPath', { id: il }, capa); circulo(lupa, L.x, L.y, L.r); linea(capa, r1(L.x + 26), r1(L.y + 52), r1(xo - 2), r1(yo - 1.9 * u), 'os-lupa__hilo'); circulo(capa, L.x, L.y, L.r, 'os-lupa');
+    const dentro = crea('g', { 'clip-path': `url(#${il})` }, capa); ilustra(dentro, 'ondas-grita', L.x - 60, L.y - 49, 118); circulo(capa, L.x, L.y, L.r, 'os-lupa__aro');
+    // el recorrido, estirado: 68 m de ida y 68 de vuelta, a la mitad de la escala de arriba o a la que quepa
+    const y = 334, x0 = 10, k = (W - 20) / (2 * D); linea(capa, x0, y, x0 + 2 * D * k, y, 'os-tramo'); for (const m of [0, D, 2 * D]) linea(capa, x0 + m * k, y - 9, x0 + m * k, y + 9, 'os-regla'); rotulo(capa, x0 + D * k / 2, y + 34, 'ida, d = 68 m', 'tz-t'); rotulo(capa, x0 + 1.5 * D * k, y + 34, 'vuelta, d = 68 m', 'tz-t');
+    const va = linea(capa, x0, y, x0, y, 'os-avance'), p = circulo(capa, x0, y, 8, 'os-punto'), lee = rotulo(capa, W - 10, 400, '', 'fg-t--acento', izq), tt = rotulo(capa, 10, 400, '', 'tz-t os-lee', der);
+    return {
+      pinta: ({ t }) => {
+        F.forEach((n, i) => {
+          const s = V * Math.max(0, t - i * .012), vuelve = s > D, cx = vuelve ? xp + D * u : xo, r = s * u, dir = vuelve ? 180 : 0, a = vuelve ? 11 : 24;
+          if (s < 2 || s > 2 * D + .01) { pon(n, { d: null }); return; }
+          const q = g => [cx + r * Math.cos((dir + g) * Math.PI / 180), yb + r * Math.sin((dir + g) * Math.PI / 180)], [x1, y1] = q(-a), [x2, y2] = q(a); pon(n, { d: `M${r1(x1)} ${r1(y1)}A${r1(r)} ${r1(r)} 0 0 1 ${r1(x2)} ${r1(y2)}`, opacity: r2([1, .6, .3][i]) });
+        });
+        const m = V * t, q = Math.round(t * 100) / 100; pon(va, { x2: r1(x0 + m * k) }); pon(p, { cx: r1(x0 + m * k) }); escribe(lee, `recorre ${Math.round(V * q)} m`); escribe(tt, `t = ${q.toFixed(2)} s`);
+      },
+      asas: [{ nombre: 'El tiempo', en: ({ t }) => [x0 + V * t * k, y], r: 9, dicho: ({ t }) => `a los ${num(t, 2)} segundos lleva ${Math.round(V * t)} metros`, mueve: (e, x) => ({ t: r2(imana(clamp((x - x0) / k / V, 0, .4), [.2, .4], .012)) }), pasa: (e, d) => ({ t: r2(clamp(e.t + d * .02, 0, .4)) }) }]
+    };
+  },
+  guion: { de: () => 0, pone: t => ({ t }), lineal: true, pasos: [[0, 0, 700], [.2, 3000, 350], [.4, 3000, 0]] }
+};
+
+/* ---------- El rayo y el trueno, en tiempo real ---------- */
+const TR = { V: 340, D: 1360, tele: { W: 880, x0: 806, k: 700 / 1360, H: 262 }, lee: { W: 640, x0: 570, k: 480 / 1360, H: 262 }, cel: { W: 400, x0: 336, k: 266 / 1360, H: 262 } };
+const trueno = {
+  inicio: { t: 4 },
+  caja: modo => [0, 0, TR[modo].W, TR[modo].H],
+  arma: (capa, e0, modo) => {
+    const { V, D } = TR, { W, x0, k, H } = TR[modo], S = 206, cel = modo === 'cel', xc = x0 - D * k, id = unico('os-cielo');
+    const c = crea('clipPath', { id }, capa); recta(c, 0, 0, W, S); const cielo = crea('g', { 'clip-path': `url(#${id})` }, capa), F = [0, 1, 2].map(() => circulo(cielo, x0, S, 0, 'os-frente'));
+    const wn = cel ? 124 : 144, hn = wn * IL['ondas-nube'].de[1] / IL['ondas-nube'].de[0], gl = unico('os-luz'), GL = crea('radialGradient', { id: gl }, capa), tele = modo === 'tele', luz = circulo(grupo(capa), x0, tele ? hn : (hn + S) / 2, tele ? wn * 1.05 : W - x0, 'os-resplandor', { fill: `url(#${gl})` }), rayo = grupo(capa), kr = (S - hn + 14) / IL['ondas-rayo'].cae[1]; ilustra(rayo, 'ondas-rayo', x0 - IL['ondas-rayo'].cae[0] * kr, S - IL['ondas-rayo'].cae[1] * kr, IL['ondas-rayo'].de[0] * kr); ilustra(capa, 'ondas-nube', x0 - wn / 2, 0, wn);
+    for (const [o, q] of [[0, 1], [.45, .55], [1, 0]]) crea('stop', { offset: o, 'stop-opacity': q, 'stop-color': '#ffd75e' }, GL);
+    const wc = cel ? 60 : 88, hc = wc * IL['ondas-casa'].suelo / IL['ondas-casa'].de[0]; ilustra(capa, 'ondas-casa', xc - wc * .7, S - hc, wc); linea(capa, 0, S, W, S, 'os-suelo');
+    let d = ''; for (let i = 0; i <= 4; i++) { const x = r1(x0 - i * 340 * k); d += `M${x} ${S}v9`; if (!cel || i % 2 === 0) rotulo(capa, x, S + 30, i ? miles(i * 340) + (i === 4 ? ' m' : '') : '0', 'fg-t--num', i === 4 ? { 'text-anchor': 'middle' } : {}); } traza(capa, d, 'os-regla');
+    const va = linea(capa, x0, S, x0, S, 'os-avance'), lee = rotulo(capa, 0, S + 54, '', 'fg-t--acento');
+    return {
+      pinta: ({ t }) => {
+        const r = V * t * k; F.forEach((n, i) => { const q = r - i * 9; pon(n, { r: r1(Math.max(0, q)), opacity: q > 1 ? r2([1, .55, .25][i]) : 0 }); }); pon(va, { x2: r1(x0 - r) });
+        const brillo = Math.max(0, 1 - t / .35) * (t < .12 ? 1 : .8); pon(luz, { opacity: r2(brillo) }); pon(rayo, { opacity: r2(.8 + .2 * Math.max(0, 1 - t / .5)) }); escribe(lee, `${num(t, 1)} s`); pon(lee, { x: r1(clamp(x0 - r, 26, W - 26)) });
+      },
+      asas: [{ nombre: 'El trueno', en: ({ t }) => [x0 - V * t * k, S], r: 10, dicho: ({ t }) => `a los ${num(t, 1)} segundos el trueno va a ${miles(V * Math.round(t * 10) / 10)} metros`, mueve: (e, x) => ({ t: r2(imana(Math.round(clamp((x0 - x) / k / V, 0, 4) * 10) / 10, [1, 2, 3, 4], .08)) }), pasa: (e, d) => ({ t: r2(clamp(e.t - d * .1, 0, 4)) }) }]
+    };
+  },
+  dice: ({ t }) => { const q = Math.round(t * 10) / 10; return { t: `t = ${num(q, 1)}&nbsp;s`, d: `d = 340 × ${num(q, 1)} = ${miles(340 * q)}&nbsp;m` }; },   // la cuenta sale del tiempo que se lee
+  todos: () => [{ t: 4 }, { t: 3.9 }],
+  guion: { de: () => 0, pone: t => ({ t: Math.round(t * 50) / 50 }), lineal: true, pasos: [[0, 0, 900], [4, 4000, 0]] }
+};
+
 /* ---------- Se comprueba al cargar ---------- */
 (() => {
   const falla = m => { throw new Error('piezas de ondas: ' + m); };
   const lamDe = f => BO.V / f; if (Math.abs(lamDe(85) - 4) > 1e-9 || Math.abs(lamDe(850) - .4) > 1e-9) falla('λ de las bocinas');
   if (Math.abs(BO.TF * 85 - 3) > 1e-9 || Math.abs(BO.TF * 850 - 30) > 1e-9) falla('no caben 3 y 30 ondas en 12 m');
   if (2 * OL.A / OL.LAM > 1 / 7) falla('la ola se rompería');
+  for (const c of ['intensidad', 'tono', 'timbre']) for (const { lam, A, f } of QU[c]) { if (QU.VUELTA % lam) falla(`la onda de ${lam} brinca`); let m = 0; for (let x = 0; x < TAU; x += .01) m = Math.max(m, Math.abs(f(x))); if (Math.abs(m - 1) > .01 || A > 40) falla('una cualidad no mide lo que dice'); }
+  if (EC.V * EC.T !== 2 * EC.D || TR.V * 4 !== TR.D) falla('el eco o el trueno no llegan a tiempo');
   const a = gota(100, 50, 0), b = gota(100, 50, OL.T); if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 1e-9) falla('la gota no regresa a su lugar');
   const u = i => TI.X0 + i * TI.D, x = (i, t) => u(i) - TI.AL * Math.cos(TAU * (t / TI.T - (u(i) - TI.X0) / TI.LAM)); let m = 99; for (let t = 0; t < TI.T; t += .02) for (let i = 1; i < 32; i++) m = Math.min(m, x(i, t) - x(i - 1, t)); if (m < 5) falla('dos espiras se juntan');
 })();
 
-arranca({ tipos, partes, avanza, bocinas, corcho, amplitud });
+arranca({ tipos, partes, avanza, bocinas, corcho, amplitud, cualidad, eco, trueno });

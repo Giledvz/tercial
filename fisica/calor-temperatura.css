@@ -380,4 +380,24 @@ svg[data-pieza="mezcla"] { --ct-fria: color-mix(in srgb, var(--cat-blue) 48%, va
 .ct-imposible { fill: color-mix(in srgb, var(--color-text-meta) 9%, transparent); stroke: none; }
 .ct-tachas { fill: none; stroke: var(--color-text-meta); stroke-opacity: .7; stroke-width: 1.4; }
 .ct-limite { stroke: var(--color-text-secondary); stroke-width: 2.2; }
+/* La taza, las tres maneras y la ley cero. El calor es del acento; el agua va del azul (fría) al acento (caliente). */
+svg[data-pieza="conveccion"] { --ct-honda: color-mix(in srgb, var(--cat-blue) 86%, var(--color-bg-page)); }
+.ct-calor { fill: var(--color-accent); stroke: none; }
+.ct-gota { stroke: none; }
+.ct-rayo { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ct-hierro { fill: color-mix(in srgb, var(--color-text-secondary) 74%, var(--color-bg-page)); stroke: none; }
+.ct-hierro__luz { fill: none; stroke: var(--color-bg-page); stroke-opacity: .4; stroke-width: 2.4; stroke-linecap: round; }
+.ct-hoyo { fill: color-mix(in srgb, var(--color-bg-page) 78%, var(--color-text-secondary)); stroke: none; }
+.ct-agua--fresca { fill: color-mix(in srgb, var(--cat-blue) 40%, var(--color-bg-page)); }
+.fg-t.ct-letra { fill: var(--color-text-primary); font-size: 30px; }
 html:not([data-proyeccion]) .fig-regla { max-width: 27rem; margin: var(--space-5) 0; }
+
+/* Los casos lado a lado (la taza y la alberca; las tres maneras): al leer, con su nombre debajo. */
+html:not([data-proyeccion]) .ct-casos { display: grid; gap: var(--space-5) var(--space-6); margin: var(--space-5) 0; }
+html:not([data-proyeccion]) .ct-casos p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); }
+@media (min-width: 44rem) {
+  html:not([data-proyeccion]) .ct-casos--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not([data-proyeccion]) .ct-casos--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+html[data-proyeccion] .es-proyectada .ct-casos--dos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 21.2); }
+html[data-proyeccion] .es-proyectada .ct-casos--tres > .tele-caso > svg[viewBox] { height: calc(var(--u) * 23); }
