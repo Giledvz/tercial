@@ -16,7 +16,7 @@
    como en Conversiones; con una pausa al principio y otra antes de cada letrero. La imagen se congela al final, como una pausa: nadie frena.
 
    ---------------- Una pelota hacia arriba ----------------
-   Una persona (1.70 m) lanza hacia arriba una pelota de 22 cm a 10 m/s y la vuelve a atrapar.
+   Una persona (1.75 m, la de Trabajo mecánico) lanza hacia arriba una pelota de 22 cm a 10 m/s y la vuelve a atrapar.
    h es la altura del centro de la pelota sobre donde salió de la mano: h = 10t − 5t² (g = 10 m/s²),
    v = 10 − 10t. Sube 1 s, se detiene 5 m arriba y vuelve a la mano a 10 m/s, hacia abajo, a los
    2 s. La regla de la izquierda y la gráfica h–t de la derecha tienen la misma escala (38 px por
@@ -27,6 +27,9 @@
    lección. La lectura avanza de décima en décima de segundo y h y v salen de ese mismo t: los tres
    números son de un mismo instante (t = 1.5 s, h = 3.75 m, v = −5.0 m/s). Al final aparece el
    vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
+
+import { RAD, cuelga, hombroDe, plantado, postura } from './cuerpo.js?v=20261226';
+import { PALMA as FONDO, repartidor } from './repartidor.js?v=20261226';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -300,26 +303,12 @@ const fisicaP = reloj => clamp((reloj - PAUSA_P) * RITMO_P, 0, T_AIRE);
 // La lectura, de décima en décima de segundo (el 1e-9, para que 0.3 / 0.1 no quede en 2.999…).
 const decimaP = tv => Math.floor(tv * 10 + 1e-9) / 10;
 
-// La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso.
-// Mide 1.70 m; el brazo de enfrente, arriba, sostiene la pelota sobre la palma.
-const PERSONA = {
-  cabeza: { cx: -0.2, cy: 1.585, rx: 0.095, ry: 0.115 },
-  cuello: [[-0.21, 1.47], [-0.21, 1.42]],
-  torso: 'M-0.3,1.42L-0.12,1.42Q-0.08,1.4,-0.09,1.3L-0.11,0.95L-0.31,0.95L-0.33,1.3Q-0.34,1.4,-0.3,1.42Z',
-  piernaFrente: [[-0.17, 0.95], [-0.14, 0.5], [-0.17, 0.08]],
-  piernaAtras: [[-0.26, 0.95], [-0.28, 0.5], [-0.31, 0.08]],
-  pieFrente: [[-0.19, 0.04], [-0.04, 0.03]],
-  pieAtras: [[-0.33, 0.04], [-0.18, 0.03]],
-  brazoArriba: [[-0.19, 1.38], [-0.1, 1.65], [-0.03, 1.885]],
-  brazoAbajo: [[-0.24, 1.37], [-0.27, 1.1], [-0.25, 0.85]],
-  // La mano, como cuenco bajo la pelota: un arco de 5 cm de grueso alrededor del centro de la pelota
-  // (cuando está en la mano), así que su borde de adentro es la superficie de la pelota: la sostiene
-  // sin meterse en ella. Va del pulgar (atrás, 50°) a la punta de los dedos (adelante, 55°).
-  GRUESO_MANO: 0.05,
-  mano: { desde: -50, hasta: 55 }
-};
-const RADIO_MANO = R_PELOTA + PERSONA.GRUESO_MANO / 2;
-const enMano = grados => [RADIO_MANO * Math.sin(grados * Math.PI / 180), PALMA + R_PELOTA - RADIO_MANO * Math.cos(grados * Math.PI / 180)];
+// La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso. De pie, con un
+// brazo arriba: el antebrazo, derecho, y la mano doblada hacia atrás, con la palma plana bajo la pelota. Mira hacia arriba.
+const PARADA = (() => {
+  const { cadera, pies } = plantado(-0.29, 0.956, [-0.08, 0.07]), palma = { p: [0.045, PALMA - FONDO + 0.08], g: Math.PI, tipo: 'empuja' };
+  return postura({ cadera, inclina: 0, cabeza: -13 * RAD, pies, manos: [cuelga(hombroDe(cadera, 0), -0.04, 0.16), palma] });
+})();
 
 // Se comprueba al cargar: la física de la pelota y que nada atraviese nada.
 {
@@ -337,21 +326,10 @@ const enMano = grados => [RADIO_MANO * Math.sin(grados * Math.PI / 180), PALMA +
       if (Math.abs(hh - hP(tt)) > 1e-9) throw new Error('pelota: la gráfica no es su parábola');
     }
   }
-  // Con la pelota en la mano (h = 0), ningún punto de la mano ni del antebrazo se mete en ella: la
-  // distancia al centro de la pelota es al menos su radio más medio grueso del trazo.
-  const cy = PALMA + R_PELOTA;
-  for (let g = PERSONA.mano.desde; g <= PERSONA.mano.hasta + 1e-9; g += 1) {
-    const [x, y] = enMano(g);
-    if (Math.hypot(x, y - cy) < R_PELOTA + PERSONA.GRUESO_MANO / 2 - 1e-9) throw new Error('pelota: la mano atraviesa la pelota');
-  }
-  if (!casi(enMano(0)[1] + PERSONA.GRUESO_MANO / 2, PALMA)) throw new Error('pelota: la palma no está donde se apoya la pelota');
-  const [codo, muneca] = PERSONA.brazoArriba.slice(1);
-  for (let s = 0; s <= 1 + 1e-9; s += 0.01) {
-    const x = codo[0] + s * (muneca[0] - codo[0]), y = codo[1] + s * (muneca[1] - codo[1]);
-    if (Math.hypot(x, y - cy) < R_PELOTA + 0.085 / 2) throw new Error('pelota: el antebrazo toca la pelota');
-  }
-  // La cabeza queda abajo de la pelota siempre.
-  if (PERSONA.cabeza.cy + PERSONA.cabeza.ry > PALMA) throw new Error('pelota: la cabeza toca la pelota');
+  // Con la pelota en la mano (h = 0), se apoya en la palma; ni el brazo ni la cabeza (0.22 m del cuello a la coronilla) la tocan.
+  const [, brazo] = PARADA.brazos, [mx, my] = brazo.fin;
+  if (!brazo.alcanza || !casi(my + FONDO, PALMA) || Math.abs(mx) > 0.06) throw new Error('pelota: la palma no está donde se apoya la pelota');
+  if (PARADA.hombro[1] + 0.3 > PALMA) throw new Error('pelota: la cabeza toca la pelota');
   if (yH(H_GRAF) < 24) throw new Error('pelota: la gráfica se come la lectura');
 }
 
@@ -382,19 +360,8 @@ function pelota(svg) {
   texto({ x: 438, y: Y0 + 30, class: 'mrua-titulo', 'text-anchor': 'end' }, fondo, 't (s)');
   // El piso y la persona (lo de atrás primero).
   make('path', { d: `M${r2(X(-0.62))},${r2(Y(0))}H${r2(X(0.36))}`, class: 'pista__piso' }, fondo);
-  const persona = make('g', { class: 'mrua-persona' }, fondo);
-  const trazo = (puntos, grueso, clase) => make('path', { d: linea(puntos), class: 'mrua-persona__trazo' + (clase ? ' ' + clase : ''), 'stroke-width': r2(grueso * K) }, persona);
-  trazo(PERSONA.brazoAbajo, 0.08, 'mrua-persona__trazo--atras');
-  trazo(PERSONA.piernaAtras, 0.11, 'mrua-persona__trazo--atras');
-  trazo(PERSONA.pieAtras, 0.07, 'mrua-persona__trazo--atras');
-  make('path', { d: PERSONA.torso.replace(/(-?[\d.]+),(-?[\d.]+)/g, (_, x, y) => `${r2(X(Number(x)))},${r2(Y(Number(y)))}`), class: 'mrua-persona__cuerpo' }, persona);
-  trazo(PERSONA.cuello, 0.07);
-  make('ellipse', { cx: X(PERSONA.cabeza.cx), cy: Y(PERSONA.cabeza.cy), rx: PERSONA.cabeza.rx * K, ry: PERSONA.cabeza.ry * K, class: 'mrua-persona__cuerpo' }, persona);
-  trazo(PERSONA.piernaFrente, 0.11);
-  trazo(PERSONA.pieFrente, 0.07);
-  trazo(PERSONA.brazoArriba, 0.085);
-  const rm = r2(RADIO_MANO * K);
-  make('path', { d: `M${pt(enMano(PERSONA.mano.desde))}A${rm},${rm},0,0,0,${pt(enMano(PERSONA.mano.hasta))}`, class: 'mrua-persona__trazo', 'stroke-width': r2(PERSONA.GRUESO_MANO * K) }, persona);
+  const persona = make('g', {}, fondo), capa = () => make('g', {}, persona);
+  repartidor({ atras: capa(), cuerpo: capa(), adelante: capa() }, K, Y(0), XB)(PARADA);
 
   /* Lo que cambia. */
   const guia = make('path', { class: 'mrua-guia', d: 'M0,0' }, svg);
