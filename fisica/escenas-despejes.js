@@ -148,14 +148,14 @@ const CASOS = {
             { tipo: 'calcula', a: { izq: [s('x', 'x')], der: [s('n5', '5')] } }]
         ]
       },
-      { // v = v₀ + a·t
-        inicial: { izq: [s('v', 'v')], der: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't')] },
+      { // v_f = v₀ + a·t
+        inicial: { izq: [s('v', 'v', 'f')], der: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't')] },
         pasos: [
-          [{ tipo: 'voltea', a: { izq: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't')], der: [s('v', 'v')] } }],
-          [{ tipo: 'op', a: { izq: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't'), nuevo(o('m1', MENOS)), nuevo(s('v0b', 'v', '0'))], der: [s('v', 'v'), nuevo(o('m2', MENOS)), nuevo(s('v0c', 'v', '0'))] } },
-            { tipo: 'combina', tacha: ['v0', 'v0b'], a: { izq: [s('a', 'a'), p('p1'), s('t', 't')], der: [s('v', 'v'), o('m2', MENOS), s('v0c', 'v', '0')] } }],
-          [{ tipo: 'op', a: { izq: [fr('B1', [s('a', 'a'), p('p1'), s('t', 't')], [nuevo(s('a2', 'a'))], { nuevo: true })], der: [fr('B2', [s('v', 'v'), o('m2', MENOS), s('v0c', 'v', '0')], [nuevo(s('a3', 'a'))], { nuevo: true })] } },
-            { tipo: 'combina', tacha: ['a', 'a2'], a: { izq: [s('t', 't')], der: [fr('B2', [s('v', 'v'), o('m2', MENOS), s('v0c', 'v', '0')], [s('a3', 'a')])] } }]
+          [{ tipo: 'voltea', a: { izq: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't')], der: [s('v', 'v', 'f')] } }],
+          [{ tipo: 'op', a: { izq: [s('v0', 'v', '0'), o('mas', '+'), s('a', 'a'), p('p1'), s('t', 't'), nuevo(o('m1', MENOS)), nuevo(s('v0b', 'v', '0'))], der: [s('v', 'v', 'f'), nuevo(o('m2', MENOS)), nuevo(s('v0c', 'v', '0'))] } },
+            { tipo: 'combina', tacha: ['v0', 'v0b'], a: { izq: [s('a', 'a'), p('p1'), s('t', 't')], der: [s('v', 'v', 'f'), o('m2', MENOS), s('v0c', 'v', '0')] } }],
+          [{ tipo: 'op', a: { izq: [fr('B1', [s('a', 'a'), p('p1'), s('t', 't')], [nuevo(s('a2', 'a'))], { nuevo: true })], der: [fr('B2', [s('v', 'v', 'f'), o('m2', MENOS), s('v0c', 'v', '0')], [nuevo(s('a3', 'a'))], { nuevo: true })] } },
+            { tipo: 'combina', tacha: ['a', 'a2'], a: { izq: [s('t', 't')], der: [fr('B2', [s('v', 'v', 'f'), o('m2', MENOS), s('v0c', 'v', '0')], [s('a3', 'a')])] } }]
         ]
       }
     ]

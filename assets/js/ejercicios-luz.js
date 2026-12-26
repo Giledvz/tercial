@@ -1227,7 +1227,7 @@
     if (a === b2) return null;
     var n1 = MEDIOS[a].n, n2 = MEDIOS[b2].n, th = azar(ANG_R);
     if (!cruza(n1, n2, th)) return null;
-    var en = 'La luz pasa ' + del(a) + conN(a) + ' ' + al(b2) + conN(b2) + ' a ' + g(th) + ' de la normal. Adentro, su ángulo es:';
+    var en = 'La luz pasa ' + del(a) + conN(a) + ' ' + al(b2) + conN(b2) + ' a ' + g(th) + ' de la normal. En el segundo medio, su ángulo es:';
     var menor = 'Menor que ' + g(th), mayor = 'Mayor que ' + g(th), igual = 'Igual: ' + g(th), cero = '0°: sigue por la normal';
     var mas = n2 > n1;
     return deTexto(en, mas ? menor : mayor, [

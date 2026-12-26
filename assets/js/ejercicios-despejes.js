@@ -8,7 +8,7 @@
  *   despeje-calcula   despeja, sustituye y calcula; las opciones son valores con unidad
  *
  *   nivel 1 · una operación: la letra multiplicada (d = v·t) o arriba de una fracción (P = F/A)
- *   nivel 2 · la letra abajo (A de P = F/A) o dos pasos (t de v = v₀ + a·t)
+ *   nivel 2 · la letra abajo (A de P = F/A) o dos pasos (t de v_f = v₀ + a·t)
  *   nivel 3 · tres factores (h de Ep = m·g·h) o un cuadrado, que se deshace con raíz (Ec = ½·m·v²)
  *
  * Cada expresión se define una sola vez como un árbol: de ahí salen su escritura (con
@@ -126,7 +126,7 @@
   /* ---------- Letras y fórmulas ---------- */
   var d = L('d'), v = L('v'), t = L('t'), F = L('F'), m = L('m'), a = L('a'), W = L('W'),
     Vv = L('V'), I = L('I'), R = L('R'), P = L('P'), A = L('A'), rho = L('rho', 'ρ'),
-    Vol = L('Vol', 'V'), v0 = L('v0', 'v<sub>0</sub>'), Ec = L('Ec', 'E<sub>c</sub>'),
+    Vol = L('Vol', 'V'), v0 = L('v0', 'v<sub>0</sub>'), vf = L('vf', 'v<sub>f</sub>'), Ec = L('Ec', 'E<sub>c</sub>'),
     h = L('h'), g = L('g'), Ep = L('Ep', 'E<sub>p</sub>'), DOS = N(2);
 
   var FORMULAS = {
@@ -136,7 +136,7 @@
     ohm: { nombre: 'ley de Ohm', izq: Vv, der: por(I, R) },
     presion: { nombre: 'presión', izq: P, der: entre(F, A) },
     densidad: { nombre: 'densidad', izq: rho, der: entre(m, Vol) },
-    mrua: { nombre: 'aceleración constante', izq: v, der: mas(v0, por(a, t)) },
+    mrua: { nombre: 'aceleración constante', izq: vf, der: mas(v0, por(a, t)) },
     cinetica: { nombre: 'energía cinética', izq: Ec, der: por(MEDIO, m, cuad(v)) },
     caida: { nombre: 'caída libre desde el reposo', izq: h, der: por(MEDIO, g, cuad(t)) },
     potencial: { nombre: 'energía potencial', izq: Ep, der: por(m, g, h) }
@@ -183,32 +183,32 @@
         { e: menos(n, y), err: x.h + ' está dividiendo: se multiplica por ' + x.h + ' en los dos lados; no se resta nada.' }
       ] };
   }
-  function sumaProducto(x, k) {            // v = v₀ + x·k: primero se resta v₀, luego se divide entre k
-    var bien = entre(menos(v, v0), k);
+  function sumaProducto(x, k) {            // v_f = v₀ + x·k: primero se resta v₀, luego se divide entre k
+    var bien = entre(menos(vf, v0), k);
     return { f: 'mrua', x: x, bien: bien,
       pasos: function () {
         return ['A la ' + x.h + ' primero se le multiplicó por ' + k.h + ' y luego se le sumó ' + v0.h + ': se deshace al revés.',
-          'Resta ' + v0.h + ' en los dos lados: ' + html(menos(v, v0)) + ' = ' + html(por(a, t)) + '.',
+          'Resta ' + v0.h + ' en los dos lados: ' + html(menos(vf, v0)) + ' = ' + html(por(a, t)) + '.',
           'Divide entre ' + k.h + ': <b>' + x.h + ' = ' + html(bien) + '</b>.'];
       },
       falsas: [
-        { e: entre(mas(v, v0), k), err: v0.h + ' está sumando: se resta en los dos lados, ' + html(menos(v, v0)) + '.' },
-        { e: menos(v, entre(v0, k)), err: 'Se divide toda la resta, ' + html(menos(v, v0)) + ', no sólo ' + v0.h + ': la raya de la fracción abarca las dos.' },
-        { e: menos(entre(v, k), v0), err: 'Si divides primero, se divide todo, también ' + v0.h + '. Más fácil: primero resta ' + v0.h + ' y luego divide entre ' + k.h + '.' },
-        { e: por(menos(v, v0), k), err: k.h + ' multiplica a ' + x.h + ': se divide entre ' + k.h + ', no se multiplica.' },
-        { e: entre(k, menos(v, v0)), err: 'Volteaste la fracción: arriba va ' + html(menos(v, v0)) + '.' }
+        { e: entre(mas(vf, v0), k), err: v0.h + ' está sumando: se resta en los dos lados, ' + html(menos(vf, v0)) + '.' },
+        { e: menos(vf, entre(v0, k)), err: 'Se divide toda la resta, ' + html(menos(vf, v0)) + ', no sólo ' + v0.h + ': la raya de la fracción abarca las dos.' },
+        { e: menos(entre(vf, k), v0), err: 'Si divides primero, se divide todo, también ' + v0.h + '. Más fácil: primero resta ' + v0.h + ' y luego divide entre ' + k.h + '.' },
+        { e: por(menos(vf, v0), k), err: k.h + ' multiplica a ' + x.h + ': se divide entre ' + k.h + ', no se multiplica.' },
+        { e: entre(k, menos(vf, v0)), err: 'Volteaste la fracción: arriba va ' + html(menos(vf, v0)) + '.' }
       ] };
   }
-  var despejeV0 = { f: 'mrua', x: v0, bien: menos(v, por(a, t)),
+  var despejeV0 = { f: 'mrua', x: v0, bien: menos(vf, por(a, t)),
     pasos: function () {
       return [html(por(a, t)) + ' está sumando a ' + v0.h + '.',
-        'Resta ' + html(por(a, t)) + ' en los dos lados: <b>' + v0.h + ' = ' + html(menos(v, por(a, t))) + '</b>.'];
+        'Resta ' + html(por(a, t)) + ' en los dos lados: <b>' + v0.h + ' = ' + html(menos(vf, por(a, t))) + '</b>.'];
     },
     falsas: [
-      { e: mas(v, por(a, t)), err: html(por(a, t)) + ' está sumando: pasa restando.' },
-      { e: menos(por(a, t), v), err: 'Restaste al revés: de v = ' + v0.h + ' + a·t, al restar a·t queda v ' + MENOS + ' a·t.' },
-      { e: menos(v, a), err: 'a·t es un solo término: se resta completo, no sólo a.' },
-      { e: entre(v, por(a, t)), err: 'a·t está sumando, no multiplicando: se resta, no se divide.' }
+      { e: mas(vf, por(a, t)), err: html(por(a, t)) + ' está sumando: pasa restando.' },
+      { e: menos(por(a, t), vf), err: 'Restaste al revés: de ' + vf.h + ' = ' + v0.h + ' + a·t, al restar a·t queda ' + vf.h + ' ' + MENOS + ' a·t.' },
+      { e: menos(vf, a), err: 'a·t es un solo término: se resta completo, no sólo a.' },
+      { e: entre(vf, por(a, t)), err: 'a·t está sumando, no multiplicando: se resta, no se divide.' }
     ] };
   function cuadrado(f, y, k, x) {          // y = ½·k·x²: x con raíz
     var dosY = por(DOS, y), bien = raiz(entre(dosY, k));
@@ -393,19 +393,19 @@
     },
     'mrua-t': function () {
       var ini = azar([2, 4, 5, 6, 8, 10]), aa = azar([2, 3, 4, 5]), tt = azar([2, 3, 4, 5, 6]), fin = ini + aa * tt;
-      return { datos: { v: fin, v0: ini, a: aa }, unidades: { v: 'm/s', v0: 'm/s', a: 'm/s²' }, unidad: 's', cuenta: '(m/s) ÷ (m/s²) = s',
+      return { datos: { vf: fin, v0: ini, a: aa }, unidades: { vf: 'm/s', v0: 'm/s', a: 'm/s²' }, unidad: 's', cuenta: '(m/s) ÷ (m/s²) = s',
         mal: { u: 'm/s', err: 'Buscas un tiempo: (m/s) ÷ (m/s²) = s.' },
         enunciado: 'Un auto va a ' + ini + u('m/s') + ' y acelera ' + aa + u('m/s²') + ' hasta llegar a ' + fin + u('m/s') + '. ¿Cuánto tarda?' };
     },
     'mrua-a': function () {
       var ini = azar([2, 4, 5, 6, 8, 10]), aa = azar([2, 3, 4, 5]), tt = azar([2, 3, 4, 5, 6]), fin = ini + aa * tt;
-      return { datos: { v: fin, v0: ini, t: tt }, unidades: { v: 'm/s', v0: 'm/s', t: 's' }, unidad: 'm/s²', cuenta: '(m/s) ÷ s = m/s²',
+      return { datos: { vf: fin, v0: ini, t: tt }, unidades: { vf: 'm/s', v0: 'm/s', t: 's' }, unidad: 'm/s²', cuenta: '(m/s) ÷ s = m/s²',
         mal: { u: 'm/s', err: 'La aceleración va en m/s²: (m/s) ÷ s = m/s².' },
         enunciado: 'Un auto pasa de ' + ini + u('m/s') + ' a ' + fin + u('m/s') + ' en ' + tt + u('s') + '. ¿Qué aceleración tuvo?' };
     },
     'mrua-v0': function () {
       var ini = azar([2, 4, 5, 6, 8, 10]), aa = azar([2, 3, 4, 5]), tt = azar([2, 3, 4, 5, 6]), fin = ini + aa * tt;
-      return { datos: { v: fin, a: aa, t: tt }, unidades: { v: 'm/s', a: 'm/s²', t: 's' }, unidad: 'm/s', cuenta: '(m/s²) × s = m/s, y m/s − m/s = m/s',
+      return { datos: { vf: fin, a: aa, t: tt }, unidades: { vf: 'm/s', a: 'm/s²', t: 's' }, unidad: 'm/s', cuenta: '(m/s²) × s = m/s, y m/s − m/s = m/s',
         mal: { u: 'm/s²', err: 'Es una velocidad: va en m/s.' },
         enunciado: 'Un auto acelera ' + aa + u('m/s²') + ' durante ' + tt + u('s') + ' y termina a ' + fin + u('m/s') + '. ¿A qué velocidad iba al principio?' };
     },

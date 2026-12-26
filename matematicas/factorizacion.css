@@ -140,3 +140,13 @@ html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .ficha__nombre,
 html[data-proyeccion] .es-proyectada .fichas__cota-texto,
 html[data-proyeccion] .es-proyectada .fichas__ecuacion { font-family: var(--tele-cuenta); }
+
+/* ---------- La tijera ----------
+   Los extremos en dos columnas y la cruz en medio. Cada producto va al final de su línea; cada renglón es un factor. */
+.leccion-figura > .tijera { max-width: 14rem; margin-bottom: var(--space-5); }
+.tijera .fg-t { font-size: 48px; }
+.tijera__renglones { fill: none; stroke: var(--color-accent); stroke-width: 3; }
+
+/* En la tele, los renglones se marcan al salir la respuesta. */
+html[data-proyeccion] .es-proyectada .tijera__renglones { opacity: 0; transition: opacity .45s ease; }
+html[data-proyeccion] .es-proyectada:has(> .tele-respuesta.es-revelado) .tijera__renglones { opacity: 1; }

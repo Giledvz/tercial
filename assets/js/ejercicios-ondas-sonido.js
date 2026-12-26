@@ -4,7 +4,7 @@
  *
  * Se carga después de ejercicios-motor.js y ejercicios-fisica.js: usa los ayudantes de M.fisica
  * (armar, azar…). Tres generadores, con tres niveles cada uno. Todo sale de la hoja de Gil «Física 9 —
- * Ondas»: T = 1/f, v = λ/T = λ f, el espectro audible (de 15 a 20,000 Hz), su tabla de rapideces del
+ * Ondas»: T = 1/f, v = λ/T = λ f, el espectro audible (de 20 a 20,000 Hz), su tabla de rapideces del
  * sonido (MEDIOS, tal cual) y las cualidades del sonido. Aquí T es el periodo.
  *
  *   ondas-periodo   T = 1/f y f = 1/T.
@@ -24,7 +24,7 @@
  * Números para hacer de cabeza: en el aire, 340 m/s con frecuencias que dan λ exactas (170 Hz → 2 m);
  * con los otros medios, λ o f exactas (en el hierro, 5,130 m/s y λ = 5 m dan 1,026 Hz). Las ondas en
  * el agua de un estanque o una tina cumplen la rapidez de las olas de verdad (v ≈ 1.25 √λ, con 25 %
- * de holgura); los sonidos van de 15 a 20,000 Hz, salvo en «¿lo oímos?»; los ecos, de 50 a 700 m; las
+ * de holgura); los sonidos van de 20 a 20,000 Hz, salvo en «¿lo oímos?»; los ecos, de 50 a 700 m; las
  * tormentas, de 1 a 5 km. Cada opción falsa es un error real, con su explicación: T = f, voltear la
  * fracción, no pasar los ms o los kHz, multiplicar en lugar de dividir, olvidar que el eco va y vuelve,
  * creer que 20 dB más es el doble… Si un error no da un número limpio, no se ofrece.
@@ -782,17 +782,17 @@
     { x: 'Un delfín se orienta con chasquidos de {F}.', f: [40000, 60000, 80000, 100000, 120000], k: true }
   ];
   var CATEGORIAS = {
-    infra: 'Infrasonido: menos de 15' + NB + 'Hz',
-    audible: 'Audible: de 15 a 20,000' + NB + 'Hz',
+    infra: 'Infrasonido: menos de 20' + NB + 'Hz',
+    audible: 'Audible: de 20 a 20,000' + NB + 'Hz',
     ultra: 'Ultrasonido: más de 20,000' + NB + 'Hz',
     nada: 'No es sonido: no lo oímos'
   };
-  function categoria(f) { return f < 15 ? 'infra' : f > 20000 ? 'ultra' : 'audible'; }
+  function categoria(f) { return f < 20 ? 'infra' : f > 20000 ? 'ultra' : 'audible'; }
   function soAudible() {
     var s = azar(SUENAN), f = azar(s.f), enK = s.k && Math.random() < 0.6;
     var dicho = enK ? con(r9(f / 1000), 'kHz') : con(f, 'Hz'), cat = categoria(f);
     var hz = enK ? ' ' + pasa(r9(f / 1000), 'kHz', 'Hz') + '.' : '';
-    var por = { infra: 'tiene menos de 15 Hz', audible: 'está entre 15 y 20,000 Hz', ultra: 'tiene más de 20,000 Hz' };
+    var por = { infra: 'tiene menos de 20 Hz', audible: 'está entre 20 y 20,000 Hz', ultra: 'tiene más de 20,000 Hz' };
     var falsas = ['infra', 'audible', 'ultra'].filter(function (c) { return c !== cat; }).map(function (c) {
       return { h: CATEGORIAS[c], err: (enK ? 'Son ' + con(f, 'Hz') + ': ' : con(f, 'Hz') + ' ') + por[cat] + '.' };
     });
@@ -801,7 +801,7 @@
       en: s.x.replace('{F}', dicho) + ' ¿Qué es para el oído humano?',
       ok: CATEGORIAS[cat],
       falsas: falsas,
-      pasos: [(hz ? hz.trim() + ' ' : '') + 'Oímos de 15 a 20,000 Hz: ' + con(f, 'Hz') + ' ' + por[cat] + '. Es <b>' + CATEGORIAS[cat].split(':')[0].toLowerCase() + '</b>.'],
+      pasos: [(hz ? hz.trim() + ' ' : '') + 'Oímos de 20 a 20,000 Hz: ' + con(f, 'Hz') + ' ' + por[cat] + '. Es <b>' + CATEGORIAS[cat].split(':')[0].toLowerCase() + '</b>.'],
       datos: { tipo: 'audible', f: f }
     };
   }

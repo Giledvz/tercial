@@ -477,7 +477,7 @@ const FASES = {
   mitosis: [
     { grupo: 'Interfase', nombre: 'Fase G1',
       texto: 'La célula crece y hace su trabajo. Su ADN está suelto en el núcleo, en hilos de cromatina: cada cromosoma es un solo hilo.',
-      donde: 'En la célula', cuenta: ['4', '4', '46', '46'], cambio: [], nota: 'Cada cromosoma tiene una sola cromátida.' },
+      donde: 'En la célula', cuenta: ['4', '4', '46', '46'], cambio: [], nota: 'Cada cromosoma es un solo hilo de ADN: una cromátida.' },
     { grupo: 'Interfase', nombre: 'Fase S',
       texto: 'Se copia el ADN: junto a cada hilo se forma otro idéntico. Ahora cada cromosoma tiene dos cromátidas hermanas. El centrosoma también se duplica.',
       donde: 'En la célula', cuenta: ['4', '8', '46', '92'], cambio: [1, 3], nota: 'Se duplicaron las cromátidas, no los cromosomas: cada cromosoma ahora trae dos.' },

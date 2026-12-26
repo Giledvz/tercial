@@ -35,10 +35,6 @@
   function escapa(s) {
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function quePide(ejercicio) {
-    return (ejercicio.meta && ejercicio.meta.ask) ? ejercicio.meta.ask : '¿Cuánto es?';
-  }
-
   function iniciar(raiz) {
     var modos;
     try { modos = JSON.parse(raiz.getAttribute('data-modos')); } catch (_) { return; }
@@ -124,7 +120,8 @@
       tarjeta.hidden = false;
       zonaResumen.hidden = true;
       botonOtro.textContent = 'Otro ejercicio →';
-      zonaPregunta.textContent = (ejercicio.meta && ejercicio.meta.ask) ? quePide(ejercicio) + ':' : quePide(ejercicio);
+      var pide = M.pide(ejercicio);
+      zonaPregunta.textContent = /[?…]$/.test(pide) ? pide : pide + ':';
       zonaEnunciado.innerHTML = ejercicio.enunciado;
       var esTexto = !!(ejercicio.meta && ejercicio.meta.texto);
       zonaEnunciado.classList.toggle('sin-fin__enunciado--texto', esTexto);
@@ -165,7 +162,7 @@
         zonaVeredicto.innerHTML = '<p><strong>Correcto.</strong>' + (estado.racha >= 3 ? ' Llevas ' + estado.racha + ' seguidos.' : '') + '</p>';
       } else {
         estado.racha = 0;
-        estado.fallas.push({ pide: quePide(ejercicio), enunciado: ejercicio.enunciado, correcta: M.tex(ejercicio.correcta) });
+        estado.fallas.push({ pide: M.pide(ejercicio), enunciado: ejercicio.enunciado, correcta: M.tex(ejercicio.correcta) });
         botones[i].classList.add('es-elegida');
         zonaVeredicto.className = 'sin-fin__veredicto es-revisa';
         zonaVeredicto.innerHTML = '<p><strong>Revisa.</strong> ' + (elegida.err || 'Ese resultado no es.') + '</p>';

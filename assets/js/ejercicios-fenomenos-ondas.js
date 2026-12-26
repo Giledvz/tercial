@@ -17,7 +17,7 @@
  *                     1 · el sonido o unas olas, con λ y el ancho
  *                     2 · el sonido con f (λ = 340/f) o unas olas con f y v; los sonidos que rodean bien un poste o
  *                         pasan bien por una ventana: «hasta 680 Hz»
- *                     3 · de los que oímos (de 15 a 20,000 Hz), cuáles rodean bien; las rendijas en cm, con kHz;
+ *                     3 · de los que oímos (de 20 a 20,000 Hz), cuáles rodean bien; las rendijas en cm, con kHz;
  *                         bajo el agua, a ≈ 1,500 m/s
  *   fo-energia        la energía que rebota y la que pasa, E_i = E_r + E_t; la amplitud al cuadrado en un mismo medio.
  *                     1 · en joules y en porcentaje, en la unión de dos cuerdas o de dos resortes
@@ -33,7 +33,7 @@
  * Números para hacer de cabeza (Gil enseña sin calculadora): todas las opciones, la correcta y las falsas, salen
  * exactas con a lo más dos decimales, o con «≈» si se redondean. Los valores son los de Las ondas y el sonido y de la
  * hoja Física 9: el sonido va a 340 m/s en el aire, a ≈ 1,500 m/s en el agua (todo lo que sale de esa rapidez lleva
- * «≈») y a 5,100 m/s en el aluminio (la tabla de la hoja; 15 veces la del aire); oímos de 15 a 20,000 Hz. Las
+ * «≈») y a 5,100 m/s en el aluminio (la tabla de la hoja; 15 veces la del aire); oímos de 20 a 20,000 Hz. Las
  * frecuencias del aire dan λ = 340/f exacta (170 Hz → 2 m); las del agua, 1,500/f (300 Hz → 5 m).
  * Los datos son de verdad: dos cuerdas con la misma tensión, la gruesa de 1.5 a 16 veces más pesada por metro (va de
  * 1.25 a 4 veces más lento); las olas del mar, de 0.1 a 0.25 Hz (una cada 4 a 10 s), mar adentro sin pasar la rapidez
@@ -706,8 +706,8 @@
     var lista = falsasI(p, l, 'm'), lMal = r12(f / V_AIRE), kMal = r12(p.dd / lMal);
     lista.push(falsa(esEntero(2 * kMal) && kMal !== p.k, opcionI(kMal), 'λ = v/f = ' + fr('340', fmt(f)) + ' = ' + mt(l) + ': volteaste la fracción.'));
     return {
-      en: 'Dos bocinas iguales dan ' + hz(f) + ' al mismo ritmo. Estás a ' + mt(p.primero) + ' de una y a ' + mt(p.segundo) +
-        ' de la otra. ¿Qué pasa ahí?',
+      en: 'Dos bocinas iguales dan ' + hz(f) + ' al mismo ritmo. El sonido va a ' + ms(V_AIRE) + '. Estás a ' + mt(p.primero) +
+        ' de una y a ' + mt(p.segundo) + ' de la otra.',
       ok: opcionI(p.k), falsas: lista, pasos: pasosI(p, l, 'm', ['λ = ' + fr('340', fmt(f)) + ' = ' + mt(l) + '.']),
       ask: '¿Se suman o se cancelan?',
       datos: { tipo: 'interf-frecuencia', k: p.k, l: l, f: f, v: V_AIRE, d1: p.cerca, d2: p.lejos },
@@ -735,7 +735,7 @@
     var primero = Math.random() < 0.5;
     return {
       en: 'Dos bocinas iguales, conectadas al mismo aparato, dan el mismo tono. Estás a ' + mt(primero ? d1 : d2) + ' de una y a ' +
-        mt(primero ? d2 : d1) + ' de la otra. ¿Con qué frecuencia, la más baja, ' + (cancela ? 'ahí casi no se oye nada?' : 'ahí se oye más fuerte?'),
+        mt(primero ? d2 : d1) + ' de la otra. El sonido va a ' + ms(V_AIRE) + '. ¿Con qué frecuencia, la más baja, ' + (cancela ? 'ahí casi no se oye nada?' : 'ahí se oye más fuerte?'),
       ok: aprox(f, 'Hz'),
       falsas: [
         falsa(true, aprox(fOtra, 'Hz'), cancela ? 'Con ésa, ' + DD + ' = λ: se suman. Para cancelarse, ' + DD + ' = λ/2.'
@@ -772,7 +772,7 @@
     var l = de([0.1, 0.17, 0.2, 0.25, 0.4, 0.5]), f = r12(V_AIRE / l), k = r12(f / 1000), p = punto(l, 1, 8); if (!p) return null;
     return {
       en: 'En un patio, dos bocinas iguales, conectadas al mismo aparato, dan un tono de ' + khz(k) + '. Estás a ' + mt(p.primero) +
-        ' de una y a ' + mt(p.segundo) + ' de la otra. ¿Ahí el sonido se suma o se cancela?',
+        ' de una y a ' + mt(p.segundo) + ' de la otra. El sonido va a ' + ms(V_AIRE) + '. ¿Ahí se suma o se cancela?',
       ok: opcionI(p.k), falsas: falsasI(p, l, 'm'),
       pasos: pasosI(p, l, 'm', [khz(k) + ' = ' + hz(f) + ', y λ = ' + fr('340', fmt(f)) + ' = ' + mt(l) + '.']),
       ask: '¿Se suman o se cancelan?',
@@ -840,7 +840,7 @@
   function d2Sonido() {
     var o = de(ABRE), ab = de(o.a), f = de(F_AIRE), l = lam(V_AIRE, f);
     if (!claro(l, ab) || f > 17000) return null;
-    return abreConCuenta('Un sonido de ' + hz(f) + ' pasa por ' + o.n + ' de ' + mt(ab) + '. ¿Se abre mucho al pasar?', f, V_AIRE, ab, 'sonido');
+    return abreConCuenta('Un sonido de ' + hz(f) + ', a ' + ms(V_AIRE) + ', pasa por ' + o.n + ' de ' + mt(ab) + '. ¿Se abre mucho al pasar?', f, V_AIRE, ab, 'sonido');
   }
   function d2Olas() {
     var o = de(OLAS), v = de(lista(4, Math.floor(2 * 1.56 / o.f) / 2, 0.5)), ab = de([10, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 400, 500]);
@@ -874,7 +874,7 @@
     { n: 'un poste', a: [0.17, 0.2, 0.25, 0.34, 0.4], rodea: true, lo: 'lo' },
     { n: 'una columna', a: [0.4, 0.5, 0.68, 0.8, 1, 1.25], rodea: true, lo: 'la' },
     { n: 'el tronco de un árbol', a: [0.25, 0.34, 0.4, 0.5, 0.68, 0.8, 1], rodea: true, lo: 'lo' },
-    { n: 'una persona parada', a: [0.4, 0.5], rodea: true, lo: 'la' },
+    { n: 'a una persona parada', a: [0.4, 0.5], rodea: true, lo: 'la' },
     { n: 'un librero', a: [0.8, 1, 1.25, 1.6, 1.7], rodea: true, lo: 'lo' },
     { n: 'un coche estacionado', a: [1.6, 1.7, 2], rodea: true, lo: 'lo' },
     { n: 'un camión', a: [2.5], rodea: true, lo: 'lo' },
@@ -890,7 +890,7 @@
     var o = de(RODEA), ab = de(o.a), f = r12(V_AIRE / ab), mult = r12(V_AIRE * ab), noRodea = Math.random() < 0.35;
     if (!limpio(f)) return null;
     var verbo = o.rodea ? 'rodea bien ' + o.n : 'pasa bien por ' + o.n, verbos = o.rodea ? 'rodean bien' : 'pasan bien por ella';
-    var en = 'Un sonido ' + verbo + ' de ' + mt(ab) + ' si su λ es de ' + mt(ab) + ' o más. ' +
+    var en = 'Un sonido, a ' + ms(V_AIRE) + ', ' + verbo + ' de ' + mt(ab) + ' si su λ es de ' + mt(ab) + ' o más. ' +
       (noRodea ? (o.rodea ? '¿Qué sonidos casi no ' + o.lo + ' rodean?' : '¿Cuáles no pasan bien?') : (o.rodea ? '¿Qué sonidos ' + o.lo + ' rodean bien?' : '¿Qué sonidos pasan bien?'));
     var ok = noRodea ? 'más de ' + hz(f) : 'hasta ' + hz(f);
     return {
@@ -898,7 +898,7 @@
       falsas: [
         falsa(true, noRodea ? 'hasta ' + hz(f) : 'desde ' + hz(f), 'Al revés: más frecuencia, menos λ. Los graves, de f chica, ' + verbos + '.'),
         falsa(true, (noRodea ? 'más de ' : 'hasta ') + aprox(mult, 'Hz'), 'f = ' + fr('340', fmt(ab)) + ', no 340 × ' + fmt(ab) + '.'),
-        falsa(true, noRodea ? 'ninguno' : 'de 15 a 20,000 Hz', noRodea ? 'Los agudos, de λ chica, casi no: los de más de ' + hz(f) + '.'
+        falsa(true, noRodea ? 'ninguno' : 'de 20 a 20,000 Hz', noRodea ? 'Los agudos, de λ chica, casi no: los de más de ' + hz(f) + '.'
           : 'Ésos son todos los que oímos; sólo los graves ' + verbos + '.')
       ],
       pasos: ['λ ≥ ' + mt(ab) + ' pide ' + fr('340', 'f') + ' ≥ ' + fmt(ab) + ', o sea, f ≤ ' + fr('340', fmt(ab)) + ' = ' + hz(f) + '.',
@@ -908,28 +908,28 @@
       dados: { ab: ab, v: V_AIRE }, pide: { f: f }
     };
   }
-  // 3 · De los que oímos, de 15 a 20,000 Hz, cuáles rodean bien (o cuáles casi no): una desigualdad doble.
+  // 3 · De los que oímos, de 20 a 20,000 Hz, cuáles rodean bien (o cuáles casi no): una desigualdad doble.
   function d3Audible() {
     var o = de(RODEA), ab = de(o.a), f = r12(V_AIRE / ab), mult = r12(V_AIRE * ab), noRodea = Math.random() < 0.4;
-    if (!limpio(f) || f <= 15 || f >= 20000) return null;
+    if (!limpio(f) || f <= 20 || f >= 20000) return null;
     var verbos = o.rodea ? (noRodea ? 'casi no rodean ' : 'rodean bien ') + o.n : (noRodea ? 'no pasan bien por ' : 'pasan bien por ') + o.n;
     var arriba = function (x) { return 'más de ' + hz(x) + ', hasta 20,000 Hz'; };
     return {
-      en: 'Oímos de 15 a 20,000 Hz. ¿Cuáles de los sonidos que oímos ' + verbos + ' de ' + mt(ab) + '? Rodea bien el que tiene λ de ' + mt(ab) + ' o más.',
-      ok: noRodea ? arriba(f) : 'de 15 a ' + hz(f),
+      en: 'El sonido va a ' + ms(V_AIRE) + ' y oímos de 20 a 20,000 Hz. ¿Cuáles de los sonidos que oímos ' + verbos + ' de ' + mt(ab) + '? Rodea bien el que tiene λ de ' + mt(ab) + ' o más.',
+      ok: noRodea ? arriba(f) : 'de 20 a ' + hz(f),
       falsas: noRodea ? [
-        falsa(true, 'de 15 a ' + hz(f), 'Al revés: ésos son los graves, de λ grande, que sí ' + (o.rodea ? 'rodean.' : 'pasan bien.')),
-        falsa(mult > 15 && mult < 20000, arriba(mult), 'f = ' + fr('340', fmt(ab)) + ', no 340 × ' + fmt(ab) + '.'),
-        falsa(true, 'de 15 a 20,000 Hz', 'Ésos son todos los que oímos; los graves sí ' + (o.rodea ? 'rodean.' : 'pasan bien.')),
+        falsa(true, 'de 20 a ' + hz(f), 'Al revés: ésos son los graves, de λ grande, que sí ' + (o.rodea ? 'rodean.' : 'pasan bien.')),
+        falsa(mult > 20 && mult < 20000, arriba(mult), 'f = ' + fr('340', fmt(ab)) + ', no 340 × ' + fmt(ab) + '.'),
+        falsa(true, 'de 20 a 20,000 Hz', 'Ésos son todos los que oímos; los graves sí ' + (o.rodea ? 'rodean.' : 'pasan bien.')),
         falsa(true, 'más de ' + hz(f), 'De ésos, oímos sólo hasta 20,000 Hz: los dos extremos cuentan.')
       ] : [
         falsa(true, 'de ' + fmt(f) + ' a 20,000 Hz', 'Al revés: más frecuencia, menos λ. Son los graves.'),
-        falsa(mult > 15, 'de 15 a ' + aprox(mult, 'Hz'), 'f = ' + fr('340', fmt(ab)) + ', no 340 × ' + fmt(ab) + '.'),
-        falsa(true, 'de 15 a 20,000 Hz', 'Ésos son todos los que oímos; los agudos tienen λ chica.'),
-        falsa(true, 'de 0 a ' + hz(f), 'De ésos, oímos sólo desde 15 Hz: los dos extremos cuentan.')
+        falsa(mult > 20, 'de 20 a ' + aprox(mult, 'Hz'), 'f = ' + fr('340', fmt(ab)) + ', no 340 × ' + fmt(ab) + '.'),
+        falsa(true, 'de 20 a 20,000 Hz', 'Ésos son todos los que oímos; los agudos tienen λ chica.'),
+        falsa(true, 'de 0 a ' + hz(f), 'De ésos, oímos sólo desde 20 Hz: los dos extremos cuentan.')
       ],
       pasos: [fr('340', 'f') + ' ≥ ' + fmt(ab) + ', o sea, f ≤ ' + fr('340', fmt(ab)) + ' = ' + hz(f) + '.',
-        noRodea ? 'Casi no: los de <b>más de ' + hz(f) + ' y hasta 20,000 Hz</b>.' : 'Con lo que oímos: <b>de 15 a ' + hz(f) + '</b>.'],
+        noRodea ? 'Casi no: los de <b>más de ' + hz(f) + ' y hasta 20,000 Hz</b>.' : 'Con lo que oímos: <b>de 20 a ' + hz(f) + '</b>.'],
       ask: 'Las frecuencias',
       datos: { tipo: 'difr-audible', u: 'Hz', resp: f, menor: !noRodea, ab: ab, v: V_AIRE },
       dados: { ab: ab, v: V_AIRE }, pide: { f: f }
@@ -949,7 +949,7 @@
     var enK = f >= 1000 && limpio(k), dice = function (x) { return enK ? khz(r12(x / 1000)) : hz(x); };
     var pre = noPasa ? 'más de ' : 'hasta ';
     return {
-      en: 'Un sonido pasa bien por ' + o.n + ', de ' + cm(acm) + ', si su λ es de ' + cm(acm) + ' o más. ' + (noPasa ? '¿Qué sonidos no pasan bien?' : '¿Qué sonidos pasan bien?'),
+      en: 'Un sonido, a ' + ms(V_AIRE) + ', pasa bien por ' + o.n + ', de ' + cm(acm) + ', si su λ es de ' + cm(acm) + ' o más. ' + (noPasa ? '¿Qué sonidos no pasan bien?' : '¿Qué sonidos pasan bien?'),
       ok: pre + dice(f),
       falsas: [
         falsa(true, pre + aprox(r12(V_AIRE / acm), 'Hz'), 'Pasa los cm a m: ' + cm(acm) + ' = ' + mt(ab) + '.'),
@@ -982,7 +982,7 @@
         falsa(true, (casiNo ? 'más de ' : 'hasta ') + aprox(fAire, 'Hz'), 'Ésa es la del aire, con 340 m/s; bajo el agua va a ≈ 1,500 m/s.'),
         falsa(true, (casiNo ? 'hasta ≈' : 'desde ≈') + NB + hz(f), 'Al revés: más frecuencia, menos λ. Rodean los graves.'),
         falsa(true, pre + hz(r12(V_AGUA * ab)), 'f = ' + fr('1,500', fmt(ab)) + ', no 1,500 × ' + fmt(ab) + '.'),
-        falsa(!casiNo, 'de 15 a 20,000 Hz', 'Ésos son todos los que oímos; sólo los graves ' + n[2] + ' rodean bien.')
+        falsa(!casiNo, 'de 20 a 20,000 Hz', 'Ésos son todos los que oímos; sólo los graves ' + n[2] + ' rodean bien.')
       ],
       pasos: ['f ≤ ' + fr('1,500', fmt(ab)) + ' = ' + hz(f) + ', con «≈» porque la rapidez es aproximada.',
         (casiNo ? 'Casi no, los de <b>más de ≈' : 'Los de <b>hasta ≈') + NB + hz(f) + '</b>.'],

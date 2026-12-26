@@ -1493,7 +1493,7 @@
     var total = Math.pow(nn, gen - 1);
     var ord = { 3: 'tercera', 4: 'cuarta', 5: 'quinta', 6: 'sexta', 7: 'séptima' }[gen];
     var en = azar([
-      'En una reacción en cadena, cada fisión suelta ' + nn + ' neutrones y cada uno causa otra fisión. Si empieza con una, ¿cuántas fisiones hay en la ' + ord + ' generación?',
+      'En una reacción en cadena, cada fisión suelta ' + nn + ' neutrones y cada uno causa otra fisión. La primera generación es una sola fisión. ¿Cuántas hay en la ' + ord + '?',
       'Una fisión suelta ' + nn + ' neutrones, y cada neutrón parte otro núcleo. La primera generación es una fisión. ¿Cuántas hay en la ' + ord + '?',
       'En un trozo de uranio, cada fisión causa ' + nn + ' fisiones más. Si la primera generación es una sola, ¿cuántas fisiones tiene la ' + ord + '?'
     ]);

@@ -404,7 +404,7 @@
     cand.push({ val: unSigno,
       err: 'El último término tiene que dar ' + num(c) + ', y ' + num(b1) + ' · ' + (b2 > 0 ? '(' + num(-b2) + ')' : num(-b2)) + ' = ' + num(-c) + ': revisa los signos.' });
     var pasos = [
-      'Los extremos: ' + a + 'x² = ' + a + 'x · x, y ' + num(c) + ' = ' + num(b1) + ' · ' + (b2 < 0 ? '(' + num(b2) + ')' : b2) + '. Se acomodan en (' + a + 'x …)(x …).',
+      'Tijera difícil: ' + a + 'x² = ' + a + 'x · x, y ' + num(c) + ' = ' + num(b1) + ' · ' + (b2 < 0 ? '(' + num(b2) + ')' : b2) + '. Se acomodan en (' + a + 'x …)(x …).',
       'En cruz: ' + a + 'x · ' + (b2 < 0 ? '(' + num(b2) + ')' : b2) + ' + ' + (b1 < 0 ? '(' + num(b1) + ')' : b1) + ' · x = ' + num(b) + 'x, el término de en medio.',
       'Queda <b>' + correcta.h + '</b>.'
     ];

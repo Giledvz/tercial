@@ -521,7 +521,7 @@
       if (usadas.indexOf(x) < 0) falsa(otras, valCiudad(x), x.n + ' está en ' + coord(puntoDe(x)) + '.' + tail);
     });
     return armar(coord(P) + '.', valCiudad(c), { fijas: fijas, otras: otras }, {
-      ask: 'Qué ciudad está en', pasos: pasos,
+      ask: 'Qué ciudad está en estas coordenadas', pasos: pasos,
       datos: { tipo: 'ciudad', ciudad: c.n, P: P, claves: ['ciudad:' + c.n] }
     }, nivel);
   }

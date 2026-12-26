@@ -375,7 +375,7 @@ const plano = {
       asas: ['a', 'b'].map((q, i) => ({ nombre: i ? 'La otra carga' : 'Una carga', clase: 'co-asa', r: 19, en: e => [px(e[q][0]), py(e[q][1])], dicho: e => `r mide ${num(Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]))} centímetros`, mueve: (e, x, y) => { const v = [r2(clamp(imana((x - X) / U, Array.from({ length: 12 }, (_, i) => i), .16), 1, 10)), r2(clamp(imana((Y - y) / U, Array.from({ length: 12 }, (_, i) => i), .16), 1, 10.5))], w = e[i ? 'a' : 'b'], d = Math.hypot(v[0] - w[0], v[1] - w[1]); return d < 2.4 ? null : { [q]: v }; }, suelta: e => { const v = e[q].map(Math.round), w = e[i ? 'a' : 'b']; return Math.hypot(v[0] - w[0], v[1] - w[1]) < 2.4 ? null : { [q]: v }; }, pasa: (e, d, k) => { const v = [...e[q]]; v[/Up|Down/.test(k) ? 1 : 0] += d; const w = e[i ? 'a' : 'b']; return v[0] < 1 || v[0] > 10 || v[1] < 1 || v[1] > 10 || Math.hypot(v[0] - w[0], v[1] - w[1]) < 2.4 ? null : { [q]: v }; } }))
     };
   },
-  dice: ({ a, b }) => { const de = i => Math.round(Math.abs(b[i] - a[i]) * 10) / 10, dx = de(0), dy = de(1), n = v => num(v), s = dx * dx + dy * dy; return { r: `r = ${raiz(`${n(dx)}² + ${n(dy)}²`)}`, v: `r = ${raiz(num(s))} = ${num(Math.sqrt(s))}&nbsp;cm` }; },
+  dice: ({ a, b }) => { const de = i => Math.round(Math.abs(b[i] - a[i]) * 10) / 10, dx = de(0), dy = de(1), n = v => num(v), s = dx * dx + dy * dy; return { r: `r = ${raiz(`${n(dx)}² + ${n(dy)}²`)}`, v: `r = ${raiz(num(s))} ${Math.abs(Math.sqrt(s) * 10 % 1 - .5) > .4999999 ? '=' : '≈'} ${num(Math.sqrt(s))}&nbsp;cm` }; },
   todos: () => [{ a: [1, 1], b: [10, 10] }]
 };
 plano.inicio = { a: [2, 3], b: [8, 8] };

@@ -254,7 +254,7 @@ window.TercialMotor = (function () {
     enun = forma === 'menos'
       ? MIN + '(' + dentro + ')' + (sA > 0 ? ' + ' : ' ' + MIN + ' ') + Math.abs(A)
       : num(A) + ' ' + MIN + ' (' + dentro + ')';
-    // Sin el paréntesis: el menos de afuera le cambia el signo a cada número de adentro.
+    // Sin el paréntesis: si adentro hay sumas y restas, el menos de afuera le cambia el signo a cada término.
     var t1 = -B, t2 = -s * C;
     function termino(v, primero) { return primero ? num(v) : (v < 0 ? ' ' + MIN + ' ' : ' + ') + Math.abs(v); }
     var abierto = forma === 'menos'
@@ -267,7 +267,7 @@ window.TercialMotor = (function () {
       { val: ent(fuera + B - s * C + cola), err: 'El menos de afuera también le cambia el signo al <strong>primer</strong> número de adentro.' }
     ];
     pasos = [
-      'El menos de afuera le cambia el signo a <b>cada</b> número de adentro: ' + enun + ' = <b>' + abierto + '</b>.',
+      'Si adentro hay sumas y restas, el menos de afuera le cambia el signo a <b>cada</b> término: ' + enun + ' = <b>' + abierto + '</b>.',
       'Ahora suma de izquierda a derecha: ' + abierto + ' = <b>' + num(correcta.n) + '</b>.',
       'Por el otro camino: lo de adentro da ' + num(inner) + ', y ' + (forma === 'menos'
         ? MIN + par(inner) + termino(cola) + ' = ' + num(correcta.n)
@@ -490,7 +490,7 @@ window.TercialMotor = (function () {
         { val: ansF([{ a: 1, b: p * q }, { a: 1, b: 1 }]), err: 'Esos <strong>multiplican</strong> bien, pero <strong>no suman</strong> el término de en medio (' + num(p + q) + ').' },
         { val: ansF([{ a: 1, b: p }, { a: 1, b: -q }]),    err: 'Revisa signos: el producto debe dar ' + num(p * q) + '.' }
       ];
-      pasos = ['Busca dos números que <b>multiplicados</b> den ' + num(p * q) + ' y <b>sumados</b> ' + num(p + q) + '.',
+      pasos = ['Tijera fácil: dos números que <b>multiplicados</b> den ' + num(p * q) + ' y <b>sumados</b> ' + num(p + q) + '.',
                'Son <b>' + num(p) + '</b> y <b>' + num(q) + '</b>.',
                'Queda: <b>(x ' + sg(p) + ')(x ' + sg(q) + ')</b>.'];
     }
@@ -685,5 +685,15 @@ window.TercialMotor = (function () {
     'sistemas':      genSistemas
   };
 
-  return { GENERADORES: GENERADORES, tex: tex, feq: feq, fkey: fkey, pick: pick };
+  /* ── Lo que se pide, arriba del ejercicio ─────────────────────────
+     Los generadores lo anotan sin signos. Si es pregunta, aquí los lleva:
+     «Cuánto vale» → «¿Cuánto vale?»; «Factoriza» se queda igual. */
+  var PREGUNTA = /^((a|de|de cada|en|entre|con|por|para|hasta|desde|hacia) )?(qué|cuál(es)?|cuánt[oa]s?|cómo|dónde|cuándo|quién(es)?)(?=\s|$)|^(adónde|puede|se puede|basta con|sale con)\s|^(son iguales|son lo mismo|es una función|es integrable|crece o decrece)(?=\s|$)/i;
+  function pide(ejercicio) {
+    var ask = ejercicio.meta && ejercicio.meta.ask;
+    if (!ask) return '¿Cuánto es?';
+    return PREGUNTA.test(ask) ? '¿' + ask + '?' : ask;
+  }
+
+  return { GENERADORES: GENERADORES, tex: tex, feq: feq, fkey: fkey, pick: pick, pide: pide };
 })();

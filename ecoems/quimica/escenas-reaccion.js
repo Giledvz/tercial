@@ -215,7 +215,7 @@ const COMPUESTOS = {
   h2so4: {
     partes: [['H', null], ['2', 'sub'], ['S', null, true], ['O', null], ['4', 'sub']],
     atomos: [['H', 1, 2], ['S', 6, 1, true], ['O', -2, 4]], carga: 0,
-    texto: 'Cada H vale +1 y cada O, −2: 2(+1) + S + 4(−2) = 0, así que <strong>S = +6</strong>.'
+    texto: 'Son dos H de +1 y cuatro O de −2: 2(+1) + S + 4(−2) = 0. Ya hay −6: para que dé 0, <strong>S = +6</strong>.'
   },
   kmno4: {
     partes: [['K', null], ['Mn', null, true], ['O', null], ['4', 'sub']],

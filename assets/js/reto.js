@@ -41,7 +41,7 @@
     var e = M.GENERADORES[id](nivel);
     var pasos = (e.meta && e.meta.pasos) || [];
     return {
-      pregunta: (e.meta && e.meta.ask) ? e.meta.ask : '¿Cuánto es?',
+      pregunta: M.pide(e),
       enunciado: e.enunciado,
       texto: !!(e.meta && e.meta.texto),
       opciones: e.opciones.map(function (o) { return M.tex(o.val); }),
