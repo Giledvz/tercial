@@ -339,7 +339,7 @@ const cuadrados = {
       asas: [{ nombre: 'La distancia', en: e => [X + e.d * U, 388], r: 11, zona: { x: -40, y: -330, width: 80, height: 350 }, dicho: e => `${num(e.d)} veces la distancia`, mueve: (e, x) => ({ d: r2(imana(clamp((x - X) / U, 1, 3), [1, 1.5, 2, 3], .07)) }), suelta: e => ({ d: imana(e.d, [1, 1.5, 2, 3], .26) }), pasa: (e, s) => ({ d: clamp(Math.round(e.d) + s, 1, 3) }) }]
     };
   },
-  dice: ({ d }) => { const n = Math.round((6 / d) ** 2), q = num(d * d, 2), e = Math.abs(d - Math.round(d)) < .01; return { veces: d < 1.01 ? 'r' : `r × ${num(d)}`, cuadros: e ? `${num(d)} × ${num(d)} = ${num(d * d)}` : `${q}`, f: d < 1.01 ? 'F' : `F ÷ ${q}`, n: `${n}` }; },
+  dice: ({ d }) => { const n = Math.round((6 / d) ** 2), q = num(d * d, 2), e = Math.abs(d - Math.round(d)) < .01; return { veces: d < 1.01 ? 'r' : `r × ${num(d)}`, cuadros: d < 1.01 ? '1 cuadro' : `${e ? `${num(d)} × ${num(d)} = ${num((+num(d)) ** 2)}` : q} cuadros`, f: d < 1.01 ? 'F' : `F ÷ ${q}`, n: `${n}` }; },
   todos: () => [{ d: 3 }, { d: 1.5 }],
   guion: { de: () => 1, pone: d => ({ d: r2(d) }), pasos: [[1, 0, 1600], [2, 2400, 1700], [3, 2200, 0]] }
 };
