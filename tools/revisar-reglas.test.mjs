@@ -85,6 +85,26 @@ try {
     assert.equal(r.problemas.length > 0, !['', 'quimica-bien'].includes(nombre), nombre);
     assert.ok(r.problemas.every(p => p.regla === 'cierre'));
   }
+  // La lección que sigue: la semana que sigue de la materia, la de la otra si ya no hay, el catálogo de Química y prepa.html.
+  const leccion = (ojal, enlaces) => `<p class="eyebrow">${ojal}</p><div data-diapositiva="portada"></div>${enlaces}${cierre.replaceAll('../output', '/tercial/output')}`;
+  const liga = (href, dice, c = 'material-meta__sigue') => `<a class="${c}" rel="next" href="${href}">${dice} →</a>`;
+  const serie = {
+    'fisica/uno.html': ['Semana 1 · Física', liga('./dos.html', 'Semana 2') + liga('./dos.html', 'Semana 2: dos', ''), 0],
+    'fisica/dos.html': ['Semana 2 · Física', liga('../matematicas/tres.html', 'Semana 3'), 0],
+    'matematicas/tres.html': ['Semana 3&nbsp;·&nbsp;Matemáticas', '', 0],
+    'ecoems/quimica/a.html': ['Tema 1', liga('./b.html', 'Siguiente: b'), 0], 'ecoems/quimica/b.html': ['Tema 1', '', 0],
+    'ecoems/biologia/c.html': ['Biología', liga('./d.html', 'Siguiente', 'kicker__sigue'), 0], 'ecoems/biologia/d.html': ['Biología', '', 0],
+  };
+  await escribir('ecoems/quimica/catalogo-quimica.js', "export const S = [{ href: './a.html' }, { href: './b.html' }];");
+  await escribir('prepa.html', ['c', 'd'].map(x => `<a class="card-link" href="/tercial/ecoems/biologia/${x}.html">${x}</a>`).join(''));
+  const revisaSerie = async cambios => {
+    const todas = { ...serie, ...cambios }; for (const [a, [ojal, enlaces]] of Object.entries(todas)) await escribir(a, leccion(ojal, enlaces));
+    for (const [a, [, , cuantos]] of Object.entries(todas)) assert.deepEqual((await revisar(raiz, configuracion, [a])).problemas.map(p => p.regla), Array(cuantos).fill('siguiente'), a);
+  };
+  await revisaSerie({});
+  await revisaSerie({ 'fisica/uno.html': ['Semana 1 · Física', '', 1], 'matematicas/tres.html': ['Semana 3 · Matemáticas', liga('../fisica/uno.html', 'Semana 4'), 1], 'ecoems/quimica/a.html': ['Tema 1', liga('./c.html', 'Siguiente: c'), 1] });
+  await revisaSerie({ 'fisica/uno.html': ['Semana 1 · Física', liga('./dos.html', 'Semana 3'), 1], 'fisica/dos.html': ['Semana 2 · Física', liga('../matematicas/tres.html', 'Semana 3') + liga('./uno.html', 'Semana 3: uno', ''), 1] });
+  for (const a of [...Object.keys(serie), 'prepa.html', 'ecoems/quimica/catalogo-quimica.js']) await fs.rm(path.join(raiz, a));
   await escribir('omitida/mal.html', '<p>g = 9.8</p>');
   assert.equal((await revisar(raiz, configuracion, ['omitida/'])).problemas.length, 0);
   const permitido = await revisar(raiz, { ...configuracion, permitidos: [{ pagina: 'caso-0.html', regla: 'tres-punto-seis', motivo: 'Prueba' }] }, ['caso-0.html']);
@@ -102,5 +122,5 @@ try {
   const proceso = spawnSync(process.execPath, [cli, '--raiz', raiz, '--json', json], { encoding: 'utf8' });
   assert.equal(proceso.status, 1, proceso.stderr);
   assert.equal(JSON.parse(await fs.readFile(json, 'utf8')).resumen.errores, 1);
-  console.log('Correcto: reglas, variantes LaTeX, cadenas (también en <script>), modo claro, cierre, filtros, omitir, permitidos (con fragmento), git y CLI. QR sin implementar.');
+  console.log('Correcto: reglas, variantes LaTeX, cadenas (también en <script>), modo claro, cierre, siguiente, filtros, omitir, permitidos (con fragmento), git y CLI. QR sin implementar.');
 } finally { await fs.rm(raiz, { recursive: true, force: true }); }

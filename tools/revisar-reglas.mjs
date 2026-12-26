@@ -2,9 +2,9 @@
 //
 // Reglas: tres-punto-seis (km/h ↔ m/s con dos paréntesis, nunca 3.6), tiro-vertical (a = g = −10 y
 // las tres fórmulas del MRUA, sin t = v₀/g ni h = v₀²/2g), g-diez (g = 10 m/s²), cierre (toda
-// lección termina con el reto de 4 preguntas y «Tu tarea» con su PDF) y modo-claro (cada página
-// declara «only light»; con «light» a secas, Safari 27.3 la oscurece por su cuenta). Revisa el texto
-// de las páginas, sus fórmulas y las cadenas de texto de los .js y de los <script> de las páginas.
+// lección termina con el reto de 4 preguntas y «Tu tarea» con su PDF), siguiente (arriba y en el pie,
+// el enlace a la lección que sigue) y modo-claro (cada página declara «only light»; con «light» a
+// secas, Safari 27.3 la oscurece por su cuenta). Revisa el texto de las páginas, sus fórmulas y las cadenas de texto de los .js y de los <script> de las páginas.
 //
 // Uso: npm run revisar:reglas            (todo el sitio; también va dentro de npm run revisar)
 //      node tools/revisar-reglas.mjs fisica/mrua.html matematicas/
@@ -126,6 +126,27 @@ function revisarEsquema(css, inicio, agregar) {
   const limpio = css.replace(/\/\*[\s\S]*?\*\//g, m => ' '.repeat(m.length));
   for (const m of limpio.matchAll(/color-scheme\s*:\s*light\s*(?=[;}!])/g)) agregar('modo-claro', inicio + m.index, m[0], 'Usa «color-scheme: only light»: con «light» a secas, Safari 27.3 y Chrome oscurecen la página por su cuenta.');
 }
+// Qué lección sigue de cada una: en Física y Matemáticas, la de la semana que sigue (de la misma materia y, si ya no hay, de
+// la otra); en Química, la que sigue en su catálogo; en las demás, la que sigue en prepa.html. Las últimas no llevan a nada.
+async function siguientes(raiz, existentes) {
+  const lee = a => existentes.has(a) ? fs.readFile(path.join(raiz, a), 'utf8').catch(() => '') : '', sigue = new Map(), semanas = new Map();
+  for (const a of existentes) {
+    const materia = a.match(/^(fisica|matematicas)\/[^/]+\.html$/)?.[1]; if (!materia) continue;
+    const s = await lee(a), semana = +(s.match(/<p class="eyebrow">[^<]*semana (\d+)/i)?.[1] || 0);
+    if (!semana || !s.includes('data-diapositiva="portada"')) continue;
+    if (!semanas.has(semana)) semanas.set(semana, { fisica: [], matematicas: [] });
+    semanas.get(semana)[materia].push(a);
+  }
+  for (const [n, s] of semanas) for (const materia of ['fisica', 'matematicas']) for (const a of s[materia]) {
+    const otra = semanas.get(n + 1), propias = otra?.[materia] || [];
+    sigue.set(a, { destinos: propias.length ? propias : otra ? [...otra.fisica, ...otra.matematicas] : [], dice: `Semana ${n + 1}` });
+  }
+  const enFila = lista => lista.forEach((a, i) => sigue.set(a, { destinos: lista[i + 1] ? [lista[i + 1]] : [], dice: 'Siguiente' }));
+  enFila([...(await lee('ecoems/quimica/catalogo-quimica.js')).matchAll(/href: '\.\/([\w-]+\.html)'/g)].map(m => `ecoems/quimica/${m[1]}`).filter(a => existentes.has(a)));
+  const tarjetas = [...(await lee('prepa.html')).matchAll(/class="card-link" href="\/tercial\/(ecoems\/(biologia|geografia|historia)\/[\w-]+\.html)"/g)];
+  for (const c of ['biologia', 'geografia', 'historia']) enFila(tarjetas.filter(m => m[2] === c && existentes.has(m[1])).map(m => m[1]));
+  return sigue;
+}
 export async function revisar(raiz, configuracion, filtros = []) {
   const inicio = Date.now(); let archivos = [];
   const git = await fs.lstat(path.join(raiz, '.git')).then(() => true, () => false);
@@ -141,7 +162,7 @@ export async function revisar(raiz, configuracion, filtros = []) {
     await recorrer(raiz);
   }
   const existentes = new Set(archivos), problemas = [], lecciones = [], excluidas = [];
-  const seleccionados = archivos.filter(a => /\.(html|js|css)$/.test(a)).sort();
+  const seleccionados = archivos.filter(a => /\.(html|js|css)$/.test(a)).sort(), sigue = await siguientes(raiz, existentes);
   for (const archivo of seleccionados) {
     const motivo = configuracion.omitir.some(p => coincide(archivo, p)) ? 'omitir' : filtros.length && !filtros.some(p => coincide(archivo, p)) ? 'fuera del filtro' : null;
     if (motivo) { if (archivo.endsWith('.html')) excluidas.push({ archivo, motivo }); continue; }
@@ -187,6 +208,13 @@ export async function revisar(raiz, configuracion, filtros = []) {
     const diapositivas = todos.filter(n => n.atributos && 'data-diapositiva' in n.atributos);
     if (!/^(fisica|matematicas|ecoems)\//.test(archivo) || !diapositivas.length) { excluidas.push({ archivo, motivo: !/^(fisica|matematicas|ecoems)\//.test(archivo) ? 'fuera de las carpetas de lecciones' : 'sin data-diapositiva' }); continue; }
     lecciones.push(archivo);
+    const ruta = href => { try { const u = new URL(href, `https://giledvz.github.io/tercial/${archivo}`); return u.origin === 'https://giledvz.github.io' ? decodeURIComponent(u.pathname) : ''; } catch { return ''; } };
+    if (sigue.has(archivo)) {
+      const { destinos, dice } = sigue.get(archivo), van = todos.filter(n => n.etiqueta === 'a' && n.atributos.rel === 'next'), arriba = van.filter(n => clase(n, 'material-meta__sigue') || clase(n, 'kicker__sigue'));
+      const mal = (n, detalle) => agregar('siguiente', n?.inicio || 0, n ? texto(n) : '(sin enlace)', detalle);
+      if (destinos.length ? arriba.length !== 1 : van.length) mal(van[0], destinos.length ? `Falta arriba el enlace a la que sigue: ${destinos[0]}.` : 'Es la última: no debe llevar a otra.');
+      if (destinos.length) for (const n of van) if (!destinos.some(d => ruta(n.atributos.href) === '/tercial/' + d) || !texto(n).trim().startsWith(dice)) mal(n, `Debe decir «${dice}» y llevar a ${destinos.join(' o ')}.`);
+    }
     const reto = todos.find(n => n.etiqueta === 'aside' && clase(n, 'reto') && n.atributos['data-diapositiva'] === 'reto');
     const tarea = todos.find(n => n.etiqueta === 'aside' && clase(n, 'ahora-tu') && n.atributos['data-diapositiva'] === 'ahora');
     const fallo = (n, detalle) => agregar('cierre', n?.inicio || 0, n ? s.slice(n.inicio, s.indexOf('>', n.inicio) + 1) : '(cierre ausente)', detalle);
@@ -204,7 +232,6 @@ export async function revisar(raiz, configuracion, filtros = []) {
       else {
         for (const a of [m[1], `examenes-pdf/tarea-${m[2]}.html`]) if (!existentes.has(a)) fallo(liga, `Falta ${a}${git ? ' en git' : ''}.`);
         const enlaces = todos.filter(n => n.etiqueta === 'a' && 'download' in n.atributos);
-        const ruta = href => { try { const u = new URL(href, `https://giledvz.github.io/tercial/${archivo}`); return u.origin === 'https://giledvz.github.io' ? decodeURIComponent(u.pathname) : ''; } catch { return ''; } };
         if (!enlaces.some(n => ruta(n.atributos.href) === '/tercial/' + m[1])) fallo(tarea, 'El enlace a[download] debe apuntar al mismo PDF que la liga.');
       }
     }

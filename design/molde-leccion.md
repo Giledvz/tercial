@@ -332,4 +332,6 @@ Además:
    - en la frase puente, el nombre de la lección pareja se vuelve liga;
    - «Próximamente» cambia a «Lección · práctica · tarea»;
    - la cuenta sube («N de 8 listas»).
+   - en las lecciones de la semana anterior, «Semana N →» lleva a la nueva: a la derecha del renglón de «← Física» y en el
+     pie, con el nombre completo. `npm run revisar:reglas` avisa si falta o si lleva a otra.
 6. Haz la revisión completa.
