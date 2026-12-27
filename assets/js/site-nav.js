@@ -25,7 +25,9 @@
     «Menú» abre el mismo panel a todo lo ancho, con las materias y
     después Inicio, Exámenes, Tarjetas y Notas.
   - El panel se abre y se cierra con el mismo botón, con Esc o tocando
-    fuera. No se abre al pasar el cursor.
+    fuera, y se cierra al escoger. No se abre al pasar el cursor.
+  - Matemáticas y Física son las mismas lecciones para los dos niveles:
+    sólo cambia el color.
   - El brand "Tercial" lleva a la portada en todos los tamaños.
 */
 (function () {
@@ -59,8 +61,8 @@
 
   const NIVELES = [
     { id: 'prepa', nombre: 'Prepa · ECOEMS', corto: 'prepa', materias: [
-      { nombre: 'Matemáticas', pista: 'trigonometría, geometría analítica y cálculo', href: HOME + 'prepa.html#matematicas', test: esMatematicas },
-      { nombre: 'Física', pista: 'de la cinemática a la física moderna', href: HOME + 'prepa.html#fisica', test: esFisica },
+      { nombre: 'Matemáticas', pista: 'signos, fracciones, ecuaciones y funciones', href: HOME + 'matematicas/', test: esMatematicas },
+      { nombre: 'Física', pista: 'movimiento, energía, ondas y electricidad', href: HOME + 'fisica/', test: esFisica },
       { nombre: 'Química', pista: 'materia, átomo y reacciones', href: HOME + 'ecoems/quimica/',
         test: (p, ruta) => ruta.includes('/ecoems/quimica/') },
       { nombre: 'Biología', pista: 'mitosis y meiosis, Mendel y la cadena alimenticia', href: HOME + 'prepa.html#biologia',
@@ -201,6 +203,10 @@
       }));
       document.addEventListener('click', (e) => {
         if (!panel.hidden && !this.contains(e.target)) poner(false);
+      });
+      // Una materia de la misma página (Biología en prepa.html) no recarga: el panel se quedaba abierto, encima.
+      panel.addEventListener('click', (e) => {
+        if (e.target.closest('a')) poner(false);
       });
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && !panel.hidden) {
