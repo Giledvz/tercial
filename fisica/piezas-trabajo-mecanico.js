@@ -8,7 +8,7 @@
      estante    5 kg de 0.75 a 1.55 m: la barra sube junto a la caja, y al empujarla sobre la tabla ya no cambia;
      levanta    la barra de T sube a la altura de la caja: 1 m ↔ 50 J, con P = 50 N;
      pared      empuja y no se mueve; «lado» camina con la caja en brazos: las dos barras se quedan vacías;
-     frena      1,200 kg, de 10 m/s a 0 en 4 s y 20 m: x = 10t − 1.25t². La barra baja: T = −3,000d;
+     frena      la camioneta, 1,500 kg, de 8.9 m/s a 0 en 4.5 s y 20 m: x = 8.94t − t². La barra baja: T = −3,000d;
      neto       80 N y 30 N en contra, 5 m: 400 − 150 = 250 J, y la barra del neto es la primera menos la segunda;
      sostiene   una hora sin moverse: 0 J;
      inclinada  100 N y 5 m: la sombra de la flecha en el piso es F cos θ, y la barra de T mide lo que ella;
@@ -18,7 +18,8 @@ import { arranca, clamp, crea, escribe, imana, num, pon, rotulo, suave } from '.
 import { circulo, cota, flecha, linea, mezcla, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
 import { CU, RAD, cuelga, gira, hombroDe, marcha, plantado, postura, recorrido } from './cuerpo.js?v=20261226';
 import { PALMA, repartidor } from './repartidor.js?v=20261226';
-import { IL, ilustra } from './ilustra.js?v=20261226-objetos';
+import { IL, ilustra } from './ilustra.js?v=20261226-crv';
+import { LARGO, cocheLado } from './coche.js?v=20261226-coche';
 
 const der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 const uno = v => clamp(v, 0, 1), r3 = v => Math.round(v * 1000) / 1000, deci = v => +(+v).toFixed(1);   // el mismo redondeo que «num»: la cuenta sale del número que se lee
@@ -197,28 +198,27 @@ const lado = {
   guion: { ...camina(2, 4.6, 700), pone: t => ({ s: r3(recorrido(t, 2, 4.6, 1.2)) }) }
 };
 
-/* ---------- Una fuerza en contra: el coche frena ---------- */
-const FR = { ARO: 10, F: 3000, D: 20, V: 10, A: 2.5, LARGO: 4.1, tele: { W: 880, S: 27, x0: 84, xb: 806, Y: 150, H: 226, cero: 38 }, lee: { W: 640, S: 18.6, x0: 84, xb: 580, Y: 150, H: 226, cero: 38 }, cel: { W: 400, S: 11.4, x0: 48, xb: 352, Y: 140, H: 214, cero: 34 } };
+/* ---------- Una fuerza en contra: la camioneta frena ---------- */
+const FR = { ARO: 10, F: 3000, D: 20, V: Math.sqrt(80), A: 2, LARGO, tele: { W: 880, S: 27, x0: 84, xb: 806, Y: 150, H: 226, cero: 38 }, lee: { W: 640, S: 18.6, x0: 84, xb: 580, Y: 150, H: 226, cero: 38 }, cel: { W: 400, S: 11.1, x0: 48, xb: 352, Y: 140, H: 214, cero: 34 } };
 const frena = {
   inicio: { d: 20 },
   caja: modo => [0, 0, FR[modo].W, FR[modo].H],
   arma: (capa, e0, modo) => {
-    const { F, D, LARGO } = FR, { W, S, x0, xb, Y, cero } = FR[modo], xf = x0 + (D + LARGO) * S, larga = Math.min(70, x0 - 12), U = (Y - cero + 14) / (F * D); void W;
+    const { F, D } = FR, { S, x0, xb, Y, cero } = FR[modo], xf = x0 + (D + LARGO) * S, larga = Math.min(70, x0 - 12), U = (Y - cero + (modo === 'cel' ? 34 : 14)) / (F * D);   // en el celular, el letrero de la barra baja de la cota
     recta(capa, 0, Y, xf + 18, 9, 'tm-calle'); linea(capa, 0, Y, xf + 18, Y, 'tm-suelo');
-    const auto = crea('g', {}, capa), car = crea('g', {}, auto), I = IL['trabajo-coche'], O = ilustra(car, 'trabajo-coche', 0, 0, LARGO * S), suelo = O.en([0, I.suelo])[1], G = I.huecos.map(O.en), R = I.radio * O.k * 1.01;
-    const ruedas = G.map(([a, b]) => { const g = crea('g', { transform: `translate(${r2(a)} ${r2(suelo - R)})` }, auto), z = crea('g', {}, g); void b; ilustra(z, 'trabajo-rueda', -R, -R, 2 * R); return z; });
+    const auto = cocheLado(capa, S), { R } = auto, mitad = LARGO * S / 2;
     const f = sobre(capa, 'tz-flecha'), nf = rotulo(capa, 0, 0, '3,000 N', 'fg-t--acento', izq), cd = cota(capa, { dy: 27, letra: 'tz-t' }), T = barra(capa, xb, cero, modo === 'cel' ? 22 : 34, U, 'tm-barra--menos'), lee = rotulo(capa, xb + (modo === 'cel' ? 11 : 17), 0, '', 'tm-menos'); rotulo(capa, xb + (modo === 'cel' ? 11 : 17), cero - 13, 'T', 'tz-t');
     return {
       pinta: ({ d }) => {
-        const x = x0 + d * S, cabecea = 1.3 * uno((D - d) / 1.5) * uno(d / 1); pon(auto, { transform: `translate(${r2(x)} ${r2(Y - suelo)})` }); pon(car, { transform: `rotate(${r2(cabecea)} ${r1(LARGO * S * .5)} ${r1(suelo)})` }); ruedas.forEach(z => pon(z, { transform: `rotate(${r2(d * S / R / RAD)})` }));
-        const xt = x + G[0][0]; f(xt - R * .3, Y - 6, xt - R * .3 - larga, Y - 6); pon(nf, { x: r1(Math.min(xt - R - 10, x - 4)), y: Y - 24 }); ver(nf, modo !== 'cel' || d > 3); cd(x0 + LARGO * S, Y + 24, x + LARGO * S, Y + 24, d > 1.4 ? `d = ${num(d)} m` : ''); T(-F * d); escribe(lee, `${miles(-F * deci(d))} J`); pon(lee, { y: r1(cero + F * d * U + 24), 'text-anchor': modo === 'cel' ? 'end' : 'middle', x: modo === 'cel' ? xb + 40 : xb + 17 });
+        const x = x0 + d * S, cabecea = 1.3 * uno((D - d) / 1.5) * uno(d / 1); auto.pon(x + mitad, Y, d); pon(auto.cuerpo, { transform: `rotate(${r2(cabecea)})` });
+        const xt = x + mitad + auto.ejes[0]; f(xt - R * .3, Y - 6, xt - R * .3 - larga, Y - 6); pon(nf, { x: r1(Math.min(xt - R - 10, x - 4)), y: Y - 24 }); ver(nf, modo !== 'cel' || d > 3); cd(x0 + LARGO * S, Y + 24, x + LARGO * S, Y + 24, d > 1.4 ? `d = ${num(d)} m` : ''); T(-F * d); escribe(lee, `${miles(-F * deci(d))} J`); pon(lee, { y: r1(cero + F * d * U + 24), 'text-anchor': modo === 'cel' ? 'end' : 'middle', x: modo === 'cel' ? xb + 40 : xb + 17 });
       },
-      asas: [{ nombre: 'El coche', en: ({ d }) => [x0 + (d + LARGO) * S + FR.ARO, Y - 13], r: 10, zona: { x: r1(-LARGO * S - FR.ARO), y: r1(13 - LARGO * S * .36), width: r1(LARGO * S), height: r1(LARGO * S * .36) }, dicho: ({ d }) => `en ${num(d)} metros, el trabajo es menos ${miles(F * deci(d))} joules`, mueve: (e, px) => ({ d: imana(r1(clamp((px - FR.ARO - x0) / S - LARGO, 0, D)), [10, 20], .35) }), pasa: (e, k) => ({ d: r1(clamp(e.d + k, 0, D)) }) }]
+      asas: [{ nombre: 'La camioneta', en: ({ d }) => [x0 + (d + LARGO) * S + FR.ARO, Y - 13], r: 10, zona: { x: r1(-LARGO * S - FR.ARO), y: r1(13 - LARGO * S * .36), width: r1(LARGO * S), height: r1(LARGO * S * .36) }, dicho: ({ d }) => `en ${num(d)} metros, el trabajo es menos ${miles(F * deci(d))} joules`, mueve: (e, px) => ({ d: imana(r1(clamp((px - FR.ARO - x0) / S - LARGO, 0, D)), [10, 20], .35) }), pasa: (e, k) => ({ d: r1(clamp(e.d + k, 0, D)) }) }]
     };
   },
   dice: ({ d }) => ({ frenos: `T = −3,000 × ${num(d)} = ${miles(-3000 * deci(d))}&nbsp;J` }),
   todos: () => [{ d: 20 }, { d: 19.9 }],
-  guion: { de: () => 0, pone: t => ({ d: r2(FR.V * t - FR.A * t * t / 2) }), lineal: true, pasos: [[0, 0, 900], [4, 4000, 0]] }
+  guion: { de: () => 0, pone: t => ({ d: r2(FR.V * t - FR.A * t * t / 2) }), lineal: true, pasos: [[0, 0, 900], [FR.V / FR.A, 1000 * FR.V / FR.A, 0]] }
 };
 
 /* ---------- El trabajo neto ---------- */
@@ -346,7 +346,7 @@ const camion = {
   for (let p = 0; p <= 3; p += .01) { const e = enEstante(0, p), b = e.x + ES.LADO / 2, m = e.quien.brazos[1].fin; alcanza(e.quien, `estante en ${p.toFixed(2)}`); if (b > ES.TABLA && e.h < ES.SUBE - 1e-9) falla('la caja atraviesa la tabla'); if (b > ES.PARED) falla('la caja atraviesa la pared'); if (p < 1 && b > AL.LEJOS + ES.DENTRO - ES.LADO / 2) falla('la caja se encima con la barra'); if (p > 2.4 && m[0] + .1 > ES.TABLA && m[1] < ES.Y0 + ES.SUBE + .03) falla('la mano atraviesa la tabla'); }
   if (AL.LEJOS + ES.DENTRO - ES.LADO / 2 < ES.TABLA) falla('la caja no queda sobre la tabla');
   for (let s = 0; s <= 3; s += .01) { const q = jalando(0, marcha(s, .5, 6, CR.BAJA)); alcanza(q, 'jala'); piernas(q, 'jala'); }
-  if (FR.V * 4 - FR.A * 16 / 2 !== 20 || 1200 * FR.A !== FR.F) falla('el coche no para en 20 m');
+  if (Math.abs(FR.V ** 2 / (2 * FR.A) - FR.D) > 1e-9 || 1500 * FR.A !== FR.F) falla('la camioneta no para en 20 m');
   if (Math.round(500 * coseno(30)) !== 433 || Math.round(500 * coseno(45)) !== 354 || 500 * coseno(60) !== 250 || coseno(90) !== 0) falla('los cosenos');
 })();
 

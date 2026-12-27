@@ -2,13 +2,16 @@
    dejan una marca cada segundo, las gráficas x–t de la lección y de la práctica, y su letra en la
    tele. El molde vive en /assets/css/leccion.css y el auto, en ./coche.js. base.css
    le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
-   Cada auto y su gráfica llevan el mismo color: rojo el que va a velocidad constante y gris el que
-   acelera. En las gráficas de la práctica, sin autos, lo constante lleva el color del nivel. */
+   Cada auto y su gráfica llevan el mismo color: rojo el que va a velocidad constante y blanca, con su
+   orilla de tinta, la camioneta que acelera. En las gráficas de la práctica, sin autos, lo constante
+   lleva el color del nivel. */
 
 .escena-mru,
 .mru-graf {
   --mru-gris: var(--color-text-meta);
   --mru-rojo: var(--color-accent-strong);
+  --mru-blanca: #fdfcf9;
+  --mru-orilla: #3b322a;
 }
 
 [data-theme="dark"] .escena-mru,
@@ -83,7 +86,7 @@
 /* Las marcas en el piso y lo que avanzó cada auto entre una y otra. */
 .mru-marca { stroke: none; }
 .mru-marca--a { fill: var(--mru-rojo); }
-.mru-marca--b { fill: var(--mru-gris); }
+.mru-marca--b { fill: var(--mru-blanca); stroke: var(--mru-orilla); stroke-width: 1; }
 
 .mru-salto {
   font-family: var(--font-family-mono);
@@ -101,16 +104,19 @@
 }
 
 .mru-curva--a { stroke: var(--mru-rojo); stroke-width: 2.6; }
-.mru-curva--b { stroke: var(--mru-gris); stroke-width: 2.2; }
+.mru-curva--b { stroke: var(--mru-blanca); stroke-width: 2; }
+.mru-curva--orilla { stroke: var(--mru-orilla); stroke-width: 4; }
 
 .mru-punto { stroke: none; }
 .mru-punto--a { fill: var(--mru-rojo); }
-.mru-punto--b { fill: var(--mru-gris); }
+.mru-punto--b { fill: var(--mru-blanca); stroke: var(--mru-orilla); stroke-width: 1.1; }
 
 .mru-punto--ahora {
   stroke: var(--color-bg-page);
   stroke-width: 1.5;
 }
+
+.mru-punto--b.mru-punto--ahora { stroke: var(--mru-orilla); }
 
 .mru-nombre {
   font-family: var(--font-family-body);

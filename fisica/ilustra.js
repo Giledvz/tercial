@@ -10,8 +10,6 @@ export const IL = {
   'trabajo-caja': { de: [440, 440] },
   'trabajo-baul': { de: [640, 271], argolla: [615.7, 136.9] },
   'trabajo-camion': { de: [1100, 619], piso: 327.4, suelo: 611.2 },
-  'trabajo-coche': { de: [560, 241], suelo: 236.1, huecos: [[107.4, 189.0], [454.8, 189.4]], radio: 46.9 },
-  'trabajo-rueda': { de: [120, 120] },
   'trabajo-mochila': { de: [226, 260], espalda: 144.0, hombros: 55.1 },
   'calor-taza': { de: [860, 662], cafe: [346.0, 60.4], boca: [259.9, 21.3], base: 659.2 },
   'calor-cuchara': { de: [93, 920], cuenco: [60.5, 920], mango: [53.4, 643.9], punta: [64.7, 1.3] },

@@ -15,7 +15,7 @@
    La taza, la cuchara, la alberca, la olla, la fogata, el vaso y el hierro son ilustraciones: ./img/calor-*.webp. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo, suave } from '../assets/js/piezas.js?v=20261224-celular';
 import { circulo, grupo, linea, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
-import { IL, ilustra, unico } from './ilustra.js?v=20261226-objetos';
+import { IL, ilustra, unico } from './ilustra.js?v=20261226-crv';
 
 const der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 const uno = v => clamp(v, 0, 1);

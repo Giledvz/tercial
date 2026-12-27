@@ -16,7 +16,7 @@
    La escena usa data-escena-fisica para que las pruebas la encuentren, pero esta lección no
    carga escenas-fisica.js: ese módulo no conoce la escena «conversion». */
 
-import { ALTO, cocheLado } from './coche.js?v=20261226-coche';
+import { ALTO, LARGO, cocheLado } from './coche.js?v=20261226-crv';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -174,7 +174,7 @@ function dibujaReglas(capa, R) {
 }
 
 /* ---------------- El auto en la pista ----------------
-   El mismo auto de Magnitudes y unidades (./coche.js): 4.0 m de largo.
+   El mismo auto de Magnitudes y unidades: la camioneta de ./coche.js, de 4.6 m de largo.
    Pista de 25 m, 14 px por metro. Su centro va de 2.5 m a 22.5 m: 20 m en 1 s. */
 const S = 14, X0P = 25, PISO = 128, EJE = 146, LARGO_PISTA = 25, CAMARA_LENTA = 3;
 const xDe = x => X0P + x * S;
@@ -184,8 +184,8 @@ const Y_RELOJ = 40, Y_COTA = 84;
   const { v, x0, T } = CASOS.vel.auto;
   const fin = x0 + v * T;
   if (v * T !== 20) throw new Error('conversiones: el auto no recorre 20 m en 1 s');
-  if (x0 - 2.0 < -0.7 || fin + 2.0 > LARGO_PISTA + 0.7) throw new Error('conversiones: el auto se sale de la pista');
-  if (v * T < 4.2) throw new Error('conversiones: se enciman las copias del auto');
+  if (x0 - LARGO / 2 < -0.7 || fin + LARGO / 2 > LARGO_PISTA + 0.7) throw new Error('conversiones: el auto se sale de la pista');
+  if (v * T < LARGO + 0.2) throw new Error('conversiones: se enciman las copias del auto');
 }
 
 function dibujaPista(capa, A) {
@@ -214,7 +214,7 @@ function dibujaPista(capa, A) {
   });
   // La cota: lo que avanzó la punta del auto en ese segundo.
   const cota = make('g', { class: 'conv-cota-grupo' }, capa);
-  const xa = xDe(A.x0 + 2.0), xb = xDe(A.x0 + 2.0 + A.v * A.T);
+  const xa = xDe(A.x0 + LARGO / 2), xb = xDe(A.x0 + LARGO / 2 + A.v * A.T);
   make('path', { d: `M${xa} ${Y_COTA}H${xb}M${xa} ${Y_COTA - 5}V${Y_COTA + 5}M${xb} ${Y_COTA - 5}V${Y_COTA + 5}`, class: 'conv-cota' }, cota);
   texto(cota, (xa + xb) / 2, Y_COTA - 7, 'conv-cota__texto', med(A.v * A.T, 'm') + ' en 1' + NB + 's');
   const reloj = make('text', { x: X0P, y: Y_RELOJ, class: 'conv-reloj' }, capa);

@@ -9,7 +9,7 @@
    los del auto de la semana 1 (fisica.css). Todo lo que se dibuja sale de la escala de la
    escena; las comprobaciones de abajo detienen la carga si un caso se sale de su pista. */
 
-import { LARGO, cocheArriba } from './coche.js?v=20261226-coche';
+import { LARGO, cocheArriba } from './coche.js?v=20261226-crv';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,7 +74,7 @@ const CENTRO_P = (P.CARRIL[0] + P.CARRIL[1]) / 2;
 
 for (const [clave, c] of Object.entries(PENDIENTE)) {
   const fin = c.x0 + c.v * P.T;
-  // El auto (4 m) cabe completo en la pista, que va de −0.8 m a 20.8 m.
+  // El auto cabe completo en la pista, que va de −0.8 m a 20.8 m.
   if (Math.min(c.x0, fin) - LARGO / 2 < -0.8 || Math.max(c.x0, fin) + LARGO / 2 > P.XMAX + 0.8) throw new Error(`pendiente: ${clave} se sale de la pista`);
   // El punto final y el inicial caen en renglones de la cuadrícula (cada 2 m).
   if (c.x0 % 2 || fin % 2) throw new Error(`pendiente: ${clave} no cae en la cuadrícula`);

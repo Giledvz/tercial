@@ -2,7 +2,7 @@
    Tercial: cada escena es { update(dt), still() }; el reloj compartido sólo avanza las
    escenas visibles y, con movimiento reducido, cada una dibuja su cuadro final. */
 
-import { cocheLado } from './coche.js?v=20261226-coche';
+import { LARGO, cocheLado } from './coche.js?v=20261226-crv';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -28,8 +28,8 @@ function set(node, attrs) {
    constante; la velocidad nunca brinca (no frena de golpe), así que la gráfica x–t no
    tiene esquinas. Velocidades de estacionamiento: 4 m/s (14.4 km/h) hacia adelante y
    3 m/s en reversa; aceleraciones de 1.3 m/s² o menos.
-   El auto es el de Magnitudes y unidades: 4.0 m de largo, 1.44 m de alto, 2.55 m entre
-   ejes y llantas de 0.31 m que tocan el piso. Va de frente todo el tiempo (en reversa no
+   El auto es la camioneta de ./coche.js, la de Magnitudes y unidades: 4.6 m de largo y
+   1.7 m de alto, con las llantas en el piso. Va de frente todo el tiempo (en reversa no
    se voltea) y sus llantas giran lo que avanza: ángulo = desplazamiento ÷ radio. */
 const X_INICIAL = 2;
 const TRAMOS = [
@@ -83,8 +83,8 @@ const yV = v => VT.abajo - (v - VT.min) / (VT.max - VT.min) * (VT.abajo - VT.arr
   }
   for (let t = 0; t <= T_FIN + 1e-9; t += 0.01) {
     const { x, v } = estado(t), tr = TRAMOS[tramoEn(t)];
-    // El auto (4 m) siempre sobre el piso, que sobra 0.7 m en cada punta.
-    if (x - 2 < -0.7 || x + 2 > LARGO_PISTA + 0.7) throw new Error('historia: el auto se sale de la pista');
+    // El auto siempre sobre el piso, que sobra 0.7 m en cada punta.
+    if (x - LARGO / 2 < -0.7 || x + LARGO / 2 > LARGO_PISTA + 0.7) throw new Error('historia: el auto se sale de la pista');
     if (x < XT.min || x > XT.max || v < VT.min || v > VT.max) throw new Error('historia: se sale de la gráfica');
     const dentro = t > tr.t0 + 1e-6 && t < tr.t1 - 1e-6;
     if (!dentro) continue;

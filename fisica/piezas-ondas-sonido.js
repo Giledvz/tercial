@@ -17,7 +17,7 @@
    ./img/ondas-*.webp. */
 import { arranca, camino, clamp, crea, escribe, imana, num, pon, rotulo } from '../assets/js/piezas.js?v=20261224-celular';
 import { circulo, cota, flecha, grupo, linea, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
-import { IL, ilustra, unico } from './ilustra.js?v=20261226-objetos';
+import { IL, ilustra, unico } from './ilustra.js?v=20261226-crv';
 
 const TAU = 2 * Math.PI, der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 // Una cuerda de x0 a x1: a la altura A · sen(fase − 2π(x − x0)/λ) sobre y0.

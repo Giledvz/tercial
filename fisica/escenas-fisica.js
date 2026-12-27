@@ -2,7 +2,7 @@
    cada escena es { update(dt), still() }; el reloj compartido sólo avanza las escenas
    visibles y, con movimiento reducido, cada una dibuja su cuadro final. */
 
-import { ALTO, cocheLado } from './coche.js?v=20261226-coche';
+import { ALTO, LARGO, cocheLado } from './coche.js?v=20261226-crv';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -23,7 +23,7 @@ function set(node, attrs) {
 }
 
 /* ---------------- El auto en la pista ----------------
-   Un auto compacto de verdad (./coche.js): 4.0 m de largo, con las llantas en el piso. La
+   La camioneta de ./coche.js: 4.6 m de largo, con las llantas en el piso. La
    pista mide 25 m y cada metro son 14 px. El auto ya viene rodando cuando empieza el video (t = 0) y la imagen se
    congela al final, como una pausa: nunca frena de golpe. Las llantas giran lo que
    avanza el auto, así que no patinan. Cada segundo
@@ -40,11 +40,11 @@ const xDe = x => X0 + x * S;
 
 for (const [clave, m] of Object.entries(MOVIMIENTOS)) {
   const fin = m.x0 + m.v * m.T;
-  // El auto (4 m) siempre queda sobre el piso, que se extiende 0.7 m más allá de cada punta del eje.
-  if (Math.min(fin, m.x0) - 2.0 < -0.7 || Math.max(fin, m.x0) + 2.0 > LARGO_PISTA + 0.7) {
+  // El auto siempre queda sobre el piso, que se extiende 0.7 m más allá de cada punta del eje.
+  if (Math.min(fin, m.x0) - LARGO / 2 < -0.7 || Math.max(fin, m.x0) + LARGO / 2 > LARGO_PISTA + 0.7) {
     throw new Error(`auto: ${clave} se sale de la pista`);
   }
-  if (Math.abs(m.v) * 1 < 4.2) throw new Error(`auto: ${clave} enciman sus copias`);
+  if (Math.abs(m.v) * 1 < LARGO + 0.2) throw new Error(`auto: ${clave} enciman sus copias`);
 }
 
 function auto(svg) {

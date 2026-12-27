@@ -6,8 +6,8 @@
 
    ---------------- Un carrito que deja una marca cada segundo ----------------
    Una pista recta vista de lado, como en Gráficas II, y debajo sus dos gráficas con el mismo eje de
-   tiempo: x–t y v–t. El auto es el de Gráficas II (4.02 m de largo, llantas de 0.31 m que tocan el
-   piso). Arranca del reposo y acelera 2 m/s²: x = ½at² = t² (x es su defensa de atrás) y v = 2t.
+   tiempo: x–t y v–t. El auto es el de Gráficas II (la camioneta de ./coche.js: 4.6 m de largo, con las llantas
+   en el piso). Arranca del reposo y acelera 2 m/s²: x = ½at² = t² (x es su defensa de atrás) y v = 2t.
    Cada segundo deja una marca en el piso, justo en su defensa de atrás: en 0, 1, 4, 9 y 16 m, así
    que entre marca y marca hay 1, 3, 5 y 7 m. Sus llantas giran sin patinar: el ángulo que giran es
    lo que avanzó entre el radio (ω = v/r). La v–t es una recta de pendiente 2 m/s²; la x–t, una
@@ -28,7 +28,7 @@
    números son de un mismo instante (t = 1.5 s, h = 3.75 m, v = −5.0 m/s). Al final aparece el
    vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
 
-import { LARGO, cocheLado } from './coche.js?v=20261226-coche';
+import { LARGO, cocheLado } from './coche.js?v=20261226-crv';
 import { RAD, cuelga, hombroDe, plantado, postura } from './cuerpo.js?v=20261226';
 import { PALMA as FONDO, repartidor } from './repartidor.js?v=20261226';
 
@@ -172,7 +172,7 @@ function carrito(svg) {
   const flechaCuerpo = make('path', { class: 'pista__flecha', d: 'M0,0' }, flecha);
   const flechaPunta = make('path', { class: 'pista__flecha-punta', d: 'M0,0' }, flecha);
 
-  // x es la defensa de atrás; el centro del auto va 2 m adelante. Rueda sin patinar.
+  // x es la defensa de atrás; el centro del auto va medio auto adelante. Rueda sin patinar.
   const auto = cocheLado(svg, S), ponAuto = x => auto.pon(xPista(x - TRASERA), PISO, x - xC(0));
 
   let t = 0;
