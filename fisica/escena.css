@@ -1,0 +1,50 @@
+/* escena.css — la barra que se reparte y lo común de las lecciones de escena.js (Física, semanas 22 en adelante): los dibujos al
+   leer, los casos lado a lado y su lugar en la tele. Va después de fisica.css y antes de la hoja de cada lección. */
+.ba-a { fill: var(--color-accent); stroke: none; }
+.ba-b { fill: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 2; }
+.ba-e { fill: var(--color-text-secondary); stroke: none; }
+.ba-q { fill: color-mix(in srgb, var(--color-text-meta) 34%, var(--color-bg-page)); stroke: none; }
+.ba-h { fill: color-mix(in srgb, var(--color-text-meta) 7%, var(--color-bg-page)); stroke: var(--color-border-strong); stroke-width: 1.4; }
+.fg-t.ba-en-a,
+.fg-t.ba-en-e { fill: var(--color-bg-page); stroke: none; font-weight: var(--font-weight-medium); }
+.fg-t.ba-en-b { fill: var(--color-accent); stroke: none; font-weight: var(--font-weight-medium); }
+.fg-t.ba-en-q { fill: var(--color-text-primary); stroke: none; }
+
+.ba-nada { stroke: none; pointer-events: none; }
+.ba-pagina { stop-color: var(--color-bg-page); }
+/* Una flecha encima de una ilustración lleva su orilla del color de la página. */
+.ba-orilla line { stroke: var(--color-bg-page); stroke-width: 9; }
+.ba-orilla path { fill: var(--color-bg-page); stroke: var(--color-bg-page); stroke-width: 5; stroke-linejoin: round; }
+
+/* ---------- Al leer ---------- */
+.ba-consigna { max-width: 38rem; margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+html:not([data-proyeccion]) .ba-figura { margin: var(--space-5) 0 var(--space-4); }
+html:not([data-proyeccion]) .ba-figura > svg { max-width: 24rem; }
+html:not([data-proyeccion]) .ba-figura--ancha > svg { max-width: 38rem; }
+html:not([data-proyeccion]) .ba-figura--larga > svg { max-width: 44rem; }
+
+/* Los casos lado a lado: al leer, con su nombre debajo. */
+html:not([data-proyeccion]) .ba-casos { display: grid; gap: var(--space-5) var(--space-6); max-width: 44rem; margin: var(--space-5) 0; }
+html:not([data-proyeccion]) .ba-casos p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); }
+html:not([data-proyeccion]) .ba-casos p + p { margin-top: 0; }
+@media (min-width: 44rem) { html:not([data-proyeccion]) .ba-casos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* El papel es blanco: ahí, lo que se difumina o se recorta con el color de la página va en blanco. Y el menú, que se queda pegado
+   arriba al bajar, se imprime en su lugar y no a media página. */
+@media print { :root { --color-bg-page: #fff; } .site-nav { position: static; } }
+
+/* ---------- La tele ---------- */
+/* Un dibujo a todo lo ancho no se pega a la frase. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .ba-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.4); }
+
+/* Un dibujo ancho junto a sus fórmulas se lleva más de la mitad. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea > :is(.tele-formulas, .tele-contraste)):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* En el primer ejemplo, «Comprueba» va debajo de la respuesta. */
+html[data-proyeccion] .es-proyectada.ejemplo[data-diapositiva="dos"] > .tele-respuesta + .tele-pasos { grid-row: 5; align-self: start; }
+
+/* Un ejemplo con su dibujo a todo lo ancho: el problema, el dibujo y la respuesta. */
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho[data-diapositiva="dos"] { display: grid; grid-template: max-content max-content minmax(0, 1fr) max-content / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho[data-diapositiva="dos"] > .ejemplo__planteo { --crece: 2.7; align-self: start; font-size: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho[data-diapositiva="dos"] > [data-lado="figura"] { grid-column: 1; grid-row: 3; }
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho[data-diapositiva="dos"] > .tele-respuesta { grid-column: 1; grid-row: 4; display: flex; flex-wrap: wrap; justify-content: space-evenly; gap: calc(var(--u) * .6) calc(var(--u) * 3); min-height: 0; margin: 0; --crece: 3; }
