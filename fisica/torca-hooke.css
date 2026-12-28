@@ -1,205 +1,104 @@
-/* La torca y la ley de Hooke · estilos propios de la lección: las dos escenas (la romana, y el resorte que cuelga con
-   su gráfica de F contra x), la tabla de Compara, los paréntesis de las conversiones y su letra en la tele. El molde
-   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
-   suyos. Un solo acento: lo que se mide y lo que dice la cuenta (los puntos y la recta de la gráfica, la aguja que
-   marca el estirón en la regla, «equilibrio» y la energía). El costal es de yute (crema); la barra, el pilón, las
-   pesas, el resorte y el soporte, de metal (gris); el triángulo, en el gris translúcido de Gravitación universal. */
+/* La torca y la ley de Hooke · estilos propios de la lección: sus dibujos (piezas-torca-hooke.js), los paréntesis de las
+   conversiones, la tabla de Compara y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y
+   relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   En el color del nivel, lo que hace girar contra las manecillas (τ > 0) y la fuerza del resorte, con sus cuadritos; en gris, lo que
+   hace girar con ellas, y los pesos. Los demás colores son los de las cosas: el acero del resorte, la madera, la fruta. */
 
-.escena-th {
-  --th-metal: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
-  --th-metal-oscuro: var(--color-text-secondary);
-  --th-metal-claro: color-mix(in srgb, var(--color-text-secondary) 26%, var(--color-bg-page));
-  --th-yute: var(--crema-500);
-  --th-yute-orilla: var(--crema-800);
-  --th-yute-amarre: var(--crema-900);
-  --th-area: color-mix(in srgb, var(--color-text-meta) 22%, transparent);
-  --th-gris: var(--color-text-meta);
+/* Las que son casi cuadradas, al leer, no van tan anchas: así caben completas en la pantalla. */
+html:not([data-proyeccion]) .ba-figura.th-media > svg { max-width: 30rem; }
 
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- Los cuadritos ---------- */
+.th-area__fondo { fill: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 1.8; }
+.th-area__raya { fill: none; stroke: color-mix(in srgb, var(--color-accent) 42%, var(--color-bg-page)); stroke-width: 1.4; }
+.th-area--otra .th-area__fondo { fill: color-mix(in srgb, var(--color-text-secondary) 15%, var(--color-bg-page)); stroke: var(--color-text-secondary); }
+.th-area--otra .th-area__raya { stroke: color-mix(in srgb, var(--color-text-secondary) 40%, var(--color-bg-page)); }
 
-/* ---------- La romana: la viga, la guarda, la barra con su armadura, el costal y el pilón ---------- */
-.th-viga { fill: var(--th-metal-claro); stroke: none; }
+/* ---------- El resorte: un alambre de acero, igual en claro y en oscuro ---------- */
+.th-alambre { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.th-alambre--orilla { stroke: #50565d; }
+.th-alambre--sombra { stroke: #868d95; }
+.th-alambre--metal { stroke: #b4bac1; }
+.th-alambre--luz { stroke: #eef1f3; }
+.th-gaza { fill: none; stroke: #6a7078; stroke-width: 3.4; }
+.th-laton { fill: none; stroke: #9a7436; stroke-width: 2.6; }
+.th-gancho { fill: none; stroke: #6a7078; stroke-width: 5.5; stroke-linecap: round; }
+.th-guarda { fill: none; stroke: #6a7078; stroke-width: 5; stroke-linejoin: miter; }
+.th-pata { fill: none; stroke: #6a7078; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.th-cuerda { stroke: #94754a; stroke-width: 3.4; }
 
-.th-varilla {
-  fill: none;
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 2.4;
-  stroke-linecap: butt;
-}
+/* ---------- Lo que sostiene ---------- */
+.th-muro { fill: color-mix(in srgb, var(--color-text-meta) 26%, var(--color-bg-page)); stroke: none; }
+.th-muro__orilla { stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.th-madera { fill: #b98d5b; stroke: none; }
+.th-raya { fill: var(--color-border-strong); stroke: none; }
 
-/* La guarda: el estribo que cuelga de la viga y no deja que la barra se incline más de 8°. */
-.th-guarda {
-  fill: none;
-  stroke: var(--th-metal);
-  stroke-width: 2.4;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-}
+/* ---------- Las guías, los ejes y lo que ya no está ---------- */
+.th-guia { fill: none; stroke: var(--color-border-strong); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.th-guia--fuerte { stroke: var(--color-text-secondary); stroke-width: 2.2; }
+.th-linea { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.th-antes { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.th-eje { fill: #fffaf0; stroke: #2f2a24; stroke-width: 2.2; }
+.th-arco { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.th-vuelta { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-dasharray: 3 6; stroke-linecap: round; }
 
-/* La barra mide 6 de grueso y sus puntas son redondas: la escena cuenta con eso para que el pilón y los anillos
-   queden sobre ella y la barra se recargue en la guarda sin atravesarla. */
-.th-barra {
-  fill: none;
-  stroke: var(--th-metal);
-  stroke-width: 6;
-  stroke-linecap: round;
-}
+/* La cosa completa se toma con el dedo: su asa no se dibuja. */
+.th-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.th-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
 
-.th-marca {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: butt;
-}
+/* ---------- Las flechas y las letras ---------- */
+.th-f { fill: var(--color-accent); stroke: none; }
+.th-f__raya { fill: none; stroke: var(--color-bg-page); stroke-width: 2.4; }
+.tz-flecha.th-peso line { stroke-width: 3.4; }
+.fg-t.th-t--otra { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.fg-t.th-t--dentro { stroke: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke-width: 9px; font-size: 24px; }
+.fg-t.th-t--otra.th-t--dentro { stroke: color-mix(in srgb, var(--color-text-secondary) 15%, var(--color-bg-page)); }
+.fg-t.th-t--grande { font-size: 28px; }
+.fg-t.th-t--papel { stroke-width: 7px; font-size: 30px; }
+/* La puerta no se oscurece de noche: la flecha que lleva encima, tampoco. */
+[data-theme="dark"] .th-madera { --color-bg-page: #f5efe4; --color-accent: #6b3a2e; }
+[data-theme="dark"][data-nivel="prepa"] .th-madera, [data-theme="dark"] [data-nivel="prepa"] .th-madera { --color-accent: #c2410c; }
+.fg-t.th-t--caso { font-size: 34px; }
+.fg-t.th-t--cel { font-size: 44px; }
+.fg-t.th-tau { fill: var(--color-accent); stroke: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke-width: 12px; font-size: 62px; }
 
-.th-anillo {
-  fill: none;
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 1.6;
-}
+/* ---------- La puerta y el reloj ---------- */
+.th-pared { fill: color-mix(in srgb, var(--color-text-meta) 34%, var(--color-bg-page)); stroke: none; }
+.th-hoja { fill: #b98d5b; stroke: #7d5a33; stroke-width: 1.4; }
+.th-bisagra { fill: #6a7078; stroke: var(--color-bg-page); stroke-width: 1.8; }
+.th-marca { fill: var(--color-bg-page); stroke: var(--color-accent); stroke-width: 4; }
+.th-manecilla { fill: #2f2a24; stroke: none; }
 
-.th-placa {
-  fill: var(--th-metal-claro);
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 1.2;
-}
+/* ---------- Las reglas ---------- */
+.th-regla { fill: #ecd9ab; stroke: #a78c5c; stroke-width: 1.2; }
+.th-regla__marca { stroke: #4d3f27; stroke-width: 1.3; }
+.fg-t.th-t--regla { fill: #4d3f27; stroke: none; }
+.th-aguja { stroke: var(--color-accent); stroke-width: 2.6; }
 
-.th-perno { fill: var(--th-metal-oscuro); stroke: none; }
+/* ---------- Las gráficas y sus áreas ---------- */
+.th-recta { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.th-vuelve { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-dasharray: 8 6; }
+.th-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.8; }
+.th-tri { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page)); stroke: none; }
+.th-tri--otra { fill: color-mix(in srgb, var(--color-text-secondary) 15%, var(--color-bg-page)); }
+.th-cuarto { fill: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 1.8; stroke-linejoin: round; }
+.th-cuarto--uno { fill: color-mix(in srgb, var(--color-accent) 36%, var(--color-bg-page)); }
+.th-tira { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page)); stroke: var(--color-accent); }
 
-.th-cordon {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: butt;
-}
+/* ---------- La carátula del dinamómetro: tinta sobre su ilustración, igual en claro y en oscuro ---------- */
+.th-dina__resorte { fill: none; stroke: #6f675c; stroke-width: 5; stroke-linejoin: round; }
+.th-dina__raya { stroke: #3a2e25; stroke-width: 3; }
+.th-dina__raya--cinco { stroke-width: 5; }
+.th-dina__numero,
+.th-dina__masa { fill: #2b2119; stroke: none; font-family: var(--font-family-body); font-weight: var(--font-weight-medium); }
+.th-dina__numero { font-size: 50px; }
+.th-dina__masa { font-size: 128px; }
+.th-dina__aguja { fill: #c2410c; stroke: none; }
 
-.th-saco {
-  fill: var(--th-yute);
-  stroke: var(--th-yute-orilla);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-}
-
-.th-amarre {
-  fill: none;
-  stroke: var(--th-yute-amarre);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.th-gancho {
-  fill: none;
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.th-pilon { fill: var(--th-metal-oscuro); stroke: none; }
-
-/* ---------- El resorte: el soporte, la regla, el resorte, sus pesas y la gráfica ---------- */
-.th-piso {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.4;
-  stroke-linecap: butt;
-}
-
-.th-soporte {
-  fill: var(--th-metal-claro);
-  stroke: var(--th-metal);
-  stroke-width: 1;
-}
-
-.th-regla {
-  fill: var(--color-bg-raised);
-  stroke: var(--th-gris);
-  stroke-width: 1;
-}
-
-.th-regla__marca {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: .8;
-  stroke-linecap: butt;
-}
-
-.th-resorte {
-  fill: none;
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* La aguja va de la punta del resorte a la regla: marca lo que se estiró. */
-.th-aguja {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.4;
-  stroke-linecap: butt;
-}
-
-.th-metal {
-  fill: var(--th-metal);
-  stroke: var(--th-metal-oscuro);
-  stroke-width: 1;
-}
-
-.th-eje {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: butt;
-}
-
-.th-recta {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.th-punto { fill: var(--color-accent); stroke: none; }
-
-.th-area { fill: var(--th-area); stroke: none; }
-
-/* ---------- Los letreros: en la letra del texto ---------- */
-.th-rotulo {
-  fill: var(--th-gris);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.th-valor {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 12.5px;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-.th-valor--fuerte {
-  fill: var(--color-accent);
-  font-weight: var(--font-weight-semibold);
-}
-
-/* El subíndice de E_pe. */
-.th-sub { font-size: .72em; }
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .th-rotulo,
-  .th-valor { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-th[data-quieta] * { transition: none !important; }
+/* ---------- La canica y su lupa ---------- */
+.th-tubo { fill: color-mix(in srgb, var(--cat-blue) 11%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-linejoin: round; }
+.th-lupa { fill: var(--color-bg-page); stroke: none; }
+.th-lupa__orilla { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.th-lupa__guia { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.5; }
 
 /* ---------- Centímetros y gramos con paréntesis, igual que en Conversiones y Trabajo mecánico ----------
    La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción. También en los
@@ -237,6 +136,8 @@
 }
 
 /* ---------- La tabla de Compara ---------- */
+/* Cada columna lleva su dibujo arriba del nombre. */
+.th-tabla thead svg { display: block; width: 100%; max-width: 15rem; height: auto; margin-bottom: var(--space-2); letter-spacing: normal; text-transform: none; }
 /* Tres columnas cortas: caben en un celular sin desplazarse. */
 .reference-table.th-tabla { min-width: 0; }
 
@@ -252,32 +153,43 @@
 .th-paso { margin-top: var(--space-5); }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"), y su
-   frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
-html[data-proyeccion] .es-proyectada .escena-th {
-  width: 100%;
-  height: auto;
-}
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 19); }
+html[data-proyeccion] .es-proyectada .th-tabla thead svg { max-width: calc(var(--u) * 24); margin-bottom: calc(var(--u) * .4); }
 
-/* En la tele, los letreros de las escenas, la frase que las acompaña, la tabla, los planteos de los ejemplos y las
-   preguntas del reto van con la letra de las cuentas: cifras sin adornos y τ de verdad. Las escenas no miden sus
-   textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .th-rotulo,
-html[data-proyeccion] .es-proyectada .th-valor,
-html[data-proyeccion] .es-proyectada .leccion-texto,
+/* La tabla, los planteos de los ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y τ de verdad. */
 html[data-proyeccion] .es-proyectada .th-tabla,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* La tabla de Compara: que se lea de lejos, como la de las radiaciones en El átomo. Los rótulos de las filas se
-   quedan del tamaño de los demás rótulos. */
+/* La tabla de Compara: que se lea de lejos. */
 html[data-proyeccion] .es-proyectada .th-tabla thead th { font-size: calc(var(--u) * 1.6); }
 html[data-proyeccion] .es-proyectada .th-tabla td { font-size: calc(var(--u) * 2.4); }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las que comparan (rótulo · antes → después),
-   en cuatro. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+/* Las fórmulas van en dos columnas: el rótulo y lo que dice. */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* Sobre un dibujo a todo lo ancho, la frase y su cuenta van en el mismo renglón: el alto es para el dibujo. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea { display: flex; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: calc(var(--u) * .6) calc(var(--u) * 4); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho .tele-idea > .tele-formulas.tele-formulas { --crece: 2.9; display: flex; flex-wrap: wrap; align-self: baseline; gap: calc(var(--u) * .4) calc(var(--u) * 3); margin: 0; font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho .tele-idea > .tele-formulas > p { display: block; margin: 0; }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea > .tele-idea__apoyo { flex: 0 0 100%; }
+
+/* Los tres equilibrios: las dos condiciones en un renglón, y debajo los dibujos con todo el alto que queda. */
+html[data-proyeccion] .es-proyectada.th-tres > .tele-idea { row-gap: calc(var(--u) * 1.2); }
+html[data-proyeccion] .es-proyectada.th-tres .tele-formulas.tele-formulas { --crece: 3.2; display: flex; align-self: start; gap: calc(var(--u) * 7); margin: 0; font-size: calc(var(--u) * 3); }
+html[data-proyeccion] .es-proyectada.th-tres .tele-formulas > p { display: flex; align-items: baseline; gap: calc(var(--u) * 1.6); margin: 0; }
+html[data-proyeccion] .es-proyectada.th-tres .ba-casos > .tele-caso { justify-items: center; text-align: center; }
+html[data-proyeccion] .es-proyectada.th-tres .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 23); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
+
+/* En el ejemplo con dibujo ancho, las respuestas van en un renglón. */
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho > .tele-respuesta { flex-direction: row; align-items: center; }
+html[data-proyeccion] .es-proyectada.ejemplo.ba-ancho[data-diapositiva="dos"] > .ejemplo__planteo { --crece: 2.4; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
@@ -289,8 +201,8 @@ html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la
+   derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
