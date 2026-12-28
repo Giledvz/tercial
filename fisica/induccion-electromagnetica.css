@@ -1,194 +1,168 @@
-/* La inducción electromagnética · estilos propios de la lección: las dos escenas (un imán que entra y sale de una
-   bobina conectada a un medidor, y un generador con las gráficas de su flujo y su voltaje), los cm² que se pasan a m²
-   con un paréntesis al cuadrado, la tabla del generador y el motor, y su letra en la tele. El molde vive en
-   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
-   Un solo acento: lo que se mide (la aguja, la curva del voltaje y el sentido de la corriente) y el norte (de los
-   imanes y de la bobina), como en Corriente y magnetismo. La bobina, la espira, los cables, el medidor, las líneas del
-   campo, la curva del flujo y la franja del campo que cruza la espira son neutros. */
+/* La inducción electromagnética · estilos propios de la lección: sus dibujos (piezas-induccion-electromagnetica.js), los cm² que se pasan
+   a m² con un paréntesis al cuadrado, la tabla de Compara y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone
+   contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   En el color del nivel, el flujo que cruza la espira y el voltaje que se induce; en gris, el campo que pasa de largo. Los demás colores
+   son los de las cosas: el cobre, el hierro, el norte y el sur de los imanes. */
 
-.escena-ie {
-  --ie-gris: var(--color-text-meta);
-  --ie-oscuro: var(--color-text-secondary);
-  --ie-franja: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
+/* Las que son casi cuadradas, al leer, no van tan anchas: así caben completas en la pantalla. */
+html:not([data-proyeccion]) .ba-figura.ie-media > svg { max-width: 30rem; }
 
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- El campo ---------- */
+.ie-linea { fill: none; stroke: var(--color-border-strong); stroke-width: 1.6; stroke-linejoin: round; }
+.ie-linea.es-cruza { stroke: var(--color-accent); stroke-width: 2.4; }
+.ie-punta { fill: var(--color-border-strong); stroke: none; }
+.ie-punta.es-cruza { fill: var(--color-accent); }
+.ie-cruce { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.8; }
+.ie-cruce--gris { fill: var(--color-text-secondary); }
+.ie-pelicula { fill: color-mix(in srgb, var(--color-accent) 15%, transparent); stroke: none; }
 
-/* ---------- El medidor: su caja, su escala, su aguja y sus cables ---------- */
-.ie-medidor {
-  fill: var(--color-bg-page);
-  stroke: var(--ie-oscuro);
-  stroke-width: 1.6;
-}
+/* ---------- Los imanes: iguales en claro y en oscuro ---------- */
+.ie-letra { fill: #fbf4e6; stroke: none; font-family: var(--font-family-body); font-weight: var(--font-weight-semibold, 600); text-anchor: middle; }
+.ie-norte { fill: #c3502f; stroke: #8f3418; stroke-width: 1.6; }
+.ie-sur { fill: #69717a; stroke: #474d54; stroke-width: 1.6; }
+.ie-polo { fill: var(--color-text-secondary); stroke: var(--color-bg-page); stroke-width: 6px; paint-order: stroke; font-family: var(--font-family-body); font-size: 30px; font-weight: var(--font-weight-semibold, 600); text-anchor: middle; }
+.ie-polo.es-norte { fill: #c3502f; }
+[data-theme="dark"] .ie-polo.es-norte { fill: #e2795a; }
 
-.ie-escala {
-  fill: none;
-  stroke: var(--ie-gris);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-}
+/* ---------- El cobre ---------- */
+.ie-cobre { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ie-cobre--orilla { stroke: #7a431d; }
+.ie-cobre--sombra { stroke: #a8632f; }
+.ie-cobre--metal { stroke: #cf8142; }
+.ie-cobre--luz { stroke: #f4c08a; }
+.ie-cable { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.4; stroke-linejoin: round; }
 
-.ie-aguja {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
+/* ---------- El medidor: tinta sobre su ilustración, igual en claro y en oscuro ---------- */
+.ie-tinta { stroke: #3a2e25; }
+.ie-t--tinta { fill: #2b2119; stroke: none; font-family: var(--font-family-body); font-weight: var(--font-weight-medium); text-anchor: middle; }
+.ie-aguja { fill: #c2410c; stroke: none; }
+.ie-perno { fill: #3a2e25; stroke: none; }
 
-.ie-pivote { fill: var(--color-text-primary); stroke: none; }
+/* ---------- La espira y el sentido de su corriente ---------- */
+.ie-nudo { fill: #cf8142; stroke: #7a431d; stroke-width: 2; }
+.ie-sale { fill: #3d1f0a; stroke: none; }
+.ie-entra { fill: none; stroke: #3d1f0a; stroke-width: 3.4; stroke-linecap: round; }
 
-.ie-cable {
-  fill: none;
-  stroke: var(--ie-oscuro);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- Las gráficas ---------- */
+.ie-curva { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ie-curva--v { stroke: var(--color-accent); }
+.ie-curva--antes { stroke: var(--color-border-strong); stroke-width: 1.8; }
+.ie-guia { fill: none; stroke: var(--color-border-strong); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.ie-icono { stroke: var(--color-text-secondary); stroke-width: 4; stroke-linecap: round; }
 
-.ie-borne {
-  fill: var(--color-bg-page);
-  stroke: var(--ie-oscuro);
-  stroke-width: 1.4;
-}
+/* ---------- Los controles, los ángulos y las letras ---------- */
+.ie-riel { stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.ie-normal { stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-dasharray: 7 6; }
+.ie-arco { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.fg-t.ie-t--ancho { stroke-width: 13px; }
+.fg-t.ie-t--otra { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.fg-t.ie-t--grande { font-size: 30px; }
 
-/* ---------- La bobina: la mitad de atrás de cada vuelta va tenue, detrás del imán; la de adelante, encima ---------- */
-.ie-vuelta {
-  fill: none;
-  stroke: var(--ie-oscuro);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
+/* ---------- El metro cuadrado ---------- */
+.ie-metro { fill: color-mix(in srgb, var(--color-text-meta) 7%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.ie-reja { stroke: var(--color-border-strong); stroke-width: 1; }
+.ie-reja--metro { stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.ie-cuadro { fill: color-mix(in srgb, var(--color-accent) 34%, var(--color-bg-page)); stroke: none; }
 
-.ie-vuelta--atras {
-  stroke: var(--ie-gris);
-  stroke-width: 1.4;
-}
+/* ---------- El voltaje, hecho de capas ---------- */
+.ie-capa { fill: color-mix(in srgb, var(--color-accent) 20%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 2; }
+.ie-antes { fill: none; stroke: var(--color-text-secondary); stroke-width: 2; stroke-dasharray: 6 5; }
+.ie-ahora { stroke: var(--color-text-meta); stroke-width: 1.6; }
+.fg-t.ie-t--capa { font-size: 17px; stroke: none; }
+.ie-curva--fina { stroke-width: 2.4; }
+.ie-tangente { stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.ie-triangulo { fill: color-mix(in srgb, var(--color-accent) 16%, transparent); stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-linejoin: round; }
+.ie-pierna { stroke: var(--color-accent); stroke-width: 7; }
 
-/* ---------- Los imanes: el norte en el acento; el sur, en gris ---------- */
-.ie-iman-s {
-  fill: color-mix(in srgb, var(--color-text-secondary) 55%, var(--color-bg-page));
-  stroke: none;
-}
+/* ---------- La bobina colgada ---------- */
+.ie-techo { fill: var(--color-text-secondary); stroke: none; }
+.ie-hilo { stroke: var(--color-text-secondary); stroke-width: 1.8; }
 
-.ie-iman-n {
-  fill: var(--color-accent);
-  stroke: none;
-}
+/* ---------- El transformador ---------- */
+.ie-flujo { fill: none; stroke: var(--color-accent); stroke-width: 2.6; }
+.ie-flujo-punta { fill: var(--color-accent); stroke: none; }
+/* El hierro es el mismo dibujo claro en los dos modos: sus líneas van siempre oscuras. */
+[data-theme="dark"] .ie-flujo { stroke: color-mix(in srgb, var(--color-accent) 22%, #57190f); }
+[data-theme="dark"] .ie-flujo-punta { fill: color-mix(in srgb, var(--color-accent) 22%, #57190f); }
+.ie-palanca { stroke: var(--color-text-primary); stroke-width: 5; stroke-linecap: round; }
+.ie-borne { fill: var(--color-text-primary); stroke: var(--color-bg-page); stroke-width: 1.6; }
+.ie-bateria { fill: none; stroke: #efe6d6; stroke-width: 2.4; }
+.ie-bateria--tapa { fill: #efe6d6; stroke: none; }
+.ie-carga { fill: #7fae6b; stroke: none; }
 
-.ie-iman-letra {
-  fill: var(--color-bg-page);
-  font-family: var(--font-family-body);
-  font-size: 16px;
-  font-weight: var(--font-weight-semibold, 600);
-  stroke: none;
-}
+/* ---------- La potencia, en cuadritos ---------- */
+.ie-vatio { fill: color-mix(in srgb, var(--color-text-meta) 22%, var(--color-bg-page)); stroke: var(--color-text-secondary); stroke-width: 1.4; }
+.ie-vatio--sale { fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg-page)); stroke: var(--color-accent); }
 
-/* El polo que se forma en la bobina (ley de Lenz): norte en el acento, sur en gris oscuro, como los del imán. */
-.ie-polo {
-  font-family: var(--font-family-body);
-  font-size: 16px;
-  font-weight: var(--font-weight-semibold, 600);
-  stroke: none;
-}
+/* ---------- El campo eléctrico, en el color del voltaje; el magnético, en gris ---------- */
+.ie-campo line { stroke-width: 5; }
+.ie-campo.ie-b line { stroke: var(--color-text-secondary); }
+.ie-campo.ie-e line { stroke: var(--color-accent); }
+.ie-campo.ie-b path { fill: var(--color-text-secondary); stroke: none; }
+.ie-campo.ie-e path { fill: var(--color-accent); stroke: none; }
+.ie-aro { fill: none; stroke-width: 3; }
+.ie-onda { fill: none; stroke-width: 1.8; }
+.ie-cresta { fill: none; stroke-width: 3; stroke-linejoin: round; }
+:is(.ie-aro, .ie-onda, .ie-cresta).ie-b { stroke: var(--color-text-secondary); }
+:is(.ie-aro, .ie-onda, .ie-cresta).ie-e { stroke: var(--color-accent); }
+.ie-punto { stroke: none; }
+.ie-punto.ie-b { fill: var(--color-text-secondary); }
+.ie-punto.ie-e { fill: var(--color-accent); }
 
-.ie-polo--n { fill: var(--color-accent); }
-.ie-polo--s { fill: var(--ie-oscuro); }
+/* ---------- El generador ---------- */
+.ie-norte--arriba { fill: #d56a4b; }
+.ie-norte--lado { fill: #a5432a; }
+.ie-sur--arriba { fill: #8a929a; }
+.ie-sur--lado { fill: #565d65; }
+.ie-eje { stroke: #575d63; stroke-width: 11; stroke-linecap: round; }
+.ie-eje--luz { stroke: #aab0b5; stroke-width: 4; }
+.ie-escobilla { fill: #3d3a37; stroke: #8d8880; stroke-width: 1; }
+.ie-paso-c { fill: var(--color-accent); stroke: none; }
+.ie-paso-c--orilla { fill: var(--color-bg-page); stroke: var(--color-bg-page); stroke-width: 5; stroke-linejoin: round; }
+.ie-cuenta { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.4; }
+.ie-curva--60 { stroke-width: 1.6; }
 
-/* La velocidad del imán: gris oscuro, de largo proporcional a su rapidez. */
-.ie-flecha {
-  fill: none;
-  stroke: var(--ie-oscuro);
-  stroke-width: 2;
-  stroke-linecap: butt;
-}
+/* ---------- El electroimán ---------- */
+.ie-hierro { fill: #8b9299; stroke: #575d63; stroke-width: 1.6; }
+.ie-hierro--luz { fill: #b9bfc4; stroke: none; }
 
-.ie-flecha__punta { fill: var(--ie-oscuro); stroke: none; }
+/* ---------- Los cables de alto voltaje y su calor ---------- */
+.ie-alambre { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; }
+.ie-alambre.es-caliente { stroke: #d8431c; }
+.ie-rojo { fill: none; stroke: #f0622d; stroke-width: 7; opacity: .34; }
+.ie-rojo--halo { stroke-width: 15; opacity: .16; }
+.ie-vaho { fill: none; stroke: #e0683a; stroke-width: 2.2; stroke-linecap: round; }
+.ie-calor { fill: color-mix(in srgb, #e0531f 44%, var(--color-bg-page)); stroke: none; }
+.ie-calor--reja { fill: none; stroke: var(--color-bg-page); stroke-width: 1; }
+.ie-calor--orilla { fill: none; stroke: #b8431a; stroke-width: 1.6; }
 
-/* ---------- El generador: el campo, la espira y sus dos lados, y la franja del campo que la cruza ---------- */
-.ie-linea-campo {
-  fill: none;
-  stroke: var(--ie-gris);
-  stroke-width: 1;
-}
+/* ---------- El coche ---------- */
+.ie-raya { stroke: var(--color-border-strong); stroke-width: 4; }
+.ie-hueco { fill: #2c2a28; stroke: none; }
+.ie-aspa { stroke: #2f2b28; stroke-width: 2.6; stroke-linecap: round; opacity: .7; }
 
-.ie-linea-campo__punta { fill: var(--ie-gris); stroke: none; }
+/* ---------- La presa ---------- */
+.ie-agua { fill: none; stroke: #5aa3cb; stroke-width: 96; stroke-linejoin: round; }
+.ie-agua--quieta { fill: #5aa3cb; stroke: none; }
+.ie-agua--corre { fill: none; stroke: #e4f3fb; stroke-width: 7; stroke-dasharray: 34 46; stroke-linecap: round; opacity: .9; }
+.ie-corte { stroke: #38322e; stroke-width: 2; }
+.ie-alabe { fill: #d3d7d9; stroke: #3b4044; stroke-width: 1.6; stroke-linejoin: round; }
+.ie-rotor { stroke: #c9803c; }
+.ie-marca { stroke: #42474b; }
+.ie-boquilla { fill: #6b4630; stroke: none; }
+.ie-compuerta { fill: #4a5157; stroke: #23272a; stroke-width: 3; }
+.ie-vara { stroke: #4a5157; stroke-width: 5; }
+.ie-vivo { fill: none; stroke: var(--color-accent); stroke-width: 2.8; }
+.ie-noche { fill: #1d2530; stroke: none; }
 
-.ie-banda { fill: var(--ie-franja); stroke: none; }
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .ie-paso.dibujo-ancho { margin-top: var(--space-7); }
+/* Tres casos, en un solo renglón. */
+@media (min-width: 44rem) { html:not([data-proyeccion]) .ba-casos:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } }
 
-.ie-espira {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-.ie-alambre {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-primary);
-  stroke-width: 1.6;
-}
-
-/* El sentido de la corriente: punto (sale de la pantalla) o cruz (entra), en el acento, como la curva del voltaje. */
-.ie-punto { fill: var(--color-accent); stroke: none; }
-
-.ie-cruz {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-.ie-eje-giro { fill: var(--color-text-primary); stroke: none; }
-
-/* ---------- Las gráficas: el flujo en gris oscuro; el voltaje, lo que se mide, en el acento ---------- */
-.ie-eje {
-  fill: none;
-  stroke: var(--ie-gris);
-  stroke-width: 1;
-}
-
-.ie-curva-flujo {
-  fill: none;
-  stroke: var(--ie-oscuro);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ie-curva-voltaje {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ie-marca-flujo { fill: var(--ie-oscuro); stroke: none; }
-.ie-marca-voltaje { fill: var(--color-accent); stroke: none; }
-
-/* ---------- Los letreros: en la letra del texto ---------- */
-.ie-rotulo {
-  fill: var(--ie-gris);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.ie-rotulo--fuerte {
-  fill: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .ie-rotulo { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-ie[data-quieta] * { transition: none !important; }
+/* La cosa completa se toma con el dedo: su asa no se dibuja. */
+.ie-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.ie-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
 
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
@@ -242,37 +216,35 @@
 .ie-tabla th[scope="row"] { color: var(--color-text-primary); }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
-   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
-html[data-proyeccion] .es-proyectada .escena-ie {
-  width: 100%;
-  height: auto;
-}
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 19); }
+html[data-proyeccion] .es-proyectada .ba-casos.ie-medios > .tele-caso > svg[viewBox] { height: calc(var(--u) * 23); }
+html[data-proyeccion] .es-proyectada .ba-casos.ie-dos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 25); }
+html[data-proyeccion] .es-proyectada .ba-casos.ie-altos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 27); }
 
-/* En la tele, los letreros de las escenas, la frase que las acompaña, los planteos de los ejemplos y las preguntas
-   del reto van con la letra de las cuentas: cifras sin adornos y griegas claras. Las escenas no miden sus textos:
-   sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .ie-rotulo,
-html[data-proyeccion] .es-proyectada .ie-polo,
-html[data-proyeccion] .es-proyectada .ie-iman-letra,
+/* Los planteos de los ejemplos, la tabla y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y griegas claras. */
 html[data-proyeccion] .es-proyectada .leccion-texto,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las proporciones, el alto voltaje, los campos
-   y el generador con el motor, en cuatro (rótulo · antes → después). */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Lo que va de un valor a otro, en cuatro (rótulo · antes → después). */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
 html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* «Así no» y «así sí», más cerca de lo que dicen: junto a un dibujo grande, el renglón más largo es el que decide el tamaño de la letra. */
+html[data-proyeccion] .es-proyectada .tele-contraste { column-gap: calc(var(--u) * 1.5); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* El paréntesis al cuadrado alarga los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.03/0.5, no apilada a media frase; y el
-   paréntesis de los cm², del alto del renglón, con su cuadrado arriba. */
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.03/0.5, no apilada a media frase; y el paréntesis de los cm², del
+   alto del renglón, con su cuadrado arriba. */
 html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
@@ -281,11 +253,12 @@ html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; 
 html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
 html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
-  /* Los campos que se crean uno al otro van en palabras, más largas que una fórmula: a 2.6 u caben en 1024 × 768. */
-  html[data-proyeccion] .es-proyectada .tele-formulas.ie-formulas-palabras { font-size: calc(var(--u) * 2.6); }
 }
+
+/* Un dibujo a todo lo ancho manda en su pantalla: la frase, arriba y sin crecer de más. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea:not(:has(> :not(.tele-idea__frase, .tele-idea__apoyo))) > .tele-idea__frase { --crece: 3; font-size: calc(var(--u) * 2.9); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea:not(:has(> :not(.tele-idea__frase, .tele-idea__apoyo))) > .tele-idea__apoyo { --crece: 2.1; font-size: calc(var(--u) * 2.1); }
