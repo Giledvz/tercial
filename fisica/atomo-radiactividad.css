@@ -1,145 +1,112 @@
-/* El átomo y la radiactividad · estilos propios de la lección: las dos escenas (los niveles del hidrógeno con
-   sus fotones y la curva de la vida media), el espectro del hidrógeno, la notación de un núcleo (A arriba y Z
-   abajo, antes del símbolo), la tabla de las tres radiaciones y su letra en la tele. El molde vive en
-   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
-   suyos. Un solo acento: el electrón con sus saltos y la curva de la vida media con sus marcas. Los únicos
-   otros colores son los de la luz, porque dicen cuál es: el fotón rojo y las cuatro líneas del espectro. El
-   fotón ultravioleta, que no se ve, va en gris. */
+/* El átomo y la radiactividad · estilos propios de la lección: sus dibujos (piezas-atomo-radiactividad.js), la notación
+   de un núcleo (A arriba y Z abajo, antes del símbolo), la tabla de las tres radiaciones y su letra en la tele. El molde
+   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
+   suyos. El acento marca lo que se sigue: el electrón, la partícula que sale, la curva y lo que queda. Los protones y los
+   neutrones son neutros. Los otros colores son los de las cosas: la luz de cada línea, el pasto, el oro y el plomo. */
 
-.escena-ar,
-.ar-espectro {
-  --ar-gris: var(--color-text-meta);
-  /* Las líneas visibles del hidrógeno, del color de su luz: 656, 486, 434 y 410 nm. */
-  --ar-l656: #c8281e;
-  --ar-l486: #138a9c;
-  --ar-l434: #3d43c9;
-  --ar-l410: #7b34b8;
+/* ---------- Los protones, los neutrones y sus núcleos (nucleos.js) ---------- */
+/* Cada bolita es una copia (<use>) y ahí adentro no entran las reglas que empiezan en <html>; las variables sí. */
+:root { --nu-mas: var(--color-text-primary); --nu-orilla-p: var(--color-text-secondary); --nu-orilla-n: color-mix(in srgb, var(--color-text-primary) 72%, var(--color-bg-page)); }
+[data-theme="dark"] { --nu-mas: #2b241d; --nu-orilla-p: #6f6558; --nu-orilla-n: #a69b8d; }
+.nu-bola { stroke: var(--nu-orilla-p); stroke-width: .9; }
+.nu-bola--n { stroke: var(--nu-orilla-n); }
+.nu-claro--p { stop-color: color-mix(in srgb, var(--color-bg-page) 92%, white); }
+.nu-oscuro--p { stop-color: color-mix(in srgb, var(--color-text-meta) 34%, var(--color-bg-page)); }
+.nu-claro--n { stop-color: color-mix(in srgb, var(--color-text-secondary) 48%, var(--color-bg-page)); }
+.nu-oscuro--n { stop-color: color-mix(in srgb, var(--color-text-secondary) 92%, var(--color-bg-page)); }
+.nu-mas { fill: none; stroke: var(--nu-mas); stroke-width: 1.9; stroke-linecap: round; }
+.nu-fondo { fill: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page)); stroke: none; }
+/* A oscuras, el protón sigue siendo el claro. */
+[data-theme="dark"] .nu-claro--p { stop-color: #f3ebdf; }
+[data-theme="dark"] .nu-oscuro--p { stop-color: #b3a797; }
+[data-theme="dark"] .nu-claro--n { stop-color: #8d8378; }
+[data-theme="dark"] .nu-oscuro--n { stop-color: #4a433b; }
+[data-theme="dark"] .nu-fondo { fill: #3b352e; }
 
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- Lo común ---------- */
+.ar-res { stroke: none; pointer-events: none; }
+.ar-riel { fill: none; stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.ar-asa-limpia .fg-asa__punto { fill: transparent; stroke: none; }
+.ar-asa-limpia:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+.ar-orbita { fill: none; stroke: var(--color-text-meta); stroke-opacity: .55; stroke-width: 1.4; }
+.ar-orbita--firme { stroke-opacity: .85; stroke-width: 1.6; }
+.ar-puntito { fill: var(--color-text-primary); stroke: none; }
+.ar-puntito__mas { fill: none; stroke: var(--color-bg-page); stroke-width: 1.5; }
+.ar-foton { fill: none; stroke: var(--color-text-meta); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ar-foton--chico { stroke-width: 2.4; }
+.ar-foton--gamma { stroke: var(--color-text-primary); stroke-width: 2.6; }
+.ar-foton--lejos { stroke-width: 2; }
+.ar-foton-punta { color: var(--color-text-meta); }
+.ar-foton-punta line { stroke: currentColor; stroke-width: 3; }
+.ar-foton-punta path { fill: currentColor; stroke: none; }
+.fg-t.ar-t--grande { font-size: 28px; }
 
-[data-theme="dark"] .escena-ar,
-[data-theme="dark"] .ar-espectro {
-  --ar-l656: #ff6a5c;
-  --ar-l486: #4fd0e2;
-  --ar-l434: #8c90ff;
-  --ar-l410: #c08bff;
-}
+/* ---------- El estadio y la canica ---------- */
+.ar-cancha { fill: #4f8325; stroke: none; }
+.ar-cancha--oscura { fill: #44731d; }
+.ar-cal { fill: #f1f3ec; stroke: none; }
+.ar-cal-linea { fill: none; stroke: #f1f3ec; stroke-width: .12; }
+.ar-hoja { stroke: none; }
+.ar-sombra { stop-color: #0f1a08; }
+.ar-aqui { fill: none; stroke: var(--color-bg-page); stroke-width: 2.4; stroke-linecap: round; }
+[data-theme="dark"] .ar-aqui { stroke: #f6efe3; }
 
-/* ---------- Los niveles ---------- */
-.ar-nivel {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
+/* ---------- El núcleo inestable, la lámina y la hipérbola ---------- */
+.ar-estela { stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 9; }
+.ar-aro { fill: none; stroke: var(--color-border-strong); stroke-width: 9; }
+.ar-oro { fill: #c8962c; stroke: none; }
+.ar-plomo { fill: #6d7278; stroke: none; }
+[data-theme="dark"] .ar-plomo { fill: #7b8189; }
+.ar-canal { fill: var(--color-bg-page); stroke: none; }
+.ar-fuente,
+.ar-alfa { fill: var(--color-accent); stroke: none; }
+.ar-destello { fill: color-mix(in srgb, var(--color-accent) 55%, transparent); stroke: none; }
+.ar-marca-alfa { fill: var(--color-accent); fill-opacity: .62; stroke: none; }
+.ar-camino { fill: none; stroke: var(--color-text-meta); stroke-opacity: .6; stroke-width: 1.8; }
+.ar-camino--esta { stroke: var(--color-accent); stroke-opacity: 1; stroke-width: 3; }
 
-.ar-nivel--alto { stroke: var(--ar-gris); stroke-width: 1; }
-
-/* La energía 0: arriba de ella, el electrón ya está libre. */
-.ar-cero {
-  fill: none;
-  stroke: var(--ar-gris);
-  stroke-width: 1;
-  stroke-dasharray: 5 4;
-}
-
-.ar-electron { fill: var(--color-accent); stroke: none; }
-
-.ar-salto {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.6;
-}
-
-.ar-salto__punta { fill: var(--color-accent); stroke: none; }
-
-/* El fotón: el rojo, de su color; el ultravioleta, gris, porque no se ve. */
-.ar-foton {
-  fill: none;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ar-foton--rojo { stroke: var(--ar-l656); }
-.ar-foton--uv { stroke: var(--ar-gris); stroke-width: 1.2; }
-.ar-foton__punta { stroke: none; }
-.ar-foton__punta--rojo { fill: var(--ar-l656); }
-.ar-foton__punta--uv { fill: var(--ar-gris); }
-
-/* La barra de 1 eV: dice a qué escala va el dibujo. */
-.ar-barra {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-}
+/* ---------- Los niveles, el límite y los espectros ---------- */
+.ar-nivel { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; }
+.ar-nivel--alto { stroke: var(--color-text-meta); stroke-width: 1; }
+.ar-nivel--este { stroke: var(--color-accent); stroke-width: 4; }
+/* La luz de un gas se ve a oscuras: el fondo es negro en los dos modos. */
+.ar-negro { fill: #14110e; stroke: none; }
+[data-theme="dark"] .ar-negro { fill: #060504; stroke: var(--color-border-subtle); stroke-width: 1; }
+.ar-tira { stroke: none; }
+.ar-halo { fill-opacity: .3; stroke: none; }
 
 /* ---------- La vida media ---------- */
-.ar-eje {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-}
+.ar-nuc { fill: var(--color-accent); stroke: none; transition: fill-opacity .35s; }
+.ar-nuc--otro { fill: var(--color-text-meta); fill-opacity: .2; }
+.ar-curva { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.ar-curva--falta { stroke: var(--color-text-meta); stroke-opacity: .5; stroke-width: 2; }
 
-.ar-guia {
-  fill: none;
-  stroke: var(--ar-gris);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
+/* ---------- Los modelos ---------- */
+.ar-maciza { stroke: none; }
+.ar-maciza--claro { stop-color: color-mix(in srgb, var(--color-text-secondary) 38%, var(--color-bg-page)); }
+.ar-maciza--oscuro { stop-color: color-mix(in srgb, var(--color-text-secondary) 96%, var(--color-bg-page)); }
+.ar-pastel { fill: color-mix(in srgb, var(--color-text-meta) 24%, var(--color-bg-page)); stroke: var(--color-text-meta); stroke-width: 1.6; }
+.ar-pastel ~ .nu-mas { stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.ar-extra { fill: none; stroke: var(--color-accent); stroke-width: 4; }
 
-.ar-curva {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
+/* ---------- Las radiaciones y lo que las detiene ---------- */
+.ar-papel { fill: color-mix(in srgb, var(--color-bg-page) 60%, white); stroke: var(--color-text-meta); stroke-width: 1.4; }
+.ar-aluminio { fill: #b9bec2; stroke: #8d9398; stroke-width: 1; }
 
-.ar-marca { fill: var(--color-accent); stroke: none; }
+/* ---------- Los detectores ---------- */
+.ar-esfera { fill: none; stroke: #4c4236; stroke-width: 1.4; }
+.ar-aguja { stroke: #9b2f1c; stroke-width: 2.6; stroke-linecap: round; }
+.ar-eje { fill: #4c4236; stroke: none; }
+.ar-clic { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; }
+.ar-estela-niebla { fill: none; stroke: #f2f4f3; stroke-linecap: round; stroke-linejoin: round; }
+.ar-velo { fill: #17130f; stroke: none; }
 
-/* ---------- El espectro del hidrógeno ---------- */
-.ar-espectro__fondo {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-}
-
-.ar-espectro__linea { fill: none; stroke-width: 3; }
-.ar-espectro__linea--656 { stroke: var(--ar-l656); }
-.ar-espectro__linea--486 { stroke: var(--ar-l486); }
-.ar-espectro__linea--434 { stroke: var(--ar-l434); }
-.ar-espectro__linea--410 { stroke: var(--ar-l410); }
-
-/* ---------- Los letreros: en la letra del texto ---------- */
-.ar-rotulo {
-  fill: var(--ar-gris);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.ar-valor {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .ar-rotulo { font-size: 13px; }
-  .ar-valor { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-ar[data-quieta] * { transition: none !important; }
+/* ---------- La fisión, la fusión y la protección ---------- */
+.ar-energia { stop-color: #f2a531; }
+.ar-lupa { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 3; }
+.ar-trebol { fill: #f0c02e; stroke: #2a241c; stroke-width: 1.6; }
+.ar-trebol__hoja { fill: #2a241c; stroke: none; }
+.ar-dosis { fill: var(--color-accent); stroke: none; }
 
 /* ---------- Un núcleo: ¹⁴₆C, con A arriba y Z abajo, alineados a la derecha, antes del símbolo ---------- */
 /* El núcleo va en línea con el texto: el símbolo, en la línea base; la columna de A y Z sube hasta que A
@@ -179,38 +146,49 @@
   }
 }
 
+/* ---------- Al leer ---------- */
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
 .ar-bloque { margin-top: var(--space-7); }
 .ar-paso { margin-top: var(--space-5); }
-.ar-paso .ar-espectro { margin-top: var(--space-4); }
+.ar-consigna { max-width: 38rem; margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+html:not([data-proyeccion]) .ar-figura { margin: var(--space-5) 0 var(--space-4); }
+html:not([data-proyeccion]) .ar-figura > svg { max-width: 27rem; }
+html:not([data-proyeccion]) .ar-figura--ancha > svg { max-width: 40rem; }
+html:not([data-proyeccion]) .ar-figura--abre { margin-bottom: var(--space-6); }
 
-/* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-ar {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 40);
+/* Los casos lado a lado: al leer, con su nombre debajo. */
+html:not([data-proyeccion]) .ar-casos { display: grid; gap: var(--space-5) var(--space-6); max-width: 44rem; margin: var(--space-5) 0; }
+html:not([data-proyeccion]) .ar-casos p { margin: var(--space-2) 0 0; color: var(--color-text-secondary); font-size: var(--font-size-16); }
+html:not([data-proyeccion]) .ar-casos p + p { margin-top: 0; }
+html:not([data-proyeccion]) :is(.ar-casos--juntos, .ar-casos--cuatro, .ar-casos--cinco) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:not([data-proyeccion]) .ar-casos--tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 43.99rem) { html:not([data-proyeccion]) .ar-casos { column-gap: var(--space-4); } }
+@media (min-width: 44rem) {
+  html:not([data-proyeccion]) .ar-casos--dos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not([data-proyeccion]) .ar-casos--cuatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  html:not([data-proyeccion]) .ar-casos--cinco { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-html[data-proyeccion] .es-proyectada .ar-espectro { max-height: calc(var(--u) * 14); }
+/* ---------- La tele ---------- */
+/* Un dibujo a todo lo ancho no se pega a la frase. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .ar-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .ar-casos--dos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 24); }
+html[data-proyeccion] .es-proyectada .ar-casos--tres > .tele-caso > svg[viewBox] { height: calc(var(--u) * 24); }
+html[data-proyeccion] .es-proyectada .ar-casos--cuatro > .tele-caso > svg[viewBox] { height: calc(var(--u) * 21); }
+html[data-proyeccion] .es-proyectada .ar-casos--cinco > .tele-caso > svg[viewBox] { height: calc(var(--u) * 18); }
+html[data-proyeccion] .es-proyectada .ar-casos--cuatro { column-gap: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .ar-casos--cinco { column-gap: calc(var(--u) * 2); }
 
-/* En la tele, los letreros de las escenas y del espectro, la frase que acompaña a las escenas, los planteos
-   de los ejemplos, las preguntas del reto, los núcleos y la tabla van con la letra de las cuentas: cifras y
-   griegas sin adornos. Ninguna escena mide sus textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .ar-rotulo,
-html[data-proyeccion] .es-proyectada .ar-valor,
-html[data-proyeccion] .es-proyectada .leccion-texto,
+/* Lo que va diciendo el dibujo, con la letra de las cuentas. */
+html[data-proyeccion] .es-proyectada .ar-dice { font-family: var(--tele-cuenta); font-variant-numeric: tabular-nums; }
+html[data-proyeccion] .es-proyectada .ar-grande { margin: 0; color: var(--color-accent); font-family: var(--tele-cuenta); font-size: calc(var(--u) * 4.2); font-variant-numeric: tabular-nums; }
+
+/* En la tele, los planteos de los ejemplos, las preguntas del reto y los núcleos van con la letra de las cuentas: cifras y
+   griegas sin adornos. */
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado,
-html[data-proyeccion] .es-proyectada .ar-nuclido,
-html[data-proyeccion] .es-proyectada .ar-tabla { font-family: var(--tele-cuenta); }
-
-/* La tabla de las tres radiaciones: que se lea de lejos. */
-html[data-proyeccion] .es-proyectada .ar-tabla thead th { font-size: calc(var(--u) * 1.6); }
-html[data-proyeccion] .es-proyectada .ar-tabla tbody th,
-html[data-proyeccion] .es-proyectada .ar-tabla td { font-size: calc(var(--u) * 2.5); }
+html[data-proyeccion] .es-proyectada .ar-nuclido { font-family: var(--tele-cuenta); }
 
 /* Las fórmulas van en dos columnas: el rótulo y lo que dice. */
 html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
