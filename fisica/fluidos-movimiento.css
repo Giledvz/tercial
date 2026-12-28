@@ -1,148 +1,77 @@
-/* Fluidos en movimiento · estilos propios de la lección: las dos escenas (el tubo que se angosta, con sus dos
-   piezómetros, y la botella terminada, con sus tres chorros), las conversiones con paréntesis y su letra en la tele.
-   El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
-   declara los suyos. Un solo acento: las flechas de velocidad, lo que baja la presión y las marcas donde cae cada
-   chorro van en el color del nivel. El agua es el gris translúcido de Densidad y presión; los chorros, el mismo gris
-   pero lleno, para que se vean delgados; el tubo, el bote y lo demás, neutros. */
-
-.escena-fm {
-  --fm-agua: color-mix(in srgb, var(--color-text-meta) 20%, transparent);
-  --fm-chorro: color-mix(in srgb, var(--color-text-meta) 55%, var(--color-bg-page));
-  --fm-gris: var(--color-text-meta);
-  --fm-oscuro: var(--color-text-secondary);
-
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* Fluidos en movimiento · estilos propios de la lección: sus dibujos (piezas-fluidos-movimiento.js), las conversiones con
+   paréntesis y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo
+   <svg>: aquí cada forma declara los suyos.
+   El agua es azul, como en Densidad y presión. La que corre va en rebanadas del mismo volumen, en dos tonos que viajan con ella.
+   Las flechas de rapidez y lo que se mide van en el color del nivel; la presión del aire, en gris. Los demás colores son los de
+   las cosas: la miel, el mercurio, el perfume. */
 
 /* ---------- El agua ---------- */
-.fm-agua { fill: var(--fm-agua); stroke: none; }
+.fm-a { fill: color-mix(in srgb, var(--cat-blue) 40%, var(--color-bg-page)); stroke: none; }
+.fm-b { fill: color-mix(in srgb, var(--cat-blue) 20%, var(--color-bg-page)); stroke: none; }
+.fm-esta { fill: color-mix(in srgb, var(--color-accent) 72%, var(--color-bg-page)); stroke: none; }
+.fm-agua { fill: color-mix(in srgb, var(--cat-blue) 24%, transparent); stroke: none; }
+.fm-agua__linea { fill: none; stroke: color-mix(in srgb, var(--cat-blue) 70%, var(--color-bg-page)); stroke-width: 2; }
+.fm-agua__linea--gruesa { stroke-width: 2.6; }
+.fm-orilla { fill: none; stroke: color-mix(in srgb, var(--cat-blue) 70%, var(--color-bg-page)); stroke-width: 1.6; stroke-linejoin: round; }
+.fm-raya { fill: none; stroke: var(--color-bg-page); stroke-width: 1.6; }
+.fm-chorro { fill: color-mix(in srgb, var(--cat-blue) 40%, var(--color-bg-page)); stroke: none; }
+.fm-hilo { fill: none; stroke: color-mix(in srgb, var(--cat-blue) 56%, var(--color-bg-page)); stroke-width: 2.4; stroke-dasharray: 22 8; }
+.fm-gota { fill: color-mix(in srgb, var(--cat-blue) 82%, var(--color-bg-page)); stroke: none; }
+.fm-gota__brillo { fill: none; stroke: rgba(255, 255, 255, .8); stroke-width: 1.6; stroke-linecap: round; }
+.fm-sombra { fill: var(--color-bg-page); stroke: color-mix(in srgb, var(--cat-blue) 82%, var(--color-bg-page)); stroke-width: 2; stroke-dasharray: 3 2.6; }
+.fm-charco { fill: color-mix(in srgb, var(--cat-blue) 52%, var(--color-bg-page)); stroke: none; }
 
-.fm-nivel {
-  fill: none;
-  stroke: var(--fm-gris);
-  stroke-width: 1.1;
-}
+/* ---------- El tubo, sus medidores y la marca del gasto ---------- */
+.fm-pared { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-linejoin: round; }
+.fm-vidrio { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; stroke-linejoin: round; }
+.fm-marca { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-dasharray: 7 5; }
+.fm-cuadro { fill: none; stroke: var(--color-border-strong); stroke-width: 1.6; }
+.fm-guia { fill: none; stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.fm-guia--fina { stroke-width: 1.6; }
+.fm-curva { fill: none; stroke: var(--color-text-meta); stroke-width: 2; stroke-dasharray: 5 5; }
+.fm-punto { fill: var(--color-accent); stroke: none; }
 
-/* Las partículas que viajan con el agua del tubo. */
-.fm-particula { fill: var(--fm-oscuro); stroke: none; }
+/* ---------- El banco, el piso y el muro ---------- */
+.fm-banco { fill: #b58a5b; stroke: none; }
+.fm-suelo { fill: color-mix(in srgb, var(--color-text-meta) 42%, var(--color-bg-page)); stroke: none; }
+.fm-muro { fill: color-mix(in srgb, var(--color-text-meta) 30%, var(--color-bg-page)); stroke: none; }
 
-/* Los chorros y sus gotas: llenos, sin transparencia, para que el de en medio tape al de arriba donde se cruzan. */
-.fm-chorro {
-  fill: none;
-  stroke: var(--fm-chorro);
-  stroke-width: 3;
-  stroke-linecap: butt;
-  stroke-linejoin: round;
-}
+/* ---------- El aire, las hojas y la cortina ---------- */
+.fm-aire { fill: none; stroke: color-mix(in srgb, var(--cat-blue) 58%, var(--color-bg-page)); stroke-width: 3; stroke-linecap: round; }
+.fm-hoja { fill: #fffdf8; stroke: #b9b1a4; stroke-width: 1.2; stroke-linejoin: round; }
+.fm-hoja__filo { fill: none; stroke: #8f877a; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.fm-palito { fill: none; stroke: #a57b4c; stroke-width: 5; stroke-linecap: round; }
+.fm-cortina { fill: #d9e3e0; fill-opacity: .92; stroke: #9db3ad; stroke-width: 1.2; stroke-linejoin: round; }
+.fm-cortina__doblez { fill: none; stroke: #b9cbc6; stroke-width: 1.6; }
+.fm-cortina__filo { fill: none; stroke: #7d9790; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.fm-perfume { fill: #d79b3c; stroke: none; }
 
-.fm-gota { fill: var(--fm-chorro); stroke: none; }
+/* ---------- La miel, las moléculas, el mercurio, el jabón y el alambre ---------- */
+.fm-miel { fill: #c98a2b; fill-opacity: .82; stroke: none; }
+.fm-miel--tibia { fill: #e6b04a; fill-opacity: .74; }
+.fm-miel__linea { fill: none; stroke: #9a641a; stroke-width: 2; }
+.fm-lupa { fill: var(--color-bg-page); stroke: none; }
+.fm-lupa__orilla { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.fm-lupa__mira,
+.fm-lupa__guia { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.5; }
+.fm-molecula { fill: color-mix(in srgb, var(--cat-blue) 46%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--cat-blue) 80%, var(--color-bg-page)); stroke-width: 1.4; }
+.fm-molecula--esta { fill: color-mix(in srgb, var(--cat-blue) 86%, var(--color-bg-page)); }
+.fm-mercurio { fill: #a4a9ae; stroke: none; }
+.fm-mercurio__linea { fill: none; stroke: #5f6469; stroke-width: 2; }
+.fm-tubito { fill: color-mix(in srgb, var(--color-text-meta) 6%, var(--color-bg-page)); stroke: none; }
+.fm-tubito__hueco { fill: var(--color-bg-page); stroke: none; }
+.fm-tubito__pared { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.2; }
+.fm-jabon { fill: #7fa556; stroke: none; }
+.fm-acero { fill: #a9b0b5; stroke: #59626a; stroke-width: 1.6; }
+.fm-onda { fill: none; stroke: #fff; stroke-width: 2.4; }
+.fm-hoyo { fill: #2f5f80; fill-opacity: .2; stroke: none; }
+.fm-nada { stroke: none; }
 
-/* ---------- El tubo y sus piezómetros ---------- */
-.fm-pared {
-  fill: none;
-  stroke: var(--fm-oscuro);
-  stroke-width: 2;
-  stroke-linecap: butt;
-  stroke-linejoin: round;
-}
-
-/* La guía punteada que lleva el nivel de la izquierda hasta la llave que mide lo que baja. */
-.fm-guia {
-  fill: none;
-  stroke: var(--fm-gris);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-.fm-llave {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.4;
-}
-
-/* ---------- La botella ---------- */
-.fm-piso {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1.6;
-}
-
-.fm-regla {
-  fill: none;
-  stroke: var(--fm-gris);
-  stroke-width: 1;
-}
-
-/* Las paredes del bote, de 4 px: la derecha lleva los tres agujeros. */
-.fm-bote {
-  fill: none;
-  stroke: var(--fm-oscuro);
-  stroke-width: 4;
-  stroke-linecap: butt;
-  stroke-linejoin: miter;
-}
-
-.fm-tubo-llave {
-  fill: none;
-  stroke: var(--fm-oscuro);
-  stroke-width: 4;
-  stroke-linecap: butt;
-  stroke-linejoin: round;
-}
-
-.fm-tapon { fill: var(--fm-oscuro); stroke: none; }
-
-/* Dónde cae cada chorro. */
-.fm-marca {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
-}
-
-/* ---------- Las flechas de velocidad ---------- */
-.fm-flecha {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2;
-  stroke-linecap: butt;
-}
-
-.fm-flecha__punta { fill: var(--color-accent); stroke: none; }
-
-/* ---------- Los letreros: en la letra del texto ---------- */
-.fm-rotulo {
-  fill: var(--fm-gris);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.fm-valor {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-body);
-  font-size: 12.5px;
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--font-weight-medium);
-  stroke: none;
-}
-
-/* Lo que baja la presión y dónde caen los chorros: lo que la escena quiere que se vea. */
-.fm-valor--fuerte {
-  fill: var(--color-accent);
-  font-weight: var(--font-weight-semibold);
-}
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .fm-rotulo,
-  .fm-valor { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-fm[data-quieta] * { transition: none !important; }
+[data-theme="dark"] .fm-hoja { fill: #ddd6c9; stroke: #8f877a; }
+[data-theme="dark"] .fm-cortina { fill: #8fa6a0; stroke: #6d857f; }
+[data-theme="dark"] .fm-cortina__doblez { stroke: #75908a; }
+[data-theme="dark"] .fm-cortina__filo { stroke: #c4d5d0; }
+[data-theme="dark"] .fm-mercurio__linea { stroke: #d4d8db; }
 
 /* ---------- Litros, cm² y minutos con paréntesis, igual que en Conversiones y Densidad y presión ----------
    La unidad que se cancela lleva su raya en el acento, y cada paréntesis es tan alto como su fracción; el
@@ -194,38 +123,30 @@
 .fm-paso > .editorial-note + .editorial-note { margin-top: var(--space-4); }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha
-   (data-figura="amplia"), y su frase y «Repetir» a la izquierda. */
-html[data-proyeccion] .es-proyectada .escena-fm {
-  width: 100%;
-  height: auto;
-  max-height: calc(var(--u) * 40);
-}
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 24); }
 
-/* En la tele, los letreros de las escenas, la frase que acompaña a las escenas, los planteos de los
-   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos y ρ de verdad.
-   Ninguna escena mide sus textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .fm-rotulo,
-html[data-proyeccion] .es-proyectada .fm-valor,
-html[data-proyeccion] .es-proyectada .leccion-texto,
+/* Lo que va diciendo el dibujo, los planteos de los ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin
+   adornos y ρ de verdad. */
+html[data-proyeccion] .es-proyectada .ba-dice,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
+html[data-proyeccion] .es-proyectada .ba-dice { font-variant-numeric: tabular-nums; }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. La de Torricelli, en cuatro
-   (lo hondo · → · la rapidez), como las conversiones de Densidad y presión. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
+/* Las fórmulas van en dos columnas: el rótulo y lo que dice. */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:has(.tele-formulas__flecha)) { grid-template-columns: repeat(4, auto); }
 
-/* La ecuación de Bernoulli completa es la fórmula más larga de la lección: va a 3 u, en un solo renglón, también
-   en 4:3. */
+/* Sobre un dibujo ancho, las fórmulas en fila no se pegan a la frase. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho .tele-formulas.tele-formulas--fila { grid-template-columns: none; margin-top: calc(var(--u) * 1); }
+
+/* La ecuación de Bernoulli completa es la fórmula más larga de la lección: va a 3 u, en un solo renglón, también en 4:3. */
 html[data-proyeccion] .es-proyectada .tele-formulas.fm-larga { font-size: calc(var(--u) * 3); }
 
-/* Las cuentas del pizarrón traen renglones largos (los paréntesis de los cm²): con las columnas a
-   5 u, y no a 8, caben en 4:3. */
+/* Las cuentas del pizarrón traen renglones largos (los paréntesis de los cm²): con las columnas a 5 u, y no a 8, caben en 4:3. */
 html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas
-   largas no se salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la
+   derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
