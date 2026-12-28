@@ -96,6 +96,8 @@ export const medirTele = () => {
       const d = document.querySelector('.es-proyectada');
       const cb = document.querySelector('.proyeccion-controles').getBoundingClientRect();
       let fuera = 0, tapa = 0;
+      // hasta dónde se ve lo que hay en un <svg>: el que va dentro de otro dibujo recorta a su medida, y Chrome da por su caja la de lo que trae adentro
+      const hasta = s => { if (!s || getComputedStyle(s).overflow === 'visible') return { left: -Infinity, top: -Infinity, bottom: Infinity, right: Infinity }; if (!s.ownerSVGElement) return s.getBoundingClientRect(); const M = s.parentNode.getScreenCTM(), [x, y, w, h] = ['x', 'y', 'width', 'height'].map(k => s[k].baseVal.value), P = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => new DOMPoint(a, b).matrixTransform(M)), X = P.map(p => p.x), Y = P.map(p => p.y); return { left: Math.min(...X), right: Math.max(...X), top: Math.min(...Y), bottom: Math.max(...Y) }; };
       d.querySelectorAll('*').forEach(el => {
         const b = el.getBoundingClientRect();
         if (!b.width || !b.height) return;
@@ -103,10 +105,10 @@ export const medirTele = () => {
         if (cs.visibility === 'hidden') return;
         const dentroDeUnDibujo = el.closest('svg');
         if (dentroDeUnDibujo && !el.matches('text, image') || parseFloat(cs.opacity) === 0) return;
-        const caja = dentroDeUnDibujo && getComputedStyle(dentroDeUnDibujo).overflow !== 'visible' ? dentroDeUnDibujo.getBoundingClientRect() : { bottom: Infinity, right: Infinity };
+        const caja = hasta(dentroDeUnDibujo);
         // una imagen puede sangrar por la orilla; una letra, no
         if (el.tagName !== 'image' && (Math.min(b.bottom, caja.bottom) > innerHeight + 1 || Math.min(b.right, caja.right) > innerWidth + 1)) fuera++;
-        if ((dentroDeUnDibujo || el.matches('p, li, td, th, h2, h3, button, img')) && Math.min(b.right, cb.right) - Math.max(b.left, cb.left) > 12 && Math.min(b.bottom, cb.bottom) - Math.max(b.top, cb.top) > innerHeight * .015) tapa++;   // rozarlos no es taparlos
+        if ((dentroDeUnDibujo || el.matches('p, li, td, th, h2, h3, button, img')) && Math.min(b.right, caja.right, cb.right) - Math.max(b.left, caja.left, cb.left) > 12 && Math.min(b.bottom, caja.bottom, cb.bottom) - Math.max(b.top, caja.top, cb.top) > innerHeight * .015) tapa++;   // rozarlos no es taparlos, y lo recortado no se ve
       });
       const k = d.querySelector('.lesson-section__kicker, .eyebrow, .pantalla-contexto');
       const z = [d, ...d.querySelectorAll('*')].map(n => parseFloat(n.style.zoom) || 1).reduce((a, b) => Math.min(a, b), 1);
@@ -309,8 +311,9 @@ async function recorrerTele(pg, opciones, medir, recibir) {
   }
   throw new Error('No se terminó el recorrido en 120 pasos');
 }
-export function resumirPeso(recursos, topes) {
-  const tipos = {};
+export function resumirPeso(todos, topes) {
+  // se mide sin caché, y así una imagen repetida se pide otra vez; en un celular de verdad cada archivo se baja una sola vez
+  const recursos = [...todos.reduce((m, r) => (m.has(r.url) && m.get(r.url).bytes >= r.bytes ? m : m.set(r.url, r)), new Map()).values()], tipos = {};
   for (const r of recursos) tipos[r.tipo] = (tipos[r.tipo] || 0) + r.bytes;
   const bytes = recursos.reduce((s, r) => s + r.bytes, 0);
   const avisos = recursos.filter(r => r.tipo === 'Image' && r.bytes > topes.imagenKB * 1024).map(r => `imagen ${(r.bytes / 1024).toFixed(1)} KB: ${r.url}`);
