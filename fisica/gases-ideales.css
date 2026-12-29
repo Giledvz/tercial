@@ -1,155 +1,107 @@
-/* Los gases ideales · estilos propios de la lección: las dos escenas (un cilindro con émbolo y 30 partículas, que se
-   aprieta con la temperatura fija y luego se calienta con el volumen fijo), la gráfica de P contra V del puente con la
-   mate, los mL y los mmHg que se pasan con un paréntesis, la tabla de Compara y su letra en la tele. El molde vive en
-   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
-   Un solo acento: las partículas, que son el gas; la columna del termómetro, y la flama, que lo calienta. El cilindro,
-   el émbolo, el medidor de presión, el tubo, las marcas y los pernos son neutros; las lecturas van del color del texto,
-   y los grados Celsius, un tono más claro. */
+/* Los gases ideales · estilos propios de la lección: sus dibujos (piezas-gases-ideales.js), los mL y los mmHg que se pasan con un
+   paréntesis, la tabla de Compara y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos.
+   En el color del nivel, el gas: sus partículas, su rectángulo y la columna del termómetro. En gris, los ejes y las medidas. Los demás
+   colores son los de las cosas. */
 
-.escena-gi {
-  --gi-metal: color-mix(in srgb, var(--color-text-secondary) 45%, var(--color-bg-page));
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- El gas ---------- */
+.gi-bola { fill: var(--color-accent); stroke: none; }
+.gi-papel .gi-bola { fill: #6e3226; }
+/* La carátula del manómetro: sus números y sus rayas, siempre oscuros, porque el papel del dibujo es claro también de noche. */
+.gi-mano { --gi-papel: #eadac1; }
+.gi-estela { stroke: var(--color-accent); stroke-linecap: round; }
+.gi-golpe { stroke: var(--color-accent); stroke-width: 5; stroke-linecap: round; }
 
-/* ---------- El cilindro, el émbolo, el medidor, el termómetro y el mechero ---------- */
-.gi-pared {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 5;
-  stroke-linejoin: miter;
-  stroke-linecap: butt;
-}
+/* ---------- El cilindro y la parrilla ---------- */
+.gi-vidrio { fill: #b9d3e4; stroke: none; }
+.gi-lumbre { fill: #ee5a24; stroke: none; }
+.gi-perilla { stroke: #efe7d6; stroke-width: 2.6; stroke-linecap: round; }
+.gi-perno { stroke: #54504b; stroke-width: 8; stroke-linecap: butt; }
+[data-theme="dark"] .gi-perno { stroke: #a39c92; }
 
-.gi-tubo {
-  fill: none;
-  stroke: var(--gi-metal);
-  stroke-width: 3;
-  stroke-linejoin: round;
-}
+/* ---------- El rectángulo: de ancho, el volumen; de alto, la presión ---------- */
+.gi-area { fill: color-mix(in srgb, var(--color-accent) 15%, var(--color-bg-page)); stroke: none; }
+.gi-orilla { fill: none; stroke: var(--color-accent); stroke-width: 2.4; }
+.gi-reja { fill: none; stroke: color-mix(in srgb, var(--color-accent) 44%, var(--color-bg-page)); stroke-width: 1; }
+.gi-antes { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.gi-eje { stroke: var(--color-border-strong); stroke-width: 1.8; }
+.gi-hilo { fill: none; stroke: var(--color-text-meta); stroke-width: 1.4; stroke-dasharray: 3 5; }
 
-.gi-marca {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: butt;
-}
+/* ---------- El termómetro ---------- */
+.gi-termo { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.gi-columna { fill: var(--color-accent); stroke: none; }
 
-.gi-embolo rect {
-  fill: var(--gi-metal);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1;
-}
+/* ---------- Las columnas, las fichas y las gráficas ---------- */
+.gi-mas { fill: var(--color-accent); stroke: none; }
+.gi-ficha { fill: color-mix(in srgb, var(--color-accent) 24%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 1.8; }
+.gi-curva { fill: none; stroke: var(--color-accent); stroke-width: 3.4; stroke-linecap: round; }
+.gi-curva--falta { stroke-width: 2.6; stroke-dasharray: 3 8; }
+.gi-tangente { fill: none; stroke: var(--color-text-primary); stroke-width: 3; stroke-linecap: round; }
+.gi-pauta { stroke: var(--color-border-subtle); stroke-width: 1; }
+.gi-guia { fill: none; stroke: var(--color-accent); stroke-width: 2.2; }
+.gi-hueco { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2.4; }
 
-.gi-perno,
-.gi-mechero {
-  fill: var(--color-text-secondary);
-  stroke: none;
-}
+/* ---------- Los moles, el cubo y las dos unidades ---------- */
+.gi-capa { fill: color-mix(in srgb, var(--color-accent) 17%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 1.6; }
+.gi-capa--dos { fill: color-mix(in srgb, var(--color-accent) 32%, var(--color-bg-page)); }
+.gi-cubo { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linejoin: round; }
+.gi-cubo--atras { stroke: var(--color-border-strong); stroke-width: 1.6; }
+.gi-atomo { fill: #dfe6ea; stroke: #6f7a80; stroke-width: 1; }
+.gi-atomo--o { fill: #c8452f; stroke: #8d2a1a; }
+.gi-atomo--c { fill: #4d4a48; stroke: #2b2928; }
+.gi-area--lado { fill: color-mix(in srgb, var(--color-accent) 9%, var(--color-bg-page)); }
+.gi-franja { stroke: var(--color-accent); stroke-width: 1.4; }
+.gi-lado { stroke: var(--color-accent); stroke-width: 8; }
+.gi-una { fill: var(--color-accent); stroke: none; }
+.gi-vaso { fill: none; stroke: #8fb4c9; stroke-width: 3; }
+.gi-agua { fill: #7fb5d6; stroke: none; }
+.gi-mercurio { fill: #8f979e; stroke: none; }
+.gi-nivel { stroke: var(--color-bg-page); stroke-width: 2; stroke-dasharray: 7 6; }
+.gi-frio { fill: #7db4dc; stroke: none; }
+/* El cubo completo se toca con el dedo: su asa no se dibuja. */
+.gi-toca .fg-asa__punto { fill: transparent; stroke: none; }
+.gi-toca:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+html[data-proyeccion] .es-proyectada .gi-toca .fg-asa__halo { animation: none; }
 
-.gi-medidor {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-}
+/* ---------- El manómetro: su carátula es de papel, de día y de noche ---------- */
+.gi-raya { stroke: #4a4038; stroke-width: 1.6; }
+.gi-raya--m { stroke-width: 3; }
+.gi-aguja { fill: #a3341f; stroke: none; }
+.fg-t.gi-caratula { fill: #3b332c; stroke: var(--gi-papel, var(--color-bg-page)); stroke-width: 5px; font-size: 21px; font-weight: var(--font-weight-medium); }
 
-.gi-aguja {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
+/* ---------- La energía, el gas ideal y los golpes ---------- */
+.gi-barra { fill: color-mix(in srgb, var(--color-accent) 34%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 2; }
+.gi-ventana { fill: none; stroke: var(--color-border-strong); stroke-width: 2; }
+.gi-recuadro { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.gi-corte { stroke: #2f6660; stroke-width: 2.4; }
+.gi-hueca { fill: none; stroke: var(--color-text-meta); stroke-width: 1.4; }
+.gi-anillo { fill: none; stroke: var(--color-accent); stroke-width: 3; }
+.gi-tira { fill: color-mix(in srgb, var(--color-text-meta) 7%, var(--color-bg-page)); stroke: none; }
+.gi-golpes { fill: none; stroke: var(--color-accent); stroke-width: 2.4; }
+.gi-traza { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linejoin: round; }
+.gi-media { stroke: var(--color-text-primary); stroke-width: 2.4; stroke-dasharray: 9 6; }
 
-.gi-eje { fill: var(--color-text-primary); stroke: none; }
+/* ---------- Al leer ---------- */
+/* La tabla: cada dibujo, junto a su nombre. */
+.gi-junto { white-space: nowrap; }
+.gi-cabeza { display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.gi-cabeza > svg { flex: none; width: 2.6rem; height: 2.6rem; }
+@media (max-width: 36rem) { html:not([data-proyeccion]) .gi-cabeza { flex-direction: column; align-items: flex-start; gap: var(--space-1); } }
+/* Los tres retratos, uno junto a otro, también en el celular. */
+html:not([data-proyeccion]) .ba-casos.gi-retratos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); max-width: 34rem; }
 
-.gi-termo-tubo {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.5;
-}
+/* ---------- Las letras ---------- */
+.fg-t.gi-num { fill: var(--color-text-meta); font-size: 18px; }
+.fg-t.gi-nombre { fill: var(--color-text-secondary); font-size: 19px; }
+.fg-t.gi-lee { fill: var(--color-text-primary); font-size: 23px; font-weight: var(--font-weight-medium); }
 
-.gi-termo-bulbo {
-  fill: var(--color-accent);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.5;
-}
-
-/* Las partículas, la columna del termómetro y la flama: el acento. */
-.gi-termo-columna,
-.gi-particula,
-.gi-flama {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-/* ---------- Los letreros ---------- */
-.gi-lectura,
-.gi-nombre {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.gi-lectura {
-  fill: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.gi-nombre { fill: var(--color-text-secondary); }
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .gi-lectura,
-  .gi-nombre { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-gi[data-quieta] * { transition: none !important; }
-
-/* ---------- La gráfica del puente: P contra V con la temperatura fija ---------- */
-.gi-hip {
-  display: block;
-  width: 100%;
-  max-width: 22rem;
-  height: auto;
-  margin-inline: auto;
-}
-
-.gi-hip-figura { margin-block: var(--space-6); }
-
-.gi-hip__eje {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-}
-
-.gi-hip__guia {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-.gi-hip__curva {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.gi-hip__punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
-
-.gi-hip__texto,
-.gi-hip__rotulo {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.gi-hip__texto { fill: var(--color-text-secondary); }
-.gi-hip__rotulo { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.fg-t.gi-en-una { fill: var(--color-bg-page); stroke: none; font-weight: var(--font-weight-medium); }
+.fg-t.gi-caratula--chica { font-size: 17px; stroke-width: 4px; }
+.fg-t.gi-grado { font-size: 33px; }
+.fg-t.gi-lee--acento { fill: var(--color-accent); }
+.fg-t.gi-presion { fill: var(--color-accent); font-size: 34px; font-weight: var(--font-weight-medium); }
+.fg-t.gi-letra { fill: var(--color-accent); font-size: 38px; font-weight: var(--font-weight-medium); }
+.fg-t.gi-letra--raya { stroke-width: 9px; }
 
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
@@ -217,55 +169,56 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
-   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
-html[data-proyeccion] .es-proyectada .escena-gi {
-  width: 100%;
-  height: auto;
-}
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 19); }
+/* Los tres retratos, altos y alineados con su nombre. */
+html[data-proyeccion] .es-proyectada .gi-retratos > .tele-caso > svg[viewBox] { justify-self: start; width: auto; min-width: 0; height: calc(var(--u) * 23); }
+html[data-proyeccion] .es-proyectada .gi-despejes { --crece: 4.2; }
 
-/* La gráfica del puente va en una columna «compacta», que mide lo que ella: se le da su alto y el ancho sale del
-   viewBox, como la prensa de Densidad y presión. */
-html[data-proyeccion] .es-proyectada .gi-hip {
-  width: auto;
-  max-width: none;
-  height: calc(var(--u) * 30);
-}
-
-html[data-proyeccion] .es-proyectada .gi-hip-figura { margin: 0; }
-
-/* En la tele, los letreros de las escenas y de la gráfica, la frase que las acompaña, la tabla, los planteos de los
-   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus
-   textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .gi-lectura,
-html[data-proyeccion] .es-proyectada .gi-nombre,
-html[data-proyeccion] .es-proyectada .gi-hip__texto,
-html[data-proyeccion] .es-proyectada .gi-hip__rotulo,
+/* La frase de las escenas, los planteos de los ejemplos, la tabla y las preguntas del reto van con la letra de las cuentas: cifras sin
+   adornos. */
 html[data-proyeccion] .es-proyectada .leccion-texto,
 html[data-proyeccion] .es-proyectada .gi-tabla,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas se
-   quedan del tamaño de los demás rótulos. */
+/* La tabla de Compara se lee de lejos, y cada dibujo va junto a su nombre. */
 html[data-proyeccion] .es-proyectada .gi-tabla thead th { font-size: calc(var(--u) * 1.6); }
-html[data-proyeccion] .es-proyectada .gi-tabla td { font-size: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .gi-tabla td { font-size: calc(var(--u) * 2.4); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .gi-cabeza { display: flex; align-items: center; gap: calc(var(--u) * 1.3); }
+html[data-proyeccion] .es-proyectada .gi-cabeza > svg[viewBox] { flex: none; width: auto; height: calc(var(--u) * 6.4); margin: 0; }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las que convierten (rótulo · antes →
-   después), en cuatro. Una fórmula sola, sin rótulo, en una. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Lo que va de un valor a otro, en cuatro (rótulo · antes → después). */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
 html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas.gi-formulas-una { grid-template-columns: auto; }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* «Así no» y «así sí», más cerca de lo que dicen: junto a un dibujo grande, el renglón más largo es el que decide el tamaño de la letra. */
+html[data-proyeccion] .es-proyectada .tele-contraste { column-gap: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .tele-contraste__marca { font-size: calc(var(--u) * 1.6); }
+
+/* Dichos con palabras, la etiqueta va arriba y el renglón se puede partir en dos: así la letra no se encoge. */
+html[data-proyeccion] .es-proyectada .tele-contraste.gi-pila { --crece: 3.5; grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * .3); text-wrap: balance; white-space: normal; }
+html[data-proyeccion] .es-proyectada .tele-contraste.gi-pila .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
+
+/* Lo mismo con las unidades: el nombre, arriba de su renglón. */
+html[data-proyeccion] .es-proyectada .tele-formulas.gi-arriba { grid-template-columns: auto; row-gap: calc(var(--u) * .5); }
+html[data-proyeccion] .es-proyectada .tele-formulas.gi-arriba p + p .tele-formulas__rotulo { margin-top: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .tele-formulas.gi-pasa { grid-template-columns: repeat(3, auto); row-gap: calc(var(--u) * .5); }
+html[data-proyeccion] .es-proyectada .tele-formulas.gi-pasa .tele-formulas__rotulo { grid-column: 1 / -1; }
+html[data-proyeccion] .es-proyectada .tele-formulas.gi-pasa p + p .tele-formulas__rotulo { margin-top: calc(var(--u) * 1.6); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* El porqué del reto es prosa: en la tele, su fracción va en línea, 12.3/24.6, no apilada a media frase; y el
-   paréntesis de los mL y los mmHg, del alto del renglón. */
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 12.3/24.6, no apilada a media frase; y el paréntesis de los mL y los
+   mmHg, del alto del renglón. */
 html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
@@ -274,9 +227,11 @@ html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; 
 html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
 html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+  /* «Así no» y «así sí», cada uno arriba de lo suyo: a un lado, el renglón largo se metía en el dibujo. */
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste { grid-template-columns: auto; row-gap: calc(var(--u) * .4); }
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
 }
