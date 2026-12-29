@@ -1,209 +1,114 @@
-/* El campo eléctrico y los condensadores · estilos propios de la lección: las dos escenas (la carga de prueba junto a
-   una esfera con carga, y el condensador que se carga con una pila), la figura de las líneas del campo de dos cargas,
-   los µC, los nC y los cm que se pasan con un paréntesis, la tabla de Compara y su letra en la tele. El molde vive en
-   /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
-   Un solo acento: las flechas de la fuerza y del campo, y los electrones que corren por los cables. Las esferas, los
-   soportes, la pila, el interruptor, las placas, sus signos y las líneas del campo son neutros; las lecturas van del
-   color del texto. Las letras de las cantidades van en cursiva (E, F, q, Q, C, V) y las unidades, derechas. */
+/* El campo eléctrico y los condensadores · estilos propios de la lección: sus dibujos (piezas-campo-electrico-condensadores.js), los µC, los
+   nC y los cm que se pasan con un paréntesis, la tabla de Compara y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   En el color del nivel, lo que hace la carga: la fuerza que siente, los electrones que se mueven y los cuadritos que guarda un condensador.
+   El campo va en gris: más oscuro, más fuerte. Los demás colores son los de las cosas. */
 
-.escena-cec {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- El campo: flechitas en todo el espacio ---------- */
+.cc-aire { --tono: var(--color-text-secondary); fill: var(--tono); stroke: var(--tono); stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.cc-aire--0 { --tono: color-mix(in srgb, var(--color-text-secondary) 34%, var(--color-bg-page)); stroke-width: 1.5; }
+.cc-aire--1 { --tono: color-mix(in srgb, var(--color-text-secondary) 46%, var(--color-bg-page)); stroke-width: 1.7; }
+.cc-aire--2 { --tono: color-mix(in srgb, var(--color-text-secondary) 59%, var(--color-bg-page)); stroke-width: 1.9; }
+.cc-aire--3 { --tono: color-mix(in srgb, var(--color-text-secondary) 72%, var(--color-bg-page)); stroke-width: 2.1; }
+.cc-aire--4 { --tono: color-mix(in srgb, var(--color-text-secondary) 86%, var(--color-bg-page)); stroke-width: 2.3; }
+.cc-aire--5 { stroke-width: 2.6; }
+/* Sobre el paisaje, los colores no cambian con el tema: el papel es el mismo de día y de noche. */
+.cc-dia { --color-accent: #6b3a2e; --color-bg-page: #f5efe4; --color-text-primary: #1f1a16; --color-text-secondary: #4a3f33; }
+[data-nivel="prepa"] .cc-dia { --color-accent: #c2410c; }
+.cc-aire--cielo { --tono: #2b5a78; stroke-width: 2.4; }
 
-/* ---------- La carga de prueba: la esfera, sus soportes, la cota y las flechas ---------- */
-.cec-esfera {
-  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
-  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
-  stroke-width: 1;
-}
+/* Las líneas del campo, y las que atrapa un cuadro. */
+.cc-linea { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.2; stroke-linejoin: round; }
+.cc-linea__punta { fill: var(--color-text-secondary); stroke: none; }
+.cc-rayo { fill: none; stroke: color-mix(in srgb, var(--color-text-secondary) 50%, var(--color-bg-page)); stroke-width: 1.3; }
+.cc-parche { fill: color-mix(in srgb, var(--color-text-meta) 9%, transparent); stroke: var(--color-text-meta); stroke-width: 1.3; stroke-linejoin: round; }
+.cc-parche--uno { fill: color-mix(in srgb, var(--color-accent) 24%, transparent); stroke: var(--color-accent); stroke-width: 2.8; }
+.cc-cruce { fill: var(--color-text-secondary); stroke: none; }
+.cc-cruce--si { fill: var(--color-accent); }
+.cc-frente { fill: color-mix(in srgb, var(--color-accent) 7%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--color-accent) 42%, var(--color-bg-page)); stroke-width: 2; }
+.cc-frente--si { fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg-page)); stroke: var(--color-accent); stroke-width: 3; }
 
-/* La carga de prueba, más chica y del mismo metal, un tono más oscura para distinguirla. */
-.cec-prueba {
-  fill: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
-  stroke: var(--color-text-secondary);
-  stroke-width: 1;
-}
+/* ---------- Las cargas ----------
+   La esfera completa se toma con el dedo: su asa no se dibuja. */
+.cc-signo { fill: none; stroke: #fff; stroke-linecap: round; }
+.cc-signo--sombra { stroke: rgb(28 22 18 / .62); }
+.cc-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.cc-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+/* Alrededor de una esfera, el aro que invita a tocar apenas crece: si se abriera como en un punto, parecería una onda. */
+html[data-proyeccion] .es-proyectada .cc-asa--grande .fg-asa__halo { animation-name: cc-late; }
+@keyframes cc-late { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.2); } }
+.cc-mesa { stroke: var(--color-border-strong); stroke-width: 3; stroke-linecap: round; }
+.cc-regla { fill: #ead5a6; stroke: #8a6a3c; stroke-width: 1.5; }
+.cc-regla__raya { fill: none; stroke: #5a4322; stroke-width: 1.4; }
+.fg-t.cc-t--regla { fill: #43300f; stroke: none; font-size: 17px; }
 
-.cec-brillo {
-  fill: var(--color-bg-page);
-  fill-opacity: .32;
-  stroke: none;
-}
+/* ---------- El tanque: de ancho, la capacitancia; su nivel, el voltaje, y cada cuadrito, carga ---------- */
+.cc-tanque { fill: none; stroke: var(--color-text-secondary); stroke-linejoin: miter; stroke-linecap: butt; }
+.cc-agua { fill: color-mix(in srgb, var(--color-accent) 20%, var(--color-bg-page)); stroke: none; }
+.cc-reja { fill: none; stroke: color-mix(in srgb, var(--color-accent) 50%, var(--color-bg-page)); stroke-width: 1.2; }
+.cc-nivel { stroke: var(--color-accent); stroke-width: 4; }
+.cc-tubo { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 4; }
+.cc-llave { fill: var(--color-bg-page); stroke: var(--color-text-primary); stroke-width: 3; }
+.cc-llave__mango { stroke: var(--color-text-primary); stroke-width: 6; stroke-linecap: round; }
+.cc-igualado { stroke: var(--color-accent); stroke-width: 2.2; stroke-dasharray: 9 7; }
+.cc-sombra { fill: color-mix(in srgb, var(--color-accent) 14%, transparent); stroke: var(--color-accent); stroke-width: 3; stroke-dasharray: 9 6; stroke-linejoin: round; }
 
-.cec-signo {
-  fill: none;
-  stroke: var(--color-bg-page);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
+/* ---------- Los circuitos ---------- */
+.cc-cable { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.8; stroke-linejoin: round; stroke-linecap: round; }
+.cc-cable--r { stroke: var(--color-text-primary); stroke-width: 3; }
+.cc-electrones { fill: none; stroke: var(--color-accent); stroke-width: 9; stroke-linecap: round; }
+.cc-placa { stroke: var(--color-text-primary); stroke-width: 5; }
+.cc-nodo { fill: var(--color-text-secondary); stroke: none; }
+.cc-metal { fill: #9aa3a9; stroke: #4b5359; stroke-width: 1.4; }
+.cc-aislante { fill: color-mix(in srgb, #d9b278 30%, var(--color-bg-page)); stroke: none; }
+.cc-polo { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.4; stroke-linecap: round; }
 
-.cec-signo--chico { stroke-width: 1.8; }
+/* Las placas vistas un poco desde arriba, y el plástico entre ellas. */
+.cc-losa { stroke: #4b5359; stroke-width: 1.2; stroke-linejoin: round; }
+.cc-losa--frente { fill: #9aa3a9; }
+.cc-losa--arriba { fill: #c9d0d4; }
+.cc-losa--lado { fill: #747d84; }
+.cc-plastico { stroke: #4f8597; stroke-width: 1.3; stroke-linejoin: round; }
+.cc-plastico--frente { fill: rgb(127 190 208 / .56); }
+.cc-plastico--arriba { fill: rgb(176 220 232 / .56); }
+.cc-plastico--lado { fill: rgb(88 152 172 / .56); }
 
-.cec-soporte {
-  fill: color-mix(in srgb, var(--color-border-strong) 70%, var(--color-bg-page));
-  stroke: none;
-}
+/* ---------- La curva, la escala y el punto decimal ---------- */
+.cc-curva { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
+.cc-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.cc-zona { fill: color-mix(in srgb, #e6b23e 24%, var(--color-bg-page)); stroke: none; }
+.cc-zona__orilla { stroke: #c08a1e; stroke-width: 2.4; stroke-dasharray: 9 7; }
+.cc-chispa { fill: none; stroke: #dd9a12; stroke-width: 5; stroke-linejoin: miter; stroke-linecap: round; }
+.cc-marca { stroke: var(--color-bg-page); stroke-width: 2; }
+.cc-marca--mal { fill: var(--color-text-secondary); }
+.cc-marca--bien { fill: var(--color-accent); }
+.cc-punto { fill: var(--color-accent); stroke: none; }
+.cc-salto { fill: none; stroke: var(--color-accent); stroke-width: 2.4; stroke-linecap: round; }
 
-.cec-mesa {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
+/* ---------- Las letras ---------- */
+.cc-i { font-style: italic; }
+.fg-t.cc-nombre { fill: var(--color-text-secondary); font-size: 19px; }
+.fg-t.cc-en-aislante { stroke: color-mix(in srgb, #d9b278 30%, var(--color-bg-page)); }
+.fg-t.cc-en-zona { stroke: color-mix(in srgb, #e6b23e 24%, var(--color-bg-page)); }
+.fg-t.cc-lee { fill: var(--color-text-primary); font-size: 23px; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.cc-letra { fill: var(--color-text-primary); font-size: 28px; font-weight: var(--font-weight-medium); }
+.fg-t:is(.cc-nombre, .cc-lee, .cc-letra).fg-t--acento { fill: var(--color-accent); }
+.fg-t.cc-en-agua { fill: var(--color-accent); stroke: color-mix(in srgb, var(--color-accent) 20%, var(--color-bg-page)); font-size: 34px; font-weight: var(--font-weight-medium); }
+.fg-t.cc-cifra { fill: var(--color-text-primary); font-size: 46px; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.cc-cifra--media { font-size: 31px; }
+.cc-exp { fill: var(--color-accent); font-size: .68em; }
+.fg-t.cc-cifra.fg-t--acento { fill: var(--color-accent); }
+.fg-t.cc-t--pot { font-size: 21px; }
+.fg-t.cc-borne { fill: var(--color-text-primary); font-size: 27px; font-weight: var(--font-weight-medium); }
+.fg-t.cc-en-pila { fill: #33240c; stroke: none; font-size: 23px; font-weight: var(--font-weight-medium); }
+.fg-t.cc-en-pila--coche { fill: #f3ead9; }
+.fg-t.cc-cuenta { font-size: 27px; font-weight: var(--font-weight-medium); }
+.fg-t.cc-cuenta.fg-t--acento { fill: var(--color-accent); }
+.cc-raya { stroke: var(--color-accent); stroke-width: 2.4; }
+.fg-t.cc-igual { fill: var(--color-text-secondary); font-size: 34px; }
 
-.cec-cota {
-  fill: none;
-  stroke: var(--color-text-meta);
-  stroke-width: 1.1;
-}
-
-.cec-cota__punta { fill: var(--color-text-meta); stroke: none; }
-
-/* Las flechas de la fuerza y del campo: el acento. */
-.cec-flecha {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-}
-
-.cec-flecha__punta { fill: var(--color-accent); stroke: none; }
-
-/* ---------- El condensador: los cables, la pila, el interruptor, las placas y sus cargas ---------- */
-.cec-cable {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* La pila, como en Los circuitos de resistencias: la placa larga es el +, la corta y gruesa, el −. */
-.cec-placa {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 2.4;
-  stroke-linecap: butt;
-}
-
-.cec-placa--corta { stroke-width: 5; }
-
-.cec-contacto {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.6;
-}
-
-.cec-cuchilla {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 2.4;
-  stroke-linecap: round;
-}
-
-/* Las placas del condensador: metal, neutras. */
-.cec-lamina {
-  fill: color-mix(in srgb, var(--color-text-secondary) 70%, var(--color-bg-page));
-  stroke: none;
-}
-
-/* Los + y los − de las placas: del color del texto. */
-.cec-carga {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-}
-
-/* Las líneas del campo entre las placas: rectas, finas y neutras, con su punta hacia la placa −. */
-.cec-linea {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.3;
-  stroke-linecap: butt;
-}
-
-.cec-linea__punta { fill: var(--color-text-secondary); stroke: none; }
-
-.cec-electron {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-/* ---------- Los letreros ---------- */
-.cec-lectura,
-.cec-nombre,
-.cec-rotulo,
-.cec-signo-texto {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.cec-lectura {
-  fill: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.cec-signo-texto {
-  fill: var(--color-text-primary);
-  font-size: 14px;
-  font-weight: var(--font-weight-medium);
-}
-
-.cec-nombre { fill: var(--color-text-secondary); }
-.cec-rotulo { fill: var(--color-text-meta); }
-
-/* Las letras de las cantidades, en cursiva; el subíndice, más chico (la escena lo baja 3 px). */
-.cec-letra { font-style: italic; }
-.cec-sub { font-size: .75em; }
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .cec-lectura,
-  .cec-nombre,
-  .cec-rotulo { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-cec[data-quieta] * { transition: none !important; }
-
-/* ---------- Las líneas del campo de dos cargas (figura fija, calculada) ---------- */
-.cec-lineas {
-  display: block;
-  width: 100%;
-  max-width: 26rem;
-  height: auto;
-  margin-inline: auto;
-}
-
-.cec-lineas-figura { margin-block: var(--space-6); }
-
-.cec-lineas__linea {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.cec-lineas__punta { fill: var(--color-text-secondary); stroke: none; }
-
-.cec-lineas__carga {
-  fill: color-mix(in srgb, var(--color-text-secondary) 62%, var(--color-bg-page));
-  stroke: color-mix(in srgb, var(--color-text-secondary) 80%, var(--color-bg-page));
-  stroke-width: 1;
-}
-
-.cec-lineas__signo {
-  fill: none;
-  stroke: var(--color-bg-page);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
+/* En la tabla de Compara, cada conexión con su dibujo. */
+.cec-tabla__grupo svg { display: block; width: 100%; max-width: 9rem; height: auto; }
 
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
@@ -284,53 +189,56 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
-   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
-html[data-proyeccion] .es-proyectada .escena-cec,
-html[data-proyeccion] .es-proyectada .cec-lineas {
-  width: 100%;
-  max-width: none;
-  height: auto;
-}
-
-html[data-proyeccion] .es-proyectada .cec-lineas-figura { margin: 0; }
-
-/* En la tele, los letreros de las escenas, la frase que las acompaña, la tabla, los planteos de los ejemplos y las
-   preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus textos: sólo
-   cambia la letra. */
-html[data-proyeccion] .es-proyectada .cec-lectura,
-html[data-proyeccion] .es-proyectada .cec-nombre,
-html[data-proyeccion] .es-proyectada .cec-rotulo,
-html[data-proyeccion] .es-proyectada .cec-signo-texto,
+/* La frase de las escenas, los planteos de los ejemplos, la tabla y las preguntas del reto van con la letra de las cuentas: cifras sin
+   adornos. */
 html[data-proyeccion] .es-proyectada .leccion-texto,
 html[data-proyeccion] .es-proyectada .cec-tabla,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas, un poco
-   más grandes que los demás rótulos; las celdas, a 2.4 u. */
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 24); }
+
+/* Los tanques de 3 y 6 µF, a la misma escala que en las demás pantallas. */
+html[data-proyeccion] .es-proyectada .cec-tanques > .tele-caso > svg[viewBox] { width: calc(var(--u) * 40); min-width: 0; height: calc(var(--u) * 30); }
+
+/* Los retratos empiezan donde empieza su nombre. */
+html[data-proyeccion] .es-proyectada .cec-nombres > .tele-caso > svg[viewBox] { width: calc(var(--u) * 18); min-width: 0; }
+
+/* La tabla de Compara se lee de lejos, y cada conexión va con su dibujo. */
 html[data-proyeccion] .es-proyectada .cec-tabla thead th { font-size: calc(var(--u) * 1.6); }
 html[data-proyeccion] .es-proyectada .cec-tabla tbody th { font-size: calc(var(--u) * 1.6); }
 html[data-proyeccion] .es-proyectada .cec-tabla td { font-size: calc(var(--u) * 2.4); }
 html[data-proyeccion] .es-proyectada .cec-tabla__que { width: 22%; }
+html[data-proyeccion] .es-proyectada .cec-tabla__grupo svg[viewBox] { width: calc(var(--u) * 13.3); max-width: none; height: calc(var(--u) * 6.3); margin: 0; }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Las que convierten (rótulo · antes →
-   después), en cuatro. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas.cec-formulas-una { grid-template-columns: auto; }
+html[data-proyeccion] .es-proyectada .cec-tabla .cec-tabla__grupo > * { vertical-align: middle; }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
+
+/* «Las letras de hoy» junto a su dibujo: en lista, cada letra con su nombre a un lado. */
+html[data-proyeccion] .es-proyectada .tele-formulas.tele-formulas--letras { --crece: 3.8; grid-template-columns: auto; row-gap: calc(var(--u) * .7); font-size: calc(var(--u) * 3.8); }
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p { grid-template-columns: calc(var(--u) * 5) auto; align-items: baseline; justify-items: start; }
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p > .tele-formulas__rotulo { font-size: calc(var(--u) * 2.4); }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* «Así no» y «así sí», más cerca de lo que dicen: junto a un dibujo grande, el renglón más largo es el que decide el tamaño de la letra. */
+html[data-proyeccion] .es-proyectada .tele-contraste { column-gap: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .tele-contraste__marca { font-size: calc(var(--u) * 1.6); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
-
-/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.06/(2 × 10⁻⁶), no apilada a media frase. Lo
-   de abajo que trae una cuenta va entre paréntesis (fr__d--par), y lo de arriba, si suma o resta (fr__n--par): las
-   clases las pone ejercicios-campo-electrico-condensadores.js. El paréntesis de los µC y los cm, del alto del
-   renglón. */
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 0.06/(2 × 10⁻⁶), no apilada a media frase. Lo de abajo que trae una
+   cuenta va entre paréntesis (fr__d--par), y lo de arriba, si suma o resta (fr__n--par): las clases las pone
+   ejercicios-campo-electrico-condensadores.js. El paréntesis de los µC y los cm, del alto del renglón. */
 html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
@@ -343,9 +251,11 @@ html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; 
 html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
 html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+  /* «Así no» y «así sí», cada uno arriba de lo suyo: a un lado, el renglón largo se metía en el dibujo. */
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste { grid-template-columns: auto; row-gap: calc(var(--u) * .4); }
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
 }

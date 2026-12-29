@@ -217,7 +217,16 @@
     // El ejemplo 1: 8 µC a 40 cm dan 4.5 × 10⁵ N/C; una carga de −2 µC ahí siente 0.9 N, hacia la esfera.
     'E:450000|F:0.9|Q:0.000008|q:0.000002|r:0.4',
     // El ejemplo 2: 4 µF y 12 µF en serie con 12 V: C_e = 3 µF, Q = 36 µC, 9 V y 3 V.
-    'Ce:0.000003|Cs:0.000004|Cs:0.000012|Q:0.000036|V:12|Vk:3|Vk:9'
+    'Ce:0.000003|Cs:0.000004|Cs:0.000012|Q:0.000036|V:12|Vk:3|Vk:9',
+    // Las cargas de 1 a 5 µC en el campo parejo de 5,000 N/C: cada µC siente 0.005 N.
+    'E:5000|F:0.005|F:0.01|F:0.015|F:0.02|F:0.025|q:0.000001|q:0.000002|q:0.000003|q:0.000004|q:0.000005',
+    // 2, 3 y 6 µF en paralelo con 6 V: C_e = 11 µF, y guardan 12, 18 y 36 µC, 66 en total.
+    'Ce:0.000011|Cp:0.000002|Cp:0.000003|Cp:0.000006|Q:0.000066|Qk:0.000012|Qk:0.000018|Qk:0.000036|V:6',
+    // Los mismos en serie con 12 V: C_e = 1 µF, 12 µC cada uno, y 6, 4 y 2 V.
+    'Ce:0.000001|Cs:0.000002|Cs:0.000003|Cs:0.000006|Q:0.000012|V:12|Vk:2|Vk:4|Vk:6',
+    // 3 y 6 µF con 9 V: en serie, 18 µC, 6 V y 3 V; en paralelo, 27 y 54 µC, 81 en total.
+    'Ce:0.000002|Cs:0.000003|Cs:0.000006|Q:0.000018|V:9|Vk:3|Vk:6',
+    'Ce:0.000009|Cp:0.000003|Cp:0.000006|Q:0.000081|Qk:0.000027|Qk:0.000054|V:9'
   ];
   // La hoja de Gil «Física 10 — Electricidad y magnetismo» (examenes-pdf/fisica-10.html) es de la ley de Coulomb. Dos
   // de sus problemas caben en cec-campo leídos con el campo, en los dos sentidos (el campo de una carga, en el lugar de
