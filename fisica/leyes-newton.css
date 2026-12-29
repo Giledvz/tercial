@@ -326,3 +326,15 @@ html[data-proyeccion] .newton-perp .tele-formulas { font-size: calc(var(--u) * 3
 /* Las trampas en el pizarrón traen renglones largos: con las columnas a 5 u, y no a 8, el «sí» y el
    «no» caben también en 4:3. */
 html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+
+/* ---------- La camioneta que acelera (primer ejemplo) ---------- */
+.newton-raya { stroke: var(--color-border-strong); stroke-width: 4; stroke-linecap: butt; }
+
+html:not([data-proyeccion]) .ejemplo > .leccion-figura:has([data-pieza]) { max-width: 30rem; }
+
+/* Cuánto vale la fuerza aparece con la respuesta; mientras, sólo se llama F. */
+.newton-antes { opacity: 0; }
+.newton-antes,
+.newton-resp { transition: opacity .6s ease; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .newton-resp { opacity: 0; }
+html[data-proyeccion] .es-proyectada .tele-respuesta:not(.es-revelado) ~ figure .newton-antes { opacity: 1; }

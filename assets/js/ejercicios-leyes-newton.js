@@ -90,7 +90,7 @@
 
   /* ---------- Lo que ya está resuelto en la lección (y en la tarea) no sale aquí ----------
      Huella de un ejercicio con números: las cantidades con unidad de su enunciado y de su respuesta,
-     en el SI y sin signo, ordenadas y unidas con «|»: «A:3|F:3600|M:1200|T:5|V:20|V:5». Las clases son
+     en el SI y sin signo, ordenadas y unidas con «|»: «A:3|F:4500|M:1500|T:5|V:20|V:5». Las clases son
      F fuerza o peso (N), M masa (kg), A aceleración (m/s², también g), V velocidad (m/s), T tiempo (s)
      y D ángulo (°). Los g pasan a kg, los cm/s² a m/s², los km/h a m/s y los min a s; las fracciones
      quedan como «3/2». Los números sin unidad (el 0 de «del reposo», el 4/5 de un coseno) y los que van
@@ -117,8 +117,8 @@
     'F:30|F:40|F:50',
     // Cuidado, las unidades: 500 g y 6 m/s², F = 3 N.
     'A:6|F:3|M:1/2',
-    // Ejemplo 1: 1,200 kg, de 18 km/h (5 m/s) a 72 km/h (20 m/s) en 5 s: a = 3 m/s² y F = 3,600 N.
-    'A:3|F:3600|M:1200|T:5|V:20|V:5',
+    // Ejemplo 1: 1,500 kg, de 18 km/h (5 m/s) a 72 km/h (20 m/s) en 5 s: a = 3 m/s² y F = 4,500 N.
+    'A:3|F:4500|M:1500|T:5|V:20|V:5',
     // Ejemplo 2: 20 kg, 80 N a 60°: F_x = 40 N, a = 2 m/s², F_y ≈ 69 N y P = 200 N.
     'A:2|D:60|F:200|F:40|F:69|F:80|M:20'
   ];

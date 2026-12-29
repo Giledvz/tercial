@@ -28,8 +28,8 @@ import { cota, flecha, grupo, linea, lleva, mezcla, miles, r1, r2, recta, traza,
 import { IL, ilustra, unico } from './ilustra.js?v=20261226-crv';
 import { YA, barra, blando, claro, con, cortinas, cuelgaDe, der, entre, escena, izq, lejosDeLaOrilla, seVe, sinMovimiento, sobre, tintaDe, va, veces, veloz, vuelve } from './escena.js?v=20261228';
 import { cocheLado } from './coche.js?v=20261226-coche';
-import { RAD, cuelga, hombroDe, marcha, postura } from './cuerpo.js?v=20261226';
-import { repartidor } from './repartidor.js?v=20261226';
+import { RAD, brazadas, marcha, postura } from './cuerpo.js?v=20261229';
+import { repartidor } from './repartidor.js?v=20261229';
 
 // Las ilustraciones de esta lección: cuánto mide cada una y, en sus propios puntos, lo que hace falta ubicar.
 Object.assign(IL, {
@@ -244,14 +244,14 @@ const iguales = con({ t: 0 }, { t: 5 }, {
 
 /* ---------- El impulso: una fuerza durante un tiempo ---------- */
 // La persona empuja el carrito: 10 N sobre 20 kg, 0.5 m/s cada segundo. Al soltarlo, ella se detiene y él sigue parejo.
-const EP = { INCLINA: 17 * RAD, HUECO: .47, BAJA: .03, GIRO: -50 * RAD };
+const EP = { INCLINA: 14 * RAD, HUECO: .47, GIRO: -50 * RAD, baja: .015 };
 // El carrito, de 1.16 m de largo, y dónde está su manubrio, en metros: atrás y a la altura de la cintura.
 const SU = { LARGO: 1.16, ALTO: 1.16 * 426 / 480, X: 1.16 * 40 / 480, Y: 1.16 * 396 / 480 };
 function empujando(x, m, baja) {
-  const cadera = [x + m.cadera[0], m.cadera[1]], inclina = EP.INCLINA * (1 - baja), p = [cadera[0] + EP.HUECO, SU.Y], hombro = hombroDe(cadera, inclina), q = [0, 1].map(i => { const c = cuelga(hombro, i ? .1 : -.06, .26), a = { p: [p[0] + (i ? 0 : .03), p[1]], g: EP.GIRO }; return { p: [mezcla(a.p[0], c.p[0], baja), mezcla(a.p[1], c.p[1], baja)], g: mezcla(a.g, c.g, baja), tipo: baja > .3 ? 'suelta' : 'puno' }; });
-  return postura({ cadera, inclina, cabeza: 4 * RAD * (1 - baja), pies: m.pies.map(r => [x + r[0], r[1], r[2]]), manos: q });
+  const cadera = [x + m.cadera[0], m.cadera[1]], inclina = mezcla(EP.INCLINA, 2 * RAD, baja) + m.cabeceo, p = [x + m.avance + EP.HUECO, SU.Y], q = brazadas(m, cadera, inclina).map((c, i) => { const a = { p: [p[0] + (i ? 0 : .03), p[1]], g: EP.GIRO }; return { p: [mezcla(a.p[0], c.p[0], baja), mezcla(a.p[1], c.p[1], baja)], g: mezcla(a.g, c.g, baja), tipo: baja > .3 ? 'suelta' : 'puno' }; });
+  return postura({ cadera, inclina, giro: m.giro, cabeza: 4 * RAD * (1 - baja), pies: m.pies.map(([a, ...r]) => [x + a, ...r]), manos: q });
 }
-const IM = { S: 104, Y: 236, X: .46, F: 10, M: 20, A: .5, U: 13.6, XB: 56, YB: 312, H: 40, PASOS: { 1: [.34, 1], 2: [.62, 2], 3: [.6, 5] }, FIN: 5.2 };
+const IM = { S: 104, Y: 236, X: .46, F: 10, M: 20, A: .5, U: 13.6, XB: 56, YB: 312, H: 40, PASOS: { 1: [.34, 1], 2: [.62, 2], 3: [.75, 4] }, FIN: 5.2 };
 // Cuánto ha caminado: mientras empuja, A t²/2; luego se detiene en un paso completo.
 function camina(T, t) { const [L, n] = IM.PASOS[T], D = L * n, d = IM.A * T * T / 2, v = IM.A * T, fr = 2 * (D - d) / v; return t <= T ? IM.A * t * t / 2 : t < T + fr ? d + v * (t - T) - v * (t - T) ** 2 / (2 * fr) : D; }
 const impulso = con({ T: 2, t: -1 }, { T: 2, t: 2.1 }, {
@@ -263,7 +263,7 @@ const impulso = con({ T: 2, t: -1 }, { T: 2, t: 2.1 }, {
     recta(capa, XB, YB, 30 * U, H, 'ba-h'); const b = barra(capa, 3, H), s = [1, 2, 3].map(i => rotulo(capa, XB + i * 10 * U, YB + H + 25, `${i} s`, 'fg-t--num')), nc = rotulo(capa, XB, YB - 13, '', 'tz-t', der);
     return {
       pinta: ({ T, t }) => {
-        const q = Math.max(0, t), e = Math.min(q, T), d = A * e * e / 2 + A * T * Math.max(0, q - T), [L, n] = PASOS[T]; quien(empujando(X, marcha(camina(T, q), L, n, EP.BAJA), va(q, T + .12, T + .8))); const x = x0 + d * S; lleva(car, x, Y);
+        const q = Math.max(0, t), e = Math.min(q, T), d = A * e * e / 2 + A * T * Math.max(0, q - T), [L, n] = PASOS[T]; quien(empujando(X, marcha(camina(T, q), L, n, EP), va(q, T + .12, T + .8))); const x = x0 + d * S; lleva(car, x, Y);
         const o = t > 0 && t < T ? Math.min(entre(t, 0, .15), 1 - entre(t, T - .1, T)) : 0, ym = Y - SU.Y * S, xm = x + SU.X * S + 9; f.ver(o); if (o) f(xm, ym, xm + 58, ym); claro(nf, o); pon(nf, { x: r1(xm + 36), y: r1(Y - h - 12) });
         const c1 = F * e; b(XB, YB, [0, 1, 2].map(i => { const k = clamp(e - i, 0, 1); return [k * F * U, 'a', k > .99 ? '10' : '']; })); s.forEach((r, i) => claro(r, e >= i + .99 ? 1 : 0)); escribe(nc, `C = ${num(c1, 0)} kg·m/s`);
         const g = q > T + .1 ? Math.min(entre(q, T + .1, T + .5), 1 - entre(x, 400, 470)) : 0; v(x + w * .55, Y - h - 14, A * T, `${num(A * T)} m/s`, g);

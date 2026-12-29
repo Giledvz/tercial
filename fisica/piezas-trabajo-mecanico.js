@@ -16,8 +16,8 @@
      camion     25 kg del piso a 1.2 m; la sube cuando se revela la respuesta. */
 import { arranca, clamp, crea, escribe, imana, num, pon, rotulo, suave } from '../assets/js/piezas.js?v=20261224-celular';
 import { circulo, cota, flecha, linea, mezcla, miles, r1, r2, recta, traza, ver } from './trazos.js?v=20261224-celular';
-import { CU, RAD, cuelga, gira, hombroDe, marcha, plantado, postura, recorrido } from './cuerpo.js?v=20261226';
-import { PALMA, repartidor } from './repartidor.js?v=20261226';
+import { CU, RAD, brazadas, cuelga, gira, hombroDe, marcha, plantado, postura, recorrido } from './cuerpo.js?v=20261229';
+import { PALMA, repartidor } from './repartidor.js?v=20261229';
 import { IL, ilustra } from './ilustra.js?v=20261226-crv';
 import { LARGO, cocheLado } from './coche.js?v=20261226-coche';
 
@@ -25,6 +25,8 @@ const der = { 'text-anchor': 'start' }, izq = { 'text-anchor': 'end' };
 const uno = v => clamp(v, 0, 1), r3 = v => Math.round(v * 1000) / 1000, deci = v => +(+v).toFixed(1);   // el mismo redondeo que «num»: la cuenta sale del número que se lee
 // El recorrido de quien camina: arranca y frena suave, y en medio va parejo.
 const camina = (D, seg, pausa = 900) => ({ de: () => 0, lineal: true, pasos: [[0, 0, pausa], [seg, seg * 1000, 0]], pone: t => ({ d: r3(recorrido(t, D, seg, Math.min(1.4, seg * .3))) }) });
+// los pies de «marcha», desde x
+const enX = (m, x) => m.pies.map(([a, ...q]) => [x + a, ...q]);
 const capas = p => ({ atras: crea('g', {}, p), cuerpo: crea('g', {}, p), carga: crea('g', {}, p), adelante: crea('g', {}, p) });
 // Una flecha encima de una ilustración: con su orilla del color de la página, para que se lea.
 const sobre = (p, c, h) => { const a = flecha(p, 'tm-borde', h), b = flecha(p, c, h); return (...q) => { a(...q); b(...q); }; };
@@ -37,19 +39,19 @@ function vacia(p, x, cero, w, h) { recta(p, x, cero - h, w, h, 'tm-vacia', { rx:
 
 /* ---------- Levantar: las posturas ----------
    La caja mide 0.40 m y sube derecha frente a la persona, con las manos en sus costados. Abajo dobla la cadera y las rodillas,
-   con la espalda derecha; conforme la caja sube, primero estira las piernas y luego se endereza. Cada renglón: la altura de
-   la caja, dónde va la cadera (desde los pies) y cuánto se inclina; entre uno y otro, una curva suave. */
+   con la espalda derecha y los brazos casi estirados; conforme la caja sube, primero estira las piernas y luego se endereza, y hasta el final dobla los codos. Cada renglón: la altura de
+   la caja, dónde va la cadera (desde los pies), cuánto se inclina y cuánto baja la cara, que va siguiendo a la caja; entre uno y otro, una curva suave. */
 const AL = { LADO: .40, LEJOS: .47 };
-const SUBE = [[0, -.29, .57, 64], [.2, -.31, .69, 57], [.4, -.27, .80, 45], [.6, -.17, .89, 28], [.8, -.07, .94, 12], [1.05, 0, .956, 1], [1.6, .02, .956, -3]];
+const SUBE = [[0, -.30, .60, 62, 32], [.2, -.30, .72, 54, 31], [.4, -.22, .84, 42, 29], [.6, -.14, .92, 25, 26], [.8, -.05, .955, 11, 21], [1.05, 0, .966, 1, 13], [1.6, .02, .966, -3, -7]];
 function entre(T, h) {
   const i = Math.max(0, Math.min(T.length - 2, T.findIndex((r, j) => j && h <= r[0]) - 1)), a = T[Math.max(0, i - 1)], b = T[i], c = T[i + 1], d = T[Math.min(T.length - 1, i + 2)], w = c[0] - b[0], t = uno((h - b[0]) / w), t2 = t * t, t3 = t2 * t;
   return b.slice(1).map((_, k) => { const p = k + 1, m0 = i ? (c[p] - a[p]) / (c[0] - a[0]) * w : c[p] - b[p], m1 = i < T.length - 2 ? (d[p] - b[p]) / (d[0] - b[0]) * w : c[p] - b[p]; return (2 * t3 - 3 * t2 + 1) * b[p] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * c[p] + (t3 - t2) * m1; });
 }
 // La caja mide «lado»; «dentro» es cuánto la mete en el camión o en el estante, y «suelta», de 0 a 1, cómo la deja y baja los brazos.
 function alza(x, h, dentro = 0, lado = AL.LADO, suelta = 0) {
-  const [cx, cy, a] = entre(SUBE, h), e = suave(uno(dentro / .45)) * (1 - suave(uno(suelta / .7))), cadera = [x + cx + (.06 + .5 * Math.max(0, dentro - .45)) * e, cy], inclina = (a + (21 + 60 * Math.max(0, dentro - .45)) * e) * RAD, p = [x + AL.LEJOS + dentro - lado / 2 + .07, h + lado / 2 + .05], g = -mezcla(.10, 1.75, uno((h - .25) / 1.1)); let m = { p, g, tipo: 'suelta' };
+  const [cx, cy, a, mira] = entre(SUBE, h), e = suave(uno(dentro / .45)) * (1 - suave(uno(suelta / .7))), cadera = [x + cx + (.06 + .5 * Math.max(0, dentro - .45)) * e, cy], inclina = (a + (21 + 60 * Math.max(0, dentro - .45)) * e) * RAD, p = [x + AL.LEJOS + dentro - lado / 2 + .07, h + lado / 2 + .05], g = -mezcla(.10, 1.75, uno((h - .25) / 1.1)); let m = { p, g, tipo: 'suelta' };
   if (suelta > 0) { const k = suave(uno(suelta / .4)), j = suave(uno((suelta - .3) / .7)), c = cuelga(hombroDe(cadera, inclina), .06, .22), q = [mezcla(p[0], x + .44, k), p[1]]; m = { p: [mezcla(q[0], c.p[0], j), mezcla(q[1], c.p[1], j)], g: mezcla(g, c.g, j), tipo: 'suelta' }; }
-  return postura({ cadera, inclina, cabeza: mezcla(a * .38, 4, e) * RAD, pies: plantado(x, 1, [-.05, .05]).pies, manos: [suelta > 0 ? m : { ...m, p: [p[0] + .02, p[1] + .02] }, m] });
+  return postura({ cadera, inclina, cabeza: mezcla(mira, 4, e) * RAD, pies: plantado(x, 1, [-.05, .05]).pies, manos: [suelta > 0 ? m : { ...m, p: [p[0] + .02, p[1] + .02] }, m] });
 }
 const LV = { S: 160, X0: 6, Y: 376, XP: .44, P: 50, K: .006, XB: 322, W: 30, MAX: 1.6 };
 const levanta = {
@@ -86,7 +88,7 @@ const cuenta = (capa, modo, x, a) => rotulo(capa, x, modo === 'tele' ? 32 : 24, 
 // Lo que se toma con el dedo: lleva d de 0 a 3 m, y se imana en cada metro.
 const lleva = (nombre, en, x0, S, J, zona) => [{ nombre, en, r: 10, zona, dicho: ({ d }) => `en ${num(d)} metros, el trabajo es ${Math.round(J * deci(d))} joules`, mueve: (e, px) => ({ d: imana(r1(clamp(px / S - x0, 0, OB.D)), [1, 2, 3], .07) }), pasa: (e, k) => ({ d: r1(clamp(e.d + k * .5, 0, OB.D)) }) }];
 
-const EM = { X: .42, L: .5, N: 6, F: 50, ALTO: 1.6 };
+const EM = { X: .34, L: .5, N: 6, F: 50, ALTO: 1.6 };
 const empuja = {
   inicio: { d: 3 },
   caja: vista,
@@ -94,7 +96,7 @@ const empuja = {
     const { W, S, Y } = OB[modo], { X, L, N, F, ALTO } = EM, [iw, ih] = IL['trabajo-mueble'].de, an = ALTO * iw / ih, x0 = X + EP.HUECO + an, mide = metros(capa, x0, modo, F), y = r1(Y - EP.MANOS * S), largo = F * OB.KF * S; linea(capa, 0, Y, W, Y, 'fg-eje');
     const c = capas(capa), quien = repartidor(c, S, Y), m = crea('g', {}, c.carga), f = flecha(capa), nF = rotulo(capa, 0, y - 14, '50 N', 'fg-t--acento'), T = cuenta(capa, modo, W - 4, izq); ilustra(m, 'trabajo-mueble', 0, -ALTO * S, an * S);
     return {
-      pinta: ({ d }) => { quien(empujando(X, marcha(d, L, N, EP.BAJA))); const x = (x0 + d) * S; pon(m, { transform: `translate(${r2(x - an * S)} ${Y})` }); f(x + 2, y, x + 2 + largo, y); pon(nF, { x: r1(x + 2 + largo / 2) }); mide(d); escribe(T, `T = 50 × ${num(d)} = ${Math.round(F * deci(d))} J`); },
+      pinta: ({ d }) => { quien(empujando(X, marcha(d, L, N, EP))); const x = (x0 + d) * S; pon(m, { transform: `translate(${r2(x - an * S)} ${Y})` }); f(x + 2, y, x + 2 + largo, y); pon(nF, { x: r1(x + 2 + largo / 2) }); mide(d); escribe(T, `T = 50 × ${num(d)} = ${Math.round(F * deci(d))} J`); },
       asas: lleva('El mueble', ({ d }) => [(x0 + d) * S - 12, Y - 14], x0 - 12 / S, S, F, { x: r1(12 - an * S), y: r1(14 - ALTO * S), width: r1(an * S), height: r1(ALTO * S) })
     };
   },
@@ -102,7 +104,7 @@ const empuja = {
 };
 
 // En el celular, la cuerda es más larga y los pasos más cortos: así el pie de atrás no llega a «40 N».
-const JA = { X: { tele: 1.42, lee: 1.56, cel: 2.04 }, PASO: { tele: [.5, 6], lee: [.5, 6], cel: [3 / 7, 7] }, F: 50, COS: .8, SEN: .6, CAJA: .42, MANO: { tele: [-.22, .95], lee: [-.22, .95], cel: [-.27, 1.1] } };
+const JA = { X: { tele: 1.42, lee: 1.56, cel: 2.04 }, PASO: { tele: [.5, 6], lee: [.5, 6], cel: [3 / 7, 7] }, F: 50, COS: .8, SEN: .6, CAJA: .42, MANO: { tele: [-.25, .95], lee: [-.25, .95], cel: [-.33, 1.1] } };
 const jala = {
   inicio: { d: 3 },
   caja: vista,
@@ -111,7 +113,7 @@ const jala = {
     const c = capas(capa), so = linea(c.carga, 0, 0, 0, 0, 'tm-cuerda'), quien = repartidor(c, S, Y), caja = carton(capa, CAJA, S), gu = traza(capa, '', 'tm-guia'), arco = traza(capa, '', 'fg-arco'), fx = flecha(capa, 'tz-flecha tz-flecha--fina tm-componente', 11), fy = flecha(capa, 'tz-flecha tz-flecha--fina tm-componente', 11), f = flecha(capa, 'tz-flecha', 14), nF = rotulo(capa, 0, 0, '50 N', 'fg-t--acento', izq), nX = rotulo(capa, 0, 0, '40 N', 'fg-t--acento'), nY = rotulo(capa, 0, 0, '30 N', 'tz-t', izq), th = rotulo(capa, 0, 0, 'θ', 'tz-t tm-lee'), T = cuenta(capa, modo, W - 4, izq);
     return {
       pinta: ({ d }) => {
-        quien(jalando(X, marcha(d, L, N, CR.BAJA), MANO, 40)); const x = (x0 + d) * S, mx = x + CUERDA * COS * S, my = ey - CUERDA * SEN * S, lx = lf * COS, ly = lf * SEN; pon(caja, { transform: `translate(${r2(x - CAJA * S)} ${Y})` }); pon(so, { x1: r1(x), y1: ey, x2: r1(mx), y2: r1(my) });
+        quien(jalando(X, marcha(d, L, N, CR), MANO, 40)); const x = (x0 + d) * S, mx = x + CUERDA * COS * S, my = ey - CUERDA * SEN * S, lx = lf * COS, ly = lf * SEN; pon(caja, { transform: `translate(${r2(x - CAJA * S)} ${Y})` }); pon(so, { x1: r1(x), y1: ey, x2: r1(mx), y2: r1(my) });
         fx(x, ey, x + lx, ey); fy(x, ey, x, ey - ly); f(x, ey, x + lx, ey - ly); pon(gu, { d: `M${r1(x)} ${r1(ey - ly)}H${r1(x + lx)}V${ey}` }); const q = lf * .36, w = Math.atan2(SEN, COS); pon(arco, { d: `M${r1(x + q)} ${ey}A${r1(q)} ${r1(q)} 0 0 0 ${r1(x + q * COS)} ${r1(ey - q * SEN)}` }); pon(th, { x: r1(x + (q + 13) * Math.cos(w / 2)), y: r1(ey - (q + 13) * Math.sin(w / 2) + 6) });
         pon(nF, { x: r1(x + lx * .62), y: r1(ey - ly - 9) }); pon(nX, { x: r1(x + (modo === 'cel' ? 24.5 : lx * .62)), y: ey + 23 }); pon(nY, { x: r1(x - 7), y: r1(ey - ly * .45 + 4) }); mide(d); escribe(T, `T = 40 × ${num(d)} = ${Math.round(40 * deci(d))} J`);
       },
@@ -122,19 +124,19 @@ const jala = {
 };
 
 const MO = { X: { tele: .95, lee: 1.02, cel: 1.45 }, L: .6, N: 5, F: 50, INCLINA: 5 * RAD, ALTO: .52, ABAJO: .10, ATRAS: .10, CENTRO: .16 };
-const conMochila = (x, m) => { const cadera = [x + m.cadera[0], m.cadera[1]], h = hombroDe(cadera, MO.INCLINA), a = .34 * Math.cos(m.fase); return postura({ cadera, inclina: MO.INCLINA, cabeza: 1 * RAD, pies: m.pies.map(q => [x + q[0], q[1], q[2]]), manos: [cuelga(h, a), cuelga(h, -a)] }); };
+const conMochila = (x, m) => { const cadera = [x + m.cadera[0], m.cadera[1]], inclina = MO.INCLINA + m.cabeceo; return postura({ cadera, inclina, giro: m.giro, cabeza: 1 * RAD, pies: enX(m, x), manos: brazadas(m, cadera, inclina) }); };
 const mochila = {
   inicio: { d: 3 },
   caja: vista,
   arma: (capa, e0, modo) => {
-    const { W, S, Y } = OB[modo], { L, N, F, INCLINA, ALTO, ABAJO, ATRAS, CENTRO } = MO, X = MO.X[modo], x0 = X - ATRAS - CENTRO, mide = metros(capa, x0, modo, 0), I = IL['trabajo-mochila'], k = ALTO * S / I.de[1]; linea(capa, 0, Y, W, Y, 'fg-eje');
+    const { W, S, Y } = OB[modo], { L, N, F, ALTO, ABAJO, ATRAS, CENTRO } = MO, X = MO.X[modo], x0 = X - ATRAS - CENTRO, mide = metros(capa, x0, modo, 0), I = IL['trabajo-mochila'], k = ALTO * S / I.de[1]; linea(capa, 0, Y, W, Y, 'fg-eje');
     const c = capas(capa), quien = repartidor(c, S, Y), b = crea('g', {}, c.carga), f = sobre(capa, 'tz-flecha'), nF = rotulo(capa, 0, 0, '50 N', 'fg-t--acento', izq), T = cuenta(capa, modo, W - 4, izq); ilustra(b, 'trabajo-mochila', -ATRAS * S - I.espalda * k, -(ABAJO + ALTO) * S, I.de[0] * k);
     return {
-      pinta: ({ d }) => { const m = marcha(d, L, N), cx = (X + m.cadera[0]) * S, cy = Y - m.cadera[1] * S, [ax, ay] = gira([-ATRAS - CENTRO, ABAJO + .16], INCLINA), x = cx + ax * S, y = cy - ay * S, largo = F * OB.KF * S; quien(conMochila(X, m)); pon(b, { transform: `translate(${r2(cx)} ${r2(cy)}) rotate(${r2(INCLINA / RAD)})` }); f(x, y, x, y - largo); pon(nF, { x: r1(x - .16 * S - 4), y: r1(y - largo * .7) }); mide(d); escribe(T, 'T = 0 J'); },
+      pinta: ({ d }) => { const q = conMochila(X, marcha(d, L, N)), cx = q.cadera[0] * S, cy = Y - q.cadera[1] * S, [ax, ay] = gira([-ATRAS - CENTRO, ABAJO + .16], q.inclina), x = cx + ax * S, y = cy - ay * S, largo = F * OB.KF * S; quien(q); pon(b, { transform: `translate(${r2(cx)} ${r2(cy)}) rotate(${r2(q.inclina / RAD)})` }); f(x, y, x, y - largo); pon(nF, { x: r1(x - .16 * S - 4), y: r1(y - largo * .7) }); mide(d); escribe(T, 'T = 0 J'); },
       asas: lleva('La mochila', ({ d }) => [(x0 + d) * S, Y - 1.02 * S], x0, S, 0, { x: r1(-.16 * S), y: r1(-.5 * S), width: r1(.32 * S), height: r1(.55 * S) })
     };
   },
-  guion: camina(OB.D, OB.SEG)
+  guion: camina(OB.D, 5.4)
 };
 
 const ES = { Y0: .75, SUBE: .8, LADO: .30, DENTRO: .36, TABLA: .66, PARED: 1.28, GRUESO: .04, P: 50, KF: .005, tele: { W: 600, S: 158, Y: 338, H: 356, X: 1.82 }, lee: { W: 600, S: 158, Y: 338, H: 356, X: 1.82 }, cel: { W: 400, S: 140, Y: 324, H: 340, X: 1.02 } };
@@ -163,26 +165,28 @@ const estante = {
 
 /* ---------- Sin trabajo: no se mueve, o la fuerza va de lado ---------- */
 // Empujar: el tronco inclinado, los codos doblados y el antebrazo derecho; las palmas, planas contra lo que empuja, en x.
-const EP = { INCLINA: 21 * RAD, HUECO: .53, MANOS: 1.09, BAJA: .03, PASO: .5 };
+const EP = { INCLINA: 21 * RAD, HUECO: .61, MANOS: 1.09, PASO: .5, baja: .03, abierta: true, adelanta: .1 };
 export function empujando(x, m, dx = 0) {
-  const cadera = [x + m.cadera[0], m.cadera[1]], p = [cadera[0] + EP.HUECO - (PALMA - CU.MANO), EP.MANOS];
-  return postura({ cadera, inclina: EP.INCLINA, cabeza: 4 * RAD, pies: m.pies.map(q => [x + q[0], q[1], q[2]]), manos: [{ p: [p[0], p[1] + .05], g: -90 * RAD, tipo: 'empuja' }, { p, g: -90 * RAD, tipo: 'empuja' }], dx });
+  const cadera = [x + m.cadera[0], m.cadera[1]], p = [x + m.avance + EP.HUECO - (PALMA - CU.MANO), EP.MANOS];   // las palmas no se despegan de lo que empuja: el cuerpo se mece y los codos lo reciben
+  return postura({ cadera, inclina: EP.INCLINA + m.cabeceo, giro: m.giro, cabeza: 4 * RAD, pies: enX(m, x), manos: [{ p: [p[0], p[1] + .05], g: -90 * RAD, tipo: 'empuja' }, { p, g: -90 * RAD, tipo: 'empuja' }], dx });
 }
-const PA = { S: 112, Y: 208, X: .62, F: 62 };
+const PA = { S: 112, Y: 208, X: .54, F: 62 };
 const pared = {
-  inicio: {},
+  inicio: { t: 1 },
   caja: () => [0, 0, 420, 226],
   arma: capa => {
     const { S, Y, X, F } = PA, xm = r1((X + EP.HUECO) * S); recta(capa, xm, 4, 104, Y - 4, 'tm-pared'); { let d = ''; for (let i = 1, y = Y - 17; y > 8; i++, y -= 17) { d += `M${xm} ${y}h104`; for (let x = xm + (i % 2 ? 40 : 18); x < xm + 104; x += 44) d += `M${x} ${y}v17`; } traza(capa, d, 'tm-pared__tabique'); } linea(capa, xm, 4, xm, Y, 'tm-pared__orilla'); linea(capa, 0, Y, 420, Y, 'fg-eje');
-    const quien = repartidor(capas(capa), S, Y); quien(empujando(X, marcha(0, EP.PASO, 4, EP.BAJA))); const y = Y - EP.MANOS * S; sobre(capa, 'tz-flecha')(xm + 2, y, xm + 2 + F, y); rotulo(capa, xm + F / 2, y - 13, 'F', 'fg-t--acento'); vacia(capa, 340, Y, 34, 96);
-    return { pinta() {} };
-  }
+    const quien = repartidor(capas(capa), S, Y); const y = Y - EP.MANOS * S, m = marcha(0, EP.PASO, 4, EP); sobre(capa, 'tz-flecha')(xm + 2, y, xm + 2 + F, y); rotulo(capa, xm + F / 2, y - 13, 'F', 'fg-t--acento'); vacia(capa, 340, Y, 34, 96);
+    // Empuja dos veces con todo el cuerpo: ni los pies ni las palmas se mueven.
+    return { pinta: ({ t }) => { const e = Math.sin(2 * Math.PI * t) ** 2; quien(empujando(X, { ...m, cadera: [m.cadera[0] + .05 * e, m.cadera[1] - .012 * e], cabeceo: 4 * RAD * e })); } };
+  },
+  guion: { de: () => 0, pone: t => ({ t }), lineal: true, pasos: [[0, 0, 700], [1, 5200, 0]] }
 };
 // Con la caja en brazos: la lleva pegada al cuerpo, a la altura de la cintura, y no sube ni baja.
 const LL = { ALTO: .98, LEJOS: .37, LADO: .34, MANO: [-.05, .11] };
 export function cargando(x, m, inclina = -2 * RAD) {
-  const cadera = [x + m.cadera[0], m.cadera[1]], p = [cadera[0] + LL.LEJOS + LL.MANO[0], LL.ALTO + LL.MANO[1]];
-  return postura({ cadera, inclina, cabeza: 0, pies: m.pies.map(q => [x + q[0], q[1], q[2]]), manos: [{ p: [p[0], p[1] + .02], g: -78 * RAD, tipo: 'suelta' }, { p, g: -78 * RAD, tipo: 'suelta' }] });
+  const cadera = [x + m.cadera[0], m.cadera[1]], p = [x + m.avance + LL.LEJOS + LL.MANO[0], LL.ALTO + LL.MANO[1]];
+  return postura({ cadera, inclina: inclina + m.cabeceo, giro: m.giro * .5, cabeza: 0, pies: enX(m, x), manos: [{ p: [p[0], p[1] + .02], g: -78 * RAD, tipo: 'suelta' }, { p, g: -78 * RAD, tipo: 'suelta' }] });
 }
 const LA = { S: 104, Y: 208, X: .42, L: .5, N: 4, F: 50 };
 const lado = {
@@ -222,7 +226,7 @@ const frena = {
 };
 
 /* ---------- El trabajo neto ---------- */
-const NE = { S: 55, Y: 142, X: .34, D: 5, L: .5, N: 10, F: 80, R: 30, CAJA: 1.2, K: .0115, cero: 344, U: .31, XB: [34, 164, 294], W: 72 };
+const NE = { S: 55, Y: 142, X: .32, D: 5, L: .5, N: 10, F: 80, R: 30, CAJA: 1.2, K: .0115, cero: 344, U: .31, XB: [34, 164, 294], W: 72 };
 const neto = {
   inicio: { d: 5 },
   caja: () => [0, 0, 400, 412],
@@ -232,7 +236,7 @@ const neto = {
     ['tú', 'fricción', 'neto'].forEach((s, i) => rotulo(capa, XB[i] + W / 2, i === 1 ? cero - 12 : cero + 27, s, 'tz-t')); void D;
     return {
       pinta: ({ d }) => {
-        quien(empujando(X, marcha(d, L, N, EP.BAJA))); const x = (X + d + EP.HUECO) * S; pon(caja, { transform: `translate(${r2(x)} ${Y})` }); const ym = Y - EP.MANOS * S + 3, xg = x + CAJA * S / 2; f(x + 3, ym, x + 3 + F * K * S, ym); pon(nf, { x: r1(xg), y: r1(Y - CAJA * S - 9) }); g(xg, Y + 11, xg - R * K * S, Y + 11); pon(ng, { x: r1(xg - R * K * S - 8), y: Y + 18 });
+        quien(empujando(X, marcha(d, L, N, EP))); const x = (X + d + EP.HUECO) * S; pon(caja, { transform: `translate(${r2(x)} ${Y})` }); const ym = Y - EP.MANOS * S + 3, xg = x + CAJA * S / 2; f(x + 3, ym, x + 3 + F * K * S, ym); pon(nf, { x: r1(xg), y: r1(Y - CAJA * S - 9) }); g(xg, Y + 11, xg - R * K * S, Y + 11); pon(ng, { x: r1(xg - R * K * S - 8), y: Y + 18 });
         const V = [F * d, -R * d, (F - R) * d], k = deci(d), VE = [F * k, -R * k, (F - R) * k]; T.forEach((t, i) => t(V[i])); VE.forEach((v, i) => { escribe(n[i], `${Math.round(v)} J`); pon(n[i], { y: r1(i === 1 ? cero - v * U + 25 : cero - (i ? F * d : v) * U - 10) }); }); pon(resta, { y: r2(cero - F * d * U), height: r2(R * d * U) }); ver(resta, d > .1);
       },
       asas: [{ nombre: 'La caja', en: ({ d }) => [(X + d + EP.HUECO + CAJA) * S - 11, Y - 12], r: 9, zona: { x: r1(-CAJA * S + 11), y: r1(12 - CAJA * S), width: r1(CAJA * S), height: r1(CAJA * S) }, dicho: ({ d }) => `en ${num(d)} metros: tú, ${Math.round(F * d)} joules; la fricción, menos ${Math.round(R * d)}; el neto, ${Math.round((F - R) * d)}`, mueve: (e, px) => ({ d: imana(r1(clamp(px / S - X - EP.HUECO - CAJA, 0, 5)), [1, 2, 3, 4, 5], .07) }), pasa: (e, k) => ({ d: r1(clamp(e.d + k * .5, 0, 5)) }) }]
@@ -243,7 +247,8 @@ const neto = {
   guion: camina(5, 8.5)
 };
 
-/* ---------- Cansarse no es trabajar ---------- */
+/* ---------- Cansarse no es trabajar ----------
+   Respira y se acomoda, como cualquiera que espera; la caja no se mueve. */
 const SO = { S: 176, Y: 380, X: .52 };
 const sostiene = {
   inicio: { t: 1 },
@@ -254,7 +259,7 @@ const sostiene = {
     const cx = 318, cy = 70, R = 44, arco = traza(capa, '', 'tm-reloj__va'); circulo(capa, cx, cy, R, 'tm-reloj'); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6, u = i % 3 ? 5 : 9; linea(capa, r1(cx + (R - u) * Math.sin(a)), r1(cy - (R - u) * Math.cos(a)), r1(cx + (R - 1) * Math.sin(a)), r1(cy - (R - 1) * Math.cos(a)), 'tm-raya'); } const ag = linea(capa, cx, cy, cx, cy - R + 12, 'tm-reloj__aguja'), lee = rotulo(capa, cx, cy + R + 30, '', 'tz-t tm-lee'), gota = traza(capa, 'M0 -9C5 -2 6 1 6 4a6 6 0 1 1 -12 0C-6 1 -5 -2 0 -9Z', 'tm-gota');
     return {
       pinta: ({ t }) => {
-        const m = { cadera: [0, q.cadera[1]], pies: q.pies.map(p => [p[0] - X, p[1], 0]) }, g = t > .8 ? [uno((t - .84) / .1), 0] : [uno((t - .5) / .1), uno((t - .62) / .1)], P = cargando(X, m); P.cabeza = 9 * RAD * suave(t); quien(P); const a = 2 * Math.PI * t; pon(ag, { x2: r1(cx + (R - 12) * Math.sin(a)), y2: r1(cy - (R - 12) * Math.cos(a)) });
+        const r = Math.sin(6 * Math.PI * t), m = { avance: 0, giro: 0, cabeceo: .8 * RAD * r, cadera: [.009 * Math.sin(4 * Math.PI * t), q.cadera[1] - .005 * r * r], pies: q.pies.map(p => [p[0] - X, p[1], 0, 0]) }, g = t > .8 ? [uno((t - .84) / .1), 0] : [uno((t - .5) / .1), uno((t - .62) / .1)], P = cargando(X, m); P.cabeza = 9 * RAD * suave(t); quien(P); const a = 2 * Math.PI * t; pon(ag, { x2: r1(cx + (R - 12) * Math.sin(a)), y2: r1(cy - (R - 12) * Math.cos(a)) });
         pon(arco, { d: t <= .003 ? null : t >= .999 ? `M${cx} ${cy - R}a${R} ${R} 0 1 1 -.01 0Z` : `M${cx} ${cy}V${cy - R}A${R} ${R} 0 ${t > .5 ? 1 : 0} 1 ${r1(cx + R * Math.sin(a))} ${r1(cy - R * Math.cos(a))}Z` }); escribe(lee, t >= .999 ? '1 h' : `${Math.round(t * 60)} min`);
         ver(gota, g[0] > 0 && g[1] < 1); pon(gota, { transform: `translate(${r1((X + .085) * S)} ${r1(Y - 1.615 * S + 80 * g[1] ** 2)}) scale(${r2(g[0] * .8)})` });
       }
@@ -286,10 +291,10 @@ const inclinada = {
 };
 
 /* ---------- La distancia es la que se mueve el cuerpo ---------- */
-const CR = { F: 50, CUERDA: 4, D: 3, LADO: 1, ATA: .92, L: .5, N: 6, BAJA: .04, MANO: [-.22, .92], tele: { W: 880, S: 100, Y: 200, H: 252 }, lee: { W: 640, S: 72.6, Y: 158, H: 208 }, cel: { W: 400, S: 45.2, Y: 122, H: 172 } };
+const CR = { F: 50, CUERDA: 4, D: 3, LADO: 1, ATA: .92, L: .5, N: 6, baja: .04, abierta: true, adelanta: .06, MANO: [-.22, .92], tele: { W: 880, S: 100, Y: 200, H: 252 }, lee: { W: 640, S: 72.6, Y: 158, H: 208 }, cel: { W: 400, S: 45.2, Y: 122, H: 172 } };
 function jalando(x, m, [mx, my] = CR.MANO, g = 62) {
-  const cadera = [x + m.cadera[0], m.cadera[1]], inclina = 12 * RAD, h = hombroDe(cadera, inclina), a = .34 * Math.cos(m.fase), c = [h[0] + CU.BRAZO * Math.sin(a), h[1] - CU.BRAZO * Math.cos(a)], b = a + .3, libre = [c[0] + (CU.ANTE + CU.MANO) * Math.sin(b), c[1] - (CU.ANTE + CU.MANO) * Math.cos(b)], p = [cadera[0] + mx, my];
-  return postura({ cadera, inclina, cabeza: 2 * RAD, pies: m.pies.map(q => [x + q[0], q[1], q[2]]), manos: [{ p: libre, g: -b, tipo: 'suelta' }, { p, g: g * RAD, tipo: 'puno' }] });
+  const cadera = [x + m.cadera[0], m.cadera[1]], inclina = 12 * RAD + m.cabeceo;   // una mano lleva la cuerda; el otro brazo va libre
+  return postura({ cadera, inclina, giro: m.giro * .4, cabeza: 2 * RAD, pies: enX(m, x), manos: [brazadas(m, cadera, inclina, .3)[0], { p: [x + m.avance + mx, my], g: g * RAD, tipo: 'puno' }] });
 }
 const cuerda = {
   inicio: { d: 1.5 },
@@ -299,7 +304,7 @@ const cuerda = {
     const c = capas(capa), so = linea(c.carga, 0, 0, 0, 0, 'tm-cuerda'), quien = repartidor(c, S, Y), caja = carton(capa, LADO, S), nudo = circulo(capa, 0, Y - ATA * S, cel ? 3 : 5, 'tm-nudo'), c4 = cota(capa, { letra: 'tz-t', dy: -11 }), cd = cota(capa, { letra: 'fg-t--acento', dy: cel ? 27 : 30 }), T = cuenta(capa, modo, 4, der); cd.g.firstChild.classList.add('tm-cota--acento'); void D;
     return {
       pinta: ({ d }) => {
-        const x = (x0 + d) * S, m = (x0 + d + CUERDA) * S, y = Y - ATA * S; quien(jalando(XP, marcha(d, L, N, CR.BAJA))); pon(caja, { transform: `translate(${r2(x - LADO * S)} ${Y})` }); pon(nudo, { cx: r1(x) }); pon(so, { x1: r1(x), x2: r1(m), y1: r1(y), y2: r1(y) });
+        const x = (x0 + d) * S, m = (x0 + d + CUERDA) * S, y = Y - ATA * S; quien(jalando(XP, marcha(d, L, N, CR))); pon(caja, { transform: `translate(${r2(x - LADO * S)} ${Y})` }); pon(nudo, { cx: r1(x) }); pon(so, { x1: r1(x), x2: r1(m), y1: r1(y), y2: r1(y) });
         c4(x, y - 22, m - (cel ? 8 : 18), y - 22, 'cuerda: 4 m'); cd(x0 * S, Y + (cel ? 14 : 18), x, Y + (cel ? 14 : 18), d > .25 ? `d = ${num(d)} m` : ''); escribe(T, `T = ${F} × ${num(d)} = ${Math.round(F * deci(d))} J`);
       },
       asas: [{ nombre: 'La caja', en: ({ d }) => [(x0 + d) * S - 9, Y - LADO * S + 9], r: 10, zona: { x: r1(-LADO * S + 9), y: -9, width: r1(LADO * S), height: r1(LADO * S) }, dicho: ({ d }) => `la caja avanza ${num(d)} metros y la cuerda sigue midiendo 4: ${Math.round(F * d)} joules`, mueve: (e, px) => ({ d: imana(r1(clamp((px + 9) / S - x0, 0, 3)), [1, 1.5, 2, 3], .06) }), pasa: (e, k) => ({ d: r1(clamp(e.d + k * .5, 0, 3)) }) }]
@@ -334,18 +339,18 @@ const camion = {
   for (let h = 0; h <= 1.6; h += .02) { const q = alza(1, h); alcanza(q, `levanta a ${h.toFixed(2)} m`); piernas(q, 'levanta'); const x = 1 + AL.LEJOS - AL.LADO / 2; for (const p of q.piernas) if (p.medio[1] < h + AL.LADO && p.medio[1] > h && p.medio[0] + .075 > x) falla(`levanta: la rodilla toca la caja a ${h.toFixed(2)} m`); }
   for (let q = 0; q <= CM.DENTRO; q += .02) alcanza(alza(1, 1.2, q), 'camión');
   if (CM.X + AL.LEJOS + AL.LADO / 2 > CM.XT || CM.X + AL.LEJOS - AL.LADO / 2 + CM.DENTRO < CM.XT) falla('la caja topa con el camión o no cabe en él');
-  for (let s = 0; s <= 5; s += .01) { const m = marcha(Math.min(s, 5), .5, 10, EP.BAJA), q = empujando(0, m); alcanza(q, 'empuja'); piernas(q, 'empuja'); for (const p of q.pies) if (p[0] + .235 > m.cadera[0] + EP.HUECO) falla('empuja: un pie se mete en la caja'); alcanza(cargando(0, m), 'carga'); }
+  for (let s = 0; s <= 5; s += .01) { const m = marcha(Math.min(s, 5), .5, 10, EP), q = empujando(0, m); alcanza(q, 'empuja'); piernas(q, 'empuja'); for (const p of q.pies) if (p[0] + CU.PUNTA + .01 > m.avance + EP.HUECO) falla('empuja: un pie se mete en la caja'); alcanza(cargando(0, m), 'carga'); }
   if (JA.COS ** 2 + JA.SEN ** 2 !== 1 || JA.F * JA.SEN >= 100) falla('la cuerda levanta la caja');
   for (let s = 0; s <= 3; s += .01) {
     for (const [modo, M] of Object.entries(JA.MANO)) {
-      const cu = (M[1] - JA.CAJA) / JA.SEN, m = marcha(s, ...JA.PASO[modo], CR.BAJA), q = jalando(1, m, M, 40), cx = q.manos[1].p[0] - cu * JA.COS; alcanza(q, 'jala con la cuerda inclinada'); piernas(q, 'jala'); if (cu < JA.F * OB.KF) falla('la cuerda es más corta que su flecha'); if (Math.abs(cx - (1 + M[0] - cu * JA.COS + s)) > 1e-9) falla('la caja no avanza con la persona');
+      const cu = (M[1] - JA.CAJA) / JA.SEN, m = marcha(s, ...JA.PASO[modo], CR), q = jalando(1, m, M, 40), cx = q.manos[1].p[0] - cu * JA.COS; alcanza(q, 'jala con la cuerda inclinada'); piernas(q, 'jala'); if (cu < JA.F * OB.KF) falla('la cuerda es más corta que su flecha'); if (Math.abs(cx - (1 + M[0] - cu * JA.COS + s)) > 1e-9) falla('la caja no avanza con la persona');
       for (const p of q.pies) if (p[0] - .11 < cx + (modo === 'cel' ? 49 / OB.cel.S : JA.F * OB.KF * JA.COS) && (modo === 'cel' || p[1] > JA.CAJA)) falla(`un pie toca la componente (${modo}, ${s.toFixed(2)} m, ${((p[0] - .11 - cx) * OB[modo].S).toFixed(1)})`);
     }
     const c = conMochila(1, marcha(s, MO.L, MO.N)); alcanza(c, 'mochila'); piernas(c, 'mochila');
   }
   for (let p = 0; p <= 3; p += .01) { const e = enEstante(0, p), b = e.x + ES.LADO / 2, m = e.quien.brazos[1].fin; alcanza(e.quien, `estante en ${p.toFixed(2)}`); if (b > ES.TABLA && e.h < ES.SUBE - 1e-9) falla('la caja atraviesa la tabla'); if (b > ES.PARED) falla('la caja atraviesa la pared'); if (p < 1 && b > AL.LEJOS + ES.DENTRO - ES.LADO / 2) falla('la caja se encima con la barra'); if (p > 2.4 && m[0] + .1 > ES.TABLA && m[1] < ES.Y0 + ES.SUBE + .03) falla('la mano atraviesa la tabla'); }
   if (AL.LEJOS + ES.DENTRO - ES.LADO / 2 < ES.TABLA) falla('la caja no queda sobre la tabla');
-  for (let s = 0; s <= 3; s += .01) { const q = jalando(0, marcha(s, .5, 6, CR.BAJA)); alcanza(q, 'jala'); piernas(q, 'jala'); }
+  for (let s = 0; s <= 3; s += .01) { const q = jalando(0, marcha(s, .5, 6, CR)); alcanza(q, 'jala'); piernas(q, 'jala'); }
   if (Math.abs(FR.V ** 2 / (2 * FR.A) - FR.D) > 1e-9 || 1500 * FR.A !== FR.F) falla('la camioneta no para en 20 m');
   if (Math.round(500 * coseno(30)) !== 433 || Math.round(500 * coseno(45)) !== 354 || 500 * coseno(60) !== 250 || coseno(90) !== 0) falla('los cosenos');
 })();

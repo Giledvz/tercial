@@ -29,8 +29,8 @@
    vértice. La pelota nunca baja de la palma: termina justo sobre ella. */
 
 import { LARGO, cocheLado } from './coche.js?v=20261226-crv';
-import { RAD, cuelga, hombroDe, plantado, postura } from './cuerpo.js?v=20261226';
-import { PALMA as FONDO, repartidor } from './repartidor.js?v=20261226';
+import { CU, RAD, cuelga, curva, gira, hombroDe, postura } from './cuerpo.js?v=20261229';
+import { repartidor } from './repartidor.js?v=20261229';
 
 const NS = 'http://www.w3.org/2000/svg';
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -245,7 +245,8 @@ const Y0 = 236;                                // h = 0: el centro de la pelota 
 const yH = h => Y0 - h * K;
 const XB = 84;                                 // la pelota sube y baja por aquí
 const R_PELOTA = 0.11;                         // m: un balón de voleibol
-const PALMA = 1.95;                            // m: la palma, sobre el piso, con el brazo arriba
+const PALMA = 1.53;                            // m: la palma, sobre el piso, al soltarla
+const LUGAR = -0.6;                            // m: dónde está parada, desde la columna de la pelota
 const SUELO = -(PALMA + R_PELOTA);             // h del piso
 const REGLA = 40;                              // x de la regla
 const AXP = 168, TSP = 116;                    // la gráfica: t = 0 en AXP, 116 px por segundo
@@ -264,12 +265,41 @@ const fisicaP = reloj => clamp((reloj - PAUSA_P) * RITMO_P, 0, T_AIRE);
 // La lectura, de décima en décima de segundo (el 1e-9, para que 0.3 / 0.1 no quede en 2.999…).
 const decimaP = tv => Math.floor(tv * 10 + 1e-9) / 10;
 
-// La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso. De pie, con un
-// brazo arriba: el antebrazo, derecho, y la mano doblada hacia atrás, con la palma plana bajo la pelota. Mira hacia arriba.
-const PARADA = (() => {
-  const { cadera, pies } = plantado(-0.29, 0.956, [-0.08, 0.07]), palma = { p: [0.045, PALMA - FONDO + 0.08], g: Math.PI, tipo: 'empuja' };
-  return postura({ cadera, inclina: 0, cabeza: -13 * RAD, pies, manos: [cuelga(hombroDe(cadera, 0), -0.04, 0.16), palma] });
-})();
+// La persona, de lado y mirando a la derecha, en metros: x desde la columna de la pelota, y desde el piso. La lanza como un balón de
+// voleibol: el antebrazo hacia adelante, la palma hacia arriba y la muñeca casi derecha. «z» son los segundos de la escena desde
+// que la suelta: antes dobla las rodillas, baja la mano y la sube en arco con todo el cuerpo; la sigue con la mirada, vuelve a
+// subir la mano y, al recibirla, cede y la baja a donde empezó.
+const VUELO = T_AIRE / RITMO_P, RAPIDEZ = V0 * RITMO_P;       // en segundos de la escena
+const HONDO = 0.5, IMPULSO = 2 * HONDO / RAPIDEZ;             // la acelera pareja medio metro: llega a h = 0 con la rapidez de salida
+const CEDE = 0.2, FRENADA = 2 * CEDE / RAPIDEZ;               // y al recibirla la detiene en 20 cm
+const SIGUE = 0.05, TOPE = RAPIDEZ * SIGUE / 2;               // al soltarla, la mano todavía sube un poco
+const REPOSA = [-0.2, -0.3];                                  // donde la sostiene antes y después: x y h del centro de la pelota
+const arco = h => -0.17 * (h / HONDO) ** 2;                   // la x mientras la sube: en h = 0 ya va derecho hacia arriba
+const camino = T => { const x = curva(T.map(p => [p[0], p[1]])), h = curva(T.map(p => [p[0], p[2]])); return z => [x(z), h(z)]; };
+const ANTES = camino([[-1.1, ...REPOSA], [-0.8, ...REPOSA], [-IMPULSO - 0.1, arco(HONDO), -HONDO], [-IMPULSO, arco(HONDO), -HONDO]]);
+const LIBRE = camino([[SIGUE, arco(TOPE), TOPE], [0.16, -0.02, TOPE - 0.03], [0.8, -0.16, -0.24], [1.4, ...REPOSA], [VUELO - 1.4, ...REPOSA], [VUELO - 0.45, -0.015, 0.01], [VUELO - 0.16, 0, 0.035], [VUELO, 0, 0]]);
+const LUEGO = camino([[0, arco(CEDE), -CEDE], [0.12, arco(CEDE) - 0.01, -CEDE - 0.015], [0.8, ...REPOSA], [1.2, ...REPOSA]]);
+// Dónde va el centro de la pelota mientras está en la mano; y, mientras vuela, dónde la esperaría la mano.
+function mano(z) {
+  const enArco = h => [arco(h), h];
+  if (z <= -IMPULSO) return ANTES(z);
+  if (z <= 0) return enArco(-HONDO + RAPIDEZ * (z + IMPULSO) ** 2 / (2 * IMPULSO));
+  if (z <= VUELO) return z < SIGUE ? enArco(RAPIDEZ * z * (1 - z / (2 * SIGUE))) : LIBRE(z);
+  const q = z - VUELO; return q < FRENADA ? enArco(-RAPIDEZ * q + RAPIDEZ * q * q / (2 * FRENADA)) : LUEGO(q - FRENADA);
+}
+// Cuánto bajan las yemas, en grados: la mano sigue al antebrazo, con la palma casi plana mientras la pelota va en ella.
+const YEMAS = curva([[-1.1, 4], [-0.8, 4], [-IMPULSO, 14], [-0.08, 0], [0, -8], [SIGUE, -17], [0.2, -24], [0.9, -5], [VUELO - 1.4, -5], [VUELO - 0.4, -11], [VUELO, -9], [VUELO + 0.14, -2], [VUELO + 0.9, 4]]);
+const BAJA = curva([[-0.85, 0.012], [-0.32, 0.1], [-0.22, 0.095], [0, -0.012], [0.25, 0.012], [VUELO - 0.3, 0.012], [VUELO, 0], [VUELO + 0.18, 0.045], [VUELO + 0.9, 0.012]]);
+const LADEA = curva([[-0.3, 0], [0, 4.5], [0.15, 4.5], [0.8, 0], [VUELO - 0.7, 0], [VUELO - 0.15, 3.5], [VUELO, 3], [VUELO + 0.6, 0]]);
+const TALONES = curva([[-0.2, 0], [0, 12], [0.12, 13], [0.45, 0], [VUELO - 0.4, 0], [VUELO, 5], [VUELO + 0.12, 0]]);
+const MIRADA = curva([[-0.9, 10], [-0.25, 12], [0, -2], [0.25, -16], [0.7, -27], [1.6, -32], [VUELO - 1.2, -30], [VUELO - 0.25, -14], [VUELO, -2], [VUELO + 0.3, 9], [VUELO + 0.9, 10]]);
+const APOYO = [0.0115, 0.095];                                // en la mano: qué tan arriba del eje de la muñeca y a qué distancia de ella se apoya la pelota
+function lanza(z) {
+  const g = TALONES(z) * RAD, cadera = [LUGAR - 0.5 * Math.max(0, BAJA(z)), CU.TOBILLO + 0.8785 - BAJA(z)], inclina = (30 * Math.max(0, BAJA(z)) + LADEA(z) - 1) * RAD, y = CU.TOBILLO * Math.cos(g) + CU.DEDOS * Math.sin(g);
+  const pies = [-0.08, 0.07].map(d => [LUGAR + d + CU.DEDOS * (1 - Math.cos(g)) + (CU.TOBILLO - CU.SUELA) * Math.sin(g), y - CU.SUELA * (Math.cos(g) - 1), g, g]), libre = cuelga(hombroDe(cadera, inclina), -0.04 - 3 * BAJA(z), 0.2 + 3 * Math.max(0, BAJA(z)));
+  const [x, h] = mano(z), t = YEMAS(z) * RAD, gira1 = t - Math.PI / 2, q = gira([APOYO[0], CU.MANO - APOYO[1]], gira1);
+  return postura({ cadera, inclina, cabeza: MIRADA(z) * RAD, pies, manos: [libre, { p: [x - R_PELOTA * Math.sin(t) - q[0], PALMA + R_PELOTA + h - R_PELOTA * Math.cos(t) - q[1]], g: gira1, tipo: 'balon' }] });
+}
 
 // Se comprueba al cargar: la física de la pelota y que nada atraviese nada.
 {
@@ -287,10 +317,16 @@ const PARADA = (() => {
       if (Math.abs(hh - hP(tt)) > 1e-9) throw new Error('pelota: la gráfica no es su parábola');
     }
   }
-  // Con la pelota en la mano (h = 0), se apoya en la palma; ni el brazo ni la cabeza (0.22 m del cuello a la coronilla) la tocan.
-  const [, brazo] = PARADA.brazos, [mx, my] = brazo.fin;
-  if (!brazo.alcanza || !casi(my + FONDO, PALMA) || Math.abs(mx) > 0.06) throw new Error('pelota: la palma no está donde se apoya la pelota');
-  if (PARADA.hombro[1] + 0.3 > PALMA) throw new Error('pelota: la cabeza toca la pelota');
+  // La persona: brazos y piernas alcanzan, la muñeca no se quiebra, y la pelota en la mano no toca ni la cara ni el pecho.
+  for (let z = -1; z <= VUELO + 1.5; z += 0.02) {
+    const q = lanza(z), falla = m => { throw new Error(`pelota: ${m} (${z.toFixed(2)} s)`); }, [, b] = q.brazos, ante = Math.atan2(b.medio[0] - b.fin[0], b.medio[1] - b.fin[1]), dobla = q.manos[1].g - ante;
+    if (![...q.brazos, ...q.piernas].every(b => b.alcanza)) falla('la persona no alcanza');
+    if (Math.cos(dobla) < Math.cos(40 * RAD)) falla('la muñeca se quiebra');
+    if (z > 0 && z < VUELO) continue;
+    const [x, h] = mano(z), alta = PALMA + R_PELOTA + h, cara = gira([0.02, CU.TORSO + 0.2], q.inclina);
+    if (x - R_PELOTA - q.cadera[0] - (alta - q.cadera[1]) * Math.tan(q.inclina) < 0.16) falla('la pelota toca el pecho');
+    if (Math.hypot(x - q.cadera[0] - cara[0], alta - q.cadera[1] - cara[1]) < R_PELOTA + 0.16) falla('la pelota toca la cara');
+  }
   if (yH(H_GRAF) < 24) throw new Error('pelota: la gráfica se come la lectura');
 }
 
@@ -320,9 +356,9 @@ function pelota(svg) {
   for (let k = 0; k <= 2 * T_AIRE; k++) texto({ x: tP(k / 2), y: Y0 + 15, class: 'mrua-num', 'text-anchor': 'middle' }, fondo, String(k / 2));
   texto({ x: 438, y: Y0 + 30, class: 'mrua-titulo', 'text-anchor': 'end' }, fondo, 't (s)');
   // El piso y la persona (lo de atrás primero).
-  make('path', { d: `M${r2(X(-0.62))},${r2(Y(0))}H${r2(X(0.36))}`, class: 'pista__piso' }, fondo);
+  make('path', { d: `M${r2(X(LUGAR - 0.36))},${r2(Y(0))}H${r2(X(0.2))}`, class: 'pista__piso' }, fondo);
   const persona = make('g', {}, fondo), capa = () => make('g', {}, persona);
-  repartidor({ atras: capa(), cuerpo: capa(), adelante: capa() }, K, Y(0), XB)(PARADA);
+  const quien = repartidor({ atras: capa(), cuerpo: capa(), adelante: capa() }, K, Y(0), XB);
 
   /* Lo que cambia. */
   const guia = make('path', { class: 'mrua-guia', d: 'M0,0' }, svg);
@@ -335,6 +371,8 @@ function pelota(svg) {
   texto({ x: tP(T_ARRIBA), y: r2(yH(H_MAX) - 10), class: 'mrua-nombre', 'text-anchor': 'middle' }, vertice, 'vértice (1' + NB + 's, 5' + NB + 'm)');
   // Arriba se queda una copia tenue de la pelota, con su «v = 0».
   const fantasma = make('circle', { cx: XB, cy: yH(H_MAX), r: R_PELOTA * K, class: 'mrua-pelota mrua-pelota--fantasma', opacity: 0 }, svg);
+  // Y otra donde regresa a la mano: ahí se quedan la guía y la flecha de los 10 m/s, mientras la persona la baja.
+  const regresa = make('circle', { cx: XB, cy: Y0, r: R_PELOTA * K, class: 'mrua-pelota mrua-pelota--fantasma', opacity: 0 }, svg);
   const arriba = texto({ x: XB, y: r2(yH(H_MAX) - 10), class: 'mrua-nombre', 'text-anchor': 'middle', opacity: 0 }, svg, 'v = 0');
   const bola = make('circle', { cx: XB, cy: Y0, r: R_PELOTA * K, class: 'mrua-pelota' }, svg);
   const flecha = make('g', { class: 'mrua-flecha' }, svg);
@@ -349,18 +387,21 @@ function pelota(svg) {
   let t = 0;
 
   function draw(reloj) {
-    const tv = fisicaP(reloj);
+    const tv = fisicaP(reloj), z = reloj - PAUSA_P;
     const h = hP(tv), v = vP(tv), y = yH(h);
-    set(bola, { cy: y });
+    quien(lanza(z));
+    const [xb, hb] = z < 0 || z > VUELO ? mano(z) : [0, h]; set(bola, { cx: r2(X(xb)), cy: r2(yH(hb)) });
+    // Los datos empiezan cuando la pelota sale de la mano.
+    const va = suave(z / 0.15 + 1); set(lectura, { opacity: va });
     // La parábola h = 10t − 5t², como Bézier cuadrática exacta (control en t/2, 5t).
     set(curva, { d: tv > 0 ? `M${AXP},${Y0}Q${r2(tP(tv / 2))},${r2(yH(V0 * tv / 2))},${r2(tP(tv))},${r2(y)}` : 'M0,0' });
     set(ahora, { cx: tP(tv), cy: y });
     MEDIOS.forEach((tt, i) => { puntos[i].style.display = tv >= tt - 1e-9 ? '' : 'none'; });
     // La guía une la pelota con su punto: van a la misma altura.
-    set(guia, { d: `M${XB + 20},${r2(y)}H${r2(tP(tv) - 6)}` });
+    set(guia, { d: `M${XB + 20},${r2(y)}H${r2(tP(tv) - 6)}`, opacity: va });
     // La flecha de la velocidad, a la derecha de la pelota: 3 px por cada m/s, hacia donde va. Cerca de
     // lo más alto es más corta que su punta (6 px): ahí no se dibuja.
-    if (Math.abs(v) * POR_MS_P < 8) {
+    if (Math.abs(v) * POR_MS_P < 8 || z < 0) {
       flecha.setAttribute('opacity', 0);
     } else {
       const x = XB + 13, sentido = Math.sign(v), y2 = y - v * POR_MS_P;
@@ -371,6 +412,7 @@ function pelota(svg) {
     const enArriba = suave((reloj - SUBE_FIN) / 0.5);
     set(arriba, { opacity: enArriba });
     set(fantasma, { opacity: reloj > BAJA_INICIO ? suave((reloj - BAJA_INICIO) / 0.4) * 0.3 : 0 });
+    set(regresa, { opacity: suave((z - VUELO) / 0.25) * 0.3 });
     set(vertice, { opacity: suave((reloj - LETRERO_VERTICE) / 0.6) });
     // t, de décima en décima; h y v, de ese mismo t: h sale exacta con dos decimales y v con uno.
     const tl = decimaP(tv);

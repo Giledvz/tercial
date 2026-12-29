@@ -197,8 +197,8 @@
     'L:1e1|L:1e1|P:1e5|P:1e5|d:1e3', 'L:8e-1|P:8e3|P:8e5|d:1e3',
     // Flota o se hunde: el hielo, 920 kg/m³, en el agua; el plomo, 11,300 kg/m³, en el mercurio, 13,600.
     'd:1e3|d:92e1', 'd:113e2|d:136e2',
-    // Ejemplo 1: un coche de 1,200 kg, émbolos de 600 cm² y 15 cm²: F = 12,000 N, f = 300 N, 200,000 Pa.
-    'A:15e-4|A:6e-2|F:12e3|F:3e2|P:2e5|m:12e2',
+    // Ejemplo 1: una camioneta de 1,500 kg, émbolos de 600 cm² y 15 cm²: F = 15,000 N, f = 375 N, 250,000 Pa.
+    'A:15e-4|A:6e-2|F:15e3|F:375e0|P:25e4|m:15e2',
     // Ejemplo 2: una barra de acero de 2 cm × 4 cm × 25 cm en agua: 200 cm³ = 0.0002 m³, 1.57 kg,
     // 15.7 N, E = 2 N, marca 13.7 N; desaloja 200 cm³ de agua, 200 g.
     'F:137e-1|F:157e-1|F:2e0|F:2e0|L:25e-2|L:2e-2|L:4e-2|V:2e-4|V:2e-4|V:2e-4|d:1e3|d:785e1|m:157e-2|m:2e-1'
