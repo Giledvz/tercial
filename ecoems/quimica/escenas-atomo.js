@@ -366,7 +366,7 @@ function thomson(svg) {
    partícula del acercamiento sale del experimento con el ángulo que obtuvo
    ahí. Los desvíos y los rebotes están exagerados para que se vean, y un
    rótulo debajo de los contadores lo dice: en el experimento real rebotaba
-   1 de cada 8,000. */
+   1 de cada 20,000. */
 function rutherford(svg) {
   // Dos composiciones: horizontal (pantallas anchas) y vertical (teléfonos).
   // «lámina de oro» va donde no pasa ninguna partícula: abajo a la izquierda
@@ -378,12 +378,12 @@ function rutherford(svg) {
     F: { x: 140, y: 78 }, RING: 48, Z: { x: 120, y: 262, s: 72 / 66 }, SOURCE_X: 50, sourceX: 14,
     guides: [[135, 83, 52.3, 237.4], [145, 83, 187.7, 237.4]], foil: 20,
     foilLabel: { x: 132, y: [150, 160], anchor: 'middle' }, id: 'rutherfordZoomVertical', counters: 'lista',
-    note: { x: 120, y: [370, 383], anchor: 'middle', lines: ['rebotes exagerados', 'real: 1 de cada 8,000'] }
+    note: { x: 120, y: [370, 383], anchor: 'middle', lines: ['rebotes exagerados', 'real: 1 de cada 20,000'] }
   } : {
     F: { x: 124, y: 92 }, RING: 54, Z: { x: 282, y: 92, s: 70 / 66 }, SOURCE_X: 46, sourceX: 10,
     guides: [[126.5, 85.5, 272, 23], [126.5, 98.5, 272, 161]], foil: 12,
     foilLabel: { x: 104.8, y: [113.5, 123.5], anchor: 'middle' }, id: 'rutherfordZoom', counters: 'columnas',
-    note: { x: 26.9, y: [211], anchor: 'start', lines: ['rebotes exagerados · real: 1 de cada 8,000'] }
+    note: { x: 26.9, y: [211], anchor: 'start', lines: ['rebotes exagerados · real: 1 de cada 20,000'] }
   };
   const { F, RING, Z, SOURCE_X } = G;
   const R0 = 66;

@@ -1,0 +1,111 @@
+/* Modelos atómicos · estilos propios de la lección: sus dibujos (piezas-modelos.js) y cómo se acomodan. base.css le pone
+   contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. El terracota es la carga positiva y el trazo que
+   tacha; los electrones son de tinta. Los demás colores son los de las cosas: la luz de cada línea, el oro y el vidrio. */
+.fg { --mo-tinta: color-mix(in oklab, var(--color-text-primary) 86%, var(--color-bg-page)); }
+[data-theme="dark"] .fg { --mo-tinta: color-mix(in oklab, var(--color-text-primary) 92%, var(--color-bg-page)); }
+
+/* ---------- Lo escrito ---------- */
+.fg-t.mo-titulo { fill: var(--color-text-secondary); font-size: 22px; }
+.fg-t.mo-palabra { font-size: 27px; font-weight: var(--font-weight-medium); transition: fill .4s; }
+.fg-t.mo-palabra.es-tachada { fill: var(--color-text-meta); }
+.mo-tacha { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; }
+.fg-t.mo-nota { fill: var(--color-text-secondary); font-size: 20px; }
+.fg-t.mo-nombre { font-size: 27px; font-weight: var(--font-weight-medium); }
+.fg-t.mo-hoy { fill: var(--color-accent); font-size: 21px; }
+.fg-t.mo-cuenta { font-size: 27px; font-weight: var(--font-weight-medium); }
+.fg-t.mo-quien { font-size: 25px; font-weight: var(--font-weight-medium); }
+.fg-t.mo-cuando { fill: var(--color-accent); font-size: 20px; }
+.fg-t.mo-que { fill: var(--color-text-secondary); font-size: 19px; }
+[data-modo="lee"] .fg-t:is(.mo-titulo, .mo-nota, .mo-cuando) { font-size: 23px; }
+[data-modo="cel"] .fg-t:is(.mo-titulo, .mo-nota, .mo-que, .mo-cuando) { font-size: 28px; }
+[data-modo="cel"] .fg-t:is(.mo-palabra, .mo-cuenta, .mo-quien) { font-size: 33px; }
+
+/* ---------- Las cargas ---------- */
+.mo-e { fill: var(--mo-tinta); stroke: var(--color-bg-page); stroke-width: 1.2; }
+.mo-e__menos { fill: none; stroke: var(--color-bg-page); stroke-linecap: round; }
+.mo-carga { fill: var(--color-accent); stroke: none; }
+.mo-carga__mas { fill: none; stroke: var(--color-bg-page); stroke-linecap: round; }
+.mo-alfa { stroke: var(--color-bg-page); stroke-width: 1.2; }
+.mo-signo { fill: none; stroke: var(--color-accent); stroke-width: 2.4; stroke-linecap: round; }
+.mo-signo--menos { stroke: var(--mo-tinta); }
+.mo-signo--grande { stroke-width: 3.6; }
+.mo-signo--panque { stroke-width: 2.6; }
+.mo-boton { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.mo-asa-limpia .fg-asa__punto { fill: transparent; stroke: none; }
+.mo-asa-limpia:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+.mo-res { stroke: none; pointer-events: none; }
+
+/* ---------- Los átomos ---------- */
+.mo-maciza { stroke: none; }
+.mo-maciza--claro { stop-color: color-mix(in srgb, var(--color-text-secondary) 38%, var(--color-bg-page)); }
+.mo-maciza--oscuro { stop-color: color-mix(in srgb, var(--color-text-secondary) 96%, var(--color-bg-page)); }
+[data-theme="dark"] .mo-maciza--claro { stop-color: #d9cbb0; }
+[data-theme="dark"] .mo-maciza--oscuro { stop-color: #5d5244; }
+.mo-atomo { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .7; stroke-dasharray: 3 6; stroke-linecap: round; }
+.mo-orbita { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .7; stroke-dasharray: 3 6; stroke-linecap: round; }
+.mo-orbita--lisa { stroke-dasharray: none; }
+.mo-orbita--esta { stroke: var(--mo-tinta); stroke-width: 3; stroke-opacity: 1; stroke-dasharray: none; }
+.mo-nube { fill: none; stroke: var(--mo-tinta); stroke-width: 2.2; stroke-opacity: .72; stroke-linecap: round; }
+
+/* ---------- La lente, el tubo y los caminos ---------- */
+.mo-cono { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .7; }
+.mo-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; }
+.mo-lente--chica { stroke-width: 3; }
+.mo-lente__fondo { fill: #6f6a61; stroke: none; }
+.mo-haz { fill: none; stroke: var(--mo-tinta); stroke-width: 2.4; stroke-opacity: .4; stroke-linecap: round; stroke-linejoin: round; }
+.mo-verde { stop-color: #4f9f36; }
+[data-theme="dark"] .mo-verde { stop-color: #8fe06c; }
+.mo-camino { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-opacity: .6; stroke-linejoin: round; }
+.mo-camino--rebota { stroke: var(--color-accent); stroke-width: 3.4; stroke-opacity: 1; }
+.mo-punto { fill: var(--color-text-meta); stroke: none; }
+.mo-pulso { fill: none; stroke: var(--color-accent); stroke-width: 2.6; }
+
+/* ---------- La luz ---------- */
+.mo-espiral { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .55; stroke-dasharray: 2 6; stroke-linecap: round; }
+.mo-espiral--ya { stroke: var(--mo-tinta); stroke-width: 2.8; stroke-opacity: .85; stroke-dasharray: none; stroke-linejoin: round; }
+/* La luz de un gas se ve a oscuras: el fondo es negro en los dos modos. */
+.mo-negro { fill: #14110e; stroke: none; }
+[data-theme="dark"] .mo-negro { fill: #060504; stroke: var(--color-border-subtle); stroke-width: 1; }
+.mo-halo { fill-opacity: .3; stroke: none; }
+.mo-aqui { fill: var(--color-text-primary); stroke: none; }
+
+/* ---------- Los anillos ---------- */
+.mo-placa { fill: var(--color-bg-raised); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.mo-marca { fill: none; stroke: var(--mo-tinta); stroke-opacity: .74; stroke-linecap: round; }
+.mo-metal { fill: #6d7278; stroke: none; }
+.mo-metal--boca { fill: #50555b; }
+[data-theme="dark"] .mo-metal { fill: #8a9098; }
+[data-theme="dark"] .mo-metal--boca { fill: #6b7178; }
+.mo-oro { fill: #c8962c; stroke: none; }
+.mo-riel { fill: none; stroke: var(--color-border-strong); stroke-width: 4; stroke-linecap: round; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .mo-griego { margin: var(--space-3) 0 var(--space-4); }
+html:not([data-proyeccion]) .mo-griego > svg { max-width: 22rem; }
+html:not([data-proyeccion]) .mo-figura { margin: var(--space-4) 0 0; }
+html:not([data-proyeccion]) .mo-figura--repaso { margin: var(--space-5) 0 var(--space-6); }
+.mo-griego { margin: 0; }
+
+/* ---------- La tele ---------- */
+/* Lo que hizo cambiar el modelo: su título, la frase y, con todo lo ancho, el modelo y la prueba. */
+html[data-proyeccion] .es-proyectada.atom-timeline__bridge { padding: calc(var(--u) * 3.4) calc(var(--u) * 6) calc(var(--u) * 6.6); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .mo-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.2); }
+
+/* En una pantalla menos ancha (el iPad), ni el título ni las preguntas dejan una palabra sola en el último renglón. */
+html[data-proyeccion] .es-proyectada.atom-timeline__bridge > .section-header .section-header__title,
+html[data-proyeccion] .es-proyectada.mo-preguntas > .tele-idea > .tele-idea__frase { text-wrap: balance; }
+/* Las dos preguntas caben cada una en su renglón. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho.mo-preguntas[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea > .tele-idea__frase { --crece: 3; }
+/* El repaso es sólo el dibujo: el título arriba y todo lo demás para los cinco. */
+html[data-proyeccion] .es-proyectada.mo-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.6); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.mo-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.mo-solo[data-diapositiva="dos"] > .mo-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.mo-solo[data-diapositiva="dos"] > .mo-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* En Grecia: cada quien con su dibujo entre el nombre y la frase. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .comparison-grid:has(.mo-griego) { flex: 1 1 0; min-height: 0; margin-block: 0; align-items: stretch; }
+html[data-proyeccion] .es-proyectada[data-diapositiva="una"] > .comparison-grid:has(.mo-griego) > .comparison-item { --crece: initial; display: flex; flex-direction: column; gap: calc(var(--u) * 1.2); min-height: 0; }
+html[data-proyeccion] .es-proyectada .comparison-item > .mo-griego { flex: 1 1 0; min-height: 0; }
+html[data-proyeccion] .es-proyectada .mo-griego > svg[viewBox] { display: block; width: 100%; height: 100%; max-width: none; max-height: none; }
+html[data-proyeccion] .es-proyectada .comparison-item:has(> .mo-griego) :is(.comparison-item__header, .comparison-item__body) { margin: 0; }
+html[data-proyeccion] .es-proyectada .comparison-item:has(> .mo-griego) .comparison-item__body { font-size: calc(var(--u) * 2.4); line-height: 1.3; text-wrap: balance; }
