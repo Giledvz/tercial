@@ -152,11 +152,11 @@
      cantidades (las de concepto) se compara por su texto: «texto:<enunciado en minúsculas, sin etiquetas>».
      M.leyesTermodinamica.huella(datos) da la huella de un ejercicio. */
   var YA_RESUELTOS = [
-    // La escena del calor: aire a 120 kPa, de 3 L y 300 K a 4 L y 400 K, y a 5 L y 500 K; cada tramo, 420 J de calor,
-    // 300 J de energía interna y 120 J de trabajo; al final, 840 J, 600 J y 240 J.
-    'P:120000|Q:420|T1:300|T2:400|V1:0.003|V2:0.004|W:120|dU:300|dV:0.001',
-    'P:120000|Q:420|T1:400|T2:500|V1:0.004|V2:0.005|W:120|dU:300|dV:0.001',
-    'P:120000|Q:840|T1:300|T2:500|V1:0.003|V2:0.005|W:240|dU:600|dV:0.002',
+    // La escena del calor: aire a 100 kPa, de 3 L y 300 K a 4 L y 400 K, y a 5 L y 500 K; cada tramo, 350 J de calor,
+    // 250 J de energía interna y 100 J de trabajo; al final, 700 J, 500 J y 200 J.
+    'P:100000|Q:350|T1:300|T2:400|V1:0.003|V2:0.004|W:100|dU:250|dV:0.001',
+    'P:100000|Q:350|T1:400|T2:500|V1:0.004|V2:0.005|W:100|dU:250|dV:0.001',
+    'P:100000|Q:700|T1:300|T2:500|V1:0.003|V2:0.005|W:200|dU:500|dV:0.002',
     // La escena de la máquina: 1,000 J, 300 J y 700 J, entre 500 K (227 °C) y 300 K (27 °C): 30 % y Carnot 40 %.
     'Qc:1000|Qf:700|Tc:500|Tf:300|W:300|e:0.3|eC:0.4',
     // Reglas: el gas que recibe 800 J y hace 300 J (ΔU = 500 J); 1 kPa · 1 L = 1 J.

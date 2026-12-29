@@ -1,246 +1,110 @@
-/* Las leyes de la termodinámica · estilos propios de la lección: las dos escenas (el calor que se reparte, con un
-   cilindro, un émbolo con pesa, una parrilla, la gráfica de P contra V y tres barras; y la máquina térmica, con sus
-   flechas), la figura de la ley cero, la del puente con la mate, las tablas de Compara y su letra en la tele. El molde
-   vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los
-   suyos.
-   Un solo acento: lo que es calor o temperatura. Las partículas, la columna y el bulbo del termómetro, la resistencia
-   prendida de la parrilla, la barra y las flechas del calor, la recta y el punto de la gráfica, y la fuente caliente,
-   con un tinte. La energía interna, un tinte del acento. El trabajo es neutro: su barra, su rectángulo y su flecha van
-   del color del metal, como el émbolo y la pesa. La fuente fría, un tinte neutro. Las lecturas van del color del texto,
-   y los nombres, un tono más claro. */
+/* Las leyes de la termodinámica · estilos propios de la lección: sus dibujos (piezas-leyes-termodinamica.js), los paréntesis de las
+   conversiones, la tabla de Compara y su letra en la tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos.
+   Cada cuadrito son 100 J. Su tono dice en qué anda: en el color del nivel, el calor; en el mismo color pero claro, lo que se quedó como
+   energía interna; en gris de metal, el trabajo. En gris, también los ejes y las medidas. Los demás colores son los de las cosas. */
 
-.escena-lt {
-  --lt-metal: color-mix(in srgb, var(--color-text-secondary) 45%, var(--color-bg-page));
-  --lt-trabajo: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- Los cuadritos ---------- */
+.lt-c { stroke-width: 1.8; }
+.lt-q { fill: var(--color-accent); stroke: var(--color-accent); }
+.lt-u { fill: color-mix(in srgb, var(--color-accent) 26%, var(--color-bg-page)); stroke: var(--color-accent); }
+.lt-w { fill: #8b9095; stroke: #5b6065; }
+[data-theme="dark"] .lt-w { fill: #9da2a6; stroke: #d3d5d6; }
+/* De noche el calor es claro: sobre la piel, la camioneta o el refrigerador lleva una orilla oscura para que no se pierda. */
+[data-theme="dark"] :is([data-pieza="mano"], [data-pieza="manos"], [data-pieza="natural"], [data-pieza="camioneta"], [data-pieza="olla"], [data-pieza="motor"], [data-pieza="vapor"]) .lt-q { stroke: #241a13; }
+.lt-falta { fill: none; stroke: var(--color-border-strong); stroke-width: 1.6; stroke-dasharray: 4 4; }
 
-/* ---------- El cilindro, el émbolo, la pesa, el termómetro y la parrilla ---------- */
-.lt-pared {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 5;
-  stroke-linejoin: miter;
-  stroke-linecap: butt;
-}
+/* ---------- El gas, el cilindro y la parrilla ---------- */
+.lt-bola { fill: var(--color-accent); stroke: none; }
+.lt-estela { stroke: var(--color-accent); stroke-linecap: round; }
+.lt-lumbre { fill: #ee5a24; stroke: none; }
+.lt-perilla { stroke: #efe7d6; stroke-width: 2.6; stroke-linecap: round; }
+.lt-vapor { fill: #cfd8dd; stroke: none; }
+[data-theme="dark"] .lt-vapor { fill: #aeb9bf; }
+.lt-agua { fill: #7fb5d6; stroke: none; }
 
-.lt-marca {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-  stroke-linecap: butt;
-}
+/* ---------- El termómetro ---------- */
+.lt-termo { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.lt-columna { fill: var(--color-accent); stroke: none; }
 
-.lt-embolo-placa,
-.lt-pesa {
-  fill: var(--lt-metal);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1;
-}
+/* ---------- La gráfica de la presión contra el volumen ---------- */
+.lt-eje { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; }
+.lt-reja { fill: none; stroke: color-mix(in srgb, var(--color-text-meta) 46%, var(--color-bg-page)); stroke-width: 1.2; }
+.lt-area { fill: color-mix(in srgb, #8b9095 40%, var(--color-bg-page)); stroke: none; }
+.lt-borde { fill: none; stroke: #5b6065; stroke-width: 2; }
+[data-theme="dark"] .lt-borde { stroke: #d3d5d6; }
+.lt-curva { fill: none; stroke: var(--color-accent); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.lt-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 2; }
+.lt-hueco { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.lt-antes { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.lt-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.lt-hilo { fill: none; stroke: var(--color-text-meta); stroke-width: 1.5; stroke-dasharray: 3 5; }
 
-.lt-termo-tubo {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.5;
-}
+/* ---------- El émbolo de área A y la caja de un litro ---------- */
+.lt-tubo { fill: none; stroke: #7f9cad; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.lt-tubo--fondo { stroke-width: 1.6; opacity: .75; }
+.lt-aire { fill: color-mix(in srgb, var(--color-accent) 13%, var(--color-bg-page)); stroke: none; }
+.lt-aire--lado { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-page)); }
+.lt-barrido { fill: color-mix(in srgb, #8b9095 42%, var(--color-bg-page)); stroke: none; }
+.lt-metal { fill: #9aa0a5; stroke: #5b6065; stroke-width: 1.6; stroke-linejoin: round; }
+.lt-cara { fill: #c3c8cb; stroke: #5b6065; stroke-width: 1.6; stroke-linejoin: round; }
+/* El corte de una medida que no va a escala: tapa su raya con el color de la página. */
+.lt-tapa { fill: var(--color-bg-page); stroke: none; }
+.lt-cuerda { stroke: var(--color-text-secondary); stroke-width: 2.2; }
 
-.lt-termo-bulbo {
-  fill: var(--color-accent);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.5;
-}
+/* ---------- Las máquinas ---------- */
+.lt-caliente { fill: color-mix(in srgb, #ee5a24 30%, var(--color-bg-page)); stroke: none; }
+.lt-fria { fill: color-mix(in srgb, #6fa9d2 34%, var(--color-bg-page)); stroke: none; }
+.lt-rueda { fill: #8b9095; stroke: #5b6065; stroke-width: 2; }
+.lt-rayo { stroke: #d9dcde; stroke-width: 6; stroke-linecap: round; }
+/* Las rayas del camino: con ellas se ve que la camioneta avanza. */
+.lt-raya { stroke: var(--color-border-strong); stroke-width: 2.4; }
+.lt-corte { stroke: var(--color-text-secondary); stroke-width: 2; stroke-dasharray: 8 6; }
+/* La mezcla de aire y gasolina: apenas se ve al entrar, y arde en la explosión. */
+.lt-mezcla { fill: #9cc3d6; stroke: none; }
+.lt-mezcla--arde { fill: #f08a2c; }
+.lt-munon { fill: #8a8f94; stroke: #4c5055; stroke-width: 1.4; }
 
-.lt-parrilla {
-  fill: var(--lt-metal);
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-}
+/* ---------- Los kelvin, la tinta y el frío ---------- */
+.lt-mal { fill: color-mix(in srgb, var(--color-text-meta) 16%, var(--color-bg-page)); stroke: var(--color-text-meta); stroke-width: 1.8; }
+.lt-mal--w { fill: color-mix(in srgb, var(--color-text-meta) 48%, var(--color-bg-page)); }
+.lt-tinta { fill: #22408c; stroke: none; opacity: .5; }
+.lt-tinta--gota { opacity: 1; }
+[data-theme="dark"] .lt-tinta { fill: #3f63c4; }
+.lt-baja { stroke: var(--color-accent); stroke-width: 6; stroke-linecap: round; }
 
-.lt-resistencia,
-.lt-resistencia-prendida {
-  fill: none;
-  stroke-width: 2;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
+/* ---------- Al leer ---------- */
+/* La tabla: cada curva, junto a su nombre. */
+.lt-cabeza { display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.lt-cabeza > svg { flex: none; width: 2.6rem; height: 2.6rem; }
+@media (max-width: 36rem) { html:not([data-proyeccion]) .lt-cabeza { flex-direction: column; align-items: flex-start; gap: var(--space-1); } }
 
-.lt-resistencia { stroke: var(--color-text-secondary); }
-.lt-resistencia-prendida { stroke: var(--color-accent); stroke-width: 2.6; }
+/* ---------- Las letras ---------- */
+.fg-t.lt-num { fill: var(--color-text-meta); font-size: 18px; }
+.fg-t.lt-nombre { fill: var(--color-text-secondary); font-size: 19px; }
+.fg-t.lt-lee { fill: var(--color-text-primary); font-size: 23px; font-weight: var(--font-weight-medium); }
+.fg-t.lt-lee--acento { fill: var(--color-accent); }
+.fg-t.lt-lee--mal { fill: var(--color-text-meta); }
+.fg-t.lt-grande { fill: var(--color-text-primary); font-size: 32px; font-weight: var(--font-weight-medium); }
+.fg-t.lt-letra { fill: var(--color-text-primary); stroke: none; font-size: 38px; font-weight: var(--font-weight-medium); }
+.fg-t.lt-letra--q { fill: var(--color-bg-page); }
+.fg-t.lt-letra--u { fill: var(--color-accent); }
+/* Sobre el metal, oscuras de día y de noche. */
+.fg-t.lt-letra--w, .fg-t.lt-letra--metal { fill: #241a13; }
+.fg-t.lt-en-q { fill: var(--color-bg-page); stroke: none; font-size: 19px; }
+.fg-t.lt-en-q--fuerte { font-size: 23px; font-weight: var(--font-weight-medium); }
+/* En un celular, los rótulos del dibujo más ancho crecen más que los otros. */
+.fg[data-letra-grande] .fg-t.lt-ancho { font-size: 34px; }
+/* El kilogramo, grabado en su pesa de latón: oscuro de día y de noche. */
+.fg-t.lt-kilo { fill: #4a3310; stroke: none; font-size: 21px; font-weight: var(--font-weight-medium); }
+/* Las flechas del trabajo, del gris de sus cuadritos. */
+.lt-flecha-w line { stroke: #6b7075; }
+.lt-flecha-w path { fill: #6b7075; }
+[data-theme="dark"] .lt-flecha-w line { stroke: #c3c6c8; }
+[data-theme="dark"] .lt-flecha-w path { fill: #c3c6c8; }
 
-/* Las partículas y la columna del termómetro: el acento. */
-.lt-termo-columna,
-.lt-particula {
-  fill: var(--color-accent);
-  stroke: none;
-}
-
-/* ---------- La gráfica de P contra V y las barras ---------- */
-.lt-eje {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-}
-
-.lt-area {
-  fill: var(--lt-trabajo);
-  stroke: none;
-}
-
-.lt-recta {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-
-.lt-punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
-
-.lt-barra-q { fill: var(--color-accent); stroke: none; }
-.lt-barra-du { fill: color-mix(in srgb, var(--color-accent) 40%, var(--color-bg-page)); stroke: none; }
-.lt-barra-w { fill: var(--lt-metal); stroke: none; }
-
-.lt-guia {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-dasharray: 3 3;
-}
-
-/* ---------- La máquina ---------- */
-.lt-fuente-caliente {
-  fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg-page));
-  stroke: var(--color-accent);
-  stroke-width: 1.5;
-}
-
-.lt-fuente-fria {
-  fill: color-mix(in srgb, var(--color-text-secondary) 10%, var(--color-bg-page));
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.5;
-}
-
-/* La máquina va encima de las flechas que salen de ella: su relleno es opaco. */
-.lt-maquina {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-secondary);
-  stroke-width: 2;
-}
-
-.lt-flecha-calor { fill: var(--color-accent); stroke: none; }
-.lt-flecha-trabajo { fill: var(--lt-metal); stroke: var(--color-text-secondary); stroke-width: 1; }
-
-/* ---------- Los letreros ---------- */
-.lt-lectura,
-.lt-nombre,
-.lt-eje-texto,
-.lt-eje-nombre,
-.lt-area-nombre {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.lt-lectura,
-.lt-eje-nombre,
-.lt-area-nombre {
-  fill: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.lt-nombre,
-.lt-eje-texto { fill: var(--color-text-secondary); }
-
-.lt-sub { font-size: .75em; }
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
-@media (max-width: 36rem) {
-  .lt-lectura,
-  .lt-nombre,
-  .lt-eje-texto,
-  .lt-eje-nombre,
-  .lt-area-nombre { font-size: 13px; }
-}
-
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-lt[data-quieta] * { transition: none !important; }
-
-/* ---------- La ley cero: A, B y C, como en la hoja ---------- */
-.lt-cero,
-.lt-puente {
-  display: block;
-  width: 100%;
-  max-width: 24rem;
-  height: auto;
-  margin-inline: auto;
-}
-
-.lt-cero-figura,
-.lt-puente-figura { margin-block: var(--space-6); }
-
-.lt-cero__caja {
-  fill: color-mix(in srgb, var(--color-text-secondary) 8%, var(--color-bg-page));
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.2;
-}
-
-.lt-cero__flecha {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lt-cero__letra {
-  fill: var(--color-text-primary);
-  font-family: var(--font-family-display);
-  font-size: 22px;
-  font-style: italic;
-  stroke: none;
-}
-
-.lt-cero__texto {
-  fill: var(--color-text-secondary);
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-/* ---------- El puente: el área bajo la curva P–V ---------- */
-.lt-puente__eje {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-}
-
-.lt-puente__area {
-  fill: color-mix(in srgb, var(--color-text-secondary) 22%, var(--color-bg-page));
-  stroke: none;
-}
-
-.lt-puente__curva {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.lt-puente__punto { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1.5; }
-
-.lt-puente__texto,
-.lt-puente__rotulo {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.lt-puente__texto { fill: var(--color-text-secondary); }
-.lt-puente__rotulo { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
-
+/* En el celular, los cuatro signos y los cuatro procesos van de dos en dos: se comparan mejor y no hay que bajar tanto. */
+html:not([data-proyeccion]) .ba-casos.lt-pares { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
 .lt-paso { margin-top: var(--space-5); }
@@ -316,66 +180,50 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
-   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. */
-html[data-proyeccion] .es-proyectada .escena-lt {
-  width: 100%;
-  height: auto;
-}
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 21.5); }
 
-/* La ley cero y el puente van en una columna «compacta», que mide lo que su figura: se le da su alto y el ancho sale
-   del viewBox, como la gráfica del puente de Los gases ideales. */
-html[data-proyeccion] .es-proyectada .lt-cero,
-html[data-proyeccion] .es-proyectada .lt-puente {
-  width: auto;
-  max-width: none;
-  height: calc(var(--u) * 26);
-}
-
-/* La ley cero es ancha y baja (360 × 150): a 26 u de alto dejaría la frase en una columna angosta, de dos palabras
-   por renglón. A 19 u, la frase y la figura se reparten la pantalla. */
-html[data-proyeccion] .es-proyectada .lt-cero { height: calc(var(--u) * 19); }
-
-html[data-proyeccion] .es-proyectada .lt-cero-figura,
-html[data-proyeccion] .es-proyectada .lt-puente-figura { margin: 0; }
-
-/* En la tele, los letreros de las escenas y de las figuras, la frase que las acompaña, las tablas, los planteos de los
-   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus
-   textos: sólo cambia la letra. Las letras A, B y C de la ley cero se quedan en cursiva, como en la hoja. */
-html[data-proyeccion] .es-proyectada .lt-lectura,
-html[data-proyeccion] .es-proyectada .lt-nombre,
-html[data-proyeccion] .es-proyectada .lt-eje-texto,
-html[data-proyeccion] .es-proyectada .lt-eje-nombre,
-html[data-proyeccion] .es-proyectada .lt-area-nombre,
-html[data-proyeccion] .es-proyectada .lt-cero__texto,
-html[data-proyeccion] .es-proyectada .lt-puente__texto,
-html[data-proyeccion] .es-proyectada .lt-puente__rotulo,
+/* La frase de las escenas, los planteos de los ejemplos, la tabla y las preguntas del reto van con la letra de las cuentas: cifras sin
+   adornos. */
 html[data-proyeccion] .es-proyectada .leccion-texto,
 html[data-proyeccion] .es-proyectada .lt-tabla,
-html[data-proyeccion] .es-proyectada .lt-tabla th.reference-table__symbol,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas se
-   quedan del tamaño de los demás rótulos; los de W, ΔU y Q, del tamaño de las celdas. */
+/* La tabla de Compara se lee de lejos, y cada dibujo va junto a su nombre. */
 html[data-proyeccion] .es-proyectada .lt-tabla thead th { font-size: calc(var(--u) * 1.6); }
-html[data-proyeccion] .es-proyectada .lt-tabla thead th.reference-table__symbol,
-html[data-proyeccion] .es-proyectada .lt-tabla td { font-size: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .lt-tabla td { font-size: calc(var(--u) * 2.4); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .lt-cabeza { display: flex; align-items: center; gap: calc(var(--u) * 1.3); }
+html[data-proyeccion] .es-proyectada .lt-cabeza > svg[viewBox] { flex: none; width: auto; height: calc(var(--u) * 6.4); margin: 0; }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Los procesos (rótulo · qué se queda fijo →
-   lo que pasa), en cuatro. Las de las unidades, sin rótulo, en una. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Lo que va de un valor a otro, en cuatro (rótulo · antes → después). */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
 html[data-proyeccion] .es-proyectada .tele-formulas:has(.tele-formulas__flecha) { grid-template-columns: repeat(4, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas.lt-formulas-una { grid-template-columns: auto; }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* «Así no» y «así sí», más cerca de lo que dicen: junto a un dibujo grande, el renglón más largo es el que decide el tamaño de la letra. */
+html[data-proyeccion] .es-proyectada .tele-contraste { column-gap: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .tele-contraste__marca { font-size: calc(var(--u) * 1.6); }
+
+/* Dichos con palabras, la etiqueta va arriba y el renglón se puede partir en dos: así la letra no se encoge. */
+html[data-proyeccion] .es-proyectada .tele-contraste.lt-pila { --crece: 3.5; grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * .3); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .tele-contraste.lt-pila .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
 
-/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+/* En las dos primeras pantallas de «Observa» el título ocupa más y el dibujo queda más chico: sus números van más grandes. */
+html[data-proyeccion] .es-proyectada svg[data-pieza="reparte"] .fg-t.lt-num { font-size: 21.5px; }
+html[data-proyeccion] .es-proyectada :is(svg[data-pieza="reparte"], svg[data-pieza="maquina"]) .fg-t.lt-nombre { font-size: 22px; }
 
-/* El porqué del reto es prosa: en la tele, su fracción va en línea, 500/2,000, no apilada a media frase. */
+/* El porqué del reto es prosa: en la tele, su fracción va en línea, 500/2,000, no apilada a media frase; y los paréntesis de las
+   conversiones, del alto del renglón. */
 html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
@@ -384,9 +232,13 @@ html[data-proyeccion] .es-proyectada .reto__porque .conv-pot { display: inline; 
 html[data-proyeccion] .es-proyectada .reto__porque .conv-par { font-size: 1em; transform: none; }
 html[data-proyeccion] .es-proyectada .reto__porque .conv-exp { font-size: .7em; vertical-align: super; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+  /* En la tabla, el nombre y lo que se queda fijo no se juntan. */
+  html[data-proyeccion] .es-proyectada .lt-cabeza { gap: calc(var(--u) * .8); padding-right: calc(var(--u) * 1.6); }
+  /* «Así no» y «así sí», cada uno arriba de lo suyo: a un lado, el renglón largo se metía en el dibujo. */
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste { grid-template-columns: auto; row-gap: calc(var(--u) * .4); }
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
 }
