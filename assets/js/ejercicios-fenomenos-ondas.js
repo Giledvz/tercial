@@ -139,6 +139,8 @@
     'ar:0.333333|pr:0.111111|pt:0.888889|v1:10|v2:5',
     // La escena de las dos fuentes: 4 Hz, λ = 10 cm, 40 cm/s, a 20 cm una de otra; P a 30 cm y 35 cm, quieto.
     'd1:0.3|d2:0.35|f:4|l:0.1|n:0.5|s:0.2|v:0.4',
+    // La misma f en dos medios: 4 Hz; a 40 cm/s, λ = 10 cm, y a 20 cm/s, λ = 5 cm.
+    'f:4|l1:0.1|l2:0.05|v1:0.4|v2:0.2',
     // El puente: una puerta de 0.85 m; λ al menos 0.85 m: hasta 400 Hz.
     'ab:0.85|f:400|l:0.85|v:340',
     // La energía que se reparte: un pulso de 9 J; rebota 1 J (1/3 de la altura) y pasan 8 J.

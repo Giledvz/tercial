@@ -1,157 +1,106 @@
-/* Los fenómenos de las ondas · estilos propios de la lección: las dos escenas (una cuerda delgada amarrada a una
-   gruesa, y dos fuentes que golpean el agua), la figura de la abertura, la tabla de Compara y su letra en la tele. El
-   molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma
-   declara los suyos.
-   Un solo acento, y siempre dice algo: las flechas de la cuerda (hacia dónde va cada pulso y qué tan rápido), las
-   líneas quietas del agua y las olas que pasan la abertura. La cuerda, el nudo, las crestas, las fuentes, los
-   caminos y las paredes son neutros; los letreros van del color del texto, y los secundarios, un tono más claro. */
+/* Los fenómenos de las ondas · estilos propios de la lección: sus dibujos (piezas-fenomenos-ondas.js), la tabla de Compara y su letra en la
+   tele. El molde vive en /assets/css/leccion.css. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos.
+   Cada raya clara del agua es una cresta. El color del nivel marca lo que se mide o lo que cambia: λ, las flechas, lo que un camino tiene de
+   más, las crestas del sonido y la energía. Los demás colores son los de las cosas: el agua, la cuerda, la arena. */
 
-.escena-fo {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: hidden;
-}
+/* ---------- El agua y el aire, vistos desde arriba ----------
+   Cada lámina es un <canvas> que va debajo de su <svg>, en el mismo lugar. */
+:has(> .fo-lamina) { position: relative; }
+.fo-lamina { position: absolute; max-width: none; pointer-events: none; }
+img.fo-lamina { object-fit: cover; object-position: top; }
+.fo-lamina--piso { background: color-mix(in srgb, var(--color-text-meta) 9%, var(--color-bg-page)); }
+.fo-sobre { position: relative; }
+.fo-piso { fill: color-mix(in srgb, var(--color-text-meta) 9%, var(--color-bg-page)); stroke: none; }
+.fo-muro { fill: #57504a; stroke: none; }
+[data-theme="dark"] .fo-muro { fill: #cfc6bb; }
+.fo-fuente { fill: var(--color-accent); stroke: #fff; stroke-width: 2.2; }
+.fo-quieta { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 7 6; opacity: .85; }
+.fo-rayo { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; }
 
 /* ---------- La cuerda ---------- */
-.fo-cuerda {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-linejoin: round;
-  stroke-linecap: butt;
-}
+.fo-soga { fill: none; stroke: #c99a55; stroke-linejoin: round; stroke-linecap: butt; }
+.fo-soga--orilla { stroke: #5a3f1c; }
+.fo-vueltas { fill: none; stroke: #7a5526; stroke-linecap: round; }
+.fo-nudo { fill: #b98743; stroke: #5a3f1c; stroke-width: 1.6; }
+.fo-lazo { fill: none; stroke: #c99a55; stroke-width: 5; stroke-linecap: round; }
+.fo-aro { fill: none; stroke: #6d757b; stroke-width: 4.6; stroke-linecap: round; }
+[data-theme="dark"] .fo-soga--orilla { stroke: #3a2811; }
 
-/* La gruesa pesa 4 veces más por metro: del mismo material, el doble de gruesa. */
-.fo-cuerda--delgada { stroke-width: 2.5; }
-.fo-cuerda--gruesa { stroke-width: 5; }
-
-.fo-nudo {
-  fill: var(--color-text-secondary);
-  stroke: var(--color-bg-page);
-  stroke-width: 1.5;
-}
-
-.fo-flecha {
-  fill: var(--color-accent);
-  stroke: var(--color-accent);
-  stroke-width: 2.4;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-/* ---------- El agua ---------- */
-.fo-agua {
-  fill: color-mix(in srgb, var(--color-text-secondary) 9%, transparent);
-  stroke: none;
-}
-
-/* Las crestas, un poco tenues: así resaltan los cruces y las líneas quietas. */
-.fo-cresta {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.4;
-  stroke-opacity: .7;
-}
-
-.fo-quieta {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.fo-suma,
-.fo-fuente { fill: var(--color-text-primary); }
-.fo-suma { stroke: none; }
-.fo-fuente { stroke: var(--color-bg-page); stroke-width: 1.5; }
-
-.fo-camino {
-  fill: none;
-  stroke: var(--color-text-primary);
-  stroke-width: 1.3;
-  stroke-dasharray: 4 3;
-}
-
-.fo-punto {
-  fill: var(--color-bg-page);
-  stroke: var(--color-text-primary);
-  stroke-width: 2;
-}
-
-/* ---------- Los letreros ---------- */
-.fo-lectura,
-.fo-nombre {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.fo-lectura {
-  fill: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
-}
-
-.fo-nombre { fill: var(--color-text-secondary); }
-
-/* La P va sobre el agua: un borde del color de la página la separa de las crestas. */
-.fo-lectura.fo-sobre-agua {
-  paint-order: stroke;
-  stroke: var(--color-bg-page);
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-
-/* En un celular la escena mide unos 350 px de ancho: sus letreros crecen para no bajar de 9.5 px. */
+/* En la tabla de Compara, cada fenómeno con su dibujo. */
+.fo-cabeza { display: flex; align-items: center; gap: var(--space-3); }
+.fo-icono { position: relative; flex: none; width: 5rem; }
+.fo-icono svg { display: block; width: 100%; height: auto; }
 @media (max-width: 36rem) {
-  .fo-lectura,
-  .fo-nombre,
-  .fo-ab__rotulo,
-  .fo-ab__texto { font-size: 13px; }
+  .fo-cabeza { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+  .fo-icono { width: 3.6rem; }
 }
 
-/* Con movimiento reducido, el cuadro quieto sin transiciones. */
-.escena-fo[data-quieta] * { transition: none !important; }
+/* Lo grave, lo agudo y la luz, los tres en la misma fila. */
+@media (min-width: 40rem) { html:not([data-proyeccion]) .ba-casos.fo-puertas { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* ---------- La figura de la abertura ---------- */
-.fo-ab {
-  display: block;
-  width: 100%;
-  max-width: 30rem;
-  height: auto;
-  margin-inline: auto;
-}
+/* ---------- La energía, en cuadritos ---------- */
+.fo-c { stroke-width: 1.8; }
+.fo-c--a { fill: var(--color-accent); stroke: var(--color-accent); }
+.fo-reja { fill: none; stroke: var(--color-bg-page); stroke-width: 2.4; }
+.fo-puntos { fill: none; stroke: var(--color-text-meta); stroke-width: 4; stroke-linecap: round; }
+.fo-puntos--luz { stroke: #d99a1c; stroke-width: 9; }
+.fo-pasa { fill: var(--color-accent); stroke: var(--color-bg-page); stroke-width: 1; }
 
-.fo-abertura-figura { margin-block: var(--space-6); }
+/* ---------- El agua y la tierra, en corte ---------- */
+.fo-agua { fill: #8fc3dc; stroke: none; }
+[data-theme="dark"] .fo-agua { fill: #2f6f8c; }
+.fo-superficie { fill: none; stroke: #2f6f94; stroke-width: 2.6; }
+[data-theme="dark"] .fo-superficie { stroke: #bfe2f0; }
+.fo-tierra { fill: #d8b684; stroke: #8a6a3c; stroke-width: 1.6; }
+[data-theme="dark"] .fo-tierra { fill: #a98656; stroke: #5b4526; }
+.fo-alberca { fill: color-mix(in srgb, #6fb4d2 46%, var(--color-bg-page)); stroke: none; }
 
-.fo-ab__pared { fill: var(--color-text-secondary); stroke: none; }
+/* ---------- El sonido y la luz ---------- */
+.fo-cresta { fill: none; stroke: var(--color-accent); stroke-width: 3.4; }
+.fo-cresta--agua { stroke-width: 5; }
+.fo-suena { fill: none; stroke: var(--color-accent); stroke-width: 2.2; stroke-linecap: round; opacity: .7; }
+.fo-luz { fill: #f3c552; stroke: none; opacity: .62; }
+[data-theme="dark"] .fo-luz { opacity: .86; }
+.fo-haz { fill: color-mix(in srgb, var(--color-accent) 30%, transparent); stroke: none; }
+.fo-vidrio { fill: color-mix(in srgb, #9fd0dc 62%, transparent); stroke: #5f97a5; stroke-width: 1.8; }
+.fo-curva { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.4; stroke-linejoin: round; stroke-linecap: round; }
+.fo-curva--acento, .fo-curva--suma { stroke: var(--color-accent); }
+.fo-curva--suma { stroke-width: 5; }
+.fo-traza { fill: none; stroke: var(--color-text-primary); stroke-width: 3; stroke-linejoin: round; }
+.fo-late { fill: none; stroke: var(--color-accent); stroke-width: 2.4; }
+.fo-oye { fill: var(--color-bg-page); stroke: var(--color-accent); stroke-width: 3; }
+.fo-oye.es-cresta { fill: var(--color-accent); }
+.fo-ojo { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; }
+.fo-ojo__fondo { fill: var(--color-bg-page); stroke: none; }
 
-.fo-ab__llega {
-  fill: none;
-  stroke: var(--color-text-secondary);
-  stroke-width: 1.6;
-}
+/* ---------- Los caminos y las medidas ---------- */
+.fo-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.fo-camino { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-linecap: round; }
+.fo-camino--agua { stroke: #fff; }
+.fo-camino--sobra { stroke: var(--color-accent); stroke-width: 7; stroke-linecap: butt; }
+.fo-punto { fill: var(--color-bg-page); stroke: var(--color-text-primary); stroke-width: 2.4; }
+.fo-cinta { fill: color-mix(in srgb, var(--color-text-secondary) 46%, var(--color-bg-page)); stroke: none; }
+.fo-cinta--sobra { fill: var(--color-accent); }
+.fo-cinta--valle { fill: color-mix(in srgb, var(--color-accent) 16%, var(--color-bg-page)); stroke: none; }
+.fo-cinta--cresta { fill: var(--color-accent); stroke: none; }
+.fo-cinta--orilla { fill: none; stroke: var(--color-accent); stroke-width: 1.6; }
+.fo-riel { fill: none; stroke: var(--color-border-strong); stroke-width: 2.4; stroke-linecap: round; }
+.fo-reloj { fill: var(--color-bg-page); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.fo-reloj__va { fill: var(--color-accent); stroke: none; }
+.fo-recta { fill: none; stroke: var(--color-border-strong); stroke-width: 4; stroke-linecap: round; }
+.fo-recta--bien { stroke: var(--color-accent); stroke-width: 9; }
+.fo-marca { stroke: var(--color-text-secondary); stroke-width: 2; }
+.fo-marca--bien { stroke: var(--color-accent); stroke-width: 3; }
 
-.fo-ab__sale,
-.fo-ab__orilla {
-  fill: none;
-  stroke: var(--color-accent);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-/* Las orillas que se doblan hacia la sombra llevan menos energía: más tenues. */
-.fo-ab__orilla { opacity: .45; }
-
-.fo-ab__rotulo,
-.fo-ab__texto {
-  font-family: var(--font-family-body);
-  font-size: 12px;
-  stroke: none;
-}
-
-.fo-ab__rotulo { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); }
-.fo-ab__texto { fill: var(--color-text-secondary); }
+/* ---------- Las letras ---------- */
+.fg-t.fo-num { fill: var(--color-text-meta); font-size: 18px; }
+.fg-t.fo-nombre { fill: var(--color-text-secondary); font-size: 19px; }
+.fg-t.fo-lee { fill: var(--color-text-primary); font-size: 23px; font-weight: var(--font-weight-medium); }
+.fg-t.fo-lee.fg-t--acento { fill: var(--color-accent); }
+.fg-t.fo-grande { font-size: 27px; }
+.fg-t.fo-cuenta { fill: #14323f; stroke: none; font-size: 24px; font-weight: var(--font-weight-medium); }
+/* En un celular, los rótulos del dibujo más ancho crecen más que los otros. */
+.fg[data-letra-grande] .fg-t.fo-ancho { font-size: 34px; }
 
 /* Lo que en la tele es pantalla propia va envuelto en un contenedor: al leer conserva el aire que
    llevaría solo (leccion.css lo hace igual con los suyos). */
@@ -179,45 +128,53 @@
 }
 
 /* ---------- La tele ---------- */
-/* Cada escena es su propia pantalla, a dos columnas: la escena, ancha, a la derecha (data-figura="amplia"),
-   y su frase y «Repetir» a la izquierda. Su alto lo pone el tope general de las figuras. La figura de la abertura,
-   igual. */
-html[data-proyeccion] .es-proyectada .escena-fo,
-html[data-proyeccion] .es-proyectada .fo-ab {
-  width: 100%;
-  max-width: none;
-  height: auto;
-}
-
-html[data-proyeccion] .es-proyectada .fo-abertura-figura { margin: 0; }
-
-/* En la tele, los letreros de las escenas y de la figura, la frase que las acompaña, la tabla, los planteos de los
-   ejemplos y las preguntas del reto van con la letra de las cuentas: cifras sin adornos. Las escenas no miden sus
-   textos: sólo cambia la letra. */
-html[data-proyeccion] .es-proyectada .fo-lectura,
-html[data-proyeccion] .es-proyectada .fo-nombre,
-html[data-proyeccion] .es-proyectada .fo-ab__rotulo,
-html[data-proyeccion] .es-proyectada .fo-ab__texto,
+/* La frase de las escenas, los planteos de los ejemplos, la tabla y las preguntas del reto van con la letra de las cuentas: cifras sin
+   adornos. */
 html[data-proyeccion] .es-proyectada .leccion-texto,
 html[data-proyeccion] .es-proyectada .fo-tabla,
 html[data-proyeccion] .es-proyectada .ejemplo__planteo,
 html[data-proyeccion] .es-proyectada .reto__enunciado { font-family: var(--tele-cuenta); }
 
-/* La tabla de Compara: que se lea de lejos, como la de La torca y la ley de Hooke. Los rótulos de las filas se
-   quedan del tamaño de los demás rótulos. */
-html[data-proyeccion] .es-proyectada .fo-tabla thead th { font-size: calc(var(--u) * 1.6); }
-html[data-proyeccion] .es-proyectada .fo-tabla td { font-size: calc(var(--u) * 2.4); }
+html[data-proyeccion] .es-proyectada .ba-casos > .tele-caso > svg[viewBox] { height: calc(var(--u) * 24); }
 
-/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. Una fórmula sola, sin rótulo, en una. */
-html[data-proyeccion] .es-proyectada .tele-formulas { grid-template-columns: repeat(2, auto); }
-html[data-proyeccion] .es-proyectada .tele-formulas.fo-formulas-una { grid-template-columns: auto; }
+/* Son cuadrados: cada uno empieza donde empieza su nombre. */
+html[data-proyeccion] .es-proyectada .fo-puertas > .tele-caso > svg[viewBox] { width: calc(var(--u) * 24); min-width: 0; }
+
+/* La tabla de Compara se lee de lejos, y cada dibujo va junto a su nombre. */
+html[data-proyeccion] .es-proyectada .fo-tabla thead th { font-size: calc(var(--u) * 1.6); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .fo-tabla td { font-size: calc(var(--u) * 2.4); vertical-align: middle; }
+html[data-proyeccion] .es-proyectada .fo-cabeza { gap: calc(var(--u) * 1); padding-right: calc(var(--u) * .6); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .fo-cabeza .fo-icono { width: calc(var(--u) * 8.6); }
+html[data-proyeccion] .es-proyectada .fo-cabeza svg[viewBox] { width: 100%; height: calc(var(--u) * 6); margin: 0; }
+
+html[data-proyeccion] .es-proyectada .fo-tabla th[scope="row"] { padding-left: 0; vertical-align: middle; }
+
+/* Casi todas las fórmulas van en dos columnas: el rótulo y lo que dice. */
+html[data-proyeccion] .es-proyectada .tele-formulas:where(:not(.tele-formulas--una)) { grid-template-columns: repeat(2, auto); }
+
+/* «Las letras de hoy» junto a su dibujo: en lista, cada letra con su nombre a un lado. */
+html[data-proyeccion] .es-proyectada .tele-formulas.tele-formulas--letras { --crece: 3.8; grid-template-columns: auto; row-gap: calc(var(--u) * .7); font-size: calc(var(--u) * 3.8); }
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p { grid-template-columns: calc(var(--u) * 6) auto; align-items: baseline; justify-items: start; }
+html[data-proyeccion] .es-proyectada .tele-formulas--letras > p > .tele-formulas__rotulo { font-size: calc(var(--u) * 2.4); }
+
+/* Un dibujo ancho junto a su frase se lleva más de la mitad, lleve o no fórmulas. */
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"][data-figura="amplia"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+
+/* «Así no» y «así sí», más cerca de lo que dicen: junto a un dibujo grande, el renglón más largo es el que decide el tamaño de la letra. */
+html[data-proyeccion] .es-proyectada .tele-contraste { column-gap: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .tele-contraste__marca { font-size: calc(var(--u) * 1.6); }
+
+/* Dichos con palabras, la etiqueta va arriba y el renglón se puede partir en dos: así la letra no se encoge. */
+html[data-proyeccion] .es-proyectada .tele-contraste.fo-pila { --crece: 3.5; grid-template-columns: minmax(0, 1fr); row-gap: calc(var(--u) * .3); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada .tele-contraste.fo-pila .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
+
+/* Los números con su dibujo a un lado: los pasos, uno debajo del otro. */
+html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada[data-diapositiva="dos"] > .tele-idea > .tele-pizarron { grid-template-columns: max-content; }
 
 /* La frase de la idea y su apoyo, si se parten, van en renglones parejos. */
 html[data-proyeccion] .es-proyectada .tele-idea__frase,
 html[data-proyeccion] .es-proyectada .tele-idea__apoyo { text-wrap: balance; }
-
-/* Las fracciones apiladas alargan los renglones del pizarrón: con las columnas a 5 u, y no a 8, caben en 4:3. */
-html[data-proyeccion] .es-proyectada .tele-pizarron { column-gap: calc(var(--u) * 5); }
 
 /* El porqué del reto es prosa: en la tele, su fracción va en línea, 340/250, no apilada a media frase. */
 html[data-proyeccion] .es-proyectada .reto__porque .fr { display: inline; margin: 0; vertical-align: baseline; }
@@ -225,9 +182,16 @@ html[data-proyeccion] .es-proyectada .reto__porque .fr__n,
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d { padding: 0; border: 0; }
 html[data-proyeccion] .es-proyectada .reto__porque .fr__d::before { content: '/'; }
 
-/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se
-   salen por la derecha. */
+/* En una tele 4:3 (o un iPad) leccion.js no encoge la letra al par del ancho: a 3.2 u las fórmulas largas no se salen por la derecha. */
 @media (max-aspect-ratio: 3/2) {
   html[data-proyeccion] .es-proyectada .tele-formulas { font-size: calc(var(--u) * 3.2); }
   html[data-proyeccion] .es-proyectada .tele-pizarron__columna > p { font-size: calc(var(--u) * 2.6); }
+  html[data-proyeccion] .es-proyectada .fo-cabeza { gap: calc(var(--u) * .8); padding-right: calc(var(--u) * 1); }
+  html[data-proyeccion] .es-proyectada .fo-cabeza .fo-icono { width: calc(var(--u) * 6.6); }
+  html[data-proyeccion] .es-proyectada .fo-cabeza svg[viewBox] { height: calc(var(--u) * 4.6); }
+  html[data-proyeccion] .es-proyectada .fo-tabla thead th { white-space: normal; }
+  html[data-proyeccion] .es-proyectada .fo-tabla td:nth-child(2) { min-width: calc(var(--u) * 13); }
+  /* «Así no» y «así sí», cada uno arriba de lo suyo: a un lado, el renglón largo se metía en el dibujo. */
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste { grid-template-columns: auto; row-gap: calc(var(--u) * .4); }
+  html[data-proyeccion] .es-proyectada[data-figura="amplia"] .tele-contraste__marca--bien { margin-top: calc(var(--u) * 1.6); }
 }
