@@ -5,6 +5,7 @@
      bascula   180 g de agua, 20 g de sal que caen y se revuelven: 200 g, se vean o no;
      lente     el mismo vaso, de cerca: el agua se lleva el cristal ion por ion y al final hay lo mismo en todas partes;
      cosa      un vaso, una botella o un montón, para decir qué se disuelve y en qué;
+     tres      el agua salada, el aire y la cuchara: líquida, gaseosa y sólida, como su disolvente;
      cuatro    diluida, concentrada, saturada y sobresaturada, con la misma agua;
      formula   el % m/m, con lo que se pesa arriba y abajo de la raya.
    Nada va a ojo: 1 cm mide lo mismo en todo un dibujo; el montón crece con lo que ya cayó y los granos se encogen parejo al
@@ -158,7 +159,10 @@ function fluido(semilla, cristal) {
     N,
     hasta(t) { if (t < reloj - .02 && reloj > 0) { if (t < QUIETA) reinicia(); else return; } if (t > QUIETA && t - reloj > 1) { if (reloj < QUIETA) termina(); reloj = t; } while (reloj < t - .008) cuadro(); },
     // Lo que cae dentro de la lente, corrido lo que se movió: [oxígenos, hidrógenos, Na⁺, Cl⁻]
-    ve(ox, oy) { const O = [], H = [], S = [], C = []; for (let i = 0; i < N; i++) { const w = fijo[i] ? .04 : 0, X = vuelta(x[i] + ox + w * Math.sin(9 * reloj + 3 * i)) * ES, Y = vuelta(y[i] + oy + w * Math.cos(8 * reloj + 5 * i)) * ES; if (Math.hypot(X, Y) > RL + 20) continue; if (q[i]) (q[i] > 0 ? S : C).push([X, Y]); else { O.push([X, Y]); for (const u of [ANG, -ANG]) H.push([X + OH * Math.cos(A[i] + u), Y + OH * Math.sin(A[i] + u)]); } } return [O, H, S, C]; }
+    ve(ox, oy, hasta = RL + 20) { const O = [], H = [], S = [], C = []; for (let i = 0; i < N; i++) { const w = fijo[i] ? .04 : 0, X = vuelta(x[i] + ox + w * Math.sin(9 * reloj + 3 * i)) * ES, Y = vuelta(y[i] + oy + w * Math.cos(8 * reloj + 5 * i)) * ES; if (Math.hypot(X, Y) > hasta) continue; if (q[i]) (q[i] > 0 ? S : C).push([X, Y]); else { O.push([X, Y]); for (const u of [ANG, -ANG]) H.push([X + OH * Math.cos(A[i] + u), Y + OH * Math.sin(A[i] + u)]); } } return [O, H, S, C]; },
+    // El ion más cercano al centro y dónde va, para seguirle el rastro
+    elige() { let m = -1, d = 99; for (let i = 0; i < N; i++) if (q[i]) { const r = Math.hypot(vuelta(x[i]), vuelta(y[i])); if (r < d) { d = r; m = i; } } return m; },
+    donde: i => q[i] ? [vuelta(x[i]) * ES, vuelta(y[i]) * ES] : null
   };
 }
 const signos = (L, d) => L.map(([x, y]) => `M${r1(x - d)} ${r1(y)}h${2 * d}${d < 6 ? `M${r1(x)} ${r1(y - d)}v${2 * d}` : ''}`).join('') || 'M0 0';
@@ -216,7 +220,114 @@ const cosa = con({ t: 0 }, { t: 0 }, {
   }
 });
 
-/* ---------- 5 · Diluida, concentrada, saturada y sobresaturada ---------- */
+/* ---------- 5 · Sólida, líquida o gaseosa ---------- */
+/* En la mesa de siempre hay tres: el agua salada, el aire y la cuchara. De cada una sale su lente, con → o al tocarla. Las tres
+   van a la misma escala (10.5 = 1 Å) y con el mismo reloj (un segundo de pantalla, un picosegundo), y cada soluto se mueve como
+   su disolvente. Uno de sus pedacitos deja rastro: en el gas cruza la lente, en el líquido se abre paso y en el sólido no sale
+   de su lugar. */
+const R0 = 125;   // hasta dónde ve cada lente: 11.9 Å
+// El aire: 12 moléculas de nitrógeno y 3 de oxígeno, en un cuadro que se repite. Vuelan derecho, giran y rebotan: a 300 K, el
+// nitrógeno va a 298 m/s en cada eje, que aquí son 32 por segundo. Entre sus átomos hay 1.10 Å; entre los del oxígeno, 1.21.
+function aire(semilla, L = 2 * R0 + 40) {
+  const z = azar(semilla), normal = () => Math.sqrt(-2 * Math.log(1 - z())) * Math.cos(TAU * z()), kT = 29200, TOCA = 19.5, DURO = 5e4, H = 1 / 300, da = d => d - L * Math.round(d / L), M = [];
+  for (let i = 0; i < 16; i++) { if (i === 7) continue; const o = [2, 5, 12].includes(i), m = o ? 32 : 28, d = o ? 6.35 : 5.75, I = m * d * d; M.push({ o, m, d, I, x: (i % 4 + .5) * L / 4 - L / 2, y: (Math.floor(i / 4) + .5) * L / 4 - L / 2, a: TAU * z(), vx: normal() * Math.sqrt(kT / m), vy: normal() * Math.sqrt(kT / m), w: normal() * Math.sqrt(kT / I), fx: 0, fy: 0, q: 0 }); }
+  const S = f => M.reduce((s, b) => s + f(b), 0), X = S(b => b.m * b.vx) / S(b => b.m), Y = S(b => b.m * b.vy) / S(b => b.m); M.forEach(b => { b.vx -= X; b.vy -= Y; });
+  function choca() {
+    for (const b of M) b.fx = b.fy = b.q = 0;
+    for (let i = 0; i < M.length; i++) for (let j = i + 1; j < M.length; j++) {
+      const A = M[i], B = M[j], dx = da(A.x - B.x), dy = da(A.y - B.y); if (dx * dx + dy * dy > 1100) continue;
+      for (const s of [1, -1]) for (const u of [1, -1]) {
+        const ax = s * A.d * Math.cos(A.a), ay = s * A.d * Math.sin(A.a), bx = u * B.d * Math.cos(B.a), by = u * B.d * Math.sin(B.a), ex = dx + ax - bx, ey = dy + ay - by, l = Math.hypot(ex, ey) || 1; if (l >= TOCA) continue;
+        const F = DURO * (TOCA - l) / l, fx = F * ex, fy = F * ey; A.fx += fx; A.fy += fy; A.q += ax * fy - ay * fx; B.fx -= fx; B.fy -= fy; B.q -= bx * fy - by * fx;
+      }
+    }
+  }
+  const medio = () => { for (const b of M) { b.vx += b.fx / b.m * H / 2; b.vy += b.fy / b.m * H / 2; b.w += b.q / b.I * H / 2; } };
+  let debe = 0; const avanza = seg => { debe += seg; while (debe > H) { debe -= H; medio(); for (const b of M) { b.x = da(b.x + b.vx * H); b.y = da(b.y + b.vy * H); b.a += b.w * H; } choca(); medio(); } };
+  choca(); avanza(4);
+  const atomos = o => M.filter(b => b.o === o).flatMap(b => [1, -1].map(s => [b.x + s * b.d * Math.cos(b.a), b.y + s * b.d * Math.sin(b.a)]));
+  return { avanza, energia: () => S(b => (b.m * (b.vx ** 2 + b.vy ** 2) + b.I * b.w ** 2) / 2), pinta: n => { pon(n[0], { d: puntos(atomos(false)) }); pon(n[1], { d: puntos(atomos(true)) }); }, elige() { let m = -1, d = 1e9; M.forEach((b, i) => { const r = Math.hypot(b.x, b.y); if (b.o && r < d) { d = r; m = i; } }); return m; }, donde: i => [M[i].x, M[i].y] };
+}
+// El acero inoxidable: el plano más apretado de su cristal, con 2.54 Å entre vecinos. De cada 100 átomos, 73 son de hierro, 19 de
+// cromo y 8 de níquel (74, 18 y 8 % en masa), cada uno en cualquier lugar. Tiemblan, pero no se mueven de ahí.
+function acero(semilla) {
+  const z = azar(semilla), D = 26.7, g = .19, P = []; for (let j = -7; j < 8; j++) for (let i = -8; i < 9; i++) { const a = (i + (j & 1) / 2) * D, b = j * D * Math.sqrt(3) / 2, x = a * Math.cos(g) - b * Math.sin(g), y = a * Math.sin(g) + b * Math.cos(g); if (Math.hypot(x, y) < R0 + 14) P.push([x, y]); }
+  const N = P.length, orden = P.map((_, i) => i); for (let i = N - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [orden[i], orden[j]] = [orden[j], orden[i]]; } const cromo = Math.round(.1915 * N), niquel = Math.round(.0754 * N), de = []; orden.forEach((q, k) => { de[q] = k < cromo ? 1 : k < cromo + niquel ? 2 : 0; });
+  let t = 0; const en = i => [P[i][0] + 1.3 * Math.sin(9 * t + 3 * i), P[i][1] + 1.3 * Math.cos(8 * t + 5 * i)];
+  return { avanza: seg => { t += seg; }, pinta: n => { const L = [[], [], []]; P.forEach((_, i) => L[de[i]].push(en(i))); L.forEach((l, k) => pon(n[k], { d: puntos(l) })); }, cuantos: () => [0, 1, 2].map(k => de.filter(q => q === k).length), elige: () => -1 };
+}
+// El agua salada, ya revuelta: la misma mezcla de la pantalla 3, con un ion por cada 14 o 15 moléculas de agua.
+function salada(semilla) {
+  const F = fluido(semilla, false); let t = 60; F.hasta(t);
+  return { avanza: seg => { t += seg; F.hasta(t); }, pinta: n => { const v = F.ve(0, 0, R0 + 22); [v[1], v[0], v[2], v[3]].forEach((l, i) => pon(n[i], { d: puntos(l) })); pon(n[4], { d: signos(v[2], 5) }); pon(n[5], { d: signos(v[3], 7) }); }, elige: () => F.elige(), donde: i => F.donde(i) };
+}
+const TRES = [
+  { dice: 'El agua', clases: ['di-h', 'di-o', 'di-ion di-ion--mas', 'di-ion di-ion--menos', 'di-signo', 'di-signo di-signo--menos'], nace: () => salada(29), letras: ['agua salada', 'sal', 'agua', 'líquido', 'líquida'] },
+  { dice: 'El aire', clases: ['di-n2', 'di-o2'], nace: () => aire(7), letras: ['aire', 'oxígeno', 'nitrógeno', 'gas', 'gaseosa'] },
+  { dice: 'La cuchara', clases: ['di-fe', 'di-cr', 'di-ni'], nace: () => acero(5), letras: ['acero inoxidable', 'cromo y níquel', 'hierro', 'sólido', 'sólida'] }
+], CUCHARA = { x: -1.55, y: .12, giro: 30.2 }, LUGAR = [[1.75, 1.95], [6.1, 5.2], [CUCHARA.x + 8.1 * Math.sin(CUCHARA.giro / 180 * Math.PI), CUCHARA.y + 8.1 * Math.cos(CUCHARA.giro / 180 * Math.PI)]];   // en centímetros, desde el centro del fondo del vaso
+const TR = {
+  tele: { caja: [0, 0, 1100, 404], R: 111, C: [[374, 115], [664, 115], [954, 115]], x: 90, piso: 224, U: 19.4, grande: [550, 400, 1.86], filas: [262, 302, 342, 357, 398] },
+  cel: { caja: [0, 0, 560, 1026], R: 104, C: [[108, 414], [108, 656], [108, 898]], x: 262, piso: 268, U: 23, grande: [262, 268, 1], filas: [] }
+};
+TR.lee = { ...TR.tele, caja: [0, 0, 1100, 420] };
+const SOLAS = [.3, 1.5, 2.7], ARO = 10;   // al leer, salen solas, una tras otra
+const tres = {
+  inicio: o => ({ t: 0, h: [null, null, null], r: null, ...(o.fijo ? { t: 99, h: [0, 0, 0], r: 0 } : sinMovimiento.matches ? { t: 99 } : {}) }), final: { t: 99, h: [0, 0, 0], r: 0 },
+  caja: modo => TR[modo].caja,
+  arma(capa, e0, modo, svg) {
+    const o = TR[modo], tele = modo === 'tele', cel = modo === 'cel', { x, piso, U, R } = o, [GX, GY, GS] = o.grande, pantalla = svg.closest('[data-diapositiva]');
+    const mesa = crea('g', {}, capa), mesaAros = crea('g', {}, capa), fondo = recta(mesa, x - 7.6 * U, piso - 11.6 * U, 15.2 * U, 11.8 * U, 'q-toca'), V = vaso(mesa, x, piso, U), k = 12.5 * U / 920, c = crea('g', {}, V.dentro); V.nivel(volumen(20)); lleva(c, x + CUCHARA.x * U, piso - CUCHARA.y * U, CUCHARA.giro); img(c, '../../fisica/img/calor-cuchara.webp', -60.5 * k, -920 * k, 93 * k, 920 * k);
+    const toca = [recta(mesa, x - 3.5 * U, piso - 4.85 * U, 7 * U, 4.85 * U, 'q-toca'), fondo, recta(crea('g', { transform: c.getAttribute('transform') }, mesa), -1 * U, -12.7 * U, 2 * U, 12.9 * U, 'q-toca')];
+    const conos = crea('g', {}, capa), pisos = TRES.map(() => crea('g', {}, capa)).reverse(), L = TRES.map((q, i) => {   // la que sale pasa por detrás de las que ya están
+      const cono = traza(conos, 'M0 0', 'di-cono'), aro = circulo(mesaAros, 0, 0, 0, i ? 'di-lente di-aro' : 'di-lente di-lente--chica'), g = crea('g', {}, pisos[i]), id = unico('tres'); circulo(crea('clipPath', { id }, g), 0, 0, R0); circulo(g, 0, 0, R0, 'di-lente__fondo'); const caja = crea('g', { 'clip-path': `url(#${id})` }, g), estela = [.16, .32, .55].map(a => traza(caja, 'M0 0', 'di-rastro', { 'stroke-opacity': a })), n = q.clases.map(s => traza(caja, 'M0 0', s)), orilla = circulo(pisos[i], 0, 0, 0, 'di-lente');
+      return { cono, aro, g, estela, n, orilla, mundo: null, va: -1, cola: [] };
+    });
+    const conEstado = (n, s) => { crea('tspan', { class: 'di-chico' }, n).textContent = ` (${s})`; return n; }, F = o.filas, bajo = crea('g', {}, capa); if (!cel) { const id = unico('tres'); recta(crea('clipPath', { id }, bajo), -20, F[3] + 2, o.caja[2] + 40, 70); bajo.setAttribute('clip-path', `url(#${id})`); }
+    const T = TRES.map((q, i) => {
+      const X = o.C[i][0], pie = (y, s, c) => rotulo(capa, X, y, s, c), v = q.letras;
+      if (!cel) return [[pie(F[0], v[0], 'di-nombre')], [pie(F[1], v[1], 'di-dato di-soluto')], [conEstado(pie(F[2], v[2], 'di-dato'), v[3])], [rotulo(bajo, 0, 0, v[4], 'di-estado')]];
+      const Y = o.C[i][1], ini = { 'text-anchor': 'start' }, r = (dy, s, c) => rotulo(capa, 232, Y + dy, s, c, ini); return [[r(-58, v[0], 'di-nombre')], [r(-14, v[1], 'di-dato di-soluto')], [conEstado(r(26, `en ${v[2]}`, 'di-dato'), v[3])], [r(78, `disolución ${v[4]}`, 'di-estado')]];
+    }), rotulos = cel ? [] : [['Soluto', F[1], 'di-fila di-soluto'], ['Disolvente', F[2], 'di-fila'], ['Disolución', F[4], 'di-fila']].map(([s, y, c]) => rotulo(capa, 0, y, s, c, { 'text-anchor': 'start' })), suma = cel ? null : linea(capa, 0, F[3], o.caja[2], F[3], 'di-raya di-raya--suma');
+    const H = e => e.h.map((h, i) => h === null ? tele ? null : SOLAS[i] : h);
+    toca.forEach((n, i) => boton(n, svg, TRES[i].dice, e => { if (tele && e.h[i] === null && pantalla.__pasos) pantalla.__pasos.siguiente(); return { h: e.h.map((h, j) => j === i ? e.t - (sinMovimiento.matches ? 99 : 0) : h) }; }));
+    // En la tele, cada → abre la que sigue y la última dice la regla: lo avisan las marcas que se revelan en su pantalla
+    const marcas = [...svg.parentNode.querySelectorAll('[data-revela]')], alPaso = () => {
+      const P = svg.__pieza; if (!P || P.modo() !== 'tele') return; const e = P.estado(), n = marcas.filter(q => q.classList.contains('es-revelado')).length, h = [...e.h], van = () => h.filter(v => v !== null).length, meta = Math.min(n, 3), ya = meta - van() > 1 || sinMovimiento.matches ? 99 : 0;
+      while (van() < meta) h[h.indexOf(null)] = e.t - ya; while (van() > meta) h[h.indexOf(Math.max(...h.filter(v => v !== null)))] = null; const r = n > 3 ? e.r === null ? e.t - ya : e.r : null;
+      if (r !== e.r || h.some((v, i) => v !== e.h[i])) P.va({ h, r });
+    };
+    if (marcas.length && !svg.__tres) { svg.__tres = new MutationObserver(alPaso); marcas.forEach(q => svg.__tres.observe(q, { attributes: true, attributeFilter: ['class'] })); }
+    let antes = null;
+    return {
+      empieza() { queueMicrotask(alPaso); antes = null; L.forEach((l, i) => { l.cola = []; l.va = -1; if (tele && !l.mundo) l.mundo = TRES[i].nace(); }); },
+      pinta(e) {
+        const { t } = e, h = H(e), abre = Math.min(...h.map(v => v === null ? 1e9 : v)), seg = antes === null ? 0 : clamp(t - antes, 0, .1); antes = t;
+        const m = va(t - abre, .5, 1.9), s = mezcla(GS, 1, m), mx = mezcla(GX, x, m), my = mezcla(GY, piso, m); pon(mesa, { transform: `translate(${r1(mx - x * s)} ${r1(my - piso * s)}) scale(${r2(s)})` }); const col = [0, 0, 0, 0];
+        L.forEach((l, i) => {
+          const u = h[i] === null ? -1 : t - h[i], si = u >= 0; [l.cono, l.aro, l.g, l.orilla].forEach(n => ver(n, si));
+          T[i].forEach((L2, f) => { const a = si ? va(u, [2, 2.6, 3.3, 4.2][f], [2.5, 3.1, 3.8, 4.6][f]) : 0; L2.forEach(n => claro(n, a)); col[f] = Math.max(col[f], a); });
+          // el estado del disolvente se marca y el de la disolución sale de la raya; con la regla, los tres se quedan marcados y los resultados vuelven a salir
+          const q3 = e.r === null ? -1 : t - e.r, marca = r2(Math.max(si ? va(u, 3.8, 4.2) * (1 - va(u, 6.2, 7)) : 0, q3 < 0 ? 0 : va(q3, .4, .9))), chico = T[i][2][0].lastChild;
+          if (marca !== l.marca) { l.marca = marca; const tinta = `color-mix(in srgb, var(--color-text-primary) ${Math.round(100 * marca)}%, var(--color-text-secondary))`; chico.style.cssText = marca ? `fill:${tinta};stroke:${tinta};stroke-width:${marca}px` : ''; }
+          if (!cel) { const n = T[i][3][0], b = q3 < 0 ? va(u, 4.4, 5.3) : q3 < .4 ? 1 : va(q3, 1.2, 2.1); lleva(n, o.C[i][0], F[4] - 46 * (1 - b)); if (b < .02) ver(n, false); else if (q3 >= 0 && q3 < .4) claro(n, 1 - va(q3, 0, .35)); }
+          if (!si) return; const Q = [mx + LUGAR[i][0] * U * s, my - LUGAR[i][1] * U * s], w = va(u, .5, 1.7), X = mezcla(Q[0], o.C[i][0], w), Y = mezcla(Q[1], o.C[i][1], w), r = mezcla(mezcla(ARO, 22, va(u, .5, .9)), R, va(u, 1.1, 2.2));
+          if (!l.mundo) l.mundo = TRES[i].nace(); l.mundo.avanza(seg); l.mundo.pinta(l.n);
+          pon(l.aro, { cx: r1(Q[0]), cy: r1(Q[1]), r: r1(ARO * va(u, 0, .4)) }); ver(l.g, u > .5); ver(l.orilla, u > .5); pon(l.g, { transform: `translate(${r1(X)} ${r1(Y)}) scale(${(r / R0).toFixed(3)})` }); pon(l.orilla, { cx: r1(X), cy: r1(Y), r: r1(r) }); claro(l.cono, va(u, .6, .9) * (1 - va(u, 2.3, 3))); pon(l.cono, { d: tangentes([X, Y, r], [...Q, ARO]) });
+          // el rastro de un pedacito de soluto, mientras no salga de la lente
+          let q = l.va >= 0 ? l.mundo.donde(l.va) : null; const u1 = l.cola[l.cola.length - 1]; if (!q || Math.hypot(...q) > R0 + 16 || (u1 && Math.hypot(q[0] - u1[0], q[1] - u1[1]) > 60)) { l.cola = []; l.va = l.mundo.elige(); q = l.va >= 0 ? l.mundo.donde(l.va) : null; }
+          if (q) { l.cola.push([...q, t]); while (l.cola.length > 2 && t - l.cola[0][2] > 6) l.cola.shift(); } l.estela.forEach((n, j) => { const C = l.cola.filter(p => { const v = t - p[2]; return v <= 6 - 2 * j + .06 && v >= 4 - 2 * j - .06; }); pon(n, { d: C.length > 1 ? 'M' + C.map(p => `${r1(p[0])} ${r1(p[1])}`).join('L') : 'M0 0' }); });
+        });
+        rotulos.forEach((n, i) => claro(n, col[i + 1])); if (suma) claro(suma, col[3]);
+      },
+      corre: ({ t }, seg) => ({ t: t + seg })
+    };
+  },
+  dice: ({ r }) => ({ frase: `<span class="di-dos">${['¿Cuántas disoluciones hay aquí?', 'El disolvente decide el estado de la disolución.'].map((s, i) => `<span${(r !== null) == i ? '' : ' class="di-falta" aria-hidden="true"'}>${s}</span>`).join('')}</span>` }),   // las dos ocupan el mismo lugar: al cambiar, nada se mueve
+  todos: () => [{ r: null }, { r: 0 }]
+};
+
+/* ---------- 6 · Diluida, concentrada, saturada y sobresaturada ---------- */
 /* Los cuatro vasos tienen la misma agua. Cada punto es la misma cantidad de soluto; en esa agua caben 20 puntos a 20 °C. El que
    se disuelve se despega del montón y se reparte; lo que ya no cabe, se queda en el fondo. La sobresaturada se disuelve en
    caliente y se enfría sin moverla: el máximo baja y los puntos siguen ahí. Con →, o tocando el vaso, le cae un cristalito. */
@@ -280,7 +391,7 @@ const cuatro = con({ t: 0, h: HORA, c: null }, { t: 99, h: [0, 0, 0, 0], c: null
   }
 });
 
-/* ---------- 6 · El % m/m, con lo que se pesa ---------- */
+/* ---------- 7 · El % m/m, con lo que se pesa ---------- */
 const FO = {
   tele: { caja: [0, 0, 1090, 412], x: 346, W: 288, raya: [200, 760, 140], arriba: 128, abajo: 330, dice: 508, pct: [188, 155], por: [769, 155], res: [942, 155], pas: [[832, 318], [932, 318], [1032, 318]], sal: [932, 274], PW: 88, PH: 44 },
   cel: { caja: [0, 0, 560, 754], x: 150, W: 292, raya: [4, 552, 204], arriba: 192, abajo: 414, dice: 312, pct: [4, 48], por: [4, 570], res: [196, 570], pas: [[190, 690], [316, 690], [442, 690]], sal: [66, 700], PW: 108, PH: 58 }
@@ -302,6 +413,6 @@ const formula = con({ t: 0, de: 0, n: 1 }, { t: 9, de: 1, n: 1 }, {
   }
 });
 
-const PIEZAS = { bascula: enBascula, lente: deCerca, cosa, cuatro, formula };
+const PIEZAS = { bascula: enBascula, lente: deCerca, cosa, tres, cuatro, formula };
 arranca(PIEZAS);
 alImprimir(PIEZAS);
