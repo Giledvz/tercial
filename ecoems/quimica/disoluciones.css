@@ -1,0 +1,141 @@
+/* Disoluciones · estilos propios de la lección: sus dibujos (piezas-disoluciones.js) y cómo se acomodan. base.css le pone
+   contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. El terracota es siempre el soluto. Lo demás lleva
+   el color que tiene de verdad. */
+
+/* ---------- Lo escrito ---------- */
+.fg-t.di-nombre { fill: var(--color-text-primary); font-size: 30px; font-weight: var(--font-weight-medium); }
+.fg-t.di-que { fill: var(--color-text-secondary); font-size: 26px; }
+.fg-t.di-soluto { fill: var(--color-accent); }
+.fg-t:is(.di-nombre, .di-que) { paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 7px; stroke-linejoin: round; }
+[data-modo="cel"] .fg-t.di-nombre { font-size: 33px; }
+[data-modo="cel"] .fg-t.di-que { font-size: 29px; }
+.fg-t.di-cifra { fill: #f7f0e2; stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+
+/* ---------- El agua y la sal ---------- */
+.di-agua { fill: #badeef; stroke: none; }
+.di-agua.di-cara { fill: #d6ecf6; stroke: #8dbad1; stroke-width: 2; }
+.di-velo { fill-opacity: .34; pointer-events: none; }
+.di-grano { fill: none; stroke: #fdfcf9; stroke-linecap: round; }
+.di-grano--orilla { stroke: #8f8b86; }
+
+/* ---------- La lente: el agua en gris, los iones de la sal en terracota ---------- */
+/* Cada partícula es un punto: el ancho de su línea es su diámetro, con los radios medidos (10.5 = 1 Å). */
+.di-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.6; }
+.di-lente--chica { stroke: #4b463f; stroke-width: 3; }
+.di-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.di-cono { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .75; }
+.di-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.di-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+.di-h { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-page)); stroke-width: 12; stroke-linecap: round; }
+.di-o { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-bg-page)); stroke-width: 18.2; stroke-linecap: round; }
+[data-theme="dark"] .di-h { stroke: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page)); }
+[data-theme="dark"] .di-o { stroke: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page)); }
+.di-ion { fill: none; stroke-linecap: round; }
+.di-ion--mas { stroke: var(--color-accent); stroke-width: 21.4; }
+.di-ion--menos { stroke: color-mix(in srgb, var(--color-accent) 44%, var(--color-bg-page)); stroke-width: 38; }
+.di-lleno.di-ion--mas { fill: var(--color-accent); stroke: none; }
+.di-lleno.di-ion--menos { fill: color-mix(in srgb, var(--color-accent) 44%, var(--color-bg-page)); stroke: none; }
+.di-signo { fill: none; stroke: var(--color-bg-page); stroke-width: 2.4; stroke-linecap: round; }
+.di-signo--menos { stroke: var(--color-text-primary); }
+
+/* ---------- Limonada y refresco ---------- */
+.di-limonada { fill: #f1f0bd; stroke: none; }
+.di-limonada.di-cara { fill: #f8f7da; stroke: #c9c777; stroke-width: 2; }
+.di-burbuja { fill: #ffffff; fill-opacity: .75; stroke: #7fa9bf; stroke-width: 1.6; }
+.di-burbuja--chica { stroke-width: 1; }
+
+/* ---------- Los cuatro vasos ---------- */
+.di-punto { fill: none; stroke: #c2410c; stroke-width: 9.4; stroke-linecap: round; }
+.di-barra { fill: color-mix(in srgb, var(--color-text-primary) 13%, var(--color-bg-page)); stroke: none; }
+.di-llena { fill: var(--color-accent); stroke: none; }
+.di-marca { fill: none; stroke: var(--color-text-primary); stroke-width: 2.6; }
+.fg-t.di-max { font-size: 24px; }
+:not([data-modo="cel"])[data-pieza="cuatro"] .fg-t.di-nombre { font-size: 33px; }
+:not([data-modo="cel"])[data-pieza="cuatro"] .fg-t.di-que:not(.di-max) { font-size: 28px; }
+[data-modo="cel"] .fg-t.di-max { font-size: 25px; }
+
+/* ---------- La fracción ---------- */
+.di-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 3; }
+.fg-t.di-formula { fill: var(--color-text-primary); font-size: 46px; font-variant-numeric: tabular-nums; }
+.fg-t.di-formula.di-soluto { fill: var(--color-accent); }
+[data-modo="cel"] .fg-t.di-formula { font-size: 50px; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-boton:focus-visible .q-toca, .q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+.q-pastilla.q-boton .q-toca { stroke: none; }
+.q-pastilla__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.q-pastilla__t { fill: var(--color-text-secondary); font-size: 26px; font-weight: var(--font-weight-medium); }
+[data-modo="cel"] .fg-t.q-pastilla__t { font-size: 29px; }
+.es-activa .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.q-pastilla__t { fill: var(--color-accent); }
+.q-pastilla:focus-visible .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+
+/* ---------- La suma, como en el pizarrón ---------- */
+.di-suma { display: grid; grid-template-columns: max-content max-content max-content; column-gap: .5em; align-items: baseline; font-variant-numeric: tabular-nums; }
+.di-suma > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; padding: .12em 0; }
+.di-suma > div > :nth-child(2) { text-align: right; }
+.di-suma .es-total { margin-top: .1em; padding-top: .22em; border-top: .06em solid currentColor; }
+.di-suma .es-soluto { color: var(--color-accent); }
+
+/* ---------- Qué se disuelve y en qué ---------- */
+/* Cada disolución es una columna: su dibujo, su nombre, su soluto y su disolvente. Los renglones van parejos con los de la izquierda. */
+.di-casos { display: grid; grid-template: repeat(4, auto) / repeat(3, minmax(0, 1fr)); column-gap: var(--space-5); margin-top: var(--space-6); }
+.di-casos__quien, .di-caso, .di-caso__dice { display: grid; grid-template-rows: subgrid; margin: 0; padding: 0; }
+.di-casos__quien { grid-area: 3 / 1 / span 2 / 2; }
+.di-caso { grid-row: 1 / span 4; }
+.di-caso__dice { grid-row: 3 / span 2; }
+.di-caso > svg { width: 100%; max-width: 9rem; height: auto; align-self: end; }
+.di-caso__nombre { margin: 0; padding: var(--space-2) 0 var(--space-3); font-family: inherit; font-size: 1em; font-weight: var(--font-weight-medium); letter-spacing: 0; line-height: 1.2; }
+.di-caso__dice > div { padding: var(--space-2) 0; line-height: 1.25; }
+.di-caso__dice dd { display: flex; align-items: center; gap: .5em; margin: 0; }
+.di-caso__dice dd > svg { flex: none; width: 3.6em; height: auto; }
+.di-caso__dice small { color: var(--color-text-secondary); font-size: .86em; }
+.di-casos .es-soluto :is(dt, dd > span) { color: var(--color-accent); }
+
+.di-falta { visibility: hidden; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .di-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .di-alto > .di-figura > svg { max-width: 25rem; }
+html:not([data-proyeccion]) .di-casos__quien { display: none; }
+@media (max-width: 40rem) {
+  html:not([data-proyeccion]) .di-casos { display: block; }
+  html:not([data-proyeccion]) .di-caso { grid-template: auto auto / 6.4rem minmax(0, 1fr); column-gap: var(--space-4); margin-top: var(--space-6); }
+  html:not([data-proyeccion]) .di-caso > svg { grid-row: 1 / span 2; align-self: start; }
+  html:not([data-proyeccion]) .di-caso__nombre { padding: 0 0 var(--space-1); }
+  html:not([data-proyeccion]) .di-caso__dice { display: block; grid-row: 2; }
+  html:not([data-proyeccion]) .di-caso__dice > div { display: flex; align-items: center; padding: 2px 0; }
+}
+html:not([data-proyeccion]) .di-caso__dice dt { min-width: 5.6em; color: var(--color-text-secondary); font-size: .86em; }
+
+/* ---------- La tele ---------- */
+html[data-proyeccion] .es-proyectada .tele-idea > .di-suma.tele-pizarron { --crece: 4.4; align-self: flex-start; grid-template-columns: repeat(3, max-content); gap: 0 .5em; margin-block: auto; color: var(--color-text-primary); font-family: var(--tele-cuenta); font-size: calc(var(--u) * 3.2); line-height: 1.2; }
+html[data-proyeccion] .es-proyectada.di-alto > .tele-idea > .tele-idea__frase { --crece: 3.6; }
+html[data-proyeccion] .es-proyectada.di-alto > .tele-idea > .tele-idea__apoyo { --crece: 2.6; }
+html[data-proyeccion] .es-proyectada.di-alto :is(.section-header__title, .tele-idea__apoyo) { text-wrap: balance; }
+/* La báscula ocupa todo el alto, junto al título: el mango de la cuchara necesita lugar. */
+html[data-proyeccion] .es-proyectada.di-alto[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.di-alto[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) > .di-figura[data-lado="figura"] { grid-area: 1 / 2 / span 2 / 3; }
+/* Los cuatro vasos: el título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.di-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.6); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.di-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.di-solo[data-diapositiva="dos"] > .di-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.di-solo[data-diapositiva="dos"] > .di-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+/* Cada → contesta una disolución: quién es el soluto y quién, el disolvente. */
+html[data-proyeccion] .es-proyectada .di-casos { grid-template-columns: minmax(0, 1.42fr) repeat(3, minmax(0, 1fr)); width: 100%; column-gap: calc(var(--u) * 2); margin: 0; font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .di-casos__quien { display: grid; }
+html[data-proyeccion] .es-proyectada .di-casos__quien > div { padding: calc(var(--u) * .6) 0; }
+html[data-proyeccion] .es-proyectada .di-casos__quien dt { font-size: calc(var(--u) * 3.4); font-weight: var(--font-weight-medium); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .di-casos__quien dd { margin: 0; font-size: calc(var(--u) * 2.6); line-height: 1.18; }
+html[data-proyeccion] .es-proyectada .di-casos__quien dd + dd { color: var(--color-text-secondary); }
+html[data-proyeccion] .es-proyectada .di-caso > svg { width: calc(var(--u) * 11.4); max-width: 100%; }
+html[data-proyeccion] .es-proyectada .di-caso__nombre { padding: calc(var(--u) * .3) 0 calc(var(--u) * .6); font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .di-caso__dice > div { display: flex; align-items: center; padding: calc(var(--u) * .6) 0; }
+html[data-proyeccion] .es-proyectada .di-caso__dice dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html[data-proyeccion] .es-proyectada .di-caso__dice dd { font-size: calc(var(--u) * 3); line-height: 1.15; }
+html[data-proyeccion] .es-proyectada .di-caso__dice dd { gap: calc(var(--u) * 1); }
+html[data-proyeccion] .es-proyectada .di-caso__dice dd > svg { width: calc(var(--u) * 6.6); }
+html[data-proyeccion] .es-proyectada .di-caso__dice small { display: block; }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .di-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.4); }
