@@ -1,0 +1,131 @@
+/* Separación de mezclas · estilos propios de la lección: sus dibujos (piezas-separacion.js) y cómo se acomodan. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. El terracota es la diferencia que separa y,
+   en la lente, la sal que se sigue de un recipiente a otro. Lo demás lleva el color que tiene de verdad. */
+
+/* ---------- Lo escrito ---------- */
+.fg-t.se-dif { fill: var(--color-accent); font-size: 24px; font-weight: var(--font-weight-medium); }
+.fg-t.se-que, .fg-t.se-nota { fill: var(--color-text-secondary); font-size: 20px; }
+.fg-t.se-nota { fill: var(--color-text-primary); }
+.fg-t.se-nombre { font-size: 23px; font-weight: var(--font-weight-medium); }
+.fg-t.se-paso { font-size: 25px; font-weight: var(--font-weight-medium); }
+.fg-t.se-hay { font-size: 26px; font-weight: var(--font-weight-medium); }
+.fg-t:is(.se-hay, .se-nota) { paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 7px; stroke-linejoin: round; }
+[data-modo="cel"] .fg-t.se-dif { font-size: 32px; }
+[data-modo="cel"] .fg-t:is(.se-que, .se-nota) { font-size: 27px; }
+[data-modo="cel"] .fg-t:is(.se-nombre, .se-paso) { font-size: 32px; }
+[data-modo="cel"] .fg-t.se-hay { font-size: 34px; }
+.se-flecha { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.se-llave { fill: none; stroke: var(--color-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Los líquidos: el mismo color en todos los recipientes ---------- */
+.se-agua { fill: #badeef; stroke: none; }
+.se-agua.se-cara { fill: #d6ecf6; stroke: #8dbad1; stroke-width: 3; }
+.se-aceite { fill: #f0c936; stroke: none; }
+.se-aceite.se-cara { fill: #f8df78; stroke: #c39b1c; stroke-width: 3; }
+.se-aceite--gota { stroke: #c39b1c; stroke-width: 2.4; }
+.se-fase { fill: none; stroke: #7d9c6e; stroke-width: 3; }
+.se-turbia { fill: #dcc29d; stroke: #b3936a; stroke-width: 2.4; }
+.se-gota { fill: #c3e3f2; stroke: #6fa4c1; stroke-width: 3; }
+.se-onda { fill: none; stroke: #ffffff; stroke-width: 3.4; }
+.se-burbuja { fill: #ffffff; fill-opacity: .7; stroke: #7fb0cc; stroke-width: 1.8; }
+
+/* ---------- Los granos y las limaduras ---------- */
+.se-grano { fill: none; stroke: #c9983f; stroke-linecap: round; }
+.se-grano--a { stroke-width: 13; }
+.se-grano--b { stroke: #b07f2c; stroke-width: 9.5; }
+.se-lima { fill: none; stroke: #45423e; stroke-width: 6; stroke-linecap: round; }
+.se-lima--fina { stroke-width: 2; }
+[data-theme="dark"] .se-lima { stroke: #8b8780; }
+
+/* ---------- La tinta: un color encima de otro oscurece, como en el papel ---------- */
+.se-papel { isolation: isolate; }
+.se-mancha { stroke: none; mix-blend-mode: multiply; }
+.se-tinta { stroke: none; }
+.se-tinta--azul { stop-color: #2389cd; }
+.se-tinta--morado { stop-color: #7c43a6; }
+.se-tinta--rojo { stop-color: #dc3a38; }
+.se-tinta--amarillo { stop-color: #f5bd12; }
+.se-moja { fill: #7f9cab; fill-opacity: .17; stroke: none; }
+
+/* ---------- El vapor, el termómetro y la sal ---------- */
+.se-vapor { fill: none; stroke: #7ea9c1; stroke-width: 11; stroke-linecap: round; }
+.se-gotita { fill: none; stroke: #2f7298; stroke-width: 14; stroke-linecap: round; }
+.se-termo { fill: none; stroke: #c5302a; stroke-width: 7; }
+.se-sal { fill: #fbfaf6; stroke: #a9a297; stroke-width: 1.8; }
+
+/* ---------- La lente ---------- */
+.se-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 4; }
+.se-lente--chica { stroke-width: 3.2; }
+.se-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.se-cono { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .75; }
+.se-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.se-asa:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+.se-h { fill: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-page)); stroke: var(--color-bg-page); stroke-width: 1; }
+.se-o { fill: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-bg-page)); stroke: var(--color-bg-page); stroke-width: 1; }
+[data-theme="dark"] .se-h { fill: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page)); }
+[data-theme="dark"] .se-o { fill: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page)); }
+.se-ion { stroke: var(--color-bg-page); stroke-width: 1; }
+.se-ion--mas { fill: var(--color-accent); }
+.se-ion--menos { fill: color-mix(in srgb, var(--color-accent) 44%, var(--color-bg-page)); }
+.se-signo { fill: none; stroke: var(--color-bg-page); stroke-width: 2.4; stroke-linecap: round; }
+.se-signo--menos { stroke: var(--color-text-primary); }
+.se-silice { fill: #cfa65c; stroke: #a57b34; stroke-width: 1.4; }
+
+/* ---------- Lo que se toca ---------- */
+.se-boton { cursor: pointer; outline: none; }
+.se-toca { fill: transparent; stroke: none; }
+.se-boton:focus-visible .se-toca { stroke: var(--color-accent); stroke-width: 2; }
+.se-pill.se-boton .se-toca { stroke: none; }
+.se-pill__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.se-pill__t { fill: var(--color-text-secondary); font-size: 22px; font-weight: var(--font-weight-medium); }
+[data-modo="cel"] .fg-t.se-pill__t { font-size: 28px; }
+.es-activa .se-pill__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.se-pill__t { fill: var(--color-accent); }
+.se-pill:focus-visible .se-pill__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+
+/* ---------- Las tres preguntas, con cuatro mezclas ---------- */
+/* Cada mezcla es una columna: su dibujo, su nombre y lo que contesta. Los renglones se alinean con los de las preguntas. */
+.se-casos { display: grid; grid-template: repeat(6, auto) / minmax(0, 1.3fr) repeat(4, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-6); }
+.se-casos__preguntas, .se-caso, .se-caso__dice { display: grid; grid-template-rows: subgrid; margin: 0; padding: 0; list-style: none; }
+.se-casos__preguntas { grid-area: 3 / 1 / span 4 / 2; }
+.se-caso { grid-row: 1 / span 6; }
+.se-caso__dice { grid-row: 3 / span 4; }
+.se-caso > svg { width: 100%; max-width: 8.5rem; height: auto; align-self: end; }
+.se-caso__nombre { margin: 0; padding: var(--space-2) 0 var(--space-3); font-family: inherit; font-size: 1em; font-weight: var(--font-weight-medium); letter-spacing: 0; line-height: 1.2; }
+.se-casos__preguntas > li, .se-caso__dice > div { padding: var(--space-2) 0; line-height: 1.25; }
+.se-casos__preguntas > li { color: var(--color-text-secondary); }
+.se-casos__preguntas b { margin-right: .5em; color: var(--color-accent); font-family: var(--font-family-mono); font-size: .74em; font-weight: var(--font-weight-regular); }
+.se-caso__dice dd { margin: 0; }
+.se-caso__dice dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.se-caso__dice .es-diferencia { color: var(--color-accent); }
+.se-caso__dice .es-metodo { font-weight: var(--font-weight-medium); }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .se-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .se-mapas > .se-figura:first-of-type { margin-bottom: var(--space-4); }
+@media (max-width: 40rem) {
+  html:not([data-proyeccion]) .se-casos { display: block; }
+  html:not([data-proyeccion]) .se-casos__preguntas { display: none; }
+  html:not([data-proyeccion]) .se-caso { display: grid; grid-template: auto auto / 5.4rem minmax(0, 1fr); column-gap: var(--space-4); margin-top: var(--space-6); }
+  html:not([data-proyeccion]) .se-caso > svg { grid-row: 1 / span 2; align-self: start; }
+  html:not([data-proyeccion]) .se-caso__nombre { padding: 0 0 var(--space-1); }
+  html:not([data-proyeccion]) .se-caso__dice { display: block; grid-row: 2; }
+  html:not([data-proyeccion]) .se-caso__dice > div { padding: 2px 0; }
+  html:not([data-proyeccion]) .se-caso__dice :is(dt, dd) { display: inline; position: static; width: auto; height: auto; clip-path: none; }
+  html:not([data-proyeccion]) .se-caso__dice dt { color: var(--color-text-secondary); }
+}
+
+/* ---------- La tele ---------- */
+/* El mapa es sólo el dibujo: el título arriba y todo lo demás para los cinco. */
+html[data-proyeccion] .es-proyectada.se-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.6); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.se-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.se-solo[data-diapositiva="dos"] > .se-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.se-solo[data-diapositiva="dos"] > .se-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+/* Cada → contesta una mezcla: sus tres preguntas y el método. */
+html[data-proyeccion] .es-proyectada .se-casos { grid-template-columns: minmax(0, 1.42fr) repeat(4, minmax(0, 1fr)); width: 100%; column-gap: calc(var(--u) * 1.8); margin: calc(var(--u) * 1.4) 0 0; font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada .se-caso > svg { width: calc(var(--u) * 12.4); max-width: none; }
+html[data-proyeccion] .es-proyectada .se-caso__nombre { padding: calc(var(--u) * .8) 0 calc(var(--u) * 1.2); font-size: calc(var(--u) * 2.8); }
+html[data-proyeccion] .es-proyectada :is(.se-casos__preguntas > li, .se-caso__dice > div) { padding: calc(var(--u) * .65) 0; font-size: calc(var(--u) * 2.8); line-height: 1.18; }
+/* La frase, un poco más chica, le deja su lugar a los cinco aparatos. Entre los dos, un respiro. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho.se-cinco[data-diapositiva="dos"]:has(> [data-lado="figura"]) > .tele-idea > .tele-idea__frase { --crece: 3; }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .se-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.8); }
