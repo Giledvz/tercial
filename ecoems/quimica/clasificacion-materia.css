@@ -1,0 +1,132 @@
+/* Clasificación de la materia · estilos propios de la lección: sus dibujos (piezas-clasificacion.js) y cómo se acomodan. base.css
+   le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Cada elemento lleva un color, el mismo en
+   todas las pantallas. El terracota es para lo que se volvió otra sustancia y, en la ruta, para el camino. */
+.cl-figura {
+  --cl-h: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-page));
+  --cl-o: color-mix(in srgb, var(--color-text-primary) 76%, var(--color-bg-page));
+  --cl-c: var(--cat-blue);
+  --cl-cu: #c06a45;
+  --cl-na: #d79a2e;
+  --cl-cl: #5f9150;
+}
+[data-theme="dark"] .cl-figura {
+  --cl-h: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page));
+  --cl-o: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page));
+  --cl-cu: #c9764f;
+  --cl-na: #dfa840;
+  --cl-cl: #7cab6b;
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.cl-nombre, .cl-dice, .cl-dato, .cl-formula, .cl-chico, .cl-pie) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.cl-nombre { font-size: 32px; }
+.fg-t.cl-dice { font-size: 35px; font-weight: var(--font-weight-medium); }
+.fg-t.cl-dato { font-size: 40px; font-weight: var(--font-weight-medium); }
+.fg-t.cl-formula { font-size: 42px; font-weight: var(--font-weight-medium); }
+.fg-t.cl-chico { font-size: 28px; }
+.fg-t.cl-pie { font-size: 26px; }
+.fg-t.cl-tenue { fill: var(--color-text-secondary); }
+.fg-t.cl-nuevo { fill: var(--color-accent); }
+[data-modo="cel"] .fg-t.cl-nombre { font-size: 29px; }
+[data-modo="cel"] .fg-t.cl-dice { font-size: 32px; }
+[data-modo="cel"] .fg-t.cl-chico { font-size: 26px; }
+[data-modo="cel"] .fg-t.cl-dato { font-size: 36px; }
+[data-modo="cel"] .fg-t.cl-formula { font-size: 38px; }
+[data-modo="cel"][data-pieza="cuenta"] .fg-t.cl-dice { font-size: 27px; }
+[data-modo="cel"][data-pieza="cuenta"] .fg-t.cl-nombre { font-size: 26px; }
+[data-modo="cel"][data-pieza="ruta"] .fg-t.cl-nombre { font-size: 27px; }
+[data-modo="cel"][data-pieza="ruta"] .fg-t.cl-dice { font-size: 23px; }
+[data-modo="cel"][data-pieza="ruta"] .fg-t.cl-pie { font-size: 23px; }
+
+/* ---------- Los átomos y la lente ---------- */
+/* En la lente, cada partícula es un punto: el ancho de su línea es su diámetro, con los radios medidos (10.5 = 1 Å). */
+.cl-p { fill: none; stroke-linecap: round; }
+.cl-p--h { stroke: var(--cl-h); stroke-width: 12; }
+.cl-p--o { stroke: var(--cl-o); stroke-width: 18.2; }
+.cl-p--na { stroke: var(--cl-na); stroke-width: 21.4; }
+.cl-p--cl { stroke: var(--cl-cl); stroke-width: 38; }
+.cl-p--cu { stroke: var(--cl-cu); stroke-width: 25.6; }
+[data-pieza="atomos"] .cl-p--cl, [data-pieza="unidos"] .cl-p--cl { stroke-width: 36.8; }
+.cl-a { stroke: none; }
+.cl-a--h { fill: var(--cl-h); }
+.cl-a--o { fill: var(--cl-o); }
+.cl-a--c { fill: var(--cl-c); }
+.cl-a--na { fill: var(--cl-na); }
+.cl-a--cl { fill: var(--cl-cl); }
+.cl-a--cu { fill: var(--cl-cu); }
+.cl-a--n { fill: var(--cat-purple); }
+.cl-a--aceite { fill: #f0c936; }
+.cl-a--aceite.cl-a--orilla { stroke: #c39b1c; stroke-width: 1.4; }
+.cl-a--orilla { stroke: var(--color-bg-page); stroke-width: 2; }
+.fg-t.cl-simbolo { fill: var(--color-bg-page); stroke: none; font-size: 34px; font-weight: var(--font-weight-medium); pointer-events: none; }
+.fg-t.cl-simbolo--h { fill: var(--color-text-primary); }
+[data-theme="dark"] .fg-t.cl-simbolo { fill: var(--color-text-primary); }
+[data-theme="dark"] .fg-t.cl-simbolo:is(.cl-simbolo--h, .cl-simbolo--c) { fill: var(--color-bg-page); }
+[data-modo="cel"] .fg-t.cl-simbolo { font-size: 24px; }
+.cl-cuenta { fill: none; stroke: var(--color-accent); stroke-width: 4; }
+.cl-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 3.6; }
+.cl-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.cl-aro { fill: none; stroke: #4b463f; stroke-width: 3; }
+.cl-aro--halo { stroke: #fffaf0; stroke-width: 6; stroke-opacity: .75; }
+.cl-cono { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .75; }
+
+/* ---------- Lo que se vacía y lo que cae ---------- */
+.cl-agua { fill: #badeef; stroke: none; }
+.cl-agua.cl-cara { fill: #d6ecf6; stroke: #8dbad1; stroke-width: 1.6; }
+.cl-velo { fill-opacity: .34; pointer-events: none; }
+
+.cl-aceite { fill: #f0c936; fill-opacity: .88; stroke: none; }
+.cl-aceite.cl-cara { fill: #f8df78; fill-opacity: 1; stroke: #c39b1c; stroke-width: 1.6; }
+.cl-aceite--gota { stroke: #c39b1c; stroke-width: 1.2; }
+.cl-chorro { fill: none; stroke: #eec43a; stroke-width: 6; stroke-linecap: round; }
+.cl-llave { fill: none; stroke: var(--color-text-meta); stroke-width: 2.2; }
+.cl-grano { fill: none; stroke-linecap: round; }
+.cl-grano--sal { stroke: #fdfcf9; }
+.cl-grano--sal-orilla { stroke: #8f8b86; }
+.cl-grano--arena { stroke: #d99a3d; }
+.cl-grano--arena-orilla { stroke: #93602a; }
+.cl-gas { fill: #e3f07c; stroke: none; }
+.cl-humo, .cl-luz { stroke: none; pointer-events: none; }
+.cl-sodio { fill: #cfcdc7; stroke: #6f6c66; stroke-width: .07; }
+.cl-costra { fill: none; stroke: #fdfcf9; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- La sangre, las cajas y el camino ---------- */
+.cl-sangre { fill: #e99c9c; stroke: none; }
+.cl-guia { fill: none; stroke: #3a2a26; stroke-width: 2; }
+.cl-guia--halo { stroke: #fff; stroke-width: 5; stroke-opacity: .8; }
+.cl-caja { fill: var(--color-bg-raised); stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.cl-rama { fill: none; stroke: var(--color-text-meta); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.cl-sendero { fill: none; stroke: var(--color-accent); stroke-width: 5; stroke-linejoin: round; }
+
+/* ---------- El aviso del experimento ---------- */
+.cl-aviso { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); column-gap: .55em; align-items: start; margin-top: var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: var(--line-height-relaxed); }
+.cl-aviso > svg { width: 1.35em; height: 1.35em; margin-top: .06em; fill: none; stroke: var(--color-accent-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cl-aviso strong { color: var(--color-text-primary); font-weight: var(--font-weight-semibold, 600); }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .cl-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .cl-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+.cl-tabla { margin-top: var(--space-6); }
+.cl-tabla td:first-child { color: var(--color-text-primary); }
+@media (max-width: 40rem) {
+  .cl-tabla .reference-table { min-width: 0; table-layout: fixed; }
+  .cl-tabla :is(th, td) { padding-inline: 0 var(--space-3); overflow-wrap: break-word; }
+  .cl-solo .classification-models { grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; column-gap: var(--space-5); }
+  .cl-solo .classification-model + .classification-model { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"] > .cl-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"] > .cl-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+/* El aviso, junto al título. */
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"]:has(> .cl-aviso) { grid-template-columns: max-content minmax(0, 1fr); column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"] > .cl-aviso { grid-area: 1 / 2; align-self: end; justify-self: end; margin: 0; font-size: calc(var(--u) * 2); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada.cl-solo[data-diapositiva="dos"]:has(> .cl-aviso) > .cl-figura { grid-area: 2 / 1 / span 1 / span 2; }
