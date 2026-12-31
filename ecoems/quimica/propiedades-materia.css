@@ -1,0 +1,78 @@
+/* Materia y sus propiedades · estilos propios de la lección: sus dibujos (piezas-propiedades.js) y cómo se acomodan. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. El terracota es sólo para lo químico, cuando
+   aparece otra sustancia; lo demás lleva el color que tiene de verdad. */
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.pr-nombre, .pr-clase, .pr-dice, .pr-tipo) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.pr-nombre { font-size: 32px; }
+.fg-t.pr-clase { font-size: 35px; font-weight: var(--font-weight-medium); }
+.fg-t.pr-dice { font-size: 28px; }
+.fg-t.pr-tipo { font-size: 32px; font-weight: var(--font-weight-medium); }
+.fg-t.pr-num { font-size: 21px; fill: var(--color-text-secondary); stroke: none; font-variant-numeric: tabular-nums; }
+.fg-t.pr-cifra { fill: #f7f0e2; stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.pr-nuevo { fill: var(--color-accent); }
+.fg-t.pr-fuerte { font-weight: var(--font-weight-medium); }
+[data-modo="cel"] .fg-t.pr-nombre { font-size: 28px; }
+[data-modo="cel"] .fg-t.pr-clase { font-size: 31px; }
+[data-modo="cel"] .fg-t.pr-dice { font-size: 26px; }
+[data-modo="cel"] .fg-t.pr-tipo { font-size: 30px; }
+.pr-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; }
+.pr-llave { fill: none; stroke: var(--color-text-meta); stroke-width: 2; }
+.pr-flecha { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pr-flecha--nueva { stroke: var(--color-accent); }
+
+/* ---------- El agua y lo que se vacía ---------- */
+.pr-agua { fill: #badeef; stroke: none; }
+.pr-nivel { fill: none; stroke: #8dbad1; stroke-width: 2; }
+.pr-cara.pr-agua { fill: #d6ecf6; stroke: #8dbad1; stroke-width: 1.4; }
+.pr-velo { fill-opacity: .34; pointer-events: none; }
+.pr-chorro { fill: none; stroke: #93c8e1; stroke-linecap: round; stroke-linejoin: round; }
+.pr-gota { fill: #7fbcd9; stroke: none; }
+.pr-cuerda { fill: none; stroke: #8a7a62; stroke-width: 2; stroke-linejoin: round; }
+.pr-marca { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.8; }
+.pr-vinagre { fill: #f4e6bd; stroke: none; }
+.pr-cara.pr-vinagre { fill: #fbf3da; stroke: #c9b479; stroke-width: 1.4; }
+.pr-morada { fill: #80509f; stroke: none; }
+.pr-cara.pr-morada { fill: #9a6cb6; stroke: #5d3478; stroke-width: 1.4; }
+.pr-velo.pr-morada { fill-opacity: .12; }
+.pr-azul { fill: #3f78bd; fill-opacity: .6; stroke: none; }
+.pr-azul.pr-azul--cara { fill: #6f9fd6; fill-opacity: 1; stroke: #2b5a96; stroke-width: 1.4; }
+.pr-grano { fill: none; stroke: #fdfcf9; stroke-linecap: round; filter: drop-shadow(0 0 .6px #6f7a80); }
+.pr-burbuja { fill: #fff; fill-opacity: .72; stroke: #a08a4c; stroke-width: .9; }
+.pr-miel { fill: #d98a1d; stroke: #9c5a10; stroke-width: .8; }
+.pr-miel.pr-miel--cerro { fill: #e6a139; stroke: none; }
+.pr-miel__luz { fill: none; stroke: #f8cf74; stroke-width: 1.1; stroke-linecap: round; }
+
+/* ---------- La luz ---------- */
+.pr-prisma { fill: color-mix(in srgb, var(--cat-teal) 16%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--cat-teal) 58%, var(--color-bg-page)); stroke-width: 2.4; stroke-linejoin: round; }
+.pr-color { stroke: none; }
+.pr-blanco { fill: none; stroke: #fffdf6; stroke-width: 6; }
+.pr-blanco--orilla { stroke: var(--color-text-secondary); stroke-width: 9; }
+
+/* ---------- El circuito y las máscaras ---------- */
+.pr-cable { fill: none; stroke: #4f4a44; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .pr-cable { stroke: #a39a8c; }
+.pr-madera { fill: none; stroke: #8a5426; stroke-width: 1.2; }
+.pr-metal { fill: #b9b7b2; stroke: #5d5a55; stroke-width: 1; }
+.pr-mascara { stroke: none; }
+.pr-raspa { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+/* La medalla se raspa con el dedo: no lleva el círculo encima. */
+.pr-limpia .fg-asa__punto { fill: transparent; stroke: none; }
+.pr-limpia:focus-visible .fg-asa__punto { stroke: var(--color-accent); stroke-width: 3; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .pr-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .pr-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.pr-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.pr-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.pr-solo[data-diapositiva="dos"] > .pr-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.pr-solo[data-diapositiva="dos"] > .pr-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+html[data-proyeccion] .es-proyectada.dibujo-ancho[data-diapositiva="dos"]:has(> .tele-idea) > .pr-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.2); }
