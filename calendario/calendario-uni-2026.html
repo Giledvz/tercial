@@ -97,11 +97,14 @@
   //  · Entre semana (lun/mar/vie) de ago–dic: asesoría.
   //  · Fines de semana: suspensión (dentro del semestre ago–dic).
   //  · Receso: 18 de diciembre – 5 de enero.
+  //  · Otros meses: sólo los ya confirmados (CLASE_SUELTOS), y ahí nada más se
+  //    marcan las clases, sin asesorías. Un mes que no está, queda en blanco.
   // Abre en el mes de hoy y marca el día (antes arrancaba siempre en agosto de 2026).
   var HOY = new Date();
   var year = HOY.getFullYear();                   // avanza/retrocede al cruzar diciembre↔enero
   var CLASE_DOW = { 3: 1, 4: 1 };                 // miércoles(3) y jueves(4)
   var CLASE_MESES = { 8: 1, 9: 1, 10: 1, 11: 1, 12: 1 }; // agosto–diciembre
+  var CLASE_SUELTOS = { '2027-1': 1 };            // año-mes con clase fuera de ago–dic
 
   var MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   var DOW = ['D','L','M','M','J','V','S'];
@@ -112,8 +115,9 @@
   function enReceso(m, d) { return (m === 12 && d >= 18) || (m === 1 && d <= 5); } // 18 dic – 5 ene
   function stateOf(m, d) {
     if (enReceso(m, d)) return 'sus';        // receso de fin de año
-    if (!CLASE_MESES[m]) return 'none';      // fuera del semestre ago–dic: sin actividad
     var dow = new Date(year, m - 1, d).getDay();
+    if (CLASE_SUELTOS[year + '-' + m]) return CLASE_DOW[dow] ? 'class' : 'none'; // mes suelto: sólo las clases
+    if (!CLASE_MESES[m]) return 'none';      // fuera del semestre ago–dic: sin actividad
     if (dow === 0 || dow === 6) return 'sus'; // fines de semana del semestre: suspensión
     if (CLASE_DOW[dow]) return 'class';       // miércoles y jueves: clase
     return 'ases';                            // lun/mar/vie (no clase): asesoría
