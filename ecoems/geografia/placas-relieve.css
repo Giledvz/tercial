@@ -1,0 +1,187 @@
+/* Placas, volcanes, sismos y relieve · estilos propios de la lección: sus dibujos (piezas-placas.js, piezas-mexico.js) y cómo se
+   acomodan. base.css le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. El terracota es siempre
+   el límite entre dos placas y lo que se rompe ahí; lo demás lleva el color de la roca, del agua o del mapa, que no cambia con el
+   modo oscuro: los letreros sí. */
+
+/* ---------- Lo escrito ---------- */
+.fg-t.pl-t { fill: var(--color-text-primary); font-size: 28px; paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 7px; stroke-linejoin: round; }
+.fg-t.pl-t.pl-placa { font-weight: var(--font-weight-medium); }
+.fg-t.pl-t.pl-acento { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.pl-guia { fill: none; stroke: var(--color-text-secondary); stroke-width: 2; }
+
+/* ---------- Las placas ---------- */
+.pl-tela { stroke: none; }
+.pl-tinta { stroke: #3a2417; stroke-width: 1.6; stroke-linejoin: round; }
+path.pl-tinta:not(.pl-tela) { fill: none; }
+.pl-mar { fill: #a7cede; stroke: none; }
+.pl-orilla { fill: none; stroke: #5f9ab1; stroke-width: 2; }
+.pl-sedimento { fill: #d9c08d; stroke: none; }
+.pl-junta { fill: none; stroke: #2c2018; stroke-width: 1.1; stroke-opacity: .5; }
+.pl-limite { fill: none; stroke: #c2410c; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.pl-limite--fondo { stroke: #fff6e8; stroke-width: 9; stroke-opacity: .85; }
+.pl-rumbo { fill: #fffaf0; stroke: #3a2417; stroke-width: 2; stroke-linejoin: round; }
+.pl-onda { fill: none; stroke: #c2410c; stroke-width: 2.4; }
+.pl-foco { fill: #c2410c; stroke: #fff6e8; stroke-width: 1.2; }
+.pl-magma { fill: #f5751a; stroke: #b83a08; stroke-width: 1; }
+.pl-camara { stroke: #8d2f0a; stroke-width: 1.4; }
+.pl-nieve { fill: #fbfdfe; stroke: #9fb2bb; stroke-width: .8; stroke-linejoin: round; }
+.pl-cota { fill: none; stroke: #a8330a; stroke-width: 2.8; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .pl-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .pl-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+html:not([data-proyeccion]) .pl-gancho .pl-figura { margin-bottom: 0; }
+
+/* ---------- La tele ---------- */
+/* El bloque de Tierra va de lado a lado: la frase, en un renglón. */
+html[data-proyeccion] .es-proyectada.dibujo-ancho .tele-idea__frase { max-width: none; white-space: nowrap; }
+html[data-proyeccion] .es-proyectada.dibujo-ancho > .pl-figura[data-lado="figura"] { margin-top: calc(var(--u) * 1.6); }
+html[data-proyeccion] .es-proyectada.dibujo-ancho > .pl-figura:has(> svg[data-pieza="mundo"]) { margin-top: calc(var(--u) * .5); }
+/* El dibujo ocupa todo el alto, junto al título y la frase. */
+html[data-proyeccion] .es-proyectada:is(.pl-alto, .pl-mapa)[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) { grid-template-columns: minmax(0, 28fr) minmax(0, 60fr); }
+html[data-proyeccion] .es-proyectada:is(.pl-alto, .pl-mapa)[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada:is(.pl-alto, .pl-mapa)[data-diapositiva="dos"]:has(> .tele-idea):has(> [data-lado="figura"]) > .pl-figura[data-lado="figura"] { grid-area: 1 / 2 / span 2 / 3; }
+html[data-proyeccion] .es-proyectada:is(.pl-alto, .pl-mapa) .pl-figura > svg[viewBox] { max-height: calc(var(--u) * 47); }
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.pl-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.6); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.pl-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.pl-solo[data-diapositiva="dos"] > .pl-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.pl-solo[data-diapositiva="dos"] > .pl-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* ---------- La pregunta del principio ---------- */
+.pl-gancho { margin-top: var(--space-9); padding: var(--space-7); background: var(--color-bg-raised); border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-lg); }
+.pl-gancho .eyebrow { margin: 0; }
+.pl-gancho__pregunta { max-width: none; margin: var(--space-2) 0 var(--space-5); color: var(--color-text-primary); font-family: var(--font-family-display); font-size: var(--font-size-24); line-height: var(--line-height-heading); }
+.pl-opciones { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
+.pl-opcion { display: flex; align-items: baseline; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4); border: var(--border-thin) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-page); color: var(--color-text-primary); font: inherit; font-size: var(--font-size-18); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pl-opcion .letra { color: var(--color-text-meta); font-family: var(--font-family-mono); font-size: var(--font-size-13); }
+.pl-opcion .marca { margin-left: auto; font-family: var(--font-family-mono); font-size: var(--font-size-14); }
+.pl-opcion:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+@media (hover: hover) { .pl-opciones:not([data-respondida]) .pl-opcion:hover { border-color: var(--color-border-strong); background: var(--color-bg-hover); } }
+.pl-opciones[data-respondida] .pl-opcion { cursor: default; }
+.pl-opciones[data-respondida] .pl-opcion:not(.es-ok):not(.es-err) { opacity: .5; }
+.pl-opcion.es-ok { border-color: var(--color-state-ok); background: var(--color-state-ok-bg); }
+.pl-opcion.es-ok .marca { color: var(--color-state-ok); }
+.pl-opcion.es-err { border-color: var(--color-state-err); background: var(--color-state-err-bg); }
+.pl-opcion.es-err .marca { color: var(--color-state-err); }
+.pl-gancho__respuesta { margin: var(--space-4) 0 0; color: var(--color-text-secondary); }
+.pl-gancho__respuesta b { color: var(--color-text-primary); }
+.pl-gancho .fg-t.pl-t { stroke: var(--color-bg-raised); }
+@media (max-width: 30rem) { .pl-gancho { padding: var(--space-5); } .pl-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+html[data-proyeccion] .pl-gancho.es-proyectada[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; align-items: stretch; border: 0; border-radius: 0; background: var(--color-bg-page); }
+html[data-proyeccion] .pl-gancho .fg-t.pl-t { stroke: var(--color-bg-page); }
+html[data-proyeccion] .es-proyectada .pl-gancho__texto { grid-area: 1 / 1; display: grid; row-gap: calc(var(--u) * 1.1); margin: 0; }
+html[data-proyeccion] .es-proyectada .pl-gancho__pregunta { margin: 0; font-family: var(--font-family-display); font-size: calc(var(--u) * 3.1); line-height: 1.12; }
+html[data-proyeccion] .es-proyectada .pl-opciones { gap: calc(var(--u) * 1.4); }
+html[data-proyeccion] .es-proyectada .pl-opcion { gap: calc(var(--u) * 1.2); padding: calc(var(--u) * .8) calc(var(--u) * 1.6); border-radius: calc(var(--u) * .8); font-size: calc(var(--u) * 2.5); }
+html[data-proyeccion] .es-proyectada .pl-opcion .letra { font-size: calc(var(--u) * 1.5); }
+html[data-proyeccion] .es-proyectada .pl-opcion .marca { font-size: calc(var(--u) * 1.9); }
+html[data-proyeccion] .es-proyectada .pl-gancho__respuesta[hidden] { display: block; visibility: hidden; }
+html[data-proyeccion] .es-proyectada .pl-gancho__respuesta { margin: 0; font-size: calc(var(--u) * 2); line-height: 1.3; }
+html[data-proyeccion] .es-proyectada.pl-gancho > .pl-figura[data-lado="figura"] { position: relative; grid-area: 2 / 1; min-height: 0; margin: calc(var(--u) * 1) 0 0; }
+html[data-proyeccion] .es-proyectada.pl-gancho > .pl-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* ---------- El Paricutín y la Tierra por dentro ---------- */
+.fg-t.pl-t.pl-chico { fill: var(--color-text-secondary); font-size: 22px; }
+.fg-t.pl-t.pl-grande { font-size: 33px; }
+.fg-t.pl-t.pl-cifra { font-size: 38px; font-weight: var(--font-weight-medium); }
+.fg-t.pl-t.pl-cuando { fill: var(--color-text-secondary); font-size: 30px; }
+.pl-raya { fill: none; stroke: var(--color-text-secondary); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.pl-suelo { fill: none; stroke: #5b3a1e; stroke-width: 7; }
+.pl-pasto { fill: none; stroke: #7c8c33; stroke-width: 3.4; }
+.pl-suelo-vivo { fill: #7d5230; stroke: none; }
+.pl-suelo-gris { fill: #4b4744; stroke: none; }
+.pl-grieta { fill: #241a14; stroke: none; }
+.pl-ronda { fill: none; stroke: #5b3118; stroke-width: 1.6; }
+.pl-corteza { fill: none; stroke: #5a3a22; stroke-width: 3.4; }
+.pl-corriente { fill: none; stroke: #5b2c14; stroke-width: 2.4; stroke-opacity: .55; }
+.pl-punta { fill: #5b2c14; stroke: #fff6e8; stroke-width: 1; stroke-linejoin: round; }
+.pl-punto { fill: var(--color-text-secondary); stroke: var(--color-bg-page); stroke-width: 1.4; }
+
+/* ---------- Los mapas de México ---------- */
+.pl-figura { --pl-agua: #d3e6ec; --pl-pais: #f6ecd7; --pl-raya: #cdb894; --pl-costa: #7d6a4a; --pl-otro: #e4dccb; --pl-linea: #c2410c; --pl-orilla: #fff6e8; --pl-punto: #c2410c; }
+[data-theme="dark"] .pl-figura { --pl-agua: #1d3640; --pl-pais: #51473a; --pl-raya: #75664f; --pl-costa: #b8a47f; --pl-otro: #2f2d29; --pl-linea: #ea7c4e; --pl-orilla: #14110d; --pl-punto: #de5a26; }
+.pl-agua { fill: var(--pl-agua); stroke: none; }
+.pl-vecino { fill: var(--pl-otro); stroke: none; }
+.pl-costa { fill: none; stroke: var(--pl-costa); stroke-width: 22; stroke-linejoin: round; }
+.pl-pais { fill: var(--pl-pais); stroke: var(--pl-raya); stroke-width: 6; stroke-linejoin: round; }
+.pl-sacude { fill: #e08a5f; stroke: #8f3410; stroke-width: 9; stroke-linejoin: round; }
+.pl-sacude--menos { fill: #ecbd9f; }
+[data-theme="dark"] .pl-sacude { fill: #b5542a; stroke: #f0b592; }
+[data-theme="dark"] .pl-sacude--menos { fill: #7d4a33; }
+.pl-eje { fill: none; stroke: #7a4a2a; stroke-opacity: .3; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme="dark"] .pl-eje { stroke: #d9a679; stroke-opacity: .34; }
+.pl-mapa .fg-t.pl-t { stroke: var(--pl-agua); }
+.fg-t.pl-t.pl-medio { font-size: 25px; font-weight: var(--font-weight-medium); }
+.pl-via { fill: none; stroke: var(--color-text-primary); stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: .1 9; }
+.pl-via--fondo { stroke: var(--pl-pais); stroke-width: 9; stroke-dasharray: none; stroke-opacity: .8; }
+.pl-ciudad { fill: var(--color-text-primary); stroke: var(--pl-pais); stroke-width: 2.4; }
+.pl-mapa .fg-t.pl-t.pl-en-tierra { stroke: var(--pl-pais); }
+.pl-mapa .fg-t.pl-t.pl-abajo { stroke: none; }
+
+/* ---------- El mapamundi: los trazos de la tierra y de los límites van en décimas de unidad ---------- */
+.pl-tierra { fill: var(--pl-pais); stroke: none; }
+.pl-costa--mundo { stroke-width: 15; }
+.pl-sismo { fill: none; stroke: var(--pl-punto); stroke-linecap: round; stroke-width: 2.3; }
+.pl-sismo--1 { stroke-width: 3.4; }
+.pl-sismo--2 { stroke-width: 5.8; }
+.pl-sismo--3 { stroke-width: 9.2; }
+.pl-sismo--mx0 { stroke-width: 42; }
+.pl-sismo--mx1 { stroke-width: 62; }
+.pl-sismo--mx2 { stroke-width: 100; }
+.pl-limite--mapa { stroke-width: 40; }
+.pl-limite--fondo.pl-limite--mapa { stroke-width: 76; }
+/* En el mapamundi el color va en variables: la copia que repite el mapa no ve las reglas del modo oscuro, pero sí las hereda */
+.pl-limite--mundo { stroke: var(--pl-linea); stroke-width: 20; }
+.pl-limite--fondo.pl-limite--mundo { stroke: var(--pl-orilla); stroke-width: 44; }
+.pl-fuego { fill: none; opacity: .42; stroke: #e0822a; stroke-width: 40; stroke-linejoin: round; stroke-dasharray: 1; }
+[data-theme="dark"] .pl-fuego { opacity: .4; }
+.fg-t.pl-t.pl-nombre { font-size: 22px; font-weight: var(--font-weight-medium); stroke: var(--pl-agua); }
+.fg-t.pl-t.pl-nombre.pl-en-tierra { stroke: var(--pl-pais); }
+.fg-t.pl-t.pl-nombre--cel { font-size: 26px; }
+.fg-t.pl-t.pl-nombre--fuego { font-size: 32px; }
+.fg-t.pl-t.pl-nombre--chica { font-size: 17px; }
+.fg-t.pl-t.pl-nombre--chica.pl-nombre--cel { font-size: 20px; }
+
+/* Cada placa de su color. Los tonos se escogieron midiendo: dos vecinas se distinguen en claro, en oscuro y con daltonismo */
+.pl-figura { --pl-azul: #78c6ff; --pl-verde: #8ead67; --pl-amarillo: #e9c63a; --pl-lila: #aa8bd8; --pl-rosa: #f6a9be; --pl-turquesa: #6aa590; --pl-gris: #ddd9ce; --pl-velo: 35%; }
+[data-theme="dark"] .pl-figura { --pl-azul: #02327b; --pl-verde: #1f3404; --pl-amarillo: #6e511c; --pl-lila: #644697; --pl-rosa: #612141; --pl-turquesa: #1c6151; --pl-gris: #2f2b25; --pl-velo: 13%; }
+.pl-tono--azul { --tono: var(--pl-azul); }
+.pl-tono--verde { --tono: var(--pl-verde); }
+.pl-tono--amarillo { --tono: var(--pl-amarillo); }
+.pl-tono--lila { --tono: var(--pl-lila); }
+.pl-tono--rosa { --tono: var(--pl-rosa); }
+.pl-tono--turquesa { --tono: var(--pl-turquesa); }
+.pl-tono--gris { --tono: var(--pl-gris); }
+.pl-placa { fill: var(--tono); stroke: var(--tono); stroke-width: 6; }
+.pl-velo { fill: #fff8ea; fill-opacity: var(--pl-velo); }
+.fg-t.pl-t.pl-nombre[class*="pl-tono--"] { stroke: var(--tono); }
+.fg-t.pl-t.pl-nombre.pl-en-placa { stroke: color-mix(in srgb, #fff8ea var(--pl-velo), var(--tono)); }
+
+/* ---------- El corte de México, el agua caliente, los edificios y las formas ---------- */
+.pl-escala { fill: none; stroke: #241a14; stroke-width: 2.4; }
+.pl-suelo--fino { stroke-width: 4.6; }
+.pl-pasto--fino { stroke-width: 2.6; }
+.pl-llano { fill: #cdb27a; stroke: #7a5c33; stroke-width: 1.6; }
+.pl-filo { fill: none; stroke: #5b3a1e; stroke-width: 3; }
+.pl-pozo { fill: #58a9c4; stroke: #2b2017; stroke-width: 1.6; stroke-linejoin: round; }
+.pl-grieta2 { fill: #dfe6e6; stroke: #2b2017; stroke-width: 1.6; stroke-linejoin: round; }
+.pl-burbuja { fill: #eaf6fa; stroke: #2f7f9c; stroke-width: .8; }
+.pl-gota { fill: #dff0f6; stroke: #5f9ab1; stroke-width: .8; }
+.pl-vaho { fill: #eef2f1; stroke: #a9b4b4; stroke-width: 1; stroke-linejoin: round; }
+.pl-lodo { fill: #aaa386; stroke: none; }
+.pl-humedad { fill: none; stroke: #5d8596; stroke-width: 2; stroke-linecap: round; stroke-opacity: .6; }
+.pl-tira { fill: #fffaf0; stroke: #3a2417; stroke-width: 1.4; }
+.pl-registro { fill: none; stroke: #2c2018; stroke-width: 1.6; stroke-linejoin: round; }
+/* Al leer en la computadora, los dibujos casi cuadrados van a todo lo ancho: sus letreros, más chicos que los títulos. */
+@media (min-width: 40.01rem) {
+  html:not([data-proyeccion]) :is(.pl-alto, .pl-mapa) .fg-t.pl-t { font-size: 21px; stroke-width: 5.5px; }
+  html:not([data-proyeccion]) :is(.pl-alto, .pl-mapa) .fg-t.pl-t.pl-medio { font-size: 19px; }
+  html:not([data-proyeccion]) :is(.pl-alto, .pl-mapa) .fg-t.pl-t.pl-chico { font-size: 17px; }
+}
+/* La roca no cambia de color en modo oscuro: lo que se escribe sobre ella, tampoco. */
+.fg-t.pl-t.pl-roca { fill: #241a14; stroke: #fff6e8; stroke-width: 6px; }
+.fg-t.pl-t.pl-roca.pl-acento { fill: #a8330a; }
+.pl-guia--roca { stroke: #3a2417; }
+.pl-marca { fill: none; stroke: #2a1c13; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.pl-marca--fondo { stroke: #fff6e8; stroke-width: 11; stroke-opacity: .95; }

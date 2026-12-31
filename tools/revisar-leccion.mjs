@@ -97,7 +97,17 @@ export const medirTele = () => {
       const cb = document.querySelector('.proyeccion-controles').getBoundingClientRect();
       let fuera = 0, tapa = 0;
       // hasta dónde se ve lo que hay en un <svg>: el que va dentro de otro dibujo recorta a su medida, y Chrome da por su caja la de lo que trae adentro
-      const hasta = s => { if (!s || getComputedStyle(s).overflow === 'visible') return { left: -Infinity, top: -Infinity, bottom: Infinity, right: Infinity }; if (!s.ownerSVGElement) return s.getBoundingClientRect(); const M = s.parentNode.getScreenCTM(), [x, y, w, h] = ['x', 'y', 'width', 'height'].map(k => s[k].baseVal.value), P = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => new DOMPoint(a, b).matrixTransform(M)), X = P.map(p => p.x), Y = P.map(p => p.y); return { left: Math.min(...X), right: Math.max(...X), top: Math.min(...Y), bottom: Math.max(...Y) }; };
+      const hasta = s => { if (!s) return { left: -Infinity, top: -Infinity, bottom: Infinity, right: Infinity }; const F = hasta(s.ownerSVGElement); if (getComputedStyle(s).overflow === 'visible') return F; if (!s.ownerSVGElement) return s.getBoundingClientRect(); const M = s.parentNode.getScreenCTM(), [x, y, w, h] = ['x', 'y', 'width', 'height'].map(k => s[k].baseVal.value), P = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => new DOMPoint(a, b).matrixTransform(M)), X = P.map(p => p.x), Y = P.map(p => p.y); return { left: Math.max(F.left, Math.min(...X)), right: Math.min(F.right, Math.max(...X)), top: Math.max(F.top, Math.min(...Y)), bottom: Math.min(F.bottom, Math.max(...Y)) }; };
+      // y lo que recorta un clip-path, como un mapa que se acerca
+      const recorta = (el, s) => {
+        let R = hasta(s);
+        for (let x = s && el; x && x !== d; x = x.parentElement) {
+          const id = /#([^)"']+)/.exec(x.getAttribute('clip-path') || ''), c = id && document.getElementById(id[1]); if (!c || !x.getScreenCTM) continue;
+          const M = x.getScreenCTM(), P = [...c.children].map(f => f.getBBox()).flatMap(q => [[q.x, q.y], [q.x + q.width, q.y], [q.x, q.y + q.height], [q.x + q.width, q.y + q.height]]).map(([a, b]) => new DOMPoint(a, b).matrixTransform(M)), X = P.map(p => p.x), Y = P.map(p => p.y);
+          if (P.length) R = { left: Math.max(R.left, Math.min(...X)), right: Math.min(R.right, Math.max(...X)), top: Math.max(R.top, Math.min(...Y)), bottom: Math.min(R.bottom, Math.max(...Y)) };
+        }
+        return R;
+      };
       d.querySelectorAll('*').forEach(el => {
         const b = el.getBoundingClientRect();
         if (!b.width || !b.height) return;
@@ -105,7 +115,7 @@ export const medirTele = () => {
         if (cs.visibility === 'hidden') return;
         const dentroDeUnDibujo = el.closest('svg');
         if (dentroDeUnDibujo && !el.matches('text, image') || parseFloat(cs.opacity) === 0) return;
-        const caja = hasta(dentroDeUnDibujo);
+        const caja = recorta(el, dentroDeUnDibujo);
         // una imagen puede sangrar por la orilla; una letra, no
         if (el.tagName !== 'image' && (Math.min(b.bottom, caja.bottom) > innerHeight + 1 || Math.min(b.right, caja.right) > innerWidth + 1)) fuera++;
         if ((dentroDeUnDibujo || el.matches('p, li, td, th, h2, h3, button, img')) && Math.min(b.right, caja.right, cb.right) - Math.max(b.left, caja.left, cb.left) > 12 && Math.min(b.bottom, caja.bottom, cb.bottom) - Math.max(b.top, caja.top, cb.top) > innerHeight * .015) tapa++;   // rozarlos no es taparlos, y lo recortado no se ve

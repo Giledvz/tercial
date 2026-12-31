@@ -29,7 +29,7 @@ await fs.copyFile(path.join(repo,'tele.html'),path.join(raiz,'tele.html'));
 
 // Un dibujo con un asa. Trae cuatro cosas que NO son errores: una raya por debajo de un letrero (su halo la tapa), otra que
 // cruza el letrero pero está recortada antes de llegar a él, un cuerpo que lo taparía si su <svg> de adentro no lo recortara, y una imagen enorme de la que sólo se ve
-// un cuadrito, lejos de los botones de la tele.
+// un cuadrito, lejos de los botones de la tele; lo mismo si la recorta un clip-path, como un mapa que se acerca.
 const dibujo = (despues = '') => `import { arranca, crea, rotulo, clamp } from './assets/js/piezas.js';
 const raya = (p, y, a = {}) => crea('line', { x1: 60, y1: y, x2: 440, y2: y, stroke: 'currentColor', 'stroke-width': 3, ...a }, p);
 arranca({ prueba: { inicio: { x: 200, y: 170 }, caja: () => [0, 0, 500, 340], arma(capa) {
@@ -39,6 +39,8 @@ arranca({ prueba: { inicio: { x: 200, y: 170 }, caja: () => [0, 0, 500, 340], ar
   raya(crea('g', { 'clip-path': 'url(#corte)' }, capa), 46);
   crea('rect', { x: 0, y: 0, width: 500, height: 60 }, crea('svg', { x: 0, y: 20, width: 150, height: 60, viewBox: '0 0 150 60' }, capa));
   crea('image', { href: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E', x: 0, y: 0, width: 3000, height: 3000 }, crea('svg', { x: 10, y: 300, width: 8, height: 8, viewBox: '0 0 8 8' }, capa));
+  crea('rect', { x: 0, y: 0, width: 8, height: 8 }, crea('clipPath', { id: 'mapa' }, capa));
+  crea('image', { href: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E', x: 0, y: 0, width: 3000, height: 3000 }, crea('g', { 'clip-path': 'url(#mapa)', transform: 'translate(30 300)' }, capa));
   ${despues}
   return { pinta() {}, asas: [{ nombre: 'punto', en: e => [e.x, e.y],
     mueve: (e, x, y) => ({ x: clamp(x, 90, 410), y: clamp(y, 100, 260) }),
