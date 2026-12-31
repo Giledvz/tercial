@@ -1,0 +1,109 @@
+/* Metales, no metales y metaloides · estilos propios de la lección: sus dibujos (piezas-metales.js) y cómo se acomodan. base.css
+   le pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Tres colores dicen la clase de cada elemento,
+   los mismos de la tabla. El terracota es para la escalera y para el electrón que se mueve. */
+.mt-figura {
+  --mt-metal: color-mix(in srgb, var(--color-text-primary) 17%, var(--color-bg-page));
+  --mt-metaloide: color-mix(in srgb, var(--cat-amber) 62%, var(--color-bg-page));
+  --mt-no-metal: color-mix(in srgb, var(--cat-teal) 52%, var(--color-bg-page));
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.mt-nombre, .mt-dice, .mt-chico, .mt-dato, .mt-formula, .mt-palabra, .mt-familia, .mt-pie, .mt-zona) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.mt-nombre { font-size: 30px; }
+.fg-t.mt-dice { font-size: 35px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-chico { font-size: 27px; }
+.fg-t.mt-dato { font-size: 42px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-formula { font-size: 32px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-palabra { font-size: 33px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-familia { font-size: 25px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-pie { font-size: 22px; }
+.fg-t.mt-zona { font-size: 33px; font-weight: var(--font-weight-medium); }
+.fg-t.mt-fuerte { font-weight: var(--font-weight-medium); }
+.fg-t.mt-tenue { fill: var(--color-text-secondary); }
+.fg-t.mt-vivo { fill: var(--color-accent); }
+.fg-t.mt-tinta { fill: #3d3428; stroke: #f3e8cf; }
+.fg-t.mt-eje { fill: var(--color-text-secondary); stroke: none; font-size: 15px; }
+.fg-t.mt-eje--suelto { font-size: 23px; }
+.fg-t.mt-simbolo { fill: var(--color-text-primary); stroke: none; font-weight: var(--font-weight-medium); pointer-events: none; }
+[data-modo="cel"] .fg-t.mt-nombre { font-size: 25px; }
+[data-modo="cel"] .fg-t.mt-dice { font-size: 29px; }
+[data-modo="cel"] .fg-t.mt-chico { font-size: 24px; }
+[data-modo="cel"] .fg-t.mt-dato { font-size: 36px; }
+[data-modo="cel"] .fg-t.mt-formula { font-size: 31px; }
+[data-modo="cel"] .fg-t.mt-palabra { font-size: 24px; }
+[data-modo="cel"] .fg-t.mt-zona { font-size: 25px; }
+[data-modo="cel"] .fg-t.mt-eje--suelto { font-size: 19px; }
+
+.mt-solo .reading-block + .editorial-note { margin-top: var(--space-5); }
+
+/* ---------- Las casillas y la escalera ---------- */
+.mt-c { stroke: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); stroke-width: 1.3; }
+.mt-c--vacia { fill: var(--color-bg-raised); }
+.mt-c--metal { fill: var(--mt-metal); }
+.mt-c--metaloide { fill: var(--mt-metaloide); }
+.mt-c--no-metal { fill: var(--mt-no-metal); }
+.mt-hueco { fill: none; stroke: var(--color-text-meta); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.mt-escalera { fill: none; stroke: var(--color-accent); stroke-width: 4.4; stroke-linejoin: round; stroke-linecap: round; pointer-events: none; }
+.mt-escalera--grande { stroke-width: 5; }
+.mt-aro { fill: none; stroke: var(--color-text-primary); stroke-width: 3.2; pointer-events: none; }
+.mt-llave, .mt-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- Los átomos ---------- */
+.mt-capa { fill: none; stroke: var(--color-text-meta); stroke-width: 1.6; stroke-opacity: .8; }
+.mt-nucleo { stroke: color-mix(in srgb, var(--color-text-primary) 55%, var(--color-bg-page)); stroke-width: 1.6; }
+.mt-e { fill: var(--color-text-secondary); stroke: var(--color-bg-page); stroke-width: 1.4; }
+.mt-e--viva { fill: var(--color-accent); }
+.mt-e--tira { fill: #b53c0c; stroke: #fff6ea; stroke-width: 1.2; }
+
+/* ---------- Las muestras ---------- */
+.mt-destello { fill: #fffdf6; stroke: #a9977a; stroke-width: 1; pointer-events: none; }
+.mt-une { fill: none; stroke-width: 6; stroke-linecap: round; }
+.mt-une--metal { stroke: color-mix(in srgb, var(--color-text-primary) 34%, var(--color-bg-page)); }
+.mt-une--no-metal { stroke: color-mix(in srgb, var(--cat-teal) 72%, var(--color-bg-page)); }
+.mt-tira { stroke: color-mix(in srgb, var(--color-text-primary) 45%, transparent); stroke-width: 1.2; }
+.mt-tira--cobre { fill: #dd9a77; }
+.mt-tira--silicio { fill: #a9b0ba; }
+.mt-tira--azufre { fill: #efd455; }
+.mt-luz { stroke: none; pointer-events: none; }
+.mt-ceniza { fill: #fbfaf7; stroke: #b3aca0; stroke-width: .6; }
+.mt-agua { fill: #cfe6ee; stroke: none; }
+.mt-agua.mt-cara { fill: #e2f1f5; stroke: #93b9c8; stroke-width: 1.3; }
+.mt-burbuja { fill: #f6fcff; stroke: #6f9cae; stroke-width: 1; }
+.mt-latex { stroke: #8d7850; stroke-width: 1.7; stroke-linejoin: round; fill-opacity: .96; }
+.mt-latex--boca { fill: #e2d1aa; }
+.mt-grano { stroke-width: .9; stroke-linejoin: round; }
+.mt-grano--zinc { fill: #a5acb1; stroke: #4e5559; }
+.mt-grano--carbon { fill: #3d3a37; stroke: #171513; }
+
+.mt-agua.mt-velo { fill-opacity: .42; }
+.mt-acero { fill: #9ba2a9; stroke: #4a5055; stroke-width: 1.6; stroke-linejoin: round; }
+.mt-cobre { fill: #c96b3e; stroke: #7d3817; stroke-width: 1.2; }
+.mt-quiebre { fill: none; stroke: #8f7a12; stroke-width: 1.6; stroke-linejoin: round; }
+.mt-choco { fill: #5b3420; stroke: #2f1a0f; stroke-width: 1.4; }
+.mt-choco--cara { fill: #74462d; stroke: none; }
+.mt-choco--rastro { stroke: none; fill-opacity: .82; }
+
+/* ---------- El aviso del experimento ---------- */
+.mt-aviso { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); column-gap: .55em; align-items: start; margin-top: var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: var(--line-height-relaxed); }
+.mt-aviso > svg { width: 1.35em; height: 1.35em; margin-top: .06em; fill: none; stroke: var(--color-accent-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mt-aviso strong { color: var(--color-text-primary); font-weight: var(--font-weight-semibold, 600); }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .mt-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .mt-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"] > .mt-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"] > .mt-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+/* El aviso, junto al título. */
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"]:has(> .mt-aviso) { grid-template-columns: max-content minmax(0, 1fr); column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"] > .mt-aviso { grid-area: 1 / 2; align-self: end; justify-self: end; margin: 0; font-size: calc(var(--u) * 2); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada.mt-solo[data-diapositiva="dos"]:has(> .mt-aviso) > .mt-figura { grid-area: 2 / 1 / span 1 / span 2; }

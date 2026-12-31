@@ -51,7 +51,13 @@ export const medirMovimiento = async (k, modo) => {
       }
       const punto = (g, x, y) => { const o = opaca[g.getAttribute('href')], b = g.getBBox(), p = new DOMPoint(x, y).matrixTransform(g.getScreenCTM().inverse()); if (!o) return null; const u = (p.x - b.x) / b.width, v = (p.y - b.y) / b.height; if (u < 0 || v < 0 || u >= 1 || v >= 1) return null; const i = (Math.floor(v * o.h) * o.w + Math.floor(u * o.w)) * 4; return o.d[i + 3] > 60 ? [o.d[i], o.d[i + 1], o.d[i + 2]] : null; }, pinta = (g, x, y) => !!punto(g, x, y);
       // una raya que pasa por detrás de un cuerpo tampoco se ve ahí
-      const detras = (g, x, y) => C0().some(b => { if (!debajo(g, b) || b.closest('.fg-asa')) return false; if (b.tagName === 'image') return pinta(b, x, y) && seVe(b, x, y); const c = getComputedStyle(b), q = rgba(c.fill) || mezclada(c.fill); if (!(q || /^url/.test(c.fill)) || ve(b, svg.parentElement) * +c.fillOpacity * (q ? q[3] : 1) < .9) return false; return b.isPointInFill(new DOMPoint(x, y).matrixTransform(b.getScreenCTM().inverse())) && seVe(b, x, y); });
+      // (los cuerpos que pueden tapar algo se buscan una sola vez por estado, y sólo se mide el que tiene al punto dentro de su caja)
+      let tapan = null;
+      const cuerpos = () => tapan ||= C0().filter(b => !b.closest('.fg-asa')).map(b => { const { left, right, top, bottom } = b.getBoundingClientRect(), t = { b, left, right, top, bottom, im: b.tagName === 'image' }; if (t.im) return t; const c = getComputedStyle(b), q = rgba(c.fill) || mezclada(c.fill); if (!(q || /^url/.test(c.fill)) || ve(b, svg.parentElement) * +c.fillOpacity * (q ? q[3] : 1) < .9) return null; t.M = b.getScreenCTM().inverse(); return t; }).filter(Boolean);
+      const detras = (g, x, y) => cuerpos().some(({ b, left, right, top, bottom, im, M }) => x >= left - 1 && x <= right + 1 && y >= top - 1 && y <= bottom + 1 && debajo(g, b) && (im ? pinta(b, x, y) : b.isPointInFill(new DOMPoint(x, y).matrixTransform(M))) && seVe(b, x, y));
+      // los puntos por donde pasa un trazo: se vuelven a sacar sólo si cambió su forma
+      const FORMA = ['d', 'points', 'x', 'y', 'width', 'height', 'rx', 'ry', 'cx', 'cy', 'r', 'x1', 'y1', 'x2', 'y2'], recorridos = new WeakMap();
+      const recorrido = (g, len, N) => { const k = [len, N, ...FORMA.map(a => g.getAttribute(a))].join('|'), ya = recorridos.get(g); if (ya && ya.k === k) return ya.L; const L = Array.from({ length: N + 1 }, (_, i) => g.getPointAtLength(len * i / N)); recorridos.set(g, { k, L }); return L; };
       const conHalo = n => { const c = getComputedStyle(n); return /^stroke/.test(c.paintOrder) && c.stroke !== 'none' && parseFloat(c.strokeWidth) >= 3; };
       const debajo = (g, n) => !!(g.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING);
       const C0 = () => [...svg.querySelectorAll('path,polygon,circle,ellipse,rect,image')].filter(n => !n.closest('defs,clipPath,mask,marker,symbol,pattern') && !n.matches('.fg-asa__zona,.fg-asa__halo'));
@@ -68,7 +74,7 @@ export const medirMovimiento = async (k, modo) => {
             const kk = (frente ? 'TAPADO ' : 'SOBRE CUERPO ') + t.t + ' por ' + (im ? 'imagen ' + (g.getAttribute('href') || '').split('/').pop() : '.' + (g.getAttribute('class') || g.tagName).split(' ').pop()); if (ya.has(kk)) continue; ya.add(kk); const m = cuenta[kk] = cuenta[kk] || { n: 0, max: 0, e: '', t: t.t }; m.n++; if (n / N > m.max) { m.max = +(n / N).toFixed(2); m.e = E; } } }
       };
       const revisa = () => {
-        const E = JSON.stringify(P.estado()); if (vistos.has(E)) return; vistos.add(E); revisaCuerpos();
+        const E = JSON.stringify(P.estado()); if (vistos.has(E)) return; vistos.add(E); tapan = null; revisaCuerpos();
         const T = []; for (const t of T0()) { const s = t.textContent.trim(); if (!s) continue; if (/NaN|undefined|Infinity|null/.test(s)) mal('TEXTO ROTO «' + s + '»', E); const o = ve(t, svg.parentElement); if (o < .3) continue; const q = t.getBoundingClientRect(); if (q.width < 1) continue; T.push({ t: s, l: q.left + 1.5, r: q.right - 1.5, a: q.top + q.height * .25, b: q.bottom - q.height * .25, n: t }); }
         const lim = s => '«' + s.replace(/[\d.,]+/g, '#') + '»';
         const clip = getComputedStyle(svg).overflow !== 'visible';
@@ -78,7 +84,7 @@ export const medirMovimiento = async (k, modo) => {
         for (const g of G0()) { const cs = getComputedStyle(g), tr = cs.stroke !== 'none' && parseFloat(cs.strokeWidth) > 0, re = cs.fill !== 'none'; if (!tr && !re) continue; if (ve(g, svg.parentElement) < .25) continue; const br = g.getBoundingClientRect(); const c = M.filter(t => !(t.n && conHalo(t.n) && debajo(g, t.n)) && (tr || t.t.startsWith('PÁGINA') || t.t === 'CONTROLES') && t.l < br.right && t.r > br.left && t.a < br.bottom && t.b > br.top); if (!c.length) continue;
           for (const a of ['d', 'x', 'y', 'cx', 'cy', 'r', 'points', 'transform']) if (/NaN|undefined|Infinity/.test(g.getAttribute(a) || '')) mal('NaN en ' + (g.getAttribute('class') || g.tagName), E);
           let len; try { len = g.getTotalLength(); } catch (x) { continue; } if (!len) continue; const m = g.getScreenCTM(), N = Math.min(300, Math.max(8, Math.round(len * m.a / 6))), H = new Map();
-          for (let i = 0; i <= N; i++) { const z = g.getPointAtLength(len * i / N).matrixTransform(m); for (const t of c) if (z.x > t.l && z.x < t.r && z.y > t.a && z.y < t.b && seVe(g, z.x, z.y) && !detras(g, z.x, z.y)) H.set(t, (H.get(t) || 0) + 1); }
+          for (const u of recorrido(g, len, N)) { const z = u.matrixTransform(m); for (const t of c) if (z.x > t.l && z.x < t.r && z.y > t.a && z.y < t.b && seVe(g, z.x, z.y) && !detras(g, z.x, z.y)) H.set(t, (H.get(t) || 0) + 1); }
           for (const [t, n] of H) { if (t.n && t.n.closest('g') === g.closest('g') && g.tagName !== 'line' && /circle|rect/.test(g.tagName)) continue; const z = n * len * m.a / N; if (z > 5) mal('TRAZO .' + (g.getAttribute('class') || g.tagName).split(' ').pop() + ' sobre ' + (t.t.startsWith('PÁG') || t.t === 'CONTROLES' ? t.t : lim(t.t)), E, z); } }
       };
       for (const g of G0()) for (const a of ['d', 'x', 'y', 'cx', 'cy', 'r', 'points', 'transform']) if (/NaN|undefined|Infinity/.test(g.getAttribute(a) || '')) mal('NaN en ' + (g.getAttribute('class') || g.tagName), '');
