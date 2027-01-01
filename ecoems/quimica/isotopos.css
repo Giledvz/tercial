@@ -1,0 +1,126 @@
+/* Isótopos, iones y alótropos · estilos propios de la lección: sus dibujos (piezas-isotopos.js) y cómo se acomodan. base.css le pone
+   contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, los protones. Lo demás va en
+   grises y tinta; lo que tiene color propio (el papel, el vidrio, el cielo) es una cosa de verdad. */
+.iso-figura {
+  --iso-p: var(--color-accent);
+  --iso-n: color-mix(in srgb, var(--color-text-primary) 40%, var(--color-bg-page));
+  --iso-e: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page));
+  --iso-x: color-mix(in srgb, var(--color-text-primary) 11%, var(--color-bg-page));
+  --iso-signo: #fffdf8;
+}
+[data-theme="dark"] .iso-figura {
+  --iso-n: color-mix(in srgb, var(--color-text-primary) 48%, var(--color-bg-page));
+  --iso-x: color-mix(in srgb, var(--color-text-primary) 17%, var(--color-bg-page));
+  --iso-signo: #17140f;
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.iso-nombre, .iso-dice, .iso-chico, .iso-dato, .iso-cuenta, .iso-simbolo) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.iso-nombre { font-size: 30px; }
+.fg-t.iso-dice { font-size: 34px; font-weight: var(--font-weight-medium); }
+.fg-t.iso-dice--fina { font-weight: var(--font-weight-regular, 400); }
+.fg-t.iso-chico { font-size: 26px; }
+.fg-t.iso-dato { font-size: 42px; font-weight: var(--font-weight-medium); }
+.fg-t.iso-cuenta { font-size: 92px; font-weight: var(--font-weight-medium); }
+.fg-t.iso-simbolo { font-weight: var(--font-weight-medium); }
+.fg-t.iso-fuerte, .iso-fuerte { font-weight: var(--font-weight-medium); }
+.fg-t.iso-tenue { fill: var(--color-text-secondary); }
+.fg-t.iso-acento, .iso-acento { fill: var(--color-accent); }
+.fg-t.iso-nucleo { fill: var(--iso-signo); stroke: none; font-size: 25px; font-weight: var(--font-weight-medium); }
+[data-pieza="ozono"] .fg-t.iso-nombre { font-size: 28px; }
+[data-modo="cel"] .fg-t.iso-nombre { font-size: 28px; }
+[data-modo="cel"] .fg-t.iso-dice { font-size: 32px; }
+[data-modo="cel"] .fg-t.iso-chico { font-size: 25px; }
+[data-modo="cel"] .fg-t.iso-dato { font-size: 38px; }
+[data-modo="cel"] .fg-t.iso-nucleo { font-size: 23px; }
+[data-modo="cel"] .fg-t.iso-cuenta { font-size: 84px; }
+
+/* ---------- Las bolitas ---------- */
+/* El filo, del color de la página, separa a las que se enciman. */
+.iso-b { stroke: var(--color-bg-page); stroke-width: 1.6; }
+.iso-b--p { fill: var(--iso-p); }
+.iso-b--n { fill: var(--iso-n); }
+.iso-b--e { fill: var(--iso-e); }
+.iso-b--x { fill: var(--iso-x); stroke: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page)); }
+.iso-b--lista { stroke: var(--color-bg-page); }
+.iso-s { fill: none; stroke: var(--iso-signo); stroke-linecap: round; }
+.iso-orbita { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-bg-page)); stroke-width: 1.8; }
+.iso-marca { fill: none; stroke: var(--color-text-primary); stroke-width: 2.8; }
+.iso-hueco { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 58%, var(--color-bg-page)); stroke-width: 2; stroke-dasharray: 4.5 4; }
+.iso-llave { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- La lente ---------- */
+.iso-cono { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 45%, var(--color-bg-page)); stroke-width: 1.6; }
+/* El aro siempre va sobre algo claro: hielo, papel o vidrio. */
+.iso-aro { fill: none; stroke: #2b2620; stroke-width: 2.6; }
+.iso-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+.iso-lente--fina { stroke-width: 1.8; }
+.iso-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.iso-nube { fill: color-mix(in srgb, var(--color-text-primary) 15%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--color-text-primary) 38%, var(--color-bg-page)); stroke-width: 1.6; }
+.iso-nube--h { fill: color-mix(in srgb, var(--color-text-primary) 7%, var(--color-bg-page)); }
+
+/* ---------- El vaso ---------- */
+.iso-agua { fill: #cfe6ee; stroke: none; }
+.iso-agua--cara { fill: #e2f1f5; stroke: #93b9c8; stroke-width: 1.3; }
+.iso-agua--velo { fill-opacity: .3; pointer-events: none; }
+.iso-onda { fill: none; stroke: #6fa0b3; stroke-width: 2; }
+
+/* ---------- El mamut ---------- */
+.iso-suelo { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 34%, var(--color-bg-page)); stroke-width: 2.4; stroke-linecap: round; }
+.iso-c14 { fill: none; stroke: var(--iso-e); stroke-width: 11.6; stroke-linecap: round; }
+.iso-c14--ido { stroke: color-mix(in srgb, var(--color-text-primary) 13%, var(--color-bg-page)); }
+.iso-via { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 26%, var(--color-bg-page)); stroke-width: 5; stroke-linecap: round; }
+.iso-via--ya { stroke: var(--iso-e); }
+.iso-via__punto { fill: var(--iso-e); stroke: none; }
+.iso-via__aqui { fill: var(--color-bg-page); stroke: var(--iso-e); stroke-width: 4.5; }
+
+/* ---------- Los cristales ---------- */
+/* Lo de atrás, más claro; 3 es el átomo del diamante que se señala, con sus cuatro enlaces. */
+.iso-enlace, .iso-at { fill: none; stroke-linecap: round; }
+.iso-enlace--0 { stroke: color-mix(in srgb, var(--color-text-primary) 20%, var(--color-bg-raised)); }
+.iso-enlace--1 { stroke: color-mix(in srgb, var(--color-text-primary) 32%, var(--color-bg-raised)); }
+.iso-enlace--2 { stroke: color-mix(in srgb, var(--color-text-primary) 48%, var(--color-bg-raised)); }
+.iso-enlace--3 { stroke: var(--iso-e); }
+.iso-at--0 { stroke: color-mix(in srgb, var(--color-text-primary) 27%, var(--color-bg-raised)); }
+.iso-at--1 { stroke: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-raised)); }
+.iso-at--2 { stroke: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-bg-raised)); }
+.iso-at--3 { stroke: var(--iso-e); }
+.iso-capa { fill: color-mix(in srgb, var(--color-text-primary) 9%, var(--color-bg-raised)); stroke: none; }
+.iso-at__p { fill: none; stroke: var(--iso-p); stroke-linecap: round; }
+
+/* ---------- Lo que se escribe ---------- */
+.iso-papel { fill: #fbf7ee; stroke: #cfc6b4; stroke-width: 1.4; }
+.iso-papel__raya { fill: none; stroke: #cbd8e2; stroke-width: 1.6; }
+.iso-vidrio { fill: #9dbec9; stroke: #6f949f; stroke-width: 1.6; }
+.iso-vidrio__brillo { fill: #fff; fill-opacity: .17; stroke: none; }
+.iso-raya { fill: none; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+.iso-raya--lapiz { stroke: #47433f; }
+.iso-raya--vidrio { stroke: #fff; stroke-width: 3.4; }
+.iso-raya--sombra { stroke: #42626d; stroke-width: 3.8; }
+
+/* ---------- El ozono ---------- */
+.iso-liso { stroke: none; }
+.iso-banda { fill: #e6dcff; fill-opacity: .34; }
+.iso-o { fill: color-mix(in srgb, var(--color-text-primary) 15%, var(--color-bg-page)); stroke: color-mix(in srgb, var(--color-text-primary) 52%, var(--color-bg-page)); stroke-width: 1.8; }
+.iso-o--aire { fill: #f6f2ea; stroke: #4f5a63; stroke-width: 1.4; }
+.iso-o__p { fill: var(--iso-p); stroke: none; }
+.iso-uv { fill: none; stroke: #6d2fa8; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 15 9; }
+.iso-uv--halo { stroke: #fff; stroke-width: 7.5; stroke-opacity: .72; stroke-dasharray: none; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .iso-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .iso-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+.iso-solo .reading-block + .editorial-note { margin-top: var(--space-5); }
+.iso-solo .section-header__title sub { line-height: 0; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.iso-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.iso-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.iso-solo[data-diapositiva="dos"] > .iso-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.iso-solo[data-diapositiva="dos"] > .iso-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
