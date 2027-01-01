@@ -1,0 +1,159 @@
+/* Ácidos, bases y neutralización · estilos propios de la lección: sus dibujos (piezas-acidos.js) y cómo se acomodan. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Dos colores mandan, los mismos del tornasol:
+   terracota, el H⁺ libre y lo ácido; azul, el OH⁻ libre y lo básico. El cloro y el sodio llevan los de «Clasificación». */
+.ac-figura {
+  --ac-mas: var(--color-accent);
+  --ac-menos: var(--cat-blue);
+  --ac-menos-h: color-mix(in srgb, var(--cat-blue) 58%, var(--color-bg-page));
+  --ac-agua: color-mix(in srgb, #9fd0e6 34%, var(--color-bg-page));
+  --ac-h: color-mix(in srgb, var(--color-text-primary) 15%, var(--color-bg-page));
+  --ac-o: color-mix(in srgb, var(--color-text-primary) 33%, var(--color-bg-page));
+  --ac-resto: color-mix(in srgb, var(--color-text-primary) 50%, var(--color-bg-page));
+  --ac-na: #d79a2e;
+  --ac-cl: #5f9150;
+  --ac-papel: #fbf7ee;
+}
+[data-theme="dark"] .ac-figura {
+  --ac-agua: color-mix(in srgb, #5f9fbc 24%, var(--color-bg-page));
+  --ac-h: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page));
+  --ac-o: color-mix(in srgb, var(--color-text-primary) 27%, var(--color-bg-page));
+  --ac-na: #dfa840;
+  --ac-cl: #7cab6b;
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.ac-nombre, .ac-medio, .ac-dice, .ac-chico, .ac-dato, .ac-formula, .ac-palabra, .ac-fuerza) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.ac-nombre { font-size: 30px; }
+.fg-t.ac-dice { font-size: 34px; font-weight: var(--font-weight-medium); }
+.fg-t.ac-chico { font-size: 25px; }
+.fg-t.ac-dato { font-size: 40px; font-weight: var(--font-weight-medium); }
+.fg-t.ac-formula { font-size: 41px; font-weight: var(--font-weight-medium); }
+.fg-t.ac-formula--media { font-size: 35px; }
+.fg-t.ac-palabra { font-size: 33px; font-weight: var(--font-weight-medium); }
+.fg-t.ac-fuerza { font-size: 40px; font-weight: var(--font-weight-medium); }
+.fg-t.ac-fuerte, .ac-fuerte { font-weight: var(--font-weight-medium); }
+.fg-t.ac-tenue { fill: var(--color-text-secondary); }
+.fg-t.ac-acido, .ac-acido { fill: var(--color-accent); font-weight: var(--font-weight-medium); }
+.fg-t.ac-base, .ac-base { fill: var(--cat-blue); font-weight: var(--font-weight-medium); }
+.ac-neutro { font-weight: var(--font-weight-medium); }
+.fg-t.ac-num { fill: #2b2620; stroke: none; font-size: 24px; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.ac-num--claro { fill: #fffaf0; }
+[data-pieza="teorias"] .fg-t.ac-dice, [data-pieza="tornasol"] .fg-t.ac-dice { font-size: 31px; }
+[data-modo="cel"] .fg-t.ac-nombre { font-size: 27px; }
+[data-modo="cel"] .fg-t.ac-dice { font-size: 31px; }
+[data-modo="cel"] .fg-t.ac-chico { font-size: 24px; }
+[data-modo="cel"] .fg-t.ac-dato { font-size: 33px; }
+[data-modo="cel"] .fg-t.ac-fuerza { font-size: 33px; }
+[data-modo="cel"] .fg-t.ac-num { font-size: 24px; }
+[data-modo="cel"] .fg-t.ac-formula { font-size: 36px; }
+[data-modo="cel"][data-pieza="tornasol"] .fg-t:is(.ac-nombre, .ac-chico), [data-modo="cel"][data-pieza="corriente"] .fg-t.ac-nombre { font-size: 24px; }
+
+.ac-solo .reading-block + .editorial-note { margin-top: var(--space-5); }
+.ac-solo .section-header__title sub { line-height: 0; }
+
+/* ---------- El agua de cerca ---------- */
+/* En la ventana, 1 mide 1 Å: cada átomo del agua es un punto, y el ancho de su línea es su diámetro. */
+.ac-aire { fill: var(--color-bg-raised); stroke: none; }
+.ac-agua { fill: var(--ac-agua); stroke: none; }
+.ac-m { fill: none; stroke-linecap: round; }
+.ac-m--h { stroke: var(--ac-h); stroke-width: 1.14; }
+.ac-m--o { stroke: var(--ac-o); stroke-width: 1.74; }
+.ac-orilla { fill: none; stroke: var(--color-text-meta); stroke-width: .15; }
+.ac-orilla--px { stroke-width: 2; }
+.ac-pared { fill: var(--color-text-secondary); stroke: none; }
+.ac-ion { stroke: none; }
+.ac-ion--mas { fill: var(--ac-mas); }
+.ac-ion--h { fill: var(--ac-h); stroke: color-mix(in srgb, var(--color-text-primary) 34%, var(--color-bg-page)); stroke-width: .06; }
+.ac-ion--n { fill: var(--cat-purple); }
+.ac-ion--na { fill: var(--ac-na); }
+.ac-ion--cl { fill: var(--ac-cl); }
+.ac-signo { fill: none; stroke: #fffdf8; stroke-width: .24; stroke-linecap: round; }
+.ac-signo--na { stroke: #33230a; }
+[data-theme="dark"] .ac-signo { stroke: #17140f; }
+
+/* ---------- Muchas a la vez ---------- */
+.ac-p { fill: none; stroke-linecap: round; }
+.ac-p--h { stroke: color-mix(in srgb, var(--color-text-primary) 24%, var(--color-bg-page)); stroke-width: 6.4; }
+.ac-p--oh { stroke: color-mix(in srgb, var(--ac-menos) 45%, var(--ac-o)); stroke-width: 6.8; }
+.ac-p--mas { stroke: var(--ac-mas); stroke-width: 6.8; }
+.ac-p--menos { stroke: var(--ac-menos); stroke-width: 7.6; }
+.ac-p--cl { stroke: var(--ac-cl); stroke-width: 9; }
+.ac-p--na { stroke: var(--ac-na); stroke-width: 8; }
+.ac-p--resto { stroke: var(--ac-resto); stroke-width: 9; }
+.ac-p--n { stroke: var(--cat-purple); stroke-width: 9; }
+.ac-p--diez { stroke: var(--ac-mas); stroke-width: 4.9; }
+.ac-p--vaso { stroke-width: 9; }
+.ac-aro { fill: none; stroke: var(--color-text-primary); stroke-width: 2.6; }
+
+/* ---------- Las teorías ---------- */
+.ac-e { fill: var(--color-text-primary); stroke: none; }
+.ac-halo { fill: color-mix(in srgb, var(--color-text-primary) 12%, transparent); stroke: none; }
+
+/* ---------- La escala ---------- */
+.ac-barra { stroke: none; }
+.ac-guia { fill: none; stroke: var(--color-text-meta); stroke-width: 1.8; stroke-linejoin: round; }
+
+/* ---------- Los vasos ---------- */
+.ac-liquido { stroke: none; }
+.ac-liquido--agua { fill: #cfe6ee; }
+.ac-liquido--limon { fill: #eeecae; }
+.ac-liquido--jabon { fill: #e3ebee; }
+.ac-cara { stroke-width: 1.3; }
+.ac-cara.ac-liquido--agua { fill: #e2f1f5; stroke: #93b9c8; }
+.ac-cara.ac-liquido--limon { fill: #f7f5ca; stroke: #bdb868; }
+.ac-cara.ac-liquido--jabon { fill: #f4f8f9; stroke: #a9b8bd; }
+.ac-velo { fill-opacity: .3; pointer-events: none; }
+.ac-espuma { fill: #fcfefe; stroke: #a9bcc4; stroke-width: 1; }
+.ac-vidrio { fill: none; stroke: #8aa5ad; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ac-vidrio--brillo { stroke: #fff; stroke-width: 2.4; stroke-opacity: .8; }
+.ac-tira { stroke: none; }
+.ac-tira--azul { fill: #6c8fc0; }
+.ac-tira--rojo { fill: #e28d72; }
+.ac-tira--azul.ac-tira--mojada { fill: #5278ae; }
+.ac-tira--rojo.ac-tira--mojada { fill: #d26c4b; }
+.ac-tira__orilla { fill: none; stroke: #4d4338; stroke-opacity: .55; stroke-width: 1.2; }
+.ac-barrita { fill: #3d3a37; stroke: #171513; stroke-width: 1; }
+.ac-cable { fill: none; stroke: #2b2724; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.ac-cable--rojo { stroke: #b0281c; }
+[data-theme="dark"] .ac-cable:not(.ac-cable--rojo) { stroke: #a39a8e; }
+.ac-luz { stroke: none; pointer-events: none; }
+.ac-prende { fill: #ff7a58; stroke: none; mix-blend-mode: screen; }
+
+/* ---------- Las fichas de los iones ---------- */
+.ac-ficha { stroke: none; }
+.ac-ficha--mas { fill: var(--ac-mas); }
+.ac-ficha--menos { fill: var(--ac-menos); }
+.ac-ficha--k { fill: var(--cat-teal); }
+.ac-ficha--resto { fill: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-bg-page)); }
+.fg-t.ac-ficha__t { fill: #fffdf8; stroke: none; font-size: 34px; font-weight: var(--font-weight-medium); pointer-events: none; }
+[data-theme="dark"] .fg-t.ac-ficha__t { fill: #17140f; }
+[data-modo="cel"] .fg-t.ac-ficha__t { font-size: 27px; }
+.ac-flecha line { stroke: var(--color-accent); stroke-width: 3.6; stroke-linecap: round; }
+.ac-flecha path { fill: var(--color-accent); stroke: none; }
+.fg-t.ac-medio { font-size: 27px; }
+[data-modo="cel"] .fg-t.ac-medio { font-size: 24px; }
+
+/* ---------- El aviso ---------- */
+.ac-aviso { display: grid; grid-template-columns: 1.35em minmax(0, 1fr); column-gap: .55em; align-items: start; margin-top: var(--space-3); color: var(--color-text-secondary); font-size: var(--font-size-14); line-height: var(--line-height-relaxed); }
+.ac-aviso > svg { width: 1.35em; height: 1.35em; margin-top: .06em; fill: none; stroke: var(--color-accent-strong); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ac-aviso strong { color: var(--color-text-primary); font-weight: var(--font-weight-semibold, 600); }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .ac-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .ac-figura > .leccion-figura__pie { margin-top: var(--space-4); }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"] > .ac-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"] > .ac-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+/* El aviso, junto al título. */
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"]:has(> .ac-aviso) { grid-template-columns: max-content minmax(0, 1fr); column-gap: calc(var(--u) * 5); }
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"] > .ac-aviso { grid-area: 1 / 2; align-self: end; justify-self: end; margin: 0; font-size: calc(var(--u) * 2); line-height: 1.35; }
+html[data-proyeccion] .es-proyectada.ac-solo[data-diapositiva="dos"]:has(> .ac-aviso) > .ac-figura { grid-area: 2 / 1 / span 1 / span 2; }
