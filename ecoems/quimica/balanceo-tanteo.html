@@ -35,14 +35,15 @@
 <link rel="stylesheet" href="/tercial/assets/css/tele-figuras.css?v=20261225">
 <link rel="stylesheet" href="./quimica-material.css?v=20261226-objetos">
 <link rel="stylesheet" href="./controles-quimica.css?v=20261009-tema3">
+<link rel="stylesheet" href="./balanceo-tanteo.css?v=20270101-tanteo">
 <script defer src="/tercial/assets/js/theme.js"></script>
 <script defer src="/tercial/assets/js/progress.js?v=1"></script>
 <script defer src="/tercial/assets/js/site-nav.js?v=20261226-niveles"></script>
 <script defer src="/tercial/assets/js/leccion.js?v=20261225"></script>
 <script defer src="/tercial/assets/js/reto.js?v=20261226-correcciones"></script>
-<script defer src="./balanza.js?v=20261009-tema3"></script>
 <script defer src="./practica-quimica.js?v=20261008-desplegables"></script>
 <script defer src="./balanceo-practica.js?v=20261009-tema3"></script>
+<script type="module" src="./piezas-balanceo.js?v=20270101-tanteo"></script>
 </head>
 <body>
 
@@ -70,20 +71,15 @@
       <span class="boton-proyectar__tecla" aria-hidden="true">P</span></button>
   </header>
 
-  <section aria-labelledby="ideaBalanceo" data-diapositiva="una">
+  <section class="tan-solo" aria-labelledby="ideaBalanceo" data-diapositiva="dos">
     <header class="section-header">
       <h2 class="section-header__title" id="ideaBalanceo">
-        <span class="lesson-section__kicker">Idea central</span> Los átomos se conservan
+        <span class="lesson-section__kicker">Idea central</span> ¿Pesa menos después del destello?
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">Para balancear se cambian los coeficientes, nunca los subíndices.</p>
-      <div class="tele-formulas">
-        <p><span class="tele-formulas__rotulo">Agua</span><span>H<sub>2</sub>O</span><span></span><span></span></p>
-        <p><span class="tele-formulas__rotulo">Agua oxigenada</span><span>H<sub>2</sub>O<sub>2</sub></span><span></span><span></span></p>
-      </div>
-      <p class="tele-idea__apoyo">Si cambias un subíndice, cambias la sustancia.</p>
-    </div>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="destello" data-o='{}' role="group" aria-label="Una balanza con dos focos de flash iguales, uno en cada platillo. El de la derecha se dispara: hay un destello y su magnesio brillante queda hecho polvo blanco. La balanza no se mueve. De cerca, antes hay 4 átomos de magnesio y 4 de oxígeno; después, los mismos 4 y 4, juntos en óxido de magnesio."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>El foco lleva magnesio y oxígeno, y está cerrado: no entra ni sale nada. El destello los junta en óxido de magnesio, el polvo blanco. Son los mismos átomos en otro acomodo y por eso pesan lo&nbsp;mismo.</figcaption>
+    </figure>
     <article class="reading-block" data-solo-lectura>
       <header class="reading-block__header">
         <h3 class="reading-block__title">Se cambian los coeficientes, <em>nunca los subíndices</em></h3>
@@ -100,58 +96,64 @@
       </div>
       <!-- Fuente: QUA-001 · p. 30 -->
       <footer class="source-line">
-        <span>Lectura · 5 min</span>
+        <span>Lectura · 10 min</span>
       </footer>
     </article>
   </section>
 
-  <section aria-labelledby="balanzaAtomos" data-diapositiva="una">
+  <section class="tan-solo" aria-labelledby="cuentaAtomos" data-diapositiva="dos">
     <header class="section-header">
-      <h2 class="section-header__title" id="balanzaAtomos">
-        <span class="lesson-section__kicker">Prueba</span> La balanza de átomos
+      <h2 class="section-header__title" id="cuentaAtomos">
+        <span class="lesson-section__kicker">Cuenta</span> ¿Cuántos átomos hay en 3H<sub>2</sub>O?
       </h2>
     </header>
-    <p class="section-intro" data-solo-lectura>Cada barra cuenta los
-      átomos de un elemento: gris a la izquierda de la flecha, terracota a la derecha. Cuando miden lo
-      mismo, ese elemento cuadra.</p>
-    <div class="tele-idea" data-solo-proyeccion>
-      <p class="tele-idea__frase">Si las barras miden igual, ese elemento cuadra.</p>
-    </div>
-    <div class="balanza" data-balanza>
-      <div class="pastillas" role="group" aria-label="Elige una ecuación">
-        <button class="pastilla" type="button" aria-pressed="true" data-ecuacion="alumina">Al<sub>2</sub>O<sub>3</sub> + HCl</button>
-        <button class="pastilla" type="button" aria-pressed="false" data-ecuacion="amoniaco">NH<sub>3</sub> + O<sub>2</sub></button>
-        <button class="pastilla" type="button" aria-pressed="false" data-ecuacion="fosfato">Ca(OH)<sub>2</sub> + H<sub>3</sub>PO<sub>4</sub></button>
-        <button class="pastilla" type="button" aria-pressed="false" data-ecuacion="metanol">CH<sub>3</sub>OH + O<sub>2</sub></button>
-      </div>
-      <div class="balanza__ecuacion" data-balanza-ecuacion></div>
-      <div class="balanza__leyenda" aria-hidden="true"><span></span><span>izquierda</span><span>derecha</span></div>
-      <div class="balanza__conteo" data-balanza-conteo></div>
-      <p class="balanza__estado" aria-live="polite" data-balanza-estado></p>
-      <p class="balanza__pista" aria-live="polite" data-balanza-pista></p>
-      <div class="practice-actions">
-        <button class="practice-action" type="button" data-balanza-pide-pista>Dame una pista</button>
-        <button class="practice-action" type="button" data-balanza-reinicio>Empezar de nuevo</button>
-      </div>
-      <noscript><p class="editorial-note">Hace falta JavaScript para usar la balanza.</p></noscript>
-    </div>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="cuenta" data-o='{}' role="group" aria-label="Tres moléculas de agua, una en cada renglón. Sus átomos se acomodan por columnas: 3 renglones de 2 hidrógenos son 6, y 3 renglones de 1 oxígeno son 3."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>El coeficiente dice cuántas moléculas hay; el subíndice, cuántos átomos de ese elemento trae cada una. Se multiplican: 3 × 2 = 6 hidrógenos y 3 × 1 = 3&nbsp;oxígenos.</figcaption>
+    </figure>
   </section>
 
-  <section aria-labelledby="ejemploBalanceo" data-diapositiva="una">
+  <section class="tan-solo" aria-labelledby="cuentaParentesis" data-diapositiva="dos">
     <header class="section-header">
-      <h2 class="section-header__title" id="ejemploBalanceo">
-        <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> <span data-solo-lectura>Al<sub>2</sub>O<sub>3</sub> + HCl → AlCl<sub>3</sub> + H<sub>2</sub>O</span><span data-solo-proyeccion>Balancea en orden</span>
+      <h2 class="section-header__title" id="cuentaParentesis">
+        <span class="lesson-section__kicker">Cuenta</span> ¿Y si la fórmula trae paréntesis?
       </h2>
     </header>
-    <div class="tele-idea" data-solo-proyeccion>
-      <div class="tele-formulas">
-        <p><span>Al<sub>2</sub>O<sub>3</sub> + HCl</span><span class="tele-formulas__flecha">→</span><span>AlCl<sub>3</sub> + H<sub>2</sub>O</span></p>
-      </div>
-      <p class="tele-idea__apoyo">Orden: metales, no metales, oxígeno e hidrógeno.</p>
-    </div>
-    <div class="tele-respuesta" data-solo-proyeccion data-revela>
-      <p>Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O</p>
-    </div>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="parentesis" data-o='{}' role="group" aria-label="La fórmula del fosfato de zinc, Zn3(PO4)2, con sus átomos: 3 zinc y dos grupos fosfato, cada uno con 1 fósforo y 4 oxígenos. Cada grupo se acomoda en un renglón: 2 fósforos y 8 oxígenos. Con un 2 delante de la fórmula, todo se cuenta dos veces: 6 zinc, 4 fósforos y 16 oxígenos."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>El número de afuera multiplica todo lo que está adentro del paréntesis: en Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> hay 3 zinc, 2 fósforos y 2 × 4 = 8 oxígenos. Con un 2 delante, todo se cuenta dos&nbsp;veces.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="cambiaBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="cambiaBalanceo">
+        <span class="lesson-section__kicker">Predice</span> ¿Qué número se puede cambiar?
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="cambia" data-o='{}' role="group" aria-label="Un vaso de agua y su molécula, H2O. Si cambia el coeficiente, 2H2O, hay dos vasos: más agua. Si cambia el subíndice, H2O2, a la molécula se le agrega un oxígeno y el vaso se vuelve un frasco de agua oxigenada: otra sustancia."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>El coeficiente dice cuánto hay de una sustancia; el subíndice, qué sustancia es. Para balancear sólo se cambia el&nbsp;coeficiente.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="balanzaElemento" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="balanzaElemento">
+        <span class="lesson-section__kicker">Observa</span> Una balanza por elemento
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="balanzas" data-o='{}' role="group" aria-label="La ecuación H2 + O2 da H2O y dos balanzas, una para el hidrógeno y otra para el oxígeno. Cada átomo baja a la suya: a la izquierda los que entran, a la derecha los que salen. La del oxígeno se inclina, 2 contra 1. Con 2H2O se endereza, pero la del hidrógeno queda 2 contra 4. Con 2H2 las dos quedan derechas."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>A la izquierda van los átomos que entran; a la derecha, los que salen. La ecuación está balanceada cuando todas las balanzas quedan derechas: 2H<sub>2</sub> + O<sub>2</sub> → 2H<sub>2</sub>O.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="ejemploBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemploBalanceo">
+        <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> ¿Por cuál empiezas?
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="orden" data-o='{}' role="group" aria-label="La ecuación Al2O3 + HCl da AlCl3 + H2O y cuatro balanzas en orden: aluminio, metal; cloro, no metal; oxígeno; hidrógeno. Con 2AlCl3 se endereza la del aluminio. Con 6HCl, la del cloro. Con 3H2O se enderezan la del oxígeno y la del hidrógeno."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>Primero el metal, después el no metal, luego el oxígeno y al final el hidrógeno. Cada coeficiente mueve todas las balanzas de su fórmula: con 3H<sub>2</sub>O se enderezan las dos que&nbsp;faltaban.</figcaption>
+    </figure>
     <ol class="worked-steps" data-solo-lectura>
       <li><span class="worked-steps__label">Metal</span><p>Hay 2 aluminios a la izquierda y 1 a la derecha:
         <strong>2AlCl<sub>3</sub></strong>.</p></li>
@@ -162,9 +164,88 @@
       <li><span class="worked-steps__label">Hidrógeno</span><p>6 a la izquierda (6HCl) y 6 a la derecha
         (3H<sub>2</sub>O): ya cuadra. Queda Al<sub>2</sub>O<sub>3</sub> + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>O.</p></li>
     </ol>
-    <p class="editorial-note" data-solo-lectura>Si un grupo como SO<sub>4</sub> o PO<sub>4</sub> pasa entero de un lado al otro,
-      se puede contar como una sola pieza: en 3Ca(OH)<sub>2</sub> + 2H<sub>3</sub>PO<sub>4</sub> hay dos
-      PO<sub>4</sub> de cada lado.</p>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="grupoBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="grupoBalanceo">
+        <span class="lesson-section__kicker">Atajo</span> ¿Y si un grupo pasa entero?
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="grupos" data-o='{}' role="group" aria-label="La ecuación Al2(SO4)3 + Ca(OH)2 da Al(OH)3 + CaSO4 y cuatro balanzas: aluminio, calcio, sulfato e hidróxido. El sulfato y el hidróxido se cuentan como una sola pieza. Con 2Al(OH)3 se endereza la del aluminio; con 3CaSO4, la del sulfato; con 3Ca(OH)2, la del calcio y la del hidróxido."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>Así se aclara el agua en una planta potabilizadora: el sulfato de aluminio y la cal forman hidróxido de aluminio, que atrapa la tierra y se la lleva al fondo. El SO<sub>4</sub> y el OH pasan completos de un lado al otro, así que cada uno se cuenta como una sola&nbsp;pieza.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="ejemploCemento" data-diapositiva="una">
+    <header class="section-header">
+      <h2 class="section-header__title" id="ejemploCemento">
+        <span class="lesson-section__kicker">Ejemplo<span data-solo-lectura> resuelto</span></span> El cemento del dentista
+      </h2>
+    </header>
+    <div class="tele-idea" data-solo-proyeccion>
+      <div class="tele-formulas">
+        <p><span>ZnO + H<sub>3</sub>PO<sub>4</sub></span><span class="tele-formulas__flecha">→</span><span>Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + H<sub>2</sub>O</span></p>
+      </div>
+      <p class="tele-idea__apoyo">El PO<sub>4</sub> pasa entero.</p>
+    </div>
+    <div class="tele-respuesta" data-solo-proyeccion data-revela>
+      <p>3ZnO + 2H<sub>3</sub>PO<sub>4</sub> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 3H<sub>2</sub>O</p>
+    </div>
+    <p class="section-intro" data-solo-lectura>Con polvo de óxido de zinc y ácido fosfórico, el dentista pega una corona: ZnO + H<sub>3</sub>PO<sub>4</sub> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + H<sub>2</sub>O.
+      El PO<sub>4</sub> pasa entero y se cuenta como una pieza.</p>
+    <ol class="worked-steps" data-solo-lectura>
+      <li><span class="worked-steps__label">Metal</span><p>Hay 1 zinc a la izquierda y 3 a la derecha: <strong>3ZnO</strong>.</p></li>
+      <li><span class="worked-steps__label">Grupo PO<sub>4</sub></span><p>1 a la izquierda y 2 a la derecha: <strong>2H<sub>3</sub>PO<sub>4</sub></strong>.</p></li>
+      <li><span class="worked-steps__label">Oxígeno</span><p>Sin contar los del PO<sub>4</sub>, hay 3 a la izquierda, los del 3ZnO:
+        <strong>3H<sub>2</sub>O</strong>.</p></li>
+      <li><span class="worked-steps__label">Hidrógeno</span><p>6 a la izquierda (2H<sub>3</sub>PO<sub>4</sub>) y 6 a la derecha (3H<sub>2</sub>O): ya cuadra. Queda
+        3ZnO + 2H<sub>3</sub>PO<sub>4</sub> → Zn<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 3H<sub>2</sub>O.</p></li>
+    </ol>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="tanteaBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="tanteaBalanceo">
+        <span class="lesson-section__kicker">Tantea</span> Agrega del lado que le falta
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="tantea" data-o='{}' role="group" aria-label="La ecuación 2Fe + O2 da Fe2O3 con dos balanzas, hierro y oxígeno. El hierro está derecho; en el oxígeno hay 2 contra 3. Con 2O2 hay 4 contra 3. Con 2Fe2O3, 4 contra 6. Con 3O2, 6 contra 6. Al final se corrige el hierro con 4Fe."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>Así se oxida el hierro. El oxígeno entra de 2 en 2 y sale de 3 en 3: se agrega siempre del lado que tiene menos, hasta que las dos cuentas coinciden en 6. Al final se corrige el hierro: 4Fe + 3O<sub>2</sub> → 2Fe<sub>2</sub>O<sub>3</sub>.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="chicosBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="chicosBalanceo">
+        <span class="lesson-section__kicker">Revisa</span> Todas derechas. ¿Ya terminaste?
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="chicos" data-o='{}' role="group" aria-label="La ecuación 4H2 + 2O2 da 4H2O con sus dos balanzas derechas. Los tres coeficientes se dividen entre 2 y queda 2H2 + O2 da 2H2O: las balanzas siguen derechas con la mitad de los átomos."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>Se usan los enteros más pequeños. Si todos los coeficientes se pueden dividir entre el mismo número, todavía no&nbsp;terminas.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="balanzaAtomos" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="balanzaAtomos">
+        <span class="lesson-section__kicker">Prueba</span> La balanza de átomos
+      </h2>
+    </header>
+    <p class="section-intro" data-solo-lectura>Cambia los coeficientes hasta que todas las balanzas queden derechas.</p>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="prueba" data-o='{}' role="group" aria-label="Cuatro ecuaciones para balancear. Cada coeficiente sube y baja con sus botones de más y menos, y cada elemento tiene su balanza: cuando todas quedan derechas, la ecuación está balanceada."></svg></figure>
+    <noscript><p class="editorial-note">Hace falta JavaScript para usar la balanza.</p></noscript>
+  </section>
+
+  <section class="tan-solo" aria-labelledby="masaBalanceo" data-diapositiva="dos">
+    <header class="section-header">
+      <h2 class="section-header__title" id="masaBalanceo">
+        <span class="lesson-section__kicker">Predice</span> ¿De dónde salió la masa?
+      </h2>
+    </header>
+    <figure class="leccion-figura tan-figura" data-lado="figura"><svg data-pieza="masa" data-o='{}' role="group" aria-label="Una balanza con 27 gramos de cinta de magnesio a la izquierda y los 45 gramos de óxido que deja al arder a la derecha. Está inclinada hacia el óxido. Con pesas de 10, 5, 2 y 1 gramos del lado del magnesio, 18 en total, queda derecha: es el oxígeno que tomó del aire."></svg><span data-revela data-solo-proyeccion aria-hidden="true"></span><span data-revela data-solo-proyeccion aria-hidden="true"></span>
+      <figcaption class="leccion-figura__pie" data-solo-lectura>Al arder al aire, el magnesio toma oxígeno: 2Mg + O<sub>2</sub> → 2MgO. Los 27 g de magnesio y los 18 g de oxígeno dan 45 g de óxido. Si se cuenta todo lo que entra, la masa es la misma que&nbsp;sale.</figcaption>
+    </figure>
   </section>
 
   <aside class="reto" data-diapositiva="reto" data-solo-proyeccion aria-label="Reto relámpago" data-reto>
@@ -178,10 +259,10 @@
          "opciones": ["El magnesio", "El nitrógeno", "Los dos", "Ya está balanceada"],
          "correcta": 0,
          "porque": "El N ya cuadra: 2 de cada lado. El Mg no: 1 a la izquierda y 3 a la derecha. Con 3Mg queda 3Mg + N<sub>2</sub> → Mg<sub>3</sub>N<sub>2</sub>."},
-        {"pregunta": "Para balancear O<sub>3</sub> → 3O<sub>2</sub>, ¿qué coeficiente va antes del O<sub>3</sub>?",
-         "opciones": ["1", "2", "3", "6"],
+        {"pregunta": "Un clavo se oxida al aire y conserva todo su óxido. ¿Cómo queda su masa?",
+         "opciones": ["Menor", "Mayor", "Igual", "Primero sube y luego baja"],
          "correcta": 1,
-         "porque": "A la derecha hay 3 × 2 = 6 átomos de O. Con 2O<sub>3</sub> también hay 6 a la izquierda (2 × 3): 2O<sub>3</sub> → 3O<sub>2</sub>."},
+         "porque": "El óxido lleva el hierro del clavo y, además, el oxígeno que tomó del aire: esa masa se suma."},
         {"pregunta": "¿Cómo balanceas K + Br<sub>2</sub> → KBr?",
          "opciones": ["Cambias KBr por KBr<sub>2</sub>", "Cambias Br<sub>2</sub> por Br", "Pones 2KBr y ya terminaste", "Pones 2KBr y también 2K"],
          "correcta": 3,

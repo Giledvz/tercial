@@ -1,0 +1,96 @@
+/* Balanceo por tanteo · estilos propios de la lección: sus dibujos (piezas-balanceo.js) y cómo se acomodan. base.css le pone contorno y
+   relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, el coeficiente. Los átomos van en tonos
+   neutros y el tono dice su clase: metal, no metal, oxígeno, hidrógeno. El latón, el magnesio y el frasco son cosas de verdad. */
+.tan-figura {
+  --tan-metal: #97a2a8;
+  --tan-no: #453d36;
+  --tan-o: #c0ac92;
+  --tan-h: #fbf5e8;
+  --tan-orilla: #3a342c;
+  --tan-oscura: #2a251f;
+  --tan-clara: #fffdf8;
+}
+[data-theme="dark"] .tan-figura {
+  --tan-metal: #a7b2b8;
+  --tan-no: #6d6359;
+  --tan-o: #c9b598;
+  --tan-h: #f6eedd;
+  --tan-orilla: #17140f;
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.tan-f, .tan-26, .tan-28, .tan-30, .tan-32, .tan-34, .tan-42, .tan-num) { fill: var(--color-text-primary); font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+/* El motor fija la letra en el celular: aquí cada tamaño vale también ahí. */
+.fg-t.tan-26, [data-modo="cel"] .fg-t.tan-26 { font-size: 26px; }
+.fg-t.tan-28, [data-modo="cel"] .fg-t.tan-28 { font-size: 28px; }
+.fg-t.tan-30, [data-modo="cel"] .fg-t.tan-30 { font-size: 30px; }
+.fg-t.tan-32, [data-modo="cel"] .fg-t.tan-32 { font-size: 32px; }
+.fg-t.tan-34, [data-modo="cel"] .fg-t.tan-34 { font-size: 34px; }
+.fg-t.tan-42, [data-modo="cel"] .fg-t.tan-42 { font-size: 42px; }
+.fg-t.tan-fina { font-weight: var(--font-weight-regular, 400); }
+.fg-t.tan-signo { font-weight: var(--font-weight-regular, 400); }
+.fg-t.tan-coef, .fg-t.tan-acento, .fg-t .tan-coef { fill: var(--color-accent); }
+.fg-t.tan-uno { fill-opacity: .5; }
+.fg-t.tan-duda, [data-modo="cel"] .fg-t.tan-duda { fill: var(--color-text-secondary); font-family: var(--font-family-display); font-size: 110px; }
+/* La casilla del coeficiente: el único lugar donde se escribe. */
+.tan-casilla { fill: none; stroke: var(--color-accent); stroke-width: 1.8; stroke-opacity: .6; }
+.tan-va { fill: none; stroke: var(--color-text-primary); stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Los átomos ---------- */
+.tan-a { stroke: var(--tan-orilla); stroke-width: 1.3; }
+.tan-a--metal { fill: var(--tan-metal); }
+.tan-a--no { fill: var(--tan-no); }
+.tan-a--O { fill: var(--tan-o); }
+.tan-a--H { fill: var(--tan-h); }
+.fg-t.tan-l { fill: var(--tan-oscura); stroke: none; font-weight: var(--font-weight-medium); }
+.fg-t.tan-l--no { fill: var(--tan-clara); }
+
+/* ---------- La balanza ---------- */
+/* El símbolo, grabado en la base de latón. */
+.fg-t.tan-placa { fill: #3b2a0e; stroke: none; font-weight: 600; filter: drop-shadow(0 1.3px 0 rgba(248, 227, 164, .8)); }
+@media print { .fg-t.tan-placa { filter: none; } }
+.tan-bien { fill: none; stroke: #3b2a0e; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+.fg-t.tan-pesa { fill: #3b2a0e; stroke: none; font-weight: 600; }
+
+/* ---------- La lente y el destello ---------- */
+.tan-cono { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 45%, var(--color-bg-page)); stroke-width: 1.6; }
+.tan-aro { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; }
+.tan-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.tan-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.tan-luz { stroke: none; }
+.tan-blanco { fill: #fffdf4; stroke: none; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+.q-pastilla.q-boton .q-toca, .tan-mas .q-toca { stroke: none; }
+.q-pastilla__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.q-pastilla__t, [data-modo="cel"] .fg-t.q-pastilla__t { font-size: 24px; }
+.fg-t.q-pastilla__t { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.es-activa .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.q-pastilla__t { fill: var(--color-accent); }
+.q-pastilla:focus-visible .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+.tan-mas__t { fill: none; stroke: var(--color-accent); stroke-width: 3.6; stroke-linecap: round; }
+.tan-mas:focus-visible .tan-mas__t { stroke-width: 6; }
+
+/* En la tele, el destello alumbra toda la pantalla; al leer, no se sale del dibujo. */
+.tan-figura > svg[data-pieza] { overflow: hidden; }
+html[data-proyeccion] .tan-figura > svg[data-pieza] { overflow: visible; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .tan-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .tan-figura > .leccion-figura__pie { margin-top: var(--space-4); text-wrap: pretty; }
+.tan-solo :is(.reading-block, .worked-steps) + .editorial-note { margin-top: var(--space-5); }
+.tan-figura sub, .tan-solo .section-header sub { line-height: 0; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.tan-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.tan-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.tan-solo[data-diapositiva="dos"] > .tan-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.tan-solo[data-diapositiva="dos"] > .tan-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* ---------- Impresa ---------- */
+/* Ningún título se queda solo al final de una hoja ni se parte un dibujo. */
+@media print { .section-header { break-inside: avoid; break-after: avoid; } .tan-figura { break-inside: avoid; } }
