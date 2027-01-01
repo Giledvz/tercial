@@ -1,0 +1,113 @@
+/* Concentración de disoluciones · estilos propios de la lección: sus dibujos (piezas-concentracion.js) y cómo se acomodan. base.css le
+   pone contorno y relleno vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, el soluto. Lo que tiene color
+   propio (la naranja, el sulfato de cobre, el agua, el mar) es una cosa de verdad. */
+.con-figura {
+  --con-s: var(--color-accent);
+  --con-agua: #cfe6ee;
+  --con-linea: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page));
+}
+
+/* ---------- Lo escrito ---------- */
+.fg-t:is(.con-suma, .con-26, .con-30, .con-34, .con-42, .con-48, .con-60) { fill: var(--color-text-primary); paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 6px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.fg-t.con-suma { stroke-width: 4px; }
+/* El motor fija la letra en el celular: aquí cada tamaño vale también ahí. */
+.fg-t.con-suma, [data-modo="cel"] .fg-t.con-suma { font-size: 21px; }
+.fg-t.con-26, [data-modo="cel"] .fg-t.con-26 { font-size: 26px; }
+.fg-t.con-30, [data-modo="cel"] .fg-t.con-30 { font-size: 30px; }
+.fg-t.con-34, [data-modo="cel"] .fg-t.con-34 { font-size: 34px; }
+.fg-t.con-42, [data-modo="cel"] .fg-t.con-42 { font-size: 42px; font-weight: var(--font-weight-medium); }
+.fg-t.con-48, [data-modo="cel"] .fg-t.con-48 { font-size: 48px; font-weight: var(--font-weight-medium); }
+.fg-t.con-60, [data-modo="cel"] .fg-t.con-60 { font-size: 60px; font-weight: var(--font-weight-medium); }
+.fg-t.con-soluto, .con-soluto { fill: var(--con-s); }
+.fg-t.con-tenue, .con-tenue { fill: var(--color-text-secondary); }
+.fg-t.con-fina { font-weight: var(--font-weight-regular, 400); }
+/* Impreso sobre la cosa: no lleva el halo de la página. */
+.fg-t.con-impreso { fill: #2b2620; stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.con-impreso.con-soluto { fill: #c2410c; }
+.fg-t.con-cifra { fill: #f7f0e2; stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.con-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 3.8; stroke-linecap: round; }
+.con-llave { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.con-llave--s { stroke: var(--con-s); }
+.con-punta { fill: var(--color-text-secondary); stroke: none; }
+
+/* ---------- Los líquidos ---------- */
+.con-agua { fill: var(--con-agua); stroke: none; }
+.con-cara { fill: #fff; fill-opacity: .38; stroke: #86afc0; stroke-width: 1.4; }
+.con-nivel { fill: none; stroke: #5f8fa3; stroke-width: 1.8; }
+.con-chorro { fill: #a8d2e2; stroke: none; }
+.con-polvo { fill: none; stroke: #f0902c; stroke-linecap: round; }
+.con-polvo--orilla { stroke: #a8560f; }
+.con-polvo--sal { stroke: #ebe8e1; }
+.con-polvo--sal.con-polvo--orilla { stroke: #a8a39a; }
+/* Primero todas las orillas y encima los rellenos: dos bolitas juntas no se ven como anillos. */
+.con-bola { fill: #c2410c; stroke: none; }
+.con-bola--orilla { stroke: #fff; stroke-width: 3; }
+
+/* ---------- El mar ---------- */
+.con-cielo { stroke: none; }
+.con-cielo--arriba { stop-color: #b9dcec; }
+.con-cielo--abajo { stop-color: #eaf3f0; }
+.con-noche { fill: #1d2c49; stroke: none; }
+.con-cubo { fill: #fff; stroke: #7d8790; stroke-width: 1; stroke-linejoin: round; }
+.con-cubo__y { fill: none; stroke: #a9b2b9; stroke-width: .9; }
+
+/* ---------- Un millón ---------- */
+.con-lado { stroke: #4f8da6; stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.con-lado--0 { fill: #e3f2f7; }
+.con-lado--1 { fill: #b7dae6; }
+.con-lado--2 { fill: #cde6ee; }
+.con-reja { fill: none; stroke: #4f8da6; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.con-hueco--0 { fill: #7fb2c5; }
+.con-hueco--1 { fill: #94c0d0; }
+.con-hueco--2 { fill: #a8cedb; }
+.con-mg { stroke: #7c2a08; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.con-mg--0 { fill: #e8743f; }
+.con-mg--1 { fill: #b23a0a; }
+.con-mg--2 { fill: #d2521b; }
+
+/* ---------- La lupa ---------- */
+.con-cono { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 45%, var(--color-bg-page)); stroke-width: 1.6; }
+.con-aro { fill: none; stroke: #2b2620; stroke-width: 2.4; }
+[data-theme="dark"] .con-aro { stroke: #f2eadb; }
+.con-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.6; }
+/* El fondo de la lupa es claro siempre: adentro va lo impreso en el vidrio, que es oscuro. */
+.con-lente__fondo { fill: #faf6ed; stroke: none; }
+.con-vidrio { fill: #a9bfb9; stroke: #5d6f69; stroke-width: 1.4; }
+.con-marca { fill: none; stroke: #2b2620; stroke-width: 2; }
+.con-marca--azul { stroke: #1f4e8c; stroke-width: 2.6; }
+[data-theme="dark"] .con-figura :not([clip-path]) > .con-marca--azul { stroke: #6aa2e4; }
+
+/* ---------- El laboratorio ---------- */
+.con-tubo { fill: #e6f1f5; stroke: #33566d; stroke-width: 1.4; stroke-linejoin: round; }
+.con-hule { fill: #535b63; stroke: #23282d; stroke-width: 1.4; stroke-linejoin: round; }
+.con-tapon { fill: #3d86c4; stroke: #1b4568; stroke-width: 1.6; stroke-linejoin: round; }
+.con-mojado { fill: #4a97d0; stroke: none; }
+.con-azucar { fill: #fdfbf6; stroke: none; }
+.con-azucar__grano { fill: none; stroke: #c9c1b2; stroke-width: 2; stroke-linecap: round; }
+.con-banda { fill: #c2410c; fill-opacity: .24; stroke: none; }
+.con-banda--otra { fill-opacity: .13; }
+.con-graduado { fill: none; stroke: #33566d; stroke-width: 2; }
+.con-burbuja { fill: #fff; fill-opacity: .75; stroke: #86afc0; stroke-width: 1.2; }
+.con-gota { fill: #c9532a; stroke: #fff; stroke-width: 1; }
+.con-baja { fill: #d8754a; stroke: none; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+
+/* Lo que entra por arriba (la cuchara, la varilla) no se sale del dibujo. */
+.con-figura > svg[data-pieza] { overflow: hidden; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .con-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .con-figura > .leccion-figura__pie { margin-top: var(--space-4); text-wrap: pretty; }
+.con-solo :is(.reading-block, .con-pasos) + .editorial-note { margin-top: var(--space-5); }
+.con-solo .section-header__title sub { line-height: 0; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.con-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.con-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.con-solo[data-diapositiva="dos"] > .con-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.con-solo[data-diapositiva="dos"] > .con-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
