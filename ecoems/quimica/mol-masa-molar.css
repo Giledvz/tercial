@@ -1,0 +1,109 @@
+/* Mol y masa molar · estilos propios de la lección: sus dibujos (piezas-mol.js) y cómo se acomodan. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, el mol. Los átomos van en tonos neutros y el tono dice
+   su clase: metal, no metal, oxígeno, hidrógeno. Los clavos, el carbón, la sal y el agua son cosas de verdad. */
+.mm-figura {
+  --mm-metal: #97a2a8;
+  --mm-no: #453d36;
+  --mm-o: #c0ac92;
+  --mm-h: #fbf5e8;
+  --mm-orilla: #3a342c;
+  --mm-oscura: #2a251f;
+  --mm-clara: #fffdf8;
+  --mm-grano: #e9dfc9;
+  --mm-grano-orilla: #b9a884;
+}
+[data-theme="dark"] .mm-figura {
+  --mm-metal: #a7b2b8;
+  --mm-no: #6d6359;
+  --mm-o: #c9b598;
+  --mm-h: #f6eedd;
+  --mm-orilla: #17140f;
+  --mm-grano: #d8ccb2;
+  --mm-grano-orilla: #f0e6cf;
+}
+
+/* ---------- Lo escrito ---------- */
+/* El tamaño lo pone cada dibujo, en proporción a su caja. */
+.fg-t.mm-t { fill: var(--color-text-primary); stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.mm-fina { font-weight: var(--font-weight-regular, 400); }
+.fg-t.mm-fuerte { font-weight: var(--font-weight-medium); }
+.fg-t .mm-mol { fill: var(--color-accent); }
+.fg-t.mm-duda, [data-modo="cel"] .fg-t.mm-duda { fill: var(--color-text-secondary); stroke: none; font-family: var(--font-family-display); font-size: 150px; }
+.mm-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; stroke-linecap: round; }
+.mm-flecha { fill: none; stroke: var(--color-text-primary); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.mm-salto { fill: none; stroke: var(--color-text-secondary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.mm-llave { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- La báscula, las barras y la regla ---------- */
+.fg-t.mm-cifra { fill: #f7f0e2; stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.mm-etiqueta { fill: #5a4630; stroke: none; font-weight: 600; letter-spacing: .06em; }
+.fg-t.mm-grabado { fill: #2b2926; stroke: none; font-weight: 600; }
+.mm-eje { fill: none; stroke: var(--color-text-secondary); stroke-width: 2; stroke-linecap: round; }
+.mm-casilla { fill: var(--color-bg-raised); stroke: var(--color-text-primary); stroke-width: 2.4; }
+.mm-red { stroke: none; }
+
+/* ---------- El arroz ---------- */
+.mm-arroz { fill: var(--mm-grano); fill-opacity: .62; stroke: none; }
+.mm-grano { fill-opacity: .42; stroke: none; }
+.mm-arroz__cara { fill: none; stroke: var(--mm-grano-orilla); stroke-width: 2.6; }
+
+/* De noche, el carbón se aclara para distinguirlo del fondo. */
+[data-theme="dark"] .mm-figura image[href*="metal-carbon"] { filter: brightness(1.8); }
+
+/* ---------- Los átomos y la lente ---------- */
+.mm-a { stroke: var(--mm-orilla); stroke-width: 1.3; }
+.mm-a--metal { fill: var(--mm-metal); }
+.mm-a--no { fill: var(--mm-no); }
+.mm-a--O { fill: var(--mm-o); }
+.mm-a--H { fill: var(--mm-h); }
+.fg-t.mm-l { fill: var(--mm-oscura); stroke: none; font-weight: var(--font-weight-medium); }
+.fg-t.mm-l--no { fill: var(--mm-clara); }
+.mm-grupo { fill: none; stroke: var(--color-text-secondary); stroke-width: 2; stroke-dasharray: 7 7; }
+.mm-cono { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 45%, var(--color-bg-page)); stroke-width: 1.6; }
+.mm-aro { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; }
+.mm-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.mm-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.mm-centro { fill: none; stroke: var(--color-accent); stroke-width: 3; }
+
+/* ---------- Lo que se toca ---------- */
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+.q-pastilla.q-boton .q-toca, .mm-mas .q-toca { stroke: none; }
+.q-pastilla__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.q-pastilla__t, [data-modo="cel"] .fg-t.q-pastilla__t { font-size: 24px; }
+.fg-t.q-pastilla__t { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.es-activa .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.q-pastilla__t { fill: var(--color-accent); }
+.q-pastilla:focus-visible .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+.mm-via { fill: none; stroke: var(--color-border-strong); stroke-width: 6; stroke-linecap: round; }
+.mm-via--llena { stroke: var(--color-accent); }
+.mm-mas__t { fill: none; stroke: var(--color-accent); stroke-width: 3.6; stroke-linecap: round; }
+.mm-mas:focus-visible .mm-mas__t { stroke-width: 6; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .mm-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .mm-figura > .leccion-figura__pie { margin-top: var(--space-4); text-wrap: pretty; }
+.mm-figura sub, .mm-figura sup, .mm-solo .section-header :is(sub, sup) { line-height: 0; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.mm-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.mm-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.mm-solo[data-diapositiva="dos"] > .mm-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.mm-solo[data-diapositiva="dos"] > .mm-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* La herramienta que desglosa: a la izquierda se escribe y a la derecha, la cuenta. */
+html[data-proyeccion] .es-proyectada.mm-calcula[data-diapositiva="una"] > .molar-calc { display: grid; grid-template: max-content max-content max-content minmax(0, 1fr) / minmax(calc(var(--u) * 23), 1fr) minmax(0, max-content); gap: calc(var(--u) * 1.2) calc(var(--u) * 4); max-width: none; margin: calc(var(--u) * 2) 0 0; }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc > :not(.reference-table-wrap) { grid-column: 1; }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc > .reference-table-wrap { grid-area: 1 / 2 / span 4; align-self: start; margin: 0; }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc__input { max-width: none; min-height: calc(var(--u) * 6.4); font-size: calc(var(--u) * 3.4); }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc__examples { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 1) calc(var(--u) * 2.4); align-items: baseline; font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc__examples .practice-reset { margin: 0; font-size: calc(var(--u) * 2.2); }
+html[data-proyeccion] .es-proyectada.mm-calcula .molar-calc__status { font-size: calc(var(--u) * 1.8); }
+html[data-proyeccion] .es-proyectada.mm-calcula .reference-table :is(tbody, tfoot) :is(th, td) { padding: calc(var(--u) * 1.1) calc(var(--u) * 1.6); font-size: calc(var(--u) * 2.8); white-space: nowrap; }
+html[data-proyeccion] .es-proyectada.mm-calcula .reference-table thead th { font-size: calc(var(--u) * 1.4); }
+
+/* ---------- Impresa ---------- */
+/* Ningún título se queda solo al final de una hoja ni se parte un dibujo. */
+@media print { site-nav { display: none; } .section-header { break-inside: avoid; break-after: avoid; } .mm-figura { break-inside: avoid; } }
