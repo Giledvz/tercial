@@ -1,0 +1,113 @@
+/* Balanceo por óxido-reducción · estilos propios de la lección: sus dibujos (piezas-redox.js) y cómo se acomodan. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, el coeficiente, igual que en «Balanceo por tanteo». El electrón va
+   oscuro, con su «−», como en toda la Química; los átomos, en tonos neutros. El horno, las pilas, el matraz y la cuchara son cosas de verdad. */
+.rx-figura {
+  --rx-metal: #97a2a8;
+  --rx-o: #c0ac92;
+  --rx-h: #fbf5e8;
+  --rx-no: #ddd2bf;
+  --rx-orilla: #3a342c;
+  --rx-oscura: #2a251f;
+  --rx-elec: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page));
+  --rx-signo: #fffdf8;
+  --rx-cable: #3a342c;
+}
+[data-theme="dark"] .rx-figura {
+  --rx-metal: #a7b2b8;
+  --rx-o: #c9b598;
+  --rx-h: #f6eedd;
+  --rx-no: #d9cdb9;
+  --rx-orilla: #17140f;
+  --rx-signo: #17140f;
+  --rx-cable: #b9ae9c;
+}
+
+/* ---------- Lo escrito ---------- */
+/* El tamaño lo pone cada dibujo, en proporción a su caja. */
+.fg-t.rx-t { fill: var(--color-text-primary); stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.rx-fina, .fg-t .rx-fina { font-weight: var(--font-weight-regular, 400); }
+.fg-t.rx-negra { font-weight: 600; }
+.fg-t.rx-r, .fg-t .rx-r { fill: var(--color-accent); }
+.fg-t.rx-en { fill: var(--rx-oscura); }
+.fg-t.rx-claro { fill: #fbf5e8; }
+/* Cortan la línea que pasa detrás: el halo, en un número; el fondo, en una fórmula. */
+.fg-t.rx-t.rx-halo { paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 13px; stroke-linejoin: round; }
+.rx-fondo { fill: var(--color-bg-page); stroke: none; }
+.rx-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- La altura ---------- */
+.rx-cero { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); stroke-width: 1.8; stroke-linecap: round; }
+.rx-tope { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-linecap: round; }
+.fg-t.rx-fina.rx-t { fill: var(--color-text-secondary); }
+.fg-t.rx-t.rx-aqui { fill: var(--color-accent); font-weight: 600; }
+
+/* ---------- Los átomos y los electrones ---------- */
+.rx-a { stroke: var(--rx-orilla); stroke-width: 1.3; }
+.rx-a--metal { fill: var(--rx-metal); }
+.rx-a--O { fill: var(--rx-o); }
+.rx-a--H { fill: var(--rx-h); }
+.rx-a--no { fill: var(--rx-no); }
+.fg-t.rx-l { fill: var(--rx-oscura); stroke: none; font-weight: var(--font-weight-medium); }
+.rx-e__b { fill: var(--rx-elec); stroke: var(--color-bg-page); stroke-width: 1.2; }
+.rx-e__s { fill: none; stroke: var(--rx-signo); stroke-linecap: round; }
+.rx-hueco { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 52%, var(--color-bg-page)); stroke-width: 1.5; stroke-dasharray: 3.4 3.4; }
+.rx-hueco--falta { stroke: var(--color-text-primary); stroke-width: 1.8; }
+.rx-charola { fill: color-mix(in srgb, var(--color-bg-raised) 70%, var(--color-bg-page)); stroke: var(--color-border-strong); stroke-width: 1.6; }
+.rx-enlace { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page)); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- El horno, las luces, los arcos ---------- */
+.rx-mineral { fill: #93503f; stroke: #3a2a22; stroke-width: 1; }
+.rx-coque { fill: #3c3835; stroke: #1d1a18; stroke-width: 1; }
+.rx-chorro { fill: none; stroke: #fff0b0; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 13 21; }
+.rx-arco { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rx-cable { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-bg-page)); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rx-halo-luz, .rx-mascara { stroke: none; }
+.rx-foco { fill: var(--color-bg-raised); stroke: color-mix(in srgb, var(--color-text-primary) 62%, var(--color-bg-page)); stroke-width: 1.5; }
+.rx-foco.es-prendido { fill: #ffd25e; stroke: #b9821f; }
+
+/* ---------- Lo que se toca ---------- */
+.rx-mas__b { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.rx-mas__s { fill: none; stroke: var(--color-text-primary); stroke-width: 2.8; stroke-linecap: round; }
+.rx-mas.q-boton .q-toca { stroke: none; }
+.rx-mas:focus-visible .rx-mas__b { stroke: var(--color-accent); stroke-width: 3; }
+@media (hover: hover) { .rx-mas:hover .rx-mas__b { stroke: var(--color-accent); } }
+.rx-aro { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; }
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+.q-pastilla.q-boton .q-toca { stroke: none; }
+.q-pastilla__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.q-pastilla__t, [data-modo="cel"] .fg-t.q-pastilla__t { font-size: 24px; }
+.fg-t.q-pastilla__t { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.es-activa .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.q-pastilla__t { fill: var(--color-accent); }
+.q-pastilla:focus-visible .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .rx-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .rx-figura > .leccion-figura__pie { margin-top: var(--space-4); text-wrap: pretty; }
+.rx-figura sub, .rx-figura sup, .rx-solo .section-header :is(sub, sup) { line-height: 0; }
+.rx-solo > .reference-table-wrap { margin-top: var(--space-6); }
+
+/* ---------- Los siete pasos, al leer ---------- */
+/* Terracota es sólo el coeficiente: quien se oxida y quien se reduce se distinguen por lo que dice el paso. */
+.rx-pasos .redox__ox--oxida, .rx-pasos .redox__ox--reduce { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+.rx-pasos .redox__oxida { color: inherit; font-weight: var(--font-weight-medium); }
+
+/* ---------- El ejemplo para el pizarrón ---------- */
+html[data-proyeccion] .es-proyectada .rx-ejemplos { grid-template-columns: minmax(0, 1fr); }
+html[data-proyeccion] .es-proyectada .rx-ejemplos .tele-respuesta { min-width: max-content; }
+html[data-proyeccion] .es-proyectada .rx-ejemplos .tele-respuesta p { white-space: nowrap; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.rx-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.rx-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.rx-solo[data-diapositiva="dos"] > .rx-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.rx-solo[data-diapositiva="dos"] > .rx-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* ---------- Impresa ---------- */
+/* Ningún título se queda solo al final de una hoja ni se parte un dibujo. */
+@media print { .site-nav { display: none; } .section-header { break-inside: avoid; break-after: avoid; } .rx-figura { break-inside: avoid; } }
+
+.rx-por { color: var(--color-accent); font-weight: 600; }
