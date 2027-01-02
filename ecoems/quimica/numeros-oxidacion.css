@@ -1,0 +1,100 @@
+/* Números de oxidación · estilos propios de la lección: sus dibujos (piezas-oxidacion.js) y cómo se acomodan. base.css le pone contorno y relleno
+   vacío a todo <svg>: aquí cada forma declara los suyos. Un color manda: terracota, el número que se averigua. El electrón va oscuro, con su «−»,
+   como en toda la Química; los átomos, en tonos neutros, y el tono dice su clase. El globo, los sacos, el clavo y la camioneta son cosas de verdad. */
+.ox-figura {
+  --ox-metal: #97a2a8;
+  --ox-o: #c0ac92;
+  --ox-h: #fbf5e8;
+  --ox-no: #ddd2bf;
+  --ox-orilla: #3a342c;
+  --ox-oscura: #2a251f;
+  --ox-elec: color-mix(in srgb, var(--color-text-primary) 88%, var(--color-bg-page));
+  --ox-signo: #fffdf8;
+  --ox-cable: #3a342c;
+}
+[data-theme="dark"] .ox-figura {
+  --ox-metal: #a7b2b8;
+  --ox-o: #c9b598;
+  --ox-h: #f6eedd;
+  --ox-no: #d9cdb9;
+  --ox-orilla: #17140f;
+  --ox-signo: #17140f;
+  --ox-cable: #b9ae9c;
+}
+
+/* ---------- Lo escrito ---------- */
+/* El tamaño lo pone cada dibujo, en proporción a su caja. */
+.fg-t.ox-t { fill: var(--color-text-primary); stroke: none; font-weight: var(--font-weight-medium); font-variant-numeric: tabular-nums; }
+.fg-t.ox-fina, .fg-t .ox-fina { font-weight: var(--font-weight-regular, 400); }
+.fg-t.ox-negra { font-weight: 600; }
+.fg-t.ox-r, .fg-t .ox-r { fill: var(--color-accent); }
+.fg-t.ox-en { fill: var(--ox-oscura); }
+.fg-t.ox-claro { fill: #fbf5e8; }
+/* Cortan la línea que pasa detrás: el halo, en un número; el fondo, en una fórmula. */
+.fg-t.ox-t.ox-halo { paint-order: stroke; stroke: var(--color-bg-page); stroke-width: 13px; stroke-linejoin: round; }
+.ox-fondo { fill: var(--color-bg-page); stroke: none; }
+.ox-raya { fill: none; stroke: var(--color-text-primary); stroke-width: 2.4; stroke-linecap: round; }
+
+/* ---------- La altura ---------- */
+.ox-cero { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 42%, var(--color-bg-page)); stroke-width: 1.8; stroke-linecap: round; }
+.ox-tope { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-linecap: round; }
+.fg-t.ox-fina.ox-t { fill: var(--color-text-secondary); }
+.fg-t.ox-t.ox-aqui { fill: var(--color-accent); font-weight: 600; }
+
+/* ---------- Los átomos y los electrones ---------- */
+.ox-a { stroke: var(--ox-orilla); stroke-width: 1.3; }
+.ox-a--metal { fill: var(--ox-metal); }
+.ox-a--O { fill: var(--ox-o); }
+.ox-a--H { fill: var(--ox-h); }
+.ox-a--no { fill: var(--ox-no); }
+.fg-t.ox-l { fill: var(--ox-oscura); stroke: none; font-weight: var(--font-weight-medium); }
+.ox-e__b { fill: var(--ox-elec); stroke: var(--color-bg-page); stroke-width: 1.2; }
+.ox-e__s { fill: none; stroke: var(--ox-signo); stroke-linecap: round; }
+.ox-hueco { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 52%, var(--color-bg-page)); stroke-width: 1.5; stroke-dasharray: 3.4 3.4; }
+.ox-hueco--falta { stroke: var(--color-text-primary); stroke-width: 1.8; }
+.ox-enlace { fill: none; stroke: color-mix(in srgb, var(--color-text-primary) 46%, var(--color-bg-page)); stroke-width: 2.4; stroke-linecap: round; }
+.ox-corchete { fill: none; stroke: var(--color-text-primary); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- La lente, el óxido, los faros ---------- */
+.ox-lente { fill: none; stroke: var(--color-text-secondary); stroke-width: 2.4; }
+.ox-lente__fondo { fill: var(--color-bg-raised); stroke: none; }
+.ox-guia { fill: none; stroke: var(--color-border-strong); stroke-width: 1.8; stroke-linecap: round; }
+.ox-mascara, .ox-faro { stroke: none; }
+.ox-cable { fill: none; stroke: var(--ox-cable); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Lo que se toca ---------- */
+.ox-aro { fill: none; stroke: var(--color-accent); stroke-width: 3.4; }
+.ox-asa .fg-asa__punto { fill: transparent; stroke: none; }
+.ox-asa:focus-visible .fg-asa__punto { r: 31px; stroke: var(--color-accent); stroke-width: 2.4px; }
+.q-boton { cursor: pointer; outline: none; }
+.q-toca { fill: transparent; stroke: none; }
+.q-toca.q-boton:focus-visible { stroke: var(--color-accent); stroke-width: 2; }
+.q-pastilla.q-boton .q-toca { stroke: none; }
+.q-pastilla__caja { fill: var(--color-bg-page); stroke: var(--color-border-strong); stroke-width: 1.8; }
+.fg-t.q-pastilla__t, [data-modo="cel"] .fg-t.q-pastilla__t { font-size: 24px; }
+.fg-t.q-pastilla__t { fill: var(--color-text-secondary); font-weight: var(--font-weight-medium); }
+.es-activa .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 2.4; }
+.es-activa .fg-t.q-pastilla__t { fill: var(--color-accent); }
+.q-pastilla:focus-visible .q-pastilla__caja { stroke: var(--color-accent); stroke-width: 3.4; }
+
+/* ---------- Al leer ---------- */
+html:not([data-proyeccion]) .ox-figura { margin: var(--space-6) 0; }
+html:not([data-proyeccion]) .ox-figura > .leccion-figura__pie { margin-top: var(--space-4); text-wrap: pretty; }
+.ox-figura sub, .ox-figura sup, .ox-solo .section-header :is(sub, sup) { line-height: 0; }
+.ox-solo > .reference-table-wrap { margin-top: var(--space-6); }
+
+/* ---------- Los ejemplos ---------- */
+/* Cada cuenta en un renglón; el marco nunca queda más angosto que ella, y así la letra se ajusta a la pantalla. */
+html[data-proyeccion] .es-proyectada .ox-ejemplos .tele-respuesta { min-width: max-content; }
+html[data-proyeccion] .es-proyectada .ox-ejemplos .tele-respuesta p { white-space: nowrap; }
+
+/* ---------- La tele ---------- */
+/* El título arriba y todo lo demás para el dibujo. */
+html[data-proyeccion] .es-proyectada.ox-solo[data-diapositiva="dos"] { display: grid !important; grid-template: max-content minmax(0, 1fr) / minmax(0, 1fr); row-gap: calc(var(--u) * 1.4); align-content: stretch; align-items: stretch; }
+html[data-proyeccion] .es-proyectada.ox-solo[data-diapositiva="dos"] > .section-header { grid-area: 1 / 1; }
+html[data-proyeccion] .es-proyectada.ox-solo[data-diapositiva="dos"] > .ox-figura { position: relative; grid-area: 2 / 1; min-height: 0; margin: 0; }
+html[data-proyeccion] .es-proyectada.ox-solo[data-diapositiva="dos"] > .ox-figura > svg[viewBox] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+
+/* ---------- Impresa ---------- */
+/* Ningún título se queda solo al final de una hoja ni se parte un dibujo. */
+@media print { .site-nav { display: none; } .section-header { break-inside: avoid; break-after: avoid; } .ox-figura { break-inside: avoid; } }
